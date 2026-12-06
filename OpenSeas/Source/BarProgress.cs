@@ -500,6 +500,47 @@ namespace OpenSeas
             if (at >= 0) w.regularTab[at] = Math.Max(0, w.regularTab[at] + silver);
         }
 
+        // What the regulars now on this map owe between them.
+        public static int TabHere(Map map)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || map == null) return 0;
+            Tidy(w);
+            int n = 0;
+            for (int i = 0; i < w.regulars.Count; i++)
+                if (w.regulars[i] != null && w.regulars[i].Spawned && w.regulars[i].Map == map) n += w.regularTab[i];
+            return n;
+        }
+
+        // CALLING IN THE TABS. Every regular on the bar's map pays what they owe, now and without the fifth more
+        // they would have added of their own accord. One in five takes offence at being asked and is a regular no
+        // longer. The answer is the silver brought in.
+        public static int CallIn(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned) return 0;
+            Tidy(w);
+            int total = 0, offended = 0;
+            for (int i = w.regulars.Count - 1; i >= 0; i--)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || !r.Spawned || r.Map != bar.Map || w.regularTab[i] <= 0) continue;
+                total += w.regularTab[i];
+                w.regularTab[i] = 0;
+                if (!Rand.Chance(0.2f)) continue;
+                offended++;
+                w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i); w.regularTab.RemoveAt(i);
+                Keep(r, false);
+                Messages.Message(r.LabelShort + " paid, and took it badly to be asked. They were a regular at the bar; they will not be back.", new LookTargets(r), MessageTypeDefOf.NegativeEvent, false);
+            }
+            if (total > 0)
+            {
+                bar.FeudGift(total);
+                Messages.Message("The tabs are called in at " + bar.Label + ": " + total + " silver paid on the spot" + (offended == 0 ? ", and nobody minded." : "."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return total;
+        }
+
         public static int TabTotal()
         {
             BarWorld w = BarWorld.Get;

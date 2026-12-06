@@ -312,6 +312,7 @@ namespace OpenSeas
 
         static JobDef dineDef, tendDef;
         static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon;
+        static Texture2D tabsIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -2068,6 +2069,19 @@ namespace OpenSeas
                 icon = ledgerIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarLedger(this)); }
             };
+            int owedHere = 0;
+            try { owedHere = Regulars.TabHere(Map); } catch (Exception) { }
+            if (owedHere > 0)
+            {
+                if (tabsIcon == null) tabsIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarTabs", false) ?? BaseContent.BadTex;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Call in the tabs",
+                    defaultDesc = "The regulars now on this map owe " + owedHere + " silver between them. Ask for it and each pays at once, without the fifth more they add when they settle of their own accord. One in five will take offence and stop being a regular.",
+                    icon = tabsIcon,
+                    action = delegate { Regulars.CallIn(this); }
+                };
+            }
             if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;
             yield return new Command_Action
             {

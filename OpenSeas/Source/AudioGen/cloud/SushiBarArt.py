@@ -715,3 +715,21 @@ def tea_cup():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaCup.png')
 
 tea_cup()
+
+
+# ---- the Call in the tabs button: a slip of paper with lines on it and coins laid on its corner
+def icon_tabs():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([110, 60, 380, 440], radius=14, fill=(244, 236, 212, 255))
+    d.rounded_rectangle([110, 60, 380, 96], radius=14, fill=(196, 60, 52, 255))
+    for k in range(5):
+        y = 140 + k * 52
+        d.line([(146, y), (280, y)], fill=(70, 62, 60, 255), width=12)
+        d.line([(306, y), (346, y)], fill=(70, 62, 60, 255), width=12)
+    for cx, cy in ((330, 400), (392, 372), (370, 430)):
+        d.ellipse([cx - 58, cy - 44, cx + 58, cy + 44], fill=(150, 150, 160, 255))
+        d.ellipse([cx - 50, cy - 40, cx + 50, cy + 32], fill=(226, 228, 236, 255))
+        d.ellipse([cx - 30, cy - 26, cx + 6, cy - 8], fill=(255, 255, 255, 200))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarTabs.png')
+
+icon_tabs()
