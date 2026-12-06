@@ -73,6 +73,8 @@ namespace OpenSeas
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
+        public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
+        public int poachUntil, poachPrice;
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
@@ -228,6 +230,8 @@ namespace OpenSeas
             int now = Find.TickManager.TicksGame;
             if (now % 1000 != 11) return;
             int day = now / 60000;
+            try { Rival.PoachTick(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's offer to the cook: " + e, 81223477); }
             if (day != cooksDay)
             {
                 cooksDay = day;
@@ -297,6 +301,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Values.Look(ref feudEndTick, "feudEndTick");
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
+            Scribe_References.Look(ref poached, "poached");
+            Scribe_Values.Look(ref poachUntil, "poachUntil");
+            Scribe_Values.Look(ref poachPrice, "poachPrice");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
@@ -1061,6 +1068,95 @@ namespace OpenSeas
         // the feud: the rival sends a gift of silver and no more diners. Three points to the rival and a lead of two
         // costs custom: the bar loses five reputation and its next visitors are put off two days, and the count
         // starts again.
+        // THE POACHED COOK (BarWorld.poached, poachUntil, poachPrice; Poach, PoachTick, PayBonus, PoachLine). While a
+        // feud is being lost (the rival has more points than the colony), each of its reviews that lands may, one time
+        // in two, come with an offer to the colony's best cook on that map: better pay at the other bar. The colony
+        // has two days. A button on the bar's ledger pays the cook a bonus out of the colony's silver (150 and ten for
+        // every level of Cooking), and they are glad of it for six days (OS_CookBonus). Let it lapse and the cook
+        // stays, but broods on it for eight (OS_CookTempted). One offer at a time.
+        public static void Poach(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned || w.feudOver || w.poached != null || w.feudLost <= w.feudWon || !Rand.Chance(0.5f)) return;
+            Pawn best = null; int bestLevel = 0;
+            foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.Dead || p.skills == null) continue;
+                SkillRecord sk = p.skills.GetSkill(SkillDefOf.Cooking);
+                if (sk == null || sk.TotallyDisabled || sk.Level < 6) continue;
+                if (best == null || sk.Level > bestLevel) { best = p; bestLevel = sk.Level; }
+            }
+            if (best == null) return;
+            w.poached = best;
+            w.poachUntil = Find.TickManager.TicksGame + 2 * Day;
+            w.poachPrice = 150 + 10 * bestLevel;
+            Find.LetterStack.ReceiveLetter("An offer to " + best.LabelShort,
+                Name() + " is winning the feud, and has gone a step further: it has made " + best.LabelShort + ", the best cook here, an offer. Better pay, their name over the door.\n\n" + best.LabelShort + " has not said yes. Pay them a bonus of " + w.poachPrice + " silver from the bar's ledger within two days and they will be glad to have been asked to stay. Say nothing, and they will stay anyway, and think about it for a long time.",
+                LetterDefOf.NegativeEvent, new LookTargets(best));
+        }
+
+        public static void PoachTick(int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.poached == null) return;
+            Pawn p = w.poached;
+            if (p.Dead || p.Destroyed || !p.IsFreeColonist) { w.poached = null; return; }
+            if (now < w.poachUntil) return;
+            w.poached = null;
+            ThoughtDef brood = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookTempted");
+            if (brood != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(brood);
+            Messages.Message(p.LabelShort + " turned down " + Name() + "'s offer, and nobody here said a word about it. They are thinking about that.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+        }
+
+        // For the ledger: the offer that stands, or null.
+        public static string PoachLine()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.poached == null) return null;
+            int hours = Mathf.Max(0, (w.poachUntil - Find.TickManager.TicksGame) / 2500);
+            return "Pay " + w.poached.LabelShort + " a bonus of " + w.poachPrice + " silver (the rival's offer lapses in " + hours + "h)";
+        }
+
+        // The colony's silver lying unforbidden on this map; taken only if there is enough.
+        static bool Spend(Map map, int n)
+        {
+            if (map == null || n <= 0) return false;
+            List<Thing> all = map.listerThings.ThingsOfDef(ThingDefOf.Silver);
+            var mine = new List<Thing>();
+            int have = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.Position.Fogged(map) || t.IsForbidden(Faction.OfPlayer)) continue;
+                mine.Add(t); have += t.stackCount;
+            }
+            if (have < n) return false;
+            for (int i = 0; i < mine.Count && n > 0; i++)
+            {
+                int take = Math.Min(n, mine[i].stackCount);
+                n -= take;
+                if (take >= mine[i].stackCount) mine[i].Destroy(DestroyMode.Vanish);
+                else mine[i].SplitOff(take).Destroy(DestroyMode.Vanish);
+            }
+            return true;
+        }
+
+        public static void PayBonus(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.poached == null || bar == null || !bar.Spawned) return;
+            Pawn p = w.poached;
+            if (!Spend(bar.Map, w.poachPrice))
+            {
+                Messages.Message("There is not " + w.poachPrice + " silver lying unforbidden on this map to pay " + p.LabelShort + " with.", new LookTargets(bar), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            w.poached = null;
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookBonus");
+            if (glad != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(glad);
+            Messages.Message(p.LabelShort + " has been paid a bonus of " + w.poachPrice + " silver and has told " + Name() + " where to put its offer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // A NEW RIVAL (BarWorld.feudEndTick, rivalsBeaten; NewRival, SpotNeed). A won feud is not the end of it. A
         // season (fifteen days) after one ends, with a bar still at sixty or better, another bar takes notice: a new
         // name, a standing ten higher for every rival already beaten (seventy, eighty, at most ninety-five, so the
@@ -1126,7 +1222,12 @@ namespace OpenSeas
             if (w == null || bar == null || w.feudOver) return;
             Name();
             if (won) { w.feudWon++; w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 6f); }
-            else { w.feudLost++; w.rivalStanding = Mathf.Min(100f, w.rivalStanding + 4f); }
+            else
+            {
+                w.feudLost++; w.rivalStanding = Mathf.Min(100f, w.rivalStanding + 4f);
+                try { Poach(bar); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival poaching a cook: " + e, 81223478); }
+            }
             if (w.feudWon >= 3 && w.feudWon > w.feudLost && bar.reputation > w.rivalStanding)
             {
                 w.feudOver = true;

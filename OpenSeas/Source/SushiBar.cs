@@ -4409,6 +4409,8 @@ namespace OpenSeas
             if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
+            string poachLine = Rival.PoachLine();
+            if (poachLine != null && l.ButtonText(poachLine)) Rival.PayBonus(bar);
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
             if (bar.firstYear >= 0) l.Label("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");

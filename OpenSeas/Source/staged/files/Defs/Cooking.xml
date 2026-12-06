@@ -3701,4 +3701,31 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- THE POACHED COOK (Rival.Poach in BarProgress.cs): the rival bar made the colony's best cook an offer. -->
+  <ThoughtDef>
+    <defName>OS_CookBonus</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>paid to stay</label>
+        <description>The other bar made me an offer, and this one answered it with silver the same day. It is good to be wanted in both places and to be in the right one.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_CookTempted</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>turned down a better offer</label>
+        <description>The other bar offered me more, and my name over the door. I said no. Nobody here even mentioned it.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
