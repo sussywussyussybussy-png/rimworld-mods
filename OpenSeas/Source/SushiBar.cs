@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BAR MURMUR (Murmur in BarTick; OS_Bar_Murmur, OS_Bar_Shamisen). While two or more diners are seated the room
+// talks: a six-second clip of low voices, played again every five and a half seconds of real time so that one
+// fades into the next whatever the game's speed. A five-star review is answered by a phrase on the shamisen (not
+// more than once in twenty seconds). Neither is saved; both are made by Source/AudioGen/cloud/BarAudio.py.
+//
 // THE CAT AT THE BACK DOOR (cat, CatCheck in BarTick, CatNear; catWelcome on the menu). Five or more fish trimmings
 // left under the open sky within twelve cells of an open bar may, once a day (one chance in four), bring a stray
 // cat. It eats five of them and stays: it is the colony's from that moment, tame, at no cost. A bar has one cat.
@@ -206,6 +211,7 @@ namespace OpenSeas
         public bool catWelcome = true;
         public Pawn cat;
         public int catDay = -1, nextCat;
+        float nextMurmur, nextShamisen;         // real time, not saved
         public Pawn patterHost;                             // whose memory the two lists below are
         public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
         public List<int> hostTimes = new List<int>();       // and how often
@@ -532,6 +538,7 @@ namespace OpenSeas
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             StandIn();
             Requests(now);
+            Murmur();
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Bookings(now); }
@@ -735,6 +742,18 @@ namespace OpenSeas
             hostTimes[at]++;
             if (hostTimes[at] == KnowsAfter)
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---- the room's murmur
+        void Murmur()
+        {
+            float real = Time.realtimeSinceStartup;
+            if (real < nextMurmur) return;
+            int seated = 0;
+            for (int i = 0; i < seats.Count; i++) if (seats[i] != null) seated++;
+            if (seated < 2) return;
+            nextMurmur = real + 5.5f;
+            Sound("OS_Bar_Murmur");
         }
 
         // ---- the cat at the back door
@@ -1384,6 +1403,11 @@ namespace OpenSeas
         {
             reviews++;
             starSum += stars;
+            if (stars >= 5f && Time.realtimeSinceStartup >= nextShamisen)
+            {
+                nextShamisen = Time.realtimeSinceStartup + 20f;
+                Sound("OS_Bar_Shamisen");
+            }
             float d = stars - 3f;
             for (int k = 0; k < weight; k++)
             {

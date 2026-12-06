@@ -2526,4 +2526,39 @@
     </stages>
   </ThoughtDef>
 
+  <!-- BAR MURMUR (Building_SushiBar.Murmur): the room talking while two or more are seated, and a phrase on the
+       shamisen for a five-star review. -->
+  <SoundDef>
+    <defName>OS_Bar_Murmur</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Murmur1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Murmur2</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>26</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_Shamisen</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen1</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

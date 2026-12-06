@@ -61,3 +61,74 @@ def gong(name):
 coins('Coins1', 1); coins('Coins2', 2); coins('Coins3', 3)
 bell('Bell1', 1560.0); bell('Bell2', 1750.0)
 gong('Gong1')
+
+# ---- the room, and a phrase of music (added for the "bar murmur" round)
+
+def murmur(name, seed, secs=6.0):
+    # People talking low, no words to be made out: each voice is a buzz at a speaking pitch pushed through two
+    # resonances that wander as a mouth does, and switched on and off in the rhythm of syllables and of turns.
+    rnd = random.Random(seed); n = int(secs * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    for v in range(7):
+        pitch = rnd.uniform(95, 210); pan = rnd.uniform(0.2, 0.8); gain = rnd.uniform(0.5, 1.0)
+        ph = 0.0; y1 = [0.0, 0.0]; y2 = [0.0, 0.0]
+        f1 = rnd.uniform(350, 750); f2 = rnd.uniform(1000, 2000); t1 = f1; t2 = f2
+        syl = rnd.uniform(3.2, 5.0); sph = rnd.uniform(0, 6.283)
+        talking = rnd.random() < 0.6; until = rnd.uniform(0.3, 1.6); lvl = 0.0
+        drift = 0.0
+        for i in range(n):
+            t = i / RATE
+            if t > until:
+                talking = not talking
+                until = t + (rnd.uniform(0.5, 2.2) if talking else rnd.uniform(0.3, 1.4))
+            if i % 2400 == 0:
+                t1 = rnd.uniform(300, 800); t2 = rnd.uniform(900, 2200); drift = rnd.uniform(-0.12, 0.12)
+            f1 += (t1 - f1) * 0.0004; f2 += (t2 - f2) * 0.0004
+            lvl += ((1.0 if talking else 0.0) - lvl) * 0.0008
+            env = lvl * (0.35 + 0.65 * max(0.0, math.sin(2 * math.pi * syl * t + sph)) ** 2)
+            ph += pitch * (1 + drift * math.sin(2 * math.pi * 0.7 * t)) / RATE
+            if ph >= 1.0: ph -= 1.0
+            src = (1.0 - 2.0 * ph) * 0.6 + rnd.uniform(-0.08, 0.08)       # a saw for the buzz, and some breath
+            out = 0.0
+            for f, y, bw in ((f1, y1, 90.0), (f2, y2, 140.0)):
+                rr = math.exp(-math.pi * bw / RATE)
+                a1 = 2 * rr * math.cos(2 * math.pi * f / RATE); a2 = -rr * rr
+                s = src * (1 - rr) + a1 * y[0] + a2 * y[1]
+                y[1] = y[0]; y[0] = s
+                out += s
+            out *= env * gain
+            l[i] += out * (1 - pan); r[i] += out * pan
+    # in and out gently, so one clip can follow another
+    fade = int(0.6 * RATE)
+    for i in range(fade):
+        k = i / fade
+        l[i] *= k; r[i] *= k; l[n - 1 - i] *= k; r[n - 1 - i] *= k
+    save(name, l, r)
+
+def pluck(buf, start, f, secs, gain=1.0, seed=0):
+    # a plucked string: a burst of noise going round a loop the length of the note and losing its edge each time.
+    # The skin of a shamisen answers the plectrum with a short knock, added at the front.
+    rnd = random.Random(seed); n0 = int(start * RATE); period = max(2, int(RATE / f))
+    line = [rnd.uniform(-1, 1) for k in range(period)]
+    for k in range(1, period): line[k] = 0.6 * line[k] + 0.4 * line[k - 1]
+    m = min(len(buf) - n0, int(secs * RATE)); j = 0; prev = 0.0
+    for i in range(m):
+        s = line[j]
+        line[j] = 0.992 * (0.42 * s + 0.58 * prev); prev = s
+        j += 1
+        if j >= period: j = 0
+        t = i / RATE
+        knock = math.exp(-t * 90) * math.sin(2 * math.pi * 320 * t) * 0.5 if t < 0.06 else 0.0
+        buf[n0 + i] += gain * (s + knock)
+
+def shamisen(name):
+    n = int(3.6 * RATE); b = [0.0] * n
+    # a short falling phrase in the old five-note scale: A, B flat, D, E, F
+    notes = [(0.00, 440.0, 0.5), (0.22, 466.2, 0.5), (0.44, 440.0, 0.7), (0.80, 349.2, 0.6), (1.02, 329.6, 0.6),
+             (1.24, 293.7, 0.9), (1.75, 233.1, 0.5), (1.92, 220.0, 1.6), (1.95, 440.0, 1.5)]
+    for k, (at, f, secs) in enumerate(notes): pluck(b, at, f, secs, 1.0 if k != 8 else 0.5, k + 1)
+    save(name, b)
+
+if __name__ == '__main__':
+    murmur('Murmur1', 11); murmur('Murmur2', 12)
+    shamisen('Shamisen1')
