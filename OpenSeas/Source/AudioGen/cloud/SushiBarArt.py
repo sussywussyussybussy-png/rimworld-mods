@@ -479,3 +479,19 @@ def tea():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaPot.png')
 
 tea()
+
+# ---- the Rename button: a hanging shop sign and a brush
+def icon_name():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.line([(150, 60), (150, 150)], fill=(90, 90, 96, 255), width=10); d.line([(362, 60), (362, 150)], fill=(90, 90, 96, 255), width=10)
+    d.rectangle([90, 40, 422, 66], fill=(110, 76, 46, 255))
+    d.rounded_rectangle([70, 150, 442, 350], radius=18, fill=(150, 104, 62, 255))
+    d.rounded_rectangle([90, 170, 422, 330], radius=10, fill=(244, 232, 200, 255))
+    for k, w in enumerate((70, 40, 90, 50)):
+        x = 120 + sum((70, 40, 90, 50)[:k]) + k * 16
+        d.line([(x, 250), (x + w, 250)], fill=(40, 34, 36, 255), width=26)
+    d.line([(300, 480), (420, 330)], fill=(120, 80, 40, 255), width=24)
+    d.polygon([(410, 316), (446, 344), (470, 270)], fill=(40, 34, 36, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarName.png')
+
+icon_name()

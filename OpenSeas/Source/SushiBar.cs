@@ -45,6 +45,9 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// A NAME (barName; the Rename button, Dialog_NameBar). A bar may be given a name of its own, and from then on that
+// is what it is called everywhere: on the map, in letters and messages, in reviews, on the ledger and catch board.
+//
 // WHAT THEY SAY (Diners.Voice). Every review ends with a line in the diner's own words, drawn by how many stars they
 // gave and now and then by their purse or the price. It changes nothing; the ledger reads better for it.
 //
@@ -138,6 +141,9 @@ namespace OpenSeas
         public bool setCondiments = true;
         public bool pourTea = true;
         public bool runTabs;
+        public string barName;
+
+        public override string Label { get { return barName.NullOrEmpty() ? base.Label : barName; } }
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public float banquetStars;
@@ -152,7 +158,7 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -190,6 +196,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref runTabs, "runTabs");
+            Scribe_Values.Look(ref barName, "barName");
             Scribe_Values.Look(ref banquetStage, "banquetStage");
             Scribe_Values.Look(ref banquetUntil, "banquetUntil");
             Scribe_Values.Look(ref banquetAt, "banquetAt");
@@ -1085,6 +1092,14 @@ namespace OpenSeas
                 icon = ledgerIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarLedger(this)); }
             };
+            if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Rename",
+                defaultDesc = "Give this bar a name of its own. Letters, reviews and the ledger use it.",
+                icon = nameIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_NameBar(this)); }
+            };
             Pawn plant = Rival.Spotted(this);
             if (plant != null)
             {
@@ -1151,6 +1166,40 @@ namespace OpenSeas
             var cells = new List<IntVec3>();
             for (int i = 0; i < SeatCount; i++) { IntVec3 c = SeatCell(i); if (c.IsValid && c.InBounds(Map)) cells.Add(c); }
             if (cells.Count > 0) GenDraw.DrawFieldEdges(cells, new Color(1f, 0.85f, 0.4f));
+        }
+    }
+
+    // A box to type the bar's name into.
+    public class Dialog_NameBar : Window
+    {
+        Building_SushiBar bar;
+        string text;
+
+        public Dialog_NameBar(Building_SushiBar bar)
+        {
+            this.bar = bar;
+            text = bar.barName ?? "";
+            doCloseX = true;
+            forcePause = true;
+            absorbInputAroundWindow = true;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(380f, 170f); } }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (bar == null || bar.Destroyed) { Close(); return; }
+            Text.Font = GameFont.Small;
+            Widgets.Label(new Rect(0f, 0f, inRect.width, 28f), "The bar's name (leave it empty for none):");
+            text = Widgets.TextField(new Rect(0f, 34f, inRect.width, 30f), text ?? "");
+            if (text.Length > 40) text = text.Substring(0, 40);
+            if (Widgets.ButtonText(new Rect(inRect.width - 120f, inRect.height - 36f, 120f, 36f), "OK"))
+            {
+                string name = text.Trim();
+                bar.barName = name.Length == 0 ? null : name;
+                Close();
+            }
         }
     }
 
