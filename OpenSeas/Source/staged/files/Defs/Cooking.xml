@@ -3617,4 +3617,18 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- THE COOK'S NAME IN THE REVIEW (Building_SushiBar.Praise): a diner came asking for anything by this cook. -->
+  <ThoughtDef>
+    <defName>OS_AskedForByName</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>asked for by name</label>
+        <description>Somebody came to the bar and asked for anything I had cooked. Not a dish. Me.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COOK'S NAME IN THE REVIEW (praiseNames, praiseFives, fanOf; lastFan and the driver's fanOf; Praise, PraiseLine).
+// A diner who eats a signed dish (one fine enough to have a name, CompDish.name, with its cook known) names the
+// cook in the review: "cooked by Okoro". The bar counts, cook by cook, the five-star reviews that named them. Every
+// third one brings an admirer: the next ordinary diner (not a regular with a usual, not the critic or the rival, not
+// at a banquet) asks for "anything by" that cook, and is handed a plate of theirs from the stock, a named one before
+// a plain one. The admirer gives half a star more and leaves a fifth of the plate's worth on top, and the cook, if
+// they are on the map, is glad of it (OS_AskedForByName). If no plate of theirs is in the stock the admirer eats as
+// anyone does and the wish waits for the next diner; it lapses after three days. The ledger lists the cooks.
+//
 // THE LIMITED RUN (limitDef, limitN on the menu; limitDay, limitSold; LimitGone, in Stock and Finished;
 // DeclareSoldOut). One dish on the menu may be marked limited: so many a day (two to eight) and no more. Each
 // plate of it sells for a quarter more, and the review says how few there are. When the day's last one has gone
@@ -528,6 +537,11 @@ namespace OpenSeas
         public bool flight;                         // tasting flights for the wealthy and the critic
         public int flightsSold;
         public bool lastFlight;                     // what Serve last handed over was a flight (not saved)
+        public List<string> praiseNames = new List<string>();   // cooks named in five-star reviews
+        public List<int> praiseFives = new List<int>();         // and how many such reviews each has
+        public string fanOf;                        // an admirer is coming for anything by this cook
+        public int fanUntil;                        // until this tick
+        public string lastFan;                      // whose cooking the diner Serve last served had asked for (not saved)
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
@@ -687,6 +701,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref restEvery, "restEvery");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref flightsSold, "flightsSold");
+            Scribe_Collections.Look(ref praiseNames, "praiseNames", LookMode.Value);
+            Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
+            Scribe_Values.Look(ref fanOf, "fanOf");
+            Scribe_Values.Look(ref fanUntil, "fanUntil");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (praiseNames == null) praiseNames = new List<string>();
+                if (praiseFives == null) praiseFives = new List<int>();
+                while (praiseFives.Count < praiseNames.Count) praiseFives.Add(0);
+            }
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref breakfasts, "breakfasts");
             Scribe_Values.Look(ref missDay, "missDay", -1);
@@ -1355,6 +1379,30 @@ namespace OpenSeas
         }
 
         // The tips jar. A plate sold: a tenth of its tip goes in, and its server and its cook each have a share.
+        // A five-star review named this cook. Every third brings an admirer.
+        void Praise(string cook)
+        {
+            if (cook.NullOrEmpty()) return;
+            int at = praiseNames.IndexOf(cook);
+            if (at < 0) { praiseNames.Add(cook); praiseFives.Add(0); at = praiseNames.Count - 1; }
+            while (praiseFives.Count < praiseNames.Count) praiseFives.Add(0);
+            praiseFives[at]++;
+            if (praiseFives[at] % 3 != 0) return;
+            fanOf = cook;
+            fanUntil = Find.TickManager.TicksGame + 3 * Day;
+            Messages.Message(cook + " has now been named in " + praiseFives[at] + " five-star reviews at " + Label + ". Somebody will come asking for anything by them: keep a plate of theirs in the stock.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // For the ledger: the cooks the reviews have named.
+        public string PraiseLine()
+        {
+            if (praiseNames == null || praiseNames.Count == 0) return null;
+            var sb = new StringBuilder();
+            for (int i = 0; i < praiseNames.Count && i < praiseFives.Count; i++)
+                sb.Append((i == 0 ? "" : ", ") + praiseNames[i] + " " + praiseFives[i]);
+            return sb.ToString();
+        }
+
         void JarNote(float silver, string server, string cook)
         {
             if (silver > 0f) jarSilver += silver;
@@ -2707,6 +2755,7 @@ namespace OpenSeas
             lastSet = false;
             lastBreakfast = false;
             lastFlight = false;
+            lastFan = null;
             if (BreakfastNow && diner != null && Diners.Purse(diner) <= Diners.Ordinary && !Critic.Is(diner) && !Rival.Is(diner))
             {
                 Thing meal = InReach("OS_StaffMeal");
@@ -2726,6 +2775,19 @@ namespace OpenSeas
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
+            if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
+            if (pick == null && !BanquetOn && fanOf != null && diner != null && !Critic.Is(diner) && !Rival.Is(diner) && Regulars.Usual(diner) == null)
+            {
+                // the admirer: anything by that cook, a named plate before a plain one
+                for (int i = 0; i < stock.Count; i++)
+                {
+                    CompDish fc = stock[i].TryGetComp<CompDish>();
+                    if (fc == null || fc.madeBy != fanOf) continue;
+                    if (pick == null) pick = stock[i];
+                    if (!fc.name.NullOrEmpty()) { pick = stock[i]; break; }
+                }
+                if (pick != null) { lastFan = fanOf; fanOf = null; }
+            }
             if (pick == null && !BanquetOn)
             {
                 // what they asked for when they booked
@@ -3201,6 +3263,24 @@ namespace OpenSeas
                     Messages.Message(diner.LabelShort + " ate \"" + dishName + "\" at " + Label + ", and will be telling people about it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+            try
+            {
+                string by = dining == null ? null : dining.cookName;
+                if (dining != null && !dining.fanOf.NullOrEmpty())
+                {
+                    stars = Mathf.Min(5f, stars + 0.5f);
+                    int extra = Mathf.Max(1, Mathf.RoundToInt(value * 0.2f));
+                    Pay(extra);
+                    why += ", having asked for anything by " + dining.fanOf + " (" + extra + " silver left on top)";
+                    Pawn praised = null;
+                    foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == dining.fanOf) { praised = c; break; }
+                    ThoughtDef askedFor = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AskedForByName");
+                    if (praised != null && askedFor != null && praised.needs != null && praised.needs.mood != null) praised.needs.mood.thoughts.memories.TryGainMemory(askedFor);
+                }
+                else if (!dishName.NullOrEmpty() && !by.NullOrEmpty()) why += ", cooked by " + by;
+                if (!dishName.NullOrEmpty() && !by.NullOrEmpty() && stars >= 5f && !rival) Praise(by);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's name in the review: " + e, 81223464); }
             string voiced = Diners.Voice(diner, stars, false, dear < 0f);
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
             try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced); }
@@ -4181,6 +4261,8 @@ namespace OpenSeas
             if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
+            string praise = bar.PraiseLine();
+            if (praise != null) l.Label("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
@@ -4518,6 +4600,7 @@ namespace OpenSeas
         public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
+        public string fanOf;                // they asked for anything by this cook, and got it
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
         bool norenAsked;
@@ -4549,6 +4632,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
             Scribe_Values.Look(ref soup, "soup");
             Scribe_Values.Look(ref cookName, "cookName");
+            Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
@@ -4599,7 +4683,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
