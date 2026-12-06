@@ -879,3 +879,47 @@ def waiting_bench():
     img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'WaitingBench.png')
 
 waiting_bench()
+
+
+def bar_long():
+    # the bar of bar() made five places long: the same lacquer, runner, settings, bottles and end lanterns, with a
+    # gold edge to the runner's ends and a small vase in the middle of the host's side
+    W, H = 2560, 640
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([30, 70, W - 30, H - 50], radius=36, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([20, 50, W - 20, H - 70], radius=36, fill=(52, 34, 28, 255))
+    d.rounded_rectangle([44, 74, W - 44, H - 94], radius=26, fill=(96, 58, 40, 255))
+    rnd = random.Random(69)
+    for k in range(16):
+        y = 96 + k * 27 + rnd.uniform(-4, 4)
+        d.line([(60, y), (W - 60, y + rnd.uniform(-6, 6))], fill=(84, 50, 34, 255), width=4)
+    d.rectangle([44, 96, W - 44, 250], fill=(168, 40, 40, 255))
+    d.rectangle([44, 96, W - 44, 108], fill=(226, 190, 96, 255))
+    d.rectangle([44, 238, W - 44, 250], fill=(226, 190, 96, 255))
+    d.rectangle([44, 96, 60, 250], fill=(226, 190, 96, 255)); d.rectangle([W - 60, 96, W - 44, 250], fill=(226, 190, 96, 255))
+    for i in range(5):
+        cx = 256 + i * 512
+        d.ellipse([cx - 78, 104, cx + 78, 244], fill=(30, 30, 36, 255))
+        d.ellipse([cx - 62, 118, cx + 62, 230], fill=(244, 242, 236, 255))
+        d.line([(cx + 100, 120), (cx + 100, 236)], fill=(214, 180, 120, 255), width=8)
+        d.line([(cx + 118, 120), (cx + 118, 236)], fill=(214, 180, 120, 255), width=8)
+        d.ellipse([cx - 150, 150, cx - 100, 200], fill=(40, 30, 26, 255))
+    for i in range(16):
+        if i in (7, 8): continue
+        x = 190 + i * 140
+        c = [(70, 120, 90), (160, 110, 60), (230, 230, 220), (60, 80, 120)][i % 4]
+        d.ellipse([x, 400, x + 70, 470], fill=(24, 22, 26, 255))
+        d.ellipse([x + 10, 410, x + 60, 460], fill=c + (255,))
+        d.ellipse([x + 26, 426, x + 44, 444], fill=(240, 240, 236, 255))
+    cx = W // 2
+    d.ellipse([cx - 56, 380, cx + 56, 492], fill=(40, 60, 96, 255)); d.ellipse([cx - 40, 396, cx + 40, 476], fill=(60, 88, 134, 255))
+    for a, b in ((-30, -20), (26, -28), (0, 20), (-22, 24), (30, 14)):
+        d.ellipse([cx + a - 20, 436 + b - 20, cx + a + 20, 436 + b + 20], fill=(244, 170, 190, 255))
+        d.ellipse([cx + a - 7, 436 + b - 7, cx + a + 7, 436 + b + 7], fill=(250, 226, 130, 255))
+    for x in (90, W - 90):
+        d.ellipse([x - 60, 300, x + 60, 420], fill=(255, 190, 90, 90))
+        d.ellipse([x - 40, 320, x + 40, 400], fill=(232, 70, 50, 255))
+        d.ellipse([x - 18, 342, x + 18, 378], fill=(255, 226, 150, 255))
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'SushiBarLong.png')
+
+bar_long()

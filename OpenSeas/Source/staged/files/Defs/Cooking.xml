@@ -2956,4 +2956,53 @@
     <passability>Standable</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- THE LONG BAR (Building_SushiBar.SeatCount, PlaceWorker_LongBar): the sushi bar above, five cells and five
+       seats, behind a reputation another bar on the map must have reached. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SushiBarLong</defName>
+    <label>long sushi bar</label>
+    <description>A sushi bar five places long. It is a sushi bar in every way (a host, dishes within reach, reviews, a reputation of its own) with five seats instead of three, so a busy house can seat people instead of queueing them. It can only be laid out on a map where a sushi bar has already reached a reputation of 50. Its reputation starts from nothing: it is a new bar.</description>
+    <thingClass>OpenSeas.Building_SushiBar</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SushiBarLong</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.6,1.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <WoodLog>260</WoodLog>
+      <Steel>80</Steel>
+      <Cloth>90</Cloth>
+      <Gold>20</Gold>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>7000</WorkToBuild>
+      <MaxHitPoints>320</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>22</Beauty>
+    </statBases>
+    <size>(5,1)</size>
+    <rotatable>true</rotatable>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+      <li>OpenSeas.PlaceWorker_LongBar</li>
+    </placeWorkers>
+  </ThingDef>
 </Defs>

@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LONG BAR (OS_SushiBarLong; SeatCount, PlaceWorker_LongBar). A bar five cells long with five seats. It is the
+// same building in every other way (a bar has as many seats as it is cells long). It may only be placed on a map
+// where a bar already stands with a reputation of LongBarName or better, so a bar has to earn the room to grow.
+//
 // THE WAITING BENCH (OS_WaitingBench; BarProgress.BenchNear, QueueTidy). With a bench within six cells of the bar,
 // those who queue wait on and around the bench instead of by the seats, and wait twice as long before they give
 // up. If the bar pours tea and has a pot in reach and a host at it, each of them is, once, poured a cup while they
@@ -526,7 +530,8 @@ namespace OpenSeas
         }
 
         // ---- where things are
-        public int SeatCount { get { return 3; } }
+        public const float LongBarName = 50f;
+        public int SeatCount { get { return Mathf.Max(3, Mathf.Max(def.size.x, def.size.z)); } }
 
         public IntVec3 SeatCell(int i)
         {
@@ -2600,6 +2605,25 @@ namespace OpenSeas
     }
 
     // A box to type the bar's name into.
+    // The long bar can be laid out only where a bar has made its name already.
+    public class PlaceWorker_LongBar : PlaceWorker
+    {
+        public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
+        {
+            if (map == null) return true;
+            float best = -1f;
+            try
+            {
+                foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (bar != null && bar.reputation > best) best = bar.reputation;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] placing the long bar: " + e, 81223433); return true; }
+            if (best >= Building_SushiBar.LongBarName) return true;
+            return best < 0f ? "A long bar needs a sushi bar on this map that has made its name first (reputation " + Building_SushiBar.LongBarName.ToString("0") + ")."
+                : "No bar here is well enough known yet: reputation " + best.ToString("0") + " of " + Building_SushiBar.LongBarName.ToString("0") + ".";
+        }
+    }
+
     public class Dialog_NameBar : Window
     {
         Building_SushiBar bar;
