@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// EXPORT ORDERS (exportDef, exportCount, exportPay, exportUntil, exportFaction, nextExport; Exports in BarTick, the
+// "Send the order" button, ShipExport). A bar with a name (reputation 25) is, every two or three weeks, sent an
+// order from a friendly faction for something the bar's kitchen bottles: soy sauce, aged soy, sake or pickles, ten
+// to thirty of them within eight days, at 1.6 times their worth. When that many lie unforbidden within the bar's
+// stock ring, the button sends them: they are taken, the silver is paid as takings, the faction thinks better of
+// the colony (goodwill +8), and a party of its people is asked to visit, since they now know where it came from.
+// An order not sent in time lapses and costs nothing. One order at a time for each bar.
+//
 // PICKLES (OS_Pickles; in Finished, after Side). A crock of pickled radish and scallion, made at a stove or the
 // counter, does not go off. When a plate goes out and the side that belongs to its style is not in reach, a dish
 // of pickles goes with it instead, whatever the style: a quarter star (which the rounding to half stars lets
@@ -316,6 +324,11 @@ namespace OpenSeas
         // the special request, if one is standing
         public ThingDef wantDef;
         public int wantQuality, wantReward, wantUntil;
+        public ThingDef exportDef;                  // an export order, while one stands
+        public Faction exportFaction;
+        public int exportCount, exportPay, exportUntil, nextExport = -1;
+        static readonly string[] exportNames = { "OS_SoySauce", "OS_AgedSoy", "OS_Sake", "OS_Pickles" };
+        static Texture2D exportIcon;
         // the menu
         public float markup = 1f;
         public int happyStart = 15, happyLength;        // a length of 0 is no happy hour
@@ -402,6 +415,12 @@ namespace OpenSeas
             Scribe_Defs.Look(ref wantDef, "wantDef");
             Scribe_Values.Look(ref wantQuality, "wantQuality");
             Scribe_Values.Look(ref wantReward, "wantReward");
+            Scribe_Defs.Look(ref exportDef, "exportDef");
+            Scribe_References.Look(ref exportFaction, "exportFaction");
+            Scribe_Values.Look(ref exportCount, "exportCount");
+            Scribe_Values.Look(ref exportPay, "exportPay");
+            Scribe_Values.Look(ref exportUntil, "exportUntil");
+            Scribe_Values.Look(ref nextExport, "nextExport", -1);
             Scribe_Values.Look(ref wantUntil, "wantUntil");
             Scribe_Values.Look(ref markup, "markup", 1f);
             Scribe_Values.Look(ref happyStart, "happyStart", 15);
@@ -728,6 +747,8 @@ namespace OpenSeas
             LastOrders();
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { Exports(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's export orders: " + e, 81223435); }
             try { StandingOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's standing orders: " + e, 81223431); }
             try
@@ -1557,6 +1578,81 @@ namespace OpenSeas
         }
 
         // ---- special requests
+        // ---- export orders
+        void Exports(int now)
+        {
+            if (nextExport < 0) nextExport = now + Rand.Range(6 * Day, 12 * Day);
+            if (exportDef != null)
+            {
+                if (now > exportUntil || exportFaction == null || exportFaction.defeated || exportFaction.HostileTo(Faction.OfPlayer))
+                {
+                    Messages.Message("The order for " + exportCount + " " + exportDef.label + " from " + (exportFaction == null ? "abroad" : exportFaction.Name) + " was not sent from " + Label + " in time. It has lapsed.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    exportDef = null; exportFaction = null;
+                }
+                return;
+            }
+            if (!open || reputation < 25f || now < nextExport) return;
+            nextExport = now + Rand.Range(14 * Day, 21 * Day);
+            var goods = new List<ThingDef>();
+            for (int i = 0; i < exportNames.Length; i++)
+            {
+                ThingDef g = DefDatabase<ThingDef>.GetNamedSilentFail(exportNames[i]);
+                if (g != null) goods.Add(g);
+            }
+            var buyers = new List<Faction>();
+            foreach (Faction f in Find.FactionManager.AllFactionsVisible)
+                if (f != null && !f.IsPlayer && !f.defeated && f.def != null && f.def.humanlikeFaction && !f.HostileTo(Faction.OfPlayer)) buyers.Add(f);
+            if (goods.Count == 0 || buyers.Count == 0) return;
+            exportDef = goods.RandomElement();
+            exportFaction = buyers.RandomElement();
+            exportCount = Mathf.Min(exportDef.stackLimit, Rand.RangeInclusive(2, 6) * 5);
+            exportPay = Mathf.Max(20, Mathf.RoundToInt(exportCount * exportDef.BaseMarketValue * 1.6f / 5f) * 5);
+            exportUntil = now + 8 * Day;
+            Find.LetterStack.ReceiveLetter("An export order",
+                exportFaction.Name + " has had something from " + Label + "'s kitchen and wants more of it: " + exportCount + " " + exportDef.label + ", for " + exportPay + " silver, which is well over what a trader gives.\n\nPut that many within the bar's stock ring in the next eight days and use the bar's Send the order button. Their people will come to eat more often for it, and think better of the colony. An order not sent costs nothing.",
+                LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+
+        // How many of the ordered thing lie unforbidden in the stock ring.
+        int ExportReady()
+        {
+            if (exportDef == null || !Spawned) return 0;
+            int n = 0;
+            List<Thing> all = Map.listerThings.ThingsOfDef(exportDef);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] != null && all[i].Spawned && !all[i].IsForbidden(Faction.OfPlayer) && all[i].Position.InHorDistOf(Position, StockRadius)) n += all[i].stackCount;
+            return n;
+        }
+
+        void ShipExport()
+        {
+            if (exportDef == null || ExportReady() < exportCount) return;
+            int left = exportCount;
+            List<Thing> all = new List<Thing>(Map.listerThings.ThingsOfDef(exportDef));
+            for (int i = 0; i < all.Count && left > 0; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                int take = Math.Min(left, t.stackCount);
+                Thing gone = take >= t.stackCount ? t : t.SplitOff(take);
+                if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
+                left -= take;
+            }
+            Pay(exportPay);
+            Faction buyer = exportFaction;
+            string what = exportCount + " " + exportDef.label;
+            exportDef = null; exportFaction = null;
+            reputation = Mathf.Min(100f, reputation + 2f);
+            bool coming = false;
+            if (buyer != null)
+            {
+                try { buyer.TryAffectGoodwillWith(Faction.OfPlayer, 8, false, false); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] goodwill for an export order: " + e, 81223436); }
+                coming = Invite(buyer);
+            }
+            Messages.Message(what + " sent from " + Label + (buyer == null ? "" : " to " + buyer.Name) + " for " + exportPay + " silver." + (coming ? " Some of their people have come to eat where it was made." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void Requests(int now)
         {
             if (wantDef != null)
@@ -2194,6 +2290,7 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
             if (wantDef != null)
             {
                 int left = wantUntil - Find.TickManager.TicksGame;
@@ -2295,6 +2392,24 @@ namespace OpenSeas
                     icon = tabsIcon,
                     action = delegate { Regulars.CallIn(this); }
                 };
+            }
+            if (exportDef != null)
+            {
+                if (exportIcon == null) exportIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarExport", false) ?? BaseContent.BadTex;
+                int ready = ExportReady();
+                var send = new Command_Action
+                {
+                    defaultLabel = "Send the order",
+                    defaultDesc = (exportFaction == null ? "A buyer" : exportFaction.Name) + " has ordered " + exportCount + " " + exportDef.label + " for " + exportPay + " silver. " + ready + " are within the bar's stock ring now. " + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days are left.",
+                    icon = exportIcon,
+                    action = delegate
+                    {
+                        try { ShipExport(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] sending an export order: " + e, 81223437); }
+                    }
+                };
+                if (ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + exportDef.label + " are within the bar's stock ring.");
+                yield return send;
             }
             if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;
             yield return new Command_Action

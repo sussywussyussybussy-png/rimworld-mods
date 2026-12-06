@@ -1020,3 +1020,22 @@ def aged_soy():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'AgedSoy.png')
 
 soy_cask(); aged_soy()
+
+
+# ---- the Send the order button: a roped wooden crate with a bottle's neck showing and an arrow going out
+def icon_export():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([60, 200, 330, 450], radius=16, fill=(150, 108, 66, 255))
+    d.rounded_rectangle([60, 200, 330, 240], radius=12, fill=(176, 130, 82, 255))
+    for x in (130, 200, 268):
+        d.line([(x, 206), (x, 446)], fill=(120, 84, 50, 255), width=6)
+    d.line([(60, 320), (330, 320)], fill=(226, 206, 160, 255), width=12)
+    d.line([(195, 200), (195, 450)], fill=(226, 206, 160, 255), width=12)
+    d.rounded_rectangle([150, 110, 196, 206], radius=10, fill=(34, 24, 22, 255))
+    d.rounded_rectangle([144, 90, 202, 124], radius=10, fill=(170, 40, 36, 255))
+    d.rounded_rectangle([226, 130, 266, 206], radius=10, fill=(70, 120, 90, 255))
+    d.line([(350, 300), (440, 300)], fill=(255, 226, 150, 255), width=30)
+    d.polygon([(430, 240), (500, 300), (430, 360)], fill=(255, 226, 150, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarExport.png')
+
+icon_export()
