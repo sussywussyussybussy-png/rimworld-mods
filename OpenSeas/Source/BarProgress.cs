@@ -60,6 +60,9 @@ namespace OpenSeas
         public string bookLine;         // the best thing said today, and its stars and day, until the day is over
         public float bookStars;
         public int bookDay = -1;
+        public Pawn graduate;           // an apprentice who has been offered a bar of their own, until one is built
+        public float graduateRep;       // the reputation that bar will start with
+        public List<Pawn> graduated = new List<Pawn>();        // those who have been offered one already
         public List<string> shownFish = new List<string>();    // rare kinds of fish a crowd has already come to see in a show tank
         public List<Pawn> cardOf = new List<Pawn>();           // regulars with stamps on a loyalty card
         public List<int> cardStamps = new List<int>();         // and how many plates each has had
@@ -150,6 +153,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
+            Scribe_References.Look(ref graduate, "graduate");
+            Scribe_Values.Look(ref graduateRep, "graduateRep");
+            Scribe_Collections.Look(ref graduated, "graduated", LookMode.Reference);
             Scribe_Values.Look(ref bookLine, "bookLine");
             Scribe_Values.Look(ref bookStars, "bookStars");
             Scribe_Values.Look(ref bookDay, "bookDay", -1);
@@ -179,6 +185,8 @@ namespace OpenSeas
                 if (cardOf == null) cardOf = new List<Pawn>();
                 if (guestBook == null) guestBook = new List<string>();
                 if (shownFish == null) shownFish = new List<string>();
+                if (graduated == null) graduated = new List<Pawn>();
+                graduated.RemoveAll(delegate(Pawn g) { return g == null; });
                 if (cardStamps == null) cardStamps = new List<int>();
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);

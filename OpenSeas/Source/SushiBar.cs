@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// GRADUATION (Graduate from the plate that teaches the apprentice; BarWorld.graduate, graduateRep, graduated;
+// SpawnSetup). An apprentice who reaches Social GraduateAt at a bar whose own reputation is 20 or more is offered a
+// bar of their own, once in their life: a letter says so. The next sushi bar (of either length) finished on any
+// map while the offer stands opens with them as its host and half the reputation their teacher's bar had on the
+// day of the offer, and they stop being anybody's apprentice. If they die or leave first the offer goes with them.
+//
 // THE LATE SHIFT (lateShift on the menu; LateShiftNow, LateShift in BarTick, lateOn). A bar with an apprentice may
 // stay open from 22h (or from its closing hour, if that is later) until 2h. When the late shift begins, the
 // apprentice and the host change places if the apprentice is up and able, and change back when it is over and the
@@ -562,7 +568,49 @@ namespace OpenSeas
                 int now = Find.TickManager.TicksGame;
                 nextDiners = now + Day + Rand.Range(0, Day);
                 nextRequest = now + 3 * Day;
+                try { OpenForGraduate(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a graduate's own bar: " + e, 81223439); }
             }
+        }
+
+        // ---- graduation
+        public const int GraduateAt = 10;
+
+        void Graduate()
+        {
+            if (apprentice == null || covering || lateOn || reputation < 20f || apprentice.skills == null) return;
+            if (apprentice.skills.GetSkill(SkillDefOf.Social).Level < GraduateAt) return;
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            if (w.graduated == null) w.graduated = new List<Pawn>();
+            if (w.graduate != null && (w.graduate.Dead || w.graduate.Destroyed || w.graduate.Faction != Faction.OfPlayer)) w.graduate = null;
+            if (w.graduate != null || w.graduated.Contains(apprentice)) return;
+            w.graduated.Add(apprentice);
+            w.graduate = apprentice;
+            w.graduateRep = Mathf.Round(reputation * 0.5f);
+            Find.LetterStack.ReceiveLetter("An apprentice is ready",
+                apprentice.LabelShort + " has learned what " + Label + " has to teach (Social " + GraduateAt + "), and " + (host == null ? "the host" : host.LabelShort) + " says they are ready for a bar of their own.\n\nBuild another sushi bar, of either length. When it is finished it opens with " + apprentice.LabelShort + " as its host and a reputation of " + w.graduateRep.ToString("0") + ", half of this one's, and " + Label + " will want a new apprentice. There is no hurry: the offer stands until a bar is built.",
+                LetterDefOf.PositiveEvent, new LookTargets(apprentice));
+        }
+
+        // This bar has just been finished: if a graduate is waiting for one, it is theirs.
+        void OpenForGraduate(Map map)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.graduate == null || host != null) return;
+            Pawn g = w.graduate;
+            if (g.Dead || g.Destroyed || g.Faction != Faction.OfPlayer) { w.graduate = null; return; }
+            if (!g.Spawned || g.Map != map) return;
+            foreach (Building_SushiBar other in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (other == null || other == this) continue;
+                if (other.apprentice == g) { other.apprentice = null; other.covering = false; other.lateOn = false; }
+                if (other.host == g) other.host = null;
+            }
+            host = g;
+            reputation = Mathf.Clamp(w.graduateRep, 0f, 100f);
+            w.graduate = null;
+            Find.LetterStack.ReceiveLetter(g.LabelShort + "'s own bar", g.LabelShort + " has a bar of their own. It opens with a reputation of " + reputation.ToString("0") + ", because people know who taught them. Give it a name and a stock of its own.", LetterDefOf.PositiveEvent, new LookTargets(this));
         }
 
         // ---- where things are
@@ -2185,6 +2233,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
             if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
+            try { Graduate(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an apprentice graduating: " + e, 81223440); }
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + (onTab ? silver + " on the tab" + (settled > 0 ? ", " + settled + " settled" : "") : silver + " silver"), new Color(1f, 0.9f, 0.45f), 3.5f);
             if (request)
             {
