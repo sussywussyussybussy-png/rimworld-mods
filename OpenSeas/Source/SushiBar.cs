@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FESTIVAL NIGHT (Festival in BarTick, FestivalNow; holdFestival on the menu). Twice a year, on the 23rd day of the
+// year and the 53rd (midsummer and midwinter by the calendar), a bar that is open with a host and has reputation
+// 20 holds a festival evening from 16h (or its opening hour) to closing. A letter says so in the morning. That
+// evening a party of visitors is sent for at the start and again whenever nobody is visiting, seats fill twice as
+// fast, and a lantern counts for a whole star, not half. If four or more plates are served and the evening's
+// reviews average four and a half stars, fireworks go up over the bar at closing and its name rises by four.
+//
 // THE HEALTH INSPECTOR (Inspection in BarTick, Faults; nextInspection, cleanBills). A bar with a name (reputation 30)
 // is inspected every fifteen days or so, with a day's warning by letter. Nobody walks in: the inspector's findings
 // arrive as a letter. What is counted, within the stock ring: filth on the floor (the first three pieces are
@@ -217,6 +224,9 @@ namespace OpenSeas
     {
         public const float StockRadius = 6.9f;
         public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
+        public bool holdFestival = true;
+        public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
+        public float festivalStars;
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
         public bool lastSet;                    // the plate Serve last handed over was the set (not saved)
         public int setsSold;
@@ -349,6 +359,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref openHour, "openHour", 10);
             Scribe_Defs.Look(ref setA, "setA");
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
+            Scribe_Values.Look(ref holdFestival, "holdFestival", true);
+            Scribe_Values.Look(ref festivalDay, "festivalDay", -1);
+            Scribe_Values.Look(ref festivalPlates, "festivalPlates");
+            Scribe_Values.Look(ref festivalStage, "festivalStage");
+            Scribe_Values.Look(ref fireworks, "fireworks");
+            Scribe_Values.Look(ref festivalStars, "festivalStars");
             Scribe_Values.Look(ref houseToday, "houseToday");
             Scribe_Values.Look(ref dayFishToday, "dayFishToday");
             Scribe_Values.Look(ref soldOutDay, "soldOutDay", -1);
@@ -608,6 +624,8 @@ namespace OpenSeas
             Requests(now);
             Murmur();
             LastOrders();
+            try { Festival(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { Inspection(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
@@ -649,6 +667,7 @@ namespace OpenSeas
             float chance = BanquetOn || BookedNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
             chance *= SignDraw;
+            if (FestivalNow) chance *= 2f;
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
             bool full = true;
@@ -957,6 +976,59 @@ namespace OpenSeas
             if (seated < 2) return;
             nextMurmur = real + 5.5f;
             Sound("OS_Bar_Murmur");
+        }
+
+        // ---- festival night
+        public static bool FestivalDate(int dayOfYear) { return dayOfYear == 22 || dayOfYear == 52; }
+        int FestivalHour { get { return Mathf.Max(openHour, Mathf.Min(16, closeHour - 4)); } }
+        public bool FestivalNow { get { return festivalStage == 2; } }
+
+        void Festival(int now)
+        {
+            if (fireworks > 0 && Spawned)
+            {
+                fireworks--;
+                try
+                {
+                    Vector3 at = DrawPos + new Vector3(Rand.Range(-4f, 4f), 0f, Rand.Range(1f, 6f));
+                    if (at.ToIntVec3().InBounds(Map))
+                    {
+                        FleckMaker.ThrowLightningGlow(at, Map, Rand.Range(2.5f, 4.5f));
+                        for (int i = 0; i < 6; i++) FleckMaker.ThrowMicroSparks(at + new Vector3(Rand.Range(-1.2f, 1.2f), 0f, Rand.Range(-1.2f, 1.2f)), Map);
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the fireworks: " + e, 81223418); }
+            }
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (festivalStage == 0)
+            {
+                if (festivalDay == day || !FestivalDate(day) || h < openHour - 2 || h >= FestivalHour) return;
+                festivalDay = day;
+                if (!holdFestival || !open || host == null || reputation < 20f || banquetStage >= 2) return;
+                festivalStage = 1; festivalPlates = 0; festivalStars = 0f;
+                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + (day < 30 ? "midsummer" : "midwinter") + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                return;
+            }
+            bool over = day != festivalDay || h >= closeHour;
+            if (festivalStage == 1 && !over && h >= FestivalHour) { festivalStage = 2; nextFestivalCall = 0; Sound("OS_Bar_Gong"); }
+            if (festivalStage == 2 && !over && now >= nextFestivalCall && BarMap.Of(Map).GuestCount() == 0)
+            {
+                nextFestivalCall = now + 5000;
+                Invite();
+            }
+            if (!over) return;
+            bool held = festivalStage == 2;
+            festivalStage = 0;
+            if (!held) return;
+            float avg = festivalPlates > 0 ? festivalStars / festivalPlates : 0f;
+            if (festivalPlates >= 4 && avg >= 4.5f)
+            {
+                fireworks = 10;
+                reputation = Mathf.Min(100f, reputation + 4f);
+                Sound("OS_Bar_Gong");
+                Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. Somebody has brought fireworks, and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---- the health inspector
@@ -1499,7 +1571,7 @@ namespace OpenSeas
             if (known) waited /= 2;
             if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
             else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
-            if (BarProgress.LanternNear(this)) stars += 0.5f;
+            if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
             if (TraitDegree(host, "Kind") != 0 && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with a kind word from the host"; }
@@ -1638,6 +1710,7 @@ namespace OpenSeas
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
             if (feast) { banquetStars += stars; banquetPlates++; }
+            if (FestivalNow) { festivalStars += stars; festivalPlates++; }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
@@ -1882,6 +1955,8 @@ namespace OpenSeas
                 Faults(out dirt, out off);
                 sb.AppendLine("Inspector in " + (Mathf.Max(0, nextInspection - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days. Now: " + dirt + " filth (3 forgiven), " + off + " spoiling." + (cleanNow ? " Clean bill held." : ""));
             }
+            if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
+            else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT: " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
@@ -2234,7 +2309,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 540f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 570f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -2258,6 +2333,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
