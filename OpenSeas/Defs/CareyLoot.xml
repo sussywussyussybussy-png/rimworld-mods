@@ -8,7 +8,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CareyRemains</defName>
     <label>Mother Carey's body</label>
-    <description>Mother Carey, where she came down: a gull the size of a ship, folded up on the ground with her head turned over. Someone can take her apart: her flight feathers, her down, her talons, the stones from her gizzard, her wishbone, her meat and her skin. Left alone, the sea birds will have her in a fortnight.</description>
+    <description>Mother Carey, where she came down: a gull the size of a ship, folded up on the ground with her head turned over. Someone can take her apart: her flight feathers, her down, her talons, the stones from her gizzard, her wishbone, her meat and her skin. The best of her flesh comes away as sashimi. She will not rot, and the sea will not move her.</description>
     <thingClass>OpenSeas.CareyRemains</thingClass>
     <graphicData>
       <texPath>OpenSeas/Leviathan/Blank</texPath>

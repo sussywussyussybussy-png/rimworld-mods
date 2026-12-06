@@ -123,6 +123,14 @@ namespace OpenSeas
             k.clawB.color = c; k.clawS.color = c; k.finB.color = c; k.finS.color = c; k.stalk.color = c;
         }
 
+        // The skin of his back, for his carcass (Carcass.cs).
+        public static Texture2D CarcassTex(int skin)
+        {
+            if (!Ensure()) return null;
+            Kit k = lit[Mathf.Clamp(skin, 0, lit.Length - 1)];
+            return k == null || k.shell == null ? null : k.shell.mainTexture as Texture2D;
+        }
+
         // False while the paint is still drying (the first seconds after the game starts).
         static bool Ensure()
         {

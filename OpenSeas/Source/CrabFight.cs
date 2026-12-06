@@ -852,11 +852,17 @@ namespace OpenSeas
             CrabWorld w = CrabWorld.Get;
             IntVec3 at = DropCell;
             Thing first = null;
+            // his carcass, where he folded up: what is left of him stays in it until it is carved or broken open
+            // (facing is degrees clockwise from north; a carcass's heading is radians from east, the other way round)
+            LeviathanCarcass body = Carcass.Open(map, at, "Crab", (90f - facing) * Mathf.Deg2Rad, false);
+            if (body != null) { body.variant = skin; at = body.Position; }
             try { first = CrabLoot.GiveFinal(map, at, facing, w, skin != CrabPaint.Soft); }
             catch (Exception e) { Log.Error("[Open Seas] crab loot: " + e); }
+            string note = Carcass.Note;
+            Carcass.Close();
             Find.LetterStack.ReceiveLetter("The Beachcomber is dead",
                 "The Beachcomber folds his legs under him, one pair at a time, lays his claws down in front of his face, and is still. The crablings in the shallows go quiet, and then they are gone.\n\n" +
-                "What is left: his great cutting claw, the stone of balance from behind his eyes, his meat and his shell. There will be no more trades, and no more dancing on your beach - unless his castanets can still call something up out of the water.",
+                "What is left: his great cutting claw, the stone of balance from behind his eyes, his meat and his shell. There will be no more trades, and no more dancing on your beach - unless his castanets can still call something up out of the water." + note,
                 LetterDefOf.NeutralEvent, first != null ? new LookTargets(first) : new LookTargets(at, map));
         }
 

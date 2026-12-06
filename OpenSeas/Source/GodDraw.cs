@@ -191,6 +191,16 @@ namespace OpenSeas
         }
 
         // ------------------------------------------------------------------ the frame
+        // His shell, for what he leaves (Carcass.cs).
+        public static Texture2D CarcassTex()
+        {
+            if (state == 0) Prepare();
+            if (state == 2) Build();
+            if (state != 3 || mShell == null || mShell.Length == 0) return null;
+            Material m = mShell[mShell.Length - 1];
+            return m == null ? null : m.mainTexture as Texture2D;
+        }
+
         public static void Draw(GodSea g)
         {
             if (state == 0) Prepare();

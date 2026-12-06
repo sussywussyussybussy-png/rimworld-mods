@@ -4,16 +4,9 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: finish Part 2 (round 2b), then Part 3.** Part 2 round 2a is done (see below). Still to do for Part 2:
-- **Beachcomber** (`CrabFight.cs DropRemains`, `CrabLoot.cs GiveFinal/Drop`): add a `Crab` spec to `Carcass.specs`,
-  an `OS_Carcass_Crab` def and `OS_Sashimi_Crab` (art `Textures/OpenSeas/Sashimi/Crab.png` exists), a
-  `CarcassTex` accessor in `CrabDrawer.cs` (its rig is many parts: pick the shell or body texture, or add a
-  kind-specific draw in `Carcass.Draw`), and route `CrabLoot.Drop` through `Carcass.Place`. The hoard things
-  stuck to its shell are real things: leave those scattered as now.
-- **God** (`God.cs Die`): same, `God` spec, `OS_Carcass_God`, `OS_Sashimi_God` (art exists), draw from `GodDraw.cs`.
-- **Mother Carey** already leaves `CareyRemains` (`CareyLoot.cs`): add `OS_Sashimi_Gull` (art exists) to
-  `CareyRemains.Spill`, and decide whether to drop the fifteen-day expiry (the brief says carcasses do not rot).
-- Then add the new defs for those to `Source/staged/files/Defs/Carcass.xml`.
+**Next: Part 3 (the cooking and sushi-bar update).** Nothing of Part 3 exists yet. Parts 4, 1 and 2 are done.
+Things Part 3 can build on: the seven sashimi defs `OS_Sashimi_*` in `Source/staged/files/Defs/Carcass.xml`
+(category MeatRaw, RawTasty), which are meant to be the legendary ingredient tier.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -62,11 +55,21 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
     deconstruct and destroying it give the same; a tsunami and item drift leave it alone; save and load with a
     carcass on the map; sashimi can be eaten, cooked as meat, and rots.
 
+- **Part 2 round 2b, the Beachcomber, God and Mother Carey.**
+  - `Carcass.cs`: quad-type specs for `Crab` (his back's skin, by `variant`) and `God` (his shell at 0.4 scale).
+  - `CrabFight.cs`/`CrabLoot.cs`: the Beachcomber's remains go into `OS_Carcass_Crab`; if he died in his shell the
+    separate cast-shell building is not left (its 60 chitin is in the carcass), the hoard is still scattered.
+  - `GodItems.cs DropLoot`: God leaves `OS_Carcass_God` (labelled "God's shell") with his loot in it. The old
+    letter said there was no body; it now says the shell is left.
+  - `CareyLoot.cs`: Mother Carey's existing body no longer expires after fifteen days, and gives
+    `OS_Sashimi_Gull` when taken apart. `Defs/CareyLoot.xml` description updated (text only).
+  - To check locally: as round 2a for the Beachcomber (both in and out of his shell) and God (first and second
+    death); the crab carcass faces the way he faced; Mother Carey's body stays past fifteen days and gives sashimi.
+
 ## To do, in order
-1. Part 2 round 2b (above).
-2. Part 3: cooking and sushi-bar update.
+1. Part 3: cooking and sushi-bar update.
 3. Part 5: visual overhaul of the Driller and the King of Herrings.
-4. Part 6: backlog rounds, for ever.
+3. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 (Empty until Part 3 exists. Grow this every round, ranked, with a line on why each makes the loop more fun.)

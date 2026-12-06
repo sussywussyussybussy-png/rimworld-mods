@@ -119,6 +119,9 @@ namespace OpenSeas
         {
             var dropped = new List<Thing>();
             string list = "";
+            // what he leaves of himself: the shell, let go of nearly all its size, with what he had on him inside it
+            LeviathanCarcass body = Carcass.Open(map, at, "God", Rand.Range(0f, Mathf.PI * 2f), false);
+            if (body != null) at = body.Position;
             string[] defs = first ? new[] { Watch, Will, "Gold" } : new[] { "Gold" };
             foreach (string n in defs)
             {
@@ -127,17 +130,21 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(d);
                 if (n == "Gold") t.stackCount = Mathf.Min(d.stackLimit, first ? 500 : 150);
                 Thing placed;
-                if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed) && placed != null)
+                if (Carcass.Place(t, at, map, out placed) && placed != null)
                 {
-                    placed.SetForbidden(false, false);
-                    dropped.Add(placed);
-                    list += "\n  - " + placed.LabelNoCount;
+                    if (!(placed is LeviathanCarcass)) placed.SetForbidden(false, false);
+                    if (!dropped.Contains(placed)) dropped.Add(placed);
+                    list += "\n  - " + (placed is LeviathanCarcass ? d.label : placed.LabelNoCount);
                 }
             }
+            bool lies = Carcass.IsOpen;
+            Carcass.Close();
             Find.LetterStack.ReceiveLetter(first ? "God is dead" : "God is dead, again",
-                (first ? "He is gone, and the map is still here. Where he lay there is no body, only what he had on him:"
+                (first ? (lies ? "He is gone, and the map is still here. Where he lay there is his shell, and it has let go of nearly all its size: it is no bigger now than a hall. Inside it is what he had on him:"
+                                : "He is gone, and the map is still here. Where he lay there is no body, only what he had on him:")
                        : "It went the same way. He left less this time:")
-                + list + (first ? "\n\nThe watch still runs. The other thing is a document, signed and sealed, and it has your colony's name in it." : ""),
+                + list + (first ? "\n\nThe watch still runs. The other thing is a document, signed and sealed, and it has your colony's name in it." : "")
+                + (lies ? "\n\nThe shell will not rot and nothing will move it. Select it and carve it, or break it open, when you are ready. There is flesh in it. Whether anyone should eat it is your affair." : ""),
                 LetterDefOf.PositiveEvent, new LookTargets(dropped));
         }
 

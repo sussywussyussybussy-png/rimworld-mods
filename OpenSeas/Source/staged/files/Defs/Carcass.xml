@@ -209,4 +209,98 @@
       <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
     </statBases>
   </ThingDef>
+
+  <!-- ============================================================ the Beachcomber -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_Crab</defName>
+    <label>beachcomber carcass</label>
+    <description>The Beachcomber, where he folded his legs under him and lay his claws down. His shell is still on his back if he died in it, and what is left of him is inside.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything he had on him, and what flesh there is.</description>
+    <statBases>
+      <MaxHitPoints>5000</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve the beachcomber carcass</useLabel>
+        <useDuration>8000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Crab</defName>
+    <label>beachcomber sashimi</label>
+    <description>Meat from the Beachcomber's claws and legs: white, sweet and firm, with the orange of his shell along one edge. He ate well for a very long time.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Crab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+
+  <!-- ============================================================ the God -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_God</defName>
+    <label>God's shell</label>
+    <description>What God left of himself: the shell he wore, which has let go of nearly all its size and is no bigger now than a hall. What he had on him is inside it. So is some of him.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything he had on him, and what flesh there is.</description>
+    <statBases>
+      <MaxHitPoints>12000</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve what is left in God's shell</useLabel>
+        <useDuration>14000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_God</defName>
+    <label>god sashimi</label>
+    <description>Flesh from inside God's shell: gold-pale, faintly warm however long it is kept cold, and it does not taste the same twice. Nobody who has eaten it will say more than that.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/God</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+
+  <!-- ============================================================ Mother Carey (her body is OS_CareyRemains, Defs/CareyLoot.xml) -->
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Gull</defName>
+    <label>storm gull sashimi</label>
+    <description>Breast of Mother Carey, sliced thin: dark, rich and salt, closer to the sea than to any bird of the land. It is the only sashimi that ever flew.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Gull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
 </Defs>

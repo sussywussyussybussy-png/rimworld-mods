@@ -454,7 +454,6 @@ namespace OpenSeas
         public float heading;
         public bool mourning;
         public int born = -1;
-        const int Lasts = 900000;           // fifteen days
 
         public override void ExposeData()
         {
@@ -505,24 +504,18 @@ namespace OpenSeas
                 new LookTargets(at, map), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // (She used to be gone in a fortnight. A dead leviathan does not rot now, and neither does she: Carcass.cs.)
         public override void TickRare()
         {
             base.TickRare();
             if (born < 0) born = Find.TickManager.TicksGame;
-            if (Find.TickManager.TicksGame - born < Lasts) return;
-            Map map = Map;
-            IntVec3 at = Position;
-            Destroy(DestroyMode.Vanish);
-            CareyGear.Give(map, at, "OS_RocDown", 30);
-            Messages.Message("Nobody took what Mother Carey left. The sea birds have had the rest; there is only some of her down, caught in the grass.", new LookTargets(at, map), MessageTypeDefOf.NeutralEvent, false);
         }
 
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
             if (!s.NullOrEmpty()) s += "\n";
-            int left = Lasts - (Find.TickManager.TicksGame - born);
-            return s + "The sea birds will have it in " + Mathf.Max(0, left / 60000) + " days.";
+            return s + "She will not rot, and the sea will not move her. Take her apart for what she leaves, and her flesh.";
         }
 
         // Everything she leaves. all: the dev menu's "every piece".
@@ -541,6 +534,9 @@ namespace OpenSeas
                 if (gull.race.meatDef != null) CareyGear.Give(map, at, gull.race.meatDef, mourning ? 700 : 500);
                 if (gull.race.leatherDef != null) CareyGear.Give(map, at, gull.race.leatherDef, mourning ? 160 : 120);
             }
+            // the best of her flesh, cut for eating raw, as every leviathan's carcass gives (Carcass.cs)
+            ThingDef sashimi = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sashimi_Gull");
+            if (sashimi != null) Carcass.Give(map, at, sashimi, mourning ? 500 : 350);
         }
     }
 

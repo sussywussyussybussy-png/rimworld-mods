@@ -23,6 +23,7 @@ namespace OpenSeas
     {
         public float heading;               // radians: the way its head points
         public bool scarred;
+        public int variant;                 // the Beachcomber's skin (CrabPaint.Old / Fresh / Soft)
         public int seed;
         public List<string> lootDefs = new List<string>();
         public List<int> lootCounts = new List<int>();
@@ -36,6 +37,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scarred, "scarred");
             Scribe_Values.Look(ref seed, "seed");
+            Scribe_Values.Look(ref variant, "variant");
             Scribe_Collections.Look(ref lootDefs, "lootDefs", LookMode.Value);
             Scribe_Collections.Look(ref lootCounts, "lootCounts", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -168,6 +170,8 @@ namespace OpenSeas
             public string kind, def, sashimi;
             public int sashimiCount;
             public float front, end, total, width;      // the body texture covers front .. front + total along the spine; the carcass shows front .. end
+            public bool quad;                           // not a long body: one square of skin, across by along
+            public float across, along;
         }
 
         static readonly Spec[] specs =
@@ -175,8 +179,12 @@ namespace OpenSeas
             new Spec { kind = "Whale", def = "OS_Carcass_Whale", sashimi = "OS_Sashimi_Whale", sashimiCount = 300, front = LeviathanArt.Snout, end = LeviathanArt.BodyLength, total = LeviathanArt.Total, width = LeviathanArt.MeshWidth },
             new Spec { kind = "Feeder", def = "OS_Carcass_Feeder", sashimi = "OS_Sashimi_Feeder", sashimiCount = 400, front = FeederArt.BodyStart, end = FeederArt.BrightEnd, total = FeederArt.BrightEnd - FeederArt.BodyStart, width = 0f },
             new Spec { kind = "Driller", def = "OS_Carcass_Driller", sashimi = "OS_Sashimi_Driller", sashimiCount = 180, front = 0f, end = DrillerArt.Total, total = DrillerArt.Total, width = DrillerArt.MeshWidth },
-            new Spec { kind = "Envoy", def = "OS_Carcass_Envoy", sashimi = "OS_Sashimi_Envoy", sashimiCount = 150, front = EnvoyArt.Front, end = EnvoyArt.BodyLength + 0.4f, total = EnvoyArt.Total, width = EnvoyArt.MeshWidth }
+            new Spec { kind = "Envoy", def = "OS_Carcass_Envoy", sashimi = "OS_Sashimi_Envoy", sashimiCount = 150, front = EnvoyArt.Front, end = EnvoyArt.BodyLength + 0.4f, total = EnvoyArt.Total, width = EnvoyArt.MeshWidth },
+            new Spec { kind = "Crab", def = "OS_Carcass_Crab", sashimi = "OS_Sashimi_Crab", sashimiCount = 220, quad = true, across = CrabArt.MeshHalf * 2f, along = CrabArt.MeshLen },
+            // God's shell is seventy-two cells across while he lives. What he leaves has let go of most of that.
+            new Spec { kind = "God", def = "OS_Carcass_God", sashimi = "OS_Sashimi_God", sashimiCount = 600, quad = true, across = GodPaint.ShellRect[2] * GodScale, along = GodPaint.ShellRect[3] * GodScale }
         };
+        public const float GodScale = 0.4f;
 
         static LeviathanCarcass open;
         static Texture2D carveIcon;
@@ -365,9 +373,18 @@ namespace OpenSeas
                 extraAcross = DrillerArt.SawMesh; extraAlong = DrillerArt.SawTo - DrillerArt.SawFrom; extraS = (DrillerArt.SawFrom + DrillerArt.SawTo) * 0.5f;
             }
             else if (sp.kind == "Envoy") body = EnvoyDraw.CarcassTex();
-            Material mat = MatFor(sp.kind + (c.scarred ? "S" : ""), body);
+            else if (sp.kind == "Crab") body = CrabDrawer.CarcassTex(c.variant);
+            else if (sp.kind == "God") body = GodDraw.CarcassTex();
+            Material mat = MatFor(sp.kind + (c.scarred ? "S" : "") + (sp.kind == "Crab" ? c.variant.ToString() : ""), body);
             if (mat == null) return;
             float y = AltitudeLayer.Building.AltitudeFor() + 0.02f;
+            if (sp.quad)
+            {
+                Vector3 centre = c.TrueCenter();
+                Vector3 dir = new Vector3(Mathf.Cos(c.heading), 0f, Mathf.Sin(c.heading));
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(centre.x, y, centre.z), Quaternion.LookRotation(dir), new Vector3(sp.across, 1f, sp.along)), mat, 0);
+                return;
+            }
             Mesh mesh;
             if (!meshes.TryGetValue(c.thingIDNumber, out mesh) || mesh == null)
             {

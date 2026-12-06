@@ -65,17 +65,17 @@ namespace OpenSeas
                 t.stackCount = Mathf.Min(count, Mathf.Max(1, d.stackLimit));
                 count -= t.stackCount;
                 Thing placed;
-                if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed)) last = placed ?? t;
+                if (Carcass.Place(t, at, map, out placed)) last = placed ?? t;
             }
             return last;
         }
 
         // His shell, left where he stood, and everything that was stuck to it scattered round it.
-        public static Thing DropShell(Map map, IntVec3 at, float facing, CrabWorld w)
+        public static Thing DropShell(Map map, IntVec3 at, float facing, CrabWorld w, bool leaveShell = true)
         {
             Thing shell = null;
             ThingDef md = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CrabMolt");
-            if (md != null && at.InBounds(map))
+            if (leaveShell && md != null && at.InBounds(map))
             {
                 try { shell = GenSpawn.Spawn(ThingMaker.MakeThing(md), at, map, Rot4.FromAngleFlat(facing), WipeMode.Vanish); }
                 catch (Exception e) { Log.Warning("[Open Seas] the cast shell could not be put down: " + e.Message); shell = null; }
@@ -109,7 +109,10 @@ namespace OpenSeas
         // Dead. Returns the thing to point the letter at.
         public static Thing GiveFinal(Map map, IntVec3 at, float facing, CrabWorld w, bool shellOn)
         {
-            if (shellOn) DropShell(map, at, facing, w);
+            // dead in his shell with a carcass to lie in: the shell stays on him (its chitin is in the carcass), and only
+            // what was stuck to it is scattered
+            if (shellOn && Carcass.IsOpen) { DropShell(map, at, facing, w, false); Drop(map, at, "OS_CrabChitin", 60); }
+            else if (shellOn) DropShell(map, at, facing, w);
             Thing first = Drop(map, at, "OS_CrabPincer", 1);
             Drop(map, at, "OS_CrabStatolith", 1);
             Drop(map, at, "OS_CrabPearl", 1);
