@@ -4,9 +4,13 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 3 (the cooking and sushi-bar update).** Nothing of Part 3 exists yet. Parts 4, 1 and 2 are done.
-Things Part 3 can build on: the seven sashimi defs `OS_Sashimi_*` in `Source/staged/files/Defs/Carcass.xml`
-(category MeatRaw, RawTasty), which are meant to be the legendary ingredient tier.
+**Next: Part 3 round 3b, the sushi bar.** Round 3a (ingredients, dishes, quality, recipes, counter) is done.
+Round 3b is the bar itself (brief, Part 3 item 4): a placeable sushi-bar building; while it is open with a
+colonist assigned, visitors (guests, traders, caravans, and a new small "diner" visitor event) come, order from
+the dishes in stock, eat, pay silver, tip by quality, and leave a review score that builds a reputation; higher
+reputation brings more and richer diners and special requests with a large reward. Then round 3c: progression
+(unlock recipes by serving, research or leviathan kills; a small bar-upgrade tree; a fish tank that keeps fish
+fresh) and selling. Useful hooks from 3a: `Dishes.IsDish(def)`, `CompDish.Quality`, `Dishes.PriceFactor`.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -66,9 +70,25 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
   - To check locally: as round 2a for the Beachcomber (both in and out of his shell) and God (first and second
     death); the crab carcass faces the way he faced; Mother Carey's body stays past fifteen days and gives sashimi.
 
+- **Part 3 round 3a, ingredients, dishes and quality** (new `Source/Cooking.cs`, `Main.cs` registers the patch).
+  - `FishTiers`: every fish from any mod (Fish_*, anything a biome lists as a catch, anything in a fish category)
+    plus the sashimi, ranked common/fine/rare/legendary by price; freshness from rot progress.
+  - Twelve dishes with `CompQuality` and `CompDish`: nigiri, sashimi platter, grilled fish, fish stew, tempura,
+    and seven signature leviathan dishes. Recipes take any fish (added to the recipe filters at startup).
+  - Quality: cook's skill, then moved by tier and freshness and capped by tier (postfix on
+    `GenRecipe.MakeRecipeProducts`). Quality sets a mood thought (`OS_AteDish`, `OS_AteSignatureDish`),
+    nutrition and price (`StatPart_DishQuality` added to MarketValue and Nutrition at startup).
+  - New workbench `OS_SushiCounter`. Defs in `Source/staged/files/Defs/Cooking.xml`; art in
+    `Textures/OpenSeas/Cooking` from `Source/AudioGen/cloud/CookingArt.py`.
+  - To check locally: the log line "[Open Seas] cooking: N kinds of fish ..." lists sensible counts; the counter
+    can be built and its bills list all twelve recipes; stoves list grilled fish, stew and tempura; any fish is
+    accepted; a dish gets a quality and it changes with fish tier and freshness; eating gives the thought;
+    price and nutrition change with quality (check the stat explanation); dishes of different quality do not
+    stack together; the vanilla quality price factor on top of mine is not absurd (I could not check the IL).
+
 ## To do, in order
-1. Part 3: cooking and sushi-bar update.
-3. Part 5: visual overhaul of the Driller and the King of Herrings.
+1. Part 3 rounds 3b and 3c (above).
+2. Part 5: visual overhaul of the Driller and the King of Herrings.
 3. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)

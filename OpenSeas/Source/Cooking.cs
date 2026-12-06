@@ -1,0 +1,318 @@
+// The cooking update: fish go in, dishes come out, and how good the dish is depends on who cooked it and what from.
+//
+// INGREDIENTS. Every fish there is counts: the game's own (Fish_*), any other mod's (whatever a biome lists as a
+// catch, or sits in a "fish" category), and the seven leviathan sashimi (Carcass.cs). Each has a TIER: common, fine,
+// rare or legendary. Sashimi is legendary. The rest are ranked by what they sell for (the dearest fifth are rare, the
+// next three tenths fine), and anything a biome lists only among its uncommon catches is at least fine.
+// FRESHNESS is how far the fish is from starting to rot (frozen fish do not age).
+//
+// DISHES (Defs\Cooking.xml) are made at the sushi counter, and the plainer ones at any stove. Their recipes are
+// written with only the sashimi as ingredients; at startup every other fish is added to them here (Dishes.Init), so
+// any fish from any mod works. A dish has a quality, like a weapon. The game gives it one from the cook's skill; then
+// (a postfix on GenRecipe.MakeRecipeProducts) it is moved by the tier and freshness of the fish that went in, and
+// capped by the tier: nothing made of common fish is better than excellent.
+//
+// WHAT QUALITY DOES. Eating a dish gives a mood thought by its quality, from "awful dish" to "legendary dish"
+// (CompDish.PostIngested). Quality multiplies the dish's nutrition a little and its price a lot, steeply at the top
+// (StatPart_DishQuality, added to the two stats at startup, on top of whatever the game already does for quality).
+// C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class FishTiers
+    {
+        public const int Common = 0, Fine = 1, Rare = 2, Legendary = 3;
+        static Dictionary<ThingDef, int> tiers;
+        static List<ThingDef> all;
+
+        public static string Label(int tier) { return tier <= Common ? "common" : tier == Fine ? "fine" : tier == Rare ? "rare" : "legendary"; }
+
+        // The best quality a dish made of this tier can be.
+        public static QualityCategory Cap(int tier)
+        {
+            return tier <= Common ? QualityCategory.Excellent : tier == Fine ? QualityCategory.Masterwork : QualityCategory.Legendary;
+        }
+
+        public static bool IsSashimi(ThingDef d) { return d != null && d.defName != null && d.defName.StartsWith("OS_Sashimi_"); }
+
+        public static List<ThingDef> AllFish { get { Ensure(); return all; } }
+
+        // -1 if it is not a fish at all.
+        public static int Of(ThingDef d)
+        {
+            if (d == null) return -1;
+            Ensure();
+            int t;
+            return tiers.TryGetValue(d, out t) ? t : -1;
+        }
+
+        public static float Freshness(Thing t)
+        {
+            if (t == null) return 1f;
+            try
+            {
+                CompRottable rot = t.TryGetComp<CompRottable>();
+                if (rot == null || rot.PropsRot == null || rot.PropsRot.TicksToRotStart <= 0) return 1f;
+                return Mathf.Clamp01(1f - rot.RotProgress / rot.PropsRot.TicksToRotStart);
+            }
+            catch (Exception) { return 1f; }
+        }
+
+        static bool LooksLikeFish(ThingDef d)
+        {
+            if (d == null || d.category != ThingCategory.Item || d.ingestible == null || d.IsCorpse) return false;
+            if (IsSashimi(d)) return true;
+            if (d.defName.StartsWith("Fish_")) return true;
+            if (d.thingCategories != null)
+                for (int i = 0; i < d.thingCategories.Count; i++)
+                {
+                    ThingCategoryDef c = d.thingCategories[i];
+                    if (c != null && c.defName != null && c.defName.IndexOf("Fish", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                }
+            return false;
+        }
+
+        static void Ensure()
+        {
+            if (tiers != null) return;
+            tiers = new Dictionary<ThingDef, int>();
+            all = new List<ThingDef>();
+            var uncommon = new HashSet<ThingDef>();
+            var listed = new HashSet<ThingDef>();
+            try
+            {
+                // whatever any biome lists as a catch: every list of FishChance its fish types have
+                foreach (BiomeDef b in DefDatabase<BiomeDef>.AllDefsListForReading)
+                {
+                    if (b == null || b.fishTypes == null) continue;
+                    foreach (FieldInfo f in b.fishTypes.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+                    {
+                        var list = f.GetValue(b.fishTypes) as List<FishChance>;
+                        if (list == null) continue;
+                        bool un = f.Name.IndexOf("Uncommon", StringComparison.OrdinalIgnoreCase) >= 0;
+                        foreach (FishChance fc in list)
+                        {
+                            if (fc == null || fc.fishDef == null) continue;
+                            listed.Add(fc.fishDef);
+                            if (un) uncommon.Add(fc.fishDef);
+                        }
+                    }
+                }
+            }
+            catch (Exception e) { Log.Warning("[Open Seas] reading the biomes' fish: " + e.Message); }
+            var plain = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (d == null || d.ingestible == null) continue;
+                if (!LooksLikeFish(d) && !listed.Contains(d)) continue;
+                all.Add(d);
+                if (IsSashimi(d)) tiers[d] = Legendary; else plain.Add(d);
+            }
+            plain.Sort(delegate(ThingDef a, ThingDef b) { return a.BaseMarketValue.CompareTo(b.BaseMarketValue); });
+            for (int i = 0; i < plain.Count; i++)
+            {
+                float rank = plain.Count <= 1 ? 0f : i / (float)(plain.Count - 1);
+                int t = rank >= 0.8f ? Rare : rank >= 0.5f ? Fine : Common;
+                if (t == Common && uncommon.Contains(plain[i])) t = Fine;
+                tiers[plain[i]] = t;
+            }
+        }
+    }
+
+    // On every dish: the thought for eating it, and a line saying what its quality does.
+    public class CompProperties_Dish : CompProperties
+    {
+        public bool signature;          // a leviathan dish: its thought is stronger
+        public CompProperties_Dish() { compClass = typeof(CompDish); }
+    }
+
+    public class CompDish : ThingComp
+    {
+        public CompProperties_Dish Props { get { return (CompProperties_Dish)props; } }
+
+        public QualityCategory Quality
+        {
+            get
+            {
+                CompQuality q = parent.TryGetComp<CompQuality>();
+                return q == null ? QualityCategory.Normal : q.Quality;
+            }
+        }
+
+        public override void PostIngested(Pawn ingester)
+        {
+            base.PostIngested(ingester);
+            try { Dishes.Ate(ingester, parent, Quality, Props.signature); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] eating a dish: " + e, 81223360); }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            QualityCategory q = Quality;
+            return "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
+        }
+    }
+
+    // Quality on a dish: a little more to eat, a great deal more to sell.
+    public class StatPart_DishQuality : StatPart
+    {
+        public bool price;
+
+        float Factor(StatRequest req)
+        {
+            if (!req.HasThing || req.Thing == null) return 1f;
+            CompDish d = req.Thing.TryGetComp<CompDish>();
+            if (d == null) return 1f;
+            return price ? Dishes.PriceFactor(d.Quality) : Dishes.NutritionFactor(d.Quality);
+        }
+
+        public override void TransformValue(StatRequest req, ref float val) { val *= Factor(req); }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            float f = Factor(req);
+            if (f == 1f) return null;
+            return "Dish quality: x" + f.ToString("0.##");
+        }
+    }
+
+    // The patch is kept apart from Dishes: that class sets itself up when the game has loaded its defs, and must not
+    // be woken before then (the mod's constructor, which calls this, runs much earlier).
+    public static class Cooking
+    {
+        static bool patched;
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            if (patched) return;
+            patched = true;
+            try
+            {
+                MethodInfo make = AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts");
+                if (make != null) { h.Patch(make, null, new HarmonyMethod(typeof(Cooking), "MakeProducts_Post")); notes.Add("cooking: fish tiers and freshness set a dish's quality"); }
+                else notes.Add("cooking: GenRecipe.MakeRecipeProducts was not found, so a dish's quality comes from the cook alone");
+            }
+            catch (Exception e) { Log.Error("[Open Seas] the cooking setup: " + e); notes.Add("cooking: FAILED"); }
+        }
+
+        // After the game has made a recipe's products (and given each a quality from the cook's skill): a dish's
+        // quality is moved by what went into it. The products come as a sequence that has not been walked yet, so it
+        // is walked here and handed on.
+        static IEnumerable<Thing> MakeProducts_Post(IEnumerable<Thing> __result, List<Thing> ingredients)
+        {
+            if (__result == null) yield break;
+            foreach (Thing t in __result)
+            {
+                if (t != null)
+                {
+                    try { Dishes.Judge(t, ingredients); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
+                }
+                yield return t;
+            }
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class Dishes
+    {
+        static readonly float[] nutrition = { 0.8f, 0.9f, 1f, 1.08f, 1.16f, 1.26f, 1.4f };
+        static readonly float[] price = { 0.6f, 0.8f, 1f, 1.25f, 1.6f, 2.2f, 3.5f };
+        static readonly int[] mood = { -8, -3, 3, 6, 9, 13, 18 };
+        static Dishes()
+        {
+            try { Init(); }
+            catch (Exception e) { Log.Error("[Open Seas] setting up the dishes: " + e); }
+        }
+
+        public static float NutritionFactor(QualityCategory q) { return nutrition[Mathf.Clamp((int)q, 0, 6)]; }
+        public static float PriceFactor(QualityCategory q) { return price[Mathf.Clamp((int)q, 0, 6)]; }
+        public static int Mood(QualityCategory q, bool signature) { int m = mood[Mathf.Clamp((int)q, 0, 6)]; return signature && m > 0 ? Mathf.RoundToInt(m * 1.5f) : m; }
+        public static string MoodText(QualityCategory q, bool signature) { int m = Mood(q, signature); return (m > 0 ? "+" : "") + m; }
+
+        public static bool IsDish(ThingDef d) { return d != null && d.HasComp(typeof(CompDish)); }
+
+        // Every fish there is goes into the recipes that take fish, and the two stats learn about dishes.
+        static void Init()
+        {
+            List<ThingDef> fish = FishTiers.AllFish;
+            int recipes = 0;
+            foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
+            {
+                if (r == null || r.defName == null || !r.defName.StartsWith("OS_Dish_") || r.defName.StartsWith("OS_Dish_Signature")) continue;
+                recipes++;
+                // the first ingredient is the fish
+                if (r.ingredients != null && r.ingredients.Count > 0 && r.ingredients[0].filter != null)
+                    for (int i = 0; i < fish.Count; i++) r.ingredients[0].filter.SetAllow(fish[i], true);
+                for (int i = 0; i < fish.Count; i++)
+                {
+                    if (r.fixedIngredientFilter != null) r.fixedIngredientFilter.SetAllow(fish[i], true);
+                    if (r.defaultIngredientFilter != null) r.defaultIngredientFilter.SetAllow(fish[i], true);
+                }
+            }
+            AddPart(StatDefOf.MarketValue, true);
+            AddPart(StatDefOf.Nutrition, false);
+            int[] n = new int[4];
+            for (int i = 0; i < fish.Count; i++) { int t = FishTiers.Of(fish[i]); if (t >= 0 && t < 4) n[t]++; }
+            Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) in " + recipes + " recipes.");
+        }
+
+        static void AddPart(StatDef stat, bool isPrice)
+        {
+            if (stat == null) return;
+            if (stat.parts == null) stat.parts = new List<StatPart>();
+            for (int i = 0; i < stat.parts.Count; i++) if (stat.parts[i] is StatPart_DishQuality) return;
+            var p = new StatPart_DishQuality();
+            p.price = isPrice;
+            p.parentStat = stat;
+            stat.parts.Add(p);
+        }
+
+        // The cook's own result, moved by the fish: a tier better than fine lifts it, fish going off drags it down, and
+        // the tier caps it.
+        public static void Judge(Thing dish, List<Thing> ingredients)
+        {
+            if (dish == null || !IsDish(dish.def) || ingredients == null) return;
+            CompQuality cq = dish.TryGetComp<CompQuality>();
+            if (cq == null) return;
+            float tierSum = 0f, freshSum = 0f, weight = 0f;
+            int best = -1;
+            for (int i = 0; i < ingredients.Count; i++)
+            {
+                Thing ing = ingredients[i];
+                if (ing == null) continue;
+                int t = FishTiers.Of(ing.def);
+                if (t < 0) continue;
+                float w = Mathf.Max(1, ing.stackCount);
+                tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
+                if (t > best) best = t;
+            }
+            if (weight <= 0f) return;
+            int tier = Mathf.RoundToInt(tierSum / weight);
+            float fresh = freshSum / weight;
+            int q = (int)cq.Quality;
+            if (tier >= FishTiers.Legendary) q += 2; else if (tier == FishTiers.Rare) q += 1;
+            if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
+            q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
+            if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);
+        }
+
+        // ---- eating one
+        public static void Ate(Pawn p, Thing dish, QualityCategory q, bool signature)
+        {
+            if (p == null || p.needs == null || p.needs.mood == null || p.needs.mood.thoughts == null) return;
+            ThoughtDef def = DefDatabase<ThoughtDef>.GetNamedSilentFail(signature ? "OS_AteSignatureDish" : "OS_AteDish");
+            if (def == null || def.stages == null) return;
+            int stage = Mathf.Clamp((int)q, 0, def.stages.Count - 1);
+            Thought_Memory m = ThoughtMaker.MakeThought(def, stage);
+            if (m != null) p.needs.mood.thoughts.memories.TryGainMemory(m, null);
+        }
+    }
+}

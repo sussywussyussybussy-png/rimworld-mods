@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cooking update (Source/Cooking.cs). Dishes have a quality, set by the cook's skill and by the tier and
+       freshness of the fish; quality sets the mood for eating them, their nutrition and their price.
+       The recipes here list only the leviathan sashimi as fish: every other fish in the game, from any mod, is
+       added to them when the game starts (OpenSeas.Dishes). These defs need the new OpenSeas.dll. -->
+
+  <!-- ============================================================ the sushi counter -->
+  <ThingDef ParentName="BenchBase">
+    <defName>OS_SushiCounter</defName>
+    <label>sushi counter</label>
+    <description>A long counter of pale wood with a case of ice at one end, a board, and a knife that is used for nothing else. Fish of any kind is cut and dressed here into nigiri, sashimi platters and tempura, and it is the only place a leviathan's flesh can be made into the dish it deserves. How good a dish is depends on the cook, on how fine the fish is, and on how fresh.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SushiCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,1.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <WoodLog>90</WoodLog>
+      <Steel>40</Steel>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+      <Cleanliness>-3</Cleanliness>
+    </statBases>
+    <size>(3,1)</size>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- ============================================================ the dishes -->
+  <ThingDef Name="OS_DishBase" ParentName="MealBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>3</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Nigiri</defName>
+    <label>nigiri</label>
+    <description>Slices of raw fish pressed onto small blocks of rice, two bites each. The plainest thing a sushi counter makes and the hardest to hide a mistake in.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Nigiri</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_SashimiPlatter</defName>
+    <label>sashimi platter</label>
+    <description>Raw fish and nothing else, cut three ways and laid out in rows. It is all fish, so it is only as good as the fish.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SashimiPlatter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_GrilledFish</defName>
+    <label>grilled fish</label>
+    <description>A whole fish, scored and grilled over a hard heat until the skin blisters. Any stove will do it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/GrilledFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_FishStew</defName>
+    <label>fish stew</label>
+    <description>Fish simmered with whatever vegetables there are until the two cannot be told apart. Filling, forgiving, and better the next day.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FishStew</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Tempura</defName>
+    <label>fish tempura</label>
+    <description>Pieces of fish in a batter so light it shatters, fried for less than a minute.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Tempura</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Whale</defName>
+    <label>devil's cut</label>
+    <description>The Devil Whale's dark flesh, fanned on black lacquer round a drop of its own rendered fat. It is the richest thing most people will ever eat.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Feeder</defName>
+    <label>feeder's feast</label>
+    <description>The Feeder's sweet purple flesh with a sauce made from everything it ever ate. It fed on the whole sea, and now the whole sea is on a plate.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFeeder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>480</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Driller</defName>
+    <label>driller carpaccio</label>
+    <description>The Driller's pale flesh cut thin enough to read through, dressed with green oil and one amber bead. It tastes of stone and cold water.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureDriller</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Envoy</defName>
+    <label>the king's last word</label>
+    <description>The King of Herrings, almost clear, laid like a crest round a pearl. Nobody speaks while it is eaten.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureEnvoy</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>460</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Crab</defName>
+    <label>beachcomber's claw</label>
+    <description>The white meat of the Beachcomber's great claw, piled back into a curl of his own shell. He would have traded you for it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_God</defName>
+    <label>communion</label>
+    <description>Flesh from God's shell on a plate edged in gold. It is warm, it does not taste the same twice, and the cook would rather not talk about making it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>900</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Gull</defName>
+    <label>mother carey's breast</label>
+    <description>The storm gull's dark breast, seared for a breath and sliced, with a sauce the colour of a squall. The only dish at the counter that ever flew.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ what eating one is like -->
+  <ThoughtDef>
+    <defName>OS_AteDish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <stages>
+      <li><label>ate an awful dish</label><description>Somebody did something terrible to a fish and I ate it.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>ate a poor dish</label><description>It was fish. That is the best I can say.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>ate a decent dish</label><description>A proper dish of fish, properly made.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>ate a good dish</label><description>That was good fish, and whoever made it knew what they were doing.</description><baseMoodEffect>6</baseMoodEffect></li>
+      <li><label>ate an excellent dish</label><description>I keep thinking about that dish.</description><baseMoodEffect>9</baseMoodEffect></li>
+      <li><label>ate a masterwork dish</label><description>I did not know fish could be that. I am not sure I should have been allowed to eat it.</description><baseMoodEffect>13</baseMoodEffect></li>
+      <li><label>ate a legendary dish</label><description>I will be telling people about that dish when I am old.</description><baseMoodEffect>18</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_AteSignatureDish</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <stages>
+      <li><label>ate a ruined leviathan dish</label><description>Something that size died for that plate, and it was wasted.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>ate a poor leviathan dish</label><description>It deserved a better cook.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>ate a leviathan dish</label><description>I have eaten a leviathan. Not many can say it.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>ate a good leviathan dish</label><description>I have eaten a leviathan, and it was good.</description><baseMoodEffect>9</baseMoodEffect></li>
+      <li><label>ate an excellent leviathan dish</label><description>The thing that hunted us, on a plate, and excellent.</description><baseMoodEffect>14</baseMoodEffect></li>
+      <li><label>ate a masterwork leviathan dish</label><description>There will never be another plate like that one.</description><baseMoodEffect>20</baseMoodEffect></li>
+      <li><label>ate a legendary leviathan dish</label><description>A legend, cooked by a legend. I was there, and I ate it.</description><baseMoodEffect>27</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ============================================================ the recipes -->
+  <RecipeDef Name="OS_DishRecipeBase" Abstract="True">
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <workSkill>Cooking</workSkill>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Nigiri</defName>
+    <label>make nigiri</label>
+    <description>Press slices of raw fish onto rice. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Making nigiri.</jobString>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Nigiri>1</OS_Dish_Nigiri>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_SashimiPlatter</defName>
+    <label>make a sashimi platter</label>
+    <description>Cut raw fish three ways and lay it out. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Cutting sashimi.</jobString>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.75</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_SashimiPlatter>1</OS_Dish_SashimiPlatter>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_GrilledFish</defName>
+    <label>grill fish</label>
+    <description>Score a fish and grill it hard. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Grilling fish.</jobString>
+    <workAmount>400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_GrilledFish>1</OS_Dish_GrilledFish>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_FishStew</defName>
+    <label>make fish stew</label>
+    <description>Simmer fish with vegetables. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Making fish stew.</jobString>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_FishStew>1</OS_Dish_FishStew>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Tempura</defName>
+    <label>make fish tempura</label>
+    <description>Batter pieces of fish and fry them fast. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Frying tempura.</jobString>
+    <workAmount>550</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Tempura>1</OS_Dish_Tempura>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Whale</defName>
+    <label>make devil's cut</label>
+    <description>Make the devil whale leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making devil's cut.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Whale>1</OS_Dish_Signature_Whale>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Feeder</defName>
+    <label>make feeder's feast</label>
+    <description>Make the feeder leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making feeder's feast.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Feeder</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Feeder</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Feeder>1</OS_Dish_Signature_Feeder>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Driller</defName>
+    <label>make driller carpaccio</label>
+    <description>Make the driller leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making driller carpaccio.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Driller</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Driller</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Driller>1</OS_Dish_Signature_Driller>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Envoy</defName>
+    <label>make the king's last word</label>
+    <description>Make the king of herrings leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making the king's last word.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Envoy</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Envoy</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Envoy>1</OS_Dish_Signature_Envoy>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Crab</defName>
+    <label>make beachcomber's claw</label>
+    <description>Make the beachcomber leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making beachcomber's claw.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Crab</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Crab</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Crab>1</OS_Dish_Signature_Crab>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_God</defName>
+    <label>make communion</label>
+    <description>Make the God leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making communion.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_God</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_God</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_God>1</OS_Dish_Signature_God>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Gull</defName>
+    <label>make mother carey's breast</label>
+    <description>Make the storm gull leviathan dish from its sashimi. Only that sashimi will do, and only a practised cook should try.</description>
+    <jobString>Making mother carey's breast.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Gull>1</OS_Dish_Signature_Gull>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>
