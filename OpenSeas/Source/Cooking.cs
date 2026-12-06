@@ -136,6 +136,27 @@ namespace OpenSeas
     public class CompDish : ThingComp
     {
         public CompProperties_Dish Props { get { return (CompProperties_Dish)props; } }
+        public ThingDef fish;           // the fish most of it was made of (Dishes.Judge sets it); null on old dishes
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Defs.Look(ref fish, "osFish");
+        }
+
+        // Dishes of different fish are different dishes, and a plate taken off a stack is of the stack's fish.
+        public override bool AllowStackWith(Thing other)
+        {
+            CompDish o = other == null ? null : other.TryGetComp<CompDish>();
+            return o != null && o.fish == fish;
+        }
+
+        public override void PostSplitOff(Thing piece)
+        {
+            base.PostSplitOff(piece);
+            CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
+            if (o != null) o.fish = fish;
+        }
 
         public QualityCategory Quality
         {
@@ -156,7 +177,8 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             QualityCategory q = Quality;
-            return "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
+            string made = fish == null ? "" : "Made of " + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n";
+            return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
     }
 
@@ -282,7 +304,8 @@ namespace OpenSeas
             if (dish == null || !IsDish(dish.def) || ingredients == null) return;
             CompQuality cq = dish.TryGetComp<CompQuality>();
             if (cq == null) return;
-            float tierSum = 0f, freshSum = 0f, weight = 0f;
+            float tierSum = 0f, freshSum = 0f, weight = 0f, mainW = 0f;
+            ThingDef main = null;
             int best = -1;
             for (int i = 0; i < ingredients.Count; i++)
             {
@@ -292,9 +315,12 @@ namespace OpenSeas
                 if (t < 0) continue;
                 float w = Mathf.Max(1, ing.stackCount);
                 tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
+                if (w > mainW) { mainW = w; main = ing.def; }
                 if (t > best) best = t;
             }
             if (weight <= 0f) return;
+            CompDish dishComp = dish.TryGetComp<CompDish>();
+            if (dishComp != null) dishComp.fish = main;
             int tier = Mathf.RoundToInt(tierSum / weight);
             float fresh = freshSum / weight;
             int q = (int)cq.Quality;

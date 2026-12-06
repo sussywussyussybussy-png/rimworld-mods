@@ -8,6 +8,10 @@
 // chair - lets a diner wait half as long again and forgive a short wait. A paper lantern near the bar is worth half a
 // star. A fish tank near the bar makes diners pay more, and fish stored in a tank do not age at all.
 //
+// FISH OF THE DAY. Each morning, if the colony keeps a bar, one kind of fish (never a leviathan's flesh; more often a
+// common fish) is in fashion until the next. A dish remembers the fish most of it was made of (CompDish.fish), and a
+// diner served one made of the day's fish tips double and thinks half a star better of the bar.
+//
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
 // C# 5.
 using System;
@@ -23,14 +27,46 @@ namespace OpenSeas
     public class BarWorld : GameComponent
     {
         public int plates;
+        public ThingDef fishOfDay;
+        public int fishDay = -1;
 
         public BarWorld(Game game) { }
+
+        // Each morning, if the colony keeps a bar, one kind of fish comes into fashion.
+        public override void GameComponentTick()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now % 1000 != 11) return;
+            int day = now / 60000;
+            if (day == fishDay) return;
+            try
+            {
+                Building_SushiBar any = null;
+                List<Map> maps = Find.Maps;
+                for (int i = 0; i < maps.Count && any == null; i++)
+                {
+                    if (!maps[i].IsPlayerHome) continue;
+                    foreach (Building_SushiBar b in maps[i].listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>()) { any = b; break; }
+                }
+                if (any == null) return;                       // no bar, no fashion; looked at again in a while
+                fishDay = day;
+                var fish = new List<ThingDef>();
+                foreach (ThingDef d in FishTiers.AllFish) if (!FishTiers.IsSashimi(d) && d != fishOfDay) fish.Add(d);
+                if (fish.Count == 0) { fishOfDay = null; return; }
+                // more often a common fish than a rare one: it should be something a day's fishing can find
+                fishOfDay = fish.RandomElementByWeight(delegate(ThingDef d) { int t = FishTiers.Of(d); return t <= FishTiers.Common ? 3f : t == FishTiers.Fine ? 2f : 1f; });
+                Messages.Message("The fish of the day is " + fishOfDay.label + ". Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] picking the fish of the day: " + e, 81223380); }
+        }
 
         public static BarWorld Get { get { return Current.Game == null ? null : Current.Game.GetComponent<BarWorld>(); } }
 
         public override void ExposeData()
         {
             Scribe_Values.Look(ref plates, "plates");
+            Scribe_Defs.Look(ref fishOfDay, "fishOfDay");
+            Scribe_Values.Look(ref fishDay, "fishDay", -1);
         }
     }
 
@@ -57,6 +93,9 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.Error("[Open Seas] the sushi bar's setup: " + e); notes.Add("sushi bar: FAILED"); }
         }
+
+        public static ThingDef FishOfDay { get { BarWorld w = BarWorld.Get; return w == null ? null : w.fishOfDay; } }
+        public static bool IsFishOfDay(ThingDef fish) { return fish != null && fish == FishOfDay; }
 
         static int LockOf(string recipe)
         {

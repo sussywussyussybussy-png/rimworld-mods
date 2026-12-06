@@ -321,9 +321,9 @@ namespace OpenSeas
         // ---- serving one diner
         // One dish leaves the stock: the one asked for by request if this is it; else one to the diner's taste if there
         // is one; and among those, by their purse - a pauper the cheapest, the rich the dearest, the rest as they fancy.
-        public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request)
+        public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request, out ThingDef fish)
         {
-            def = null; quality = 2; value = 0f; request = false;
+            def = null; quality = 2; value = 0f; request = false; fish = null;
             List<Thing> stock = Stock();
             if (stock.Count == 0) return false;
             Thing pick = null;
@@ -350,13 +350,14 @@ namespace OpenSeas
             CompDish cd = pick.TryGetComp<CompDish>();
             def = pick.def;
             quality = cd == null ? 2 : (int)cd.Quality;
+            fish = cd == null ? null : cd.fish;
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             return true;
         }
 
-        public void Finished(Pawn diner, ThingDef def, int quality, float value, int waited, bool request)
+        public void Finished(Pawn diner, ThingDef def, int quality, float value, int waited, bool request, ThingDef fish)
         {
             if (def == null || diner == null) return;
             QualityCategory q = (QualityCategory)Mathf.Clamp(quality, 0, 6);
@@ -396,6 +397,8 @@ namespace OpenSeas
                 if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
                 else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
             }
+            bool ofDay = BarProgress.IsFishOfDay(fish);
+            if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
             // what the menu asks
             float dear = purse == Diners.Magnate ? 0f : MarkupStars(markup, purse == Diners.Pauper);
             if (dear < 0f) why += ", and dear at the price";
@@ -408,6 +411,7 @@ namespace OpenSeas
             price *= Diners.PriceFactor(purse) * markup;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
+            if (ofDay) tip *= 2f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
             Pay(silver);
@@ -492,6 +496,7 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
+            if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (wantDef != null)
             {
@@ -697,7 +702,7 @@ namespace OpenSeas
         int waited, serving, quality;
         float value;
         bool request;
-        ThingDef dish;
+        ThingDef dish, fish;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
 
@@ -712,6 +717,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref value, "value");
             Scribe_Values.Look(ref request, "request");
             Scribe_Defs.Look(ref dish, "dish");
+            Scribe_Defs.Look(ref fish, "fish");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -734,7 +740,7 @@ namespace OpenSeas
                 }
                 if (!bar.HostAtPost) return;
                 if (++serving < Building_SushiBar.ServeTicks) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request)) ReadyForNextToil();
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) ReadyForNextToil();
                 else
                 {
                     bar.Walkout(pawn, true);
@@ -757,7 +763,7 @@ namespace OpenSeas
             pay.initAction = delegate
             {
                 Building_SushiBar bar = Bar;
-                if (bar != null && bar.Spawned) bar.Finished(pawn, dish, quality, value, waited, request);
+                if (bar != null && bar.Spawned) bar.Finished(pawn, dish, quality, value, waited, request, fish);
             };
             pay.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return pay;

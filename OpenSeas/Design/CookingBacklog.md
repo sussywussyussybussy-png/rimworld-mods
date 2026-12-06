@@ -4,15 +4,15 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 3: fish of the day** (top of the backlog at the bottom). Rounds 1 (diner types) and 2 (menu
-board) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code,
-defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas, re-rank,
-commit, push. For fish of the day: a dish does not remember its fish yet. `Dishes.Judge` in `Source/Cooking.cs`
-sees the ingredients when a dish is made, so `CompDish` needs a saved field for the main fish def (and
-`AllowStackWith`/`PostSplitOff` handling so dishes of different fish do not merge, or merge and keep one). The
-fish of the day itself can live on `BarWorld` (game component in `BarProgress.cs`), picked each day from
-`FishTiers.AllFish`, with a message at dawn; `Building_SushiBar.Finished` then needs the dish's fish, so
-`Serve` must hand it back as it does `quality`.
+**Next: Part 6, round 4: regulars** (top of the backlog at the bottom). Rounds 1 to 3 (diner types, menu board,
+fish of the day) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it
+fully (code, defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas,
+re-rank, commit, push. For regulars: `Diners` (foot of `Source/SushiBar.cs`) gives each pawn a fixed taste and
+purse; `Building_SushiBar.Finished` knows the stars. Visitors are usually new pawns each visit, so a regular
+must be remembered by name and faction on `BarWorld` (`BarProgress.cs`) and brought back: either by making a
+later visitor "be" the regular (rename is intrusive) or by keeping the pawn as a world pawn
+(`Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever)`) and spawning them with a visiting party.
+Check how the game keeps and returns faction leaders before choosing.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -185,13 +185,22 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
   - To check locally: the window opens and scrolls; the slider and ticks hold after closing and after a
     save and load; a dish taken off is not served; reviews mention "dear at the price" above 125%.
 
+- **Part 6 round 3, fish of the day** (`Source/Cooking.cs`, `BarProgress.cs`, `SushiBar.cs`).
+  - `CompDish.fish`: the fish most of a dish was made of, set in `Dishes.Judge`, saved, kept on split, and
+    dishes of different fish do not stack (`AllowStackWith`). Shown on the dish's inspect line.
+  - `BarWorld.fishOfDay`/`fishDay`: picked each day while a home map has a bar (never sashimi, common fish
+    three times as likely as rare), with a message. `BarProgress.IsFishOfDay`.
+  - A diner served a dish of that fish: +0.5 stars, tip doubled. `Serve` and `Finished` carry the fish.
+  - To check locally: a new dish says "Made of ..."; two dishes of different fish do not merge on a shelf
+    (and shelves do not fill with one-plate stacks to an annoying degree: if they do, say so); the message
+    comes each morning once a bar exists; a dish of the day's fish gets the review line and a bigger tip;
+    dishes cooked before this update still serve and stack with each other.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-2. **Fish of the day.** Each day one fish kind is in fashion: dishes made of it earn double tips. Sends divers
-   after a particular fish.
 3. **Regulars.** Tastes are fixed per person now, so a diner who gave five stars can be remembered by name,
    come back with friends, and be greeted with their usual.
 4. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
@@ -209,3 +218,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 12. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
 13. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
     its price, and the streak breaks the first day it is out of stock.
+14. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
+    the player can plan a dive without opening every shelf.
+15. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
+    spreads word of it (reputation bonus, once per name).
