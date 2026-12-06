@@ -56,6 +56,23 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public List<Pawn> namers = new List<Pawn>();           // cooks who have made a dish that was given a name
+        public List<int> namerCount = new List<int>();         // and how many each has made
+
+        // One more named dish for this cook; the answer is how many that makes.
+        public int Named(Pawn cook)
+        {
+            if (cook == null) return 0;
+            if (namers == null) namers = new List<Pawn>();
+            if (namerCount == null) namerCount = new List<int>();
+            for (int i = namers.Count - 1; i >= 0; i--)
+                if (namers[i] == null || i >= namerCount.Count) { namers.RemoveAt(i); if (i < namerCount.Count) namerCount.RemoveAt(i); }
+            while (namerCount.Count > namers.Count) namerCount.RemoveAt(namerCount.Count - 1);
+            int at = namers.IndexOf(cook);
+            if (at < 0) { namers.Add(cook); namerCount.Add(1); return 1; }
+            namerCount[at]++;
+            return namerCount[at];
+        }
 
         // True the first time a name is served (of the last thirty).
         public bool Fame(string name)
@@ -115,6 +132,8 @@ namespace OpenSeas
             Scribe_References.Look(ref rival, "rival");
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
+            Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
+            Scribe_Collections.Look(ref namerCount, "namerCount", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (regulars == null) regulars = new List<Pawn>();
@@ -122,6 +141,8 @@ namespace OpenSeas
                 if (regularUsual == null) regularUsual = new List<string>();
                 if (regularTab == null) regularTab = new List<int>();
                 if (famed == null) famed = new List<string>();
+                if (namers == null) namers = new List<Pawn>();
+                if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);
             }
         }

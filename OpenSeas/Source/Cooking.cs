@@ -15,6 +15,11 @@
 // WHAT QUALITY DOES. Eating a dish gives a mood thought by its quality, from "awful dish" to "legendary dish"
 // (CompDish.PostIngested). Quality multiplies the dish's nutrition a little and its price a lot, steeply at the top
 // (StatPart_DishQuality, added to the two stats at startup, on top of whatever the game already does for quality).
+//
+// SIGNED BY THE COOK (CompDish.cook, Cooking.Signed, BarWorld.namers). The postfix also takes the call's arguments
+// (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
+// dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
+// good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -155,6 +160,7 @@ namespace OpenSeas
         public ThingDef fish;           // the fish most of it was made of (Dishes.Judge sets it); null on old dishes
         public bool live;               // made of nothing but live fish, straight from the tank
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
+        public string cook;             // who made a named dish, by their short name; null on the rest
 
         public override void PostExposeData()
         {
@@ -162,26 +168,27 @@ namespace OpenSeas
             Scribe_Defs.Look(ref fish, "osFish");
             Scribe_Values.Look(ref live, "osLive");
             Scribe_Values.Look(ref name, "osName");
+            Scribe_Values.Look(ref cook, "osCook");
         }
 
         // A named dish says so wherever it is labelled.
         public override string TransformLabel(string label)
         {
-            return name.NullOrEmpty() ? label : label + " \"" + name + "\"";
+            return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
         // Dishes of different fish are different dishes, and a plate taken off a stack is of the stack's fish.
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; }
         }
 
         public QualityCategory Quality
@@ -254,15 +261,18 @@ namespace OpenSeas
         // After the game has made a recipe's products (and given each a quality from the cook's skill): a dish's
         // quality is moved by what went into it. The products come as a sequence that has not been walked yet, so it
         // is walked here and handed on.
-        static IEnumerable<Thing> MakeProducts_Post(IEnumerable<Thing> __result, List<Thing> ingredients)
+        static IEnumerable<Thing> MakeProducts_Post(IEnumerable<Thing> __result, List<Thing> ingredients, object[] __args)
         {
             if (__result == null) yield break;
             bool dish = false;
+            Pawn cook = null;
+            if (__args != null)
+                for (int i = 0; i < __args.Length; i++) { cook = __args[i] as Pawn; if (cook != null) break; }
             foreach (Thing t in __result)
             {
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients); if (Dishes.IsDish(t.def)) dish = true; }
+                    try { Dishes.Judge(t, ingredients); if (Dishes.IsDish(t.def)) { dish = true; Signed(t, cook); } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                 }
                 yield return t;
@@ -276,6 +286,24 @@ namespace OpenSeas
 
         // Cutting fine fish for a dish leaves trimmings: the better the best fish in it, the more of them (one for fine,
         // two for rare, three for legendary; common fish leave none worth keeping). They come off the board with the dish.
+        // A dish that has just been given a name is signed by its cook, and the cook is glad of it.
+        static void Signed(Thing dish, Pawn cook)
+        {
+            if (cook == null || dish == null) return;
+            CompDish cd = dish.TryGetComp<CompDish>();
+            if (cd == null || cd.name.NullOrEmpty() || !cd.cook.NullOrEmpty()) return;
+            cd.cook = cook.LabelShort;
+            BarWorld w = BarWorld.Get;
+            int count = w == null ? 0 : w.Named(cook);
+            if (cook.needs != null && cook.needs.mood != null)
+            {
+                ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail(count > 0 && count % 5 == 0 ? "OS_MasterOfTheBoard" : "OS_NamedADish");
+                if (glad != null) cook.needs.mood.thoughts.memories.TryGainMemory(glad);
+            }
+            if (count > 0 && count % 5 == 0 && cook.Faction == Faction.OfPlayer)
+                Messages.Message(cook.LabelShort + " has now made " + count + " dishes fine enough to be given a name. The latest is " + dish.Label + ".", new LookTargets(cook), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public const string ScrapsName = "OS_FishScraps";
         public const string StockName = "OS_FishStock";        // a pot of it in a stew makes the stew a step finer
 

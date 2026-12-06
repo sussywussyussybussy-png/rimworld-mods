@@ -2590,4 +2590,32 @@
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
 
+  <!-- SIGNED BY THE COOK (Cooking.Signed): what a cook feels when a dish of theirs is fine enough to be named. -->
+  <ThoughtDef>
+    <defName>OS_NamedADish</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>made a dish worth a name</label>
+        <description>Something came off my board today that deserved a name, and it has mine on it too.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_MasterOfTheBoard</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>known for my dishes</label>
+        <description>People ask who made it before they ask what it is. I have earned that.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
