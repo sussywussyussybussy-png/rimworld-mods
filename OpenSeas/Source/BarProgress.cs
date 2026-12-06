@@ -965,6 +965,50 @@ namespace OpenSeas
         // those who are regulars no longer are thrown away.
         public const int CardFull = 10;
 
+        // The cards on the ledger: one row for each regular, read and never changed. Each row is the name,
+        // the usual, the stamps on the card, the tab, the kept bottle and the birthday, as words ready to
+        // be drawn in the ledger's table. Whoever owes most comes first, then whoever has most stamps.
+        public static List<string[]> Cards()
+        {
+            var rows = new List<string[]>();
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return rows;
+            var who = new List<Pawn>();
+            for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null) who.Add(w.regulars[i]);
+            who.Sort(delegate(Pawn a, Pawn b)
+            {
+                int byTab = Tab(b).CompareTo(Tab(a));
+                if (byTab != 0) return byTab;
+                return StampsOn(b).CompareTo(StampsOn(a));
+            });
+            for (int i = 0; i < who.Count; i++)
+            {
+                Pawn p = who[i];
+                ThingDef usual = Usual(p);
+                int tab = Tab(p);
+                int born = BirthdayOf(p);
+                rows.Add(new string[]
+                {
+                    p.LabelShortCap,
+                    usual != null ? usual.label : "none yet",
+                    StampsOn(p) + " of " + CardFull,
+                    CashOnly(p) ? "pays first" : (tab > 0 ? tab + " silver" : "clear"),
+                    HasBottle(p) ? "kept" : "-",
+                    born >= 0 ? "day " + (born + 1) : "-"
+                });
+            }
+            return rows;
+        }
+
+        // How many stamps are on a regular's card now, without stamping it.
+        public static int StampsOn(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.cardOf == null || w.cardStamps == null) return 0;
+            int at = w.cardOf.IndexOf(p);
+            return at >= 0 && at < w.cardStamps.Count ? w.cardStamps[at] : 0;
+        }
+
         public static int Stamp(Pawn p)
         {
             BarWorld w = BarWorld.Get;

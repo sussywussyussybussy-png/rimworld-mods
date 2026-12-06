@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CARDS ON THE LEDGER (Regulars.Cards; Dialog_BarLedger.CardsTable; in Finished with the limit).
+// The ledger now has a table of the bar's regulars: one row each, with their usual, the stamps on
+// their card, their tab (or "pays first" for one whose debt was written off), whether a bottle is
+// kept for them, and their birthday as a day of the year. Whoever owes most is at the top. It only
+// reads what the regulars' book already holds; nothing is saved and nothing is changed by it.
+//
 // THE CREDIT LIMIT (tabLimit on the menu; GenerousTabs; in Finished with the tab). A bar that runs tabs sets the
 // most a regular may owe (50 to 500 silver, 200 to begin with). A plate dearer than the room left goes on the tab
 // up to the limit and the rest is paid on the spot, and the review says so. A generous limit, 300 or more, is a
@@ -4625,6 +4631,44 @@ namespace OpenSeas
 
         public override Vector2 InitialSize { get { return new Vector2(620f, 680f); } }
 
+        // The regulars' cards, as a table: a line of headings, then a row for each regular.
+        static readonly string[] cardHeads = new string[] { "Regular", "Usual", "Stamps", "Tab", "Bottle", "Birthday" };
+        static readonly float[] cardWidths = new float[] { 0.20f, 0.30f, 0.12f, 0.15f, 0.09f, 0.14f };
+
+        void CardsTable(Listing_Standard l)
+        {
+            List<string[]> rows = Regulars.Cards();
+            if (rows.Count == 0) return;
+            l.GapLine();
+            l.Label("The regulars' cards (a birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + "):");
+            CardRow(l.GetRect(22f), cardHeads, true, false);
+            for (int i = 0; i < rows.Count; i++) CardRow(l.GetRect(22f), rows[i], false, i % 2 == 1);
+            l.GapLine();
+        }
+
+        void CardRow(Rect row, string[] cells, bool heading, bool shaded)
+        {
+            if (shaded) Widgets.DrawLightHighlight(row);
+            Color was = GUI.color;
+            if (heading) GUI.color = new Color(0.75f, 0.75f, 0.75f);
+            TextAnchor anchorWas = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            bool wrapWas = Text.WordWrap;
+            Text.WordWrap = false;
+            float x = row.x + 4f;
+            for (int c = 0; c < cells.Length && c < cardWidths.Length; c++)
+            {
+                float wide = (row.width - 8f) * cardWidths[c];
+                Rect cell = new Rect(x, row.y, wide - 4f, row.height);
+                Widgets.Label(cell, cells[c].Truncate(cell.width));
+                if (!heading && Mouse.IsOver(cell)) TooltipHandler.TipRegion(cell, cardHeads[c] + ": " + cells[c]);
+                x += wide;
+            }
+            Text.WordWrap = wrapWas;
+            Text.Anchor = anchorWas;
+            GUI.color = was;
+        }
+
         public override void DoWindowContents(Rect inRect)
         {
             if (bar == null || bar.Destroyed) { Close(); return; }
@@ -4655,6 +4699,8 @@ namespace OpenSeas
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 l.Label("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
             if (praise != null) l.Label("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
+            try { CardsTable(l); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] The ledger could not draw the regulars' cards: " + e, 81223489); }
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
