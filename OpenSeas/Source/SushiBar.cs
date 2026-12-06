@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// THE TANK ON SHOW (BarProgress.TankFish; JobDriver_DineAtBar.pointed). One diner in four who sits at a bar with a
+// stocked tank in reach points at a fish in it. They then wait, for up to three quarters of their patience, for a dish
+// made of that kind of fish to be in the stock; if one comes they take it and think a whole star better of the bar,
+// and if none does they eat as anybody would. It is on the bar's pane beside their name.
+//
 // A NAME (barName; the Rename button, Dialog_NameBar). A bar may be given a name of its own, and from then on that
 // is what it is called everywhere: on the map, in letters and messages, in reviews, on the ledger and catch board.
 //
@@ -468,9 +473,20 @@ namespace OpenSeas
             seats[i] = guest;
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
             Rival.Seated(this, guest, Find.TickManager.TicksGame);
+            ThingDef pointedAt = null;
+            if (!BanquetOn && Rand.Chance(0.25f))
+            {
+                try
+                {
+                    List<ThingDef> swimming = BarProgress.TankFish(this);
+                    JobDriver_DineAtBar driver = guest.jobs.curDriver as JobDriver_DineAtBar;
+                    if (swimming.Count > 0 && driver != null) { pointedAt = swimming.RandomElement(); driver.pointed = pointedAt; }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a diner pointing at the tank: " + e, 81223397); }
+            }
             BarMap.Of(Map).Dined(guest);
             ThingDef usual = Regulars.Usual(guest);
-            MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest) + (usual == null ? "" : ", the usual: " + usual.label), new Color(0.85f, 0.95f, 1f), 4f);
+            MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest) + (usual == null ? "" : ", the usual: " + usual.label) + (pointedAt == null ? "" : ", points at the " + pointedAt.label), new Color(0.85f, 0.95f, 1f), 4f);
             CallHost();
         }
 
@@ -681,6 +697,27 @@ namespace OpenSeas
             return d != null && (int)d.Quality >= wantQuality;
         }
 
+        // What this diner pointed at in the tank, if they did and are still at the bar.
+        public static ThingDef PointedAt(Pawn diner)
+        {
+            if (diner == null || diner.jobs == null) return null;
+            JobDriver_DineAtBar d = diner.jobs.curDriver as JobDriver_DineAtBar;
+            return d == null ? null : d.pointed;
+        }
+
+        // A dish in the stock made of this kind of fish.
+        public Thing DishOf(ThingDef fish)
+        {
+            if (fish == null) return null;
+            List<Thing> stock = Stock();
+            for (int i = 0; i < stock.Count; i++)
+            {
+                CompDish cd = stock[i].TryGetComp<CompDish>();
+                if (cd != null && cd.fish == fish) return stock[i];
+            }
+            return null;
+        }
+
         // ---- serving one diner
         // One dish leaves the stock: the one asked for by request if this is it; else one to the diner's taste if there
         // is one; and among those, by their purse - a pauper the cheapest, the rich the dearest, the rest as they fancy.
@@ -691,6 +728,7 @@ namespace OpenSeas
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
             if (pick == null && !BanquetOn)
             {
                 ThingDef usual = Regulars.Usual(diner);
@@ -791,6 +829,8 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            ThingDef pointedAt = PointedAt(diner);
+            if (pointedAt != null && fish == pointedAt && !feast) { stars += 1f; why += ", cut from the very fish they pointed at"; }
             int inSeason = BarProgress.SeasonStyle(Map);
             if (inSeason != Diners.Any && Diners.StyleOf(def) == inSeason) { stars += 0.5f; why += ", in season"; }
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
@@ -1044,7 +1084,7 @@ namespace OpenSeas
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
-                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
+                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             int tabs = Regulars.TabTotal();
             if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
@@ -1497,6 +1537,8 @@ namespace OpenSeas
         bool request;
         ThingDef dish, fish;
         string dishName;
+        public ThingDef pointed;            // the fish in the tank they pointed at, if they did
+        bool ready;                         // its dish has been seen in the stock
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -1515,6 +1557,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref dish, "dish");
             Scribe_Defs.Look(ref fish, "fish");
             Scribe_Values.Look(ref dishName, "dishName");
+            Scribe_Defs.Look(ref pointed, "pointed");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -1536,6 +1579,12 @@ namespace OpenSeas
                     return;
                 }
                 if (!bar.HostAtPost) return;
+                // one who pointed at a fish gives the kitchen time to cook it
+                if (pointed != null && !ready && waited < bar.PatienceAt(pawn.Position) * 3 / 4)
+                {
+                    if (waited % 60 != 0 || bar.DishOf(pointed) == null) return;
+                    ready = true;
+                }
                 if (++serving < Building_SushiBar.ServeTicks) return;
                 if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; ReadyForNextToil(); }
                 else

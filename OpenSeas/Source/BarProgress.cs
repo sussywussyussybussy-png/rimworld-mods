@@ -255,6 +255,32 @@ namespace OpenSeas
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank"); }
 
+        // The kinds of fish swimming in tanks within reach of this bar, for a diner to point at.
+        public static List<ThingDef> TankFish(Building_SushiBar bar)
+        {
+            var kinds = new List<ThingDef>();
+            if (bar == null || !bar.Spawned) return kinds;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank");
+            if (def == null) return kinds;
+            Map map = bar.Map;
+            List<Thing> tanks = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> here = c.GetThingList(map);
+                    for (int k = 0; k < here.Count; k++)
+                    {
+                        Thing t = here[k];
+                        if (t != null && t.def.category == ThingCategory.Item && FishTiers.Of(t.def) >= 0 && !kinds.Contains(t.def)) kinds.Add(t.def);
+                    }
+                }
+            }
+            return kinds;
+        }
+
         // Fish in a tank are alive: every 250 ticks whatever rot they gathered is taken off again (BarMap calls this).
         public static void KeepTanks(Map map)
         {
