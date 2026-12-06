@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SOLD OUT (SoldOut from Finished; soldDay, houseToday, dayFishToday, soldOutDay). The bar counts the plates of its
+// house dish, and the plates made of the fish of the day, that it serves each day. When the third or a later one
+// of either is served in opening hours and none like it is left in the stock, the bar has sold out: "Sold out"
+// floats over it, a message says so, and its reputation rises a point and a half, for a bar that can run out is a
+// bar worth hurrying to. Once a day, and not at a banquet.
+//
 // THE HOUSE SIGNBOARD (OS_BarSign; SignDraw, BarMap.DrawSigns). A signboard within six cells of a bar that has a dish
 // of the house shows that dish's picture on its panel (drawn by the map component, as the tickets are), and passing
 // diners are drawn in by it: seats fill 15% faster, and 2% more for each step of the house dish's streak.
@@ -189,6 +195,7 @@ namespace OpenSeas
     public class Building_SushiBar : Building
     {
         public const float StockRadius = 6.9f;
+        public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
         public bool lastSet;                    // the plate Serve last handed over was the set (not saved)
         public int setsSold;
@@ -314,6 +321,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
             Scribe_Values.Look(ref openHour, "openHour", 10);
             Scribe_Defs.Look(ref setA, "setA");
+            Scribe_Values.Look(ref soldDay, "soldDay", -1);
+            Scribe_Values.Look(ref houseToday, "houseToday");
+            Scribe_Values.Look(ref dayFishToday, "dayFishToday");
+            Scribe_Values.Look(ref soldOutDay, "soldOutDay", -1);
             Scribe_Defs.Look(ref setB, "setB");
             Scribe_Values.Look(ref setsSold, "setsSold");
             Scribe_Values.Look(ref closeHour, "closeHour", 22);
@@ -779,6 +790,41 @@ namespace OpenSeas
             hostTimes[at]++;
             if (hostTimes[at] == KnowsAfter)
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---- sold out
+        void SoldOut(ThingDef def, ThingDef dayFish)
+        {
+            int day = GenLocalDate.DayOfYear(Map);
+            if (day != soldDay) { soldDay = day; houseToday = 0; dayFishToday = 0; }
+            bool wasHouse = house != null && def == house;
+            if (wasHouse) houseToday++;
+            if (dayFish != null) dayFishToday++;
+            if (soldOutDay == day || BanquetOn || !Hours) return;
+            List<Thing> stock = Stock();
+            string gone = null;
+            if (wasHouse && houseToday >= 3)
+            {
+                bool left = false;
+                for (int i = 0; i < stock.Count; i++) if (stock[i].def == house) { left = true; break; }
+                if (!left) gone = "the " + house.label + ", the dish of the house";
+            }
+            if (gone == null && dayFish != null && dayFishToday >= 3)
+            {
+                bool left = false;
+                for (int i = 0; i < stock.Count; i++)
+                {
+                    CompDish cd = stock[i].TryGetComp<CompDish>();
+                    if (cd != null && cd.fish == dayFish) { left = true; break; }
+                }
+                if (!left) gone = dayFish.label + ", the fish of the day";
+            }
+            if (gone == null) return;
+            soldOutDay = day;
+            reputation = Mathf.Clamp(reputation + 1.5f, 0f, 100f);
+            MoteMaker.ThrowText(DrawPos, Map, "Sold out", new Color(1f, 0.85f, 0.4f), 5f);
+            Sound("OS_Bar_Bell");
+            Messages.Message(Label + " has sold out of " + gone + ". Word of that gets about: the bar's name rises a little.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---- the house signboard
@@ -1348,6 +1394,8 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            try { SoldOut(def, ofDay ? fish : null); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] selling out: " + e, 81223407); }
             ThingDef pointedAt = PointedAt(diner);
             if (pointedAt != null && fish == pointedAt && !feast) { stars += 1f; why += ", cut from the very fish they pointed at"; }
             int inSeason = BarProgress.SeasonStyle(Map);
@@ -1634,6 +1682,7 @@ namespace OpenSeas
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
+            if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
