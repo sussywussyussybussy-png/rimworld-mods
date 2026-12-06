@@ -4,13 +4,15 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 2: the menu board** (top of the backlog at the bottom). Part 6 round 1 (diner types) is done.
-Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art,
-"to check locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push.
-Hooks for the menu board in `Source/SushiBar.cs`: `Stock()` (what is on offer), `Serve` (what a diner takes),
-`Finished` (price and stars), `Diners` (taste, purse). A per-bar markup and a per-dish on/off list would be
-saved on `Building_SushiBar` and edited from a gizmo that opens a small window (see `God.cs` for float menus;
-check whether the mod has any `Window` subclass to model on before writing one).
+**Next: Part 6, round 3: fish of the day** (top of the backlog at the bottom). Rounds 1 (diner types) and 2 (menu
+board) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code,
+defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas, re-rank,
+commit, push. For fish of the day: a dish does not remember its fish yet. `Dishes.Judge` in `Source/Cooking.cs`
+sees the ingredients when a dish is made, so `CompDish` needs a saved field for the main fish def (and
+`AllowStackWith`/`PostSplitOff` handling so dishes of different fish do not merge, or merge and keep one). The
+fish of the day itself can live on `BarWorld` (game component in `BarProgress.cs`), picked each day from
+`FishTiers.AllFish`, with a message at dawn; `Building_SushiBar.Finished` then needs the dish's fish, so
+`Serve` must hand it back as it does `quality`.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -174,13 +176,20 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     reviews of non-stew diners say "though they wanted ..."; a pauper takes the cheapest dish; the same
     visitor shows the same taste on a second visit.
 
+- **Part 6 round 2, the menu board** (`Source/SushiBar.cs`: fields `markup`, `offMenu`, `Dialog_BarMenu`).
+  - Menu button on the bar opens a window: a markup slider (70% to 200%, steps of 5) and a tick per dish with
+    its style and how many are in reach. Off-menu dishes are left out of `Stock()`.
+  - `MarkupStars`: above 125% -0.5 stars, above 160% -1 (paupers 20 points sooner, magnates never), 85% or
+    less +0.5. Price is multiplied by the markup.
+  - Icon `Textures/OpenSeas/Cooking/BarMenu.png` (script appended to `SushiBarArt.py`).
+  - To check locally: the window opens and scrolls; the slider and ticks hold after closing and after a
+    save and load; a dish taken off is not served; reviews mention "dear at the price" above 125%.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **A menu board.** A per-bar list of which dishes are on offer and at what markup; a high markup earns more
-   but costs stars. Gives the player a price lever, and with diner tastes a reason to curate.
 2. **Fish of the day.** Each day one fish kind is in fashion: dishes made of it earn double tips. Sends divers
    after a particular fish.
 3. **Regulars.** Tastes are fixed per person now, so a diner who gave five stars can be remembered by name,
@@ -197,3 +206,6 @@ Ranked. Build the top one fully, strike it, add new ones each round.
    a very large payment, a reputation crash if it fails.
 10. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
 11. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+12. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
+13. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
+    its price, and the streak breaks the first day it is out of stock.

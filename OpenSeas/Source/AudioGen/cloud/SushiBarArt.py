@@ -152,3 +152,18 @@ def omakase():
     img.resize((256, 256), Image.LANCZOS).save(OUT + 'Omakase.png')
 
 stool(); lantern(); tank(); chirashi(); omakase()
+
+# ---- the Menu button (a board with four lines: a dab of colour, a name, a price)
+def icon_menu():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([96, 50, 416, 470], radius=22, fill=(52, 34, 28, 255))
+    d.rounded_rectangle([118, 72, 394, 448], radius=12, fill=(244, 238, 220, 255))
+    d.rectangle([150, 104, 362, 128], fill=(168, 40, 40, 255))
+    for i, c in enumerate([(206, 46, 54), (240, 126, 84), (120, 170, 80), (60, 80, 120)]):
+        y = 176 + i * 64
+        d.ellipse([150, y, 186, y + 36], fill=c + (255,))
+        d.rectangle([206, y + 6, 300, y + 16], fill=(90, 70, 60, 255)); d.rectangle([206, y + 24, 270, y + 30], fill=(150, 130, 116, 255))
+        d.rectangle([326, y + 10, 362, y + 22], fill=(196, 150, 60, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarMenu.png')
+
+icon_menu()

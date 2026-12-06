@@ -16,6 +16,11 @@
 // somebody sends word of a SPECIAL REQUEST: a named dish of a named quality, wanted within some days, for a large
 // reward. The first diner to sit down while such a dish is in stock is the one who asked.
 //
+// THE MENU (the Menu button, Dialog_BarMenu). Each bar has its own: which dishes it offers - a dish taken off the menu
+// stays in the stock untouched - and a MARKUP on every plate, from 70% to 200%. Dear plates earn more and are liked
+// less: above 125% a review loses half a star, above 160% a whole one (paupers mind sooner, magnates not at all); at
+// 85% or less it gains half a star for the bargain.
+//
 // DINERS ARE NOT ALIKE (Diners, at the foot of this file). Each has a TASTE - raw, fried, grilled, stew, the grand
 // dishes, or none in particular - and a PURSE, from pauper to magnate; both belong to the person and are the same
 // every time they come. They are shown over the diner's head on sitting down and on the bar's inspect pane. A diner
@@ -54,9 +59,12 @@ namespace OpenSeas
         // the special request, if one is standing
         public ThingDef wantDef;
         public int wantQuality, wantReward, wantUntil;
+        // the menu
+        public float markup = 1f;
+        public List<ThingDef> offMenu = new List<ThingDef>();
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon;
+        static Texture2D openIcon, hostIcon, menuIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -81,10 +89,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref wantQuality, "wantQuality");
             Scribe_Values.Look(ref wantReward, "wantReward");
             Scribe_Values.Look(ref wantUntil, "wantUntil");
+            Scribe_Values.Look(ref markup, "markup", 1f);
+            Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (seats == null) seats = new List<Pawn>();
                 if (lastReviews == null) lastReviews = new List<string>();
+                if (offMenu == null) offMenu = new List<ThingDef>();
+                offMenu.RemoveAll(delegate(ThingDef d) { return d == null; });
+                if (markup < 0.5f || markup > 3f) markup = 1f;
             }
         }
 
@@ -156,7 +169,7 @@ namespace OpenSeas
                 for (int i = 0; i < here.Count; i++)
                 {
                     Thing t = here[i];
-                    if (t != null && Dishes.IsDish(t.def) && !t.IsForbidden(Faction.OfPlayer)) list.Add(t);
+                    if (t != null && Dishes.IsDish(t.def) && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
                 }
             }
             return list;
@@ -383,11 +396,16 @@ namespace OpenSeas
                 if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
                 else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
             }
+            // what the menu asks
+            float dear = purse == Diners.Magnate ? 0f : MarkupStars(markup, purse == Diners.Pauper);
+            if (dear < 0f) why += ", and dear at the price";
+            else if (dear > 0f) why += ", and a bargain";
+            stars += dear;
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
-            price *= Diners.PriceFactor(purse);
+            price *= Diners.PriceFactor(purse) * markup;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
@@ -407,6 +425,16 @@ namespace OpenSeas
                 wantDef = null;
                 nextRequest = Find.TickManager.TicksGame + Rand.Range(4 * Day, 8 * Day);
             }
+        }
+
+        // What the markup does to a review.
+        public static float MarkupStars(float markup, bool pauper)
+        {
+            float m = pauper ? markup + 0.2f : markup;
+            if (m > 1.6f) return -1f;
+            if (m > 1.25f) return -0.5f;
+            if (markup <= 0.85f) return 0.5f;
+            return 0f;
         }
 
         // Nobody served them, or there was nothing left when their turn came.
@@ -464,6 +492,7 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
+            if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (wantDef != null)
             {
                 int left = wantUntil - Find.TickManager.TicksGame;
@@ -499,6 +528,14 @@ namespace OpenSeas
                 icon = hostIcon,
                 action = delegate { PickHost(); }
             };
+            if (menuIcon == null) menuIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Menu",
+                defaultDesc = "Choose which dishes this bar offers and what it charges. A dish taken off the menu is left in the stock. Dear plates earn more and are reviewed worse; cheap ones the other way.",
+                icon = menuIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_BarMenu(this)); }
+            };
         }
 
         void PickHost()
@@ -522,6 +559,72 @@ namespace OpenSeas
             var cells = new List<IntVec3>();
             for (int i = 0; i < SeatCount; i++) { IntVec3 c = SeatCell(i); if (c.IsValid && c.InBounds(Map)) cells.Add(c); }
             if (cells.Count > 0) GenDraw.DrawFieldEdges(cells, new Color(1f, 0.85f, 0.4f));
+        }
+    }
+
+    // The bar's menu: the markup, and a tick for each dish it offers.
+    public class Dialog_BarMenu : Window
+    {
+        Building_SushiBar bar;
+        List<ThingDef> dishes = new List<ThingDef>();
+        Vector2 scroll;
+
+        public Dialog_BarMenu(Building_SushiBar bar)
+        {
+            this.bar = bar;
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading) if (Dishes.IsDish(d)) dishes.Add(d);
+            dishes.Sort(delegate(ThingDef a, ThingDef b) { return a.BaseMarketValue.CompareTo(b.BaseMarketValue); });
+            doCloseButton = true;
+            doCloseX = true;
+            absorbInputAroundWindow = false;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(520f, 640f); } }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (bar == null || bar.Destroyed) { Close(); return; }
+            var count = new Dictionary<ThingDef, int>();
+            if (bar.Spawned)
+            {
+                // everything in reach, on the menu or off it
+                Map map = bar.Map;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, Building_SushiBar.StockRadius, true))
+                {
+                    if (!c.InBounds(map)) continue;
+                    List<Thing> here = c.GetThingList(map);
+                    for (int i = 0; i < here.Count; i++)
+                    {
+                        Thing t = here[i];
+                        if (t == null || !Dishes.IsDish(t.def) || t.IsForbidden(Faction.OfPlayer)) continue;
+                        int n; count.TryGetValue(t.def, out n); count[t.def] = n + t.stackCount;
+                    }
+                }
+            }
+            Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 150f + dishes.Count * 26f);
+            Widgets.BeginScrollView(body, ref scroll, view);
+            var l = new Listing_Standard();
+            l.Begin(view);
+            Text.Font = GameFont.Medium;
+            l.Label("The menu");
+            Text.Font = GameFont.Small;
+            float stars = Building_SushiBar.MarkupStars(bar.markup, false);
+            l.Label("Prices: " + Mathf.RoundToInt(bar.markup * 100f) + "% of a plate's worth" + (stars < 0f ? " (reviews lose " + (-stars).ToString("0.#") + " stars)" : stars > 0f ? " (reviews gain half a star)" : ""));
+            bar.markup = Mathf.Round(l.Slider(bar.markup, 0.7f, 2f) * 20f) / 20f;
+            l.Gap(8f);
+            l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach):");
+            for (int i = 0; i < dishes.Count; i++)
+            {
+                ThingDef d = dishes[i];
+                bool was = !bar.offMenu.Contains(d), on = was;
+                int n; count.TryGetValue(d, out n);
+                l.CheckboxLabeled(d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n, ref on, d.description);
+                if (on != was) { if (on) bar.offMenu.Remove(d); else bar.offMenu.Add(d); }
+            }
+            l.End();
+            Widgets.EndScrollView();
         }
     }
 
