@@ -1555,4 +1555,98 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- LEFTOVER SCRAPS. Trimmings come off the board with any dish made of fine fish or better (Cooking.Scraps), and
+       a counter or stove makes them up with rice or vegetables into a plain meal for the staff. -->
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_FishScraps</defName>
+    <label>fish trimmings</label>
+    <description>Skin, belly ends and the meat scraped off the bone: what is left on the board when fine fish is cut for a dish. Too ragged to plate, too good to throw out. They can be eaten as they are, cooked into a staff meal, or thrown on the water as bait. They do not keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FishScraps</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>RawBad</preferability>
+    </ingestible>
+    <comps Inherit="False">
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>1.5</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MealBase">
+    <defName>OS_StaffMeal</defName>
+    <label>staff meal</label>
+    <description>Fish trimmings fried up with rice or whatever vegetable is to hand, and eaten standing in the kitchen. It is not on any menu and no bar will sell it, but it is a hot meal made of what would have been thrown away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StaffMeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>300</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>3</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_MakeStaffMeal</defName>
+    <label>cook staff meal</label>
+    <description>Fry fish trimmings with rice or vegetables. Four trimmings and a little plant food make one plain meal.</description>
+    <jobString>Cooking a staff meal.</jobString>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishScraps</li>
+          </thingDefs>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_FishScraps</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_StaffMeal>1</OS_StaffMeal>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

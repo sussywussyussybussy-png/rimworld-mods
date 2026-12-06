@@ -126,6 +126,7 @@ namespace OpenSeas
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (d == null || d.ingestible == null) continue;
+                if (d.defName == Cooking.ScrapsName) continue;        // trimmings are not a fish to cook with
                 if (!LooksLikeFish(d) && !listed.Contains(d)) continue;
                 all.Add(d);
                 if (IsSashimi(d)) tiers[d] = Legendary; else plain.Add(d);
@@ -247,15 +248,39 @@ namespace OpenSeas
         static IEnumerable<Thing> MakeProducts_Post(IEnumerable<Thing> __result, List<Thing> ingredients)
         {
             if (__result == null) yield break;
+            bool dish = false;
             foreach (Thing t in __result)
             {
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients); }
+                    try { Dishes.Judge(t, ingredients); if (Dishes.IsDish(t.def)) dish = true; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                 }
                 yield return t;
             }
+            if (!dish) yield break;
+            Thing scraps = null;
+            try { scraps = Scraps(ingredients); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping the trimmings: " + e, 81223392); }
+            if (scraps != null) yield return scraps;
+        }
+
+        // Cutting fine fish for a dish leaves trimmings: the better the best fish in it, the more of them (one for fine,
+        // two for rare, three for legendary; common fish leave none worth keeping). They come off the board with the dish.
+        public const string ScrapsName = "OS_FishScraps";
+
+        static Thing Scraps(List<Thing> ingredients)
+        {
+            if (ingredients == null) return null;
+            int best = -1;
+            for (int i = 0; i < ingredients.Count; i++)
+                if (ingredients[i] != null) best = Mathf.Max(best, FishTiers.Of(ingredients[i].def));
+            if (best < FishTiers.Fine) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScrapsName);
+            if (def == null) return null;
+            Thing t = ThingMaker.MakeThing(def);
+            t.stackCount = best;
+            return t;
         }
     }
 

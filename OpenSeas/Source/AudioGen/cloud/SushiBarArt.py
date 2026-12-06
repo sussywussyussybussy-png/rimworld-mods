@@ -354,3 +354,40 @@ def banquet_icons():
         img.resize((128, 128), Image.LANCZOS).save(OUT + name + '.png')
 
 banquet_icons()
+
+# ---- leftovers: a heap of fish trimmings, and the staff meal made of them
+def scraps():
+    import math
+    S = 512; rnd = random.Random(12)
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([90, 330, 430, 430], fill=(0, 0, 0, 60))
+    cols = [(232, 120, 96), (206, 60, 62), (240, 222, 210), (150, 164, 178), (244, 160, 130)]
+    for k in range(22):
+        l = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ld = ImageDraw.Draw(l)
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 110)
+        x, y = 256 + r * math.cos(a), 300 + r * math.sin(a) * 0.55
+        w, h = rnd.uniform(40, 80), rnd.uniform(14, 26); c = cols[k % len(cols)]
+        ld.rounded_rectangle([x - w, y - h, x + w, y + h], radius=int(h), fill=c + (255,))
+        ld.line([(x - w * 0.6, y - h * 0.3), (x + w * 0.6, y - h * 0.3)], fill=(255, 255, 255, 110), width=5)
+        img.alpha_composite(l.rotate(rnd.uniform(-70, 70), resample=Image.BICUBIC, center=(x, y)))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'FishScraps.png')
+
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 150, 462, 470], fill=(0, 0, 0, 60))
+    d.ellipse([56, 126, 448, 446], fill=(130, 140, 150, 255)); d.ellipse([86, 152, 418, 420], fill=(96, 104, 112, 255))
+    d.ellipse([110, 170, 394, 400], fill=(240, 226, 190, 255))
+    for k in range(70):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.5 * 120
+        x, y = 252 + r * math.cos(a), 285 + r * math.sin(a) * 0.8
+        d.ellipse([x - 9, y - 6, x + 9, y + 6], fill=(250, 244, 226, 255))
+    for k in range(14):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 100)
+        x, y = 252 + r * math.cos(a), 285 + r * math.sin(a) * 0.8
+        d.rounded_rectangle([x - 22, y - 12, x + 22, y + 12], radius=10, fill=cols[k % 3] + (255,))
+    for k in range(16):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 110)
+        x, y = 252 + r * math.cos(a), 285 + r * math.sin(a) * 0.8
+        d.ellipse([x - 8, y - 5, x + 8, y + 5], fill=(84, 150, 70, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'StaffMeal.png')
+
+scraps()
