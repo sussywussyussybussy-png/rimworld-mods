@@ -371,6 +371,22 @@ namespace OpenSeas
         }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
 
+        // The waiting bench nearest this bar, within the same six cells (null if there is none).
+        public static Thing BenchNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_WaitingBench");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            Thing best = null;
+            float bestDist = 9999f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                float d = all[i].Position.DistanceTo(bar.Position);
+                if (d <= DecorRadius && d < bestDist) { best = all[i]; bestDist = d; }
+            }
+            return best;
+        }
+
         // The ice box (OS_IceBox): fish packed in it go off at half the pace. Every 250 ticks, half of what the warmth
         // of the place put on them in that time is taken off again. A live fish (rot below nothing) is left alone.
         public const float IceFactor = 0.5f;

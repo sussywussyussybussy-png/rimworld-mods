@@ -854,3 +854,28 @@ def icon_rush():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarRush.png')
 
 icon_rush()
+
+
+def waiting_bench():
+    # from above: a long low wooden bench with a red cushion along it and a small folded cloth at one end
+    W, H = 1024, 536
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    rnd = random.Random(68)
+    d.rounded_rectangle([50, 140, W - 30, H - 96], radius=30, fill=(0, 0, 0, 70))
+    for x in (90, W - 150):
+        d.rounded_rectangle([x, 110, x + 60, H - 110], radius=14, fill=(84, 56, 36, 255))
+    d.rounded_rectangle([40, 130, W - 40, H - 130], radius=26, fill=(134, 94, 56, 255))
+    d.rounded_rectangle([40, 130, W - 40, 160], radius=14, fill=(160, 116, 72, 255))
+    for k in range(5):
+        y = 176 + k * 44 + rnd.uniform(-4, 4)
+        d.line([(60, y), (W - 60, y + rnd.uniform(-5, 5))], fill=(118, 80, 46, 255), width=4)
+    d.rounded_rectangle([110, 164, W - 250, H - 164], radius=40, fill=(150, 40, 44, 255))
+    d.rounded_rectangle([122, 172, W - 262, 214], radius=20, fill=(190, 66, 66, 255))
+    for k in range(4):
+        x = 230 + k * 150
+        d.ellipse([x - 9, 258, x + 9, 276], fill=(110, 26, 32, 255))
+    d.rounded_rectangle([W - 216, 196, W - 90, H - 196], radius=12, fill=(232, 226, 206, 255))
+    d.line([(W - 216, 268), (W - 90, 268)], fill=(196, 188, 164, 255), width=6)
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'WaitingBench.png')
+
+waiting_bench()

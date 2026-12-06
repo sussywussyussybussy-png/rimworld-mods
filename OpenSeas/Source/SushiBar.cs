@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE WAITING BENCH (OS_WaitingBench; BarProgress.BenchNear, QueueTidy). With a bench within six cells of the bar,
+// those who queue wait on and around the bench instead of by the seats, and wait twice as long before they give
+// up. If the bar pours tea and has a pot in reach and a host at it, each of them is, once, poured a cup while they
+// wait: a pot is used up for every three cups, they leave a few silver for it, and the wait starts again for them.
+//
 // RUSH THE ORDER (the "Rush it" button, beside "Cook to order"; RushOrder). When diners wait for what the stock does
 // not have and the bar has a host who can leave it, the host may be sent to cook it themselves: the dishes are put
 // on the bills exactly as "Cook to order" does, and then the host is given the game's own order to work that table
@@ -338,6 +343,8 @@ namespace OpenSeas
         public List<int> queued = new List<int>();          // when each joined
         public int queueDay = -1;
         public const int QueueMost = 4, QueueFor = 2500;
+        List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
+        int benchCups;                                      // cups poured at the bench since the last pot was used up
 
         public override string Label { get { return barName.NullOrEmpty() ? base.Label : barName; } }
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
@@ -455,6 +462,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref hostTimes, "hostTimes", LookMode.Value);
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
             Scribe_Collections.Look(ref queued, "queued", LookMode.Value);
+            Scribe_Values.Look(ref benchCups, "benchCups");
             Scribe_Values.Look(ref queueDay, "queueDay", -1);
             Scribe_Values.Look(ref banquetStage, "banquetStage");
             Scribe_Values.Look(ref banquetUntil, "banquetUntil");
@@ -803,21 +811,41 @@ namespace OpenSeas
         void QueueTidy(int now)
         {
             while (queued.Count < queue.Count) queued.Add(now);
+            Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
+            if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
             for (int i = queue.Count - 1; i >= 0; i--)
             {
                 Pawn p = queue[i];
                 if (p == null || !BarMap.IsGuest(p) || p.Map != Map || p.jobs.curDriver is JobDriver_DineAtBar) { queue.RemoveAt(i); queued.RemoveAt(i); continue; }
-                if (now - queued[i] > QueueFor)
+                if (bench != null && !queueTea.Contains(p.thingIDNumber) && p.Position.InHorDistOf(bench.Position, 2.9f) && HostAvailable && host.CurJobDef == TendDef && Rand.Chance(0.3f))
+                {
+                    Thing pot = Tea();
+                    if (pot != null)
+                    {
+                        queueTea.Add(p.thingIDNumber);
+                        if (++benchCups >= 3)
+                        {
+                            benchCups = 0;
+                            Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
+                            if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
+                        }
+                        Pay(Rand.RangeInclusive(2, 5));
+                        queued[i] = now;
+                        MoteMaker.ThrowText(p.DrawPos, Map, "Tea while they wait", new Color(0.75f, 0.95f, 0.7f), 3.5f);
+                    }
+                }
+                if (now - queued[i] > QueueFor * (bench != null ? 2 : 1))
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     reputation = Mathf.Max(0f, reputation - 0.5f);
                     MoteMaker.ThrowText(p.DrawPos, Map, "Gave up queueing", new Color(1f, 0.5f, 0.4f), 3.5f);
                     continue;
                 }
-                if (p.Position.InHorDistOf(Position, 6.9f) || p.CurJobDef == JobDefOf.Goto) continue;
+                if (p.CurJobDef == JobDefOf.Goto) continue;
+                if (bench != null ? p.Position.InHorDistOf(bench.Position, 2.9f) : p.Position.InHorDistOf(Position, 6.9f)) continue;
                 IntVec3 near;
                 Map map = Map;
-                if (CellFinder.TryFindRandomCellNear(SeatCell(1), map, 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out near))
+                if (CellFinder.TryFindRandomCellNear(bench != null ? bench.Position : SeatCell(1), map, bench != null ? 1 : 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out near))
                     p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, near), JobCondition.InterruptForced, null, false, true);
             }
         }

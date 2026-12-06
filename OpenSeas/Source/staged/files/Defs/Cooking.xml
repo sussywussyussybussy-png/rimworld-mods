@@ -2925,4 +2925,35 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- THE WAITING BENCH (BarProgress.BenchNear, Building_SushiBar.QueueTidy): where the queue waits. It can be stood
+       on, so those who wait stand at it. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WaitingBench</defName>
+    <label>waiting bench</label>
+    <description>A long low bench with a cushion, for those waiting for a seat. With one within six cells of a sushi bar, people who queue wait at the bench, and wait twice as long before they give up. If the bar pours tea and has a pot and a host, each of them is poured a cup while they wait, and leaves a few silver for it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WaitingBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <costList>
+      <WoodLog>35</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>5</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>
