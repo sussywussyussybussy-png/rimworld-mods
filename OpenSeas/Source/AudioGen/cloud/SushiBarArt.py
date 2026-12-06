@@ -1224,6 +1224,7 @@ bottle_shelf()
 # ---- the clean bill certificate: a framed sheet on a little stand, with a dull grey seal; and the gold seal
 # that the code draws over it while the bar's last inspection was clean (same size, transparent but for the seal)
 def certificate():
+    import math
     S = 512
     img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     wood, dark, paper, ink = (150, 104, 62, 255), (104, 70, 40, 255), (246, 240, 222, 255), (90, 82, 72, 255)
