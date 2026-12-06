@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BOOKED BY NAME (bookName, bookWish; JobDriver_DineAtBar.wish, wishName; in Bookings, Seat, Serve, Finished). The
+// day's bookings are made in a name ("the Okuda party") and with a wish, told in the morning's message: a style of
+// dish, or the fish of the day. The first booked diner to sit down carries the wish. The bar gives them a dish
+// that answers it if the stock has one, before anything but a request or a pointed-at fish; if they get it their
+// booking's tip is doubled and the review says so, and if not the review says what they had asked for.
+// WishDay stands for "the fish of the day". The diner is whoever sits first, not a pawn made for the name.
+//
 // THE WEDDING PARTY (weddingStage, weddingDay, weddingGuests, weddingServed, weddingStars, weddingCake, nextWedding;
 // Wedding in BarTick, WeddingNow, WeddingAt, the lines in Finished). A bar with a name (reputation 45) is, every
 // three or four weeks, booked for a wedding three days ahead: twice as many guests as it has seats, from 17h to
@@ -377,6 +384,12 @@ namespace OpenSeas
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
+        public string bookName;                     // whose booking it is, and what they asked for (0: nothing)
+        public int bookWish;
+        public const int WishDay = 6;
+        static readonly string[] bookNames = { "Okuda", "Vance", "Maro", "Sellick", "Itsuki", "Corbray", "Teng", "Halloran", "Mizuno", "Arkwright", "Sato", "Delacroix", "Brandt", "Oyelaran", "Kessler", "Nakamura" };
+
+        public static string WishLabel(int wish) { return wish == WishDay ? "the fish of the day" : Diners.TasteLabel(wish); }
         public bool bookingsCalled;
         public const int KnowsAfter = 3;
         public const float CatRange = 12f;
@@ -487,6 +500,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref takeBookings, "takeBookings", true);
             Scribe_Values.Look(ref bookings, "bookings");
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
+            Scribe_Values.Look(ref bookName, "bookName");
+            Scribe_Values.Look(ref bookWish, "bookWish");
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
@@ -1027,7 +1042,11 @@ namespace OpenSeas
             if (BookedNow)
             {
                 JobDriver_DineAtBar booker = guest.jobs.curDriver as JobDriver_DineAtBar;
-                if (booker != null) { booker.booked = true; bookings--; }
+                if (booker != null)
+                {
+                    booker.booked = true; bookings--;
+                    if (bookWish > 0) { booker.wish = bookWish; booker.wishName = bookName; bookWish = 0; }
+                }
             }
             if (LastOrdersNow)
             {
@@ -1582,7 +1601,9 @@ namespace OpenSeas
                 int n = Rand.Chance(0.25f + reputation / 200f) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
                 if (n == 0) return;
                 bookings = n;
-                Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h. Keep the host free and the stock full.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                bookName = bookNames.RandomElement();
+                bookWish = BarProgress.FishOfDay != null && Rand.Chance(0.3f) ? WishDay : Rand.RangeInclusive(Diners.Raw, Diners.Stew);
+                Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h, in the name of " + bookName + ". They have asked for " + WishLabel(bookWish) + ": have it in the stock and their tip is doubled. Keep the host free.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
             // nobody about to keep the booking: the party is on its way
             if (BookedNow && !bookingsCalled)
@@ -1949,6 +1970,19 @@ namespace OpenSeas
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
+            if (pick == null && !BanquetOn)
+            {
+                // what they asked for when they booked
+                JobDriver_DineAtBar asked = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+                if (asked != null && asked.wish > 0)
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        bool answers;
+                        if (asked.wish == WishDay) { CompDish wc = stock[i].TryGetComp<CompDish>(); answers = wc != null && BarProgress.IsFishOfDay(wc.fish); }
+                        else answers = Diners.StyleOf(stock[i].def) == asked.wish;
+                        if (answers) { pick = stock[i]; break; }
+                    }
+            }
             if (pick == null && !BanquetOn && TalkDish != null && !Regulars.Is(diner))
                 for (int i = 0; i < stock.Count; i++) if (stock[i].def == talkDef) { pick = stock[i]; break; }
             if (pick == null && !BanquetOn)
@@ -2280,6 +2314,13 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
+            if (dining != null && dining.wish > 0 && !feast)
+            {
+                bool granted = dining.wish == WishDay ? ofDay : Diners.StyleOf(def) == dining.wish;
+                string party = dining.wishName.NullOrEmpty() ? "they" : "the " + dining.wishName + " party";
+                if (granted) { tip = Mathf.Max(tip, 0.1f) * 2f; why += ", and " + party + " had " + WishLabel(dining.wish) + ", as asked when booking"; }
+                else why += ", though " + party + " had asked for " + WishLabel(dining.wish) + " when booking";
+            }
             if (dining != null && dining.late && Hours) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", squeezed in before closing"; }
             if (feast)
             {
@@ -2556,7 +2597,7 @@ namespace OpenSeas
             else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT: " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
-            if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
+            if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();
             if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
@@ -3495,6 +3536,8 @@ namespace OpenSeas
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
         public bool booked;                 // they had a reservation
+        public int wish;                    // what the booking asked for (a style, or Building_SushiBar.WishDay)
+        public string wishName;             // and in whose name
         public bool late;                   // they sat down after last orders
         public bool tookSet;                // they were served the set menu: two plates
         public bool ceremony;               // the host made tea for them before the plate
@@ -3519,6 +3562,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref dishName, "dishName");
             Scribe_Defs.Look(ref pointed, "pointed");
             Scribe_Values.Look(ref booked, "booked");
+            Scribe_Values.Look(ref wish, "wish");
+            Scribe_Values.Look(ref wishName, "wishName");
             Scribe_Values.Look(ref late, "late");
             Scribe_Values.Look(ref tookSet, "tookSet");
             Scribe_Values.Look(ref ceremony, "ceremony");
