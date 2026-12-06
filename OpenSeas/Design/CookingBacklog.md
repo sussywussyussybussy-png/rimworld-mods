@@ -4,11 +4,13 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 1: diner types** (idea 1 in the backlog at the bottom). Parts 4, 1, 2, 3 and 5 are done.
+**Next: Part 6, round 2: the menu board** (top of the backlog at the bottom). Part 6 round 1 (diner types) is done.
 Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art,
 "to check locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push.
-For diner types the hooks are in `Source/SushiBar.cs`: `Building_SushiBar.Serve` (which dish a diner takes),
-`Finished` (stars, price) and `JobDriver_DineAtBar` (state per diner; add taste and purse there and save them).
+Hooks for the menu board in `Source/SushiBar.cs`: `Stock()` (what is on offer), `Serve` (what a diner takes),
+`Finished` (price and stars), `Diners` (taste, purse). A per-bar markup and a per-dish on/off list would be
+saved on `Building_SushiBar` and edited from a gizmo that opens a small window (see `God.cs` for float menus;
+check whether the mod has any `Window` subclass to model on before writing one).
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -160,23 +162,38 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     head to tail; damage it past 66% and 33% and the look changes each time; the crest rays spring from the
     crown and do not cross the head; its carcass still draws; frame rate with it on screen.
 
+- **Part 6 round 1, diner types** (`Source/SushiBar.cs`, new static class `Diners`).
+  - Taste (anything 25%, raw 27%, fried 14%, grilled 14%, stew 12%, grand 8%) and purse (pauper 22%, ordinary
+    56%, wealthy 20%, magnate 2%; a caravan's trader is at least wealthy), both hashed from the pawn's id, so
+    the same every visit and nothing to save.
+  - `Serve`: a dish to their taste if stocked; paupers take the cheapest, wealthy and magnates the dearest.
+  - `Finished`: +0.5 stars for a match, -0.5 for a miss; price x0.6/1/1.5/2.4 and tip x0.5/1/1.25/2 by purse.
+  - `BarMap.PickGuest` weights guests by purse and reputation. Taste and purse show as a text mote on
+    sitting and as "At the bar:" lines in the inspect string.
+  - To check locally: a diner sitting shows "wants ..., ..." over their head; stock only stew and see the
+    reviews of non-stew diners say "though they wanted ..."; a pauper takes the cheapest dish; the same
+    visitor shows the same taste on a second visit.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **Diner types.** Each diner has a taste (raw, fried, stew, rich) and a purse (pauper to magnate) shown when
-   they sit; matching the taste lifts the review, the purse sets the price. Makes stocking a menu a decision.
-2. **A menu board.** A per-bar list of which dishes are on offer and at what markup; a high markup earns more
-   but costs stars. Gives the player a price lever.
-3. **Fish of the day.** Each day one fish kind is in fashion: dishes made of it earn double tips. Sends divers
+1. **A menu board.** A per-bar list of which dishes are on offer and at what markup; a high markup earns more
+   but costs stars. Gives the player a price lever, and with diner tastes a reason to curate.
+2. **Fish of the day.** Each day one fish kind is in fashion: dishes made of it earn double tips. Sends divers
    after a particular fish.
-4. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
-5. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
+3. **Regulars.** Tastes are fixed per person now, so a diner who gave five stars can be remembered by name,
+   come back with friends, and be greeted with their usual.
+4. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
    plaque (a beauty item) or sink the bar.
+5. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
 6. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
    and gets a quality bump.
-7. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
-8. **Regulars.** A diner who gave five stars is remembered by name and comes back with friends.
-9. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
-10. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+7. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
+   sitting), so the player can cook to order before patience runs out.
+8. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
+9. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
+   a very large payment, a reputation crash if it fails.
+10. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+11. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.

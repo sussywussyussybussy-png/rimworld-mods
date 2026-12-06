@@ -15,6 +15,13 @@
 // came for the bar and nothing else (the game's own visitor group, called from here). From a modest reputation up,
 // somebody sends word of a SPECIAL REQUEST: a named dish of a named quality, wanted within some days, for a large
 // reward. The first diner to sit down while such a dish is in stock is the one who asked.
+//
+// DINERS ARE NOT ALIKE (Diners, at the foot of this file). Each has a TASTE - raw, fried, grilled, stew, the grand
+// dishes, or none in particular - and a PURSE, from pauper to magnate; both belong to the person and are the same
+// every time they come. They are shown over the diner's head on sitting down and on the bar's inspect pane. A diner
+// takes a dish to their taste if the stock has one and thinks better of the bar for it (half a star), and worse if it
+// has none. The purse sets what they will pay for the same plate, which dish they reach for (a pauper the cheapest, a
+// magnate the dearest), and how they tip. The better the bar is known, the more often the rich are the ones who come.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -225,6 +232,7 @@ namespace OpenSeas
             if (guest.CurJobDef != DineDef) return;
             seats[i] = guest;
             BarMap.Of(Map).Dined(guest);
+            MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest), new Color(0.85f, 0.95f, 1f), 4f);
             CallHost();
         }
 
@@ -298,7 +306,8 @@ namespace OpenSeas
         }
 
         // ---- serving one diner
-        // One dish leaves the stock. Richer bars draw diners who order the best there is; the rest take what they fancy.
+        // One dish leaves the stock: the one asked for by request if this is it; else one to the diner's taste if there
+        // is one; and among those, by their purse - a pauper the cheapest, the rich the dearest, the rest as they fancy.
         public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request)
         {
             def = null; quality = 2; value = 0f; request = false;
@@ -308,12 +317,21 @@ namespace OpenSeas
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
             if (pick == null)
             {
-                if (Rand.Chance(reputation / 140f))
+                int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
+                var liked = new List<Thing>();
+                if (taste != Diners.Any)
+                    for (int i = 0; i < stock.Count; i++) if (Diners.StyleOf(stock[i].def) == taste) liked.Add(stock[i]);
+                List<Thing> from = liked.Count > 0 ? liked : stock;
+                if (purse == Diners.Pauper || purse >= Diners.Wealthy)
                 {
                     float best = -1f;
-                    for (int i = 0; i < stock.Count; i++) { float v = stock[i].MarketValue; if (v > best) { best = v; pick = stock[i]; } }
+                    for (int i = 0; i < from.Count; i++)
+                    {
+                        float v = from[i].MarketValue;
+                        if (pick == null || (purse == Diners.Pauper ? v < best : v > best)) { best = v; pick = from[i]; }
+                    }
                 }
-                else pick = stock.RandomElement();
+                else pick = from.RandomElement();
             }
             if (pick == null) return false;
             CompDish cd = pick.TryGetComp<CompDish>();
@@ -358,11 +376,20 @@ namespace OpenSeas
             }
             catch (Exception) { }
             if (signature) stars += 0.5f;
+            // to their taste, or not
+            int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
+            if (taste != Diners.Any && !request)
+            {
+                if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
+                else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
+            }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
+            price *= Diners.PriceFactor(purse);
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            tip *= Diners.TipFactor(purse);
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
             Pay(silver);
@@ -445,6 +472,8 @@ namespace OpenSeas
             sb.AppendLine("Seats: " + SeatedCount() + " of " + SeatCount + " have a stool" + (BarProgress.LanternNear(this) ? ", lantern" : "") + (BarProgress.TankNear(this) ? ", fish tank" : ""));
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
+            for (int i = 0; i < seats.Count; i++)
+                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + Diners.Describe(seats[i]) + ")");
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
         }
@@ -552,7 +581,10 @@ namespace OpenSeas
                 if (!p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) continue;
                 able.Add(p);
             }
-            return able.Count == 0 ? null : able.RandomElement();
+            if (able.Count == 0) return null;
+            // the better the bar is known, the more often it is the rich who come to it
+            float rep = bar.reputation;
+            return able.RandomElementByWeight(delegate(Pawn p) { return 1f + Diners.Purse(p) * rep / 40f; });
         }
     }
 
@@ -652,6 +684,65 @@ namespace OpenSeas
             tend.defaultCompleteMode = ToilCompleteMode.Never;
             tend.handlingFacing = true;
             yield return tend;
+        }
+    }
+
+    // What each diner is like. Both come from who the person is (their id), so they are the same on every visit and
+    // need no saving.
+    public static class Diners
+    {
+        public const int Any = 0, Raw = 1, Fried = 2, Grilled = 3, Stew = 4, Grand = 5;
+        public const int Pauper = 0, Ordinary = 1, Wealthy = 2, Magnate = 3;
+        static readonly string[] tasteLabel = { "anything", "raw fish", "something fried", "something grilled", "a stew", "a grand dish" };
+        static readonly string[] purseLabel = { "pauper", "ordinary means", "wealthy", "magnate" };
+        static readonly float[] priceFactor = { 0.6f, 1f, 1.5f, 2.4f };
+        static readonly float[] tipFactor = { 0.5f, 1f, 1.25f, 2f };
+
+        static int Hash(Pawn p, int salt)
+        {
+            uint h = unchecked((uint)(p.thingIDNumber + salt * 7919) * 2654435761u);
+            h ^= h >> 15;
+            return (int)(h % 1000u);
+        }
+
+        public static int Taste(Pawn p)
+        {
+            if (p == null) return Any;
+            int h = Hash(p, 1);
+            return h < 250 ? Any : h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
+        }
+
+        // One in fifty is a magnate. Whoever does a caravan's trading is at least wealthy.
+        public static int Purse(Pawn p)
+        {
+            if (p == null) return Ordinary;
+            int h = Hash(p, 2);
+            int purse = h < 220 ? Pauper : h < 780 ? Ordinary : h < 980 ? Wealthy : Magnate;
+            if (purse < Wealthy && p.trader != null && p.trader.traderKind != null) purse = Wealthy;
+            return purse;
+        }
+
+        // Which taste a dish answers.
+        public static int StyleOf(ThingDef d)
+        {
+            if (d == null || d.defName == null) return Any;
+            string n = d.defName;
+            if (n.StartsWith("OS_Dish_Signature") || n == "OS_Dish_Omakase") return Grand;
+            if (n == "OS_Dish_Tempura") return Fried;
+            if (n == "OS_Dish_GrilledFish") return Grilled;
+            if (n == "OS_Dish_FishStew") return Stew;
+            return Raw;
+        }
+
+        public static string TasteLabel(int taste) { return tasteLabel[Mathf.Clamp(taste, 0, tasteLabel.Length - 1)]; }
+        public static string PurseLabel(int purse) { return purseLabel[Mathf.Clamp(purse, 0, purseLabel.Length - 1)]; }
+        public static float PriceFactor(int purse) { return priceFactor[Mathf.Clamp(purse, 0, 3)]; }
+        public static float TipFactor(int purse) { return tipFactor[Mathf.Clamp(purse, 0, 3)]; }
+
+        public static string Describe(Pawn p)
+        {
+            int t = Taste(p);
+            return (t == Any ? "will eat anything" : "wants " + TasteLabel(t)) + ", " + PurseLabel(Purse(p));
         }
     }
 }
