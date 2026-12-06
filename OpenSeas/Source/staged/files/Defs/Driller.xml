@@ -6,7 +6,7 @@
   <ThingDef ParentName="OS_LeviathanBase">
     <defName>OS_Driller</defName>
     <label>Driller</label>
-    <description>A sawshark as long as a ship and wider than a house, the green of old copper with rust-red bands, lit from inside by amber pores. A third of its length is the saw: a flat bone blade edged with teeth the length of an arm, and the teeth run round it like a chain.\n\nIt does not hunt. It goes through the sea bed from one side to the other, and whatever is between is sawn through: rock, walls, machines, fish, people. It cannot be turned and it does not go around. Hurt badly enough, it will stop and deal with what hurt it.</description>
+    <description>A sawshark as long as a ship and wider than a house, the green of old copper with rust-red bands, lit from inside by amber pores. A third of its length is the saw: a flat bone blade edged with teeth the length of an arm, and the teeth run round it like a chain.\n\nIt is very old. Its hide is pitted and patched with the pale skin of healed wounds, crusted with barnacles and coral, and still carries the harpoons of people who are long dead. Its fins are torn, one eye has gone to milk, and the saw is chipped and cracked and has lost its tip; no two of its teeth match, and the chain of them grinds and catches as it runs. None of this has slowed it.\n\nIt does not hunt. It goes through the sea bed from one side to the other, and whatever is between is sawn through: rock, walls, machines, fish, people. It cannot be turned and it does not go around. Hurt badly enough, it will stop and deal with what hurt it.</description>
     <thingClass>OpenSeas.DrillerPart</thingClass>
     <statBases>
       <ArmorRating_Sharp>0.5</ArmorRating_Sharp>

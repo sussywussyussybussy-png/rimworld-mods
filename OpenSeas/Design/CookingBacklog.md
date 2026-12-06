@@ -4,14 +4,17 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 5, the visual overhaul of the Driller and the King of Herrings.** Parts 4, 1, 2 and 3 are done.
-Part 5 (see the brief): redraw the Driller scrappy and old (`Source/DrillerArt.cs`, `DrillerDraw.cs`) and the
-King of Herrings (`Source/EnvoyArt.cs`, `EnvoyDraw.cs`). Read both art files in full first; they paint textures
-in code. Do the Driller in one round and the King in the next. After Part 5, Part 6: take the top idea from the
-backlog at the bottom of this file, build it fully, add new ideas, repeat.
+**Next: Part 5 round 5b, the King of Herrings' visual overhaul.** The Driller (round 5a) is done.
+Round 5b (see the brief, Part 5): `Source/EnvoyArt.cs`, `EnvoyDraw.cs`. Regal and otherworldly: a mirror sheen
+that shifts as it moves, iridescent edges, a crest of long translucent red rays that ripple independently,
+flowing oar fins, bioluminescent pulses along the flanks, a crown-like crest; the boss phases (`phase` on
+`EnvoySea`) visible in its look. After 5b, Part 6: take the top idea from the backlog at the bottom of this file.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
+The painted art CAN be seen in the cloud: the `*Art.cs` files use no game types, so compile them with a small
+`Main` that calls e.g. `DrillerArt.Skin()` and dumps each `FeederTex` (W, H, RGBA bytes), run it with `mono`,
+and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs DrillerArt.cs LeviathanArt.cs FeederArt.cs`).
 
 ## Done
 - **Part 4, diagonal ripsaw boring** (`Source/DrillerSaw.cs`).
@@ -123,8 +126,25 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
     tank's storage tab lists fish only and fish in it stay at full freshness; every trader lists dishes in the
     sell column; the log's patch notes list the two "sushi bar:" lines.
 
+- **Part 5 round 5a, the Driller, scrappy and old** (`Source/DrillerArt.cs`, `DrillerDraw.cs`, description text).
+  - Body: dulled, blotched, pitted hide; six patches of pale regrown skin with ridged edges; healed gashes and a
+    three-claw rake; crusts of big barnacles with coral; five broken teeth and three rusted harpoons with rope in
+    its back; fins torn differently each side (`Tear`); frayed fin webs; silt in the folds; one cloudy eye with a
+    scar through it; a fifth of its pores dead and a quarter dim; second dorsal fin shortened, a bite in the first.
+  - Saw: chipped edges, tip snapped at a slant, rust streaks, pits, four cracks grown over, a collar of new bone
+    where it once broke, wedged stones, barnacles at the root, one feeler bitten short.
+  - Teeth: the strip is now eight mismatched places over `TeethPeriod` (4) cells: long, short, missing, rusted
+    black, a stump, regrown white and crooked, short, chipped.
+  - Drawer: the chain runs in surges and catches and jumps (smooth only flat out); gill slits flutter; flakes
+    and silt puffs are shed from the flanks (drawn only, Unity's random numbers); the cloudy eye is dim.
+  - Checked in the cloud by rendering the textures (see the tooling note). Not checked: anything in `DrillerDraw`.
+  - To check locally: build; summon the Driller; body, saw and teeth look as described and the teeth still sit
+    on the blade's edge; the cloudy eye's dim glow is on the same side as the cloudy eye in the texture; gill
+    slits sit on the painted gills and follow the body's sway; specks appear at the flanks and do not flood the
+    screen at charge speed; the chain's stutter reads as grinding, not as lag; its carcass still draws.
+
 ## To do, in order
-1. Part 5: visual overhaul of the Driller, then the King of Herrings.
+1. Part 5 round 5b: visual overhaul of the King of Herrings.
 2. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
