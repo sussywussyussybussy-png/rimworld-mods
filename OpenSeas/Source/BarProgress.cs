@@ -71,6 +71,8 @@ namespace OpenSeas
         public float rivalStanding = 60f;
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
+        public int feudEndTick;         // when the last feud was won (0: not yet noted)
+        public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
@@ -293,6 +295,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
             Scribe_Values.Look(ref feudOver, "feudOver");
+            Scribe_Values.Look(ref feudEndTick, "feudEndTick");
+            Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
@@ -1036,7 +1040,13 @@ namespace OpenSeas
         public static void Seated(Building_SushiBar bar, Pawn guest, int now)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || guest == null || bar == null || w.rival != null || bar.BanquetOn || w.feudOver) return;
+            if (w == null || guest == null || bar == null || w.rival != null || bar.BanquetOn) return;
+            if (w.feudOver)
+            {
+                try { NewRival(bar, now); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a new rival: " + e, 81223476); }
+                return;
+            }
             if (w.nextRival == 0) w.nextRival = now + Rand.Range(6 * Day, 10 * Day);
             if (now < w.nextRival || bar.reputation < 60f) return;
             if (Critic.Is(guest) || Regulars.Is(guest) || !Rand.Chance(0.3f)) return;
@@ -1051,6 +1061,45 @@ namespace OpenSeas
         // the feud: the rival sends a gift of silver and no more diners. Three points to the rival and a lead of two
         // costs custom: the bar loses five reputation and its next visitors are put off two days, and the count
         // starts again.
+        // A NEW RIVAL (BarWorld.feudEndTick, rivalsBeaten; NewRival, SpotNeed). A won feud is not the end of it. A
+        // season (fifteen days) after one ends, with a bar still at sixty or better, another bar takes notice: a new
+        // name, a standing ten higher for every rival already beaten (seventy, eighty, at most ninety-five, so the
+        // colony's own name must be higher to end it), and diners who are harder to tell: the host needs Social 10
+        // for the second rival, 12 for the third, and 14 from then on. The count of points starts again. A feud
+        // that was won before this was written is noted when a diner next sits down, and the season runs from then.
+        public const int Season = 15;
+
+        public static int SpotNeed
+        {
+            get
+            {
+                BarWorld w = BarWorld.Get;
+                return Math.Min(14, SpotSkill + 2 * (w == null ? 0 : w.rivalsBeaten));
+            }
+        }
+
+        static void NewRival(Building_SushiBar bar, int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.feudOver) return;
+            if (w.feudEndTick <= 0) { w.feudEndTick = now; if (w.rivalsBeaten <= 0) w.rivalsBeaten = 1; return; }
+            if (now < w.feudEndTick + Season * Day || bar.reputation < 60f) return;
+            string old = w.rivalName;
+            for (int tries = 0; tries < 20; tries++)
+            {
+                w.rivalName = "The " + rivalFirst.RandomElement() + " " + rivalSecond.RandomElement();
+                if (w.rivalName != old) break;
+            }
+            w.rivalStanding = Mathf.Min(95f, 60f + 10f * w.rivalsBeaten);
+            w.feudWon = 0; w.feudLost = 0;
+            w.feudOver = false;
+            w.feudEndTick = 0;
+            w.nextRival = now + Rand.Range(3 * Day, 6 * Day);
+            Find.LetterStack.ReceiveLetter("A new rival: " + w.rivalName,
+                "With " + (old.NullOrEmpty() ? "the old rival" : old) + " out of it, another bar has taken notice of " + bar.Label + ": " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ".\n\nIt will send its own people to eat and complain, and they are better at it. A host now needs Social " + SpotNeed + " to tell one before the plate goes out. As before: show three the door, keep the lead, and keep the bar's name above theirs.",
+                LetterDefOf.NegativeEvent, new LookTargets(bar));
+        }
+
         static readonly string[] rivalFirst = { "Golden", "Jade", "Laughing", "Crooked", "Three", "Black", "Lucky", "Sleeping", "Imperial", "Honest" };
         static readonly string[] rivalSecond = { "Carp", "Crane", "Anchor", "Lantern", "Oyster", "Dragon", "Gull", "Pearl", "Net", "Kettle" };
 
@@ -1066,8 +1115,8 @@ namespace OpenSeas
         {
             BarWorld w = BarWorld.Get;
             if (w == null || w.rivalName.NullOrEmpty()) return null;
-            if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards.";
-            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ". Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + ".";
+            if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards. Rivals seen off: " + Math.Max(1, w.rivalsBeaten) + ". Another will take notice in time.";
+            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ". Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
         }
 
         // won: the colony's bar saw the diner off; otherwise the bad review landed.
@@ -1081,6 +1130,8 @@ namespace OpenSeas
             if (w.feudWon >= 3 && w.feudWon > w.feudLost && bar.reputation > w.rivalStanding)
             {
                 w.feudOver = true;
+                w.feudEndTick = Find.TickManager.TicksGame;
+                w.rivalsBeaten++;
                 int gift = 400 + 50 * w.feudWon;
                 bar.FeudGift(gift);
                 Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar.", LetterDefOf.PositiveEvent, new LookTargets(bar));
@@ -1120,7 +1171,7 @@ namespace OpenSeas
             if (d == null || d.Bar != bar || !d.Unserved) return null;
             Pawn host = bar.host;
             if (host == null || host.skills == null || !bar.HostAtPost) return null;
-            return host.skills.GetSkill(SkillDefOf.Social).Level >= SpotSkill ? p : null;
+            return host.skills.GetSkill(SkillDefOf.Social).Level >= SpotNeed ? p : null;
         }
     }
 
