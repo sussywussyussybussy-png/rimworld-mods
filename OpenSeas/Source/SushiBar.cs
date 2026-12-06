@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TWO BARS, TWO CROWDS (following; BarMap.Follow, BarMap.PickGuest). With more than one bar on a map, a diner who
+// gives a bar five stars becomes one of its following (the last thirty are kept, and a diner follows one bar at a
+// time). When seats are filled, a bar's own followers are four times as likely to be picked as anybody else, and
+// while the bar they follow is open and within its hours, another bar gets them only one time in five. A bar's
+// inspect pane counts its following. With one bar on the map nothing is kept, since there is no choice to make.
+//
 // THE NAME OVER THE DOOR (showName; BarMap.MapComponentOnGUI, Dialog_NameBar.Suggest). A named bar's name is drawn
 // as a label over it on the map, as a pawn's is, unless the camera is far out or the tick in the rename window is
 // off. The rename window has a Suggest button that puts a made-up name in the box (it is kept only on OK).
@@ -289,6 +295,7 @@ namespace OpenSeas
         public bool pourTea = true;
         public bool runTabs;
         public string barName;
+        public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
@@ -372,6 +379,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
+            Scribe_Collections.Look(ref following, "following", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (following == null) following = new List<Pawn>();
+                following.RemoveAll(delegate(Pawn f) { return f == null; });
+            }
             Scribe_Values.Look(ref showName, "showName", true);
             Scribe_Values.Look(ref takeBookings, "takeBookings", true);
             Scribe_Values.Look(ref bookings, "bookings");
@@ -1897,6 +1910,12 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest book: " + e, 81223424); }
             try
             {
+                if (stars >= 5f && !feast && !rival && BarMap.Of(Map).Follow(this, diner))
+                    MoteMaker.ThrowText(diner.DrawPos, Map, "Will come back to " + Label, new Color(1f, 0.93f, 0.7f), 4f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bar's following: " + e, 81223427); }
+            try
+            {
                 int talkNow = GenLocalDate.DayOfYear(Map);
                 if (stars >= 5f && !feast && !rival && TalkDish == null && talkDay != talkNow && Rand.Chance(0.25f))
                 {
@@ -2063,6 +2082,7 @@ namespace OpenSeas
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(closeHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
+            if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (wantDef != null)
             {
@@ -2789,6 +2809,38 @@ namespace OpenSeas
 
         public void Dined(Pawn p) { dined[p.thingIDNumber] = Find.TickManager.TicksGame; }
 
+        // This diner gave this bar five stars: with another bar on the map to choose from, it is this one they follow.
+        public const int FollowMost = 30;
+
+        public bool Follow(Building_SushiBar bar, Pawn diner)
+        {
+            if (bar == null || diner == null || bars.Count < 2) return false;
+            for (int i = 0; i < bars.Count; i++)
+            {
+                Building_SushiBar o = bars[i];
+                if (o == null || o.following == null) continue;
+                o.following.RemoveAll(delegate(Pawn f) { return f == null || f.Dead || f.Destroyed; });
+                if (o != bar) o.following.Remove(diner);
+            }
+            if (bar.following == null) bar.following = new List<Pawn>();
+            if (bar.following.Contains(diner)) return false;
+            bar.following.Add(diner);
+            while (bar.following.Count > FollowMost) bar.following.RemoveAt(0);
+            return true;
+        }
+
+        // The other bar this guest follows, if it is open for them now.
+        Building_SushiBar Elsewhere(Building_SushiBar bar, Pawn p)
+        {
+            for (int i = 0; i < bars.Count; i++)
+            {
+                Building_SushiBar o = bars[i];
+                if (o == null || o == bar || !o.Spawned || !o.open || !o.Hours || o.following == null) continue;
+                if (o.following.Contains(p)) return o;
+            }
+            return null;
+        }
+
         public static bool IsGuest(Pawn p)
         {
             if (p == null || !p.Spawned || p.Dead || p.Downed || p.RaceProps == null || !p.RaceProps.Humanlike) return false;
@@ -2819,12 +2871,13 @@ namespace OpenSeas
                 int last;
                 if (!bar.BanquetOn && dined.TryGetValue(p.thingIDNumber, out last) && now - last < Again) continue;
                 if (!p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) continue;
+                if (!bar.BanquetOn && bars.Count > 1 && Elsewhere(bar, p) != null && !Rand.Chance(0.2f)) continue;
                 able.Add(p);
             }
             if (able.Count == 0) return null;
             // the better the bar is known, the more often it is the rich who come to it
             float rep = bar.reputation;
-            return able.RandomElementByWeight(delegate(Pawn p) { return 1f + Diners.Purse(p) * rep / 40f; });
+            return able.RandomElementByWeight(delegate(Pawn p) { return (1f + Diners.Purse(p) * rep / 40f) * (bar.following != null && bar.following.Contains(p) ? 4f : 1f); });
         }
     }
 
