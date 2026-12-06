@@ -1,0 +1,54 @@
+// THE BOTTLE SHELF (OS_BottleShelf). A small shelf to stand behind the bar. It shows the bottles of sake the bar's
+// regulars have had kept for them (BarWorld.bottleKeepers, with the kept bottle in SushiBar.cs): one bottle is
+// drawn on it for each keeper, up to six, three to a shelf (BarMap.DrawShelves draws them over the building). Each
+// bottle on it is worth two points of beauty to the shelf (StatPart_FameScroll counts them with the scroll's
+// names). And a bar with a shelf of three bottles or more within six cells looks like a place with a following:
+// its seats fill a tenth faster (BarProgress.ShelfBottlesNear, in the bar's draw of diners). The shelf itself holds
+// nothing: the bottles are the regulars', and go when a regular finishes theirs or stops being one.
+// C# 5.
+using System;
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class Building_BottleShelf : Building
+    {
+        public const int Most = 6;          // bottles shown
+        public const int Following = 3;     // bottles that make a following
+        public const string DefName = "OS_BottleShelf";
+
+        public static int Shown() { return Mathf.Min(Most, Regulars.Bottles()); }
+
+        public override string GetInspectString()
+        {
+            var sb = new StringBuilder();
+            string b = base.GetInspectString();
+            if (!b.NullOrEmpty()) sb.AppendLine(b);
+            try
+            {
+                BarWorld w = BarWorld.Get;
+                int n = Regulars.Bottles();
+                if (n == 0) sb.AppendLine("No bottles kept yet. A regular who drinks sake at the bar may have one kept.");
+                else
+                {
+                    var names = new StringBuilder();
+                    for (int i = 0; i < w.bottleKeepers.Count && i < Most; i++)
+                    {
+                        if (w.bottleKeepers[i] == null) continue;
+                        if (names.Length > 0) names.Append(", ");
+                        names.Append(w.bottleKeepers[i].LabelShort);
+                    }
+                    sb.AppendLine("Bottles kept: " + n + (n > Most ? " (" + Most + " shown)" : "") + " (beauty +" + (2 * Mathf.Min(Most, n)) + ")");
+                    if (names.Length > 0) sb.AppendLine("For: " + names);
+                }
+                sb.AppendLine(n >= Following ? "A bar within " + BarProgress.DecorRadius.ToString("0") + " cells fills its seats a tenth faster." : "With " + Following + " bottles, a bar within " + BarProgress.DecorRadius.ToString("0") + " cells fills its seats a tenth faster.");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the bottle shelf: " + e, 81223473); }
+            return sb.ToString().TrimEndNewlines();
+        }
+    }
+}

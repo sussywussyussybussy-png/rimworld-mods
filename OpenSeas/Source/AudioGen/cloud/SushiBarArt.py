@@ -1191,3 +1191,32 @@ def prep_list():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'PrepList.png')
 
 prep_list()
+
+# ---- the bottle shelf: a two-tier wooden shelf seen from the front, empty (the bottles are drawn on it by the
+# code, one per regular with a kept bottle), and the bottle itself in pale glaze so it can be tinted
+def bottle_shelf():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    wood, dark, lite = (150, 104, 62, 255), (104, 70, 40, 255), (182, 134, 86, 255)
+    d.ellipse([70, 440, 442, 492], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([64, 40, 448, 470], radius=14, fill=dark)                       # the back board
+    d.rounded_rectangle([84, 58, 428, 232], radius=6, fill=(84, 56, 34, 255))           # upper recess
+    d.rounded_rectangle([84, 262, 428, 438], radius=6, fill=(84, 56, 34, 255))          # lower recess
+    for y in (232, 438):
+        d.rectangle([64, y, 448, y + 30], fill=wood); d.line([(64, y + 3), (448, y + 3)], fill=lite, width=6)
+        d.line([(64, y + 30), (448, y + 30)], fill=(70, 46, 28, 255), width=5)
+    d.rectangle([64, 40, 84, 470], fill=wood); d.rectangle([428, 40, 448, 470], fill=wood)
+    d.rectangle([64, 30, 448, 58], fill=wood); d.line([(64, 34), (448, 34)], fill=lite, width=6)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BottleShelf.png')
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    body, shade, label = (238, 238, 232, 255), (190, 190, 184, 255), (250, 246, 230, 255)
+    d.rounded_rectangle([150, 190, 362, 500], radius=44, fill=body, outline=shade, width=14)
+    d.polygon([(170, 220), (220, 110), (292, 110), (342, 220)], fill=body, outline=shade)
+    d.rounded_rectangle([212, 30, 300, 130], radius=14, fill=body, outline=shade, width=12)
+    d.rounded_rectangle([204, 14, 308, 56], radius=10, fill=(120, 90, 60, 255))
+    d.rectangle([176, 290, 336, 420], fill=label, outline=(120, 110, 96, 255), width=8)
+    d.line([(256, 310), (256, 400)], fill=(60, 54, 50, 255), width=16)
+    d.line([(188, 220), (188, 470)], fill=(255, 255, 255, 255), width=14)
+    img.resize((64, 128), Image.LANCZOS).save(OUT + 'ShelfBottle.png')
+
+bottle_shelf()

@@ -1683,6 +1683,7 @@ namespace OpenSeas
             if (HappyNow) chance *= 1.5f;
             chance *= SignDraw;
             chance *= LuckyDraw;
+            if (BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) chance *= 1.1f;
             if (FestivalNow) chance *= 2f;
             bool missed = missLeft > 0 && missDay == GenLocalDate.DayOfYear(Map);
             if (missed) chance = 1f;        // the day after a day off
@@ -3665,6 +3666,7 @@ namespace OpenSeas
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT: " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
+            if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
@@ -4488,11 +4490,48 @@ namespace OpenSeas
             }
         }
 
+        // The kept bottles on every bottle shelf: one for each keeper, three to a shelf, in three glazes by turns.
+        static Material[] bottleMats;
+        static ThingDef shelfDef;
+        static bool shelfLooked;
+        void DrawShelves()
+        {
+            if (!shelfLooked) { shelfLooked = true; shelfDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BottleShelf.DefName); }
+            if (shelfDef == null) return;
+            List<Thing> shelves = map.listerThings.ThingsOfDef(shelfDef);
+            if (shelves.Count == 0) return;
+            int n = Building_BottleShelf.Shown();
+            if (n <= 0) return;
+            if (bottleMats == null)
+                bottleMats = new Material[]
+                {
+                    MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.55f, 0.75f, 0.6f)),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.9f, 0.86f, 0.74f)),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.5f, 0.62f, 0.85f))
+                };
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            for (int i = 0; i < shelves.Count; i++)
+            {
+                Thing t = shelves[i];
+                if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map)) continue;
+                Vector3 at = t.DrawPos;
+                for (int k = 0; k < n; k++)
+                {
+                    float x = at.x - 0.24f + 0.24f * (k % 3);
+                    float z = at.z + (k < 3 ? 0.2f : -0.2f);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(0.22f, 1f, 0.36f)), bottleMats[k % 3], 0);
+                }
+            }
+        }
+
         public override void MapComponentUpdate()
         {
             if (Find.CurrentMap != map) return;
             try { DrawPlates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the rims of the best dishes: " + e, 81223452); }
+            try { DrawShelves(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the kept bottles: " + e, 81223474); }
             if (bars.Count == 0) return;
             try { DrawTickets(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }

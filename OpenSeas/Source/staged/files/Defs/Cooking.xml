@@ -3669,4 +3669,36 @@
       </li>
     </stages>
   </HediffDef>
+
+  <!-- THE BOTTLE SHELF (Source/BottleShelf.cs): shows the regulars' kept bottles; three or more fill seats faster. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_BottleShelf</defName>
+    <label>bottle shelf</label>
+    <description>A small two-tier shelf to stand behind a sushi bar. A bottle appears on it for every regular who has sake kept at the bar, up to six, and each is worth two points of beauty. With three bottles or more on show, a bar within six cells looks like a place with a following and fills its seats a tenth faster. A second shelf adds nothing.</description>
+    <thingClass>OpenSeas.Building_BottleShelf</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BottleShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>40</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>40</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>
