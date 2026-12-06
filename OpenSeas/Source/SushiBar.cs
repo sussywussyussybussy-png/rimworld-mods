@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// GARNISHES (Side). As wasabi and soy go with raw dishes, so grated radish goes with fried ones (OS_Garnish_Radish),
+// a cut citron with grilled fish (OS_Garnish_Citron) and chopped scallion with stew (OS_Garnish_Scallion): each is
+// grown, made up at a counter or stove, kept in the stock ring and used one a plate, for half a star and a little on
+// the bill. The grand dishes are dressed in the kitchen and take none. One menu switch governs them all.
+//
 // THE QUEUE (queue, queued; Queue in BarTick). When every seat is taken, people who would have sat down wait near
 // the bar instead, up to four of them, and are given the next seats before anybody else. One who has queued for an
 // hour gives up (no review, but it is not good for the bar's name: half a point). The first time each day the queue
@@ -346,6 +351,18 @@ namespace OpenSeas
 
         // The first set of wasabi and soy in reach, if the bar sets them out.
         public Thing Condiments() { return setCondiments ? InReach("OS_CondimentSet") : null; }
+
+        // What goes beside a dish of this style, if the bar sets sides out and has one; how the review puts it.
+        static readonly string[] sideDef = { null, "OS_CondimentSet", "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", null };
+        static readonly string[] sideSaid = { null, "with wasabi and soy", "with grated radish", "with a cut citron", "with fresh scallion", null };
+
+        public Thing Side(int style, out string said)
+        {
+            said = null;
+            if (!setCondiments || style < 0 || style >= sideDef.Length || sideDef[style] == null) return null;
+            said = sideSaid[style];
+            return InReach(sideDef[style]);
+        }
 
         Thing InReach(string defName)
         {
@@ -911,18 +928,18 @@ namespace OpenSeas
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
             if (theUsual) { stars += 0.5f; why += ", and given their usual"; }
-            // wasabi and soy, with raw fish
+            // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
             float sides = 0f;
-            if (Diners.StyleOf(def) == Diners.Raw)
             {
-                Thing set = Condiments();
+                string sideWords;
+                Thing set = Side(Diners.StyleOf(def), out sideWords);
                 if (set != null)
                 {
                     sides = set.MarketValue * 2f;
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += 0.5f;
-                    why += ", with wasabi and soy";
+                    why += ", " + sideWords;
                 }
             }
             // a drink with it
@@ -1479,7 +1496,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
-            l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
+            l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
             {
                 var opts = new List<FloatMenuOption>();

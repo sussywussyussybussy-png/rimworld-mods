@@ -536,3 +536,85 @@ def icon_order():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarOrder.png')
 
 icon_order()
+
+# ---- garnishes: radish, citron and scallion, each as a plant (two looks), a harvest and a dish of garnish
+def garnishes():
+    import math, os
+    S = 512
+    def save(img, path):
+        os.makedirs(os.path.dirname(OUT + path), exist_ok=True)
+        img.resize((128, 128), Image.LANCZOS).save(OUT + path + '.png')
+    def new(): 
+        img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); return img, ImageDraw.Draw(img)
+    def dish(d, fill):
+        d.ellipse([86, 250, 446, 450], fill=(0, 0, 0, 60))
+        d.ellipse([70, 220, 430, 420], fill=(46, 44, 50, 255)); d.ellipse([100, 240, 400, 400], fill=(66, 62, 72, 255))
+    for seed, name in ((31, 'A'), (32, 'B')):
+        rnd = random.Random(seed)
+        img, d = new()                                             # radish: rough leaves, the white shoulder showing
+        for k in range(7):
+            a = math.radians(-155 + k * 22 + rnd.uniform(-6, 6)); r = rnd.uniform(150, 230)
+            x, y = 256 + r * math.cos(a), 440 + r * math.sin(a)
+            d.line([(256, 440), (x, y)], fill=(150, 190, 120, 255), width=14)
+            for j in range(4):
+                t = 0.4 + j * 0.18; px, py = 256 + (x - 256) * t, 440 + (y - 440) * t; w = 34 - j * 4
+                d.ellipse([px - w, py - w * 0.7, px + w, py + w * 0.7], fill=(70 + rnd.randint(-8, 8), 150 + rnd.randint(-12, 12), 70, 255))
+        d.rounded_rectangle([212, 420, 300, 508], radius=36, fill=(244, 242, 232, 255))
+        save(img, 'RadishPlant/RadishPlant' + name)
+        img, d = new()                                             # citron: a dark bush with yellow fruit
+        d.line([(256, 500), (256, 360)], fill=(96, 74, 50, 255), width=24)
+        for k in range(60):
+            a = rnd.uniform(math.pi, 2 * math.pi); r = rnd.uniform(0, 1) ** 0.5 * 180
+            x, y = 256 + r * math.cos(a), 390 + r * math.sin(a); w = rnd.uniform(26, 40)
+            d.ellipse([x - w, y - w * 0.6, x + w, y + w * 0.6], fill=(40 + rnd.randint(-8, 8), 110 + rnd.randint(-14, 14), 56, 255))
+        for k in range(7):
+            a = rnd.uniform(math.pi * 1.05, math.pi * 1.95); r = rnd.uniform(40, 160)
+            x, y = 256 + r * math.cos(a), 390 + r * math.sin(a)
+            d.ellipse([x - 22, y - 20, x + 22, y + 20], fill=(226, 210, 80, 255)); d.ellipse([x - 12, y - 12, x - 2, y - 4], fill=(246, 236, 150, 255))
+        save(img, 'CitronPlant/CitronPlant' + name)
+        img, d = new()                                             # scallion: a clump of thin green blades
+        for k in range(16):
+            x0 = 256 + rnd.uniform(-46, 46); x1 = x0 + rnd.uniform(-110, 110); top = rnd.uniform(70, 220)
+            d.line([(x0, 500), (x0 + (x1 - x0) * 0.4, 330), (x1, top)], fill=(70 + rnd.randint(-10, 10), 160 + rnd.randint(-16, 16), 80, 255), width=16, joint='curve')
+        d.rounded_rectangle([200, 440, 312, 506], radius=20, fill=(236, 240, 226, 255))
+        save(img, 'ScallionPlant/ScallionPlant' + name)
+    rnd = random.Random(40)
+    img, d = new()                                                 # radish root
+    d.line([(150, 370), (360, 180)], fill=(0, 0, 0, 60), width=96)
+    d.line([(140, 350), (350, 160)], fill=(244, 242, 232, 255), width=92)
+    d.ellipse([94, 304, 186, 396], fill=(244, 242, 232, 255)); d.line([(110, 380), (70, 430)], fill=(236, 232, 220, 255), width=14)
+    for k in range(3): d.line([(350, 160), (400 + k * 30, 80 + k * 26)], fill=(80, 160, 76, 255), width=20)
+    save(img, 'RadishRaw')
+    img, d = new()                                                 # citrons
+    for (x, y) in ((190, 300), (320, 280), (260, 200)):
+        d.ellipse([x - 78, y - 62, x + 86, y + 78], fill=(0, 0, 0, 50))
+        d.ellipse([x - 80, y - 70, x + 80, y + 70], fill=(220, 206, 76, 255)); d.ellipse([x - 50, y - 46, x - 10, y - 18], fill=(244, 236, 150, 255))
+        d.ellipse([x + 56, y - 8, x + 76, y + 10], fill=(110, 140, 60, 255))
+    save(img, 'CitronRaw')
+    img, d = new()                                                 # a bunch of scallions, tied
+    for k in range(7):
+        y = 180 + k * 22
+        d.line([(70, y + 40), (260, y + 20)], fill=(240, 242, 228, 255), width=18)
+        d.line([(260, y + 20), (450, y - 30 + k * 10)], fill=(74 + k * 4, 160, 84, 255), width=18)
+    d.rectangle([230, 170, 258, 370], fill=(196, 70, 60, 255))
+    save(img, 'ScallionRaw')
+    img, d = new(); dish(d, None)                                  # grated radish
+    for k in range(260):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.6 * 100
+        x, y = 250 + r * math.cos(a), 310 + r * math.sin(a) * 0.5 - (100 - r) * 0.5
+        d.line([(x - 8, y), (x + 8, y + rnd.uniform(-4, 4))], fill=(246 + rnd.randint(-8, 4), 244, 236, 255), width=6)
+    save(img, 'RadishGarnish')
+    img, d = new(); dish(d, None)                                  # citron wedges
+    for (x, y, a0) in ((190, 320, 200), (290, 300, 250), (250, 350, 180)):
+        d.pieslice([x - 80, y - 80, x + 80, y + 80], a0, a0 + 110, fill=(220, 206, 76, 255))
+        d.pieslice([x - 62, y - 62, x + 62, y + 62], a0 + 6, a0 + 104, fill=(246, 240, 170, 255))
+    save(img, 'CitronGarnish')
+    img, d = new(); dish(d, None)                                  # chopped scallion
+    for k in range(60):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.6 * 105
+        x, y = 250 + r * math.cos(a), 315 + r * math.sin(a) * 0.5 - (105 - r) * 0.35
+        g = rnd.random() < 0.3
+        d.ellipse([x - 14, y - 10, x + 14, y + 10], outline=((236, 240, 226) if g else (80, 170, 86)) + (255,), width=6)
+    save(img, 'ScallionGarnish')
+
+garnishes()

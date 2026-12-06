@@ -1901,4 +1901,342 @@
       <li>ITab_Storage</li>
     </inspectorTabs>
   </ThingDef>
+
+  <!-- GARNISHES (Building_SushiBar.Side): three more crops, their harvests, and the garnish made of each. The
+       plants are modelled on the wasabi plant above. -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Radish</defName>
+    <label>radish plant</label>
+    <description>A white root as long as a forearm under a rosette of rough leaves. Grated fine, it cuts the oil of anything fried.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RadishPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_RadishRoot</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>5</growDays>
+      <visualSizeRange>0.3~0.85</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_RadishRoot</defName>
+    <label>radish root</label>
+    <description>A long white radish. A counter or stove grates it into garnish for fried dishes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RadishRaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Garnish_Radish</defName>
+    <label>grated radish</label>
+    <description>A small heap of grated white radish in a dish. Kept within reach of a sushi bar, one goes out with every fried dish, and the dish is thought the better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RadishGarnish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeGarnishRadish</defName>
+    <label>grate radish</label>
+    <description>Grate radish roots into garnish. Four roots make four.</description>
+    <jobString>Grating radish.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_RadishRoot</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_RadishRoot</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Garnish_Radish>4</OS_Garnish_Radish>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Citron</defName>
+    <label>citron bush</label>
+    <description>A thorny bush with small, hard, yellow-green fruit, too sour to eat and very good squeezed over a grilled fish.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CitronPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_CitronFruit</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>8</growDays>
+      <visualSizeRange>0.3~0.85</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CitronFruit</defName>
+    <label>citron</label>
+    <description>A small sour citrus fruit. A counter or stove cuts it into wedges for grilled dishes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CitronRaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Garnish_Citron</defName>
+    <label>cut citron</label>
+    <description>Wedges of sour citron on a dish. Kept within reach of a sushi bar, one goes out with every grilled dish, and the dish is thought the better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CitronGarnish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>5.5</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeGarnishCitron</defName>
+    <label>cut citron</label>
+    <description>Cut citrons into wedges. Four fruit make four.</description>
+    <jobString>Cutting citron.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_CitronFruit</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_CitronFruit</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Garnish_Citron>4</OS_Garnish_Citron>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Scallion</defName>
+    <label>scallion</label>
+    <description>Thin green onions in a tight clump. Quick to grow. Chopped over a stew at the last moment.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ScallionPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_ScallionStalks</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>3</growDays>
+      <visualSizeRange>0.3~0.85</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ScallionStalks</defName>
+    <label>scallions</label>
+    <description>A bunch of green onions. A counter or stove chops them into garnish for stews.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ScallionRaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Garnish_Scallion</defName>
+    <label>chopped scallion</label>
+    <description>Fresh green scallion, chopped fine, in a dish. Kept within reach of a sushi bar, one goes out with every stew, and the dish is thought the better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ScallionGarnish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>2.8</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeGarnishScallion</defName>
+    <label>chop scallion</label>
+    <description>Chop scallions into garnish. Four make four.</description>
+    <jobString>Chopping scallion.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_ScallionStalks</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_ScallionStalks</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Garnish_Scallion>4</OS_Garnish_Scallion>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
