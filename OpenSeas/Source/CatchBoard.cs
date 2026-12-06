@@ -8,6 +8,12 @@
 // the bar's stock answers, the plates a banquet still lacks course by course, and a dish of the house with none in
 // the stock. Under each bar it also counts the dishes in its stock ring by style, and warns when a diner seated
 // there wants a style of which there is none.
+//
+// THE BOARD ALERT (alert, alertSeen; TickRare). A tick box on the board. While it is on, the board looks at its own
+// "to dive for" list every few seconds, and when a fish comes onto it that was not there at the last look (a new
+// fish of the day with none in store, a magnate's wish) a letter names the fish and says where it swims: the biomes
+// that list it as a catch (FishTiers.Where), this map's own first. A fish that stays on the list is not told twice.
+// The def has tickerType Rare for this.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +27,69 @@ namespace OpenSeas
     public class Building_CatchBoard : Building
     {
         static Texture2D readIcon;
+        public bool alert;                                      // send a letter when a new fish is wanted
+        List<string> alertSeen = new List<string>();            // the defNames on the dive list at the last look
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref alert, "osBoardAlert", false);
+            Scribe_Collections.Look(ref alertSeen, "osBoardAlertSeen", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && alertSeen == null) alertSeen = new List<string>();
+        }
+
+        // The fish the dive list names, as defs: the same rules as Wanted below.
+        public static List<ThingDef> DiveFish(Map map)
+        {
+            var fish = new List<ThingDef>();
+            if (map == null) return fish;
+            int live;
+            ThingDef today = BarProgress.FishOfDay;
+            if (today != null && Count(map, today, out live) == 0) fish.Add(today);
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !bar.Spawned || bar.banquetStage < 2 || bar.banquetFish == null) continue;
+                if (Count(map, bar.banquetFish, out live) == 0 && !fish.Contains(bar.banquetFish)) fish.Add(bar.banquetFish);
+            }
+            return fish;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
+            try
+            {
+                if (alertSeen == null) alertSeen = new List<string>();
+                List<ThingDef> fish = DiveFish(Map);
+                var fresh = new List<ThingDef>();
+                var names = new List<string>();
+                for (int i = 0; i < fish.Count; i++)
+                {
+                    names.Add(fish[i].defName);
+                    if (!alertSeen.Contains(fish[i].defName)) fresh.Add(fish[i]);
+                }
+                alertSeen = names;
+                if (fresh.Count == 0) return;
+                // only the first board on the map with its box ticked writes the letter
+                foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+                {
+                    if (other == this) break;
+                    if (other != null && other.Spawned && other.alert) return;
+                }
+                var sb = new StringBuilder();
+                sb.Append("The catch board has a fish to dive for that the stores lack:\n");
+                for (int i = 0; i < fresh.Count; i++)
+                {
+                    ThingDef d = fresh[i];
+                    string why = d == BarProgress.FishOfDay ? "the fish of the day" : "a magnate's wish for a banquet";
+                    sb.Append("\n- " + d.LabelCap + " (" + FishTiers.Label(FishTiers.Of(d)) + ", " + why + "): " + FishTiers.Where(d, Map) + ".");
+                }
+                sb.Append("\n\nUntick the board's alert to stop these letters.");
+                Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To dive for: " + fresh[0].label : "To dive for: " + fresh.Count + " fish", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the board alert: " + e, 81223461); }
+        }
 
         // How many of this fish lie on the map (unforbidden or not: it is what the colony has), and how many are live.
         public static int Count(Map map, ThingDef def, out int live)
@@ -211,6 +280,14 @@ namespace OpenSeas
                 defaultDesc = "What fish the colony has here, by tier and kind, what today's fish is, and what the sushi bars are waiting for.",
                 icon = readIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_CatchBoard(this)); }
+            };
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Alert",
+                defaultDesc = "When a fish comes onto the board's \"to dive for\" list (a new fish of the day with none in store, or a fish a banquet's magnate asked for), a letter names it and says where it swims. A fish already on the list is not told twice.",
+                icon = readIcon,
+                isActive = () => alert,
+                toggleAction = delegate { alert = !alert; if (!alert && alertSeen != null) alertSeen.Clear(); }
             };
         }
     }

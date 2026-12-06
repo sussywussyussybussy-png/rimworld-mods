@@ -1720,8 +1720,9 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CatchBoard</defName>
     <label>catch board</label>
-    <description>A slate on a stand, chalked up with what is in the stores: every kind of fish the colony holds, tier by tier, how many are live from a tank, what the fish of the day is, and what the sushi bars are waiting for. Select it to read it in brief, or use its Read button for the whole board.</description>
+    <description>A slate on a stand, chalked up with what is in the stores: every kind of fish the colony holds, tier by tier, how many are live from a tank, what the fish of the day is, and what the sushi bars are waiting for. Select it to read it in brief, or use its Read button for the whole board. With its Alert ticked, a letter tells you when a new fish is wanted and where it swims.</description>
     <thingClass>OpenSeas.Building_CatchBoard</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/CatchBoard</texPath>
       <graphicClass>Graphic_Single</graphicClass>

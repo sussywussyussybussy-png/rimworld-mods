@@ -42,6 +42,7 @@ namespace OpenSeas
         public const int Common = 0, Fine = 1, Rare = 2, Legendary = 3;
         static Dictionary<ThingDef, int> tiers;
         static List<ThingDef> all;
+        static Dictionary<ThingDef, List<string>> waters;       // the biomes that list each fish as a catch
 
         public static string Label(int tier) { return tier <= Common ? "common" : tier == Fine ? "fine" : tier == Rare ? "rare" : "legendary"; }
 
@@ -54,6 +55,33 @@ namespace OpenSeas
         public static bool IsSashimi(ThingDef d) { return d != null && d.defName != null && d.defName.StartsWith("OS_Sashimi_"); }
 
         public static List<ThingDef> AllFish { get { Ensure(); return all; } }
+
+        // Where this fish swims, for the catch board's alert: the biomes that list it as a catch, this map's own
+        // first. A fish no biome lists comes some other way (the flesh of a great creature, or another mod's doing).
+        public static string Where(ThingDef d, Map map)
+        {
+            if (d == null) return "";
+            Ensure();
+            if (IsSashimi(d)) return "cut from a great creature of the deep, not caught on a line";
+            List<string> names;
+            if (!waters.TryGetValue(d, out names) || names.Count == 0) return "no waters list it as a catch";
+            string here = null;
+            try { if (map != null && map.Biome != null) here = map.Biome.label; } catch (Exception) { }
+            var sb = new System.Text.StringBuilder();
+            bool local = here != null && names.Contains(here);
+            if (local) sb.Append("these waters (" + here + ")");
+            int shown = 0, more = 0;
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (local && names[i] == here) continue;
+                if (shown >= 4) { more++; continue; }
+                sb.Append(sb.Length == 0 ? "" : ", ");
+                sb.Append(names[i]);
+                shown++;
+            }
+            if (more > 0) sb.Append(" and " + more + " more");
+            return (local ? "swims in " : "swims in the waters of ") + sb;
+        }
 
         // The season (0 spring to 3 winter) in which this fish is at its best; -1 for what has no season.
         public static int BestSeason(ThingDef d)
@@ -129,6 +157,7 @@ namespace OpenSeas
             if (tiers != null) return;
             tiers = new Dictionary<ThingDef, int>();
             all = new List<ThingDef>();
+            waters = new Dictionary<ThingDef, List<string>>();
             var uncommon = new HashSet<ThingDef>();
             var listed = new HashSet<ThingDef>();
             try
@@ -146,6 +175,10 @@ namespace OpenSeas
                         {
                             if (fc == null || fc.fishDef == null) continue;
                             listed.Add(fc.fishDef);
+                            List<string> ws;
+                            if (!waters.TryGetValue(fc.fishDef, out ws)) { ws = new List<string>(); waters[fc.fishDef] = ws; }
+                            string bl = b.label ?? b.defName;
+                            if (bl != null && !ws.Contains(bl)) ws.Add(bl);
                             if (un) uncommon.Add(fc.fishDef);
                         }
                     }
