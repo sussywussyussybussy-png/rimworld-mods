@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE BAR'S OWN ANNIVERSARY (firstDoy, firstYear, annivYear, annivCalled; AnniversaryOn, Anniversary in BarTick).
+// The bar remembers the day of its first plate. On the same day of every later year it keeps its anniversary: a
+// letter in the morning, and from the party hour every regular out in the world is asked at once (a party of
+// visitors is sent for, and each regular walks in with whoever is visiting, as on a birthday). By custom the house
+// charges half that day, and every review of the day counts double for the bar's name, good or bad. A bar that
+// was already serving before this was written takes the day of its next plate as its first.
+//
 // THE BIRTHDAY GIFT (BarWorld.giftOwed, birthdaysKept, birthdaysMissed, giftsLeft; BirthdayGift). A regular whose
 // birthday plate was their usual does not forget it. The next time they eat at any of the colony's bars they leave
 // a small present on the bar on the way out, of the kind their people have: jade or pemmican from a tribe, beer,
@@ -548,6 +555,9 @@ namespace OpenSeas
         public string fanOf;                        // an admirer is coming for anything by this cook
         public int fanUntil;                        // until this tick
         public string lastFan;                      // whose cooking the diner Serve last served had asked for (not saved)
+        public int firstDoy = -1, firstYear = -1;   // the day of the year and the year of the bar's first plate
+        public int annivYear = -1;                  // the year whose anniversary has been announced
+        public bool annivCalled;                    // and its visitors sent for
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
@@ -711,6 +721,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
             Scribe_Values.Look(ref fanOf, "fanOf");
             Scribe_Values.Look(ref fanUntil, "fanUntil");
+            Scribe_Values.Look(ref firstDoy, "firstDoy", -1);
+            Scribe_Values.Look(ref firstYear, "firstYear", -1);
+            Scribe_Values.Look(ref annivYear, "annivYear", -1);
+            Scribe_Values.Look(ref annivCalled, "annivCalled");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -1629,6 +1643,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Birthday(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday: " + e, 81223410); }
+            try { Anniversary(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's anniversary: " + e, 81223472); }
             try { Wedding(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding party: " + e, 81223442); }
             try { Bookings(now); }
@@ -1857,6 +1873,48 @@ namespace OpenSeas
                     : "Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             else nextDiners = now + Day / 2;
+        }
+
+        // ---- the bar's own anniversary
+        public bool AnniversaryOn
+        {
+            get { return Spawned && firstYear >= 0 && GenLocalDate.DayOfYear(Map) == firstDoy && GenLocalDate.Year(Map) > firstYear; }
+        }
+
+        void Anniversary()
+        {
+            if (!AnniversaryOn || !open) return;
+            int year = GenLocalDate.Year(Map), h = GenLocalDate.HourOfDay(Map);
+            if (annivYear != year)
+            {
+                if (h < openHour - 2 || h >= closeHour) return;
+                annivYear = year;
+                annivCalled = false;
+                int years = year - firstYear;
+                Find.LetterStack.ReceiveLetter("The bar's anniversary",
+                    "It is " + years + (years == 1 ? " year" : " years") + " to the day since " + Label + " served its first plate.\n\nEvery regular has been asked for this evening, from " + PartyHour + "h. By custom the house charges half today, and every review of the day counts double for the bar's name, for good or ill. Stock the ring well.",
+                    LetterDefOf.PositiveEvent, new LookTargets(this));
+                return;
+            }
+            if (h < PartyHour || h >= closeHour) return;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return;
+            if (!annivCalled)
+            {
+                annivCalled = true;
+                Faction from = null;
+                for (int i = 0; i < w.regulars.Count && from == null; i++)
+                    if (w.regulars[i] != null && !w.regulars[i].Dead) from = w.regulars[i].Faction;
+                Invite(from);
+            }
+            int came = 0;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || r.Dead || r.Destroyed || r.Spawned || r == w.birthday) continue;
+                if (Regulars.Bring(this, r)) came++;
+            }
+            if (came > 0) Messages.Message(came + (came == 1 ? " regular has" : " regulars have") + " come to " + Label + " for its anniversary.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---- a regular's birthday
@@ -3208,6 +3266,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate at the wedding: " + e, 81223443); }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
+            if (AnniversaryOn) { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             if (LimitOn && def == limitDef && !feast)
@@ -3292,6 +3351,7 @@ namespace OpenSeas
             }
             else Pay(silver);
             served++;
+            if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
             if (!dishName.NullOrEmpty())
@@ -3416,6 +3476,7 @@ namespace OpenSeas
         {
             reviews++;
             starSum += stars;
+            if (AnniversaryOn) weight *= 2;
             if (stars >= 5f && Time.realtimeSinceStartup >= nextShamisen)
             {
                 nextShamisen = Time.realtimeSinceStartup + 20f;
@@ -3592,6 +3653,7 @@ namespace OpenSeas
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
             {
                 BarWorld bw = BarWorld.Get;
+                if (AnniversaryOn) sb.AppendLine("The bar's anniversary: half price by custom, and every review counts double.");
                 if (bw != null && bw.birthday != null && bw.birthdayBar == this) sb.AppendLine("Birthday today: " + bw.birthday.LabelShort + (bw.birthday.Spawned ? " (here)" : " (expected from " + PartyHour + "h)"));
             }
             if (Spawned && nextInspection > 0 && reputation >= 30f)
@@ -4310,6 +4372,7 @@ namespace OpenSeas
             if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
+            if (bar.firstYear >= 0) l.Label("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
             string praise = bar.PraiseLine();
             BarWorld giftWorld = BarWorld.Get;
