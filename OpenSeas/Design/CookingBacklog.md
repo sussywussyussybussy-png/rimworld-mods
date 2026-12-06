@@ -237,31 +237,31 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-0. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
+1. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
     which tastes went unmet. Turns the numbers into something the player can act on.
-6. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
+2. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
    and gets a quality bump.
-7. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
+3. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
    sitting), so the player can cook to order before patience runs out.
-8. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
-9. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
+4. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
+5. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
    a very large payment, a reputation crash if it fails.
-10. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
-11. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
-12. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
-13. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
+6. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+7. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+8. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
+9. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
     its price, and the streak breaks the first day it is out of stock.
-14. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
+10. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
     the player can plan a dive without opening every shelf.
-15. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
+11. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
     spreads word of it (reputation bonus, once per name).
-16. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
+12. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
     stars; having it in stock when they come is worth a full star and a gift from their faction.
-17. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
+13. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
-19. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
+14. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
     dishes get half a star.
-20. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
+15. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
     bonus, and paupers always take it.
-21. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
+16. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
     stayed good.
