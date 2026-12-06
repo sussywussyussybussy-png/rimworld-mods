@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CAT AT THE BACK DOOR (cat, CatCheck in BarTick, CatNear; catWelcome on the menu). Five or more fish trimmings
+// left under the open sky within twelve cells of an open bar may, once a day (one chance in four), bring a stray
+// cat. It eats five of them and stays: it is the colony's from that moment, tame, at no cost. A bar has one cat.
+// While it is within twelve cells of the bar a diner in four notices it, for half a star. If it dies or is sold,
+// another may come after fifteen days.
+//
 // STAFF PERKS (HostFed, ServeTicksNow). A host who has eaten a staff meal is "fed by the house" (a hediff the meal
 // gives for half a day, with a small mood and quicker cooking for anyone) and serves each plate a third faster.
 //
@@ -196,6 +202,10 @@ namespace OpenSeas
         public int bookings, bookedDay = -1;
         public bool bookingsCalled;
         public const int KnowsAfter = 3;
+        public const float CatRange = 12f;
+        public bool catWelcome = true;
+        public Pawn cat;
+        public int catDay = -1, nextCat;
         public Pawn patterHost;                             // whose memory the two lists below are
         public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
         public List<int> hostTimes = new List<int>();       // and how often
@@ -270,6 +280,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
+            Scribe_Values.Look(ref catWelcome, "catWelcome", true);
+            Scribe_References.Look(ref cat, "barCat");
+            Scribe_Values.Look(ref catDay, "catDay", -1);
+            Scribe_Values.Look(ref nextCat, "nextCat");
             Scribe_Collections.Look(ref hostServed, "hostServed", LookMode.Reference);
             Scribe_Collections.Look(ref hostTimes, "hostTimes", LookMode.Value);
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
@@ -518,6 +532,8 @@ namespace OpenSeas
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             StandIn();
             Requests(now);
+            try { CatCheck(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Bookings(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's bookings: " + e, 81223401); }
             int season = BarProgress.SeasonStyle(Map);
@@ -719,6 +735,51 @@ namespace OpenSeas
             hostTimes[at]++;
             if (hostTimes[at] == KnowsAfter)
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---- the cat at the back door
+        public bool CatNear
+        {
+            get { return cat != null && Spawned && cat.Spawned && !cat.Dead && cat.Map == Map && cat.Position.InHorDistOf(Position, CatRange); }
+        }
+
+        void CatCheck(int now)
+        {
+            if (cat != null && (cat.Dead || cat.Destroyed || cat.Faction != Faction.OfPlayer))
+            {
+                cat = null;
+                nextCat = now + 15 * GenDate.TicksPerDay;
+            }
+            int day = GenLocalDate.DayOfYear(Map);
+            if (day == catDay || GenLocalDate.HourOfDay(Map) < 6) return;
+            catDay = day;
+            if (cat != null || !catWelcome || !open || now < nextCat) return;
+            ThingDef scraps = DefDatabase<ThingDef>.GetNamedSilentFail(Cooking.ScrapsName);
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+            if (scraps == null || kind == null) return;
+            List<Thing> all = Map.listerThings.ThingsOfDef(scraps);
+            List<Thing> left = new List<Thing>();
+            int count = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || !t.Position.InHorDistOf(Position, CatRange) || t.Position.Roofed(Map)) continue;
+                left.Add(t); count += t.stackCount;
+            }
+            if (count < 5 || !Rand.Chance(0.25f)) return;
+            IntVec3 at = left[0].Position;
+            int eat = 5;
+            for (int i = 0; i < left.Count && eat > 0; i++)
+            {
+                Thing t = left[i];
+                int n = Math.Min(eat, t.stackCount);
+                eat -= n;
+                if (n >= t.stackCount) t.Destroy(DestroyMode.Vanish); else t.stackCount -= n;
+            }
+            Pawn stray = PawnGenerator.GeneratePawn(kind, Faction.OfPlayer);
+            GenSpawn.Spawn(stray, at, Map);
+            cat = stray;
+            Find.LetterStack.ReceiveLetter("A cat at the back door", "A stray cat has found the fish trimmings left out behind " + Label + ", eaten five of them and decided to stay. " + stray.LabelShort + " is the colony's now. While the cat is near the bar, some diners will think the better of the place for it.", LetterDefOf.PositiveEvent, new LookTargets(stray));
         }
 
         // ---- staff perks
@@ -1131,6 +1192,7 @@ namespace OpenSeas
             }
             catch (Exception) { }
             if (signature) stars += 0.5f;
+            if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
             // to their taste, or not
             int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
             bool feast = BanquetOn;
@@ -1426,6 +1488,7 @@ namespace OpenSeas
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
+            if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
             int tabs = Regulars.TabTotal();
             if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
@@ -1774,7 +1837,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 380f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 410f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1793,6 +1856,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
