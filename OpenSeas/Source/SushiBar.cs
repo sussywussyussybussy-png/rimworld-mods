@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE POINTED FISH ON THE TICKET (BarMap.DrawTickets, pointMats; Finished). A diner who pointed at a fish in the
+// tank has that fish's own picture on the corner of their order ticket, so the host can see whose plate must be cut
+// from what. If the plate they are given is of that fish, the review takes nothing off for the wait, however long.
+//
 // TWO BARS, TWO CROWDS (following; BarMap.Follow, BarMap.PickGuest). With more than one bar on a map, a diner who
 // gives a bar five stars becomes one of its following (the last thirty are kept, and a diner follows one bar at a
 // time). When seats are filled, a bar's own followers are four times as likely to be picked as anybody else, and
@@ -1659,7 +1663,9 @@ namespace OpenSeas
             try { known = Knows(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
             if (known) waited /= 2;
-            if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
+            ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
+            if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
+            else if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
             else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
             if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
@@ -2723,6 +2729,7 @@ namespace OpenSeas
 
         // The dish of the house, painted on every signboard that stands by a bar which has one.
         static readonly Dictionary<ThingDef, Material> signMats = new Dictionary<ThingDef, Material>();
+        static readonly Dictionary<ThingDef, Material> pointMats = new Dictionary<ThingDef, Material>();   // fish, for the tickets
 
         void DrawSigns()
         {
@@ -2781,6 +2788,16 @@ namespace OpenSeas
                     Vector3 at = p.DrawPos;
                     int taste = Mathf.Clamp(Diners.Taste(p), 0, ticketMat.Length - 1);
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 1.05f), Quaternion.identity, new Vector3(0.78f, 1f, 0.78f)), ticketMat[taste], 0);
+                    if (d.pointed != null && d.pointed.uiIcon != null)
+                    {
+                        Material pm;
+                        if (!pointMats.TryGetValue(d.pointed, out pm) || pm == null)
+                        {
+                            pm = MaterialPool.MatFrom(new MaterialRequest(d.pointed.uiIcon, ShaderDatabase.MetaOverlay));
+                            pointMats[d.pointed] = pm;
+                        }
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.36f, y + 0.003f, at.z + 1.36f), Quaternion.identity, new Vector3(0.46f, 1f, 0.46f)), pm, 0);
+                    }
                     float left = Mathf.Clamp01(1f - d.Waited / (float)Mathf.Max(1, bar.PatienceAt(p.Position)));
                     const float w = 0.8f, h = 0.09f;
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y + 0.001f, at.z + 0.58f), Quaternion.identity, new Vector3(w + 0.05f, 1f, h + 0.05f)), barBack, 0);
