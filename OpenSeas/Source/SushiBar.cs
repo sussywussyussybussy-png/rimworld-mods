@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A REGULAR'S BIRTHDAY (Birthday in BarTick; BarWorld.birthday; Regulars.BirthdayOf, Bring, Befriend). Each regular
+// has a day of the year. On the morning of it, if they are out in the world and a bar is open with a host, a letter
+// says they have booked that bar for the evening and are bringing friends. At the party hour (17h, or earlier if
+// the bar shuts early) a party of their people is sent for and the regular walks in with it. Their plate that day
+// is half a star better and tipped double; if it is their usual, one of the friends becomes a regular as well. If
+// the day ends without their plate, a message says so and nothing more is lost.
+//
 // SOLD OUT (SoldOut from Finished; soldDay, houseToday, dayFishToday, soldOutDay). The bar counts the plates of its
 // house dish, and the plates made of the fish of the day, that it serves each day. When the third or a later one
 // of either is served in opening hours and none like it is left in the stock, the bar has sold out: "Sold out"
@@ -583,6 +590,8 @@ namespace OpenSeas
             LastOrders();
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
+            try { Birthday(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday: " + e, 81223410); }
             try { Bookings(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's bookings: " + e, 81223401); }
             int season = BarProgress.SeasonStyle(Map);
@@ -727,8 +736,48 @@ namespace OpenSeas
             else nextDiners = now + Day / 2;
         }
 
+        // ---- a regular's birthday
+        int PartyHour { get { return Mathf.Max(openHour, Mathf.Min(BookHour, closeHour - 3)); } }
+
+        void Birthday(int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (w.birthday != null)
+            {
+                if (w.birthdayBar != this) { if (w.birthdayBar == null || !w.birthdayBar.Spawned) w.birthday = null; return; }
+                if (day != w.birthdayDay || h >= closeHour)
+                {
+                    Messages.Message(w.birthday.LabelShort + "'s birthday has gone by without their plate at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    w.birthday = null; w.birthdayBar = null;
+                    return;
+                }
+                if (h < PartyHour || w.birthday.Spawned) return;
+                if (!w.birthdayCalled)
+                {
+                    w.birthdayCalled = true;
+                    Invite(w.birthday.Faction);
+                }
+                if (Regulars.Bring(this, w.birthday))
+                    Messages.Message(w.birthday.LabelShort + " has come to " + Label + " for their birthday, with friends.", new LookTargets(w.birthday), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (w.birthdayDay == day || h < openHour - 2 || h >= PartyHour) return;
+            if (!open || host == null || banquetStage >= 2) return;
+            w.birthdayDay = day;
+            Pawn r = Regulars.BirthdayToday(day);
+            if (r == null) return;
+            w.birthday = r; w.birthdayBar = this; w.birthdayCalled = false;
+            ThingDef usual = Regulars.Usual(r);
+            Find.LetterStack.ReceiveLetter("A regular's birthday", "It is " + r.LabelShort + "'s birthday, and they have booked " + Label + " for this evening, from " + PartyHour + "h, with friends.\n\nTheir plate today is reviewed half a star better and tipped double." + (usual == null ? "" : " If it is their usual, the " + usual.label + ", one of the friends will become a regular too: have one in the stock."), LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+
         // Asks the game for a group of visitors, now.
-        bool Invite()
+        bool Invite() { return Invite(null); }
+
+        // from: whose people to ask for, if they are on speaking terms with the colony; null for anybody.
+        bool Invite(Faction from)
         {
             try
             {
@@ -736,6 +785,13 @@ namespace OpenSeas
                 if (visit == null || visit.Worker == null) return false;
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
                 parms.forced = true;
+                if (from != null && !from.IsPlayer && !from.defeated && !from.HostileTo(Faction.OfPlayer))
+                {
+                    parms.faction = from;
+                    if (visit.Worker.TryExecute(parms)) return true;
+                    parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
+                    parms.forced = true;
+                }
                 return visit.Worker.TryExecute(parms);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] calling diners to the bar: " + e, 81223370); }
@@ -1405,6 +1461,19 @@ namespace OpenSeas
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
             if (theUsual) { stars += 0.5f; why += known ? ", and given their usual before they asked" : ", and given their usual"; }
+            bool birthdayGuest = false;
+            try
+            {
+                BarWorld bw = BarWorld.Get;
+                if (bw != null && bw.birthday == diner)
+                {
+                    birthdayGuest = true;
+                    stars += 0.5f; why += ", on their birthday";
+                    if (theUsual) Regulars.Befriend(this, diner);
+                    bw.birthday = null; bw.birthdayBar = null;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday plate: " + e, 81223411); }
             try { Served(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223403); }
             // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
@@ -1474,6 +1543,7 @@ namespace OpenSeas
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
+            if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             int looks = TraitDegree(host, "Beauty");
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);
@@ -1685,6 +1755,10 @@ namespace OpenSeas
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
+            {
+                BarWorld bw = BarWorld.Get;
+                if (bw != null && bw.birthday != null && bw.birthdayBar == this) sb.AppendLine("Birthday today: " + bw.birthday.LabelShort + (bw.birthday.Spawned ? " (here)" : " (expected from " + PartyHour + "h)"));
+            }
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
             int tabs = Regulars.TabTotal();

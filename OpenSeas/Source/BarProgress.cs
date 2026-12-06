@@ -56,6 +56,10 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
+        public Building_SushiBar birthdayBar;   // the bar they booked
+        public int birthdayDay = -1;    // the day of the year last looked at for birthdays
+        public bool birthdayCalled;     // their party has been sent for
         public List<Pawn> namers = new List<Pawn>();           // cooks who have made a dish that was given a name
         public List<int> namerCount = new List<int>();         // and how many each has made
 
@@ -133,6 +137,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
+            Scribe_References.Look(ref birthday, "birthday");
+            Scribe_References.Look(ref birthdayBar, "birthdayBar");
+            Scribe_Values.Look(ref birthdayDay, "birthdayDay", -1);
+            Scribe_Values.Look(ref birthdayCalled, "birthdayCalled");
             Scribe_Collections.Look(ref namerCount, "namerCount", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -543,6 +551,67 @@ namespace OpenSeas
             w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // The day of the year (0 to 59) a regular keeps as their birthday at the bar. It is made from who they are,
+        // so it needs no keeping and is the same every year.
+        public static int BirthdayOf(Pawn p) { return p == null ? -1 : Math.Abs(p.thingIDNumber) % 60; }
+
+        // The regular out in the world whose birthday falls on this day, if any.
+        public static Pawn BirthdayToday(int dayOfYear)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            Tidy(w);
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || r.Spawned || r.Downed || !Find.WorldPawns.Contains(r)) continue;
+                if (BirthdayOf(r) == dayOfYear) return r;
+            }
+            return null;
+        }
+
+        // The regular walks in with whoever is visiting (their own people first). False if nobody is.
+        public static bool Bring(Building_SushiBar bar, Pawn r)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || r == null || bar == null || !bar.Spawned || r.Spawned) return false;
+            Map map = bar.Map;
+            Pawn friend = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int k = 0; k < all.Count; k++)
+            {
+                if (!BarMap.IsGuest(all[k]) || all[k].GetLord() == null) continue;
+                if (friend == null) friend = all[k];
+                if (all[k].Faction == r.Faction) { friend = all[k]; break; }
+            }
+            if (friend == null) return false;
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomCellNear(friend.Position, map, 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map); }, out at)) at = friend.Position;
+            GenSpawn.Spawn(r, at, map);
+            friend.GetLord().AddPawn(r);
+            int idx = w.regulars.IndexOf(r);
+            if (idx >= 0) w.regularSeen[idx] = Find.TickManager.TicksGame;
+            return true;
+        }
+
+        // One of those who came with this regular is won over too.
+        public static void Befriend(Building_SushiBar bar, Pawn regular)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || regular == null || bar == null || !bar.Spawned || w.regulars.Count >= Most) return;
+            Lord lord = regular.GetLord();
+            if (lord == null) return;
+            for (int k = 0; k < lord.ownedPawns.Count; k++)
+            {
+                Pawn f = lord.ownedPawns[k];
+                if (f == null || f == regular || !f.Spawned || !f.RaceProps.Humanlike || w.regulars.Contains(f)) continue;
+                w.regulars.Add(f); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(""); w.regularTab.Add(0);
+                Keep(f, true);
+                Messages.Message(f.LabelShort + " came for " + regular.LabelShort + "'s birthday and has seen how the bar looks after its own: the bar has a new regular (" + Diners.Describe(f) + ").", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // Every so often while a bar is open and has stock: if people of a regular's faction are visiting and the
