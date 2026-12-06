@@ -76,6 +76,8 @@ namespace OpenSeas
         public Building_SushiBar birthdayBar;   // the bar they booked
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
         public bool birthdayCalled;     // their party has been sent for
+        public List<Pawn> giftOwed = new List<Pawn>();         // regulars given their usual on their birthday: a gift next time
+        public int birthdaysKept, birthdaysMissed, giftsLeft;  // for the ledger
         public List<Pawn> namers = new List<Pawn>();           // cooks who have made a dish that was given a name
         public List<int> namerCount = new List<int>();         // and how many each has made
 
@@ -292,6 +294,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudLost, "feudLost");
             Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
+            Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
+            Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
+            Scribe_Values.Look(ref birthdaysMissed, "birthdaysMissed");
+            Scribe_Values.Look(ref giftsLeft, "giftsLeft");
             Scribe_References.Look(ref birthdayBar, "birthdayBar");
             Scribe_Values.Look(ref birthdayDay, "birthdayDay", -1);
             Scribe_Values.Look(ref birthdayCalled, "birthdayCalled");
@@ -310,6 +316,8 @@ namespace OpenSeas
                 while (famedNote.Count < famed.Count) famedNote.Add("");
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
+                if (giftOwed == null) giftOwed = new List<Pawn>();
+                giftOwed.RemoveAll(delegate(Pawn gp) { return gp == null; });
                 if (cardOf == null) cardOf = new List<Pawn>();
                 if (guestBook == null) guestBook = new List<string>();
                 if (shownFish == null) shownFish = new List<string>();

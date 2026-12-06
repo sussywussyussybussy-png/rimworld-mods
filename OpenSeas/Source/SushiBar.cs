@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE BIRTHDAY GIFT (BarWorld.giftOwed, birthdaysKept, birthdaysMissed, giftsLeft; BirthdayGift). A regular whose
+// birthday plate was their usual does not forget it. The next time they eat at any of the colony's bars they leave
+// a small present on the bar on the way out, of the kind their people have: jade or pemmican from a tribe, beer,
+// chocolate or medicine from a town, components or glitterworld medicine from the spacers, and silver if none of
+// that is known to the game. The ledger counts birthdays kept, birthdays missed and gifts left.
+//
 // THE COOK'S NAME IN THE REVIEW (praiseNames, praiseFives, fanOf; lastFan and the driver's fanOf; Praise, PraiseLine).
 // A diner who eats a signed dish (one fine enough to have a name, CompDish.name, with its cook known) names the
 // cook in the review: "cooked by Okoro". The bar counts, cook by cook, the five-star reviews that named them. Every
@@ -1379,6 +1385,33 @@ namespace OpenSeas
         }
 
         // The tips jar. A plate sold: a tenth of its tip goes in, and its server and its cook each have a share.
+        // What a regular who was given their usual on their birthday leaves the next time they come.
+        void BirthdayGift(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.giftOwed == null || diner == null || !w.giftOwed.Contains(diner)) return;
+            w.giftOwed.Remove(diner);
+            string[] names; int[] counts;
+            TechLevel tech = diner.Faction == null || diner.Faction.def == null ? TechLevel.Industrial : diner.Faction.def.techLevel;
+            if (tech <= TechLevel.Medieval) { names = new string[] { "Jade", "Pemmican", "MedicineHerbal" }; counts = new int[] { 6, 30, 4 }; }
+            else if (tech >= TechLevel.Spacer) { names = new string[] { "ComponentIndustrial", "MedicineUltratech", "Gold" }; counts = new int[] { 2, 1, 8 }; }
+            else { names = new string[] { "Beer", "Chocolate", "MedicineIndustrial" }; counts = new int[] { 5, 10, 2 }; }
+            int pick = Rand.Range(0, names.Length);
+            ThingDef gd = null; int n = 0;
+            for (int i = 0; i < names.Length && gd == null; i++)
+            {
+                int k = (pick + i) % names.Length;
+                gd = DefDatabase<ThingDef>.GetNamedSilentFail(names[k]);
+                n = counts[k];
+            }
+            if (gd == null) { gd = ThingDefOf.Silver; n = 40; }
+            Thing gift = ThingMaker.MakeThing(gd);
+            gift.stackCount = Mathf.Clamp(n, 1, Mathf.Max(1, gd.stackLimit));
+            if (!GenPlace.TryPlaceThing(gift, InteractionCell, Map, ThingPlaceMode.Near)) return;
+            w.giftsLeft++;
+            Messages.Message(diner.LabelShort + " has not forgotten their birthday plate at the bar, and has left " + gift.LabelCap + " on " + Label + " as a present.", new LookTargets(gift), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // A five-star review named this cook. Every third brings an admirer.
         void Praise(string cook)
         {
@@ -1840,6 +1873,7 @@ namespace OpenSeas
                 if (day != w.birthdayDay || h >= closeHour)
                 {
                     Messages.Message(w.birthday.LabelShort + "'s birthday has gone by without their plate at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    w.birthdaysMissed++;
                     w.birthday = null; w.birthdayBar = null;
                     return;
                 }
@@ -3032,11 +3066,16 @@ namespace OpenSeas
                 {
                     birthdayGuest = true;
                     stars += 0.5f; why += ", on their birthday";
+                    bw.birthdaysKept++;
+                    if (bw.giftOwed == null) bw.giftOwed = new List<Pawn>();
+                    if (theUsual && !bw.giftOwed.Contains(diner)) bw.giftOwed.Add(diner);
                     if (theUsual) Regulars.Befriend(this, diner);
                     bw.birthday = null; bw.birthdayBar = null;
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday plate: " + e, 81223411); }
+            try { if (!birthdayGuest) BirthdayGift(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a birthday gift: " + e, 81223471); }
             try { Served(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223403); }
             // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
@@ -4273,6 +4312,9 @@ namespace OpenSeas
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
             string praise = bar.PraiseLine();
+            BarWorld giftWorld = BarWorld.Get;
+            if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
+                l.Label("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
             if (praise != null) l.Label("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
