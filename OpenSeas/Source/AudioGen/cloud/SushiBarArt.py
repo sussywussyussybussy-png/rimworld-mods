@@ -167,3 +167,25 @@ def icon_menu():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarMenu.png')
 
 icon_menu()
+
+# ---- the critic's plaque: brass on a dark stand, a star cut into it, lines of writing
+def plaque():
+    import math
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([120, 380, 400, 470], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([226, 300, 286, 440], radius=10, fill=(52, 34, 28, 255))
+    d.rounded_rectangle([170, 410, 342, 446], radius=14, fill=(70, 44, 32, 255))
+    d.rounded_rectangle([110, 70, 402, 330], radius=26, fill=(120, 84, 30, 255))
+    d.rounded_rectangle([126, 86, 386, 314], radius=18, fill=(226, 180, 84, 255))
+    d.rounded_rectangle([126, 86, 386, 150], radius=18, fill=(244, 208, 120, 255))
+    pts = []
+    for k in range(10):
+        r = 62 if k % 2 == 0 else 26
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((256 + r * math.cos(a), 172 + r * math.sin(a)))
+    d.polygon(pts, fill=(150, 100, 30, 255))
+    for i, w in enumerate((180, 140, 160)):
+        d.rectangle([256 - w // 2, 250 + i * 20, 256 + w // 2, 258 + i * 20], fill=(150, 104, 40, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CriticPlaque.png')
+
+plaque()

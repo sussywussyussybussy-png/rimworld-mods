@@ -1254,4 +1254,36 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- A critic's plaque (OpenSeas.Critic): not buildable, left by a critic who liked the bar. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CriticPlaque</defName>
+    <label>critic's plaque</label>
+    <description>A small brass plaque on a stand, with a star cut into it and a few lines beneath that are kinder than critics usually are. Stand it within six cells of a sushi bar: diners pay a tenth more for every plate for each plaque in reach, up to three.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CriticPlaque</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>400</MarketValue>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
 </Defs>

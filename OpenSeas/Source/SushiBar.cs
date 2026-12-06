@@ -231,6 +231,15 @@ namespace OpenSeas
                 try { Regulars.Arrive(this); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular arriving: " + e, 81223383); }
             }
+            // a critic, if one is here or due, is seated before anybody
+            try
+            {
+                Pawn critic = Critic.Tick(this, now);
+                if (critic != null)
+                    for (int i = 0; i < SeatCount; i++)
+                        if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = 0.3f + reputation / 180f;
             for (int i = 0; i < SeatCount; i++)
             {
@@ -415,6 +424,7 @@ namespace OpenSeas
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
+            price *= 1f + 0.1f * Critic.PlaquesNear(this);
             price *= Diners.PriceFactor(purse) * markup;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
@@ -425,7 +435,9 @@ namespace OpenSeas
             Pay(silver);
             served++;
             BarProgress.Served(this);
-            Review(stars, diner.LabelShort + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".");
+            bool critic = Critic.Is(diner);
+            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : 1);
+            if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { Regulars.Reviewed(this, diner, stars); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
@@ -456,20 +468,28 @@ namespace OpenSeas
         {
             if (diner == null) return;
             walkouts++;
-            if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.");
-            else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.");
+            int weight = Critic.Is(diner) ? Critic.Weight : 1;
+            if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.", weight);
+            else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.", weight);
+            if (weight > 1) Critic.Verdict(this, diner, empty ? 2f : 1f, null);
             try { Regulars.Reviewed(this, diner, empty ? 2f : 1f); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular walking out: " + e, 81223384); }
             if (Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, empty ? "Nothing left" : "Left unserved", new Color(1f, 0.5f, 0.4f), 3.5f);
         }
 
-        void Review(float stars, string line)
+        void Review(float stars, string line) { Review(stars, line, 1); }
+
+        // weight: how many ordinary reviews this one is worth to the bar's name (a critic's is worth five).
+        void Review(float stars, string line, int weight)
         {
             reviews++;
             starSum += stars;
             float d = stars - 3f;
-            if (d > 0f) reputation += d * 1.6f * (1f - reputation / 130f);
-            else reputation += d * 2.2f;
+            for (int k = 0; k < weight; k++)
+            {
+                if (d > 0f) reputation += d * 1.6f * (1f - reputation / 130f);
+                else reputation += d * 2.2f;
+            }
             reputation = Mathf.Clamp(reputation, 0f, 100f);
             lastReviews.Add(line);
             while (lastReviews.Count > 4) lastReviews.RemoveAt(0);
@@ -519,7 +539,7 @@ namespace OpenSeas
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
-                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
+                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);

@@ -4,13 +4,13 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 5: the critic's visit** (top of the backlog at the bottom). Rounds 1 to 4 (diner types,
-menu board, fish of the day, regulars) are done. Part 6 goes on for ever: each round, take the top idea from
+**Next: Part 6, round 6: sake** (top of the backlog at the bottom). Rounds 1 to 5 (diner types, menu board,
+fish of the day, regulars, the critic) are done. Part 6 goes on for ever: each round, take the top idea from
 the backlog, build it fully (code, defs, art, "to check locally" notes here), strike it from the list, add at
-least two new ideas, re-rank, commit, push. For the critic: `Regulars.Arrive` in `Source/BarProgress.cs` shows
-how a kept pawn is spawned into a visiting party; `Building_SushiBar.CallDiners` shows how a visitor group is
-called. The critic could be one visitor of a called party, marked on `BarWorld` (a pawn reference), whose
-`Review` counts fivefold; the plaque is a new building def with a beauty stat, dropped by the bar on five stars.
+least two new ideas, re-rank, commit, push. For sake: a drink item brewed from rice (model the def on the
+game's beer: fermenting barrel or a simple recipe at the brewery), kept in the bar's stock ring like dishes;
+`Building_SushiBar.Finished` would take one bottle if there is one (bigger tip, small chance of a rowdy
+diner who costs half a star). Look at how `Stock()` finds dishes and add a `Drinks()` beside it.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -209,13 +209,23 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     party's lord ends; a regular whose faction turns hostile is dropped; save and load with regulars both on
     the map and off it.
 
+- **Part 6 round 5, the critic** (`Source/BarProgress.cs`: `BarWorld.critic`/`nextCritic`/`plaques`, static class `Critic`; hooks in `SushiBar.cs`).
+  - From reputation 60, every 10 to 15 days (first one 4 to 8 days after a bar first ticks) one visiting guest
+    is named the critic by letter. `Critic.Tick` hands them to the bar, which seats them first.
+  - `Review` now takes a weight; the critic's review and walkout count five times. `Critic.Verdict` sends a
+    letter by stars; at 4.5 or more it drops a minified `OS_CriticPlaque` at the bar.
+  - `Critic.PlaquesNear`: each plaque within 5.9 cells of a bar adds 10% to every plate's price, up to three.
+  - A critic who leaves the map unseated costs 3 reputation.
+  - Def `OS_CriticPlaque` appended to `Source/staged/files/Defs/Cooking.xml`; art `CriticPlaque.png`.
+  - To check locally: dev: set a bar's reputation to 60+, wait for visitors and the letter; the critic is
+    seated first; the review letter matches the stars; the plaque appears minified, can be installed, and
+    raises prices (compare silver per plate with and without); the critic leaving unfed gives the message.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-4. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
-   plaque (a beauty item) or sink the bar.
 5. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
 6. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
    and gets a quality bump.
@@ -237,3 +247,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     stars; having it in stock when they come is worth a full star and a gift from their faction.
 17. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
+18. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
+    which tastes went unmet. Turns the numbers into something the player can act on.
+19. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
+    dishes get half a star.

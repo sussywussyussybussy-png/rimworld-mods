@@ -18,6 +18,12 @@
 // name: half a star, and they tip half as much again; and when one has eaten well a party of diners follows sooner.
 // One who is served badly (two stars or fewer) or left unserved stops coming.
 //
+// THE CRITIC (Critic, at the foot of this file). Once a bar is sought out (reputation 60), every ten to fifteen days
+// one of the people visiting turns out to be a critic. A letter names them and says what they like. They are seated
+// before anybody, and their review is worth five. Four and a half stars or more and they leave a PLAQUE, a small thing
+// to stand near a bar: diners pay a tenth more for each one in reach, up to three. If they go away unfed the bar's
+// name suffers a little.
+//
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
 // C# 5.
 using System;
@@ -39,6 +45,8 @@ namespace OpenSeas
         public int fishDay = -1;
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
+        public Pawn critic;
+        public int nextCritic, plaques;
 
         public BarWorld(Game game) { }
 
@@ -79,6 +87,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
+            Scribe_References.Look(ref critic, "critic");
+            Scribe_Values.Look(ref nextCritic, "nextCritic");
+            Scribe_Values.Look(ref plaques, "plaques");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (regulars == null) regulars = new List<Pawn>();
@@ -356,6 +367,97 @@ namespace OpenSeas
                 Messages.Message(r.LabelShort + ", a regular at the bar, has come along with them.", new LookTargets(r), MessageTypeDefOf.PositiveEvent, false);
                 return;                                 // one at a time
             }
+        }
+    }
+
+    public static class Critic
+    {
+        public const int Weight = 5;
+        const int Day = 60000;
+
+        public static bool Is(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.critic == p;
+        }
+
+        // Called for each open, stocked bar every 250 ticks. Returns the critic if they are on this bar's map and
+        // still to be seated; picks one when one is due.
+        public static Pawn Tick(Building_SushiBar bar, int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            if (w.critic != null)
+            {
+                Pawn c = w.critic;
+                if (c.Dead || c.Destroyed || !c.Spawned)
+                {
+                    // gone without eating
+                    w.critic = null;
+                    bar.reputation = Mathf.Max(0f, bar.reputation - 3f);
+                    Messages.Message("The critic has gone away unfed. It will be said that the bar could not find them a seat.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
+                    return null;
+                }
+                if (c.Map != bar.Map || !BarMap.IsGuest(c) || c.jobs.curDriver is JobDriver_DineAtBar) return null;
+                return c;
+            }
+            if (w.nextCritic == 0) w.nextCritic = now + Rand.Range(4 * Day, 8 * Day);
+            if (now < w.nextCritic || bar.reputation < 60f) return null;
+            Pawn pick = BarMap.Of(bar.Map).PickGuest(bar, bar.SeatCell(0));
+            if (pick == null) return null;                                  // nobody visiting: asked again at the next tick
+            w.critic = pick;
+            w.nextCritic = now + Rand.Range(10 * Day, 15 * Day);
+            Find.LetterStack.ReceiveLetter("A critic at the bar",
+                pick.LabelShort + ", who came with the visitors, writes about places to eat, and what they write is read. They are on their way to " + bar.Label + " now.\n\nTheir review will count as five. " + pick.LabelShort + " " + Diners.Describe(pick) + ".\n\nMake sure the host is free, the stock has something to their taste, and the best of it is fresh.",
+                LetterDefOf.PositiveEvent, new LookTargets(pick));
+            return pick;
+        }
+
+        // The critic has eaten (dish names it) or walked out (dish null).
+        public static void Verdict(Building_SushiBar bar, Pawn critic, float stars, string dish)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            w.critic = null;
+            string name = critic.LabelShort;
+            if (dish == null)
+            {
+                Find.LetterStack.ReceiveLetter("The critic's review", name + " sat at " + bar.Label + " and was not fed. The review is short, and will be read widely.", LetterDefOf.NegativeEvent, new LookTargets(bar));
+                return;
+            }
+            if (stars >= 4.5f)
+            {
+                string gift = "";
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CriticPlaque");
+                if (def != null && bar.Spawned)
+                {
+                    try
+                    {
+                        Thing plaque = ThingMaker.MakeThing(def);
+                        Thing drop = plaque.def.Minifiable ? (Thing)plaque.MakeMinified() : plaque;
+                        GenPlace.TryPlaceThing(drop, bar.InteractionCell, bar.Map, ThingPlaceMode.Near);
+                        w.plaques++;
+                        gift = "\n\nThey left a plaque. Stand it near a bar: diners pay a tenth more for each one in reach, up to three.";
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic's plaque: " + e, 81223386); }
+                }
+                Find.LetterStack.ReceiveLetter("The critic's review", name + " gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + ", and wrote more about it than about the last three places together." + gift, LetterDefOf.PositiveEvent, new LookTargets(bar));
+            }
+            else if (stars >= 3f)
+                Find.LetterStack.ReceiveLetter("The critic's review", name + " gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + ". A fair review, and no plaque.", LetterDefOf.NeutralEvent, new LookTargets(bar));
+            else
+                Find.LetterStack.ReceiveLetter("The critic's review", name + " gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + ", and enjoyed writing about it more than eating it.", LetterDefOf.NegativeEvent, new LookTargets(bar));
+        }
+
+        public static int PlaquesNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CriticPlaque");
+            if (def == null || bar == null || !bar.Spawned) return 0;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            int n = 0;
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Position.InHorDistOf(bar.Position, BarProgress.DecorRadius)) n++;
+            return Math.Min(3, n);
         }
     }
 }
