@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TEA SET (OS_TeaSet; TeaSetName, in Finished with the ceremony). A set of jade cups and a pot, carved at a
+// crafting spot. It is not used up. With one lying within the bar's ring, the tea ceremony is worth a star and a
+// half where it was worth one, the review says the tea was made in the jade set, and the host learns a little of
+// the Artistic skill from every ceremony made with it. The bar's pane says when one is in reach.
+//
 // THE FESTIVAL DISH (FestivalStyle, FestivalDish; in Finished and the festival's letter). Each festival has its
 // dish: anything grilled at midsummer, a stew at midwinter. On the night, a plate of it sells a quarter dearer (the
 // festival price, said in the review) and counts as two plates toward the four the fireworks want, with its stars
@@ -2242,6 +2247,7 @@ namespace OpenSeas
         }
 
         // ---- the tea ceremony
+        public const string TeaSetName = "OS_TeaSet";
         public bool CeremonyHost
         {
             get
@@ -3273,7 +3279,11 @@ namespace OpenSeas
             if (setDriver != null && !setDriver.roundFrom.NullOrEmpty()) { stars += 0.5f; why += ", after a cup poured by " + setDriver.roundFrom; }
             if (hadCeremony)
             {
-                stars += 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them";
+                bool jadeSet = false;
+                try { jadeSet = InReach(TeaSetName) != null; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea set: " + e, 81223485); }
+                stars += jadeSet ? 1.5f : 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them" + (jadeSet ? " in the jade set" : "");
+                if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
                 if (Rand.Chance(1f / 3f))
                 {
                     try
@@ -3782,6 +3792,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine("Jade tea set in reach: the tea ceremony is worth a star and a half.");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");

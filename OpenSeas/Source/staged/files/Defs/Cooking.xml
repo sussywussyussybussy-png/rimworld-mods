@@ -3779,4 +3779,65 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE TEA SET (Building_SushiBar.TeaSetName): kept in a bar's ring, it makes the tea ceremony worth more. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TeaSet</defName>
+    <label>jade tea set</label>
+    <description>A pot and cups cut from jade, thin enough for the tea to show through. It is not used up. Kept within reach of a sushi bar whose host makes the tea ceremony, the ceremony is worth a star and a half instead of one, and the host learns something of art from each one made with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TeaSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>320</MarketValue>
+      <Mass>1.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>6</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_CarveTeaSet</defName>
+    <label>carve a jade tea set</label>
+    <description>Cut a pot and cups from jade for the tea ceremony at a sushi bar. Slow, careful work.</description>
+    <jobString>Carving a tea set.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Sculpt</effectWorking>
+    <soundWorking>Recipe_Sculpt</soundWorking>
+    <workAmount>9000</workAmount>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Jade</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Jade</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_TeaSet>1</OS_TeaSet>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>TableSculpting</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

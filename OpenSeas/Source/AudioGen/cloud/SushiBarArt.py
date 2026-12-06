@@ -1305,3 +1305,27 @@ def fireworks():
         img.resize((256, 256), Image.LANCZOS).save(OUT + name + '.png')
 
 fireworks()
+
+# ---- the jade tea set: a small round pot and three cups on a dark lacquer tray, all in pale green jade
+def tea_set():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    jade, deep, lite, tray = (140, 200, 160, 255), (84, 146, 110, 255), (206, 238, 216, 255), (58, 36, 32, 255)
+    d.ellipse([50, 380, 462, 470], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([44, 300, 468, 440], radius=40, fill=tray, outline=(30, 18, 16, 255), width=8)
+    d.rounded_rectangle([64, 316, 448, 420], radius=30, outline=(150, 40, 36, 255), width=5)
+    # the pot
+    d.arc([300, 150, 420, 290], 260, 100, fill=deep, width=18)                         # handle
+    d.polygon([(150, 210), (86, 170), (96, 150), (176, 180)], fill=jade, outline=deep) # spout
+    d.ellipse([140, 130, 360, 350], fill=jade, outline=deep, width=8)
+    d.ellipse([170, 150, 250, 210], fill=lite)                                         # shine
+    d.ellipse([190, 106, 310, 160], fill=jade, outline=deep, width=7)                  # lid
+    d.ellipse([234, 84, 266, 116], fill=deep)
+    # three cups
+    for x in (110, 300, 400):
+        d.polygon([(x - 38, 350), (x + 38, 350), (x + 28, 408), (x - 28, 408)], fill=jade, outline=deep)
+        d.ellipse([x - 38, 338, x + 38, 362], fill=(196, 150, 70, 255), outline=deep, width=5)   # tea
+        d.line([(x - 26, 366), (x - 22, 398)], fill=lite, width=6)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaSet.png')
+
+tea_set()
