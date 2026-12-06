@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CLOSING UP (CloseUp in BarTick, ClosedUp; closeAskDay, shineDay, shine; JobDriver_CloseUp, OS_CloseUp). When the
+// bar has shut and the last diner has gone, the host is asked once to wipe down: a short job at their post (ten
+// seconds of work, not asked of a host on a forced job, drafted or asleep). When it is done every piece of filth
+// within the stock ring is gone, and the first three reviews of the next day the bar opens are half a star
+// better ("at a counter wiped down the night before"). It is asked for between closing and 4h only. A host who was called away and never did it leaves the
+// bar as it was, and there is no bonus. The inspect pane says whether the counter was wiped.
+//
 // THE LOCK-IN (lockIn on the menu; LockIn from Finished, lockDay, lockIns). With "Lock the door for a regular"
 // ticked, a regular who finishes a plate of four stars or better in the last hour before closing is asked to stay
 // when the door is shut - once an evening, if there is sake in reach and the host is the bar's own (not the
@@ -451,6 +458,7 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
         public bool lockIn;                         // the door may be locked for a regular at closing
         public int lockDay = -1, lockIns;           // the last day it was, and how often in all
         public Pawn musician;                       // plays at the bar of an evening
@@ -539,6 +547,8 @@ namespace OpenSeas
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
+        static JobDef closeDef;
+        public static JobDef CloseDef { get { if (closeDef == null) closeDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_CloseUp"); return closeDef; } }
         static JobDef playDef;
         public static JobDef PlayDef { get { if (playDef == null) playDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_PlayAtBar"); return playDef; } }
         public static JobDef TendDef { get { if (tendDef == null) tendDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_TendBar"); return tendDef; } }
@@ -588,6 +598,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref familyMeal, "familyMeal");
             Scribe_References.Look(ref musician, "musician");
             Scribe_Values.Look(ref lockIn, "lockIn");
+            Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
+            Scribe_Values.Look(ref shineDay, "shineDay", -1);
+            Scribe_Values.Look(ref shine, "shine");
             Scribe_Values.Look(ref lockDay, "lockDay", -1);
             Scribe_Values.Look(ref lockIns, "lockIns");
             Scribe_Values.Look(ref musicTips, "musicTips");
@@ -958,6 +971,44 @@ namespace OpenSeas
             }
         }
 
+        // ---- closing up
+        // The day the next opening falls on: today if the bar has yet to open, tomorrow if it already has.
+        int NextOpening { get { return Find.TickManager.TicksGame / Day + (GenLocalDate.HourOfDay(Map) < openHour ? 0 : 1); } }
+
+        void CloseUp()
+        {
+            if (!open || Hours || AnySeated || CloseDef == null || host == null) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < closeHour && hour >= 4) return;      // only in the night after closing, never in the morning before opening
+            int forDay = NextOpening;
+            if (closeAskDay == forDay) return;
+            if (!Fit(host, Map) || host.Faction != Faction.OfPlayer) return;
+            if (host.CurJob != null && host.CurJob.playerForced) return;
+            if (!host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) return;
+            closeAskDay = forDay;
+            Job j = JobMaker.MakeJob(CloseDef, this, InteractionCell);
+            host.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        // The wiping down is done: the ring is clean, and tomorrow's first diners will notice.
+        public void ClosedUp(Pawn by)
+        {
+            if (!Spawned) return;
+            var dirt = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (here[i] != null && here[i].def.category == ThingCategory.Filth) dirt.Add(here[i]);
+            }
+            for (int i = 0; i < dirt.Count; i++) if (!dirt[i].Destroyed) dirt[i].Destroy(DestroyMode.Vanish);
+            shineDay = NextOpening;
+            shine = 3;
+            if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
+        }
+
+        bool Shining { get { return shine > 0 && shineDay == Find.TickManager.TicksGame / Day; } }
+
         // ---- the lock-in
         void LockIn(Pawn regular)
         {
@@ -1201,6 +1252,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { CloseUp(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] closing up: " + e, 81223455); }
             try { CallMusician(); Tune(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the house musician: " + e, 81223453); }
             try { JarShare(); }
@@ -2526,6 +2579,7 @@ namespace OpenSeas
             catch (Exception) { }
             if (signature) stars += 0.5f;
             if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
+            if (Shining) { shine--; stars += 0.5f; why += ", at a counter wiped down the night before"; }
             if (cleanNow && Rand.Chance(0.2f)) { stars += 0.5f; why += ", under a clean bill of health"; }
             // to their taste, or not
             int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
@@ -2997,6 +3051,7 @@ namespace OpenSeas
                 if (manner != null) sb.AppendLine("Host's manner: " + manner + ".");
             }
             if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
+            if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing: diners wait a quarter longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
@@ -4195,6 +4250,35 @@ namespace OpenSeas
             tend.defaultCompleteMode = ToilCompleteMode.Never;
             tend.handlingFacing = true;
             yield return tend;
+        }
+    }
+
+    // Closing up: the host goes to their post and wipes the bar down.
+    public class JobDriver_CloseUp : JobDriver
+    {
+        public const int Work = 600;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil wipe = ToilMaker.MakeToil("OS_CloseUp");
+            wipe.tickAction = delegate { pawn.rotationTracker.FaceTarget(job.targetA); };
+            wipe.defaultCompleteMode = ToilCompleteMode.Delay;
+            wipe.defaultDuration = Work;
+            wipe.WithProgressBarToilDelay(TargetIndex.A);
+            wipe.handlingFacing = true;
+            yield return wipe;
+            Toil done = ToilMaker.MakeToil("OS_ClosedUp");
+            done.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar != null && bar.Spawned) bar.ClosedUp(pawn);
+            };
+            done.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return done;
         }
     }
 

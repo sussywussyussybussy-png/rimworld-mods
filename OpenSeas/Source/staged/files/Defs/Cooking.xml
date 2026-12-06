@@ -3575,4 +3575,12 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- CLOSING UP (Building_SushiBar.CloseUp, JobDriver_CloseUp). -->
+  <JobDef>
+    <defName>OS_CloseUp</defName>
+    <driverClass>OpenSeas.JobDriver_CloseUp</driverClass>
+    <reportString>closing up the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>
