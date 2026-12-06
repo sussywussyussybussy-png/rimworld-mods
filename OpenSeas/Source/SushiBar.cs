@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOST'S DAY OFF (shiftIds, shiftRuns, shiftDays; Worked, Evenings, in Finished). The bar remembers, for each
+// colonist who serves at it, how many days running they have served at least one plate. Five is as many as anyone
+// can smile through: from the sixth day on, every review of that host's service is half a star worse ("from a host
+// tired of smiling"). One day without serving sets them right again: shut the bar for a day, or pick an apprentice
+// and let them cover. The late shift counts for whoever stands it, so a bar open day and night tires both. The
+// menu and the inspect pane show the count.
+//
 // NO-SHOWS (heldUntil, takeDeposit on the menu; in Bookings and the seating loop of BarTick). About one evening in
 // eight that has a booking, one booked party does not come. Nobody knows until the hour is up: from 17h the bar's
 // last seat is held empty for them for an hour (nobody is seated there, though the queue may form), and then a
@@ -393,6 +400,10 @@ namespace OpenSeas
         public int bookings, bookedDay = -1;
         public int heldUntil;                       // a seat is held empty until then for a party that will not come
         public bool takeDeposit;                    // bookings pay a deposit, kept if they do not turn up
+        public List<int> shiftIds = new List<int>();        // the host's day off: who has served here lately,
+        public List<int> shiftRuns = new List<int>();       // how many days running each has,
+        public List<int> shiftDays = new List<int>();       // and the last day each did
+        public const int SmileDays = 5;                     // more days running than this and the smile wears thin
         public string bookName;                     // whose booking it is, and what they asked for (0: nothing)
         public int bookWish;
         public const int WishDay = 6;
@@ -512,6 +523,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookName, "bookName");
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
+            Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
+            Scribe_Collections.Look(ref shiftRuns, "shiftRuns", LookMode.Value);
+            Scribe_Collections.Look(ref shiftDays, "shiftDays", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (shiftIds == null || shiftRuns == null || shiftDays == null || shiftRuns.Count != shiftIds.Count || shiftDays.Count != shiftIds.Count))
+            {
+                shiftIds = new List<int>(); shiftRuns = new List<int>(); shiftDays = new List<int>();
+            }
             Scribe_Values.Look(ref bookWish, "bookWish");
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
@@ -2133,6 +2151,11 @@ namespace OpenSeas
             if (TraitDegree(host, "Abrasive") != 0 && Rand.Chance(0.5f)) { stars -= 0.5f; why += ", though the host was sharp with them"; }
             try
             {
+                if (Worked(host) > SmileDays) { stars -= 0.5f; why += ", from a host tired of smiling"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's day off: " + e, 81223444); }
+            try
+            {
                 Room room = this.GetRoom(RegionType.Set_All);
                 if (room != null && !room.PsychologicallyOutdoors)
                 {
@@ -2531,6 +2554,42 @@ namespace OpenSeas
         // Silver that comes to the bar from outside its own trade.
         public void FeudGift(int silver) { Pay(silver); }
 
+        // The host's day off. Worked notes that this colonist served a plate today and gives back how many days
+        // running that makes; Evenings only reads the count (nought once they have had a day away).
+        int Worked(Pawn p)
+        {
+            if (p == null) return 0;
+            int today = Find.TickManager.TicksGame / Day;
+            for (int i = shiftIds.Count - 1; i >= 0; i--)
+                if (shiftDays[i] < today - 1) { shiftIds.RemoveAt(i); shiftRuns.RemoveAt(i); shiftDays.RemoveAt(i); }
+            int at = shiftIds.IndexOf(p.thingIDNumber);
+            if (at < 0) { shiftIds.Add(p.thingIDNumber); shiftRuns.Add(1); shiftDays.Add(today); return 1; }
+            if (shiftDays[at] != today)
+            {
+                shiftDays[at] = today;
+                shiftRuns[at]++;
+                if (shiftRuns[at] == SmileDays + 1 && p.Faction == Faction.OfPlayer)
+                    Messages.Message(p.LabelShort + " has served at " + Label + " " + shiftRuns[at] + " days running and is tired of smiling. A day away from the bar would set them right.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            return shiftRuns[at];
+        }
+
+        public int Evenings(Pawn p)
+        {
+            if (p == null || shiftIds == null) return 0;
+            int at = shiftIds.IndexOf(p.thingIDNumber);
+            if (at < 0 || shiftDays[at] < Find.TickManager.TicksGame / Day - 1) return 0;
+            return shiftRuns[at];
+        }
+
+        public string EveningsLine(Pawn p)
+        {
+            int n = Evenings(p);
+            if (n <= 0) return p.LabelShort + " is fresh.";
+            if (n > SmileDays) return p.LabelShort + " has served " + n + " days running and is tired of smiling (half a star off).";
+            return p.LabelShort + " has served " + n + (n == 1 ? " day" : " days") + " running" + (n == SmileDays ? ": one more and the smile wears thin." : ".");
+        }
+
         void Pay(int silver)
         {
             Sound("OS_Bar_Coins");
@@ -2571,6 +2630,7 @@ namespace OpenSeas
                 try { manner = HostManner(); } catch (Exception) { }
                 if (manner != null) sb.AppendLine("Host's manner: " + manner + ".");
             }
+            if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
@@ -3168,13 +3228,14 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 750f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 780f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
             Text.Font = GameFont.Medium;
             l.Label("The menu");
             Text.Font = GameFont.Small;
+            if (bar.host != null) l.Label("Host: " + bar.EveningsLine(bar.host), -1f, (TipSignal?)new TipSignal("A host can smile through five days running. From the sixth, every review of their service is half a star worse until they have one day without serving a plate: shut the bar for a day, or let the apprentice cover."));
             l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
             bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
             bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
