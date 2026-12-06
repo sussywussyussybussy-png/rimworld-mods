@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SIGN OF THE DAY (dayInStock, set in BarTick; SignOfDay; BarMap.DrawSigns; in Finished). While the bar has in
+// its stock a dish made of the fish of the day, a signboard within six cells shows that fish instead of the dish
+// of the house (and shows it even when the bar has no dish of the house). The sign goes back the moment the last
+// such dish is sold. A diner served the fish of the day at a bar whose sign shows it came for the sign: if the
+// dish is not of the style they like, they do not mind ("having come for the fish on the sign", half a star, as
+// if it were their own taste) where they would otherwise mark the bar down. The inspect pane says what the sign
+// shows.
+//
 // THE SET OF THE SEASON (SetOfSeason; in Serve, Finished, the inspect pane and the menu). A set menu whose two
 // plates are both of the season's style (grilled in spring, raw in summer, fried in autumn, stew in winter) is the
 // set of the season: eight diners in ten take it instead of four, and it sells at full price instead of 90%.
@@ -490,6 +498,7 @@ namespace OpenSeas
         public bool setCondiments = true;
         public bool pourTea = true;
         public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
+        public bool dayInStock;                     // a dish of the fish of the day is in the stock now (not saved)
         public bool flight;                         // tasting flights for the wealthy and the critic
         public int flightsSold;
         public bool lastFlight;                     // what Serve last handed over was a flight (not saved)
@@ -1414,6 +1423,21 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
+            try
+            {
+                dayInStock = false;
+                ThingDef ofTheDay = BarProgress.FishOfDay;
+                if (ofTheDay != null)
+                {
+                    List<Thing> have = Stock();
+                    for (int i = 0; i < have.Count; i++)
+                    {
+                        CompDish hc = have[i].TryGetComp<CompDish>();
+                        if (hc != null && hc.fish == ofTheDay) { dayInStock = true; break; }
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sign of the day: " + e, 81223457); }
             Requests(now);
             Murmur();
             LastOrders();
@@ -1838,6 +1862,9 @@ namespace OpenSeas
                 return cat != null && !cat.Dead && !cat.Destroyed ? 1.2f : 1.1f;
             }
         }
+
+        // The signboard is showing the fish of the day (there is a sign, and a dish of that fish in stock).
+        public bool SignOfDay { get { return dayInStock && BarProgress.FishOfDay != null && BarProgress.SignNear(this); } }
 
         public float SignDraw
         {
@@ -2805,6 +2832,7 @@ namespace OpenSeas
             else if (taste != Diners.Any && !request)
             {
                 if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
+                else if (SignOfDay && BarProgress.IsFishOfDay(fish)) { stars += 0.5f; why += ", having come for the fish on the sign"; }
                 else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
@@ -3303,6 +3331,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
@@ -4178,9 +4207,11 @@ namespace OpenSeas
                 for (int b = 0; b < bars.Count; b++)
                 {
                     Building_SushiBar bar = bars[b];
-                    if (bar == null || !bar.Spawned || bar.house == null) continue;
+                    if (bar == null || !bar.Spawned) continue;
+                    ThingDef shows = bar.dayInStock && BarProgress.FishOfDay != null ? BarProgress.FishOfDay : bar.house;
+                    if (shows == null) continue;
                     float dist = sign.Position.DistanceTo(bar.Position);
-                    if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; shown = bar.house; }
+                    if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; shown = shows; }
                 }
                 if (shown == null || shown.uiIcon == null) continue;
                 Material m;
