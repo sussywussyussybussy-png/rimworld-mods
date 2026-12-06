@@ -12,6 +12,11 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// THE OMEN (omenAt; in MapComponentTick). The Devil Whale no longer arrives the moment the storm calls it. Its
+// wail is heard first, far off, and a message says something is coming: one to two hours later it arrives.
+// That is the time there is to bring boats and swimmers in. It comes even if the storm has blown over by
+// then. A dev summon is not delayed.
+//
 // PILOT FISH (pilotLeft, pilotFish, pilotSide; SetPilots in Arrive, PilotCheck while passing, drawn by
 // LeviathanDrawer.DrawPilots). Two or three fish of one kind, gilded, swim at the passing whale's flank, six
 // cells out from its body and well behind its head. One of yours (a swimmer or a boat) who comes within two
@@ -176,6 +181,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref scarredRun, "scarredRun");
             Scribe_Values.Look(ref fightStart, "fightStart", -1);
             Scribe_Values.Look(ref wakeUntil, "wakeUntil", -1);
+            Scribe_Values.Look(ref omenAt, "omenAt", -1);
             Scribe_Values.Look(ref pilotLeft, "pilotLeft");
             Scribe_Values.Look(ref pilotSide, "pilotSide", 1);
             Scribe_Defs.Look(ref pilotFish, "pilotFish");
@@ -203,8 +209,9 @@ namespace OpenSeas
             {
                 OceanWorld ow = OceanWorld.Get;
                 if (tick % 250 == 97 && OpenSeasMod.Settings.leviathan > 0f && (ow == null || !ow.leviathanSlain) && Sea.IsSeaMap(map) && Stormy()
-                    && !DeepOut() && Rand.MTBEventOccurs(18f / OpenSeasMod.Settings.leviathan, 60000f, 250f))
-                    Arrive();
+                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs(18f / OpenSeasMod.Settings.leviathan, 60000f, 250f))
+                    Omen(tick);
+                else if (omenAt >= 0 && tick >= omenAt) { omenAt = -1; if (ow == null || !ow.leviathanSlain) Arrive(); }
                 else if (tick % 250 == 97 && Under) DeepArrival(ow);
                 return;
             }
@@ -286,6 +293,17 @@ namespace OpenSeas
             if (dir.y > 1e-4f) t = Mathf.Min(t, (z1 - from.y) / dir.y);
             if (dir.y < -1e-4f) t = Mathf.Min(t, (z0 - from.y) / dir.y);
             return t == float.MaxValue ? 0f : Mathf.Max(0f, t);
+        }
+
+        // ---- the omen
+        public int omenAt = -1;
+
+        void Omen(int tick)
+        {
+            omenAt = tick + Rand.RangeInclusive(2500, 5000);
+            Play("OS_Leviathan_Wail");
+            Messages.Message("Far out under the storm something is wailing, long and low, and it is coming nearer. Whatever it is will be here within an hour or two: bring the boats and the swimmers in.",
+                MessageTypeDefOf.ThreatSmall, true);
         }
 
         // ---- pilot fish

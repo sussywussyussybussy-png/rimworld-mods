@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 2 (leviathans), round 3: the top of the leviathan list just below.** (After round 3 go on to step 3.) Part 7 is the owner's order of 6 December and comes before
+**Next: Part 7, step 3 (refining the sushi bar), round 1.** Pick one feature of the bar, re-read its code, and fix what is unclear, clumsy or likely wrong; write what was refined in a Done entry. Three rounds, then step 4. (Leviathan rounds 1 to 3 are done; more may be taken from the list below between later steps.) Part 7 is the owner's order of 6 December and comes before
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -25,15 +25,15 @@ Part 6 resumes. Its steps, in this order:
 
 Leviathan ideas, ranked (build the top one, strike it, add one):
 
-1. **The whale remembers the bar.** A colony whose bar has served Devil Whale sashimi is noticed sooner by
-   the scarred whale: it rises from further off.
-2. **Whale song before the storm.** A day before it can arrive, its wail is heard far off and a message
-   says the sea feels wrong, so there is time to bring the boats in.
-3. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
+1. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
    its ledger of visits (passes, fights, wounds) can be read from the catch board.
-
-4. **Pilot fish on the board.** The catch board names the kind of pilot fish swimming with a passing whale
+2. **Pilot fish on the board.** The catch board names the kind of pilot fish swimming with a passing whale
    and how many are left, and a diver can be ordered to try for one from the whale's gizmo.
+3. **The omen on the board.** While the wail has been heard and the whale is not yet here, the catch board
+   and the bar say so, and diners leave early that evening.
+
+(Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
+to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
@@ -1923,6 +1923,16 @@ rises. `pilotLeft`, `pilotSide`, `pilotFish` are saved. None under the sea.
 To check locally: dev-summon the whale; see the small gold fish keeping pace beside it (if their picture
 points the wrong way or is too small, say so); bring a boat or swimmer to them without crossing ahead of
 the head; get the fish and the message; sometimes it rises. No fish drawn once it rises or dives.
+
+### Part 7 step 2 round 3, the omen
+
+Done (this was "Whale song before the storm"). The storm's roll no longer calls `Arrive()` at once: it
+calls `Omen(tick)`, which plays the wail, shows a message and sets `omenAt` (saved) 2500 to 5000 ticks on;
+`MapComponentTick` calls `Arrive()` when that comes, storm or no storm, unless it has been slain meanwhile.
+Dev summons are not delayed.
+
+To check locally: with the leviathan setting high and a storm on, wait for the message and the far wail,
+then see it arrive one to two hours later; save and load between the two and see it still come.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
