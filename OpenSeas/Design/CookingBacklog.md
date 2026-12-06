@@ -4,13 +4,15 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 7: the bar ledger** (I moved it to the top of the backlog: six rounds of mechanics now
-need a place the player can read them). Rounds 1 to 6 (diner types, menu board, fish of the day, regulars, the
-critic, sake) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it
-fully (code, defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas,
-re-rank, commit, push. For the ledger: `Building_SushiBar.Review` keeps only four lines in `lastReviews`;
-keep twenty, add saved per-day takings (a short list of ints, shifted at each new day), counts of plates per
-dish def and of tastes that went unmet, and show them in a `Window` like `Dialog_BarMenu` from a new button.
+**Next: Part 6, round 8: live fish** (top of the backlog at the bottom). Rounds 1 to 7 (diner types, menu board,
+fish of the day, regulars, the critic, sake, the ledger) are done. Part 6 goes on for ever: each round, take
+the top idea from the backlog, build it fully (code, defs, art, "to check locally" notes here), strike it from
+the list, add at least two new ideas, re-rank, commit, push. For live fish: fish stored in `OS_FishTank` never
+age already (`BarProgress.KeepTanks`). Read `Source/Diving.cs` to see what a dive brings back and how, then
+decide how "alive" is marked (simplest: a fish that has sat in a tank counts as live while it is there;
+`Dishes.Judge` in `Cooking.cs` cannot see where an ingredient came from, so mark the fish Thing itself, e.g.
+a small ThingComp added to fish defs at startup, or check freshness == 1 and tier). A dish made only of live
+fish gets +1 quality step (still capped by tier) and says so on its inspect line.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -232,36 +234,45 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     text); the Brewery lists "brew sake"; colonists drink it as beer; a diner with sake in reach pays more
     and the review says "with sake"; the menu tick box stops it.
 
+- **Part 6 round 7, the ledger** (`Source/SushiBar.cs`: `Dialog_BarLedger`, `Sold`, saved lists on the bar).
+  - Ledger button opens a scrolling window: takings for the last ten days (`dayTakings`, rolled in `Pay`),
+    plates sold per dish (`soldDefs`/`soldCounts`), tastes asked and unmet (`tasteAsked`/`tasteUnmet`, with a
+    hint when a third or more went without), and the last twenty reviews (`lastReviews` now keeps 20).
+  - Icon `BarLedger.png`.
+  - To check locally: the window opens, scrolls to the end, and its numbers match what was served; a bar from
+    an older save opens it without error (new lists start empty); numbers survive save and load.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
-    which tastes went unmet. Turns the numbers into something the player can act on.
-2. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
+1. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
    and gets a quality bump.
-3. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
+2. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
    sitting), so the player can cook to order before patience runs out.
-4. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
-5. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
+3. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
+4. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
    a very large payment, a reputation crash if it fails.
-6. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
-7. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
-8. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
-9. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
+5. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+6. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+7. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
+8. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
     its price, and the streak breaks the first day it is out of stock.
-10. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
+9. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
     the player can plan a dive without opening every shelf.
-11. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
+10. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
     spreads word of it (reputation bonus, once per name).
-12. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
+11. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
     stars; having it in stock when they come is worth a full star and a gift from their faction.
-13. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
+12. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
-14. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
+13. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
     dishes get half a star.
-15. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
+14. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
     bonus, and paupers always take it.
-16. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
+15. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
     stayed good.
+16. **Reviews with a voice.** Review lines drawn from a few dozen phrases by stars, taste and purse, so the
+    ledger reads like people wrote it.
+17. **Bar name.** Let the player name each bar (a rename button); letters, reviews and the ledger use it.

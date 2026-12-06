@@ -21,6 +21,10 @@
 // less: above 125% a review loses half a star, above 160% a whole one (paupers mind sooner, magnates not at all); at
 // 85% or less it gains half a star for the bargain.
 //
+// THE LEDGER (the Ledger button, Dialog_BarLedger): the bar's takings for each of the last ten days, how many of each
+// dish it has sold, how often each taste was asked for and how often it went unmet, and its last twenty reviews in
+// full. Nothing in it changes anything; it is there to be read.
+//
 // SAKE (OS_Sake, brewed from rice at a brewery) kept in the stock ring is poured with the plate, one bottle a diner,
 // unless the menu says not to. It is charged at twice its worth, and a diner with a drink tips a third more. Now and
 // then (one in twelve) the drink goes to their head and they make a scene, which costs the review half a star.
@@ -67,9 +71,16 @@ namespace OpenSeas
         public float markup = 1f;
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
+        // the ledger
+        public const int LedgerDays = 10, LedgerReviews = 20;
+        public List<int> dayTakings = new List<int>();          // newest last
+        public int takingsDay = -1;
+        public List<ThingDef> soldDefs = new List<ThingDef>();
+        public List<int> soldCounts = new List<int>();
+        public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -97,11 +108,25 @@ namespace OpenSeas
             Scribe_Values.Look(ref markup, "markup", 1f);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
+            Scribe_Collections.Look(ref dayTakings, "dayTakings", LookMode.Value);
+            Scribe_Values.Look(ref takingsDay, "takingsDay", -1);
+            Scribe_Collections.Look(ref soldDefs, "soldDefs", LookMode.Def);
+            Scribe_Collections.Look(ref soldCounts, "soldCounts", LookMode.Value);
+            Scribe_Collections.Look(ref tasteAsked, "tasteAsked", LookMode.Value);
+            Scribe_Collections.Look(ref tasteUnmet, "tasteUnmet", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (seats == null) seats = new List<Pawn>();
                 if (lastReviews == null) lastReviews = new List<string>();
                 if (offMenu == null) offMenu = new List<ThingDef>();
+                if (dayTakings == null) dayTakings = new List<int>();
+                if (soldDefs == null) soldDefs = new List<ThingDef>();
+                if (soldCounts == null) soldCounts = new List<int>();
+                if (tasteAsked == null) tasteAsked = new List<int>();
+                if (tasteUnmet == null) tasteUnmet = new List<int>();
+                // a dish whose mod has gone leaves a hole: close it
+                for (int i = soldDefs.Count - 1; i >= 0; i--)
+                    if (soldDefs[i] == null || i >= soldCounts.Count) { soldDefs.RemoveAt(i); if (i < soldCounts.Count) soldCounts.RemoveAt(i); }
                 offMenu.RemoveAll(delegate(ThingDef d) { return d == null; });
                 if (markup < 0.5f || markup > 3f) markup = 1f;
             }
@@ -434,6 +459,7 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            Sold(def, taste, taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             // a drink with it
@@ -531,12 +557,30 @@ namespace OpenSeas
             }
             reputation = Mathf.Clamp(reputation, 0f, 100f);
             lastReviews.Add(line);
-            while (lastReviews.Count > 4) lastReviews.RemoveAt(0);
+            while (lastReviews.Count > LedgerReviews) lastReviews.RemoveAt(0);
+        }
+
+        // ---- the ledger's entries
+        void Sold(ThingDef def, int taste, bool met)
+        {
+            int at = soldDefs.IndexOf(def);
+            while (soldCounts.Count < soldDefs.Count) soldCounts.Add(0);
+            if (at < 0) { soldDefs.Add(def); soldCounts.Add(1); } else soldCounts[at]++;
+            while (tasteAsked.Count < 6) tasteAsked.Add(0);
+            while (tasteUnmet.Count < 6) tasteUnmet.Add(0);
+            taste = Mathf.Clamp(taste, 0, 5);
+            tasteAsked[taste]++;
+            if (!met) tasteUnmet[taste]++;
         }
 
         void Pay(int silver)
         {
             earned += silver;
+            int day = Find.TickManager.TicksGame / Day;
+            if (takingsDay < 0 || dayTakings.Count == 0) { takingsDay = day; dayTakings.Clear(); dayTakings.Add(0); }
+            while (takingsDay < day) { takingsDay++; dayTakings.Add(0); }
+            while (dayTakings.Count > LedgerDays) dayTakings.RemoveAt(0);
+            dayTakings[dayTakings.Count - 1] += silver;
             while (silver > 0)
             {
                 Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
@@ -613,6 +657,14 @@ namespace OpenSeas
                 defaultDesc = "Choose which dishes this bar offers and what it charges. A dish taken off the menu is left in the stock. Dear plates earn more and are reviewed worse; cheap ones the other way.",
                 icon = menuIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarMenu(this)); }
+            };
+            if (ledgerIcon == null) ledgerIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarLedger", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Ledger",
+                defaultDesc = "The bar's book: takings by day, what has sold, which tastes diners asked for and which went unmet, and the last twenty reviews in full.",
+                icon = ledgerIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_BarLedger(this)); }
             };
         }
 
@@ -702,6 +754,86 @@ namespace OpenSeas
                 l.CheckboxLabeled(d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n, ref on, d.description);
                 if (on != was) { if (on) bar.offMenu.Remove(d); else bar.offMenu.Add(d); }
             }
+            l.End();
+            Widgets.EndScrollView();
+        }
+    }
+
+    // The bar's book, to be read.
+    public class Dialog_BarLedger : Window
+    {
+        Building_SushiBar bar;
+        Vector2 scroll;
+        float height = 900f;
+
+        public Dialog_BarLedger(Building_SushiBar bar)
+        {
+            this.bar = bar;
+            doCloseButton = true;
+            doCloseX = true;
+            absorbInputAroundWindow = false;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(620f, 680f); } }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (bar == null || bar.Destroyed) { Close(); return; }
+            Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, height);
+            Widgets.BeginScrollView(body, ref scroll, view);
+            var l = new Listing_Standard();
+            l.Begin(view);
+            Text.Font = GameFont.Medium;
+            l.Label("The ledger of " + bar.Label);
+            Text.Font = GameFont.Small;
+            l.Label("Reputation " + bar.reputation.ToString("0") + " (" + Building_SushiBar.Standing(bar.reputation) + "). " + bar.served + " plates served, " + bar.walkouts + " diners walked out, " + bar.earned + " silver taken in all." + (bar.reviews > 0 ? " " + (bar.starSum / bar.reviews).ToString("0.0") + " stars over " + bar.reviews + " reviews." : ""));
+            l.GapLine();
+
+            l.Label("Takings, day by day (today last):");
+            if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
+            else
+            {
+                string line = "  ";
+                int best = 0;
+                for (int i = 0; i < bar.dayTakings.Count; i++) { line += (i > 0 ? "   " : "") + bar.dayTakings[i]; if (bar.dayTakings[i] > best) best = bar.dayTakings[i]; }
+                l.Label(line);
+                l.Label("  Best day of these: " + best + " silver.");
+            }
+            l.GapLine();
+
+            l.Label("Sold, most first:");
+            if (bar.soldDefs.Count == 0) l.Label("  Nothing yet.");
+            else
+            {
+                var order = new List<int>();
+                for (int i = 0; i < bar.soldDefs.Count && i < bar.soldCounts.Count; i++) order.Add(i);
+                order.Sort(delegate(int a, int b) { return bar.soldCounts[b].CompareTo(bar.soldCounts[a]); });
+                for (int k = 0; k < order.Count; k++)
+                {
+                    ThingDef d = bar.soldDefs[order[k]];
+                    if (d != null) l.Label("  " + bar.soldCounts[order[k]] + " x " + d.label + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")");
+                }
+            }
+            l.GapLine();
+
+            l.Label("What diners came wanting, and how often the bar had none of it:");
+            bool any = false;
+            for (int t = 0; t < bar.tasteAsked.Count && t < 6; t++)
+            {
+                if (bar.tasteAsked[t] == 0) continue;
+                any = true;
+                int unmet = t < bar.tasteUnmet.Count ? bar.tasteUnmet[t] : 0;
+                l.Label("  " + Diners.TasteLabel(t) + ": " + bar.tasteAsked[t] + " diners" + (t == Diners.Any ? "" : ", " + unmet + " went without" + (unmet * 3 > bar.tasteAsked[t] ? "  <- stock more of this" : "")));
+            }
+            if (!any) l.Label("  Nobody yet.");
+            l.GapLine();
+
+            l.Label("The last reviews, newest first:");
+            if (bar.lastReviews.Count == 0) l.Label("  None yet.");
+            for (int i = bar.lastReviews.Count - 1; i >= 0; i--) l.Label("  " + bar.lastReviews[i]);
+            height = Mathf.Max(400f, l.CurHeight + 20f);
             l.End();
             Widgets.EndScrollView();
         }

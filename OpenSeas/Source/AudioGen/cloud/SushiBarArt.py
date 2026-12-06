@@ -206,3 +206,19 @@ def sake():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'Sake.png')
 
 sake()
+
+# ---- the Ledger button: an open book with columns of figures
+def icon_ledger():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([50, 110, 462, 420], radius=20, fill=(96, 40, 36, 255))
+    d.rounded_rectangle([70, 96, 256, 396], radius=10, fill=(244, 238, 220, 255))
+    d.rounded_rectangle([256, 96, 442, 396], radius=10, fill=(236, 228, 208, 255))
+    d.rectangle([250, 96, 262, 400], fill=(150, 120, 96, 255))
+    for i in range(6):
+        y = 136 + i * 40
+        d.rectangle([92, y, 190, y + 10], fill=(110, 90, 80, 255)); d.rectangle([206, y, 236, y + 10], fill=(196, 150, 60, 255))
+        d.rectangle([280, y, 280 + 30 + (i * 37) % 90, y + 10], fill=(110, 90, 80, 255))
+    d.polygon([(380, 96), (410, 96), (410, 190), (395, 170), (380, 190)], fill=(168, 40, 40, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarLedger.png')
+
+icon_ledger()
