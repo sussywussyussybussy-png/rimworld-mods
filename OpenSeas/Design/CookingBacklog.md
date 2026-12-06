@@ -4,16 +4,16 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 11: a banquet** (top of the backlog at the bottom). Rounds 1 to 10 (diner types, menu
-board, fish of the day, regulars, the critic, sake, the ledger, live fish, order tickets, wasabi and soy) are
-done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code, defs,
-art, "to check locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit,
-push. For the banquet: model it on the special request in `Building_SushiBar.Requests` (a letter, a deadline,
-saved fields on the bar). A magnate books the bar for an evening some days ahead; on the night the bar needs
-N plates of each of three named styles in the stock ring at opening; the party (use `BarMap.PickGuest` or the
-visitor group) is seated and served as usual but ordinary diners are turned away; pay a large sum and
-reputation if every guest is served to 4 stars or better, and take a hard reputation loss if not. A button on
-the bar accepts or declines the booking.
+**Next: Part 6, round 12: leftover scraps** (top of the backlog at the bottom). Rounds 1 to 11 (diner types,
+menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order tickets, wasabi and soy,
+the banquet) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully
+(code, defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas,
+re-rank, commit, push. For scraps: in the `GenRecipe.MakeRecipeProducts` postfix in `Source/Cooking.cs`
+(`Dishes.Judge` is called there), when a dish is made from fish of a fine tier, also yield an `OS_FishScraps`
+item (a new def: raw food, low value, rots fast); add one recipe at the sushi counter turning scraps and rice
+into a plain "staff meal" (model the meal on the existing simplest dish def, without CompDish so no bar sells
+it), and let scraps be used as bait if the mod has a bait notion (grep `Source` for "bait" first; if there is
+none, skip that half and say so).
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -274,45 +274,66 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     counter; a nigiri served with a set in reach says "with wasabi and soy" and uses one set; a grilled
     fish does not.
 
+- **Part 6 round 11, the banquet** (`Source/SushiBar.cs`: `Banquet`, `AcceptBanquet`, `DeclineBanquet`,
+  `BeginBanquet`, `EndBanquet`, `BanquetOwed`, `Invite`; icons `BanquetYes.png`, `BanquetNo.png`).
+  - At reputation 40 or more, every week or two, a letter offers a banquet: three styles (a grand course is
+    possible from reputation 70), 2 plates of each (3 from reputation 75), a fee of about 400 + 12 x
+    reputation. Accept and Decline buttons appear on the bar for two days.
+  - Accepted, it starts at 18h on the second evening after. A visitor group is called; every free seat is
+    filled each bar tick; guests may eat again and again; `Serve` picks the course most still owed; tastes are
+    ignored (a plate that is not an owed course loses half a star). Critics, regulars and ordinary parties stay
+    away meanwhile.
+  - It ends when all courses are served or at closing. Success (all courses, mean of the evening's stars 4 or
+    more, walkouts counted as 1 or 2 stars): the fee and +10 reputation. Failure: -15 reputation.
+  - To check locally: the offer letter and the two buttons; the inspect pane's lines at each stage; the
+    party arrives at 18h on the right day; guests keep sitting down until the courses are done; the success
+    and failure letters; a save and load in the middle of each stage; that an evening with too few visitors
+    can still be finished (guests re-dining should cover it); nothing odd if the bar is shut or has no host
+    on the night (it should simply fail).
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
-   a very large payment, a reputation crash if it fails.
-2. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
-3. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
-4. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
-5. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
+1. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+2. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+3. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
+4. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
     its price, and the streak breaks the first day it is out of stock.
-6. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
+5. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
     the player can plan a dive without opening every shelf.
-7. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
+6. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
     spreads word of it (reputation bonus, once per name).
-8. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
+7. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
     stars; having it in stock when they come is worth a full star and a gift from their faction.
-9. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
+8. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
-10. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
+9. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
     dishes get half a star.
-11. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
+10. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
     bonus, and paupers always take it.
-12. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
+11. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
     stayed good.
-13. **Reviews with a voice.** Review lines drawn from a few dozen phrases by stars, taste and purse, so the
+12. **Reviews with a voice.** Review lines drawn from a few dozen phrases by stars, taste and purse, so the
     ledger reads like people wrote it.
-14. **Bar name.** Let the player name each bar (a rename button); letters, reviews and the ledger use it.
-15. **Tank on show.** Diners at a bar with a stocked tank may point at a fish: that fish, cooked to order
+13. **Bar name.** Let the player name each bar (a rename button); letters, reviews and the ledger use it.
+14. **Tank on show.** Diners at a bar with a stocked tank may point at a fish: that fish, cooked to order
     within the patience time, earns a full star.
-16. **Ice house.** A cheap unpowered store that keeps fish at half rot speed: the step before a freezer.
-17. **Cook to order.** A button on a waiting diner's ticket queues one bill of a dish to their taste at the
+15. **Ice house.** A cheap unpowered store that keeps fish at half rot speed: the step before a freezer.
+16. **Cook to order.** A button on a waiting diner's ticket queues one bill of a dish to their taste at the
     nearest counter, at the top of its list.
-18. **Queue outside.** When all seats are taken, further diners wait near the bar instead of wandering off,
+17. **Queue outside.** When all seats are taken, further diners wait near the bar instead of wandering off,
     and a long queue itself draws more.
-19. **Pickled ginger and garnish.** More sides from crops, each with its own style it suits (grated radish for
+18. **Pickled ginger and garnish.** More sides from crops, each with its own style it suits (grated radish for
     fried dishes, lemon for grilled), so every style has a side worth growing.
-20. **Soy as a trade good.** Bottled soy sauce brewed slowly in a cask from soybeans: a steady export, and the
+19. **Soy as a trade good.** Bottled soy sauce brewed slowly in a cask from soybeans: a steady export, and the
     condiment recipe takes a bottle instead of raw beans.
-21. **Apprentice.** A second colonist assigned to the bar learns from the host and can stand in when the
+20. **Apprentice.** A second colonist assigned to the bar learns from the host and can stand in when the
     host sleeps, so the bar can keep longer hours.
+21. **Banquet extras.** The magnate may name a fish the courses must be made of, or ask for sake and
+    condiments throughout, for a larger fee; a banquet done perfectly leaves a gift.
+22. **Reservations.** Ordinary diners can book a seat a day ahead (shown on the ledger): a booked diner is
+    sure to come and tips more, and a booking the bar cannot seat is a bad review.
+23. **Host's patter.** The host's traits and passions colour reviews (kind, abrasive, beautiful), and a
+    host who has served a regular often remembers their usual.

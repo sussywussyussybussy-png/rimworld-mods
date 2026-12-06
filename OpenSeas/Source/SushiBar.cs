@@ -32,6 +32,14 @@
 // unless the menu says not to. It is charged at twice its worth, and a diner with a drink tips a third more. Now and
 // then (one in twelve) the drink goes to their head and they make a scene, which costs the review half a star.
 //
+// A BANQUET (Banquet, BeginBanquet, EndBanquet). Once the bar is well thought of (reputation 40), now and then a
+// magnate asks to book it for an evening, some days ahead, and names three courses - three styles of dish - and how
+// many plates of each. The Accept and Decline buttons answer; declining costs nothing. On the evening, from 18h to
+// closing, the bar belongs to the party: a group of visitors arrives, every free seat is filled at once, each guest
+// eats course after course, and each plate is of whichever course is most still owed (so the stock must hold them).
+// Each plate is paid for as usual. If every course was served in full and the evening's reviews average four stars
+// or better, the magnate pays the booking fee and the bar's name rises; if not, it falls a long way.
+//
 // WASABI AND SOY (OS_CondimentSet, made at the sushi counter from wasabi root and soybeans, both grown) kept in the
 // stock ring go out with every raw dish, one set a plate, unless the menu says not to. A raw dish served with them is
 // thought half a star better and is charged a little more; other dishes have no use for them.
@@ -58,6 +66,7 @@ namespace OpenSeas
     {
         public const float StockRadius = 6.9f;
         public const int OpenHour = 10, CloseHour = 22;
+        public const int BanquetHour = 18;
         public const int Patience = 2000;           // ticks a seated diner waits to be served
         public const int ServeTicks = 150;          // ticks the host takes over one plate
         public const int EatTicks = 450;
@@ -79,6 +88,10 @@ namespace OpenSeas
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
         public bool setCondiments = true;
+        // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
+        public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
+        public float banquetStars;
+        public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
         public const int LedgerDays = 10, LedgerReviews = 20;
         public List<int> dayTakings = new List<int>();          // newest last
@@ -88,7 +101,7 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -117,6 +130,16 @@ namespace OpenSeas
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
+            Scribe_Values.Look(ref banquetStage, "banquetStage");
+            Scribe_Values.Look(ref banquetUntil, "banquetUntil");
+            Scribe_Values.Look(ref banquetAt, "banquetAt");
+            Scribe_Values.Look(ref banquetPer, "banquetPer");
+            Scribe_Values.Look(ref banquetPay, "banquetPay");
+            Scribe_Values.Look(ref banquetPlates, "banquetPlates");
+            Scribe_Values.Look(ref banquetStars, "banquetStars");
+            Scribe_Values.Look(ref nextBanquet, "nextBanquet");
+            Scribe_Collections.Look(ref banquetStyles, "banquetStyles", LookMode.Value);
+            Scribe_Collections.Look(ref banquetDone, "banquetDone", LookMode.Value);
             Scribe_Collections.Look(ref dayTakings, "dayTakings", LookMode.Value);
             Scribe_Values.Look(ref takingsDay, "takingsDay", -1);
             Scribe_Collections.Look(ref soldDefs, "soldDefs", LookMode.Def);
@@ -133,6 +156,10 @@ namespace OpenSeas
                 if (soldCounts == null) soldCounts = new List<int>();
                 if (tasteAsked == null) tasteAsked = new List<int>();
                 if (tasteUnmet == null) tasteUnmet = new List<int>();
+                if (banquetStyles == null) banquetStyles = new List<int>();
+                if (banquetDone == null) banquetDone = new List<int>();
+                while (banquetDone.Count < banquetStyles.Count) banquetDone.Add(0);
+                if (banquetStage != 0 && banquetStyles.Count == 0) banquetStage = 0;
                 // a dish whose mod has gone leaves a hole: close it
                 for (int i = soldDefs.Count - 1; i >= 0; i--)
                     if (soldDefs[i] == null || i >= soldCounts.Count) { soldDefs.RemoveAt(i); if (i < soldCounts.Count) soldCounts.RemoveAt(i); }
@@ -281,12 +308,14 @@ namespace OpenSeas
             }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             Requests(now);
+            try { Banquet(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the banquet: " + e, 81223391); }
             if (!open || !Hours || !HostAvailable) return;
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
             if (stock.Count == 0) return;
-            if (now >= nextDiners) CallDiners(now);
-            if (Rand.Chance(0.25f))
+            if (now >= nextDiners && !BanquetOn) CallDiners(now);
+            if (!BanquetOn && Rand.Chance(0.25f))
             {
                 try { Regulars.Arrive(this); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular arriving: " + e, 81223383); }
@@ -294,13 +323,13 @@ namespace OpenSeas
             // a critic, if one is here or due, is seated before anybody
             try
             {
-                Pawn critic = Critic.Tick(this, now);
+                Pawn critic = BanquetOn ? null : Critic.Tick(this, now);
                 if (critic != null)
                     for (int i = 0; i < SeatCount; i++)
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = 0.3f + reputation / 180f;
+            float chance = BanquetOn ? 1f : 0.3f + reputation / 180f;
             for (int i = 0; i < SeatCount; i++)
             {
                 if (!SeatFree(i) || !Rand.Chance(chance)) continue;
@@ -330,17 +359,154 @@ namespace OpenSeas
             nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
             if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
             if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
+            if (Invite())
+                Messages.Message("Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            else nextDiners = now + Day / 2;
+        }
+
+        // Asks the game for a group of visitors, now.
+        bool Invite()
+        {
             try
             {
                 IncidentDef visit = DefDatabase<IncidentDef>.GetNamedSilentFail("VisitorGroup");
-                if (visit == null || visit.Worker == null) return;
+                if (visit == null || visit.Worker == null) return false;
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
                 parms.forced = true;
-                if (visit.Worker.TryExecute(parms))
-                    Messages.Message("Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
-                else nextDiners = now + Day / 2;
+                return visit.Worker.TryExecute(parms);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] calling diners to the bar: " + e, 81223370); }
+            return false;
+        }
+
+        // ---- the banquet
+        public bool BanquetOn { get { return banquetStage == 3; } }
+
+        // The three courses and how far along each is, for letters and the inspect pane.
+        public string BanquetCourses(bool progress)
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < banquetStyles.Count; i++)
+            {
+                if (i > 0) sb.Append(i == banquetStyles.Count - 1 ? " and " : ", ");
+                if (progress) sb.Append(Diners.TasteLabel(banquetStyles[i]) + " " + (i < banquetDone.Count ? banquetDone[i] : 0) + "/" + banquetPer);
+                else sb.Append(Diners.TasteLabel(banquetStyles[i]));
+            }
+            return sb.ToString();
+        }
+
+        bool BanquetComplete
+        {
+            get
+            {
+                for (int i = 0; i < banquetStyles.Count; i++) if (i >= banquetDone.Count || banquetDone[i] < banquetPer) return false;
+                return true;
+            }
+        }
+
+        // How many plates of this style the party is still owed.
+        int BanquetOwed(int style)
+        {
+            int k = banquetStyles.IndexOf(style);
+            if (k < 0 || k >= banquetDone.Count) return 0;
+            return Mathf.Max(0, banquetPer - banquetDone[k]);
+        }
+
+        void Banquet(int now)
+        {
+            int h = GenLocalDate.HourOfDay(Map);
+            if (banquetStage == 0)
+            {
+                if (!open || host == null || reputation < 40f || now < nextBanquet) return;
+                if (nextBanquet == 0) { nextBanquet = now + Rand.Range(3 * Day, 6 * Day); return; }
+                var styles = new List<int> { Diners.Raw, Diners.Fried, Diners.Grilled, Diners.Stew };
+                if (reputation >= 70f) styles.Add(Diners.Grand);
+                banquetStyles.Clear();
+                banquetDone.Clear();
+                for (int i = 0; i < 3; i++)
+                {
+                    int pick = styles.RandomElement();
+                    styles.Remove(pick);
+                    banquetStyles.Add(pick);
+                    banquetDone.Add(0);
+                }
+                banquetPer = reputation >= 75f ? 3 : 2;
+                banquetPay = Mathf.RoundToInt((400f + reputation * 12f) * (banquetPer / 2f) / 10f) * 10;
+                banquetUntil = now + 2 * Day;
+                banquetStage = 1;
+                Find.LetterStack.ReceiveLetter("A banquet at the sushi bar",
+                    "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends. They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way.\n\nDeclining costs nothing. The offer stands for two days.",
+                    LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            else if (banquetStage == 1)
+            {
+                if (now <= banquetUntil) return;
+                banquetStage = 0;
+                nextBanquet = now + Rand.Range(6 * Day, 10 * Day);
+                Messages.Message("The magnate's offer of a banquet at " + Label + " went unanswered, and they have gone elsewhere.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            else if (banquetStage == 2)
+            {
+                if (now >= banquetAt - 2500 && h >= BanquetHour && h < CloseHour) BeginBanquet(now);
+            }
+            else if (banquetStage == 3)
+            {
+                if ((h < BanquetHour || h >= CloseHour) && (!AnySeated || h != CloseHour)) EndBanquet(now);
+            }
+        }
+
+        public void AcceptBanquet()
+        {
+            if (banquetStage != 1) return;
+            int now = Find.TickManager.TicksGame;
+            int hours = (BanquetHour - GenLocalDate.HourOfDay(Map) + 24) % 24;
+            if (hours == 0) hours = 24;
+            banquetAt = now + hours * 2500 + Day;
+            banquetStage = 2;
+            Messages.Message("The banquet at " + Label + " is booked. Have " + banquetPer + " plates each of " + BanquetCourses(false) + " in its stock by " + BanquetHour + "h, " + ((banquetAt - now) / (float)Day).ToString("0.#") + " days from now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public void DeclineBanquet()
+        {
+            if (banquetStage != 1) return;
+            banquetStage = 0;
+            nextBanquet = Find.TickManager.TicksGame + Rand.Range(6 * Day, 10 * Day);
+        }
+
+        void BeginBanquet(int now)
+        {
+            banquetStage = 3;
+            banquetPlates = 0;
+            banquetStars = 0f;
+            for (int i = 0; i < banquetDone.Count; i++) banquetDone[i] = 0;
+            Invite();
+            Find.LetterStack.ReceiveLetter("The banquet begins",
+                "The magnate's party has come to " + Label + ". Until it closes at " + CloseHour + "h the bar is theirs: " + banquetPer + " plates each of " + BanquetCourses(false) + ". Keep the host at the bar and the stock within the ring.",
+                LetterDefOf.NeutralEvent, new LookTargets(this));
+        }
+
+        void EndBanquet(int now)
+        {
+            bool full = BanquetComplete;
+            float mean = banquetPlates > 0 ? banquetStars / banquetPlates : 0f;
+            banquetStage = 0;
+            nextBanquet = now + Rand.Range(8 * Day, 14 * Day);
+            if (full && mean >= 4f)
+            {
+                Pay(banquetPay);
+                reputation = Mathf.Min(100f, reputation + 10f);
+                Find.LetterStack.ReceiveLetter("The banquet was a success",
+                    "Every course came to the bar as it was asked for, and the party's reviews came to " + mean.ToString("0.0") + " stars. The magnate has paid " + banquetPay + " silver over the price of the plates, and will be talking about " + Label + " for some time.",
+                    LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            else
+            {
+                reputation = Mathf.Max(0f, reputation - 15f);
+                string what = !full ? "The courses were not all served (" + BanquetCourses(true) + ")." : "Every course was served, but the party's reviews came to only " + mean.ToString("0.0") + " stars.";
+                Find.LetterStack.ReceiveLetter("The banquet failed",
+                    what + " The magnate has paid for the plates and nothing more, and will be talking about " + Label + " for some time.",
+                    LetterDefOf.NegativeEvent, new LookTargets(this));
+            }
         }
 
         // ---- special requests
@@ -402,6 +568,16 @@ namespace OpenSeas
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null && BanquetOn)
+            {
+                // the course most still owed, and the dearest plate of it
+                int most = 0;
+                for (int i = 0; i < stock.Count; i++)
+                {
+                    int owed = BanquetOwed(Diners.StyleOf(stock[i].def));
+                    if (owed > most || (owed > 0 && owed == most && pick != null && stock[i].MarketValue > pick.MarketValue)) { most = owed; pick = stock[i]; }
+                }
+            }
             if (pick == null)
             {
                 int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
@@ -466,14 +642,21 @@ namespace OpenSeas
             if (signature) stars += 0.5f;
             // to their taste, or not
             int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
-            if (taste != Diners.Any && !request)
+            bool feast = BanquetOn;
+            if (feast)
+            {
+                int k = banquetStyles.IndexOf(Diners.StyleOf(def));
+                if (k >= 0 && k < banquetDone.Count && banquetDone[k] < banquetPer) { banquetDone[k]++; why += ", a course of the banquet"; }
+                else { stars -= 0.5f; why += ", which was not a course the party had asked for"; }
+            }
+            else if (taste != Diners.Any && !request)
             {
                 if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
                 else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
-            Sold(def, taste, taste == Diners.Any || request || Diners.StyleOf(def) == taste);
+            Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             // wasabi and soy, with raw fish
@@ -512,6 +695,7 @@ namespace OpenSeas
             else if (dear > 0f) why += ", and a bargain";
             stars += dear;
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
+            if (feast) { banquetStars += stars; banquetPlates++; }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
@@ -544,6 +728,7 @@ namespace OpenSeas
                 wantDef = null;
                 nextRequest = Find.TickManager.TicksGame + Rand.Range(4 * Day, 8 * Day);
             }
+            if (feast && BanquetOn && BanquetComplete) EndBanquet(Find.TickManager.TicksGame);
         }
 
         // What the markup does to a review.
@@ -561,6 +746,7 @@ namespace OpenSeas
         {
             if (diner == null) return;
             walkouts++;
+            if (BanquetOn) { banquetStars += empty ? 2f : 1f; banquetPlates++; }
             int weight = Critic.Is(diner) ? Critic.Weight : 1;
             if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.", weight);
             else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.", weight);
@@ -646,6 +832,9 @@ namespace OpenSeas
                 int left = wantUntil - Find.TickManager.TicksGame;
                 sb.AppendLine("Request: " + RequestLabel() + ", for " + wantReward + " silver more (" + (left / (float)Day).ToString("0.#") + " days left)");
             }
+            if (banquetStage == 1) sb.AppendLine("A banquet is asked for: " + BanquetCourses(false) + ", " + banquetPer + " plates of each, for " + banquetPay + " silver. Accept or decline.");
+            else if (banquetStage == 2) sb.AppendLine("Banquet booked, in " + (Mathf.Max(0, banquetAt - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.");
+            else if (banquetStage == 3) sb.AppendLine("THE BANQUET: " + BanquetCourses(true) + ".");
             sb.AppendLine("Seats: " + SeatedCount() + " of " + SeatCount + " have a stool" + (BarProgress.LanternNear(this) ? ", lantern" : "") + (BarProgress.TankNear(this) ? ", fish tank" : ""));
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
@@ -694,6 +883,26 @@ namespace OpenSeas
                 icon = ledgerIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarLedger(this)); }
             };
+            if (banquetStage == 1)
+            {
+                if (yesIcon == null) yesIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BanquetYes", false) ?? BaseContent.BadTex;
+                if (noIcon == null) noIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BanquetNo", false) ?? BaseContent.BadTex;
+                string asked = "A magnate wants the bar for an evening: " + BanquetCourses(false) + ", " + banquetPer + " plates of each, from " + BanquetHour + "h on the second evening after you accept. " + banquetPay + " silver over the price of the plates if every course is served and the reviews average four stars; a heavy loss of reputation if not.";
+                yield return new Command_Action
+                {
+                    defaultLabel = "Accept banquet",
+                    defaultDesc = asked,
+                    icon = yesIcon,
+                    action = delegate { AcceptBanquet(); }
+                };
+                yield return new Command_Action
+                {
+                    defaultLabel = "Decline banquet",
+                    defaultDesc = asked + "\n\nDeclining costs nothing.",
+                    icon = noIcon,
+                    action = delegate { DeclineBanquet(); }
+                };
+            }
         }
 
         void PickHost()
@@ -969,7 +1178,7 @@ namespace OpenSeas
                 Pawn p = all[i];
                 if (!IsGuest(p) || p.jobs.curDriver is JobDriver_DineAtBar) continue;
                 int last;
-                if (dined.TryGetValue(p.thingIDNumber, out last) && now - last < Again) continue;
+                if (!bar.BanquetOn && dined.TryGetValue(p.thingIDNumber, out last) && now - last < Again) continue;
                 if (!p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) continue;
                 able.Add(p);
             }

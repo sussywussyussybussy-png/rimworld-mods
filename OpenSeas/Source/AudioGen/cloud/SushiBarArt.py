@@ -333,3 +333,24 @@ def condiments():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'CondimentSet.png')
 
 condiments()
+
+# ---- the banquet's two buttons: a covered dish with a tick, and with a cross
+def banquet_icons():
+    for name, mark in (('BanquetYes', True), ('BanquetNo', False)):
+        S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        d.ellipse([60, 330, 452, 420], fill=(60, 56, 64, 255))
+        d.pieslice([90, 130, 422, 590], 180, 360, fill=(214, 220, 226, 255))
+        d.pieslice([120, 160, 300, 500], 190, 260, fill=(244, 248, 250, 255))
+        d.ellipse([226, 96, 286, 156], fill=(226, 180, 60, 255))
+        d.rectangle([70, 352, 442, 372], fill=(226, 180, 60, 255))
+        if mark:
+            d.line([(300, 400), (360, 460), (470, 320)], fill=(20, 60, 20, 255), width=64, joint='curve')
+            d.line([(300, 400), (360, 460), (470, 320)], fill=(110, 220, 100, 255), width=40, joint='curve')
+        else:
+            for a, b in (((310, 320), (460, 470)), ((460, 320), (310, 470))):
+                d.line([a, b], fill=(70, 16, 16, 255), width=64)
+            for a, b in (((310, 320), (460, 470)), ((460, 320), (310, 470))):
+                d.line([a, b], fill=(236, 90, 80, 255), width=40)
+        img.resize((128, 128), Image.LANCZOS).save(OUT + name + '.png')
+
+banquet_icons()
