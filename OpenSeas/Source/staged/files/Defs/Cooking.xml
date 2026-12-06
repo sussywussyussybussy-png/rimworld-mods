@@ -3402,4 +3402,23 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE STAFF TIPS JAR (Building_SushiBar.JarShare): a share of the evening's tips, for whoever cooked or served. -->
+  <ThoughtDef>
+    <defName>OS_TipsJar</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a few coins from the tips jar</label>
+        <description>The jar was shared out after closing. It was not much, but it was mine, and somebody out there meant it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a good night in the tips jar</label>
+        <description>The jar was heavy tonight, and a fair part of it came to me. People liked what we did.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

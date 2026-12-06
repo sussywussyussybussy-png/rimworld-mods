@@ -186,6 +186,7 @@ namespace OpenSeas
         public bool live;               // made of nothing but live fish, straight from the tank
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
+        public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
 
         public override void PostExposeData()
         {
@@ -194,6 +195,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref live, "osLive");
             Scribe_Values.Look(ref name, "osName");
             Scribe_Values.Look(ref cook, "osCook");
+            Scribe_Values.Look(ref madeBy, "osMadeBy");
         }
 
         // A named dish says so wherever it is labelled.
@@ -326,7 +328,7 @@ namespace OpenSeas
             {
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Signed(t, cook); } }
+                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) made.madeBy = cook.LabelShort; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                 }
                 yield return t;

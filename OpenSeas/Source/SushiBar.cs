@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE STAFF TIPS JAR (jarNames, jarPlates, jarSilver, jarLine; JarNote in Finished, JarShare in BarTick; CompDish.madeBy,
+// lastCook, the driver's cookName). A tenth of every tip goes in a jar behind the bar - on paper: the bar's takings
+// are not touched. Each plate sold is one share for the host who served it and one for the cook who made it (every
+// dish now remembers its cook, not only the named ones). When the bar has shut for the night and the last diner
+// has gone, the jar is shared out by plates among those of them still in the colony, and each has a memory of it
+// (OS_TipsJar: a few coins under 10 silver, a good night from 10). The ledger shows today's jar so far and how
+// the last one was split.
+//
 // THE FAMILY MEAL (the Family meal button, familyMeal; FamilyMeal in BarTick, familyDay). With the button on, in
 // the hour before the bar opens the host and the apprentice are each sent to eat a staff meal lying in the stock
 // ring (never one somebody else has reserved; never a colonist who is drafted, asleep, or on a forced job). The
@@ -475,6 +483,11 @@ namespace OpenSeas
         public ThingDef banquetFish;        // a fish the magnate asks for, or null
         public bool banquetDrinks;          // the magnate wants a drink with every plate
         public int banquetFishPlates, banquetDry;
+        public string lastCook;             // and who cooked it
+        public List<string> jarNames = new List<string>();  // the tips jar: who has a share tonight,
+        public List<int> jarPlates = new List<int>();       // and for how many plates
+        public float jarSilver;                     // what is in it
+        public string jarLine;                      // how the last one was split, for the ledger
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
@@ -537,6 +550,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref soupCourse, "soupCourse");
             Scribe_Values.Look(ref familyMeal, "familyMeal");
+            Scribe_Collections.Look(ref jarNames, "jarNames", LookMode.Value);
+            Scribe_Collections.Look(ref jarPlates, "jarPlates", LookMode.Value);
+            Scribe_Values.Look(ref jarSilver, "jarSilver");
+            Scribe_Values.Look(ref jarLine, "jarLine");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (jarNames == null || jarPlates == null || jarNames.Count != jarPlates.Count))
+            {
+                jarNames = new List<string>(); jarPlates = new List<int>();
+            }
             Scribe_Values.Look(ref familyDay, "familyDay", -1);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
@@ -896,6 +917,49 @@ namespace OpenSeas
             }
         }
 
+        // The tips jar. A plate sold: a tenth of its tip goes in, and its server and its cook each have a share.
+        void JarNote(float silver, string server, string cook)
+        {
+            if (silver > 0f) jarSilver += silver;
+            for (int k = 0; k < 2; k++)
+            {
+                string who = k == 0 ? server : cook;
+                if (who.NullOrEmpty()) continue;
+                int at = jarNames.IndexOf(who);
+                if (at < 0) { jarNames.Add(who); jarPlates.Add(1); }
+                else jarPlates[at]++;
+            }
+        }
+
+        // Shared out when the bar has shut and emptied: by plates, among those still here.
+        void JarShare()
+        {
+            if (jarNames.Count == 0 || Hours || AnySeated) return;
+            int total = 0;
+            var here = new List<Pawn>();
+            var plates = new List<int>();
+            List<Pawn> colonists = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < jarNames.Count; i++)
+                for (int c = 0; c < colonists.Count; c++)
+                    if (colonists[c].LabelShort == jarNames[i]) { here.Add(colonists[c]); plates.Add(jarPlates[i]); total += jarPlates[i]; break; }
+            float jar = jarSilver;
+            jarNames.Clear(); jarPlates.Clear(); jarSilver = 0f;
+            if (jar < 1f || total <= 0) { if (jar >= 1f) jarLine = "nobody was here to share " + Mathf.RoundToInt(jar) + " silver"; return; }
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TipsJar");
+            string line = "";
+            for (int i = 0; i < here.Count; i++)
+            {
+                float share = jar * plates[i] / total;
+                line += (line.Length > 0 ? ", " : "") + here[i].LabelShort + " " + share.ToString("0.#") + " (" + plates[i] + (plates[i] == 1 ? " plate)" : " plates)");
+                if (glad == null || here[i].needs == null || here[i].needs.mood == null) continue;
+                Thought_Memory m = (Thought_Memory)ThoughtMaker.MakeThought(glad);
+                m.SetForcedStage(share >= 10f ? 1 : 0);
+                here[i].needs.mood.thoughts.memories.TryGainMemory(m);
+            }
+            jarLine = Mathf.RoundToInt(jar) + " silver: " + line;
+            Messages.Message("The tips jar at " + Label + " was shared out: " + jarLine + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // The family meal: in the hour before opening, whoever of the host and the apprentice can is sent to eat a
         // staff meal from the stock ring.
         void FamilyMeal()
@@ -991,6 +1055,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { JarShare(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
             Requests(now);
@@ -2228,6 +2294,7 @@ namespace OpenSeas
             quality = cd == null ? 2 : (int)cd.Quality;
             fish = cd == null ? null : cd.fish;
             lastName = cd == null ? null : cd.name;
+            lastCook = cd == null ? null : cd.madeBy;
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -2513,6 +2580,8 @@ namespace OpenSeas
             if (drank) tip *= 1.33f;
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            try { JarNote(price * tip * 0.1f, host == null ? null : host.LabelShort, dining == null ? null : dining.cookName); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tips jar: " + e, 81223449); }
             if (loyaltyCard && regular && !feast)
             {
                 try
@@ -3494,6 +3563,8 @@ namespace OpenSeas
             if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
+            if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
+            if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
@@ -3775,6 +3846,7 @@ namespace OpenSeas
         public bool tookSet;                // they were served the set menu: two plates
         public bool ceremony;               // the host made tea for them before the plate
         bool ceremonyAsked;
+        public string cookName;             // who cooked their plate, for the tips jar
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
 
@@ -3804,6 +3876,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ceremony, "ceremony");
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
             Scribe_Values.Look(ref soup, "soup");
+            Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
         }
 
@@ -3845,7 +3918,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; tookSet = bar.lastSet; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; tookSet = bar.lastSet; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
