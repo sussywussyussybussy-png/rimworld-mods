@@ -3784,7 +3784,7 @@ namespace OpenSeas
         }
 
         // The recipe that makes this dish and can be used now, at the nearest work table that has it.
-        RecipeDef RecipeMaking(ThingDef dish, out Building_WorkTable table)
+        public RecipeDef RecipeMaking(ThingDef dish, out Building_WorkTable table)
         {
             table = null;
             RecipeDef best = null;
@@ -3808,7 +3808,7 @@ namespace OpenSeas
         }
 
         // The cheapest dish of this style that can be made now, and the nearest work table that makes it.
-        RecipeDef RecipeFor(int style, out Building_WorkTable table)
+        public RecipeDef RecipeFor(int style, out Building_WorkTable table)
         {
             table = null;
             RecipeDef best = null;

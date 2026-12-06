@@ -1170,3 +1170,24 @@ def noren():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'Noren.png')
 
 noren()
+
+# ---- the catch board's Prep list button: a slip of paper with three ticked lines, and a knife across its corner
+def prep_list():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([104, 52, 408, 468], radius=14, fill=(60, 50, 40, 90))
+    d.rounded_rectangle([92, 40, 396, 456], radius=14, fill=(244, 236, 214, 255), outline=(150, 128, 96, 255), width=6)
+    d.rounded_rectangle([196, 22, 292, 70], radius=12, fill=(150, 104, 62, 255))
+    for r in range(3):
+        y = 150 + r * 96
+        d.rounded_rectangle([128, y - 26, 180, y + 26], radius=8, outline=(90, 78, 62, 255), width=7)
+        if r < 2:
+            d.line([(138, y), (152, y + 16), (178, y - 22)], fill=(60, 150, 80, 255), width=11, joint='curve')
+        d.line([(208, y - 10), (360, y - 10)], fill=(90, 78, 62, 255), width=9)
+        d.line([(208, y + 14), (310 - r * 24, y + 14)], fill=(150, 136, 112, 255), width=7)
+    # the knife
+    d.polygon([(300, 470), (470, 300), (490, 330), (350, 480)], fill=(214, 220, 226, 255), outline=(110, 118, 126, 255))
+    d.line([(262, 500), (318, 452)], fill=(70, 50, 36, 255), width=30)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'PrepList.png')
+
+prep_list()

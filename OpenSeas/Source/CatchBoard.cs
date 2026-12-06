@@ -14,6 +14,14 @@
 // fish of the day with none in store, a magnate's wish) a letter names the fish and says where it swims: the biomes
 // that list it as a catch (FishTiers.Where), this map's own first. A fish that stays on the list is not told twice.
 // The def has tickerType Rare for this.
+//
+// THE PREP LIST (PrepList, prepBills, ClearPrep). A button on the board. One press turns the "to cook" list into
+// bills: a plate of a requested dish no plate in the bar's stock answers, a plate of a dish of the house with none
+// in the stock, and the plates a booked or running banquet still lacks, style by style. Each goes on the nearest
+// counter or stove to its bar that can make it (the bar's own RecipeMaking and RecipeFor, as "Cook to order" uses),
+// as a do-X-times bill of its own at the top of the stack. The board remembers the bills it wrote. On its rare tick
+// it takes away those that are finished, and when nothing is left on the "to cook" list it takes away the rest, so
+// the kitchen is not left cooking for a need that has been met. Pressing again while its bills stand adds nothing.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,13 +37,21 @@ namespace OpenSeas
         static Texture2D readIcon;
         public bool alert;                                      // send a letter when a new fish is wanted
         List<string> alertSeen = new List<string>();            // the defNames on the dive list at the last look
+        List<Bill> prepBills = new List<Bill>();                // the bills the prep list wrote and has not yet taken away
+        static Texture2D prepIcon;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref alert, "osBoardAlert", false);
             Scribe_Collections.Look(ref alertSeen, "osBoardAlertSeen", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && alertSeen == null) alertSeen = new List<string>();
+            Scribe_Collections.Look(ref prepBills, "osBoardPrepBills", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (alertSeen == null) alertSeen = new List<string>();
+                if (prepBills == null) prepBills = new List<Bill>();
+                prepBills.RemoveAll(delegate(Bill b) { return b == null; });
+            }
         }
 
         // The fish the dive list names, as defs: the same rules as Wanted below.
@@ -54,9 +70,111 @@ namespace OpenSeas
             return fish;
         }
 
+        // One bill of its own for n plates of this recipe, at the top of the table's stack.
+        bool PrepBill(Building_WorkTable table, RecipeDef recipe, int n)
+        {
+            if (table == null || recipe == null || n <= 0 || table.billStack == null) return false;
+            Bill_Production bill = recipe.MakeNewBill() as Bill_Production;
+            if (bill == null) return false;
+            bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+            bill.repeatCount = n;
+            table.billStack.AddBill(bill);
+            int at = table.billStack.IndexOf(bill);
+            if (at > 0) table.billStack.Reorder(bill, -at);
+            prepBills.Add(bill);
+            return true;
+        }
+
+        void PrepList()
+        {
+            if (prepBills == null) prepBills = new List<Bill>();
+            TidyPrep();
+            if (prepBills.Count > 0)
+            {
+                Messages.Message("The prep list is already on the bills (" + prepBills.Count + " still to cook). It is taken off when the need is met.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            int plates = 0, cannot = 0;
+            try
+            {
+                foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    if (bar == null || !bar.Spawned) continue;
+                    List<Thing> stock = bar.Stock();
+                    int[] byStyle = new int[6];
+                    bool houseHere = false, askedHere = false;
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        byStyle[Mathf.Clamp(Diners.StyleOf(stock[i].def), 0, 5)] += stock[i].stackCount;
+                        if (bar.house != null && stock[i].def == bar.house) houseHere = true;
+                        if (bar.Wanted(stock[i])) askedHere = true;
+                    }
+                    Building_WorkTable table;
+                    RecipeDef recipe;
+                    if (bar.wantDef != null && !askedHere)
+                    {
+                        recipe = bar.RecipeMaking(bar.wantDef, out table);
+                        if (PrepBill(table, recipe, 1)) plates++; else cannot++;
+                    }
+                    if (bar.house != null && !houseHere && bar.house != bar.wantDef)
+                    {
+                        recipe = bar.RecipeMaking(bar.house, out table);
+                        if (PrepBill(table, recipe, 1)) plates++; else cannot++;
+                    }
+                    if (bar.banquetStage >= 2)
+                        for (int k = 0; k < bar.banquetStyles.Count; k++)
+                        {
+                            int style = bar.banquetStyles[k];
+                            int need = bar.banquetStage == 3 ? bar.BanquetOwed(style) : bar.banquetPer;
+                            int have = style >= 0 && style < 6 ? byStyle[style] : 0;
+                            if (have >= need) continue;
+                            recipe = bar.RecipeFor(style, out table);
+                            if (PrepBill(table, recipe, need - have)) plates += need - have; else cannot++;
+                        }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
+            if (plates > 0) Messages.Message("The prep list is on the bills: " + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            else if (cannot > 0) Messages.Message("No counter or stove on this map can make what the board wants cooked.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+            else Messages.Message("Nothing is on the \"to cook\" list.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // Finished bills go; with nothing left to cook, so do the rest.
+        void TidyPrep()
+        {
+            if (prepBills == null || prepBills.Count == 0) return;
+            bool met = false;
+            try
+            {
+                List<string> dive, cook;
+                Wanted(Map, out dive, out cook);
+                met = cook.Count == 0;
+            }
+            catch (Exception) { }
+            for (int i = prepBills.Count - 1; i >= 0; i--)
+            {
+                Bill_Production b = prepBills[i] as Bill_Production;
+                if (b == null || b.deleted || b.billStack == null) { prepBills.RemoveAt(i); continue; }
+                if (met || b.repeatCount <= 0)
+                {
+                    b.billStack.Delete(b);
+                    prepBills.RemoveAt(i);
+                }
+            }
+        }
+
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            // a board taken down leaves its bills to the kitchen: they are plain bills from then on
+            if (prepBills != null) prepBills.Clear();
+            base.DeSpawn(mode);
+        }
+
         public override void TickRare()
         {
             base.TickRare();
+            try { if (Spawned) TidyPrep(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the prep list: " + e, 81223463); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
             try
             {
@@ -280,6 +398,14 @@ namespace OpenSeas
                 defaultDesc = "What fish the colony has here, by tier and kind, what today's fish is, and what the sushi bars are waiting for.",
                 icon = readIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_CatchBoard(this)); }
+            };
+            if (prepIcon == null) prepIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/PrepList", false) ?? readIcon;
+            yield return new Command_Action
+            {
+                defaultLabel = "Prep list",
+                defaultDesc = "Turn the board's \"to cook\" list into bills: a plate of a requested dish, a plate of a dish of the house that has run out, and the plates a banquet still lacks. Each goes to the top of the bills of the nearest counter or stove to its bar that can make it. The board takes its bills away again when the need is met." + (prepBills != null && prepBills.Count > 0 ? "\n\nOn the bills now: " + prepBills.Count + "." : ""),
+                icon = prepIcon,
+                action = delegate { PrepList(); }
             };
             yield return new Command_Toggle
             {
