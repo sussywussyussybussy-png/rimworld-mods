@@ -4,10 +4,10 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 30: the top idea in the backlog at the bottom** (it is "Soy as a trade good"). Rounds 1 to
-29 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Next: Part 6, round 31: the top idea in the backlog at the bottom** (it is "Apprentice"). Rounds 1 to
+30 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
-named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes) are done. Part 6 goes
+named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy) are done. Part 6 goes
 on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art, sound, "to check
 locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push. Read the
 code the idea touches first (`Source/SushiBar.cs`, `Source/BarProgress.cs`, `Source/Cooking.cs`,
@@ -486,96 +486,107 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     three recipes show; a tempura served with grated radish in reach says "with grated radish" and uses
     one; a raw dish still uses a condiment set and not a garnish.
 
+- **Part 6 round 30, bottled soy** (defs `OS_SoySauce`, `OS_BrewSoy`, `OS_MakeCondimentSetsBottled` at the foot
+  of the staged Cooking.xml; `Source/BarProgress.cs`: `WillTrade_Post`; art `SoySauce.png`).
+  - 20 soybeans brew 5 bottles (slow: 2400 work, Cooking 5) at a brewery or the sushi counter. A bottle is
+    worth 9, never rots, and every trader buys it. A second condiment recipe takes 4 wasabi roots and 1
+    bottle for 6 sets (the bean recipe is kept). No cask building: it is a bench recipe, not a slow
+    ferment.
+  - To check locally: both recipes show; traders of every kind list soy sauce to buy from you; the bottled
+    condiment recipe is chosen by cooks when bottles are in reach.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **Soy as a trade good.** Bottled soy sauce brewed slowly in a cask from soybeans: a steady export, and the
-    condiment recipe takes a bottle instead of raw beans.
-2. **Apprentice.** A second colonist assigned to the bar learns from the host and can stand in when the
+1. **Apprentice.** A second colonist assigned to the bar learns from the host and can stand in when the
     host sleeps, so the bar can keep longer hours.
-3. **Banquet extras.** The magnate may name a fish the courses must be made of, or ask for sake and
+2. **Banquet extras.** The magnate may name a fish the courses must be made of, or ask for sake and
     condiments throughout, for a larger fee; a banquet done perfectly leaves a gift.
-4. **Reservations.** Ordinary diners can book a seat a day ahead (shown on the ledger): a booked diner is
+3. **Reservations.** Ordinary diners can book a seat a day ahead (shown on the ledger): a booked diner is
     sure to come and tips more, and a booking the bar cannot seat is a bad review.
-5. **Host's patter.** The host's traits and passions colour reviews (kind, abrasive, beautiful), and a
+4. **Host's patter.** The host's traits and passions colour reviews (kind, abrasive, beautiful), and a
     host who has served a regular often remembers their usual.
-6. **Fish stock.** Bones and scraps simmered into a pot of stock at a stove: a stew made with stock in reach
+5. **Fish stock.** Bones and scraps simmered into a pot of stock at a stove: a stew made with stock in reach
     is a quality step better.
-7. **Staff perks.** A host and cooks who eat a staff meal before the bar opens work the evening faster
+6. **Staff perks.** A host and cooks who eat a staff meal before the bar opens work the evening faster
     (a short "fed by the house" mood and serving speed bonus).
-8. **Cat at the back door.** Scraps left outside draw a stray cat that can be tamed for nothing and keeps
+7. **Cat at the back door.** Scraps left outside draw a stray cat that can be tamed for nothing and keeps
     the stock ring clear of vermin (a small steady beauty and mood thing for the bar).
-9. **Art polish.** Go over the dish and bar art again at a larger size with shading (the half of the old
+8. **Art polish.** Go over the dish and bar art again at a larger size with shading (the half of the old
     "sounds and polish" idea that was not done).
-10. **Bar murmur.** A low sustained room sound while two or more diners are seated, and the host calling
+9. **Bar murmur.** A low sustained room sound while two or more diners are seated, and the host calling
     orders; a shamisen phrase when a five-star review lands.
-11. **Last orders.** A bell and a message half an hour before closing; diners seated then tip more if they are
+10. **Last orders.** A bell and a message half an hour before closing; diners seated then tip more if they are
     served before the bar shuts.
-12. **Opening hours.** Let each bar set its own opening and closing hours (a late bar draws fewer, richer
+11. **Opening hours.** Let each bar set its own opening and closing hours (a late bar draws fewer, richer
     diners; a lunch bar more, poorer ones), with the host's sleep the cost.
-13. **Set menu.** Offer a fixed pair of dishes at one price: a diner who takes it eats both, pays a little
+12. **Set menu.** Offer a fixed pair of dishes at one price: a diner who takes it eats both, pays a little
     less than the two apart, and reviews the worse of them.
-14. **House signboard.** A sign outside the bar that shows the house dish and its streak as a picture, and
+13. **House signboard.** A sign outside the bar that shows the house dish and its streak as a picture, and
     draws passing diners with a taste for that style.
-15. **Sold out.** When the house dish or the fish of the day runs out mid-evening, a "sold out" mote and a
+14. **Sold out.** When the house dish or the fish of the day runs out mid-evening, a "sold out" mote and a
     small reputation gain for scarcity, once a day (a bar that always has everything is not special).
-16. **Dive list.** The catch board gains a "wanted" line: the fish that requests, banquets, the fish of the
+15. **Dive list.** The catch board gains a "wanted" line: the fish that requests, banquets, the fish of the
     day and the house dish need and the store lacks, so the board says what to dive for.
-17. **Dishes on the board.** The catch board also lists dishes in each bar's stock ring by style, with a
+16. **Dishes on the board.** The catch board also lists dishes in each bar's stock ring by style, with a
     warning when a style a seated diner wants is missing.
-18. **Signed by the cook.** Pass the cook into the judging hook (check the real parameter name of
+17. **Signed by the cook.** Pass the cook into the judging hook (check the real parameter name of
     `GenRecipe.MakeRecipeProducts` locally first) so a named dish reads "... by Okoro", and a cook with five
     named dishes earns a title and a small mood.
-19. **Hall of fame.** A wall scroll building listing the names the bars have served, each line worth a
+18. **Hall of fame.** A wall scroll building listing the names the bars have served, each line worth a
     little beauty, so famous dishes leave something behind after they are eaten.
-20. **A regular's birthday.** Once a year each regular books ahead and brings friends; serving their usual
+19. **A regular's birthday.** Once a year each regular books ahead and brings friends; serving their usual
     that day makes one of the friends a regular too.
-21. **Kept bottle.** A regular who drinks sake leaves a bottle behind the bar with their name on it: their
+20. **Kept bottle.** A regular who drinks sake leaves a bottle behind the bar with their name on it: their
     drinks cost the bar nothing after, and they come a little more often.
-22. **The rival's name.** The rival bar gets a name and a standing of its own shown on the ledger; beating
+21. **The rival's name.** The rival bar gets a name and a standing of its own shown on the ledger; beating
     its diners and out-scoring it for a season ends the feud with a gift, losing costs custom.
-23. **Health inspector.** Once a season an inspector looks at the bar's room: filth, rotten stock in the
+22. **Health inspector.** Once a season an inspector looks at the bar's room: filth, rotten stock in the
     ring and a missing tank lid cost a fine; a clean bill of health is a small plaque.
-24. **Seasonal fish.** Each season two kinds of fish are at their best (a quality step when cooked) and two
+23. **Seasonal fish.** Each season two kinds of fish are at their best (a quality step when cooked) and two
     are poor; the catch board lists them.
-25. **Festival night.** Once a year, at midsummer or midwinter, the bar may hold a festival evening: double
+24. **Festival night.** Once a year, at midsummer or midwinter, the bar may hold a festival evening: double
     diners, lanterns count twice, and a firework over the bar if the night's reviews average 4.5.
-26. **Tea ceremony.** A host with high Social and Artistic can hold a short ceremony for a magnate or the
+25. **Tea ceremony.** A host with high Social and Artistic can hold a short ceremony for a magnate or the
     critic before the plate: a long service, a full star, and a chance the guest stays for a second dish.
-27. **Drinkable tea.** Make the pot a real drink for colonists (a small mood and rest effect), once the
+26. **Drinkable tea.** Make the pot a real drink for colonists (a small mood and rest effect), once the
     ingestible def can be checked against the game's own beer def locally.
-28. **Calling in tabs.** A "call in the tabs" button: every regular on the map pays at once without the
+27. **Calling in tabs.** A "call in the tabs" button: every regular on the map pays at once without the
     bonus, and each has a one in five chance of taking offence and leaving for good.
-29. **Loyalty card.** Every tenth plate a regular eats is on the house: they pay nothing, tip double, and
+28. **Loyalty card.** Every tenth plate a regular eats is on the house: they pay nothing, tip double, and
     bring a friend next time who starts as a likely regular.
-30. **Word of mouth.** A five-star review's quote is sometimes "heard in town": the next visitor group is
+29. **Word of mouth.** A five-star review's quote is sometimes "heard in town": the next visitor group is
     larger and one of them arrives already wanting the dish that was praised.
-31. **Guest book.** A small book building by the bar where the best quote of each day is kept for good (a
+30. **Guest book.** A small book building by the bar where the best quote of each day is kept for good (a
     saved list of up to a hundred), worth a little beauty and readable in a window.
-32. **Name over the door.** Draw the bar's name as a label above it on the map (like a zone label) when
+31. **Name over the door.** Draw the bar's name as a label above it on the map (like a zone label) when
     zoomed in, and a random suggested name button in the rename window.
-33. **Two bars, two crowds.** With more than one named bar on a map, each builds its own following: a diner
+32. **Two bars, two crowds.** With more than one named bar on a map, each builds its own following: a diner
     who gave a bar five stars goes back to that one by choice.
-34. **Pointed fish on the ticket.** Draw the pointed-at fish's own icon on the order ticket, and forgive the
+33. **Pointed fish on the ticket.** Draw the pointed-at fish's own icon on the order ticket, and forgive the
     long-wait penalty for a diner whose fish was cooked for them.
-35. **Show tank.** A larger, dearer tank with a light: fish in it are pointed at twice as often and a
+34. **Show tank.** A larger, dearer tank with a light: fish in it are pointed at twice as often and a
     legendary fish on show draws a crowd (a visitor group) once.
-36. **Ice box says so.** An inspect line on things in the ice box and tank ("on ice: keeps twice as long",
+35. **Ice box says so.** An inspect line on things in the ice box and tank ("on ice: keeps twice as long",
     "live") by a small comp or a Harmony postfix on `CompRottable.CompInspectStringExtra`, so the player can
     see it working.
-37. **Ice cutting.** In a freezing season ice can be cut from the shore and stored; an ice box stocked with
+36. **Ice cutting.** In a freezing season ice can be cut from the shore and stored; an ice box stocked with
     it keeps fish at a quarter pace until the ice melts.
-38. **Standing orders.** A menu setting "keep N of each dish on the menu in stock": the bar tops up bills at
+37. **Standing orders.** A menu setting "keep N of each dish on the menu in stock": the bar tops up bills at
     the nearest counter by itself each morning from what sold the day before.
-39. **Rush the order.** The host may leave the bar to cook an ordered dish themselves when no cook is free,
+38. **Rush the order.** The host may leave the bar to cook an ordered dish themselves when no cook is free,
     at the cost of everyone else waiting.
-40. **Waiting bench.** A bench building near the bar: queuers sit on it, wait twice as long before giving
+39. **Waiting bench.** A bench building near the bar: queuers sit on it, wait twice as long before giving
     up, and may be poured tea while they wait for a small tip.
-41. **A fourth and fifth seat.** A longer bar (5x1) with five seats, dearer and behind a reputation
+40. **A fourth and fifth seat.** A longer bar (5x1) with five seats, dearer and behind a reputation
     threshold, so a busy bar can grow instead of only queueing.
-42. **Kitchen garden.** A planter box building (2x1, takes the five bar crops, grows them a little faster
+41. **Kitchen garden.** A planter box building (2x1, takes the five bar crops, grows them a little faster
     indoors under a lantern) so a bar can keep its own sides beside the kitchen.
-43. **Pickles.** Radish and scallion pickled in a crock keep for a season and count as a side for any
+42. **Pickles.** Radish and scallion pickled in a crock keep for a season and count as a side for any
     style at a smaller bonus, so a bar is never quite without.
+43. **Soy cask.** A real cask building that takes beans and salt and gives aged soy after a season: aged
+    soy is worth three times as much and lifts a condiment set's bonus to a whole star.
+44. **Export orders.** A trader faction places a standing order for bottles or dishes by a date (a small
+    quest from the bar), paid above market and bringing that faction's visitors more often.

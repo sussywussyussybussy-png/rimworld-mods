@@ -2239,4 +2239,109 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- SOY SAUCE, bottled: brewed from soybeans, sold to any trader (BarProgress.WillTrade_Post), and a better way
+       to make condiment sets than raw beans. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SoySauce</defName>
+    <label>soy sauce</label>
+    <description>A dark stoneware bottle of soy sauce, salted, pressed and left to work until it is nearly black. It keeps for ever and every trader will take it. A sushi counter makes more condiment sets from a bottle than from the raw beans.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SoySauce</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BrewSoy</defName>
+    <label>brew soy sauce</label>
+    <description>Salt soybeans, press them and bottle what runs off. It is slow work. Twenty beans make five bottles.</description>
+    <jobString>Brewing soy sauce.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Soybeans</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Soybeans</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_SoySauce>5</OS_SoySauce>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>Brewery</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>OS_MakeCondimentSetsBottled</defName>
+    <label>make condiment sets (bottled soy)</label>
+    <description>Grate wasabi root and pour out soy sauce from the bottle. Four roots and one bottle make six sets.</description>
+    <jobString>Making condiment sets.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_WasabiRoot</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_SoySauce</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_WasabiRoot</li>
+        <li>OS_SoySauce</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_CondimentSet>6</OS_CondimentSet>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

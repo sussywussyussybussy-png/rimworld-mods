@@ -28,6 +28,7 @@
 // name suffers a little.
 //
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
+// Every trader buys bottled soy sauce (OS_SoySauce) too: it is the colony's plain export from the bar's garden.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -194,7 +195,7 @@ namespace OpenSeas
 
         static void WillTrade_Post(ThingDef td, ref bool __result)
         {
-            if (!__result && td != null && td.defName != null && td.defName.StartsWith("OS_Dish_")) __result = true;
+            if (!__result && td != null && td.defName != null && (td.defName.StartsWith("OS_Dish_") || td.defName == "OS_SoySauce")) __result = true;
         }
 
         // One plate has been served at some bar.

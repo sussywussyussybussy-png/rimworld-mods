@@ -618,3 +618,18 @@ def garnishes():
     save(img, 'ScallionGarnish')
 
 garnishes()
+
+# ---- bottled soy sauce: a squat dark bottle with a paper label and a red cap
+def soy_sauce():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([130, 400, 400, 470], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([160, 200, 350, 450], radius=50, fill=(40, 28, 24, 255))
+    d.polygon([(190, 210), (224, 120), (286, 120), (320, 210)], fill=(40, 28, 24, 255))
+    d.rounded_rectangle([214, 70, 296, 130], radius=14, fill=(196, 50, 46, 255))
+    d.rounded_rectangle([176, 270, 334, 390], radius=8, fill=(244, 232, 200, 255))
+    d.line([(200, 310), (310, 310)], fill=(40, 34, 36, 255), width=14)
+    d.line([(200, 346), (270, 346)], fill=(40, 34, 36, 255), width=14)
+    d.rounded_rectangle([176, 220, 196, 420], radius=10, fill=(90, 66, 56, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'SoySauce.png')
+
+soy_sauce()
