@@ -40,6 +40,9 @@
 // Each plate is paid for as usual. If every course was served in full and the evening's reviews average four stars
 // or better, the magnate pays the booking fee and the bar's name rises; if not, it falls a long way.
 //
+// SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
+// critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
+//
 // WASABI AND SOY (OS_CondimentSet, made at the sushi counter from wasabi root and soybeans, both grown) kept in the
 // stock ring go out with every raw dish, one set a plate, unless the menu says not to. A raw dish served with them is
 // thought half a star better and is charged a little more; other dishes have no use for them.
@@ -59,6 +62,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -347,6 +351,7 @@ namespace OpenSeas
             guest.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true);
             if (guest.CurJobDef != DineDef) return;
             seats[i] = guest;
+            Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
             BarMap.Of(Map).Dined(guest);
             MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest), new Color(0.85f, 0.95f, 1f), 4f);
             CallHost();
@@ -480,6 +485,7 @@ namespace OpenSeas
             banquetStars = 0f;
             for (int i = 0; i < banquetDone.Count; i++) banquetDone[i] = 0;
             Invite();
+            Sound("OS_Bar_Gong");
             Find.LetterStack.ReceiveLetter("The banquet begins",
                 "The magnate's party has come to " + Label + ". Until it closes at " + CloseHour + "h the bar is theirs: " + banquetPer + " plates each of " + BanquetCourses(false) + ". Keep the host at the bar and the stock within the ring.",
                 LetterDefOf.NeutralEvent, new LookTargets(this));
@@ -787,8 +793,21 @@ namespace OpenSeas
             if (!met) tasteUnmet[taste]++;
         }
 
+        // One of the bar's own sounds, from where it stands. A sound that is missing is not played.
+        public void Sound(string defName)
+        {
+            if (!Spawned) return;
+            try
+            {
+                SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(defName);
+                if (sd != null) sd.PlayOneShot(new TargetInfo(Position, Map));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a sound at the bar: " + e, 81223393); }
+        }
+
         void Pay(int silver)
         {
+            Sound("OS_Bar_Coins");
             earned += silver;
             int day = Find.TickManager.TicksGame / Day;
             if (takingsDay < 0 || dayTakings.Count == 0) { takingsDay = day; dayTakings.Clear(); dayTakings.Add(0); }
