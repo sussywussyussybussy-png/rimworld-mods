@@ -3840,4 +3840,62 @@
       <li>TableSculpting</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- MATCHA (Building_SushiBar.MatchaName): tea ground to powder, for the ceremony and as a garnish on raw dishes. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Matcha</defName>
+    <label>matcha</label>
+    <description>Tea leaves ground to a fine green powder, a measure to a bowl. It does not go off. Kept within reach of a sushi bar, the tea ceremony is whisked from it before a pot is used and is worth half a star more; and a dusting goes out with every raw dish, worth more than plain wasabi and soy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Matcha</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_GrindMatcha</defName>
+    <label>grind matcha</label>
+    <description>Grind tea leaves to powder. Six leaves make three measures.</description>
+    <jobString>Grinding matcha.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_TeaLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_TeaLeaves</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Matcha>3</OS_Matcha>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

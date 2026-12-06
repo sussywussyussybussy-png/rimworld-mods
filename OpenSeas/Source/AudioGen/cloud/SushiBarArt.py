@@ -1329,3 +1329,27 @@ def tea_set():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaSet.png')
 
 tea_set()
+
+# ---- matcha: a dark bowl heaped with bright green powder, and a bamboo whisk lying beside it
+def matcha():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    bowl, rim, green, pale, bamboo = (52, 46, 44, 255), (90, 80, 74, 255), (118, 176, 60, 255), (170, 214, 96, 255), (214, 188, 120, 255)
+    d.ellipse([70, 400, 440, 470], fill=(0, 0, 0, 70))
+    d.pieslice([70, 150, 350, 470], 0, 180, fill=bowl)
+    d.ellipse([70, 262, 350, 358], fill=rim, outline=(30, 26, 24, 255), width=6)
+    d.ellipse([92, 274, 328, 346], fill=green)
+    d.pieslice([120, 230, 300, 380], 180, 360, fill=green)                              # the heap
+    d.ellipse([160, 248, 230, 290], fill=pale)
+    for (x, y) in ((250, 300), (140, 316), (212, 326), (282, 322)):
+        d.ellipse([x - 7, y - 5, x + 7, y + 5], fill=pale)
+    # the whisk
+    d.rounded_rectangle([372, 160, 420, 300], radius=10, fill=bamboo, outline=(150, 124, 70, 255), width=5)
+    d.line([(372, 250), (420, 250)], fill=(60, 50, 40, 255), width=8)
+    for k in range(7):
+        x = 366 + k * 10
+        d.line([(396, 300), (x - 6 + k * 2, 420)], fill=bamboo, width=6)
+    d.arc([352, 380, 440, 440], 0, 180, fill=(150, 124, 70, 255), width=5)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Matcha.png')
+
+matcha()

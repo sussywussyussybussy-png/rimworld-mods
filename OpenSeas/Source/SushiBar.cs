@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MATCHA (OS_Matcha; MatchaName, lastMatcha and the driver's matcha; in BeginCeremony, Side and Finished). Tea
+// leaves ground to a powder at the counter or a stove. It does not go off. The tea ceremony takes a measure of it
+// before it will take a pot, and tea whisked from it is worth half a star more than tea poured ("whisked matcha").
+// And a dusting of it goes out with a raw dish as a garnish, after aged soy and before plain wasabi and soy:
+// worth three quarters of a star where the plain set is worth half.
+//
 // THE TEA SET (OS_TeaSet; TeaSetName, in Finished with the ceremony). A set of jade cups and a pot, carved at a
 // crafting spot. It is not used up. With one lying within the bar's ring, the tea ceremony is worth a star and a
 // half where it was worth one, the review says the tea was made in the jade set, and the host learns a little of
@@ -1058,6 +1064,8 @@ namespace OpenSeas
                 // aged soy first (SoyCask.cs)
                 Thing fine = InReach(Building_SoyCask.AgedSetName);
                 if (fine != null) { said = "with wasabi and soy aged a season in the cask"; return fine; }
+                Thing dust = InReach(MatchaName);
+                if (dust != null) { said = "with a dusting of matcha"; return dust; }
             }
             said = sideSaid[style];
             return InReach(sideDef[style]);
@@ -2248,6 +2256,8 @@ namespace OpenSeas
 
         // ---- the tea ceremony
         public const string TeaSetName = "OS_TeaSet";
+        public const string MatchaName = "OS_Matcha";
+        public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
             get
@@ -2262,11 +2272,13 @@ namespace OpenSeas
         {
             if (!teaCeremony || guest == null || BanquetOn || !CeremonyHost) return false;
             if (!Critic.Is(guest) && Diners.Purse(guest) != Diners.Magnate) return false;
-            Thing pot = InReach("OS_TeaPot");
+            lastMatcha = false;
+            Thing pot = InReach(MatchaName);
+            if (pot != null) lastMatcha = true; else pot = InReach("OS_TeaPot");
             if (pot == null) return false;
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
-            MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + " makes tea", new Color(0.8f, 1f, 0.8f), 5f);
+            MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
             return true;
         }
 
@@ -3251,7 +3263,7 @@ namespace OpenSeas
                     sides = set.MarketValue * 2f;
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : 0.5f;
+                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : 0.5f;
                     why += ", " + sideWords;
                 }
                 else if (setCondiments)
@@ -3282,7 +3294,9 @@ namespace OpenSeas
                 bool jadeSet = false;
                 try { jadeSet = InReach(TeaSetName) != null; }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea set: " + e, 81223485); }
-                stars += jadeSet ? 1.5f : 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them" + (jadeSet ? " in the jade set" : "");
+                bool whisked = setDriver.matcha;
+                stars += (jadeSet ? 1.5f : 1f) + (whisked ? 0.5f : 0f);
+                why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (jadeSet ? " in the jade set" : "");
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
                 if (Rand.Chance(1f / 3f))
                 {
@@ -4986,6 +5000,7 @@ namespace OpenSeas
         public string cookName;             // who cooked their plate, for the tips jar
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
+        public bool matcha;                 // their ceremony was whisked from matcha
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
         bool norenAsked;
@@ -5019,6 +5034,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
+            Scribe_Values.Look(ref matcha, "matcha");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
@@ -5059,7 +5075,7 @@ namespace OpenSeas
                 if (!ceremonyAsked)
                 {
                     ceremonyAsked = true;
-                    try { ceremony = bar.BeginCeremony(pawn); }
+                    try { ceremony = bar.BeginCeremony(pawn); matcha = ceremony && bar.lastMatcha; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea ceremony: " + e, 81223419); }
                 }
                 if (!soupAsked)
