@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BAD WORD OF MOUTH (illUntil, illFaction; IllTalk; in Finished and the seating chance). A one-star review is,
+// one time in three, heard in town: for a day seats fill at six tenths of the usual rate. The talk is ended
+// early if somebody of the same people as the diner who complained sits down while a host is at the bar: their
+// plate is on the house (the tip is still paid), word of that gets back, and the talk stops. A paid diner
+// of the rival's, a feast and a banquet start none. The bar says so when selected.
+//
 // SPECIMENS AT THE BAR (CompDish.grade, lastGrade, the driver's specimen; in Finished). A dish remembers
 // when it was cut from prize or legendary fish, or from trash (Dishes.Judge; FishGrade.cs), and says so when
 // selected. Served at the bar: a legendary specimen is a star on the review and half as much again on the
@@ -585,6 +591,9 @@ namespace OpenSeas
         public float festivalStars;
         public ThingDef talkDef;                // the dish heard about in town, until somebody comes for it
         public int talkUntil, talkDay = -1;     // when the talk dies down; the day of the year it last started
+        public int illUntil;                    // bad word of mouth: until when seats fill slower
+        public Faction illFaction;              // whose diner complained; one of theirs comped ends it
+        public bool IllTalk { get { return illUntil > 0 && Find.TickManager.TicksGame < illUntil; } }
         public bool talkBig;                    // the next party called is a larger one
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
         public bool lastSet;                    // the plate Serve last handed over was the set (not saved)
@@ -891,6 +900,8 @@ namespace OpenSeas
             Scribe_Defs.Look(ref setA, "setA");
             Scribe_Defs.Look(ref talkDef, "talkDef");
             Scribe_Values.Look(ref talkUntil, "talkUntil");
+            Scribe_Values.Look(ref illUntil, "illUntil");
+            Scribe_References.Look(ref illFaction, "illFaction");
             Scribe_Values.Look(ref talkDay, "talkDay", -1);
             Scribe_Values.Look(ref talkBig, "talkBig");
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
@@ -1862,6 +1873,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
+            if (IllTalk) chance *= 0.6f;
             chance *= SignDraw;
             chance *= LuckyDraw;
             if (BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) chance *= 1.1f;
@@ -3648,6 +3660,13 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyalty card: " + e, 81223421); }
             }
+            if (IllTalk && !feast && !rival && host != null && illFaction != null && diner.Faction == illFaction)
+            {
+                silver = Mathf.Max(0, Mathf.RoundToInt(price * tip));
+                why += ", on the house to make amends";
+                illUntil = 0; illFaction = null;
+                Messages.Message(host.LabelShort + " put " + diner.LabelShort + "'s plate on the house at " + Label + ", to make amends for the one their people complained of. Word of that has gone back to town too, and the bad talk has stopped.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
             if (request) silver += wantReward;
             bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
             bool onTab = runTabs && regular && !feast && !request && !cashNow;
@@ -3738,6 +3757,13 @@ namespace OpenSeas
                 try { Rival.Point(this, false); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the feud with the rival: " + e, 81223413); }
                 Messages.Message(diner.LabelShort + " was paid by " + Rival.Name() + " to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+            }
+            if (stars <= 1f && !feast && !rival && !critic && !BanquetOn && !IllTalk && Rand.Chance(0.33f))
+            {
+                illUntil = Find.TickManager.TicksGame + Day;
+                illFaction = diner.Faction;
+                Messages.Message(diner.LabelShort + "'s one star at " + Label + " is being repeated in town. For a day seats will fill slower"
+                    + (illFaction != null ? ", unless one of " + illFaction.Name + " sits down while a host is at the bar: their plate will be on the house, and that will be repeated instead." : "."), new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
             }
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { if (regular && stars >= 4f) LockIn(diner); }
@@ -3937,6 +3963,7 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
