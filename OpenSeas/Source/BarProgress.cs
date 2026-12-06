@@ -150,6 +150,29 @@ namespace OpenSeas
         public static ThingDef FishOfDay { get { BarWorld w = BarWorld.Get; return w == null ? null : w.fishOfDay; } }
         public static bool IsFishOfDay(ThingDef fish) { return fish != null && fish == FishOfDay; }
 
+        // What is in season where this map is: grilled fish in spring, raw in summer, fried in the fall, stew in winter.
+        // The season is read by its name, so that a season this was not written for is simply no season.
+        public static int SeasonStyle(Map map)
+        {
+            if (map == null) return Diners.Any;
+            try
+            {
+                string s = GenLocalDate.Season(map).ToString();
+                if (s.IndexOf("Spring", StringComparison.OrdinalIgnoreCase) >= 0) return Diners.Grilled;
+                if (s.IndexOf("Summer", StringComparison.OrdinalIgnoreCase) >= 0) return Diners.Raw;
+                if (s.IndexOf("Fall", StringComparison.OrdinalIgnoreCase) >= 0) return Diners.Fried;
+                if (s.IndexOf("Winter", StringComparison.OrdinalIgnoreCase) >= 0) return Diners.Stew;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the season: " + e, 81223396); }
+            return Diners.Any;
+        }
+
+        public static string SeasonLine(Map map)
+        {
+            int style = SeasonStyle(map);
+            return style == Diners.Any ? null : "In season: " + Diners.TasteLabel(style) + " (half a star more)";
+        }
+
         static int LockOf(string recipe)
         {
             if (recipe == null) return 0;

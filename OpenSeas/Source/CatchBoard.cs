@@ -45,6 +45,8 @@ namespace OpenSeas
                 int tn = Count(map, today, out tl);
                 lines.Add("Fish of the day: " + today.label + (tn > 0 ? " (" + tn + " in store)" : " (none in store)"));
             }
+            string season = BarProgress.SeasonLine(map);
+            if (season != null) lines.Add(season + ".");
             List<ThingDef> fish = FishTiers.AllFish;
             for (int tier = FishTiers.Legendary; tier >= FishTiers.Common; tier--)
             {

@@ -45,6 +45,10 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// IN SEASON (BarProgress.SeasonStyle). Each season favours a style: grilled fish in spring, raw in summer, fried in
+// the fall, stew in winter. A dish of the season's style is reviewed half a star better. The bar's pane, its menu
+// and the catch board say what is in season, and a message marks each change.
+//
 // A RIVAL'S DINER (Rival, in BarProgress.cs). At reputation 60 and over, once in a fortnight or so, one of the people
 // who sit down has been paid by a rival bar: whatever they are served they give one star, in a review that counts as
 // three. Before the plate goes out, a host with Social 8 who is at their post can tell (the bar's pane says so), and
@@ -115,6 +119,7 @@ namespace OpenSeas
         public float happyMarkup = 0.8f;
         public ThingDef house;
         public int houseStreak, houseDay = -1;
+        public int seasonStyle = -1;        // the style last seen to be in season, for the message when it changes
         public const int HouseMost = 25;
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
@@ -165,6 +170,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref house, "house");
             Scribe_Values.Look(ref houseStreak, "houseStreak");
             Scribe_Values.Look(ref houseDay, "houseDay", -1);
+            Scribe_Values.Look(ref seasonStyle, "seasonStyle", -1);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
@@ -386,6 +392,13 @@ namespace OpenSeas
             }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             Requests(now);
+            int season = BarProgress.SeasonStyle(Map);
+            if (season != seasonStyle)
+            {
+                if (seasonStyle >= 0 && season != Diners.Any && open)
+                    Messages.Message("The season has turned. At " + Label + ", " + Diners.TasteLabel(season) + " is now in season, and is reviewed half a star better.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                seasonStyle = season;
+            }
             Rival.Tidy();
             try { Banquet(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the banquet: " + e, 81223391); }
@@ -753,6 +766,8 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            int inSeason = BarProgress.SeasonStyle(Map);
+            if (inSeason != Diners.Any && Diners.StyleOf(def) == inSeason) { stars += 0.5f; why += ", in season"; }
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
@@ -964,6 +979,8 @@ namespace OpenSeas
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
             if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);
+            string seasonLine = Spawned ? BarProgress.SeasonLine(Map) : null;
+            if (seasonLine != null) sb.AppendLine(seasonLine);
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(CloseHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
@@ -1135,7 +1152,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 260f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 290f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1166,6 +1183,8 @@ namespace OpenSeas
                 }
                 Find.WindowStack.Add(new FloatMenu(opts));
             }
+            string seasonLine = BarProgress.SeasonLine(bar.Map);
+            if (seasonLine != null) l.Label(seasonLine + ".");
             l.Label("Each plate of the house dish served lifts its price by 2%, up to 50%. Opening without one halves the streak; naming another starts again.");
             l.Gap(8f);
             l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach):");
