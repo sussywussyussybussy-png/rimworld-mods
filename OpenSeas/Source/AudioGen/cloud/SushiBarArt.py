@@ -495,3 +495,31 @@ def icon_name():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarName.png')
 
 icon_name()
+
+# ---- the ice box: a wooden chest from above, lid off, packed with ice and a few fish
+def ice_box():
+    W, H = 1024, 560
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    rnd = random.Random(61)
+    d.rounded_rectangle([34, 56, W - 26, H - 26], radius=26, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([24, 36, W - 36, H - 46], radius=26, fill=(120, 84, 50, 255))
+    for k in range(7):
+        x = 24 + k * (W - 60) / 7
+        d.line([(x, 40), (x, H - 50)], fill=(96, 66, 40, 255), width=6)
+    d.rounded_rectangle([64, 76, W - 76, H - 86], radius=14, fill=(206, 190, 130, 255))          # straw
+    d.rounded_rectangle([84, 96, W - 96, H - 106], radius=10, fill=(196, 226, 240, 255))         # ice
+    for k in range(120):
+        x, y = rnd.uniform(90, W - 140), rnd.uniform(100, H - 150)
+        s = rnd.uniform(26, 52); g = rnd.randint(-10, 10)
+        d.polygon([(x, y), (x + s, y + rnd.uniform(-6, 6)), (x + s * 0.8, y + s * 0.7), (x + rnd.uniform(-6, 6), y + s * 0.6)], fill=(226 + g, 242 + g // 2, 250, 255))
+    for i, c in enumerate([(150, 164, 180), (232, 120, 96), (176, 186, 150)]):
+        x, y = 240 + i * 250, 250 + (i % 2) * 70
+        d.ellipse([x - 80, y - 30, x + 80, y + 30], fill=c + (255,))
+        d.polygon([(x + 70, y), (x + 124, y - 34), (x + 124, y + 34)], fill=c + (255,))
+        d.ellipse([x - 58, y - 12, x - 44, y + 2], fill=(20, 20, 26, 255))
+        d.arc([x - 40, y - 26, x + 60, y + 26], 200, 340, fill=(255, 255, 255, 140), width=6)
+    for k in range(4):
+        d.rectangle([24, 36, 60, 72] if k == 0 else [W - 72, 36, W - 36, 72] if k == 1 else [24, H - 82, 60, H - 46] if k == 2 else [W - 72, H - 82, W - 36, H - 46], fill=(70, 74, 82, 255))
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'IceBox.png')
+
+ice_box()

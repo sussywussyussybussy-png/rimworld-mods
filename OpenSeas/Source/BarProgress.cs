@@ -255,6 +255,35 @@ namespace OpenSeas
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank"); }
 
+        // The ice box (OS_IceBox): fish packed in it go off at half the pace. Every 250 ticks, half of what the warmth
+        // of the place put on them in that time is taken off again. A live fish (rot below nothing) is left alone.
+        public const float IceFactor = 0.5f;
+
+        public static void KeepIce(Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_IceBox");
+            if (def == null) return;
+            List<Thing> boxes = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                Thing box = boxes[i];
+                if (box == null || !box.Spawned) continue;
+                foreach (IntVec3 c in box.OccupiedRect())
+                {
+                    float rate = GenTemperature.RotRateAtTemperature(c.GetTemperature(map));
+                    if (rate <= 0f) continue;
+                    List<Thing> here = c.GetThingList(map);
+                    for (int k = 0; k < here.Count; k++)
+                    {
+                        Thing t = here[k];
+                        if (t == null || t.def.category != ThingCategory.Item) continue;
+                        CompRottable rot = t.TryGetComp<CompRottable>();
+                        if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - IceFactor));
+                    }
+                }
+            }
+        }
+
         // The kinds of fish swimming in tanks within reach of this bar, for a diner to point at.
         public static List<ThingDef> TankFish(Building_SushiBar bar)
         {
@@ -317,12 +346,33 @@ namespace OpenSeas
             try
             {
                 ThingDef tank = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank");
-                if (tank == null || tank.building == null) return;
                 List<ThingDef> fish = FishTiers.AllFish;
-                Narrow(tank.building.fixedStorageSettings, fish);
-                Narrow(tank.building.defaultStorageSettings, fish);
+                if (tank != null && tank.building != null)
+                {
+                    Narrow(tank.building.fixedStorageSettings, fish);
+                    Narrow(tank.building.defaultStorageSettings, fish);
+                }
             }
             catch (Exception e) { Log.Error("[Open Seas] setting up the fish tank: " + e); }
+            try
+            {
+                // the ice box takes any fish, a leviathan's flesh and trimmings too
+                ThingDef box = DefDatabase<ThingDef>.GetNamedSilentFail("OS_IceBox");
+                if (box == null || box.building == null) return;
+                var cold = new List<ThingDef>(FishTiers.AllFish);
+                ThingDef scraps = DefDatabase<ThingDef>.GetNamedSilentFail(Cooking.ScrapsName);
+                if (scraps != null) cold.Add(scraps);
+                Fill(box.building.fixedStorageSettings, cold);
+                Fill(box.building.defaultStorageSettings, cold);
+            }
+            catch (Exception e) { Log.Error("[Open Seas] setting up the ice box: " + e); }
+        }
+
+        static void Fill(StorageSettings s, List<ThingDef> things)
+        {
+            if (s == null || s.filter == null) return;
+            s.filter.SetDisallowAll(null, null);
+            for (int i = 0; i < things.Count; i++) s.filter.SetAllow(things[i], true);
         }
 
         static void Narrow(StorageSettings s, List<ThingDef> fish)

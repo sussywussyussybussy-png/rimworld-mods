@@ -1480,6 +1480,7 @@ namespace OpenSeas
             try
             {
                 BarProgress.KeepTanks(map);
+                BarProgress.KeepIce(map);
                 bars.Clear();
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (bar != null && bar.Spawned) bars.Add(bar);
