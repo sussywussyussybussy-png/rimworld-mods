@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SOUP COURSE (soupCourse on the menu; BeginSoup; the driver's soup). With "Serve a soup course" ticked, the
+// host sets a cup of clear stock in front of each diner as soon as they are at their post and the diner is seated:
+// one pot of fish stock from the stock ring a diner, nothing charged. The review is half a star better ("after a
+// cup of clear stock"), and the diner's wait starts again from the cup, both for their patience and for what the
+// review says of the wait. There is none at a banquet or a wedding, and none for one given the tea ceremony. It
+// is off until ticked, since the same pots make a finer stew.
+//
 // GREETING AT THE DOOR (Greet in the seating loop of BarTick; greeted, greetSaw; SawGreeting, read by
 // Regulars.Reviewed). When a seat comes free and there is a queue, a host who knows one of the regulars waiting in
 // it (Knows: three plates served to them) goes to meet them, and that regular has the seat ahead of whoever has
@@ -400,6 +407,7 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
@@ -518,6 +526,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Values.Look(ref pourTea, "pourTea", true);
+            Scribe_Values.Look(ref soupCourse, "soupCourse");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
@@ -1045,6 +1054,18 @@ namespace OpenSeas
             while (greeted.Count > 20) greeted.RemoveAt(0);
             MoteMaker.ThrowText(regular.DrawPos, Map, "Met at the door by " + host.LabelShort, new Color(1f, 0.9f, 0.6f), 3.5f);
             return who;
+        }
+
+        // The soup course: a pot of stock from the ring becomes a cup in front of this diner. False if there is none.
+        public bool BeginSoup(Pawn diner)
+        {
+            if (!soupCourse || diner == null || BanquetOn || WeddingNow) return false;
+            Thing pot = InReach(Cooking.StockName);
+            if (pot == null) return false;
+            Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
+            if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "A cup of clear stock", new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            return true;
         }
 
         // Did this diner watch a regular being met at the door? Then they want to be one.
@@ -2297,6 +2318,7 @@ namespace OpenSeas
             try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
             bool hadCeremony = setDriver != null && setDriver.ceremony;
+            if (setDriver != null && setDriver.soup) { stars += 0.5f; why += ", after a cup of clear stock"; }
             if (hadCeremony)
             {
                 stars += 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them";
@@ -3276,7 +3298,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 780f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 810f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -3311,6 +3333,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
+            l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
@@ -3679,6 +3702,8 @@ namespace OpenSeas
         public bool tookSet;                // they were served the set menu: two plates
         public bool ceremony;               // the host made tea for them before the plate
         bool ceremonyAsked;
+        public bool soup;                   // they were given a cup of stock before the plate
+        bool soupAsked;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -3705,6 +3730,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref tookSet, "tookSet");
             Scribe_Values.Look(ref ceremony, "ceremony");
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
+            Scribe_Values.Look(ref soup, "soup");
+            Scribe_Values.Look(ref soupAsked, "soupAsked");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -3737,6 +3764,12 @@ namespace OpenSeas
                     ceremonyAsked = true;
                     try { ceremony = bar.BeginCeremony(pawn); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea ceremony: " + e, 81223419); }
+                }
+                if (!soupAsked)
+                {
+                    soupAsked = true;
+                    try { soup = !ceremony && bar.BeginSoup(pawn); if (soup) waited = 0; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
                 if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; tookSet = bar.lastSet; ReadyForNextToil(); }
