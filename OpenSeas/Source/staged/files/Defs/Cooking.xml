@@ -2784,6 +2784,7 @@
     <label>guest book</label>
     <description>A thick book open on a small stand, with a brush beside it. While the colony has one, the best thing a diner says at the bar each day is written in it when the day is over, and the last hundred entries stay. Every ten entries are a point of beauty, up to ten. Select it to see the latest, or use its Read button for all of them. One book is enough for a map.</description>
     <thingClass>OpenSeas.Building_GuestBook</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/GuestBook</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -4096,4 +4097,18 @@
       </li>
     </lifeStages>
   </PawnKindDef>
+
+  <!-- READING THE BOOK (GuestBook.cs): a cook who turns the guest book's pages in passing. -->
+  <ThoughtDef>
+    <defName>OS_ReadGuestBook</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the guest book</label>
+        <description>I stopped at the guest book and read what they have been saying about the food. Some of that is mine.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

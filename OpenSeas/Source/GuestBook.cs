@@ -9,6 +9,13 @@
 // their seal: the entry begins "[sealed]". A sealed line of four stars or more takes the day's page from any
 // unsealed one, whatever its stars. A sealed entry counts as three toward the book's beauty, and when the book
 // is full it is the oldest unsealed entry that makes room, never a sealed one (unless every page is sealed).
+//
+// READING THE BOOK (Building_GuestBook.TickRare; the thought OS_ReadGuestBook). A colonist who is within three
+// cells of a book with entries in it, awake and not drafted, may turn a few pages as they pass: once a day
+// each at most, one time in four each time the book looks. It is a little recreation, and for anyone who cooks
+// (Cooking 6 or more) a small good mood for a day, for reading what is said of the food. Nobody is made to
+// stop or walk to it: there is no job, only the passing glance. (The book's def now ticks rarely; a book built
+// before this may need rebuilding to start.)
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -97,6 +104,34 @@ namespace OpenSeas
     public class Building_GuestBook : Building
     {
         static Texture2D readIcon;
+        List<int> readers = new List<int>();        // who has read it today (not saved: a reload lets them read again)
+        int readersDay = -1;
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try { Readers(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the guest book in passing: " + e, 81223504); }
+        }
+
+        void Readers()
+        {
+            if (!Spawned || Faction != Faction.OfPlayer || GuestBook.Entries().Count == 0) return;
+            if (readersDay != GenDate.DaysPassed) { readersDay = GenDate.DaysPassed; readers.Clear(); }
+            List<Pawn> all = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.Drafted || !p.Awake() || readers.Contains(p.thingIDNumber)) continue;
+                if (!p.Position.InHorDistOf(Position, 3f) || !Rand.Chance(0.25f)) continue;
+                readers.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.08f, JoyKindDefOf.Meditative);
+                bool cooks = p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking) != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 6;
+                ThoughtDef pleased = cooks ? DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ReadGuestBook") : null;
+                if (pleased != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(pleased);
+                MoteMaker.ThrowText(p.DrawPos, Map, "Reads the guest book", new Color(0.9f, 0.9f, 0.75f), 3f);
+            }
+        }
 
         public override string GetInspectString()
         {
