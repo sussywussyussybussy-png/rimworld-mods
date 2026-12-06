@@ -923,3 +923,34 @@ def bar_long():
     img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'SushiBarLong.png')
 
 bar_long()
+
+
+def bar_planter():
+    # from above: a long wooden box of dark earth in furrows, empty (the plants are drawn by the game), with a thin
+    # hoop across the middle carrying a small round paper-shaded lamp
+    W, H = 1024, 536
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    rnd = random.Random(70)
+    d.rounded_rectangle([44, 70, W - 24, H - 40], radius=26, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([30, 50, W - 30, H - 60], radius=26, fill=(120, 84, 50, 255))
+    d.rounded_rectangle([30, 50, W - 30, 84], radius=16, fill=(150, 108, 66, 255))
+    for k in range(9):
+        x = 30 + k * (W - 60) / 9
+        d.line([(x, 54), (x, H - 64)], fill=(96, 66, 40, 255), width=5)
+    d.rounded_rectangle([66, 90, W - 66, H - 100], radius=12, fill=(54, 40, 32, 255))
+    for k in range(6):
+        y = 116 + k * 54
+        d.line([(84, y), (W - 84, y)], fill=(74, 56, 44, 255), width=14)
+    for k in range(70):
+        x, y = rnd.uniform(80, W - 90), rnd.uniform(100, H - 116)
+        d.ellipse([x, y, x + 10, y + 8], fill=(92, 72, 56, 255))
+    d.line([(W // 2, 40), (W // 2, H - 50)], fill=(60, 62, 70, 255), width=12)
+    d.ellipse([W // 2 - 70, H // 2 - 80, W // 2 + 70, H // 2 + 60], fill=(255, 236, 190, 70))
+    d.ellipse([W // 2 - 46, H // 2 - 56, W // 2 + 46, H // 2 + 36], fill=(244, 232, 200, 255))
+    d.ellipse([W // 2 - 20, H // 2 - 30, W // 2 + 20, H // 2 + 10], fill=(255, 250, 226, 255))
+    for x in (30, W - 66):
+        for y in (50, H - 96):
+            d.rectangle([x, y, x + 36, y + 36], fill=(70, 74, 82, 255))
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'BarPlanter.png')
+
+bar_planter()

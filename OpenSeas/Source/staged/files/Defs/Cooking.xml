@@ -1404,6 +1404,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowMinSkill>6</sowMinSkill>
       <sowResearchPrerequisites>
@@ -1441,6 +1442,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowResearchPrerequisites>
         <li>OS_FineDining</li>
@@ -1765,6 +1767,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowResearchPrerequisites>
         <li>OS_FineDining</li>
@@ -1934,6 +1937,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowResearchPrerequisites>
         <li>OS_FineDining</li>
@@ -2046,6 +2050,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowResearchPrerequisites>
         <li>OS_FineDining</li>
@@ -2158,6 +2163,7 @@
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
+        <li>OS_BarPlanter</li>
       </sowTags>
       <sowResearchPrerequisites>
         <li>OS_FineDining</li>
@@ -3004,5 +3010,54 @@
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
       <li>OpenSeas.PlaceWorker_LongBar</li>
     </placeWorkers>
+  </ThingDef>
+
+  <!-- THE KITCHEN GARDEN: a planter box that takes the bar's six crops and nothing else (the sow tag OS_BarPlanter,
+       which each of those plants lists). It is the game's own plant grower, as a plant pot is: richer earth than the
+       ground, and a small shaded lamp on a hoop over it that gives the two cells full light, so it grows indoors
+       beside the kitchen with no power. No code of the mod's own. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_BarPlanter</defName>
+    <label>kitchen planter</label>
+    <description>A long box of good black earth with a small shaded lamp on a hoop over it. It grows the bar's own crops and no others: wasabi, soy, tea, radish, citron and scallion. The earth is richer than the ground and the lamp is enough light for the two cells, so it can stand indoors beside the kitchen and needs no power. Choose what it grows as you would for a hydroponics basin.</description>
+    <thingClass>Building_PlantGrower</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BarPlanter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Steel>20</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <fertility>1.3</fertility>
+    <designationCategory>Furniture</designationCategory>
+    <building>
+      <defaultPlantToGrow>OS_Plant_Radish</defaultPlantToGrow>
+      <sowTag>OS_BarPlanter</sowTag>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <overlightRadius>1.9</overlightRadius>
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,236,200,0)</glowColor>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
   </ThingDef>
 </Defs>
