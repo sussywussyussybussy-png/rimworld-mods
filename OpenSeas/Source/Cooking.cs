@@ -281,6 +281,35 @@ namespace OpenSeas
                 else notes.Add("cooking: GenRecipe.MakeRecipeProducts was not found, so a dish's quality comes from the cook alone");
             }
             catch (Exception e) { Log.Error("[Open Seas] the cooking setup: " + e); notes.Add("cooking: FAILED"); }
+            try
+            {
+                MethodInfo says = AccessTools.Method(typeof(CompRottable), "CompInspectStringExtra");
+                if (says != null) { h.Patch(says, null, new HarmonyMethod(typeof(Cooking), "RotInspect_Post")); notes.Add("cooking: fish in a tank or an ice box say so when selected"); }
+                else notes.Add("cooking: CompRottable.CompInspectStringExtra was not found, so fish in a tank or ice box do not say so");
+            }
+            catch (Exception e) { Log.Error("[Open Seas] the ice box's inspect line: " + e); }
+        }
+
+        // THE ICE BOX SAYS SO. After the game has written a rotting thing's lines on the inspect pane, one more is
+        // added for a thing the mod is keeping: "Live" for a fish whose rot is held below nothing (in a tank, or just
+        // out of one), and "On ice" for anything lying in an ice box. Only spawned things are looked at.
+        static void RotInspect_Post(CompRottable __instance, ref string __result)
+        {
+            try
+            {
+                Thing t = __instance == null ? null : __instance.parent;
+                if (t == null || !t.Spawned || t.Map == null) return;
+                string line = null;
+                Building under = t.Position.GetFirstBuilding(t.Map);
+                string where = under == null ? null : under.def.defName;
+                if (FishTiers.Live(t))
+                    line = where == "OS_FishTank" || where == BarProgress.ShowTankName ? "Live: swimming in the tank. It does not age here." : "Live: just out of the tank. A dish of nothing but live fish is a step better.";
+                else if (where == "OS_IceBox")
+                    line = "On ice: keeps twice as long here.";
+                if (line == null) return;
+                __result = __result.NullOrEmpty() ? line : __result.TrimEndNewlines() + "\n" + line;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] saying a fish is on ice: " + e, 81223429); }
         }
 
         // After the game has made a recipe's products (and given each a quality from the cook's skill): a dish's
