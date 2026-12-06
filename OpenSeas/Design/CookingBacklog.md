@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 4 (all the fishable fish as animals), round 2.** Round 1 built the whole thing in one kind (see "Part 7 step 4 round 1" below). Rounds still to do, in order: (2) size and worth by the fish: body size, health and speed from the fish's tier and market value, drawn bigger or smaller to match, and a shoal that is all one fish; (3) the catch board lists what is swimming on the map now and a legendary swimmer gets a message; (4) hunting them: check that a hunter or a spear-diver can be sent for one, and add a gizmo or designation if the ordinary hunt does not reach into the water. Then step 5 (Part 6 again).
+**Next: Part 7, step 4 (all the fishable fish as animals), round 3: hunting them.** Read how this mod's divers and boats fish (`Source/Diving.cs`, `Source/ShipFishing.cs`, `Source/FishingNet.cs`) and make sure a swimming fish can be taken: an ordinary hunt designation if a hunter can reach or shoot it from shore or deck, and a net or a diver's spear taking `FishPawn`s it passes over, giving the fish directly (use `FishPawn.ButcherProducts`). Not done and left for later: fish of different sizes (the race's body size is shared; drawing bigger would need the render node's scale). After round 3, step 5: Part 6 again, round 128, with a leviathan round every tenth round.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1983,6 +1983,16 @@ fish ("tuna"), drawn with the fish item's picture, swimming and keeping to water
 the specimen; kill and butcher one and get that fish, of its grade, and no meat or leather; save and load
 keeps what fish each is. Dev: spawn pawn kind "fish". Known gaps: every fish is the same size; a shoal
 is mixed kinds; the corpse's label may still say "fish corpse".
+
+### Part 7 step 4 round 2, shoals, announcements and the board
+
+Done. A shoal is one fish: `FishSwim.Pick` gives the same fish to every `FishPawn` that reaches the same
+map in the same tick. A prize or legendary one is announced when it comes up (`Announce`, from
+`FishPawn.SpawnSetup`). The catch board has a line of what is swimming now, with the best specimen of
+each kind (`SwimmingLine`).
+
+To check locally: a shoal that surfaces is all one kind; dev-spawn fish until a prize one appears and see
+the message; the catch board's line matches what is on the map and goes when they dive.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

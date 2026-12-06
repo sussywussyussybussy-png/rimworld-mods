@@ -11,6 +11,8 @@
 //  - It is a specimen like any sea creature (FishGrade.cs gives it a grade when it spawns).
 //  - Butchered, it gives that fish and nothing else: no meat, no leather. How many follows its meat amount
 //    (so its grade, and the butcher's skill), and the fish carry the creature's grade and look.
+//  - A shoal is all one fish (those that arrive in the same tick are the same kind). A prize or legendary one
+//    is announced when it comes up, and the catch board lists what is swimming now (SwimmingLine).
 //  - It comes up with the rest of the sea's life (SeaLife.cs lists the kind as common; Surfacing.cs spawns it
 //    in shoals of two to four) and goes down again after a while.
 //
@@ -70,7 +72,61 @@ namespace OpenSeas
         }
 
         // Which fish a new one is. The waters' own fish if this map has any; the commoner, the likelier.
+        // A shoal is one kind of fish: those that come onto the same map in the same tick are the same fish.
+        static ThingDef shoalFish;
+        static int shoalTick = -1, shoalMap = -1;
+
         public static ThingDef Pick(Map map)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (shoalFish != null && map != null && shoalTick == now && shoalMap == map.uniqueID) return shoalFish;
+            ThingDef picked = PickFresh(map);
+            shoalFish = picked; shoalTick = now; shoalMap = map == null ? -1 : map.uniqueID;
+            return picked;
+        }
+
+        // What is swimming on this map now, for the catch board: "tuna x3 (one of them legendary, rainbow), cod x2".
+        public static string SwimmingLine(Map map)
+        {
+            if (map == null) return null;
+            var kinds = new List<ThingDef>();
+            var counts = new List<int>();
+            var bestGrade = new List<int>();
+            var bestLook = new List<int>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.fish == null) continue;
+                Hediff_FishGrade g = FishGrade.Of(f);
+                int grade = g == null ? FishGrade.Ordinary : g.Grade, look = g == null ? FishGrade.Plain : g.look;
+                int at = kinds.IndexOf(f.fish);
+                if (at < 0) { kinds.Add(f.fish); counts.Add(1); bestGrade.Add(grade); bestLook.Add(look); }
+                else { counts[at]++; if (grade > bestGrade[at]) { bestGrade[at] = grade; bestLook[at] = look; } }
+            }
+            if (kinds.Count == 0) return null;
+            var sb = new System.Text.StringBuilder("Swimming here now: ");
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                sb.Append(kinds[i].label + " x" + counts[i]);
+                if (bestGrade[i] >= FishGrade.Excellent) sb.Append(" (" + (counts[i] > 1 ? "one of them " : "") + FishGrade.Words(bestGrade[i], bestLook[i]) + ")");
+            }
+            sb.Append(".");
+            return sb.ToString();
+        }
+
+        // A prize or legendary fish has come up: say so, once, when it does.
+        public static void Announce(FishPawn p)
+        {
+            Hediff_FishGrade g = FishGrade.Of(p);
+            if (g == null || g.Grade < FishGrade.Prize || p.fish == null || !p.Spawned) return;
+            bool legend = g.Grade >= FishGrade.Legendary;
+            Messages.Message((legend ? "A legendary " : "A prize ") + p.fish.label + " has come up (" + FishGrade.LookLabel(g.look) + "). Butchered, it is " + (legend ? "legendary" : "prize")
+                + " fish for the kitchen; it will not stay at the surface long.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, legend);
+        }
+
+        static ThingDef PickFresh(Map map)
         {
             var local = new List<ThingDef>();
             var any = new List<ThingDef>();
@@ -112,6 +168,11 @@ namespace OpenSeas
             }
             base.SpawnSetup(map, respawningAfterLoad);
             FishSwim.Note(this);
+            if (!respawningAfterLoad)
+            {
+                try { FishSwim.Announce(this); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] announcing a fine fish: " + e, 81223502); }
+            }
         }
 
         public override string LabelNoCount { get { return fish == null ? base.LabelNoCount : fish.label; } }

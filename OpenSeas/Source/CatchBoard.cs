@@ -292,6 +292,8 @@ namespace OpenSeas
                 LeviathanSea whale = LeviathanSea.For(map);
                 string wake = whale == null ? null : whale.WakeLine();
                 if (wake != null) lines.Add(wake);
+                string swimming = FishSwim.SwimmingLine(map);
+                if (swimming != null) lines.Add(swimming);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake on the catch board: " + e, 81223496); }
             try
