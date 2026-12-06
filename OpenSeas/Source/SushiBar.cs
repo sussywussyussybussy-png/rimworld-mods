@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LIMITED RUN (limitDef, limitN on the menu; limitDay, limitSold; LimitGone, in Stock and Finished;
+// DeclareSoldOut). One dish on the menu may be marked limited: so many a day (two to eight) and no more. Each
+// plate of it sells for a quarter more, and the review says how few there are. When the day's last one has gone
+// the bar stops serving the dish until tomorrow, whatever is still in the stock (a banquet takes no notice), and
+// that counts as selling out: the same bell, the same rise in the bar's name, the same queue next morning, once
+// a day as before. Plates of it that go out in a set menu or a tasting flight are not counted. The inspect pane
+// shows how many are left today.
+//
 // THE QUEUE FOR TOMORROW (earlyDay, earlyStage, earlyCount, earlySeated, earlyIds; EarlyQueue in BarTick, set by
 // SoldOut, counted where the queue is seated). The day after a bar sells out, people come early. In the hour
 // before it opens, up to three visitors already on the map join the queue at the door ("Waiting for the doors");
@@ -514,6 +522,8 @@ namespace OpenSeas
         public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
         public int earlyDay = -1, earlyStage, earlyCount, earlySeated;     // the queue for tomorrow: its day; 1 expected, 2 at the door
         public List<int> earlyIds = new List<int>();        // who is in it and not yet seated
+        public ThingDef limitDef;                   // the dish on a limited run,
+        public int limitN, limitDay = -1, limitSold; // how many a day (0: none), and how many have gone today
         public bool dayInStock;                     // a dish of the fish of the day is in the stock now (not saved)
         public bool flight;                         // tasting flights for the wealthy and the critic
         public int flightsSold;
@@ -664,6 +674,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref familyMeal, "familyMeal");
             Scribe_References.Look(ref musician, "musician");
             Scribe_Values.Look(ref lockIn, "lockIn");
+            Scribe_Defs.Look(ref limitDef, "limitDef");
+            Scribe_Values.Look(ref limitN, "limitN");
+            Scribe_Values.Look(ref limitDay, "limitDay", -1);
+            Scribe_Values.Look(ref limitSold, "limitSold");
             Scribe_Values.Look(ref earlyDay, "earlyDay", -1);
             Scribe_Values.Look(ref earlyStage, "earlyStage");
             Scribe_Values.Look(ref earlyCount, "earlyCount");
@@ -925,6 +939,7 @@ namespace OpenSeas
         {
             var list = new List<Thing>();
             Map map = Map;
+            ThingDef gone = LimitGone && !BanquetOn ? limitDef : null;       // the limited dish, once the day's run is sold
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
             {
                 if (!c.InBounds(map)) continue;
@@ -932,7 +947,7 @@ namespace OpenSeas
                 for (int i = 0; i < here.Count; i++)
                 {
                     Thing t = here[i];
-                    if (t != null && Dishes.IsDish(t.def) && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
+                    if (t != null && Dishes.IsDish(t.def) && t.def != gone && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
                 }
             }
             return list;
@@ -1916,6 +1931,14 @@ namespace OpenSeas
                 if (!left) gone = dayFish.label + ", the fish of the day";
             }
             if (gone == null) return;
+            DeclareSoldOut(gone);
+        }
+
+        // The bar has sold out of something today (once a day): the bell, the name, and tomorrow's queue.
+        void DeclareSoldOut(string gone)
+        {
+            int day = GenLocalDate.DayOfYear(Map);
+            if (soldOutDay == day) return;
             soldOutDay = day;
             earlyDay = (day + 1) % 60; earlyStage = 1; earlyCount = 0; earlySeated = 0; earlyIds.Clear();
             reputation = Mathf.Clamp(reputation + 1.5f, 0f, 100f);
@@ -1923,6 +1946,20 @@ namespace OpenSeas
             Sound("OS_Bar_Bell");
             Messages.Message(Label + " has sold out of " + gone + ". Word of that gets about: the bar's name rises a little.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
+
+        // ---- the limited run
+        public bool LimitOn { get { return limitDef != null && limitN >= 2; } }
+
+        public int LimitLeft
+        {
+            get
+            {
+                if (!LimitOn || !Spawned) return 0;
+                return limitDay == GenLocalDate.DayOfYear(Map) ? Mathf.Max(0, limitN - limitSold) : limitN;
+            }
+        }
+
+        public bool LimitGone { get { return LimitOn && Spawned && LimitLeft <= 0; } }
 
         // ---- the house signboard
         public float LuckyDraw
@@ -3070,6 +3107,19 @@ namespace OpenSeas
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
+            if (LimitOn && def == limitDef && !feast)
+            {
+                try
+                {
+                    int today = GenLocalDate.DayOfYear(Map);
+                    if (limitDay != today) { limitDay = today; limitSold = 0; }
+                    limitSold++;
+                    price *= 1.25f;
+                    why += limitSold >= limitN ? ", the last of only " + limitN + " made today" : ", one of only " + limitN + " made today";
+                    if (limitSold >= limitN && Hours) DeclareSoldOut("the " + limitDef.label + ", limited to " + limitN + " a day");
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the limited run: " + e, 81223460); }
+            }
             if (house != null && def == house)
             {
                 price *= HouseFactor;
@@ -3405,6 +3455,7 @@ namespace OpenSeas
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
+            if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
@@ -3984,7 +4035,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 950f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1010f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -4042,6 +4093,18 @@ namespace OpenSeas
                 }
                 Find.WindowStack.Add(new FloatMenu(opts));
             }
+            if (l.ButtonText("Limited run: " + (bar.limitDef == null ? "none" : bar.limitDef.LabelCap + ", " + (bar.limitN < 2 ? "pick how many below" : bar.limitN + " a day (a quarter dearer; the last one sold is a sell-out)"))))
+            {
+                var lim = new List<FloatMenuOption>();
+                lim.Add(new FloatMenuOption("None (no limited dish)", delegate { bar.limitDef = null; }));
+                for (int i = 0; i < dishes.Count; i++)
+                {
+                    ThingDef only = dishes[i];
+                    lim.Add(new FloatMenuOption(only.LabelCap, delegate { bar.limitDef = only; if (bar.limitN < 2) bar.limitN = 3; bar.limitSold = 0; }));
+                }
+                Find.WindowStack.Add(new FloatMenu(lim));
+            }
+            if (bar.limitDef != null) bar.limitN = Mathf.RoundToInt(l.Slider(Mathf.Max(2, bar.limitN), 2f, 8f));
             if (l.ButtonText("Set menu, first plate: " + (bar.setA == null ? "none" : bar.setA.LabelCap)))
             {
                 var first = new List<FloatMenuOption>();
