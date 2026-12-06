@@ -615,6 +615,12 @@ namespace OpenSeas
         {
             said = null;
             if (!setCondiments || style < 0 || style >= sideDef.Length || sideDef[style] == null) return null;
+            if (style == 1)
+            {
+                // aged soy first (SoyCask.cs)
+                Thing fine = InReach(Building_SoyCask.AgedSetName);
+                if (fine != null) { said = "with wasabi and soy aged a season in the cask"; return fine; }
+            }
             said = sideSaid[style];
             return InReach(sideDef[style]);
         }
@@ -1825,7 +1831,7 @@ namespace OpenSeas
                     sides = set.MarketValue * 2f;
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-                    stars += 0.5f;
+                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : 0.5f;
                     why += ", " + sideWords;
                 }
                 else if (setCondiments)

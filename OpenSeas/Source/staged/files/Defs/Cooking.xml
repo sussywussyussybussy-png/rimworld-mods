@@ -3127,4 +3127,148 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE SOY CASK (Source/SoyCask.cs): a store for bottled soy that ages it in a season; aged soy; the aged
+       condiment set made of it, and its recipe (a copy of the bottled one above). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SoyCask</defName>
+    <label>soy cask</label>
+    <description>A cedar cask bound with bamboo hoops, taller than a child. Store bottled soy sauce in it and leave it: after a season (fifteen days) every bottle in it has become aged soy, which is hauled out. Taking all the bottles out starts the count again.\n\nAged soy is worth three times a bottle and every trader takes it. A sushi counter makes aged condiment sets from it, and a raw dish that goes out with one is reviewed a whole star better instead of half.</description>
+    <thingClass>OpenSeas.Building_SoyCask</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SoyCask</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.25,1.25)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <costList>
+      <WoodLog>70</WoodLog>
+      <Steel>10</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>OS_SoySauce</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>OS_SoySauce</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AgedSoy</defName>
+    <label>aged soy</label>
+    <description>A bottle of soy sauce that has stood a season in a cedar cask: thick, nearly black, and worth three of the ordinary kind. It keeps for ever and every trader will take it. A sushi counter makes aged condiment sets of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/AgedSoy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <statBases>
+      <MarketValue>27</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CondimentSetAged</defName>
+    <label>aged condiment set</label>
+    <description>A dab of grated wasabi and a small dish of soy aged a season in the cask. Kept within reach of a sushi bar, one goes out with every raw dish before any plain set does, and the dish is reviewed a whole star better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CondimentSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,226,170)</color>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeCondimentSetsAged</defName>
+    <label>make aged condiment sets</label>
+    <description>Grate wasabi root and pour out soy aged in the cask. Four roots and one bottle make six aged sets, each worth a whole star beside a raw dish.</description>
+    <jobString>Making condiment sets.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_WasabiRoot</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_AgedSoy</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_WasabiRoot</li>
+        <li>OS_AgedSoy</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_CondimentSetAged>6</OS_CondimentSetAged>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

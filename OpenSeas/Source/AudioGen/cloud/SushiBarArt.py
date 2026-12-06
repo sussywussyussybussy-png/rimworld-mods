@@ -977,3 +977,46 @@ def pickles():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'Pickles.png')
 
 pickles()
+
+
+def soy_cask():
+    # a tall cedar cask seen from the front and a little above: pale staves, two plaited bamboo hoops, a dark lid
+    # with a wooden bung, a black drip mark under the tap
+    S = 512; rnd = random.Random(72); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 400, 442, 490], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([96, 110, 416, 460], radius=40, fill=(196, 150, 96, 255))
+    d.ellipse([96, 410, 416, 480], fill=(176, 130, 80, 255))
+    for k in range(9):
+        x = 110 + k * 36
+        d.line([(x, 130), (x, 452)], fill=(168, 124, 76, 255), width=5)
+    d.rounded_rectangle([96, 110, 150, 460], radius=30, fill=(212, 168, 112, 255))
+    for y in (190, 360):
+        d.rounded_rectangle([88, y, 424, y + 30], radius=12, fill=(122, 146, 74, 255))
+        for k in range(12):
+            x = 96 + k * 28
+            d.line([(x, y + 4), (x + 14, y + 26)], fill=(94, 116, 54, 255), width=5)
+    d.ellipse([96, 60, 416, 170], fill=(120, 84, 50, 255))
+    d.ellipse([112, 70, 400, 156], fill=(92, 62, 38, 255))
+    d.ellipse([226, 92, 286, 126], fill=(150, 110, 70, 255))
+    d.rounded_rectangle([238, 290, 274, 330], radius=8, fill=(70, 50, 34, 255))
+    d.polygon([(248, 330), (264, 330), (260, 400), (252, 400)], fill=(30, 22, 20, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'SoyCask.png')
+
+def aged_soy():
+    # the soy bottle's older cousin: a tall dark bottle with a gold paper label, a wax seal and a cord at the neck
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([130, 410, 390, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([160, 190, 352, 460], radius=40, fill=(34, 24, 22, 255))
+    d.polygon([(200, 200), (312, 200), (286, 110), (226, 110)], fill=(34, 24, 22, 255))
+    d.rounded_rectangle([222, 60, 290, 126], radius=10, fill=(40, 28, 26, 255))
+    d.rounded_rectangle([214, 40, 298, 84], radius=14, fill=(170, 40, 36, 255))
+    d.rounded_rectangle([160, 190, 196, 460], radius=24, fill=(70, 52, 46, 255))
+    d.rounded_rectangle([184, 260, 328, 400], radius=10, fill=(226, 190, 96, 255))
+    d.rounded_rectangle([196, 272, 316, 388], radius=6, fill=(244, 222, 150, 255))
+    for k in range(3):
+        d.line([(256, 286 + k * 34), (256, 308 + k * 34)], fill=(40, 30, 30, 255), width=12)
+    d.line([(214, 132), (298, 132)], fill=(214, 176, 90, 255), width=10)
+    d.line([(298, 132), (318, 180)], fill=(214, 176, 90, 255), width=7)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'AgedSoy.png')
+
+soy_cask(); aged_soy()
