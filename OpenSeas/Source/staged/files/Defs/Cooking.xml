@@ -1703,4 +1703,33 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE CATCH BOARD (Source/CatchBoard.cs): a slate that lists the colony's fish. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CatchBoard</defName>
+    <label>catch board</label>
+    <description>A slate on a stand, chalked up with what is in the stores: every kind of fish the colony holds, tier by tier, how many are live from a tank, what the fish of the day is, and what the sushi bars are waiting for. Select it to read it in brief, or use its Read button for the whole board.</description>
+    <thingClass>OpenSeas.Building_CatchBoard</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CatchBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

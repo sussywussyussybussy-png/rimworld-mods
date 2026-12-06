@@ -391,3 +391,29 @@ def scraps():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'StaffMeal.png')
 
 scraps()
+
+# ---- the catch board: a slate on a stand with chalked fish and tallies, and its Read button
+def catch_board():
+    def slate(d, x0, y0, x1, y1):
+        d.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(150, 104, 62, 255))
+        d.rounded_rectangle([x0 + 18, y0 + 18, x1 - 18, y1 - 18], radius=8, fill=(40, 48, 50, 255))
+        w = x1 - x0; h = y1 - y0
+        for r in range(3):
+            y = y0 + h * (0.26 + r * 0.24); x = x0 + w * 0.16
+            d.ellipse([x, y - h * 0.05, x + w * 0.2, y + h * 0.05], outline=(236, 236, 226, 255), width=6)
+            d.polygon([(x + w * 0.2, y), (x + w * 0.27, y - h * 0.05), (x + w * 0.27, y + h * 0.05)], outline=(236, 236, 226, 255))
+            for k in range(2 + (r * 2) % 4):
+                xx = x0 + w * 0.5 + k * w * 0.07
+                d.line([(xx, y - h * 0.05), (xx, y + h * 0.05)], fill=([(250, 220, 120), (236, 236, 226), (150, 210, 240)][r] + (255,)), width=7)
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([120, 430, 400, 490], fill=(0, 0, 0, 70))
+    d.line([(170, 380), (130, 470)], fill=(110, 76, 46, 255), width=22)
+    d.line([(342, 380), (382, 470)], fill=(110, 76, 46, 255), width=22)
+    slate(d, 96, 60, 416, 400)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CatchBoard.png')
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    slate(d, 50, 60, 462, 452)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CatchBoardRead.png')
+
+catch_board()
