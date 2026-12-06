@@ -3575,7 +3575,9 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyalty card: " + e, 81223421); }
             }
             if (request) silver += wantReward;
-            bool onTab = runTabs && regular && !feast && !request;
+            bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
+            bool onTab = runTabs && regular && !feast && !request && !cashNow;
+            if (cashNow) why += ", paid in advance, as they do now";
             int settled = 0;
             if (onTab)
             {
@@ -4623,6 +4625,7 @@ namespace OpenSeas
 
             if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
+            if (Regulars.DebtLine() != null) l.Label(Regulars.DebtLine());
             if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
             string poachLine = Rival.PoachLine();
             if (poachLine != null && l.ButtonText(poachLine)) Rival.PayBonus(bar);

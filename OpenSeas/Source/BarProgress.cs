@@ -73,6 +73,8 @@ namespace OpenSeas
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
+        public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
+        public int writtenOff;          // silver written off on regulars' tabs, in all
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
@@ -255,6 +257,8 @@ namespace OpenSeas
                 cooksDay = day;
                 try { RivalCooks(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival cooks: " + e, 81223465); }
+                try { Regulars.BadDebts(now); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bad debts: " + e, 81223488); }
             }
             if (day == fishDay) return;
             try
@@ -321,6 +325,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudEndTick, "feudEndTick");
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
             Scribe_References.Look(ref poached, "poached");
+            Scribe_Collections.Look(ref cashOnly, "cashOnly", LookMode.Reference);
+            Scribe_Values.Look(ref writtenOff, "writtenOff");
             Scribe_Values.Look(ref poachUntil, "poachUntil");
             Scribe_Values.Look(ref poachPrice, "poachPrice");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
@@ -348,6 +354,8 @@ namespace OpenSeas
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
                 if (giftOwed == null) giftOwed = new List<Pawn>();
+                if (cashOnly == null) cashOnly = new List<Pawn>();
+                cashOnly.RemoveAll(delegate(Pawn cp) { return cp == null; });
                 giftOwed.RemoveAll(delegate(Pawn gp) { return gp == null; });
                 if (cardOf == null) cardOf = new List<Pawn>();
                 if (guestBook == null) guestBook = new List<string>();
@@ -774,6 +782,49 @@ namespace OpenSeas
                 s += (s.Length > 0 ? ", " : "") + w.regulars[i].LabelShort + (u == null ? "" : " (" + u.label + ")");
             }
             return s.Length == 0 ? null : s;
+        }
+
+        // BAD DEBTS (BarWorld.cashOnly, writtenOff; BadDebts, CashOnly, DebtLine). A tab is settled when its regular
+        // next comes. One who has not come for a whole season (fifteen days) with a tab still open is not going to
+        // settle it: once a day such tabs are written off, with a message. Nobody is thrown out for it. But that
+        // regular pays in advance from then on: no tab is run for them again at any bar, and their reviews say so
+        // without rancour. The ledger shows what has been written off and who pays in advance.
+        public const int DebtDays = 15;
+
+        public static void BadDebts(int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            Tidy(w);
+            if (w.cashOnly == null) w.cashOnly = new List<Pawn>();
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                if (w.regularTab[i] <= 0 || now - w.regularSeen[i] < DebtDays * 60000) continue;
+                Pawn r = w.regulars[i];
+                if (r == null || r.Spawned) continue;          // one who is here now may yet settle
+                int gone = w.regularTab[i];
+                w.regularTab[i] = 0;
+                w.writtenOff += gone;
+                if (!w.cashOnly.Contains(r)) w.cashOnly.Add(r);
+                Messages.Message(r.LabelShort + " has not been in for a season, and their tab of " + gone + " silver has been written off. No hard feelings: but they pay in advance from now on.", MessageTypeDefOf.NegativeEvent, false);
+            }
+        }
+
+        public static bool CashOnly(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.cashOnly != null && w.cashOnly.Contains(p);
+        }
+
+        public static string DebtLine()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || (w.writtenOff <= 0 && (w.cashOnly == null || w.cashOnly.Count == 0))) return null;
+            string names = "";
+            if (w.cashOnly != null)
+                for (int i = 0; i < w.cashOnly.Count; i++)
+                    if (w.cashOnly[i] != null && w.regulars.Contains(w.cashOnly[i])) names += (names.Length > 0 ? ", " : "") + w.cashOnly[i].LabelShort;
+            return "Written off on tabs: " + w.writtenOff + " silver." + (names.Length > 0 ? " Paying in advance now: " + names + "." : "");
         }
 
         // What this regular owes on their tab; and the tab changed by so much (a negative number pays it down).
