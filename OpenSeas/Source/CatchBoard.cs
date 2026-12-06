@@ -292,6 +292,10 @@ namespace OpenSeas
                 LeviathanSea whale = LeviathanSea.For(map);
                 string wake = whale == null ? null : whale.WakeLine();
                 if (wake != null) lines.Add(wake);
+                string whaleRecord = LeviathanSea.RecordLine();
+                if (whaleRecord != null) lines.Add(whaleRecord);
+                string pilots = whale == null ? null : whale.PilotLine();
+                if (pilots != null) lines.Add(pilots);
                 string swimming = FishSwim.SwimmingLine(map);
                 if (swimming != null) lines.Add(swimming);
                 // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate

@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 130** (the top idea in the backlog at the bottom, "Signed pages"). Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 131** (the top idea in the backlog at the bottom, "Signed pages"). Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -25,10 +25,10 @@ Part 6 resumes. Its steps, in this order:
 
 Leviathan ideas, ranked (build the top one, strike it, add one):
 
-1. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
-   its ledger of visits (passes, fights, wounds) can be read from the catch board.
-2. **Pilot fish on the board.** The catch board names the kind of pilot fish swimming with a passing whale
-   and how many are left, and a diver can be ordered to try for one from the whale's gizmo.
+1. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture
+   (the count is `OceanWorld.whaleDriven`).
+2. **Ambergris.** A whale that passes unprovoked sometimes leaves a lump of ambergris floating in its wake:
+   worth a great deal, and a garnish that lifts a dish a grade.
 3. **The omen on the board.** While the wail has been heard and the whale is not yet here, the catch board
    and the bar say so, and diners leave early that evening.
 
@@ -2025,6 +2025,14 @@ on the house (the tip still paid) and the talk ends. Messages for both; a line i
 
 To check locally: force one-star reviews (stale fish, high prices) until the message comes; seats fill
 slower for a day; seat one of the same faction with a host present and see the comp and the talk end.
+
+### Round 130 (leviathan round), the Devil Whale's record
+
+Done. `OceanWorld` counts `whaleSeen` (in `Arrive`), `whaleRisen` (`Provoke`), `whaleDriven` (`Wounded`)
+and `whalePilots` (`TakePilot`), all saved. The catch board shows `LeviathanSea.RecordLine()` once it has
+come at least once, and `PilotLine()` while it passes with pilot fish. Counts start from this update.
+
+To check locally: summon it, let it pass, provoke it, drive it off; the board's line counts each.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

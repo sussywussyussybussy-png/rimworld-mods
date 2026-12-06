@@ -12,6 +12,11 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// THE RECORD (OceanWorld.whaleSeen, whaleRisen, whaleDriven, whalePilots; RecordLine, PilotLine). The world
+// keeps count of the Devil Whale: how often it has come, how often it rose to fight, how often it was driven
+// off wounded, and how many pilot fish were taken from its flank. The catch board shows the record, and,
+// while it is passing with pilot fish at its side, what kind they are and how many are left.
+//
 // THE OMEN (omenAt; in MapComponentTick). The Devil Whale no longer arrives the moment the storm calls it. Its
 // wail is heard first, far off, and a message says something is coming: one to two hours later it arrives.
 // That is the time there is to bring boats and swimmers in. It comes even if the storm has blown over by
@@ -264,6 +269,7 @@ namespace OpenSeas
             if (Under) DeepReset();
             nextCall = Find.TickManager.TicksGame + 300;
             active = true;
+            if (w != null) w.whaleSeen++;
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             MakeParts();
@@ -293,6 +299,22 @@ namespace OpenSeas
             if (dir.y > 1e-4f) t = Mathf.Min(t, (z1 - from.y) / dir.y);
             if (dir.y < -1e-4f) t = Mathf.Min(t, (z0 - from.y) / dir.y);
             return t == float.MaxValue ? 0f : Mathf.Max(0f, t);
+        }
+
+        // ---- the record
+        public static string RecordLine()
+        {
+            OceanWorld w = OceanWorld.Get;
+            if (w == null || w.whaleSeen <= 0) return null;
+            return "The Devil Whale: come " + w.whaleSeen + (w.whaleSeen == 1 ? " time" : " times") + ", risen " + w.whaleRisen + ", driven off " + w.whaleDriven
+                + (w.whalePilots > 0 ? ", " + w.whalePilots + (w.whalePilots == 1 ? " pilot fish taken" : " pilot fish taken") : "")
+                + (w.leviathanSlain ? ". It is dead." : w.leviathanScarred ? ". It is scarred, and remembers." : ".");
+        }
+
+        public string PilotLine()
+        {
+            if (!active || mode != Mode.Passing || pilotLeft <= 0 || pilotFish == null) return null;
+            return "Passing now, with " + pilotLeft + " pilot fish at its flank (" + pilotFish.label + ", prize specimens): one of yours who comes within reach takes one, and it may notice.";
         }
 
         // ---- the omen
@@ -355,6 +377,8 @@ namespace OpenSeas
         void TakePilot(Pawn p)
         {
             pilotLeft--;
+            OceanWorld record = OceanWorld.Get;
+            if (record != null) record.whalePilots++;
             bool legend = Rand.Chance(0.2f);
             Thing fish;
             CompFishGrade.nextGrade = legend ? FishGrade.Legendary : FishGrade.Prize;
@@ -1037,6 +1061,7 @@ namespace OpenSeas
         {
             OceanWorld w = OceanWorld.Get;
             if (w != null && !scarredRun) w.leviathanScarred = true;        // it will remember this
+            if (w != null) w.whaleDriven++;
             if (headPawn != null && headPawn.health != null)
             {
                 var heal = new List<Hediff>();
@@ -1078,6 +1103,8 @@ namespace OpenSeas
             target = ValidTarget(by) ? by : PickTarget();
             mode = Mode.Rising; modeTick = 0;
             fightStart = Find.TickManager.TicksGame;
+            OceanWorld record = OceanWorld.Get;
+            if (record != null) record.whaleRisen++;
         }
 
         // The Scarred Devil Whale fights with the sea itself: while it fights, the tides are at 500% at least, climbing

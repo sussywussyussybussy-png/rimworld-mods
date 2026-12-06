@@ -21,6 +21,7 @@ namespace OpenSeas
     public class OceanWorld : GameComponent
     {
         public bool leviathanScarred, leviathanSlain;
+        public int whaleSeen, whaleRisen, whaleDriven, whalePilots;      // the Devil Whale's record: visits, times it rose, times driven off, pilot fish taken
         public float tides = 1f;
 
         public OceanWorld(Game game) { }
@@ -31,6 +32,10 @@ namespace OpenSeas
         {
             Scribe_Values.Look(ref leviathanScarred, "leviathanScarred");
             Scribe_Values.Look(ref leviathanSlain, "leviathanSlain");
+            Scribe_Values.Look(ref whaleSeen, "whaleSeen");
+            Scribe_Values.Look(ref whaleRisen, "whaleRisen");
+            Scribe_Values.Look(ref whaleDriven, "whaleDriven");
+            Scribe_Values.Look(ref whalePilots, "whalePilots");
             Scribe_Values.Look(ref tides, "tides", 1f);
         }
     }
