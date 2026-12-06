@@ -48,6 +48,7 @@ namespace OpenSeas
         public int fishDay = -1;
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
+        public List<string> regularUsual = new List<string>(); // each one's usual, as a dish's def name ("" for none yet)
         public Pawn critic;
         public int nextCritic, plaques;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
@@ -102,6 +103,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
+            Scribe_Collections.Look(ref regularUsual, "regularUsual", LookMode.Value);
             Scribe_References.Look(ref critic, "critic");
             Scribe_Values.Look(ref nextCritic, "nextCritic");
             Scribe_Values.Look(ref plaques, "plaques");
@@ -110,6 +112,7 @@ namespace OpenSeas
             {
                 if (regulars == null) regulars = new List<Pawn>();
                 if (regularSeen == null) regularSeen = new List<int>();
+                if (regularUsual == null) regularUsual = new List<string>();
                 if (famed == null) famed = new List<string>();
                 Regulars.Tidy(this);
             }
@@ -286,12 +289,15 @@ namespace OpenSeas
             if (w == null) return;
             while (w.regularSeen.Count < w.regulars.Count) w.regularSeen.Add(0);
             while (w.regularSeen.Count > w.regulars.Count) w.regularSeen.RemoveAt(w.regularSeen.Count - 1);
+            if (w.regularUsual == null) w.regularUsual = new List<string>();
+            while (w.regularUsual.Count < w.regulars.Count) w.regularUsual.Add("");
+            while (w.regularUsual.Count > w.regulars.Count) w.regularUsual.RemoveAt(w.regularUsual.Count - 1);
             for (int i = w.regulars.Count - 1; i >= 0; i--)
             {
                 Pawn p = w.regulars[i];
                 if (p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer))
                 {
-                    w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i);
+                    w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i);
                 }
             }
         }
@@ -307,8 +313,23 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || w.regulars.Count == 0) return null;
             string s = "";
-            for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null) s += (s.Length > 0 ? ", " : "") + w.regulars[i].LabelShort;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                if (w.regulars[i] == null) continue;
+                ThingDef u = Usual(w.regulars[i]);
+                s += (s.Length > 0 ? ", " : "") + w.regulars[i].LabelShort + (u == null ? "" : " (" + u.label + ")");
+            }
             return s.Length == 0 ? null : s;
+        }
+
+        // The dish this regular always has: the one that won them over. Null for anybody else, or if it is not known.
+        public static ThingDef Usual(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.regularUsual == null) return null;
+            int at = w.regulars.IndexOf(p);
+            if (at < 0 || at >= w.regularUsual.Count || w.regularUsual[at].NullOrEmpty()) return null;
+            return DefDatabase<ThingDef>.GetNamedSilentFail(w.regularUsual[at]);
         }
 
         // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).
@@ -333,7 +354,10 @@ namespace OpenSeas
         }
 
         // After a review. Five stars may make a regular; a bad meal loses one.
-        public static void Reviewed(Building_SushiBar bar, Pawn diner, float stars)
+        public static void Reviewed(Building_SushiBar bar, Pawn diner, float stars) { Reviewed(bar, diner, stars, null); }
+
+        // dish: what they ate, or null if they ate nothing.
+        public static void Reviewed(Building_SushiBar bar, Pawn diner, float stars, ThingDef dish)
         {
             BarWorld w = BarWorld.Get;
             if (w == null || diner == null) return;
@@ -342,9 +366,11 @@ namespace OpenSeas
             if (at >= 0)
             {
                 w.regularSeen[at] = Find.TickManager.TicksGame;
+                // a regular from before the bar kept note of such things: the first dish they love is their usual
+                if (dish != null && stars >= 4.5f && w.regularUsual[at].NullOrEmpty()) w.regularUsual[at] = dish.defName;
                 if (stars <= 2f)
                 {
-                    w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at);
+                    w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at); w.regularUsual.RemoveAt(at);
                     Keep(diner, false);
                     Messages.Message(diner.LabelShort + " was a regular at the bar. After today they will not be back.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
                 }
@@ -352,9 +378,9 @@ namespace OpenSeas
                 return;
             }
             if (stars < 5f || w.regulars.Count >= Most || !Rand.Chance(0.5f)) return;
-            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame);
+            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName);
             Keep(diner, true);
-            Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ").", new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // Every so often while a bar is open and has stock: if people of a regular's faction are visiting and the

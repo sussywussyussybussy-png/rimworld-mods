@@ -45,6 +45,10 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// THE USUAL (Regulars.Usual). The dish that won a regular over is their usual. They take it whenever the stock has
+// it, whatever else their taste or purse would reach for, think half a star better of the bar for it and tip a
+// quarter more. It is shown beside their name on the bar's pane and over their head as they sit down.
+//
 // NAMED DISHES. A dish of masterwork quality or better is given a name when it is made (Dishes.Name, kept on its
 // CompDish). The first time a bar serves a plate of a given name, word of it gets about: the review quotes the name
 // and the bar's reputation rises by two. The last thirty names served are remembered (BarWorld.famed).
@@ -420,7 +424,8 @@ namespace OpenSeas
             seats[i] = guest;
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
             BarMap.Of(Map).Dined(guest);
-            MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest), new Color(0.85f, 0.95f, 1f), 4f);
+            ThingDef usual = Regulars.Usual(guest);
+            MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest) + (usual == null ? "" : ", the usual: " + usual.label), new Color(0.85f, 0.95f, 1f), 4f);
             CallHost();
         }
 
@@ -641,6 +646,12 @@ namespace OpenSeas
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null && !BanquetOn)
+            {
+                ThingDef usual = Regulars.Usual(diner);
+                if (usual != null)
+                    for (int i = 0; i < stock.Count; i++) if (stock[i].def == usual) { pick = stock[i]; break; }
+            }
             if (pick == null && BanquetOn)
             {
                 // the course most still owed, and the dearest plate of it
@@ -738,6 +749,8 @@ namespace OpenSeas
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
+            bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
+            if (theUsual) { stars += 0.5f; why += ", and given their usual"; }
             // wasabi and soy, with raw fish
             float sides = 0f;
             if (Diners.StyleOf(def) == Diners.Raw)
@@ -792,6 +805,7 @@ namespace OpenSeas
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
+            if (theUsual) tip *= 1.25f;
             if (drank) tip *= 1.33f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
@@ -811,7 +825,7 @@ namespace OpenSeas
             }
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : 1);
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
-            try { Regulars.Reviewed(this, diner, stars); }
+            try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + silver + " silver", new Color(1f, 0.9f, 0.45f), 3.5f);
