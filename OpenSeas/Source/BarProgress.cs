@@ -67,6 +67,9 @@ namespace OpenSeas
         public List<string> shownFish = new List<string>();    // rare kinds of fish a crowd has already come to see in a show tank
         public List<Pawn> cardOf = new List<Pawn>();           // regulars with stamps on a loyalty card
         public List<int> cardStamps = new List<int>();         // and how many plates each has had
+        public List<int> goldIds = new List<int>();            // gold-card regulars who have brought a friend of means (ids)
+        public List<int> goldTicks = new List<int>();          // and when each last did
+        public List<int> magnateIds = new List<int>();         // those friends: they count as magnates at the bar (ids)
         public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
         public float rivalStanding = 60f;
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
@@ -318,6 +321,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref rivalName, "rivalName");
             Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);
             Scribe_Collections.Look(ref cardStamps, "cardStamps", LookMode.Value);
+            Scribe_Collections.Look(ref goldIds, "goldIds", LookMode.Value);
+            Scribe_Collections.Look(ref goldTicks, "goldTicks", LookMode.Value);
+            Scribe_Collections.Look(ref magnateIds, "magnateIds", LookMode.Value);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
@@ -363,6 +369,11 @@ namespace OpenSeas
                 if (graduated == null) graduated = new List<Pawn>();
                 graduated.RemoveAll(delegate(Pawn g) { return g == null; });
                 if (cardStamps == null) cardStamps = new List<int>();
+                if (goldIds == null) goldIds = new List<int>();
+                if (goldTicks == null) goldTicks = new List<int>();
+                if (magnateIds == null) magnateIds = new List<int>();
+                while (goldTicks.Count < goldIds.Count) goldTicks.Add(0);
+                while (goldTicks.Count > goldIds.Count) goldTicks.RemoveAt(goldTicks.Count - 1);
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);
             }
@@ -991,13 +1002,52 @@ namespace OpenSeas
                 {
                     p.LabelShortCap,
                     usual != null ? usual.label : "none yet",
-                    StampsOn(p) + " of " + CardFull,
+                    Gold(p) ? "gold, " + StampsOn(p) : StampsOn(p) + " of " + CardFull,
                     CashOnly(p) ? "pays first" : (tab > 0 ? tab + " silver" : "clear"),
                     HasBottle(p) ? "kept" : "-",
                     born >= 0 ? "day " + (born + 1) : "-"
                 });
             }
             return rows;
+        }
+
+        // The gold card. A regular who has filled three cards holds one: they have the next seat ahead of
+        // any queue, and once a season one of the party they came with is a friend of means, who dines
+        // as a magnate does for good (BarWorld.magnateIds, read by Diners.Purse).
+        public const int GoldAt = CardFull * 3, GoldGuestEvery = 15 * 60000, MagnatesKept = 12;
+
+        public static bool Gold(Pawn p) { return p != null && StampsOn(p) >= GoldAt && Is(p); }
+
+        // A gold-card regular has sat down. If a season has passed since they last did so, one of their
+        // party is the friend they have brought: given back here, already marked as a magnate, or null.
+        public static Pawn GoldGuest(Pawn regular)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !Gold(regular)) return null;
+            if (w.goldIds == null) w.goldIds = new List<int>();
+            if (w.goldTicks == null) w.goldTicks = new List<int>();
+            if (w.magnateIds == null) w.magnateIds = new List<int>();
+            while (w.goldTicks.Count < w.goldIds.Count) w.goldTicks.Add(0);
+            int now = Find.TickManager.TicksGame;
+            int at = w.goldIds.IndexOf(regular.thingIDNumber);
+            if (at >= 0 && now - w.goldTicks[at] < GoldGuestEvery) return null;
+            Lord lord = regular.GetLord();
+            if (lord == null) return null;
+            Pawn friend = null;
+            for (int k = 0; k < lord.ownedPawns.Count; k++)
+            {
+                Pawn f = lord.ownedPawns[k];
+                if (f == null || f == regular || !f.Spawned || f.Downed || !f.RaceProps.Humanlike || !BarMap.IsGuest(f)) continue;
+                if (Is(f) || Critic.Is(f) || Diners.Purse(f) == Diners.Magnate || f.jobs == null || f.jobs.curDriver is JobDriver_DineAtBar) continue;
+                friend = f;
+                break;
+            }
+            if (friend == null) return null;
+            if (at < 0) { w.goldIds.Add(regular.thingIDNumber); w.goldTicks.Add(now); }
+            else w.goldTicks[at] = now;
+            w.magnateIds.Add(friend.thingIDNumber);
+            while (w.magnateIds.Count > MagnatesKept) w.magnateIds.RemoveAt(0);
+            return friend;
         }
 
         // How many stamps are on a regular's card now, without stamping it.

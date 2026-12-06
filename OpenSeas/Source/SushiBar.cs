@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE GOLD CARD (Regulars.Gold, GoldGuest; GoldInQueue, GoldSeated; in Finished with the cards).
+// A regular whose loyalty card has thirty stamps (three cards filled) holds a gold card, and a
+// message says so on the thirtieth plate. In a queue they have the next seat before anybody, the
+// host's greeting included. Once a season (fifteen days), when they sit down, one of the party they
+// came with turns out to be a friend of means: that person counts as a magnate at every bar from
+// then on (the last twelve such friends are remembered) and is put at the head of the queue. The
+// ledger's table shows "gold" in the stamps column. It needs the loyalty card ticked on the menu,
+// since that is what stamps cards.
+//
 // CARDS ON THE LEDGER (Regulars.Cards; Dialog_BarLedger.CardsTable; in Finished with the limit).
 // The ledger now has a table of the bar's regulars: one row each, with their usual, the stamps on
 // their card, their tab (or "pays first" for one whose debt was written off), whether a bottle is
@@ -1854,15 +1863,21 @@ namespace OpenSeas
                 // whoever has queued longest has the seat
                 if (queue.Count > 0)
                 {
-                    int at = 0;
-                    try { at = Greet(); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
+                    int at = GoldInQueue();
+                    if (at < 0)
+                    {
+                        at = 0;
+                        try { at = Greet(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
+                    }
                     Pawn first = queue[at];
                     queue.RemoveAt(at); queued.RemoveAt(at);
                     if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some))
                     {
                         if (earlyIds.Remove(first.thingIDNumber)) earlySeated++;
                         Seat(first, i);
+                        try { GoldSeated(first, now); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223490); }
                         continue;
                     }
                 }
@@ -1871,6 +1886,8 @@ namespace OpenSeas
                 Pawn guest = BarMap.Of(Map).PickGuest(this, SeatCell(i));
                 if (guest == null) break;
                 Seat(guest, i);
+                try { GoldSeated(guest, now); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223491); }
                 if (missed)
                 {
                     MoteMaker.ThrowText(guest.DrawPos, Map, "Missed the place", new Color(1f, 0.9f, 0.6f), 3.5f);
@@ -1892,6 +1909,26 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        // The gold card. Where in the queue a gold-card regular is waiting (the first of them), or -1.
+        int GoldInQueue()
+        {
+            for (int i = 0; i < queue.Count; i++)
+                if (queue[i] != null && Regulars.Gold(queue[i])) return i;
+            return -1;
+        }
+
+        // A diner has just been seated. If they hold a gold card and a season has passed, one of their
+        // party is the friend of means they have brought, who goes to the head of the queue.
+        void GoldSeated(Pawn diner, int now)
+        {
+            if (BanquetOn || !Regulars.Gold(diner)) return;
+            Pawn friend = Regulars.GoldGuest(diner);
+            if (friend == null) return;
+            if (!queue.Contains(friend)) { queue.Insert(0, friend); queued.Insert(0, now); }
+            MoteMaker.ThrowText(friend.DrawPos, Map, "Brought by " + diner.LabelShort, new Color(1f, 0.88f, 0.4f), 3.5f);
+            Messages.Message(diner.LabelShort + ", who holds a gold card at " + Label + ", has brought " + friend.LabelShort + " along: a friend of means, who will dine as a magnate does and has the next seat.", new LookTargets(friend), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // Greeting at the door. Which of the queue has the next seat: the first, unless the host knows a regular
@@ -3585,6 +3622,8 @@ namespace OpenSeas
                         if (Rand.Chance(0.5f)) Regulars.Befriend(this, diner);
                     }
                     else if (stamps % Regulars.CardFull == Regulars.CardFull - 1) why += ", one stamp short of a plate on the house";
+                    if (stamps == Regulars.GoldAt)
+                        Messages.Message(diner.LabelShort + " has filled a third card at " + Label + " and now holds a gold card: the next seat ahead of any queue, and once a season a friend of means brought along.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyalty card: " + e, 81223421); }
             }
@@ -5368,6 +5407,8 @@ namespace OpenSeas
         public static int Purse(Pawn p)
         {
             if (p == null) return Ordinary;
+            BarWorld goldWorld = BarWorld.Get;
+            if (goldWorld != null && goldWorld.magnateIds != null && goldWorld.magnateIds.Contains(p.thingIDNumber)) return Magnate;
             int h = Hash(p, 2);
             int purse = h < 220 ? Pauper : h < 780 ? Ordinary : h < 980 ? Wealthy : Magnate;
             if (purse < Wealthy && p.trader != null && p.trader.traderKind != null) purse = Wealthy;
