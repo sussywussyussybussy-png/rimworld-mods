@@ -111,6 +111,8 @@ def pluck(buf, start, f, secs, gain=1.0, seed=0):
     rnd = random.Random(seed); n0 = int(start * RATE); period = max(2, int(RATE / f))
     line = [rnd.uniform(-1, 1) for k in range(period)]
     for k in range(1, period): line[k] = 0.6 * line[k] + 0.4 * line[k - 1]
+    mean = sum(line) / period
+    line = [v - mean for v in line]                 # no standing offset: it would outlast the note
     m = min(len(buf) - n0, int(secs * RATE)); j = 0; prev = 0.0
     for i in range(m):
         s = line[j]
