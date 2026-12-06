@@ -268,6 +268,13 @@ namespace OpenSeas
             m.RecalculateBounds();
         }
 
+        // Its skin, for its carcass (Carcass.cs).
+        public static Texture2D CarcassTex()
+        {
+            Ensure();
+            return bodyMat == null ? null : bodyMat.mainTexture as Texture2D;
+        }
+
         static void Ensure()
         {
             if (bodyMat != null) return;

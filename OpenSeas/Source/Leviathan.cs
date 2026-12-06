@@ -786,6 +786,11 @@ namespace OpenSeas
                     Steer(heading + 0.3f * Mathf.Deg2Rad, 0.4f);
                     surfaceTarget = modeTick < 200 ? 1.3f : -1.2f;
                     if (modeTick == 200) { Play("OS_Leviathan_Wail"); Shake(4f); }
+                    if (modeTick == 300)
+                    {
+                        try { LayCarcass(); }
+                        catch (Exception e) { Carcass.Close(); Log.Error("[Open Seas] the Devil Whale's carcass: " + e); }
+                    }
                     if (modeTick % 15 == 0) Splashes(BodyLength, 3, 3.5f);
                     if (modeTick >= 720) { End(); return; }
                     break;
@@ -1473,19 +1478,34 @@ namespace OpenSeas
             Shake(8f);
             if (headPawn != null && headPawn.mindState != null && headPawn.MentalState != null) headPawn.MentalState.RecoverFromState();
             foreach (Pawn p in segs) if (p != null && p.MentalState != null) p.MentalState.RecoverFromState();
-            ThingDef heartDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HeartOfTheSea");
             IntVec3 at = HeadCell();
+            Find.LetterStack.ReceiveLetter("The Devil Whale is dead",
+                (Under ? DeepDeathText() :
+                "The Scarred Devil Whale rears up one last time, roars, and sinks into the deep it came from. It will not return.\n\n" +
+                "Something glows in the water where it fell: the heart of the sea.")
+                + "\n\nIts carcass will come to rest where it fell, with the heart still in it. The carcass will not rot and the sea will not carry it off. Select it and carve it, or break it open, when you are ready.",
+                LetterDefOf.PositiveEvent, new LookTargets(at, map));
+        }
+
+        // Its carcass comes to rest where it sank, with the heart of the sea in it (Carcass.cs).
+        void LayCarcass()
+        {
+            Vector3 headP, tailP, tanP;
+            Spine(0f, out headP, out tanP); Spine(BodyLength, out tailP, out tanP);
+            IntVec3 lieAt; float lieHeading;
+            Carcass.Lie(headP, tailP, out lieAt, out lieHeading);
+            LeviathanCarcass body = Carcass.Open(map, lieAt, "Whale", lieHeading, scarredRun);
+            IntVec3 at = body != null ? body.Position : HeadCell();
             Thing heart = null;
+            ThingDef heartDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HeartOfTheSea");
             if (heartDef != null)
             {
                 Thing h = ThingMaker.MakeThing(heartDef);
-                GenPlace.TryPlaceThing(h, at, map, ThingPlaceMode.Near, out heart);
+                Carcass.Place(h, at, map, out heart);
             }
-            Find.LetterStack.ReceiveLetter("The Devil Whale is dead",
-                Under ? DeepDeathText() :
-                "The Scarred Devil Whale rears up one last time, roars, and sinks into the deep it came from. It will not return.\n\n" +
-                "Something glows in the water where it fell: the heart of the sea.",
-                LetterDefOf.PositiveEvent, heart != null ? new LookTargets(heart) : new LookTargets(at, map));
+            Carcass.Close();
+            Messages.Message(body != null ? "The Devil Whale's carcass has come to rest. The heart of the sea is still in it." : "The heart of the sea has come up where the Devil Whale sank.",
+                heart != null ? new LookTargets(heart) : new LookTargets(at, map), MessageTypeDefOf.PositiveEvent, false);
         }
 
         void LungeHits()

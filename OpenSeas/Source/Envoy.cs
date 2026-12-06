@@ -1317,7 +1317,14 @@ namespace OpenSeas
             if (!at.IsValid) at = Bands.SeaCenterCell(map);
             IntVec3 open;
             if (CellFinder.TryFindRandomCellNear(at, map, 14, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map); }, out open, -1)) at = open;
+            // its carcass, where it lies: what it had on it stays in it until the carcass is carved or broken open
+            Vector3 headP, tailP, tanP;
+            Spine(0f, out headP, out tanP); Spine(BodyLength, out tailP, out tanP);
+            IntVec3 lieAt; float lieHeading;
+            Carcass.Lie(headP, tailP, out lieAt, out lieHeading);
             End();
+            LeviathanCarcass body = Carcass.Open(map, lieAt, "Envoy", lieHeading, false);
+            if (body != null) at = body.Position;
             var dropped = new List<Thing>();
             string list = "";
             GodWorld gw = GodWorld.Get;
@@ -1327,8 +1334,9 @@ namespace OpenSeas
             Drop("OS_HerringSilver", Rand.RangeInclusive(180, 240), at, dropped, ref list);
             Find.LetterStack.ReceiveLetter("The King of Herrings is dead",
                 "The messenger is dead, and its silver is going dull already. Nobody will carry word for this colony again.\n\nWhat it had on it:" + list
-                + "\n\nOne of those things it was bringing to you, or to somebody. It is a nautilus shell, bored through at the tip like a horn, and it ticks.",
+                + "\n\nOne of those things it was bringing to you, or to somebody. It is a nautilus shell, bored through at the tip like a horn, and it ticks." + Carcass.Note,
                 LetterDefOf.NeutralEvent, dropped.Count > 0 ? new LookTargets(dropped) : LookTargets.Invalid);
+            Carcass.Close();
         }
 
         void Drop(string defName, int count, IntVec3 at, List<Thing> dropped, ref string list)
@@ -1342,10 +1350,10 @@ namespace OpenSeas
                 t.stackCount = Mathf.Min(left, d.stackLimit);
                 left -= t.stackCount;
                 Thing placed;
-                if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed) && placed != null)
+                if (Carcass.Place(t, at, map, out placed) && placed != null)
                 {
-                    placed.SetForbidden(false, false);
-                    dropped.Add(placed);
+                    if (!(placed is LeviathanCarcass)) placed.SetForbidden(false, false);
+                    if (!dropped.Contains(placed)) dropped.Add(placed);
                 }
             }
             list += "\n  - " + (count > 1 ? count + "x " : "") + d.label;

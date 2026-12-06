@@ -84,7 +84,7 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter(final ? "What the Feeder left" : "What the Feeder lost",
                 (final ? "Where the Feeder went down, things are coming up out of the dark water:"
                        : "The arm that tore away from the Feeder's hammer has come up where it sank, and it did not come up alone:")
-                + list + "\n\nThe sea will not carry these off. Fetch them when you dare.",
+                + list + (Carcass.IsOpen ? "\n\nThey are still in its carcass, and will stay there until it is carved or broken open." : "\n\nThe sea will not carry these off. Fetch them when you dare."),
                 LetterDefOf.PositiveEvent, new LookTargets(dropped));
         }
 
@@ -96,10 +96,10 @@ namespace OpenSeas
                 if (d == null) continue;
                 Thing t = ThingMaker.MakeThing(d);
                 Thing placed;
-                if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed) && placed != null)
+                if (Carcass.Place(t, at, map, out placed) && placed != null)
                 {
-                    placed.SetForbidden(false, false);
-                    dropped.Add(placed);
+                    if (!(placed is LeviathanCarcass)) placed.SetForbidden(false, false);
+                    if (!dropped.Contains(placed)) dropped.Add(placed);
                     names.Add(d.label);
                 }
             }

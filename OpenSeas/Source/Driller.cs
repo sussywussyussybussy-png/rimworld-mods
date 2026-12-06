@@ -830,15 +830,23 @@ namespace OpenSeas
             IntVec3 at = new IntVec3(Mathf.Clamp(Mathf.FloorToInt(p.x), 2, map.Size.x - 3), 0, Mathf.Clamp(Mathf.FloorToInt(p.z), 2, map.Size.z - 3));
             IntVec3 open;
             if (CellFinder.TryFindRandomCellNear(at, map, 12, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map); }, out open, -1)) at = open;
+            // its carcass, where it lies: what can be carried away stays in it until it is carved or broken open
+            Vector3 headP, tailP, tanP;
+            Spine(0f, out headP, out tanP); Spine(DrillerArt.Total, out tailP, out tanP);
+            IntVec3 lieAt; float lieHeading;
+            Carcass.Lie(headP, tailP, out lieAt, out lieHeading);
             End(false);
+            LeviathanCarcass body = Carcass.Open(map, lieAt, "Driller", lieHeading, false);
+            if (body != null) at = body.Position;
             var dropped = new List<Thing>();
             string list = "";
             Drop("OS_DrillerSaw", 1, at, dropped, ref list);
             Drop("OS_DrillerTooth", Rand.RangeInclusive(14, 20), at, dropped, ref list);
             Find.LetterStack.ReceiveLetter("The Driller is dead",
                 "The saw has stopped. The Driller lies across the sea floor it spent its life going through, and it will not go through it again: this place is yours now.\n\nWhat can be carried away:"
-                + list + "\n\nThe saw is as long as two people and still has every tooth. With enough of the Beachcomber's chitin to make a grip and a guard, and some components to drive it, a smith could make something of it.",
+                + list + "\n\nThe saw is as long as two people and still has every tooth. With enough of the Beachcomber's chitin to make a grip and a guard, and some components to drive it, a smith could make something of it." + Carcass.Note,
                 LetterDefOf.PositiveEvent, dropped.Count > 0 ? new LookTargets(dropped) : new LookTargets(at, map));
+            Carcass.Close();
         }
 
         void Drop(string defName, int count, IntVec3 at, List<Thing> dropped, ref string list)
@@ -852,10 +860,10 @@ namespace OpenSeas
                 t.stackCount = Mathf.Min(left, d.stackLimit);
                 left -= t.stackCount;
                 Thing placed;
-                if (GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed) && placed != null)
+                if (Carcass.Place(t, at, map, out placed) && placed != null)
                 {
-                    placed.SetForbidden(false, false);
-                    dropped.Add(placed);
+                    if (!(placed is LeviathanCarcass)) placed.SetForbidden(false, false);
+                    if (!dropped.Contains(placed)) dropped.Add(placed);
                 }
             }
             list += "\n  - " + (count > 1 ? count + "x " : "") + d.label;

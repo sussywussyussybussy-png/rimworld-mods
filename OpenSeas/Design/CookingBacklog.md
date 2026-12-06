@@ -4,8 +4,16 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 2 (leviathan carcasses that break into loot and sashimi).** Start with `OS_CrabMolt` in
-`Defs/CrabLoot.xml` and each creature's `Slain()` (list in the brief). Nothing of Part 2 exists yet.
+**Next: finish Part 2 (round 2b), then Part 3.** Part 2 round 2a is done (see below). Still to do for Part 2:
+- **Beachcomber** (`CrabFight.cs DropRemains`, `CrabLoot.cs GiveFinal/Drop`): add a `Crab` spec to `Carcass.specs`,
+  an `OS_Carcass_Crab` def and `OS_Sashimi_Crab` (art `Textures/OpenSeas/Sashimi/Crab.png` exists), a
+  `CarcassTex` accessor in `CrabDrawer.cs` (its rig is many parts: pick the shell or body texture, or add a
+  kind-specific draw in `Carcass.Draw`), and route `CrabLoot.Drop` through `Carcass.Place`. The hoard things
+  stuck to its shell are real things: leave those scattered as now.
+- **God** (`God.cs Die`): same, `God` spec, `OS_Carcass_God`, `OS_Sashimi_God` (art exists), draw from `GodDraw.cs`.
+- **Mother Carey** already leaves `CareyRemains` (`CareyLoot.cs`): add `OS_Sashimi_Gull` (art exists) to
+  `CareyRemains.Spill`, and decide whether to drop the fifteen-day expiry (the brief says carcasses do not rot).
+- Then add the new defs for those to `Source/staged/files/Defs/Carcass.xml`.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -37,8 +45,25 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
     the roar is heard; stop attacking for 10000 ticks and it leaves; save and load mid-fight (schools, time stop,
     phase survive); balance of damage numbers and the 9000 health; an old save with it mid-fight.
 
+- **Part 2 round 2a, carcasses for the Devil Whale, Feeder, Driller and King of Herrings.**
+  - New `Source/Carcass.cs`: `LeviathanCarcass` (a building holding a list of loot defs and counts),
+    `Carcass.Open/Place/Close` (loot is written into the open carcass instead of dropped), `Carcass.Lie`,
+    carving (Carve gizmo and right-click, the game's UseItem job with `useDuration`), spill on carve, deconstruct
+    or destruction, and `CarcassMap` which draws each carcass as a strip in the creature's own body texture.
+  - `CarcassTex` accessors added to `LeviathanDrawer`, `FeederDrawer`, `DrillerDraw`, `EnvoyDraw`.
+  - Death code rewired in `Leviathan.cs` (carcass laid at tick 300 of dying, heart inside), `Feeder.cs`,
+    `FeederLoot.cs`, `Driller.cs`, `Envoy.cs`. Letters point at the carcass. `Tsunami.cs` leaves carcasses alone.
+  - Defs in `Source/staged/files/Defs/Carcass.xml` (needs the new DLL): four carcasses, four sashimi.
+  - Art: `Textures/OpenSeas/Sashimi/*.png`, `Textures/OpenSeas/Carcass/Carve.png`, made in the cloud by
+    `Source/AudioGen/cloud/SashimiArt.py` (Pillow; PowerShell is not available there).
+  - To check locally: run `Source/staged/install.ps1` after building; kill each of the four (dev tools) and see
+    the carcass appear where it died, in its skin, the right way round (head end, Feeder hammer, Driller saw);
+    the letter jumps to it; Carve gizmo sends a colonist and after the long job the loot and sashimi appear;
+    deconstruct and destroying it give the same; a tsunami and item drift leave it alone; save and load with a
+    carcass on the map; sashimi can be eaten, cooked as meat, and rots.
+
 ## To do, in order
-1. Part 2: leviathan carcasses that break into loot and sashimi.
+1. Part 2 round 2b (above).
 2. Part 3: cooking and sushi-bar update.
 3. Part 5: visual overhaul of the Driller and the King of Herrings.
 4. Part 6: backlog rounds, for ever.

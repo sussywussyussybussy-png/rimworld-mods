@@ -2880,6 +2880,13 @@ namespace OpenSeas
         {
             IntVec3 at = HeadCell();
             Thing first = null;
+            // its carcass, where it lies: everything below stays in it until it is carved or broken open
+            Vector3 headP, tailP, tanP;
+            Spine(0f, out headP, out tanP); Spine(FeederArt.BrightEnd, out tailP, out tanP);
+            IntVec3 lieAt; float lieHeading;
+            Carcass.Lie(headP, tailP, out lieAt, out lieHeading);
+            LeviathanCarcass body = Carcass.Open(map, lieAt, "Feeder", lieHeading, scarredRun);
+            if (body != null) at = body.Position;
             ThingDef tooth = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FeederTooth");
             if (tooth != null) first = Drop(tooth, 5, at);
             ThingDef race = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Feeder");
@@ -2888,13 +2895,14 @@ namespace OpenSeas
             ThingDef hide = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Leather_Feeder");
             if (hide != null) for (int i = 0; i < 4; i++) Drop(hide, 75, at);
             Find.LetterStack.ReceiveLetter("The Feeder is dead",
-                Under ? "The Feeder lifts its hammer off the sea floor one last time, groans, and lies still. The silt it raised closes over it, and takes a long while to settle.\n\n" +
+                (Under ? "The Feeder lifts its hammer off the sea floor one last time, groans, and lies still. The silt it raised closes over it, and takes a long while to settle.\n\n" +
                         "Its teeth, each as big as a man's chest, lie where it fell, with great slabs of its flesh and its plated hide."
                       : "The Feeder heaves its hammer out of the sea one last time, groans, and sinks. The water over it stays dark for a long while.\n\n" +
-                "Its teeth, each as big as a man's chest, wash up where it went down, with great slabs of its flesh and its plated hide.",
+                "Its teeth, each as big as a man's chest, wash up where it went down, with great slabs of its flesh and its plated hide.") + Carcass.Note,
                 LetterDefOf.PositiveEvent, first != null ? new LookTargets(first) : new LookTargets(at, map));
             try { FeederLoot.Give(map, at, true); }
             catch (Exception e) { Log.Error("[Open Seas] feeder loot: " + e); }
+            Carcass.Close();
         }
 
         Thing Drop(ThingDef def, int count, IntVec3 at)
@@ -2902,7 +2910,7 @@ namespace OpenSeas
             Thing t = ThingMaker.MakeThing(def);
             t.stackCount = Mathf.Max(1, Mathf.Min(count, def.stackLimit));
             Thing placed = null;
-            GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out placed);
+            Carcass.Place(t, at, map, out placed);
             return placed;
         }
 

@@ -146,6 +146,15 @@ namespace OpenSeas
             finally { artDone = true; }
         }
 
+        // Its surfaced skin, or its hammer, for its carcass (Carcass.cs).
+        public static Texture2D CarcassTex(bool scarred, bool hammer)
+        {
+            Ensure();
+            if (!Bright(true)) return null;
+            Material m = hammer ? (scarred && hammerMatS != null ? hammerMatS : hammerMat) : (scarred && bodyMatS != null ? bodyMatS : bodyMat);
+            return m == null ? null : m.mainTexture as Texture2D;
+        }
+
         // The surfaced materials, once the art is painted (waits for it only if something must be shown now).
         static bool Bright(bool needNow)
         {

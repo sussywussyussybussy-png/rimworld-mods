@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a leviathan leaves when it dies (Source/Carcass.cs): its carcass, a huge building that holds what it used
+       to drop, and gives it up, with a great stack of its sashimi, when it is carved or broken open.
+       The carcass is drawn by OpenSeas.Carcass in the creature's own skin; the graphic here is blank.
+       These defs need the new OpenSeas.dll (thingClass and compClass below). -->
+  <ThingDef Name="OS_CarcassBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>OpenSeas.LeviathanCarcass</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Leviathan/Blank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <blockWind>false</blockWind>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>true</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+      <isInert>true</isInert>
+    </building>
+  </ThingDef>
+
+  <ThingDef Name="OS_SashimiBase" ParentName="OrganicProductBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>MeatRaw</li>
+    </thingCategories>
+    <ingestible>
+      <preferability>RawTasty</preferability>
+      <foodType>Meat</foodType>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>RawMeat_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>3</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the Devil Whale -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_Whale</defName>
+    <label>devil whale carcass</label>
+    <description>The Scarred Devil Whale, where it came to rest: a wall of scarred hide the length of a ship, its jaw fallen open. The heart of the sea is still somewhere inside it.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything the creature carried, and a great deal of its flesh.</description>
+    <statBases>
+      <MaxHitPoints>6000</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve the devil whale carcass</useLabel>
+        <useDuration>9000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Whale</defName>
+    <label>devil whale sashimi</label>
+    <description>Flesh of the Devil Whale, cut across the grain: dark red, marbled like old stone, and so rich that a few slices are a meal. Nothing that swims tastes like it, because nothing else that swims has lived so long.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Whale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+
+  <!-- ============================================================ the Feeder -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_Feeder</defName>
+    <label>feeder carcass</label>
+    <description>The Feeder, where it went down: the great hammer of its head and the neck behind it, plated and still. Its teeth and everything it swallowed are still in it.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything the creature carried, and a great deal of its flesh.</description>
+    <statBases>
+      <MaxHitPoints>8000</MaxHitPoints>
+      <WorkToBuild>11000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve the feeder carcass</useLabel>
+        <useDuration>11000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Feeder</defName>
+    <label>feeder sashimi</label>
+    <description>Flesh from under the Feeder's plates: purple-red, dense and sweet, with a seam of pale fat through every slice. It was fed on everything in the sea, and it tastes of all of it.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Feeder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>38</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+
+  <!-- ============================================================ the Driller -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_Driller</defName>
+    <label>driller carcass</label>
+    <description>The Driller, lying across the sea floor it spent its life going through. Its saw has stopped. The saw and its teeth can be cut out of it.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything the creature carried, and a great deal of its flesh.</description>
+    <statBases>
+      <MaxHitPoints>4000</MaxHitPoints>
+      <WorkToBuild>7000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve the driller carcass</useLabel>
+        <useDuration>7000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Driller</defName>
+    <label>driller sashimi</label>
+    <description>Flesh of the Driller: pale, firm and faintly green at the edge, with a clean mineral taste, like an oyster the size of a house.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Driller</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+
+  <!-- ============================================================ the King of Herrings -->
+  <ThingDef ParentName="OS_CarcassBase">
+    <defName>OS_Carcass_Envoy</defName>
+    <label>king of herrings carcass</label>
+    <description>The King of Herrings, laid out along the water it came through: a ribbon of silver gone dull, its crest fallen. What it was carrying is still on it.\n\nIt will not rot and the sea will not move it. Carved, taken apart or broken open, it gives up everything the creature carried, and a great deal of its flesh.</description>
+    <statBases>
+      <MaxHitPoints>3500</MaxHitPoints>
+      <WorkToBuild>7000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-12</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Carve the king of herrings carcass</useLabel>
+        <useDuration>7000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CarveCarcass</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_Sashimi_Envoy</defName>
+    <label>king of herrings sashimi</label>
+    <description>Flesh of the King of Herrings: almost clear, edged with red, and so delicate it melts before it can be chewed. Some will not eat a messenger. Those who do say it tastes of a place they have never been.\n\nIt can be eaten as it is, and there is no better raw fish. A cook can do more with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Sashimi/Envoy</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+    </statBases>
+  </ThingDef>
+</Defs>

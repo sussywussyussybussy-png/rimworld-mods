@@ -141,6 +141,14 @@ namespace OpenSeas
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.LookRotation(forward), new Vector3(across, 1f, along)), m, 0);
         }
 
+        // Its skin, or its saw, for its carcass (Carcass.cs).
+        public static Texture2D CarcassTex(bool saw)
+        {
+            Ensure();
+            Material m = saw ? sawMat : bodyMat;
+            return m == null ? null : m.mainTexture as Texture2D;
+        }
+
         static void Ensure()
         {
             if (bodyMat != null) return;

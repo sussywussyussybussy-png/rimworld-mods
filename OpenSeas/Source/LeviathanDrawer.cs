@@ -584,6 +584,14 @@ namespace OpenSeas
         }
 
         // ------------------------------------------------------------------ textures
+        // Its skin, for its carcass (Carcass.cs).
+        public static Texture2D CarcassTex(bool scarred)
+        {
+            Ensure();
+            Material m = scarred && bodyMatS != null ? bodyMatS : bodyMat;
+            return m == null ? null : m.mainTexture as Texture2D;
+        }
+
         static void Ensure()
         {
             if (bodyMat != null) return;

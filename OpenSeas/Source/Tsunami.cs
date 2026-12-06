@@ -315,6 +315,7 @@ namespace OpenSeas
             if (t.def.category == ThingCategory.Building && t.def.useHitPoints)
             {
                 if (t.def.building != null && t.def.building.isNaturalRock) return;
+                if (t is LeviathanCarcass || t is CareyRemains) return;        // a dead leviathan is not moved or broken by the sea
                 float dmg = Rand.Range(60f, 160f) * BuildingDamage * e * s.height * (t.def.Fillage == FillCategory.Full ? 0.45f : 1f);
                 if (dmg >= 1f) t.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Mathf.Round(dmg), 0f, -1f, null));
             }
