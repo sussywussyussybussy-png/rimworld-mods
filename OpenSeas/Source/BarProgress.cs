@@ -12,6 +12,12 @@
 // common fish) is in fashion until the next. A dish remembers the fish most of it was made of (CompDish.fish), and a
 // diner served one made of the day's fish tips double and thinks half a star better of the bar.
 //
+// REGULARS (Regulars, at the foot of this file). A diner who leaves five stars may say they will be back. The colony
+// keeps up to six such: the world is told never to forget them, and when people of their faction next visit while a
+// bar is open, the regular walks in with them (the same person, the same taste and purse). A regular is greeted by
+// name: half a star, and they tip half as much again; and when one has eaten well a party of diners follows sooner.
+// One who is served badly (two stars or fewer) or left unserved stops coming.
+//
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
 // C# 5.
 using System;
@@ -19,8 +25,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace OpenSeas
 {
@@ -29,6 +37,8 @@ namespace OpenSeas
         public int plates;
         public ThingDef fishOfDay;
         public int fishDay = -1;
+        public List<Pawn> regulars = new List<Pawn>();
+        public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
 
         public BarWorld(Game game) { }
 
@@ -67,6 +77,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref plates, "plates");
             Scribe_Defs.Look(ref fishOfDay, "fishOfDay");
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
+            Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
+            Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (regulars == null) regulars = new List<Pawn>();
+                if (regularSeen == null) regularSeen = new List<int>();
+                Regulars.Tidy(this);
+            }
         }
     }
 
@@ -224,6 +242,120 @@ namespace OpenSeas
             s.filter.SetDisallowAll(null, null);
             for (int i = 0; i < fish.Count; i++)
                 if (!FishTiers.IsSashimi(fish[i])) s.filter.SetAllow(fish[i], true);
+        }
+    }
+
+    public static class Regulars
+    {
+        public const int Most = 6;
+        const int Away = 120000;            // a regular does not come again for two days
+
+        // The lists kept in step, and the dead and the estranged struck off.
+        public static void Tidy(BarWorld w)
+        {
+            if (w == null) return;
+            while (w.regularSeen.Count < w.regulars.Count) w.regularSeen.Add(0);
+            while (w.regularSeen.Count > w.regulars.Count) w.regularSeen.RemoveAt(w.regularSeen.Count - 1);
+            for (int i = w.regulars.Count - 1; i >= 0; i--)
+            {
+                Pawn p = w.regulars[i];
+                if (p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer))
+                {
+                    w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i);
+                }
+            }
+        }
+
+        public static bool Is(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.regulars.Contains(p);
+        }
+
+        public static string Names()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars.Count == 0) return null;
+            string s = "";
+            for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null) s += (s.Length > 0 ? ", " : "") + w.regulars[i].LabelShort;
+            return s.Length == 0 ? null : s;
+        }
+
+        // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).
+        static void Keep(Pawn p, bool keep)
+        {
+            try
+            {
+                WorldPawns wp = Find.WorldPawns;
+                if (wp == null) return;
+                HashSet<Pawn> kept = null;
+                PropertyInfo prop = AccessTools.Property(typeof(WorldPawns), "ForcefullyKeptPawns");
+                if (prop != null) kept = prop.GetValue(wp, null) as HashSet<Pawn>;
+                if (kept == null)
+                {
+                    FieldInfo f = AccessTools.Field(typeof(WorldPawns), "pawnsForcefullyKeptAsWorldPawns");
+                    if (f != null) kept = f.GetValue(wp) as HashSet<Pawn>;
+                }
+                if (kept == null) return;
+                if (keep) kept.Add(p); else kept.Remove(p);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping a regular: " + e, 81223381); }
+        }
+
+        // After a review. Five stars may make a regular; a bad meal loses one.
+        public static void Reviewed(Building_SushiBar bar, Pawn diner, float stars)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || diner == null) return;
+            Tidy(w);
+            int at = w.regulars.IndexOf(diner);
+            if (at >= 0)
+            {
+                w.regularSeen[at] = Find.TickManager.TicksGame;
+                if (stars <= 2f)
+                {
+                    w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at);
+                    Keep(diner, false);
+                    Messages.Message(diner.LabelShort + " was a regular at the bar. After today they will not be back.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
+                }
+                else if (stars >= 4f) bar.nextDiners = Math.Min(bar.nextDiners, Find.TickManager.TicksGame + 30000);      // they tell their friends
+                return;
+            }
+            if (stars < 5f || w.regulars.Count >= Most || !Rand.Chance(0.5f)) return;
+            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame);
+            Keep(diner, true);
+            Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ").", new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // Every so often while a bar is open and has stock: if people of a regular's faction are visiting and the
+        // regular is out in the world, they walk in with them.
+        public static void Arrive(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars.Count == 0 || bar == null || !bar.Spawned) return;
+            Tidy(w);
+            int now = Find.TickManager.TicksGame;
+            Map map = bar.Map;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || r.Spawned || now - w.regularSeen[i] < Away) continue;
+                if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
+                Pawn friend = null;
+                IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+                for (int k = 0; k < all.Count; k++)
+                    if (BarMap.IsGuest(all[k]) && all[k].Faction == r.Faction) { friend = all[k]; break; }
+                if (friend == null) continue;
+                Lord lord = friend.GetLord();
+                if (lord == null) continue;
+                IntVec3 at;
+                if (!CellFinder.TryFindRandomCellNear(friend.Position, map, 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map); }, out at)) at = friend.Position;
+                GenSpawn.Spawn(r, at, map);
+                lord.AddPawn(r);
+                w.regularSeen[i] = now;
+                Messages.Message(r.LabelShort + ", a regular at the bar, has come along with them.", new LookTargets(r), MessageTypeDefOf.PositiveEvent, false);
+                return;                                 // one at a time
+            }
         }
     }
 }

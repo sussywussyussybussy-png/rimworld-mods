@@ -4,15 +4,13 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 4: regulars** (top of the backlog at the bottom). Rounds 1 to 3 (diner types, menu board,
-fish of the day) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it
-fully (code, defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas,
-re-rank, commit, push. For regulars: `Diners` (foot of `Source/SushiBar.cs`) gives each pawn a fixed taste and
-purse; `Building_SushiBar.Finished` knows the stars. Visitors are usually new pawns each visit, so a regular
-must be remembered by name and faction on `BarWorld` (`BarProgress.cs`) and brought back: either by making a
-later visitor "be" the regular (rename is intrusive) or by keeping the pawn as a world pawn
-(`Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever)`) and spawning them with a visiting party.
-Check how the game keeps and returns faction leaders before choosing.
+**Next: Part 6, round 5: the critic's visit** (top of the backlog at the bottom). Rounds 1 to 4 (diner types,
+menu board, fish of the day, regulars) are done. Part 6 goes on for ever: each round, take the top idea from
+the backlog, build it fully (code, defs, art, "to check locally" notes here), strike it from the list, add at
+least two new ideas, re-rank, commit, push. For the critic: `Regulars.Arrive` in `Source/BarProgress.cs` shows
+how a kept pawn is spawned into a visiting party; `Building_SushiBar.CallDiners` shows how a visitor group is
+called. The critic could be one visitor of a called party, marked on `BarWorld` (a pawn reference), whose
+`Review` counts fivefold; the plaque is a new building def with a beauty stat, dropped by the bar on five stars.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -196,13 +194,26 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     comes each morning once a bar exists; a dish of the day's fish gets the review line and a bigger tip;
     dishes cooked before this update still serve and stack with each other.
 
+- **Part 6 round 4, regulars** (`Source/BarProgress.cs`: `BarWorld.regulars`, static class `Regulars`; hooks in `SushiBar.cs`).
+  - A five-star diner has a 50% chance to become a regular (six at most). They are added to the world's
+    forcefully kept pawns (found by reflection: property `ForcefullyKeptPawns`, else field
+    `pawnsForcefullyKeptAsWorldPawns`).
+  - `Regulars.Arrive` (a 25% chance each bar tick while open with stock): a regular who is a world pawn, two
+    days since last seen, is spawned beside a visiting guest of their own faction and added to that guest's lord.
+  - A regular: +0.5 stars, tip x1.5; four stars or more brings the next diner party within half a day; two
+    stars or fewer, or a walkout, and they stop being a regular.
+  - Inspect string lists regulars and marks one at the bar.
+  - To check locally (this round leans on game internals more than most): a five-star diner sometimes gives the
+    "new regular" message; after they leave the map they still exist (dev: world pawns list); when their
+    faction next visits they walk in with the party, dine, and LEAVE with the party; no errors when the
+    party's lord ends; a regular whose faction turns hostile is dropped; save and load with regulars both on
+    the map and off it.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-3. **Regulars.** Tastes are fixed per person now, so a diner who gave five stars can be remembered by name,
-   come back with friends, and be greeted with their usual.
 4. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
    plaque (a beauty item) or sink the bar.
 5. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
@@ -222,3 +233,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     the player can plan a dive without opening every shelf.
 15. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
     spreads word of it (reputation bonus, once per name).
+16. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
+    stars; having it in stock when they come is worth a full star and a gift from their faction.
+17. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
+    (host Social check) turns the review into a bonus.

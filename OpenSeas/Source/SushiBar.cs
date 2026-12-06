@@ -226,6 +226,11 @@ namespace OpenSeas
             List<Thing> stock = Stock();
             if (stock.Count == 0) return;
             if (now >= nextDiners) CallDiners(now);
+            if (Rand.Chance(0.25f))
+            {
+                try { Regulars.Arrive(this); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular arriving: " + e, 81223383); }
+            }
             float chance = 0.3f + reputation / 180f;
             for (int i = 0; i < SeatCount; i++)
             {
@@ -399,6 +404,8 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            bool regular = Regulars.Is(diner);
+            if (regular) { stars += 0.5f; why += ", greeted by name"; }
             // what the menu asks
             float dear = purse == Diners.Magnate ? 0f : MarkupStars(markup, purse == Diners.Pauper);
             if (dear < 0f) why += ", and dear at the price";
@@ -412,12 +419,15 @@ namespace OpenSeas
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
+            if (regular) tip *= 1.5f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
             Pay(silver);
             served++;
             BarProgress.Served(this);
             Review(stars, diner.LabelShort + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".");
+            try { Regulars.Reviewed(this, diner, stars); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + silver + " silver", new Color(1f, 0.9f, 0.45f), 3.5f);
             if (request)
@@ -448,6 +458,8 @@ namespace OpenSeas
             walkouts++;
             if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.");
             else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.");
+            try { Regulars.Reviewed(this, diner, empty ? 2f : 1f); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular walking out: " + e, 81223384); }
             if (Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, empty ? "Nothing left" : "Left unserved", new Color(1f, 0.5f, 0.4f), 3.5f);
         }
 
@@ -507,7 +519,9 @@ namespace OpenSeas
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
-                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + Diners.Describe(seats[i]) + ")");
+                if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
+            string regs = Regulars.Names();
+            if (regs != null) sb.AppendLine("Regulars: " + regs);
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
         }
