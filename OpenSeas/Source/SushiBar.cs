@@ -114,8 +114,7 @@
 // is inspected every fifteen days or so, with a day's warning by letter. Nobody walks in: the inspector's findings
 // arrive as a letter. What is counted, within the stock ring: filth on the floor (the first three pieces are
 // forgiven) and stacks of food that have begun to go off. A clean bar gets a clean bill of health: three reputation,
-// and from then until the next inspection every review mentions nothing but one diner in five notices the
-// certificate, for half a star. Faults cost a fine in silver (40 a piece of filth, 60 a spoiling stack, 400 at
+// and from then until the next inspection one diner in five notices the certificate, for half a star. Faults cost a fine in silver (40 a piece of filth, 60 a spoiling stack, 400 at
 // most), taken from the colony's silver on this map; what cannot be paid costs reputation instead, and any failed
 // inspection costs three. The inspect pane counts the faults as they stand, and the days to the next visit.
 //
