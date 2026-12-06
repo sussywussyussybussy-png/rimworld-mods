@@ -56,6 +56,7 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
@@ -138,6 +139,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
             Scribe_References.Look(ref birthday, "birthday");
+            Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_References.Look(ref birthdayBar, "birthdayBar");
             Scribe_Values.Look(ref birthdayDay, "birthdayDay", -1);
             Scribe_Values.Look(ref birthdayCalled, "birthdayCalled");
@@ -150,6 +152,7 @@ namespace OpenSeas
                 if (regularTab == null) regularTab = new List<int>();
                 if (famed == null) famed = new List<string>();
                 if (namers == null) namers = new List<Pawn>();
+                if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);
             }
@@ -553,6 +556,31 @@ namespace OpenSeas
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // The kept bottle: a regular's own sake behind the bar. Whoever is no longer a regular loses theirs.
+        public static bool HasBottle(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return false;
+            if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
+            w.bottleKeepers.RemoveAll(delegate(Pawn k) { return k == null || !w.regulars.Contains(k); });
+            return w.bottleKeepers.Contains(p);
+        }
+
+        public static void KeepBottle(Pawn p, bool keep)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
+            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) w.bottleKeepers.Add(p); }
+            else w.bottleKeepers.Remove(p);
+        }
+
+        public static int Bottles()
+        {
+            BarWorld w = BarWorld.Get;
+            return w == null || w.bottleKeepers == null ? 0 : w.bottleKeepers.Count;
+        }
+
         // The day of the year (0 to 59) a regular keeps as their birthday at the bar. It is made from who they are,
         // so it needs no keeping and is the same every year.
         public static int BirthdayOf(Pawn p) { return p == null ? -1 : Math.Abs(p.thingIDNumber) % 60; }
@@ -626,7 +654,7 @@ namespace OpenSeas
             for (int i = 0; i < w.regulars.Count; i++)
             {
                 Pawn r = w.regulars[i];
-                if (r == null || r.Spawned || now - w.regularSeen[i] < Away) continue;
+                if (r == null || r.Spawned || now - w.regularSeen[i] < (HasBottle(r) ? Away * 2 / 3 : Away)) continue;     // a bottle waiting brings them back sooner
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
                 IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;

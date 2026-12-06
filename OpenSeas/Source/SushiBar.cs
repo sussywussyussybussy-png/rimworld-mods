@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE KEPT BOTTLE (Regulars.HasBottle, KeepBottle; BarWorld.bottleKeepers). A regular who drinks sake at the bar may
+// (one time in three, if there is a second bottle in the stock) buy a whole bottle and leave it behind the bar
+// with their name on it: the bottle is paid for there and then. After that their sake is poured from it: it takes
+// nothing from the stock, is still charged as a drink, and they never make a scene over their own bottle. They come
+// back a third sooner. Each pour has one chance in eight of being the last of the bottle.
+//
 // A REGULAR'S BIRTHDAY (Birthday in BarTick; BarWorld.birthday; Regulars.BirthdayOf, Bring, Befriend). Each regular
 // has a day of the year. On the morning of it, if they are out in the world and a bar is open with a host, a letter
 // says they have booked that bar for the evening and are bringing friends. At the party hour (17h, or earlier if
@@ -1494,8 +1500,23 @@ namespace OpenSeas
             float drink = 0f;
             bool drank = false;
             Thing pot = Tea();
-            bool tea = pot != null && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
-            if (tea)
+            bool ownBottle = false;
+            try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
+            bool tea = pot != null && !ownBottle && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
+            if (ownBottle)
+            {
+                ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
+                drank = true;
+                drink = (sakeDef == null ? 10f : sakeDef.BaseMarketValue) * 2f;
+                why += ", with sake from their own bottle behind the bar";
+                if (Rand.Chance(1f / 8f))
+                {
+                    Regulars.KeepBottle(diner, false);
+                    why += " (the last of it)";
+                }
+            }
+            else if (tea)
             {
                 drink = pot.MarketValue * 2f;
                 Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
@@ -1513,6 +1534,20 @@ namespace OpenSeas
                     if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                     why += ", with sake";
                     if (Rand.Chance(1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
+                    else if (regular && !feast && Rand.Chance(1f / 3f))
+                    {
+                        // a second bottle, bought whole and left behind the bar with their name on it
+                        Thing second = Sake();
+                        if (second != null)
+                        {
+                            drink += second.MarketValue * 2f;
+                            Thing kept = second.stackCount > 1 ? second.SplitOff(1) : second;
+                            if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
+                            Regulars.KeepBottle(diner, true);
+                            why += ", and bought a bottle to keep behind the bar";
+                            Messages.Message(diner.LabelShort + " has bought a bottle of sake to keep behind " + Label + " with their name on it. Their sake comes from it now, and they will be back sooner.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
                 }
             }
             // what the menu asks
@@ -1759,6 +1794,7 @@ namespace OpenSeas
                 BarWorld bw = BarWorld.Get;
                 if (bw != null && bw.birthday != null && bw.birthdayBar == this) sb.AppendLine("Birthday today: " + bw.birthday.LabelShort + (bw.birthday.Spawned ? " (here)" : " (expected from " + PartyHour + "h)"));
             }
+            if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
             int tabs = Regulars.TabTotal();
