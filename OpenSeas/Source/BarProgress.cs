@@ -725,7 +725,9 @@ namespace OpenSeas
                 else if (stars >= 4f) bar.nextDiners = Math.Min(bar.nextDiners, Find.TickManager.TicksGame + 30000);      // they tell their friends
                 return;
             }
-            if (stars < 5f || w.regulars.Count >= Most || !Rand.Chance(0.5f)) return;
+            // one who watched a regular met at the door wants to be one: less will do, and it is certain
+            bool keen = bar != null && bar.SawGreeting(diner);
+            if (stars < (keen ? 4.5f : 5f) || w.regulars.Count >= Most || (!keen && !Rand.Chance(0.5f))) return;
             w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// GREETING AT THE DOOR (Greet in the seating loop of BarTick; greeted, greetSaw; SawGreeting, read by
+// Regulars.Reviewed). When a seat comes free and there is a queue, a host who knows one of the regulars waiting in
+// it (Knows: three plates served to them) goes to meet them, and that regular has the seat ahead of whoever has
+// queued longest. Their review is half a star better for it ("met at the door by the host"). Everybody else in
+// the queue sees it, and wants the same: for the rest of that visit a plate of four and a half stars is enough to
+// make them a regular, and it does so for certain, where it otherwise takes five stars and a coin toss. Neither
+// list is saved: a greeting lasts a visit.
+//
 // THE HOST'S DAY OFF (shiftIds, shiftRuns, shiftDays; Worked, Evenings, in Finished). The bar remembers, for each
 // colonist who serves at it, how many days running they have served at least one plate. Five is as many as anyone
 // can smile through: from the sixth day on, every review of that host's service is half a star worse ("from a host
@@ -431,6 +439,8 @@ namespace OpenSeas
         public List<int> queued = new List<int>();          // when each joined
         public int queueDay = -1;
         public const int QueueMost = 4, QueueFor = 2500;
+        List<int> greeted = new List<int>();                // ids of regulars met at the door, until their plate (not saved)
+        List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
         int benchCups;                                      // cups poured at the bench since the last pot was used up
 
@@ -988,8 +998,11 @@ namespace OpenSeas
                 // whoever has queued longest has the seat
                 if (queue.Count > 0)
                 {
-                    Pawn first = queue[0];
-                    queue.RemoveAt(0); queued.RemoveAt(0);
+                    int at = 0;
+                    try { at = Greet(); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
+                    Pawn first = queue[at];
+                    queue.RemoveAt(at); queued.RemoveAt(at);
                     if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(first, i); continue; }
                 }
                 full = false;
@@ -1013,6 +1026,31 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        // Greeting at the door. Which of the queue has the next seat: the first, unless the host knows a regular
+        // further back, who is then met and brought in ahead, with the rest of the queue looking on.
+        int Greet()
+        {
+            if (queue.Count < 2 || !HostAvailable || BanquetOn) return 0;
+            int who = -1;
+            for (int i = 0; i < queue.Count; i++)
+                if (queue[i] != null && Knows(queue[i])) { who = i; break; }
+            if (who <= 0) return 0;         // nobody known, or they were first anyway
+            Pawn regular = queue[who];
+            if (!greeted.Contains(regular.thingIDNumber)) greeted.Add(regular.thingIDNumber);
+            for (int i = 0; i < queue.Count; i++)
+                if (i != who && queue[i] != null && !Regulars.Is(queue[i]) && !greetSaw.Contains(queue[i].thingIDNumber)) greetSaw.Add(queue[i].thingIDNumber);
+            while (greetSaw.Count > 40) greetSaw.RemoveAt(0);
+            while (greeted.Count > 20) greeted.RemoveAt(0);
+            MoteMaker.ThrowText(regular.DrawPos, Map, "Met at the door by " + host.LabelShort, new Color(1f, 0.9f, 0.6f), 3.5f);
+            return who;
+        }
+
+        // Did this diner watch a regular being met at the door? Then they want to be one.
+        public bool SawGreeting(Pawn p)
+        {
+            return p != null && greetSaw.Contains(p.thingIDNumber);
         }
 
         // The queue is kept honest: those who have left the map or the visit are dropped, those who have waited too
@@ -2149,6 +2187,7 @@ namespace OpenSeas
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
             if (TraitDegree(host, "Kind") != 0 && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with a kind word from the host"; }
             if (TraitDegree(host, "Abrasive") != 0 && Rand.Chance(0.5f)) { stars -= 0.5f; why += ", though the host was sharp with them"; }
+            if (diner != null && greeted.Remove(diner.thingIDNumber)) { stars += 0.5f; why += ", met at the door by the host"; }
             try
             {
                 if (Worked(host) > SmileDays) { stars -= 0.5f; why += ", from a host tired of smiling"; }
