@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 2 (leviathans), round 1.** Part 7 is the owner's order of 6 December and comes before
+**Next: Part 7, step 2 (leviathans), round 2: the top of the leviathan list just below.** Part 7 is the owner's order of 6 December and comes before
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -22,6 +22,17 @@ Part 6 resumes. Its steps, in this order:
    butchered (`CompFishGrade.nextGrade/nextLook` are there for this). Several rounds.
 5. **Then back to Part 6**, the sushi bar's backlog at the bottom, for ever, as before (it resumes at
    round 128, "Talk of the town board").
+
+Leviathan ideas, ranked (build the top one, strike it, add one):
+
+1. **Barnacle fish.** While the Devil Whale passes unprovoked, a few prize or legendary fish swim at its
+   flank; a diver or a boat that dares come close (without touching it) can take one, and may provoke it.
+2. **The whale remembers the bar.** A colony whose bar has served Devil Whale sashimi is noticed sooner by
+   the scarred whale: it rises from further off.
+3. **Whale song before the storm.** A day before it can arrive, its wail is heard far off and a message
+   says the sea feels wrong, so there is time to bring the boats in.
+4. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
+   its ledger of visits (passes, fights, wounds) can be read from the catch board.
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
@@ -1890,6 +1901,15 @@ fish's def turns its picture at random on the ground, the overlay will be askew:
 fixed); sea animals show "specimen (legendary, rainbow)" in the health tab and are drawn so, alive and as
 corpses, with no error spam and no stutter when many surface at once; a legendary one gives about twice
 the meat; old saves load, their fish all ordinary. Dev: spawn a few dozen of one sea animal to see the looks.
+
+### Part 7 step 2 round 1, the Devil Whale's wake
+
+Done. `LeviathanSea.wakeUntil` (saved) is set in `End()` by `StartWake()`: one day after an unprovoked
+pass, two if it rose, three if it died there. While `AnyWake()` is true `FishGrade.RollGrade` takes the
+better of two rolls. A message when it leaves; `WakeLine()` on the catch board counts the hours.
+
+To check locally: dev-summon the whale, let it pass; see the message, the catch board's line, and that
+fish caught in the next day are noticeably better graded; the wake ends on time and survives save/load.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

@@ -12,6 +12,11 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// THE WAKE (wakeUntil; in End, read by FishGrade.RollGrade and the catch board). Shoals follow the Devil Whale
+// and feed on what it stirs up. When it leaves a map, for a day (two if it rose and fought, three if it died
+// there) fish caught while the wake lasts are finer specimens: each is rolled twice and the better kept. A
+// message says so when it goes, and the catch board counts down the hours.
+//
 // After a while, or when badly hurt, it sinks and swims away. It cannot be killed outright - grievous wounds drive
 // it off. Its body is a string of hitbox segments, so every shot at any part of it lands.
 using System;
@@ -162,6 +167,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref roseOnce, "roseOnce");
             Scribe_Values.Look(ref scarredRun, "scarredRun");
             Scribe_Values.Look(ref fightStart, "fightStart", -1);
+            Scribe_Values.Look(ref wakeUntil, "wakeUntil", -1);
             Scribe_Values.Look(ref breachAt, "breachAt");
             Scribe_Values.Look(ref leapStage, "leapStage");
             Scribe_Values.Look(ref leapStart, "leapStart");
@@ -270,8 +276,49 @@ namespace OpenSeas
             return t == float.MaxValue ? 0f : Mathf.Max(0f, t);
         }
 
+        // ---- the wake
+        public int wakeUntil = -1;
+
+        public bool WakeOn { get { return wakeUntil > 0 && Find.TickManager.TicksGame < wakeUntil; } }
+
+        // Is the Devil Whale's wake on any map? (A fish does not know which map it was caught on when it is made.)
+        public static bool AnyWake()
+        {
+            try
+            {
+                List<Map> maps = Find.Maps;
+                for (int i = 0; i < maps.Count; i++)
+                {
+                    LeviathanSea s = For(maps[i]);
+                    if (s != null && s.WakeOn) return true;
+                }
+            }
+            catch (Exception) { }
+            return false;
+        }
+
+        // The catch board's line while it lasts, or null.
+        public string WakeLine()
+        {
+            if (!WakeOn) return null;
+            int hours = Mathf.Max(1, Mathf.CeilToInt((wakeUntil - Find.TickManager.TicksGame) / 2500f));
+            return "The Devil Whale's wake: shoals are feeding here for " + hours + (hours == 1 ? " more hour" : " more hours") + ", and what is caught is a finer specimen.";
+        }
+
+        void StartWake()
+        {
+            OceanWorld w = OceanWorld.Get;
+            bool died = mode == Mode.Dying || (w != null && w.leviathanSlain);
+            int days = died ? 3 : roseOnce ? 2 : 1;
+            wakeUntil = Find.TickManager.TicksGame + days * 60000;
+            Messages.Message((died ? "Where the Devil Whale died the sea is thick with shoals" : "Shoals have followed the Devil Whale in and stayed to feed on what it stirred up")
+                + ": for " + (days == 1 ? "a day" : days + " days") + ", fish caught in its wake are finer specimens.", MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void End()
         {
+            try { if (active) StartWake(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Devil Whale's wake: " + e, 81223495); }
             active = false;
             mode = Mode.None;
             RemoveParts();

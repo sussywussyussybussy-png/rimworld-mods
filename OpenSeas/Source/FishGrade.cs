@@ -27,6 +27,8 @@
 // stages of the hediff carry what the grade does: how much meat, what it is worth, how hard it is to hurt.
 // An ordinary one shows nothing in the health tab. The look is drawn on the live animal and on its corpse.
 //
+// In the Devil Whale's wake (Leviathan.cs, THE WAKE) each fish is rolled twice and the better grade kept.
+//
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -63,6 +65,13 @@ namespace OpenSeas
 
         // One fish in a hundred is legendary; most are ordinary.
         public static int RollGrade()
+        {
+            int g = RollOnce();
+            if (LeviathanSea.AnyWake()) g = Math.Max(g, RollOnce());       // in the Devil Whale's wake: the better of two
+            return g;
+        }
+
+        static int RollOnce()
         {
             float r = Rand.Value;
             if (r < 0.06f) return Trash;

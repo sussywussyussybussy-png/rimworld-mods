@@ -289,6 +289,13 @@ namespace OpenSeas
             }
             try
             {
+                LeviathanSea whale = LeviathanSea.For(map);
+                string wake = whale == null ? null : whale.WakeLine();
+                if (wake != null) lines.Add(wake);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake on the catch board: " + e, 81223496); }
+            try
+            {
                 BarWorld world = BarWorld.Get;
                 string score = world == null ? null : world.CooksLine(map);
                 if (score != null) lines.Add(score);
