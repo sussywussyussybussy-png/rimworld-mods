@@ -56,6 +56,10 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
+        public float rivalStanding = 60f;
+        public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
+        public bool feudOver;
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
@@ -139,6 +143,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
             Scribe_References.Look(ref birthday, "birthday");
+            Scribe_Values.Look(ref rivalName, "rivalName");
+            Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
+            Scribe_Values.Look(ref feudWon, "feudWon");
+            Scribe_Values.Look(ref feudLost, "feudLost");
+            Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_References.Look(ref birthdayBar, "birthdayBar");
             Scribe_Values.Look(ref birthdayDay, "birthdayDay", -1);
@@ -693,12 +702,62 @@ namespace OpenSeas
         public static void Seated(Building_SushiBar bar, Pawn guest, int now)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || guest == null || bar == null || w.rival != null || bar.BanquetOn) return;
+            if (w == null || guest == null || bar == null || w.rival != null || bar.BanquetOn || w.feudOver) return;
             if (w.nextRival == 0) w.nextRival = now + Rand.Range(6 * Day, 10 * Day);
             if (now < w.nextRival || bar.reputation < 60f) return;
             if (Critic.Is(guest) || Regulars.Is(guest) || !Rand.Chance(0.3f)) return;
             w.rival = guest;
             w.nextRival = now + Rand.Range(12 * Day, 18 * Day);
+            Name();
+        }
+
+        // THE RIVAL'S NAME. The rival bar has a name and a standing (it starts at 60), both on the ledger. Each of its
+        // diners shown the door is a point to the colony and six off its standing; each whose review lands is a point
+        // to it and four on. Three points and the lead, with the bar's own reputation above the rival's standing, ends
+        // the feud: the rival sends a gift of silver and no more diners. Three points to the rival and a lead of two
+        // costs custom: the bar loses five reputation and its next visitors are put off two days, and the count
+        // starts again.
+        static readonly string[] rivalFirst = { "Golden", "Jade", "Laughing", "Crooked", "Three", "Black", "Lucky", "Sleeping", "Imperial", "Honest" };
+        static readonly string[] rivalSecond = { "Carp", "Crane", "Anchor", "Lantern", "Oyster", "Dragon", "Gull", "Pearl", "Net", "Kettle" };
+
+        public static string Name()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return "the rival bar";
+            if (w.rivalName.NullOrEmpty()) w.rivalName = "The " + rivalFirst.RandomElement() + " " + rivalSecond.RandomElement();
+            return w.rivalName;
+        }
+
+        public static string LedgerLine()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.rivalName.NullOrEmpty()) return null;
+            if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards.";
+            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ". Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + ".";
+        }
+
+        // won: the colony's bar saw the diner off; otherwise the bad review landed.
+        public static void Point(Building_SushiBar bar, bool won)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || w.feudOver) return;
+            Name();
+            if (won) { w.feudWon++; w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 6f); }
+            else { w.feudLost++; w.rivalStanding = Mathf.Min(100f, w.rivalStanding + 4f); }
+            if (w.feudWon >= 3 && w.feudWon > w.feudLost && bar.reputation > w.rivalStanding)
+            {
+                w.feudOver = true;
+                int gift = 400 + 50 * w.feudWon;
+                bar.FeudGift(gift);
+                Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar.", LetterDefOf.PositiveEvent, new LookTargets(bar));
+            }
+            else if (w.feudLost >= 3 && w.feudLost >= w.feudWon + 2)
+            {
+                w.feudWon = 0; w.feudLost = 0;
+                bar.reputation = Mathf.Max(0f, bar.reputation - 5f);
+                bar.nextDiners = Math.Max(bar.nextDiners, Find.TickManager.TicksGame) + 2 * Day;
+                Find.LetterStack.ReceiveLetter("Losing to " + w.rivalName, w.rivalName + " has had the better of it: its people's reviews of " + bar.Label + " are what the town is reading. The bar's name falls, and the next visitors who would have come to eat are put off for a couple of days. A host with Social " + SpotSkill + " or more can tell their diners before the plate goes out, and show them the door.", LetterDefOf.NegativeEvent, new LookTargets(bar));
+            }
         }
 
         // One who has got up and gone is forgotten.

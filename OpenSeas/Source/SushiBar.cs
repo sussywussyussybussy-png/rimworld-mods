@@ -1625,7 +1625,9 @@ namespace OpenSeas
             if (rival)
             {
                 Rival.Done();
-                Messages.Message(diner.LabelShort + " was paid by a rival bar to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+                try { Rival.Point(this, false); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the feud with the rival: " + e, 81223413); }
+                Messages.Message(diner.LabelShort + " was paid by " + Rival.Name() + " to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
             }
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { Regulars.Reviewed(this, diner, stars, def); }
@@ -1718,6 +1720,9 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a sound at the bar: " + e, 81223393); }
         }
+
+        // Silver that comes to the bar from outside its own trade.
+        public void FeudGift(int silver) { Pay(silver); }
 
         void Pay(int silver)
         {
@@ -1998,11 +2003,13 @@ namespace OpenSeas
         {
             if (plant == null || !Rival.Is(plant) || plant.jobs == null) return;
             Rival.Done();
+            try { Rival.Point(this, true); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the feud with the rival: " + e, 81223414); }
             for (int i = 0; i < seats.Count; i++) if (seats[i] == plant) seats[i] = null;
             if (plant.jobs.curDriver is JobDriver_DineAtBar) plant.jobs.EndCurrentJob(JobCondition.InterruptForced, true, true);
             reputation = Mathf.Min(100f, reputation + 3f);
             Sound("OS_Bar_Bell");
-            Messages.Message((host != null ? host.LabelShort : "The host") + " showed " + plant.LabelShort + " the door, politely and in front of everybody. A rival's money has been wasted.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message((host != null ? host.LabelShort : "The host") + " showed " + plant.LabelShort + " the door, politely and in front of everybody. " + Rival.Name() + "'s money has been wasted.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool Fit(Pawn p, Map map)
@@ -2257,6 +2264,7 @@ namespace OpenSeas
 
             if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
+            if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
