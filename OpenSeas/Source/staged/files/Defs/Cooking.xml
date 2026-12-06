@@ -2795,4 +2795,70 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- THE SHOW TANK (BarProgress.ShowTankNear, ShowCrowd): a longer, lit fish tank that draws the eye. A copy of
+       the fish tank above with a lamp; narrowed to fish at startup in the same way (BarSetup). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_ShowTank</defName>
+    <label>show tank</label>
+    <description>A long glass tank with a lamp over the water, built to be looked at. It is a fish tank in every way: fish stored in it are alive and do not age, it holds fish only, it counts as a tank for a sushi bar within six cells, and a dish made of nothing but live fish comes out one step better.\n\nBesides that, diners at a bar in reach of a show tank point at the fish they want twice as often, and the first time a rare kind of fish is put in one, a party of visitors comes to look at it (each kind once).</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ShowTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Gold>10</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>5000</WorkToBuild>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>30</Beauty>
+    </statBases>
+    <size>(3,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>Foods</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(120,200,235,0)</glowColor>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

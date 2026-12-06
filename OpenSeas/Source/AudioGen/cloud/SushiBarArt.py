@@ -761,3 +761,40 @@ def guest_book():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'GuestBook.png')
 
 guest_book()
+
+
+def show_tank():
+    # the fish tank made half as long again, a brass frame, a lamp bar along the back edge throwing light on the water
+    W, H = 1472, 580
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    rnd = random.Random(63)
+    d.rounded_rectangle([34, 60, W - 26, H - 30], radius=30, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([24, 40, W - 36, H - 50], radius=30, fill=(150, 118, 58, 255))
+    d.rounded_rectangle([34, 50, W - 46, H - 60], radius=26, fill=(196, 160, 84, 255))
+    d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, fill=(40, 112, 150, 255))
+    d.rounded_rectangle([74, 90, W - 86, H - 100], radius=14, fill=(72, 170, 200, 255))
+    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    for k in range(5):
+        gd.rounded_rectangle([90 + k * 14, 96 + k * 10, W - 102 - k * 14, 170 + k * 14], radius=12, fill=(190, 236, 246, 30 + k * 10))
+    img.alpha_composite(glow); d = ImageDraw.Draw(img)
+    for k in range(60):
+        x, y = rnd.uniform(90, W - 110), rnd.uniform(380, H - 110)
+        d.ellipse([x, y, x + 30, y + 20], fill=(204, 188, 146, 255))
+    for k in range(9):
+        x, y = rnd.uniform(110, W - 130), rnd.uniform(290, 420)
+        d.line([(x, y + 70), (x + rnd.uniform(-22, 22), y)], fill=(56, 146, 96, 255), width=10)
+    d.polygon([(660, 470), (700, 380), (760, 400), (800, 350), (850, 470)], fill=(120, 112, 110, 255))
+    cols = [(240, 126, 84), (226, 226, 232), (206, 46, 54), (250, 210, 90), (140, 160, 184), (250, 150, 190), (90, 200, 170)]
+    for i, c in enumerate(cols):
+        x, y = 160 + i * 180 + rnd.uniform(-24, 24), 160 + rnd.uniform(0, 170)
+        fl = 1 if i % 2 else -1
+        d.ellipse([x - 54, y - 26, x + 54, y + 26], fill=c + (255,))
+        d.polygon([(x - fl * 50, y), (x - fl * 92, y - 30), (x - fl * 92, y + 30)], fill=c + (255,))
+        d.ellipse([x - 30, y - 20, x + 20, y - 8], fill=(255, 255, 255, 70))
+        d.ellipse([x + fl * 30 - 6, y - 12, x + fl * 30 + 6, y], fill=(20, 20, 26, 255))
+    d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, outline=(214, 236, 242, 255), width=8)
+    d.rounded_rectangle([120, 44, W - 132, 84], radius=14, fill=(52, 54, 62, 255))
+    d.rounded_rectangle([140, 56, W - 152, 74], radius=8, fill=(214, 244, 255, 255))
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'ShowTank.png')
+
+show_tank()

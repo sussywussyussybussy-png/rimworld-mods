@@ -677,6 +677,21 @@ namespace OpenSeas
             LastOrders();
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try
+            {
+                // a rare fish on show (BarProgress.ShowCrowd): looked for a few times a day, while the bar is open
+                if (open && Hours && !BanquetOn && now % 5000 < 250)
+                {
+                    ThingDef shown = BarProgress.ShowCrowd(this);
+                    if (shown != null)
+                    {
+                        bool came = Invite();
+                        Find.LetterStack.ReceiveLetter("A fish worth seeing", "Word has gone round that there is a live " + shown.label + " in the show tank at " + Label + ". " + (came ? "A party of visitors has come to look at it, and they will want feeding." : "People will be coming to look at it.") + "\n\nEach rare kind of fish draws a crowd like this once.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                        if (!came) nextDiners = Math.Min(nextDiners, now + Day / 4);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the show tank: " + e, 81223428); }
             try { Inspection(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
@@ -800,7 +815,7 @@ namespace OpenSeas
                 if (latecomer != null) latecomer.late = true;
             }
             ThingDef pointedAt = null;
-            if (!BanquetOn && Rand.Chance(0.25f))
+            if (!BanquetOn && Rand.Chance(BarProgress.ShowTankNear(this) ? 0.5f : 0.25f))
             {
                 try
                 {

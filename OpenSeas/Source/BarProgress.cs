@@ -60,6 +60,7 @@ namespace OpenSeas
         public string bookLine;         // the best thing said today, and its stars and day, until the day is over
         public float bookStars;
         public int bookDay = -1;
+        public List<string> shownFish = new List<string>();    // rare kinds of fish a crowd has already come to see in a show tank
         public List<Pawn> cardOf = new List<Pawn>();           // regulars with stamps on a loyalty card
         public List<int> cardStamps = new List<int>();         // and how many plates each has had
         public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
@@ -148,6 +149,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
+            Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
             Scribe_Values.Look(ref bookLine, "bookLine");
             Scribe_Values.Look(ref bookStars, "bookStars");
             Scribe_Values.Look(ref bookDay, "bookDay", -1);
@@ -176,6 +178,7 @@ namespace OpenSeas
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
                 if (cardOf == null) cardOf = new List<Pawn>();
                 if (guestBook == null) guestBook = new List<string>();
+                if (shownFish == null) shownFish = new List<string>();
                 if (cardStamps == null) cardStamps = new List<int>();
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);
@@ -317,7 +320,55 @@ namespace OpenSeas
         }
 
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
-        public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank"); }
+        public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank") || Near(bar, ShowTankName); }
+
+        // THE SHOW TANK (OS_ShowTank): a longer, lit tank. It is a fish tank in every way (TankDefs), and besides:
+        // diners at a bar within reach of one point at a fish twice as often (Building_SushiBar.Seat), and the first
+        // time a rare kind of fish is seen swimming in one a party of visitors comes to look (ShowCrowd; each kind
+        // once for the whole colony, BarWorld.shownFish).
+        public const string ShowTankName = "OS_ShowTank";
+        public static bool ShowTankNear(Building_SushiBar bar) { return Near(bar, ShowTankName); }
+
+        static List<ThingDef> tankDefs;
+        public static List<ThingDef> TankDefs()
+        {
+            if (tankDefs == null)
+            {
+                tankDefs = new List<ThingDef>();
+                ThingDef a = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank"), b = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+                if (a != null) tankDefs.Add(a);
+                if (b != null) tankDefs.Add(b);
+            }
+            return tankDefs;
+        }
+
+        // A rare fish in a show tank by this bar that nobody has come to see yet; it is marked as seen.
+        public static ThingDef ShowCrowd(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+            if (w == null || def == null || bar == null || !bar.Spawned) return null;
+            if (w.shownFish == null) w.shownFish = new List<string>();
+            List<Thing> tanks = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> here = c.GetThingList(bar.Map);
+                    for (int k = 0; k < here.Count; k++)
+                    {
+                        Thing t = here[k];
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < FishTiers.Rare) continue;
+                        if (w.shownFish.Contains(t.def.defName)) continue;
+                        w.shownFish.Add(t.def.defName);
+                        return t.def;
+                    }
+                }
+            }
+            return null;
+        }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
 
         // The ice box (OS_IceBox): fish packed in it go off at half the pace. Every 250 ticks, half of what the warmth
@@ -354,10 +405,10 @@ namespace OpenSeas
         {
             var kinds = new List<ThingDef>();
             if (bar == null || !bar.Spawned) return kinds;
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank");
-            if (def == null) return kinds;
             Map map = bar.Map;
-            List<Thing> tanks = map.listerThings.ThingsOfDef(def);
+            var tanks = new List<Thing>();
+            List<ThingDef> tds = TankDefs();
+            for (int d = 0; d < tds.Count; d++) tanks.AddRange(map.listerThings.ThingsOfDef(tds[d]));
             for (int i = 0; i < tanks.Count; i++)
             {
                 Thing tank = tanks[i];
@@ -378,8 +429,12 @@ namespace OpenSeas
         // Fish in a tank are alive: every 250 ticks whatever rot they gathered is taken off again (BarMap calls this).
         public static void KeepTanks(Map map)
         {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishTank");
-            if (def == null) return;
+            List<ThingDef> tds = TankDefs();
+            for (int d = 0; d < tds.Count; d++) KeepTanks(map, tds[d]);
+        }
+
+        static void KeepTanks(Map map, ThingDef def)
+        {
             List<Thing> tanks = map.listerThings.ThingsOfDef(def);
             for (int i = 0; i < tanks.Count; i++)
             {
@@ -416,6 +471,12 @@ namespace OpenSeas
                 {
                     Narrow(tank.building.fixedStorageSettings, fish);
                     Narrow(tank.building.defaultStorageSettings, fish);
+                }
+                ThingDef show = DefDatabase<ThingDef>.GetNamedSilentFail(BarProgress.ShowTankName);
+                if (show != null && show.building != null)
+                {
+                    Narrow(show.building.fixedStorageSettings, fish);
+                    Narrow(show.building.defaultStorageSettings, fish);
                 }
             }
             catch (Exception e) { Log.Error("[Open Seas] setting up the fish tank: " + e); }
