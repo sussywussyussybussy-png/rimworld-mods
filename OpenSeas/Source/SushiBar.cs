@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FAMILY MEAL (the Family meal button, familyMeal; FamilyMeal in BarTick, familyDay). With the button on, in
+// the hour before the bar opens the host and the apprentice are each sent to eat a staff meal lying in the stock
+// ring (never one somebody else has reserved; never a colonist who is drafted, asleep, or on a forced job). The
+// meal makes them "fed by the house" as it always did, so the host serves a third faster that day without anyone
+// having to hope they pick the right plate. When both sit down to it they each have a small good memory of it
+// (OS_FamilyMeal). Once a day; a message says if there was no staff meal to eat.
+//
 // THE SOUP COURSE (soupCourse on the menu; BeginSoup; the driver's soup). With "Serve a soup course" ticked, the
 // host sets a cup of clear stock in front of each diner as soon as they are at their post and the diner is seated:
 // one pot of fish stock from the stock ring a diner, nothing charged. The review is half a star better ("after a
@@ -407,6 +414,8 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public bool familyMeal;                     // host and apprentice eat a staff meal together before opening
+        public int familyDay = -1;                  // the day it was last seen to
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
         public string barName;
@@ -477,7 +486,7 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon, rushIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon, rushIcon, familyIcon;
         Building_WorkTable orderedAt;       // where Cook to order last put a bill (not saved)
         static Texture2D tabsIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
@@ -527,6 +536,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref soupCourse, "soupCourse");
+            Scribe_Values.Look(ref familyMeal, "familyMeal");
+            Scribe_Values.Look(ref familyDay, "familyDay", -1);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
@@ -885,6 +896,57 @@ namespace OpenSeas
             }
         }
 
+        // The family meal: in the hour before opening, whoever of the host and the apprentice can is sent to eat a
+        // staff meal from the stock ring.
+        void FamilyMeal()
+        {
+            if (!familyMeal || !open || !Spawned) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (familyDay == day || GenLocalDate.HourOfDay(Map) != openHour - 1) return;
+            familyDay = day;
+            int sat = 0;
+            Pawn first = null;
+            for (int k = 0; k < 2; k++)
+            {
+                Pawn p = k == 0 ? host : apprentice;
+                if (p == null || !Fit(p, Map) || p.Faction != Faction.OfPlayer) continue;
+                if (p.CurJob != null && p.CurJob.playerForced) continue;
+                Thing meal = null;
+                List<Thing> stock = InReachAll("OS_StaffMeal");
+                for (int i = 0; i < stock.Count; i++)
+                    if (!stock[i].IsForbidden(p) && p.CanReserveAndReach(stock[i], PathEndMode.Touch, Danger.Some, 10, 1)) { meal = stock[i]; break; }
+                if (meal == null) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.Ingest, meal);
+                j.count = 1;
+                if (!p.jobs.TryTakeOrderedJob(j, JobTag.Misc)) continue;
+                sat++;
+                if (first == null) first = p;
+            }
+            if (sat == 0)
+            {
+                Messages.Message("There was no family meal at " + Label + " today: no staff meal within reach of the bar, or nobody free to eat it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            MoteMaker.ThrowText(first.DrawPos, Map, "Family meal", new Color(1f, 0.9f, 0.6f), 3.5f);
+            if (sat < 2) return;
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_FamilyMeal");
+            if (glad == null) return;
+            if (host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad, apprentice);
+            if (apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(glad, host);
+        }
+
+        // Every thing of this kind lying within the stock ring.
+        List<Thing> InReachAll(string defName)
+        {
+            var found = new List<Thing>();
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (def == null || !Spawned) return found;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] != null && all[i].Spawned && all[i].Position.InHorDistOf(Position, StockRadius)) found.Add(all[i]);
+            return found;
+        }
+
         void LateShift()
         {
             bool late = LateShiftNow && open;
@@ -929,6 +991,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { FamilyMeal(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
             Requests(now);
             Murmur();
             LastOrders();
@@ -2771,6 +2835,15 @@ namespace OpenSeas
             if (Faction != Faction.OfPlayer) yield break;
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
+            if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Family meal",
+                defaultDesc = "In the hour before the bar opens (" + (openHour - 1) + "h), the host and the apprentice are sent to eat a staff meal from the stock ring. A host who has eaten one is fed by the house and serves a third faster. When both eat, both remember it gladly. Keep staff meals within the ring.",
+                icon = familyIcon,
+                isActive = () => familyMeal,
+                toggleAction = delegate { familyMeal = !familyMeal; }
+            };
             yield return new Command_Toggle
             {
                 defaultLabel = "Open",

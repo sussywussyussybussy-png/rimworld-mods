@@ -3388,4 +3388,18 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE FAMILY MEAL (Building_SushiBar.FamilyMeal): host and apprentice ate a staff meal together before opening. -->
+  <ThoughtDef>
+    <defName>OS_FamilyMeal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>family meal at the bar</label>
+        <description>We ate together before the doors opened, standing up, off what the kitchen had left. It is the best meal of the day.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
