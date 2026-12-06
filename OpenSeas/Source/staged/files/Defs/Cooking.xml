@@ -2561,4 +2561,33 @@
     </subSounds>
   </SoundDef>
 
+  <!-- THE HOUSE SIGNBOARD (Building_SushiBar.SignDraw, BarMap.DrawSigns): the dish of the house painted on a board. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_BarSign</defName>
+    <label>house signboard</label>
+    <description>A wooden board hung from a post, with a pale panel for a painting. Set within six cells of a sushi bar that has a dish of the house, it shows that dish, and people passing are drawn in: the bar's seats fill 15% faster, and a little faster still for every step of the house dish's streak. It does nothing for a bar with no dish of the house.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BarSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
 </Defs>

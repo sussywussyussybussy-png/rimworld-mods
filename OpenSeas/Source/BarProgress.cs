@@ -255,6 +255,7 @@ namespace OpenSeas
 
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank"); }
+        public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
 
         // The ice box (OS_IceBox): fish packed in it go off at half the pace. Every 250 ticks, half of what the warmth
         // of the place put on them in that time is taken off again. A live fish (rot below nothing) is left alone.

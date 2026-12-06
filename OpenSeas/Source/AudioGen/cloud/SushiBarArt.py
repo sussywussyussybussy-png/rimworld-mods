@@ -654,3 +654,22 @@ def fish_stock():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'FishStock.png')
 
 fish_stock()
+
+
+def bar_sign():
+    # a board hung from a bracket on a post: dark frame, pale panel left empty for the dish (drawn on it in game
+    # at the panel's centre, 0.13 of a cell above the middle of the cell, 0.38 of a cell across)
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([150, 446, 362, 494], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([238, 30, 274, 474], radius=10, fill=(96, 66, 40, 255))
+    d.rounded_rectangle([246, 30, 256, 474], radius=5, fill=(126, 90, 56, 255))
+    d.rounded_rectangle([90, 30, 422, 54], radius=10, fill=(84, 58, 36, 255))
+    for x in (130, 382): d.line([(x, 54), (x, 84)], fill=(60, 60, 66, 255), width=8)
+    d.rounded_rectangle([86, 80, 426, 300], radius=22, fill=(110, 30, 30, 255))
+    d.rounded_rectangle([100, 94, 412, 286], radius=14, fill=(150, 44, 40, 255))
+    d.rounded_rectangle([118, 108, 394, 272], radius=10, fill=(244, 234, 208, 255))
+    d.rounded_rectangle([118, 108, 394, 122], radius=6, fill=(255, 250, 232, 255))
+    d.rounded_rectangle([200, 300, 312, 330], radius=8, fill=(84, 58, 36, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarSign.png')
+
+bar_sign()

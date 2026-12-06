@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOUSE SIGNBOARD (OS_BarSign; SignDraw, BarMap.DrawSigns). A signboard within six cells of a bar that has a dish
+// of the house shows that dish's picture on its panel (drawn by the map component, as the tickets are), and passing
+// diners are drawn in by it: seats fill 15% faster, and 2% more for each step of the house dish's streak.
+//
 // THE SET MENU (setA, setB on the menu; lastSet; the driver's tookSet). The bar may offer two dishes as a pair. When
 // both are in the stock, four diners in ten who had no other wish (no request, no fish pointed at, no usual, no
 // banquet) take the set: they are served both plates at once, pay nine tenths of the two together, and judge the
@@ -602,6 +606,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn || BookedNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
+            chance *= SignDraw;
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
             bool full = true;
@@ -774,6 +779,12 @@ namespace OpenSeas
             hostTimes[at]++;
             if (hostTimes[at] == KnowsAfter)
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---- the house signboard
+        public float SignDraw
+        {
+            get { return house != null && BarProgress.SignNear(this) ? 1.15f + 0.02f * houseStreak : 1f; }
         }
 
         // ---- opening hours
@@ -1623,6 +1634,7 @@ namespace OpenSeas
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
+            if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
@@ -2153,6 +2165,43 @@ namespace OpenSeas
             if (Find.CurrentMap != map || bars.Count == 0) return;
             try { DrawTickets(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }
+            try { DrawSigns(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the signboards: " + e, 81223406); }
+        }
+
+        // The dish of the house, painted on every signboard that stands by a bar which has one.
+        static readonly Dictionary<ThingDef, Material> signMats = new Dictionary<ThingDef, Material>();
+
+        void DrawSigns()
+        {
+            ThingDef signDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign");
+            if (signDef == null) return;
+            List<Thing> signs = map.listerThings.ThingsOfDef(signDef);
+            if (signs.Count == 0) return;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor();
+            for (int s = 0; s < signs.Count; s++)
+            {
+                Thing sign = signs[s];
+                if (sign == null || !sign.Spawned) continue;
+                ThingDef shown = null;
+                float nearest = 9999f;
+                for (int b = 0; b < bars.Count; b++)
+                {
+                    Building_SushiBar bar = bars[b];
+                    if (bar == null || !bar.Spawned || bar.house == null) continue;
+                    float dist = sign.Position.DistanceTo(bar.Position);
+                    if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; shown = bar.house; }
+                }
+                if (shown == null || shown.uiIcon == null) continue;
+                Material m;
+                if (!signMats.TryGetValue(shown, out m) || m == null)
+                {
+                    m = MaterialPool.MatFrom(new MaterialRequest(shown.uiIcon, ShaderDatabase.Transparent));
+                    signMats[shown] = m;
+                }
+                Vector3 at = sign.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.13f), Quaternion.identity, new Vector3(0.38f, 1f, 0.38f)), m, 0);
+            }
         }
 
         void DrawTickets()
