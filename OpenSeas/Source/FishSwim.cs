@@ -16,6 +16,9 @@
 //  - It comes up with the rest of the sea's life (SeaLife.cs lists the kind as common; Surfacing.cs spawns it
 //    in shoals of two to four) and goes down again after a while.
 //
+//  - Marked for hunting, it can be shot, or scooped alive by one of yours who comes within two cells; a shot
+//    fish floating in the sea is taken aboard the same way (FishSwimMap, below).
+//
 // The kind, its race and the hediff are in Source/staged/files/Defs/Cooking.xml. The race borrows the snake's
 // body, the nearest thing in the game to a fish's. Not tested in the game. C# 5.
 using System;
@@ -145,6 +148,92 @@ namespace OpenSeas
                 int tier = FishTiers.Of(d);
                 return tier <= FishTiers.Common ? 6f : tier == FishTiers.Fine ? 3f : tier == FishTiers.Rare ? 1.2f : 0.3f;
             });
+        }
+    }
+
+    // TAKING THEM (FishSwimMap). A swimming fish marked for hunting can be shot like any animal - and it can be
+    // scooped: one of yours (a swimmer, a diver, a boat) who comes within two cells of a marked fish takes it
+    // alive, and it is fish in their hold at once, as many as a clean butchering gives. The same goes for the
+    // body of a fish that was shot and floats where no hauler can walk: whoever of yours passes within two
+    // cells of it (and it is not forbidden) takes it aboard, a little less for the bullet holes.
+    public class FishSwimMap : MapComponent
+    {
+        public FishSwimMap(Map map) : base(map) { }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 60 != 23) return;
+            try { Sweep(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] scooping fish: " + e, 81223503); }
+        }
+
+        void Sweep()
+        {
+            List<Pawn> takers = null;
+            // marked for hunting, and alive
+            var marked = new List<FishPawn>();
+            foreach (Designation d in map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.Hunt))
+            {
+                FishPawn f = d.target.Thing as FishPawn;
+                if (f != null && f.Spawned && !f.Dead) marked.Add(f);
+            }
+            for (int i = 0; i < marked.Count; i++)
+            {
+                if (takers == null) takers = Takers();
+                Pawn by = Near(takers, marked[i].Position);
+                if (by != null) Scoop(by, marked[i], marked[i], 1f);
+            }
+            // shot, and floating
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = corpses.Count - 1; i >= 0; i--)
+            {
+                Corpse c = corpses[i] as Corpse;
+                FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
+                if (f == null || !c.Spawned || c.IsForbidden(Faction.OfPlayer) || !Sea.IsSeaWater(c.Position, map)) continue;
+                if (takers == null) takers = Takers();
+                Pawn by = Near(takers, c.Position);
+                if (by != null) Scoop(by, f, c, 0.8f);
+            }
+        }
+
+        List<Pawn> Takers()
+        {
+            var list = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.Faction != Faction.OfPlayer) continue;
+                if (Mover.IsVehicle(p) || (p.RaceProps != null && p.RaceProps.Humanlike)) list.Add(p);
+            }
+            return list;
+        }
+
+        static Pawn Near(List<Pawn> takers, IntVec3 at)
+        {
+            for (int i = 0; i < takers.Count; i++)
+                if (takers[i].Position.InHorDistOf(at, 2.2f)) return takers[i];
+            return null;
+        }
+
+        void Scoop(Pawn by, FishPawn f, Thing gone, float efficiency)
+        {
+            var got = new List<Thing>(f.ButcherProducts(by, efficiency));
+            string what = null;
+            int n = 0;
+            for (int i = 0; i < got.Count; i++)
+            {
+                Thing t = got[i];
+                if (t == null) continue;
+                if (what == null) what = t.LabelNoCount;
+                n += t.stackCount;
+                bool carried = false;
+                try { carried = by.inventory != null && by.inventory.innerContainer.TryAdd(t); } catch (Exception) { }
+                if (!carried) GenPlace.TryPlaceThing(t, by.Position, map, ThingPlaceMode.Near);
+            }
+            Vector3 at = gone.DrawPos;
+            if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
+            if (what != null) MoteMaker.ThrowText(at, map, "Taken: " + what + " x" + n, new Color(0.8f, 0.95f, 1f), 3.5f);
         }
     }
 

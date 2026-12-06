@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 4 (all the fishable fish as animals), round 3: hunting them.** Read how this mod's divers and boats fish (`Source/Diving.cs`, `Source/ShipFishing.cs`, `Source/FishingNet.cs`) and make sure a swimming fish can be taken: an ordinary hunt designation if a hunter can reach or shoot it from shore or deck, and a net or a diver's spear taking `FishPawn`s it passes over, giving the fish directly (use `FishPawn.ButcherProducts`). Not done and left for later: fish of different sizes (the race's body size is shared; drawing bigger would need the render node's scale). After round 3, step 5: Part 6 again, round 128, with a leviathan round every tenth round.
+**Next: Part 7, step 5: Part 6 again, round 128** (the top idea in the backlog at the bottom, "Talk of the town board"). Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1993,6 +1993,18 @@ each kind (`SwimmingLine`).
 
 To check locally: a shoal that surfaces is all one kind; dev-spawn fish until a prize one appears and see
 the message; the catch board's line matches what is on the map and goes when they dive.
+
+### Part 7 step 4 round 3, taking the swimming fish
+
+Done. `FishSwimMap` (a MapComponent in `FishSwim.cs`, every 60 ticks): a `FishPawn` with a Hunt
+designation is scooped alive by any player humanlike or vehicle within 2.2 cells (its `ButcherProducts`
+at full efficiency into their inventory, else on the ground by them), and a `FishPawn`'s corpse lying in
+sea water, not forbidden, is taken aboard the same way at 0.8. A mote says what was taken. Hunters can
+still shoot a marked fish as any animal. Nets are unchanged (they do not catch `FishPawn`s).
+
+To check locally: mark a swimming fish for hunting; a hunter on shore or deck shoots it; sail or swim
+within two cells of a marked fish and it is in the hold as fish of its grade; a shot fish floating out
+of reach is picked up by a passing boat; forbidding the corpse stops that.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
