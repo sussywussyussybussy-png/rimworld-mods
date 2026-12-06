@@ -134,3 +134,52 @@ def shamisen(name):
 if __name__ == '__main__':
     murmur('Murmur1', 11); murmur('Murmur2', 12)
     shamisen('Shamisen1')
+
+
+# ---- the kitchen (added for the "kitchen sounds" round): two loops for the recipes' working sound. A knife on
+# the board for dishes that are cut, and oil in a pan for those that are fried or grilled. Each is made to run
+# into its own beginning, since the game plays it round and round for as long as the cook is at it.
+
+def knife(name, seed):
+    rnd = random.Random(seed); n = int(2.6 * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    t = 0.08
+    while t < 2.3:
+        run = rnd.randint(4, 7); gap = rnd.uniform(0.11, 0.15)
+        for k in range(run):
+            if t > 2.3: break
+            n0 = int(t * RATE); g = rnd.uniform(0.7, 1.0); f = rnd.uniform(150, 210); pan = rnd.uniform(0.42, 0.58)
+            lp = 0.0
+            for i in range(n0, min(n, n0 + int(0.09 * RATE))):
+                tt = (i - n0) / RATE
+                thump = math.sin(2 * math.pi * f * tt) * math.exp(-tt * 55) * 0.9          # the board
+                lp += (rnd.uniform(-1, 1) - lp) * 0.55
+                click = lp * math.exp(-tt * 260) * 0.8                                       # the edge going through
+                s = g * (thump + click) * min(1.0, tt * 4000)
+                l[i] += s * (1 - pan); r[i] += s * pan
+            t += gap * rnd.uniform(0.92, 1.08)
+        t += rnd.uniform(0.25, 0.45)            # the knife lifted, the fish turned
+    save(name, l, r)
+
+def sizzle(name, seed):
+    rnd = random.Random(seed); body = int(3.0 * RATE); fade = int(0.4 * RATE); n = body + fade
+    l = [0.0] * n; r = [0.0] * n
+    for ch in (l, r):
+        prev = 0.0; hp = 0.0; swell = 0.6; target = 0.6; pop = 0.0
+        for i in range(n):
+            x = rnd.uniform(-1, 1)
+            hp = 0.82 * (hp + x - prev); prev = x             # the hiss: noise with the bottom taken out
+            if i % 1600 == 0: target = rnd.uniform(0.45, 0.8)
+            swell += (target - swell) * 0.002
+            if rnd.random() < 0.0012: pop = rnd.uniform(0.6, 1.4)      # a spit of fat
+            pop *= 0.985
+            ch[i] = hp * (swell * 0.5 + pop * 0.5)
+    # the tail is laid over the head, so the end runs into the beginning
+    for i in range(fade):
+        k = i / fade
+        l[i] = l[i] * k + l[body + i] * (1 - k); r[i] = r[i] * k + r[body + i] * (1 - k)
+    save(name, l[:body], r[:body])
+
+if __name__ == '__main__':
+    knife('Knife1', 31)
+    sizzle('Sizzle1', 32)

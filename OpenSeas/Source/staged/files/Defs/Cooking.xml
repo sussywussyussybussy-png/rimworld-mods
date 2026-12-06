@@ -340,7 +340,7 @@
     <workSpeedStat>CookSpeed</workSpeedStat>
     <requiredGiverWorkType>Cooking</requiredGiverWorkType>
     <effectWorking>Cook</effectWorking>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Knife</soundWorking>
     <allowMixingIngredients>true</allowMixingIngredients>
     <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
     <workSkill>Cooking</workSkill>
@@ -447,6 +447,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_GrilledFish</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
     <label>grill fish</label>
     <description>Score a fish and grill it hard. Any fish will do; finer and fresher fish make a better dish.</description>
     <jobString>Grilling fish.</jobString>
@@ -494,6 +495,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_FishStew</defName>
+    <soundWorking>Recipe_CookMeal</soundWorking>
     <label>make fish stew</label>
     <description>Simmer fish with vegetables. Any fish will do; finer and fresher fish make a better dish.</description>
     <jobString>Making fish stew.</jobString>
@@ -551,6 +553,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_Tempura</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
     <label>make fish tempura</label>
     <description>Batter pieces of fish and fry them fast. Any fish will do; finer and fresher fish make a better dish.</description>
     <jobString>Frying tempura.</jobString>
@@ -1617,6 +1620,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_MakeStaffMeal</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
     <label>cook staff meal</label>
     <description>Fry fish trimmings with rice or vegetables. Four trimmings and a little plant food make one plain meal.</description>
     <jobString>Cooking a staff meal.</jobString>
@@ -2428,6 +2432,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_FishStewStock</defName>
+    <soundWorking>Recipe_CookMeal</soundWorking>
     <label>make fish stew with stock</label>
     <description>Simmer fish with vegetables in a pot of fish stock instead of water. The stew comes out a step finer than the same fish would make without it.</description>
     <jobString>Making fish stew.</jobString>
@@ -3356,6 +3361,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_GrillFrames</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
     <label>grill a fish frame</label>
     <description>Salt two fish frames and grill them crisp. A cheap snack for the bar.</description>
     <jobString>Grilling a fish frame.</jobString>
@@ -3507,4 +3513,44 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- KITCHEN SOUNDS: what a cook at work sounds like. The dish recipes' base plays the knife; grilled fish, tempura,
+       grilled frames and the staff meal play the pan; the stews keep the game's own cooking sound. -->
+  <SoundDef>
+    <defName>OS_Kitchen_Knife</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Knife1</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>16</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>4</min><max>24</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Kitchen_Sizzle</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Sizzle1</clipPath></li>
+        </grains>
+        <volumeRange><min>13</min><max>13</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>4</min><max>24</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>
