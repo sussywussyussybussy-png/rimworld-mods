@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LOCK-IN (lockIn on the menu; LockIn from Finished, lockDay, lockIns). With "Lock the door for a regular"
+// ticked, a regular who finishes a plate of four stars or better in the last hour before closing is asked to stay
+// when the door is shut - once an evening, if there is sake in reach and the host is the bar's own (not the
+// apprentice standing in). Two bottles go (one if that is all there is), off the books. What it does to the
+// regular's tab is a toss: half the time the host waves it away and the bar's name is the better for it (+1.5),
+// half the time the regular insists and what they owe is doubled; a regular who owes nothing leaves 10 to 25
+// silver on the counter half the time. Either way host and regular know each other from then on (Knows), the
+// host has a good memory of it (OS_LockIn), and is tired next morning: a quarter of their rest is gone. It is
+// settled at the moment the plate is finished; nobody is shown sitting on after hours.
+//
 // THE HOUSE MUSICIAN (musician, the Musician button; CallMusician and Tune in BarTick, MusicNow; JobDriver_PlayAtBar,
 // OS_PlayAtBar). A colonist with a passion for art may be named the bar's musician. From 17h, while the bar is
 // open and somebody is seated, they are called to stand near it and play (they are not called away from a forced
@@ -441,6 +451,8 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public bool lockIn;                         // the door may be locked for a regular at closing
+        public int lockDay = -1, lockIns;           // the last day it was, and how often in all
         public Pawn musician;                       // plays at the bar of an evening
         public int musicTips;                       // what their playing has brought in
         float nextTune;                             // real time; not saved
@@ -575,6 +587,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref soupCourse, "soupCourse");
             Scribe_Values.Look(ref familyMeal, "familyMeal");
             Scribe_References.Look(ref musician, "musician");
+            Scribe_Values.Look(ref lockIn, "lockIn");
+            Scribe_Values.Look(ref lockDay, "lockDay", -1);
+            Scribe_Values.Look(ref lockIns, "lockIns");
             Scribe_Values.Look(ref musicTips, "musicTips");
             Scribe_Collections.Look(ref jarNames, "jarNames", LookMode.Value);
             Scribe_Collections.Look(ref jarPlates, "jarPlates", LookMode.Value);
@@ -941,6 +956,55 @@ namespace OpenSeas
                 int h = GenLocalDate.HourOfDay(Map);
                 return h < LateShiftEnd || h >= Mathf.Max(LateFrom, closeHour);
             }
+        }
+
+        // ---- the lock-in
+        void LockIn(Pawn regular)
+        {
+            if (!lockIn || regular == null || host == null || covering || BanquetOn || WeddingNow || !LastOrdersNow) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (lockDay == day) return;
+            Thing sake = InReach("OS_Sake");
+            if (sake == null) return;
+            lockDay = day;
+            lockIns++;
+            int bottles = Math.Min(2, sake.stackCount);
+            if (bottles >= sake.stackCount) sake.Destroy(DestroyMode.Vanish); else sake.stackCount -= bottles;
+            string what;
+            int owed = Regulars.Tab(regular);
+            if (owed > 0)
+            {
+                if (Rand.Chance(0.5f))
+                {
+                    Regulars.AddTab(regular, -owed);
+                    reputation = Mathf.Min(100f, reputation + 1.5f);
+                    what = host.LabelShort + " waved away the " + owed + " silver on their tab, and it will be talked of (reputation +1.5).";
+                }
+                else
+                {
+                    Regulars.AddTab(regular, owed);
+                    what = regular.LabelShort + " would not hear of charity and wrote the tab up double: " + (owed * 2) + " silver owed.";
+                }
+            }
+            else if (Rand.Chance(0.5f))
+            {
+                int left = Rand.RangeInclusive(10, 25);
+                Pay(left);
+                what = regular.LabelShort + " left " + left + " silver on the counter on the way out.";
+            }
+            else what = "Nothing was owed and nothing was paid.";
+            // they know each other now
+            PatterTidy();
+            int at = hostServed.IndexOf(regular);
+            if (at < 0) { hostServed.Add(regular); hostTimes.Add(KnowsAfter); }
+            else if (hostTimes[at] < KnowsAfter) hostTimes[at] = KnowsAfter;
+            if (host.needs != null)
+            {
+                if (host.needs.rest != null) host.needs.rest.CurLevel = Mathf.Max(0.05f, host.needs.rest.CurLevel - 0.25f);
+                ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LockIn");
+                if (glad != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
+            }
+            Messages.Message("The door of " + Label + " was locked with " + regular.LabelShort + " still inside, and " + host.LabelShort + " poured " + (bottles == 1 ? "a bottle" : "two bottles") + " of sake off the books. " + what + " " + host.LabelShort + " will be tired in the morning.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---- the house musician
@@ -2754,6 +2818,8 @@ namespace OpenSeas
                 Messages.Message(diner.LabelShort + " was paid by " + Rival.Name() + " to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
             }
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
+            try { if (regular && stars >= 4f) LockIn(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lock-in: " + e, 81223454); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
@@ -3546,7 +3612,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 810f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 840f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -3578,6 +3644,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
+            l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");

@@ -3561,4 +3561,18 @@
     <reportString>playing at the sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- THE LOCK-IN (Building_SushiBar.LockIn): the host sat up late with a regular after the door was shut. -->
+  <ThoughtDef>
+    <defName>OS_LockIn</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a late one with a regular</label>
+        <description>We shut the door and stayed on, the two of us and a bottle. I will pay for it in the morning and I do not mind.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
