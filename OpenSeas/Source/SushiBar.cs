@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE NAME OVER THE DOOR (showName; BarMap.MapComponentOnGUI, Dialog_NameBar.Suggest). A named bar's name is drawn
+// as a label over it on the map, as a pawn's is, unless the camera is far out or the tick in the rename window is
+// off. The rename window has a Suggest button that puts a made-up name in the box (it is kept only on OK).
+//
 // WORD OF MOUTH (talkDef, talkUntil, talkBig; TalkDish). A five-star plate is, a quarter of the time and at most
 // once a day, heard about in town. The next party the bar calls comes within half a day and is a larger one, and
 // for three days the first diner who is not a regular sits down wanting that very dish: given it they add half a
@@ -285,6 +289,7 @@ namespace OpenSeas
         public bool pourTea = true;
         public bool runTabs;
         public string barName;
+        public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
         public bool bookingsCalled;
@@ -367,6 +372,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
+            Scribe_Values.Look(ref showName, "showName", true);
             Scribe_Values.Look(ref takeBookings, "takeBookings", true);
             Scribe_Values.Look(ref bookings, "bookings");
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
@@ -2395,7 +2401,32 @@ namespace OpenSeas
             closeOnClickedOutside = true;
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(380f, 170f); } }
+        public override Vector2 InitialSize { get { return new Vector2(380f, 204f); } }
+
+        static readonly string[] nameFirst = { "Blue", "Quiet", "Salt", "Silver", "Drowned", "Lantern", "Low Tide", "Nine Fathom", "Patient", "Bright", "Old", "Laughing", "Black Pearl", "Morning", "Last", "Honest" };
+        static readonly string[] nameLast = { "Heron", "Anchor", "Knife", "Tide", "Mackerel", "Lantern", "Oyster", "Gull", "Current", "Net", "Crab", "Whale", "Counter", "Reef", "Diver", "Kelp" };
+        static readonly string[] nameHouse = { "House", "Counter", "Table", "Kitchen", "Bar" };
+
+        // A made-up name: "The Salt Heron", "Kelp and Knife", or a cook's "Ana's Counter".
+        string Suggest()
+        {
+            int kind = Rand.Range(0, 4);
+            if (kind == 0 && bar.Map != null)
+            {
+                Pawn best = null;
+                foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned)
+                    if (p.skills != null && (best == null || p.skills.GetSkill(SkillDefOf.Cooking).Level > best.skills.GetSkill(SkillDefOf.Cooking).Level)) best = p;
+                if (best != null) return best.LabelShort + "'s " + nameHouse.RandomElement();
+            }
+            if (kind == 1)
+            {
+                string a = nameLast.RandomElement(), b = nameLast.RandomElement();
+                if (a != b) return a + " and " + b;
+            }
+            string first = nameFirst.RandomElement(), last = nameLast.RandomElement();
+            if (first == last) last = "Tide" == last ? "Heron" : "Tide";
+            return "The " + first + " " + last;
+        }
 
         public override void DoWindowContents(Rect inRect)
         {
@@ -2404,6 +2435,12 @@ namespace OpenSeas
             Widgets.Label(new Rect(0f, 0f, inRect.width, 28f), "The bar's name (leave it empty for none):");
             text = Widgets.TextField(new Rect(0f, 34f, inRect.width, 30f), text ?? "");
             if (text.Length > 40) text = text.Substring(0, 40);
+            Widgets.CheckboxLabeled(new Rect(0f, 72f, inRect.width, 26f), "Show the name over the bar", ref bar.showName);
+            if (Widgets.ButtonText(new Rect(0f, inRect.height - 36f, 120f, 36f), "Suggest"))
+            {
+                try { text = Suggest(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] suggesting a name for the bar: " + e, 81223425); }
+            }
             if (Widgets.ButtonText(new Rect(inRect.width - 120f, inRect.height - 36f, 120f, 36f), "OK"))
             {
                 string name = text.Trim();
@@ -2640,6 +2677,28 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }
             try { DrawSigns(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the signboards: " + e, 81223406); }
+        }
+
+        // The name over the door of every named bar, when the camera is near enough to read it.
+        public override void MapComponentOnGUI()
+        {
+            if (Find.CurrentMap != map || bars.Count == 0) return;
+            try
+            {
+                if ((int)Find.CameraDriver.CurrentZoom > (int)CameraZoomRange.Middle) return;
+                for (int i = 0; i < bars.Count; i++)
+                {
+                    Building_SushiBar bar = bars[i];
+                    if (bar == null || !bar.Spawned || !bar.showName || bar.barName.NullOrEmpty()) continue;
+                    if (bar.Position.Fogged(map)) continue;
+                    Vector3 over = bar.DrawPos;
+                    over.z += bar.def.size.z * 0.5f + 0.55f;
+                    Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
+                    screen.y = UI.screenHeight - screen.y;
+                    GenMapUI.DrawThingLabel(screen, bar.barName, bar.open ? new Color(1f, 0.93f, 0.7f) : new Color(0.7f, 0.7f, 0.7f));
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bars' names: " + e, 81223426); }
         }
 
         // The dish of the house, painted on every signboard that stands by a bar which has one.
