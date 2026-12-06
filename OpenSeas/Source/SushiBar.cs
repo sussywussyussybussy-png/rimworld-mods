@@ -45,6 +45,9 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// WHAT THEY SAY (Diners.Voice). Every review ends with a line in the diner's own words, drawn by how many stars they
+// gave and now and then by their purse or the price. It changes nothing; the ledger reads better for it.
+//
 // THE TAB (runTabs, on the menu; Regulars.Tab). A bar may let its regulars run a tab. A regular's plate then goes on
 // the tab and no silver changes hands; when they next eat they settle what they owed before, and if this visit is
 // worth four stars or more they add a fifth to it for the bar's patience. A regular who is lost (a review of two or
@@ -885,7 +888,7 @@ namespace OpenSeas
                     Messages.Message(diner.LabelShort + " ate \"" + dishName + "\" at " + Label + ", and will be telling people about it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
-            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + Diners.Voice(diner, stars, false, dear < 0f), critic ? Critic.Weight : rival ? Rival.Weight : 1);
             if (rival)
             {
                 Rival.Done();
@@ -926,8 +929,8 @@ namespace OpenSeas
             if (BanquetOn) { banquetStars += empty ? 2f : 1f; banquetPlates++; }
             int weight = Critic.Is(diner) ? Critic.Weight : Rival.Is(diner) ? Rival.Weight : 1;
             if (Rival.Is(diner)) Rival.Done();
-            if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.", weight);
-            else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.", weight);
+            if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left." + Diners.Voice(diner, 2f, false, false), weight);
+            else Review(1f, diner.LabelShort + ": 1 star. Nobody served them." + Diners.Voice(diner, 1f, true, false), weight);
             if (weight > 1) Critic.Verdict(this, diner, empty ? 2f : 1f, null);
             try { Regulars.Reviewed(this, diner, empty ? 2f : 1f); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular walking out: " + e, 81223384); }
@@ -1586,6 +1589,34 @@ namespace OpenSeas
             if (n == "OS_Dish_GrilledFish") return Grilled;
             if (n == "OS_Dish_FishStew") return Stew;
             return Raw;
+        }
+
+        // ---- what they say. A line for the review, in the diner's own voice: by how many stars, and now and then by
+        // their purse or their taste. band: 0 walked out, 1 bad (to 2 stars), 2 middling (to 3.5), 3 good (to 4.5), 4 the best.
+        static readonly string[][] said =
+        {
+            new[] { "I have waited less for a ship.", "I counted the ceiling boards. Twice.", "Nobody so much as looked up.", "I could have caught my own by now.", "A fine bar to sit at, if sitting is what you came for.", "My stomach wrote this review." },
+            new[] { "I have had better from a bucket.", "The fish deserved an apology.", "I ate it. I will say that much.", "Somebody should tell the cook the sea is right there.", "It was food in the sense that it was on a plate.", "I am told it is an acquired taste. I have not acquired it.", "The rice was the best of it, and the rice was not good." },
+            new[] { "It was fine. I have said so twice now.", "A plate of fish. No more, no less.", "I would not cross a bay for it, but I would cross a road.", "Nothing wrong with it that I could name.", "Decent. The host tried.", "I have eaten worse and paid more.", "It filled the hole." },
+            new[] { "I would come again, and I do not say that lightly.", "Clean knife work, and the fish was fresh.", "A good plate, honestly made.", "Better than it has any right to be out here.", "I finished it before I meant to.", "The host knew what they were about.", "I have told two people already." },
+            new[] { "I sat for a while afterwards and did not want to talk.", "I will be thinking about that plate in the winter.", "Whoever cut that fish should never do anything else.", "I did not know it could taste like that.", "I have eaten in cities, and I say: this.", "My mother made it this way, and she was not this good.", "Do not tell anyone. I want a seat next time." },
+        };
+        static readonly string[] saidPauper = { "And I could afford it, which I did not expect.", "A week's wage, and I do not regret it.", "They did not look at my boots once." };
+        static readonly string[] saidMagnate = { "I have paid ten times as much for half as good.", "My own cook will be hearing about this.", "I may buy the place." };
+        static readonly string[] saidDear = { "At that price I expected the fish to sing.", "Good, but I felt my purse get lighter as I chewed." };
+
+        public static string Voice(Pawn p, float stars, bool walkedOut, bool dear)
+        {
+            int band = walkedOut ? 0 : stars <= 2f ? 1 : stars <= 3.5f ? 2 : stars <= 4.5f ? 3 : 4;
+            string line = said[band].RandomElement();
+            if (dear && band >= 1 && band <= 3 && Rand.Chance(0.5f)) line = saidDear.RandomElement();
+            else if (band >= 3 && Rand.Chance(0.3f))
+            {
+                int purse = Purse(p);
+                if (purse == Pauper) line = saidPauper.RandomElement();
+                else if (purse == Magnate) line = saidMagnate.RandomElement();
+            }
+            return " \"" + line + "\"";
         }
 
         public static string TasteLabel(int taste) { return tasteLabel[Mathf.Clamp(taste, 0, tasteLabel.Length - 1)]; }
