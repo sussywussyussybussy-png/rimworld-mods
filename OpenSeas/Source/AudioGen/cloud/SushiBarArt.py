@@ -432,3 +432,50 @@ def icon_door():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarDoor.png')
 
 icon_door()
+
+# ---- tea: the bush (two looks), the dried leaves, and the pot with its cup
+def tea():
+    import math, os
+    S = 512
+    for name, seed in (('TeaPlantA', 21), ('TeaPlantB', 22)):
+        rnd = random.Random(seed)
+        img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        d.line([(256, 500), (256, 380)], fill=(96, 74, 50, 255), width=26)
+        for k in range(5):
+            a = math.radians(-160 + k * 35); d.line([(256, 420), (256 + 150 * math.cos(a), 420 + 150 * math.sin(a))], fill=(96, 74, 50, 255), width=12)
+        for k in range(70):
+            a = rnd.uniform(math.pi, 2 * math.pi); r = rnd.uniform(0, 1) ** 0.5 * 190
+            x, y = 256 + r * math.cos(a) * 1.05, 400 + r * math.sin(a) * 0.95
+            w = rnd.uniform(26, 40); g = rnd.randint(-14, 14)
+            young = y < 300 and rnd.random() < 0.4
+            c = (120 + g, 190 + g, 90) if young else (38 + g // 2, 104 + g, 62)
+            l = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ld = ImageDraw.Draw(l)
+            ld.ellipse([x - w, y - w * 0.45, x + w, y + w * 0.45], fill=c + (255,))
+            ld.line([(x - w * 0.8, y), (x + w * 0.8, y)], fill=(c[0] + 30, c[1] + 30, c[2] + 20, 255), width=3)
+            img.alpha_composite(l.rotate(rnd.uniform(-60, 60), resample=Image.BICUBIC, center=(x, y)))
+        os.makedirs(OUT + 'TeaPlant', exist_ok=True)
+        img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaPlant/' + name + '.png')
+
+    rnd = random.Random(23)
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([110, 330, 410, 420], fill=(0, 0, 0, 60))
+    for k in range(80):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.6 * 140
+        x, y = 256 + r * math.cos(a), 310 + r * math.sin(a) * 0.5 - (140 - r) * 0.35
+        b = rnd.uniform(0, 3.14); g = rnd.randint(-12, 12)
+        d.line([(x - 22 * math.cos(b), y - 12 * math.sin(b)), (x + 22 * math.cos(b), y + 12 * math.sin(b))], fill=(52 + g, 86 + g, 48, 255), width=12)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaLeaves.png')
+
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 380, 440, 460], fill=(0, 0, 0, 70))
+    d.polygon([(250, 250), (340, 210), (350, 240), (270, 300)], fill=(44, 46, 52, 255))            # spout
+    d.ellipse([90, 220, 290, 430], fill=(52, 54, 62, 255))                                         # body
+    d.ellipse([110, 236, 190, 300], fill=(92, 96, 108, 255))
+    d.ellipse([130, 206, 250, 246], fill=(36, 38, 44, 255)); d.ellipse([174, 186, 206, 216], fill=(36, 38, 44, 255))
+    d.arc([110, 100, 270, 300], 180, 360, fill=(110, 80, 50, 255), width=16)                       # handle
+    for k in range(5): d.ellipse([112 + k * 34, 330, 130 + k * 34, 348], fill=(80, 84, 94, 255))
+    d.rounded_rectangle([340, 340, 440, 430], radius=22, fill=(226, 228, 220, 255))                # cup
+    d.ellipse([340, 322, 440, 366], fill=(240, 242, 234, 255)); d.ellipse([352, 330, 428, 360], fill=(150, 180, 90, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaPot.png')
+
+tea()

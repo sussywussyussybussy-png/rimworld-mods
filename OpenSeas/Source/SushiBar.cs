@@ -45,6 +45,10 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// TEA (OS_TeaPot, made at a stove or the sushi counter from tea leaves, which are grown) kept in the stock ring is
+// poured for a diner who has no sake: always for a pauper, for the rest when there is no sake or half the time. It
+// is charged at twice its worth and the diner tips a little more. Nobody makes a scene over tea.
+//
 // IN SEASON (BarProgress.SeasonStyle). Each season favours a style: grilled fish in spring, raw in summer, fried in
 // the fall, stew in winter. A dish of the season's style is reviewed half a star better. The bar's pane, its menu
 // and the catch board say what is in season, and a message marks each change.
@@ -124,6 +128,7 @@ namespace OpenSeas
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
         public bool setCondiments = true;
+        public bool pourTea = true;
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public float banquetStars;
@@ -174,6 +179,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
+            Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref banquetStage, "banquetStage");
             Scribe_Values.Look(ref banquetUntil, "banquetUntil");
             Scribe_Values.Look(ref banquetAt, "banquetAt");
@@ -291,6 +297,8 @@ namespace OpenSeas
 
         // The first bottle of sake in reach, if the bar pours it.
         public Thing Sake() { return pourSake ? InReach("OS_Sake") : null; }
+
+        public Thing Tea() { return pourTea ? InReach("OS_TeaPot") : null; }
 
         // The first set of wasabi and soy in reach, if the bar sets them out.
         public Thing Condiments() { return setCondiments ? InReach("OS_CondimentSet") : null; }
@@ -790,7 +798,16 @@ namespace OpenSeas
             // a drink with it
             float drink = 0f;
             bool drank = false;
-            if (purse != Diners.Pauper || Rand.Chance(0.4f))
+            Thing pot = Tea();
+            bool tea = pot != null && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
+            if (tea)
+            {
+                drink = pot.MarketValue * 2f;
+                Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
+                if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
+                why += ", with a pot of tea";
+            }
+            else if (purse != Diners.Pauper || Rand.Chance(0.4f))
             {
                 Thing bottle = Sake();
                 if (bottle != null)
@@ -831,6 +848,7 @@ namespace OpenSeas
             if (regular) tip *= 1.5f;
             if (theUsual) tip *= 1.25f;
             if (drank) tip *= 1.33f;
+            if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
             Pay(silver);
@@ -1152,7 +1170,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 290f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 320f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1171,6 +1189,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
             {

@@ -1732,4 +1732,118 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- TEA. A crop, its leaves, and the pot brewed of them; a sushi bar pours it (Building_SushiBar.Tea). The plant
+       is modelled on the wasabi plant above. -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Tea</defName>
+    <label>tea bush</label>
+    <description>A dense, dark, glossy bush, kept low for picking. The young leaves are dried and brewed.</description>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TeaPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_TeaLeaves</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>6</growDays>
+      <visualSizeRange>0.3~0.85</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TeaLeaves</defName>
+    <label>tea leaves</label>
+    <description>The young leaves of the tea bush, rolled and dried. A stove or a sushi counter brews them by the pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TeaLeaves</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.6</MarketValue>
+      <Mass>0.02</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TeaPot</defName>
+    <label>pot of green tea</label>
+    <description>A small iron pot of green tea and a cup. Kept within reach of a sushi bar, it is poured for a diner who is not drinking sake, and they pay for it and tip a little better. It is not for the colony's own table.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TeaPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>7</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BrewTea</defName>
+    <label>brew pots of tea</label>
+    <description>Brew tea leaves by the pot. Eight leaves make two pots.</description>
+    <jobString>Brewing tea.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_TeaLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_TeaLeaves</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_TeaPot>2</OS_TeaPot>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
