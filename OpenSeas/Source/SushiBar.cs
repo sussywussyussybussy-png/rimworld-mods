@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TASTING FLIGHT (flight on the menu; Flight in Serve, lastFlight, the driver's flight; flightsSold). With the
+// box ticked, a wealthy diner, a magnate or the critic who has asked for nothing in particular takes a flight
+// half the time, if the stock can make one: three different plates of one style (three stacks that differ in
+// dish, fish or quality), the three finest of whichever style has them. All three are eaten and paid for, at 95%
+// of their worth together, and the review is of the best of the three, not the worst as with the set menu
+// ("a tasting flight of three, judged by the best"). The best plate's name, if it has one, is the one talked of.
+// The inspect pane counts the flights sold.
+//
 // THE BREAKFAST TRADE (breakfast on the menu; BreakfastNow, the top of Serve, FinishBreakfast; lastBreakfast, the
 // driver's breakfast; breakfasts). A bar that opens before 9h may sell breakfast until then: with the box ticked,
 // a pauper or a diner of ordinary means who is served before 9h is given a staff meal from the stock ring instead
@@ -476,6 +484,9 @@ namespace OpenSeas
         public bool setCondiments = true;
         public bool pourTea = true;
         public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
+        public bool flight;                         // tasting flights for the wealthy and the critic
+        public int flightsSold;
+        public bool lastFlight;                     // what Serve last handed over was a flight (not saved)
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
@@ -622,6 +633,8 @@ namespace OpenSeas
             Scribe_References.Look(ref musician, "musician");
             Scribe_Values.Look(ref lockIn, "lockIn");
             Scribe_Values.Look(ref restEvery, "restEvery");
+            Scribe_Values.Look(ref flight, "flight");
+            Scribe_Values.Look(ref flightsSold, "flightsSold");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref breakfasts, "breakfasts");
             Scribe_Values.Look(ref missDay, "missDay", -1);
@@ -988,6 +1001,31 @@ namespace OpenSeas
 
         // ---- the late shift
         public const int LateShiftEnd = 2;
+
+        // ---- the tasting flight
+        // Three different stacks of one style, finest first; null if no style has three.
+        List<Thing> Flight(List<Thing> stock)
+        {
+            List<Thing> found = null;
+            int foundBest = -1;
+            for (int style = Diners.Raw; style <= Diners.Grand; style++)
+            {
+                var of = new List<Thing>();
+                for (int i = 0; i < stock.Count; i++)
+                    if (stock[i] != null && Diners.StyleOf(stock[i].def) == style && stock[i].def.defName != "OS_Dish_GrilledFrame") of.Add(stock[i]);
+                if (of.Count < 3) continue;
+                of.Sort(delegate(Thing a, Thing b)
+                {
+                    CompDish ca = a.TryGetComp<CompDish>(), cb = b.TryGetComp<CompDish>();
+                    int qa = ca == null ? 2 : (int)ca.Quality, qb = cb == null ? 2 : (int)cb.Quality;
+                    return qa != qb ? qb.CompareTo(qa) : b.MarketValue.CompareTo(a.MarketValue);
+                });
+                CompDish top = of[0].TryGetComp<CompDish>();
+                int topQ = top == null ? 2 : (int)top.Quality;
+                if (topQ > foundBest) { foundBest = topQ; found = of.GetRange(0, 3); }
+            }
+            return found;
+        }
 
         // ---- the breakfast trade
         public bool BreakfastNow
@@ -2504,6 +2542,7 @@ namespace OpenSeas
             def = null; quality = 2; value = 0f; request = false; fish = null;
             lastSet = false;
             lastBreakfast = false;
+            lastFlight = false;
             if (BreakfastNow && diner != null && Diners.Purse(diner) <= Diners.Ordinary && !Critic.Is(diner) && !Rival.Is(diner))
             {
                 Thing meal = InReach("OS_StaffMeal");
@@ -2555,6 +2594,29 @@ namespace OpenSeas
                 }
             }
             // the set menu, for one with no wish of their own
+            if (pick == null && !BanquetOn && flight && (Critic.Is(diner) || Diners.Purse(diner) >= Diners.Wealthy) && Rand.Chance(0.5f))
+            {
+                List<Thing> three = Flight(stock);
+                if (three != null)
+                {
+                    CompDish best = three[0].TryGetComp<CompDish>();
+                    def = three[0].def;
+                    quality = best == null ? 2 : (int)best.Quality;
+                    fish = best == null ? null : best.fish;
+                    lastName = best == null ? null : best.name;
+                    lastCook = best == null ? null : best.madeBy;
+                    value = 0f;
+                    for (int i = 0; i < three.Count; i++)
+                    {
+                        value += three[i].MarketValue * 0.95f;
+                        Thing one3 = three[i].stackCount > 1 ? three[i].SplitOff(1) : three[i];
+                        if (!one3.Destroyed) one3.Destroy(DestroyMode.Vanish);
+                    }
+                    lastFlight = true;
+                    flightsSold++;
+                    return true;
+                }
+            }
             if (pick == null && !BanquetOn && setA != null && setB != null && setA != setB && Rand.Chance(0.4f))
             {
                 Thing first = null, second = null;
@@ -2650,6 +2712,11 @@ namespace OpenSeas
             float stars = starsByQuality[(int)q];
             string why = "";
             JobDriver_DineAtBar setDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (setDriver != null && setDriver.flight)
+            {
+                why = ", a tasting flight of three, judged by the best";
+                if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += 2f * def.GetStatValueAbstract(StatDefOf.Nutrition);
+            }
             bool tookSet = setDriver != null && setDriver.tookSet && setB != null;
             if (tookSet)
             {
@@ -3208,6 +3275,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
+            if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
             {
                 BarWorld bw = BarWorld.Get;
@@ -3784,7 +3852,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 920f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 950f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -3822,6 +3890,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
+            l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
             l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
             l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
@@ -4249,6 +4318,7 @@ namespace OpenSeas
         public bool tookSet;                // they were served the set menu: two plates
         public bool ceremony;               // the host made tea for them before the plate
         bool ceremonyAsked;
+        public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
         public bool soup;                   // they were given a cup of stock before the plate
@@ -4281,6 +4351,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
             Scribe_Values.Look(ref soup, "soup");
             Scribe_Values.Look(ref cookName, "cookName");
+            Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
         }
@@ -4323,7 +4394,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
