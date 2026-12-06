@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOST'S PATTER (Manner, HostManner, Knows; hostKnown, hostServed). Who the host is shows in the reviews. A kind
+// host has a kind word for half the diners (half a star); an abrasive one is sharp with half of them (half a star
+// off). A good-looking host is tipped a tenth more for each degree of beauty, and one with a passion for social
+// work a tenth more (a fifth for a burning passion). A host who has served the same regular three times knows
+// them: their usual is put down before they ask (waits count half, and a quarter more tip). A new host starts
+// from nothing, and an apprentice standing in knows nobody (the host's memory waits for them). The inspect pane
+// says what manner the host has.
+//
 // RESERVATIONS (takeBookings on the menu; bookings, Bookings in BarTick). A bar with a name (reputation 20) is sent
 // bookings in the morning: one or two seats for that evening, from 17h. From then the next people to sit down are
 // the ones who booked; free seats fill at once for them, and if nobody is visiting a party is sent for. A diner who
@@ -184,6 +192,10 @@ namespace OpenSeas
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
         public bool bookingsCalled;
+        public const int KnowsAfter = 3;
+        public Pawn patterHost;                             // whose memory the two lists below are
+        public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
+        public List<int> hostTimes = new List<int>();       // and how often
         public Pawn apprentice;             // the second pair of hands
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
@@ -254,6 +266,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookings, "bookings");
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
+            Scribe_References.Look(ref patterHost, "patterHost");
+            Scribe_Collections.Look(ref hostServed, "hostServed", LookMode.Reference);
+            Scribe_Collections.Look(ref hostTimes, "hostTimes", LookMode.Value);
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
             Scribe_Collections.Look(ref queued, "queued", LookMode.Value);
             Scribe_Values.Look(ref queueDay, "queueDay", -1);
@@ -653,6 +668,73 @@ namespace OpenSeas
             return false;
         }
 
+        // ---- the host's patter
+        static int TraitDegree(Pawn p, string defName)
+        {
+            if (p == null || p.story == null || p.story.traits == null) return 0;
+            TraitDef d = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+            if (d == null || !p.story.traits.HasTrait(d)) return 0;
+            int deg = p.story.traits.DegreeOfTrait(d);
+            return deg == 0 ? 1 : deg;
+        }
+
+        static int SocialPassion(Pawn p)
+        {
+            if (p == null || p.skills == null) return 0;
+            SkillRecord s = p.skills.GetSkill(SkillDefOf.Social);
+            return s == null ? 0 : s.passion == Passion.Major ? 2 : s.passion == Passion.Minor ? 1 : 0;
+        }
+
+        void PatterTidy()
+        {
+            if (hostServed == null) hostServed = new List<Pawn>();
+            if (hostTimes == null) hostTimes = new List<int>();
+            // while the apprentice stands in, the memory is still the true host's and waits for them
+            Pawn owner = covering && apprentice != null ? apprentice : host;
+            if (patterHost != owner) { patterHost = owner; hostServed.Clear(); hostTimes.Clear(); }
+            while (hostTimes.Count < hostServed.Count) hostTimes.Add(0);
+            while (hostTimes.Count > hostServed.Count) hostTimes.RemoveAt(hostTimes.Count - 1);
+            for (int i = hostServed.Count - 1; i >= 0; i--)
+                if (hostServed[i] == null || !Regulars.Is(hostServed[i])) { hostServed.RemoveAt(i); hostTimes.RemoveAt(i); }
+        }
+
+        // Has this host served this regular often enough to know them?
+        public bool Knows(Pawn diner)
+        {
+            if (host == null || diner == null || covering) return false;
+            PatterTidy();
+            int at = hostServed.IndexOf(diner);
+            return at >= 0 && hostTimes[at] >= KnowsAfter;
+        }
+
+        void Served(Pawn diner)
+        {
+            if (host == null || diner == null || covering || !Regulars.Is(diner)) return;
+            PatterTidy();
+            int at = hostServed.IndexOf(diner);
+            if (at < 0) { hostServed.Add(diner); hostTimes.Add(1); return; }
+            hostTimes[at]++;
+            if (hostTimes[at] == KnowsAfter)
+                Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public string HostManner()
+        {
+            if (host == null) return null;
+            List<string> parts = new List<string>();
+            if (TraitDegree(host, "Kind") != 0) parts.Add("kind (half a star from half the diners)");
+            if (TraitDegree(host, "Abrasive") != 0) parts.Add("abrasive (half a star lost with half the diners)");
+            int looks = TraitDegree(host, "Beauty");
+            if (looks > 0) parts.Add("good to look at (tips +" + (looks * 10) + "%)");
+            int love = SocialPassion(host);
+            if (love > 0) parts.Add("loves the work (tips +" + (love * 10) + "%)");
+            PatterTidy();
+            int known = 0;
+            if (!covering) for (int i = 0; i < hostTimes.Count; i++) if (hostTimes[i] >= KnowsAfter) known++;
+            if (known > 0) parts.Add("knows " + known + (known == 1 ? " regular" : " regulars"));
+            return parts.Count == 0 ? null : string.Join(", ", parts.ToArray());
+        }
+
         // ---- reservations
         public bool BookedNow
         {
@@ -1010,11 +1092,17 @@ namespace OpenSeas
             float stars = starsByQuality[(int)q];
             string why = "";
             bool seated = BarProgress.SeatAt(Map, diner.Position);
+            bool known = false;
+            try { known = Knows(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
+            if (known) waited /= 2;
             if (waited > 1200) { stars -= seated ? 0.5f : 1f; why = ", after a long wait"; }
             else if (waited > 600 && !seated) { stars -= 0.5f; why = ", after a wait"; }
             if (BarProgress.LanternNear(this)) stars += 0.5f;
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
+            if (TraitDegree(host, "Kind") != 0 && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with a kind word from the host"; }
+            if (TraitDegree(host, "Abrasive") != 0 && Rand.Chance(0.5f)) { stars -= 0.5f; why += ", though the host was sharp with them"; }
             try
             {
                 Room room = this.GetRoom(RegionType.Set_All);
@@ -1050,7 +1138,9 @@ namespace OpenSeas
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
-            if (theUsual) { stars += 0.5f; why += ", and given their usual"; }
+            if (theUsual) { stars += 0.5f; why += known ? ", and given their usual before they asked" : ", and given their usual"; }
+            try { Served(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223403); }
             // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
             float sides = 0f;
             {
@@ -1116,7 +1206,10 @@ namespace OpenSeas
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
-            if (theUsual) tip *= 1.25f;
+            if (theUsual) tip *= known ? 1.5f : 1.25f;
+            int looks = TraitDegree(host, "Beauty");
+            if (looks > 0) tip *= 1f + 0.1f * looks;
+            tip *= 1f + 0.1f * SocialPassion(host);
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (feast)
@@ -1282,6 +1375,12 @@ namespace OpenSeas
             else if (!Hours) sb.AppendLine("Open from " + OpenHour + "h to " + CloseHour + "h. Host: " + host.LabelShort + ".");
             else if (!HostAvailable) sb.AppendLine("Open, but " + host.LabelShort + " cannot serve just now.");
             else sb.AppendLine("Open. Host: " + host.LabelShort + ".");
+            if (open && host != null)
+            {
+                string manner = null;
+                try { manner = HostManner(); } catch (Exception) { }
+                if (manner != null) sb.AppendLine("Host's manner: " + manner + ".");
+            }
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }

@@ -4,10 +4,10 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 34: the top idea in the backlog at the bottom** (it is "Host's patter"). Rounds 1 to
-33 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Next: Part 6, round 35: the top idea in the backlog at the bottom** (it is "Fish stock"). Rounds 1 to
+34 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
-named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations) are done. Part 6 goes
+named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter) are done. Part 6 goes
 on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art, sound, "to check
 locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push. Read the
 code the idea touches first (`Source/SushiBar.cs`, `Source/BarProgress.cs`, `Source/Cooking.cs`,
@@ -537,13 +537,31 @@ To check locally (untested; restart RimWorld after building):
   "not honoured" message, and the reputation drops.
 - Accept a banquet: no booking message that morning.
 
+### Part 6 round 34, the host's patter
+`Source/SushiBar.cs` only (header "THE HOST'S PATTER"). In `Finished`: a host with the Kind trait gives half
+the diners half a star (", with a kind word from the host"); an Abrasive host costs half of them half a star
+(", though the host was sharp with them"); the Beauty trait adds a tenth to tips per degree (ugly hosts lose
+nothing); a passion for Social adds a tenth, a burning one a fifth. Traits are looked up by def name ("Kind",
+"Abrasive", "Beauty") so a missing one does nothing. The bar keeps `hostServed`/`hostTimes` for `patterHost`:
+after three servings to the same regular the host knows them (a message says so); from then that regular's
+waits count half, the review says "given their usual before they asked", and the usual's tip bonus is 1.5
+instead of 1.25. A new host starts from nothing; while the apprentice stands in, nothing is counted or known
+and the host's memory waits. The inspect pane has a "Host's manner:" line.
+
+To check locally (untested; restart RimWorld after building):
+- An old save loads with no errors.
+- Make a Kind colonist the host: about half the reviews carry "with a kind word from the host" and the
+  inspect pane reads "Host's manner: kind (...)". Same with Abrasive, Beautiful/Pretty and a Social passion.
+- Serve one regular three times with the same host: the "knows ... by now" message, then "given their usual
+  before they asked" when their usual is served, and "knows 1 regular" on the inspect pane.
+- Change the host: the line goes. Let the apprentice stand in and back: the host still knows them after.
+- Trait def names ("Kind", "Abrasive", "Beauty") were written from memory: if a line never shows, check them.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **Host's patter.** The host's traits and passions colour reviews (kind, abrasive, beautiful), and a
-    host who has served a regular often remembers their usual.
 2. **Fish stock.** Bones and scraps simmered into a pot of stock at a stove: a stew made with stock in reach
     is a quality step better.
 3. **Staff perks.** A host and cooks who eat a staff meal before the bar opens work the evening faster
@@ -638,3 +656,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     diner is spawned as that person, and serving the wish doubles the booking's tip.
 47. **No-shows.** Now and then a booking does not turn up: the seat it held was kept empty for an hour, and
     a "Take a deposit" option on the menu pays the bar a little when that happens but halves bookings.
+99. **Host's day off.** A host who has worked five evenings running is tired of smiling (half a star off
+    until they have a day with the bar shut or the apprentice covering); the menu shows the count.
+99. **Greeting at the door.** A host who knows a regular walks to the door to meet them: the regular skips
+    the queue, and other diners waiting see it and want to become regulars sooner.
