@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// COOK TO ORDER (the button of that name; Unmet, CookToOrder). When somebody is sitting unserved and the stock has
+// no dish of the style they want, the button is there. It puts one of a dish of that style on the bill list of the
+// nearest counter or stove that can make it, at the top, for each such diner - or adds one to a bill for it that is
+// there already. A cook still has to do the work, and the diner's patience does not wait.
+//
 // THE TANK ON SHOW (BarProgress.TankFish; JobDriver_DineAtBar.pointed). One diner in four who sits at a bar with a
 // stocked tank in reach points at a fish in it. They then wait, for up to three quarters of their patience, for a dish
 // made of that kind of fish to be in the stock; if one comes they take it and think a whole star better of the bar,
@@ -163,7 +168,7 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -1140,6 +1145,20 @@ namespace OpenSeas
                 icon = nameIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_NameBar(this)); }
             };
+            List<int> unmet = Unmet();
+            if (unmet.Count > 0)
+            {
+                if (orderIcon == null) orderIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOrder", false) ?? BaseContent.BadTex;
+                string wants = "";
+                for (int i = 0; i < unmet.Count; i++) wants += (i > 0 ? ", " : "") + Diners.TasteLabel(unmet[i]);
+                yield return new Command_Action
+                {
+                    defaultLabel = "Cook to order",
+                    defaultDesc = "Diners are waiting for what the stock does not have: " + wants + ". This puts one dish for each of them at the top of the bills of the nearest counter or stove that can make it.",
+                    icon = orderIcon,
+                    action = delegate { CookToOrder(); }
+                };
+            }
             Pawn plant = Rival.Spotted(this);
             if (plant != null)
             {
@@ -1172,6 +1191,92 @@ namespace OpenSeas
                     action = delegate { DeclineBanquet(); }
                 };
             }
+        }
+
+        // The style each seated, unserved diner wants and the stock cannot give them (one entry a diner).
+        List<int> Unmet()
+        {
+            var list = new List<int>();
+            if (!Spawned || BanquetOn) return list;
+            List<Thing> stock = null;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.jobs == null) continue;
+                JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || !d.Unserved) continue;
+                int taste = Diners.Taste(p);
+                if (taste == Diners.Any) continue;
+                if (stock == null) stock = Stock();
+                bool have = false;
+                for (int k = 0; k < stock.Count; k++) if (Diners.StyleOf(stock[k].def) == taste) { have = true; break; }
+                if (!have) list.Add(taste);
+            }
+            return list;
+        }
+
+        void CookToOrder()
+        {
+            List<int> unmet = Unmet();
+            int placed = 0;
+            string where = null;
+            for (int i = 0; i < unmet.Count; i++)
+            {
+                try
+                {
+                    Building_WorkTable table;
+                    RecipeDef recipe = RecipeFor(unmet[i], out table);
+                    if (recipe == null || table == null) continue;
+                    Bill_Production bill = null;
+                    for (int k = 0; k < table.billStack.Count; k++)
+                    {
+                        Bill_Production b = table.billStack[k] as Bill_Production;
+                        if (b != null && b.recipe == recipe && b.repeatMode == BillRepeatModeDefOf.RepeatCount && !b.suspended) { bill = b; break; }
+                    }
+                    if (bill != null) bill.repeatCount++;
+                    else
+                    {
+                        bill = recipe.MakeNewBill() as Bill_Production;
+                        if (bill == null) continue;
+                        bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+                        bill.repeatCount = 1;
+                        table.billStack.AddBill(bill);
+                    }
+                    int at = table.billStack.IndexOf(bill);
+                    if (at > 0) table.billStack.Reorder(bill, -at);
+                    placed++;
+                    where = table.LabelShort;
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] cooking to order: " + e, 81223398); }
+            }
+            if (placed > 0) Messages.Message(placed + (placed == 1 ? " dish has" : " dishes have") + " been ordered for " + Label + (placed == 1 ? " at the " + where : "") + ".", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            else Messages.Message("No counter or stove on this map can make what they are waiting for.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // The cheapest dish of this style that can be made now, and the nearest work table that makes it.
+        RecipeDef RecipeFor(int style, out Building_WorkTable table)
+        {
+            table = null;
+            RecipeDef best = null;
+            float bestDist = float.MaxValue, bestValue = float.MaxValue;
+            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            {
+                Building_WorkTable t = b as Building_WorkTable;
+                if (t == null || !t.Spawned || t.def.AllRecipes == null) continue;
+                float dist = t.Position.DistanceToSquared(Position);
+                List<RecipeDef> recipes = t.def.AllRecipes;
+                for (int i = 0; i < recipes.Count; i++)
+                {
+                    RecipeDef r = recipes[i];
+                    if (r == null || r.products == null || r.products.Count == 0 || !r.AvailableNow) continue;
+                    ThingDef made = r.products[0].thingDef;
+                    if (!Dishes.IsDish(made) || Diners.StyleOf(made) != style || offMenu.Contains(made)) continue;
+                    float value = made.BaseMarketValue;
+                    // the nearest table first; at one table, the plainest dish
+                    if (dist < bestDist || (dist == bestDist && value < bestValue)) { best = r; table = t; bestDist = dist; bestValue = value; }
+                }
+            }
+            return best;
         }
 
         void ShowTheDoor(Pawn plant)

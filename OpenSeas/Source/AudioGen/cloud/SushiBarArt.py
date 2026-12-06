@@ -523,3 +523,16 @@ def ice_box():
     img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'IceBox.png')
 
 ice_box()
+
+# ---- the Cook to order button: an order slip on a spike and a pan
+def icon_order():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([90, 250, 370, 450], fill=(40, 42, 50, 255)); d.ellipse([116, 270, 344, 430], fill=(74, 78, 90, 255))
+    d.line([(340, 300), (480, 220)], fill=(110, 76, 46, 255), width=34)
+    d.ellipse([170, 310, 290, 390], fill=(240, 150, 80, 255)); d.ellipse([196, 326, 240, 356], fill=(250, 200, 140, 255))
+    d.polygon([(60, 40), (250, 40), (250, 230), (220, 210), (190, 230), (160, 210), (130, 230), (100, 210), (60, 230)], fill=(250, 244, 226, 255))
+    for k in range(4): d.line([(86, 76 + k * 34), (224 - (k % 2) * 50, 76 + k * 34)], fill=(60, 54, 56, 255), width=12)
+    d.ellipse([140, 20, 170, 50], fill=(206, 46, 54, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarOrder.png')
+
+icon_order()
