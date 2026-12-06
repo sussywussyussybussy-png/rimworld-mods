@@ -2117,6 +2117,15 @@ namespace OpenSeas
                 if (taste != Diners.Any)
                     for (int i = 0; i < stock.Count; i++) if (Diners.StyleOf(stock[i].def) == taste) liked.Add(stock[i]);
                 List<Thing> from = liked.Count > 0 ? liked : stock;
+                if (purse != Diners.Pauper)
+                {
+                    // a grilled frame is a pauper's plate: the rest take one only when there is nothing else
+                    var better = new List<Thing>();
+                    for (int i = 0; i < from.Count; i++) if (from[i].def.defName != "OS_Dish_GrilledFrame") better.Add(from[i]);
+                    if (better.Count == 0 && from != stock)
+                        for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName != "OS_Dish_GrilledFrame") better.Add(stock[i]);
+                    if (better.Count > 0) from = better;
+                }
                 if (purse == Diners.Pauper || purse >= Diners.Wealthy)
                 {
                     float best = -1f;
@@ -3828,7 +3837,7 @@ namespace OpenSeas
             string n = d.defName;
             if (n.StartsWith("OS_Dish_Signature") || n == "OS_Dish_Omakase") return Grand;
             if (n == "OS_Dish_Tempura") return Fried;
-            if (n == "OS_Dish_GrilledFish") return Grilled;
+            if (n == "OS_Dish_GrilledFish" || n == "OS_Dish_GrilledFrame") return Grilled;
             if (n == "OS_Dish_FishStew") return Stew;
             return Raw;
         }

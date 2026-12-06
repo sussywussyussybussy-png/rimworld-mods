@@ -156,7 +156,7 @@ namespace OpenSeas
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (d == null || d.ingestible == null) continue;
-                if (d.defName == Cooking.ScrapsName) continue;        // trimmings are not a fish to cook with
+                if (d.defName == Cooking.ScrapsName || d.defName == Cooking.FrameName) continue;        // trimmings and bones are not a fish to cook with
                 if (!LooksLikeFish(d) && !listed.Contains(d)) continue;
                 all.Add(d);
                 if (IsSashimi(d)) tiers[d] = Legendary; else plain.Add(d);
@@ -336,6 +336,10 @@ namespace OpenSeas
             try { scraps = Scraps(ingredients); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping the trimmings: " + e, 81223392); }
             if (scraps != null) yield return scraps;
+            Thing frame = null;
+            try { frame = Frame(ingredients); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping the bones: " + e, 81223446); }
+            if (frame != null) yield return frame;
         }
 
         // Cutting fine fish for a dish leaves trimmings: the better the best fish in it, the more of them (one for fine,
@@ -359,6 +363,23 @@ namespace OpenSeas
         }
 
         public const string ScrapsName = "OS_FishScraps";
+        public const string FrameName = "OS_FishFrame";
+
+        // BONES. Whatever fish goes into a dish, its frame is left on the board: head, backbone and tail with the meat
+        // that would not come off. Fine fish and better always leave one worth keeping, common fish half the time. A
+        // pot will take five frames where it takes ten trimmings (OS_SimmerFrames), and a frame salted and grilled
+        // (OS_GrillFrames, OS_Dish_GrilledFrame) is the cheapest plate a bar can sell: paupers reach for it, and nobody
+        // else will while there is anything better (where Building_SushiBar picks a diner's plate).
+        static Thing Frame(List<Thing> ingredients)
+        {
+            if (ingredients == null) return null;
+            int best = -1;
+            for (int i = 0; i < ingredients.Count; i++)
+                if (ingredients[i] != null && !FishTiers.IsSashimi(ingredients[i].def)) best = Mathf.Max(best, FishTiers.Of(ingredients[i].def));
+            if (best < 0 || (best < FishTiers.Fine && !Rand.Chance(0.5f))) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FrameName);
+            return def == null ? null : ThingMaker.MakeThing(def);
+        }
         public const string StockName = "OS_FishStock";        // a pot of it in a stew makes the stew a step finer
 
         static Thing Scraps(List<Thing> ingredients)

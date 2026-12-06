@@ -1039,3 +1039,36 @@ def icon_export():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarExport.png')
 
 icon_export()
+
+# ---- bones: the frame left when a fish is cut for a dish, and the same grilled on a plate
+def fish_frame():
+    for name, bone, plate in (('FishFrame', (236, 230, 214), False), ('GrilledFrame', (196, 140, 78), True)):
+        S = 512
+        img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        if plate:
+            d.ellipse([40, 150, 472, 420], fill=(52, 58, 70, 255))
+            d.ellipse([58, 162, 454, 400], fill=(232, 228, 216, 255))
+            d.ellipse([84, 180, 428, 380], fill=(244, 241, 232, 255))
+        else:
+            d.ellipse([70, 330, 450, 410], fill=(0, 0, 0, 60))
+        dark = tuple(int(c * 0.7) for c in bone)
+        # backbone, ribs above and below, tail fan, head
+        d.line([(170, 285), (400, 270)], fill=dark + (255,), width=16)
+        d.line([(170, 283), (400, 268)], fill=bone + (255,), width=9)
+        for k in range(9):
+            x = 190 + k * 22; y = 283 - k
+            ln = 62 - abs(k - 3) * 6
+            d.line([(x, y), (x + 14, y - ln)], fill=bone + (255,), width=6)
+            d.line([(x, y), (x + 14, y + ln * 0.8)], fill=bone + (255,), width=6)
+        d.polygon([(396, 269), (462, 214), (446, 270), (466, 322)], fill=bone + (255,), outline=dark + (255,))
+        d.polygon([(72, 290), (120, 236), (184, 250), (190, 316), (124, 334)], fill=bone + (255,), outline=dark + (255,))
+        d.ellipse([112, 262, 142, 292], fill=(40, 36, 34, 255))
+        d.line([(74, 292), (130, 304)], fill=dark + (255,), width=5)
+        if plate:
+            for k in range(6):
+                x = 200 + k * 34
+                d.line([(x, 250), (x + 10, 300)], fill=(70, 44, 26, 255), width=7)        # grill marks
+            d.ellipse([330, 330, 378, 362], fill=(250, 226, 96, 255))        # a wedge of citron
+        img.resize((128, 128), Image.LANCZOS).save(OUT + name + '.png')
+
+fish_frame()

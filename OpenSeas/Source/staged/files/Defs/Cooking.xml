@@ -3271,4 +3271,121 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- BONES. A frame comes off the board with a dish made of fish (Cooking.Frame). Frames make stock at twice the
+       rate of trimmings, and one grilled is the cheapest plate a bar sells: a pauper's snack. -->
+  <ThingDef ParentName="OS_SashimiBase">
+    <defName>OS_FishFrame</defName>
+    <label>fish frame</label>
+    <description>Head, backbone and tail, with the meat that would not come off: what is left when a fish has been cut for a dish. Five of them simmered make two pots of stock, twice what trimmings give, and one salted and grilled crisp is a snack that a sushi bar can sell for next to nothing. They do not keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FishFrame</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.05</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>RawBad</preferability>
+    </ingestible>
+    <comps Inherit="False">
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>2</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_SimmerFrames</defName>
+    <label>simmer fish frames</label>
+    <description>Simmer fish frames for hours and strain what is left. Bones give far more than trimmings do: five frames make two pots of stock.</description>
+    <jobString>Simmering fish stock.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>1200</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishFrame</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_FishFrame</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_FishStock>2</OS_FishStock>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_GrilledFrame</defName>
+    <label>grilled fish frame</label>
+    <description>A fish frame salted and grilled until the bones crackle, picked at with the fingers. It costs the kitchen nothing and the diner very little: at a sushi bar the poor order it gladly, and nobody else will while there is anything better on the counter.\n\nA dish has a quality, here from the cook's hand alone; a better dish lifts the mood more and sells for more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/GrilledFrame</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Nutrition>0.35</Nutrition>
+      <WorkToMake>250</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_GrillFrames</defName>
+    <label>grill a fish frame</label>
+    <description>Salt two fish frames and grill them crisp. A cheap snack for the bar.</description>
+    <jobString>Grilling a fish frame.</jobString>
+    <workAmount>250</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishFrame</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_FishFrame</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_GrilledFrame>1</OS_Dish_GrilledFrame>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
