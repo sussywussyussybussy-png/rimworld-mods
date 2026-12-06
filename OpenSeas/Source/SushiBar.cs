@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE WEDDING PARTY (weddingStage, weddingDay, weddingGuests, weddingServed, weddingStars, weddingCake, nextWedding;
+// Wedding in BarTick, WeddingNow, WeddingAt, the lines in Finished). A bar with a name (reputation 45) is, every
+// three or four weeks, booked for a wedding three days ahead: twice as many guests as it has seats, from 17h to
+// closing, and the couple want a centrepiece, which is any one legendary dish served to the party. On the evening
+// two parties of visitors are called, every seat fills at once, and every plate served at ANY bar on the map counts
+// toward the wedding (so a second bar helps, and so does serving fast and seating the queue). At closing: all the
+// guests fed and the centrepiece served pays a fee and lifts the bar's name; half the guests or more is forgiven;
+// fewer costs the bar's name. Ordinary bookings are not taken on the day. There is no declining it.
+//
 // THE PATRON (patronName, patronEvenings; in Banquet and EndBanquet). A magnate whose banquet was perfect (every
 // course served and the reviews at 4.75 stars or better) becomes the bar's patron and is given a name. From then on
 // the banquets are theirs: the next is asked for a season (fifteen days) after the last instead of when chance has
@@ -395,6 +404,9 @@ namespace OpenSeas
         public override string Label { get { return barName.NullOrEmpty() ? base.Label : barName; } }
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
+        public int weddingStage, weddingDay = -1, weddingGuests, weddingServed, nextWedding = -1;   // stage 1: booked; 2: tonight
+        public float weddingStars;
+        public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
         public int patronEvenings;                  // how many perfect evenings they have had here
         static readonly string[] patronFirst = { "Madame", "Lord", "Lady", "Captain", "Old", "Doctor", "Baron", "Mistress" };
@@ -531,6 +543,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref banquetStars, "banquetStars");
             Scribe_Values.Look(ref nextBanquet, "nextBanquet");
             Scribe_Values.Look(ref patronName, "patronName");
+            Scribe_Values.Look(ref weddingStage, "weddingStage");
+            Scribe_Values.Look(ref weddingDay, "weddingDay", -1);
+            Scribe_Values.Look(ref weddingGuests, "weddingGuests");
+            Scribe_Values.Look(ref weddingServed, "weddingServed");
+            Scribe_Values.Look(ref nextWedding, "nextWedding", -1);
+            Scribe_Values.Look(ref weddingStars, "weddingStars");
+            Scribe_Values.Look(ref weddingCake, "weddingCake");
             Scribe_Values.Look(ref patronEvenings, "patronEvenings");
             Scribe_Defs.Look(ref banquetFish, "banquetFish");
             Scribe_Values.Look(ref banquetDrinks, "banquetDrinks");
@@ -877,6 +896,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Birthday(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday: " + e, 81223410); }
+            try { Wedding(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding party: " + e, 81223442); }
             try { Bookings(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's bookings: " + e, 81223401); }
             int season = BarProgress.SeasonStyle(Map);
@@ -909,7 +930,7 @@ namespace OpenSeas
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = BanquetOn || BookedNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
+            float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
             chance *= SignDraw;
             if (FestivalNow) chance *= 2f;
@@ -1479,6 +1500,68 @@ namespace OpenSeas
             get { return bookings > 0 && !BanquetOn && Spawned && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < closeHour; }
         }
 
+        // ---- the wedding party
+        public bool WeddingNow { get { return weddingStage == 2; } }
+        int WeddingFee { get { return Mathf.RoundToInt((300f + reputation * 10f) / 10f) * 10; } }
+
+        // The bar on this map that has a wedding on tonight, if any.
+        Building_SushiBar WeddingAt()
+        {
+            if (WeddingNow) return this;
+            foreach (Building_SushiBar b in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (b != null && b.Spawned && b.WeddingNow) return b;
+            return null;
+        }
+
+        void Wedding(int now)
+        {
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (nextWedding < 0) nextWedding = now + Rand.Range(8 * Day, 16 * Day);
+            if (weddingStage == 0)
+            {
+                if (!open || host == null || reputation < 45f || now < nextWedding || banquetStage >= 1 || h < 8 || h > 12) return;
+                if (openHour > BookHour || closeHour < BookHour + 3) { nextWedding = now + 5 * Day; return; }
+                nextWedding = now + Rand.Range(20 * Day, 28 * Day);
+                weddingDay = (day + 3) % 60;
+                weddingGuests = SeatCount * 2;
+                weddingServed = 0; weddingStars = 0f; weddingCake = false;
+                weddingStage = 1;
+                Find.LetterStack.ReceiveLetter("A wedding at the sushi bar",
+                    "A couple who ate at " + Label + " once want their wedding party there, on the third evening from now, from " + BookHour + "h until the bar closes. There will be " + weddingGuests + " guests, which is twice the bar's seats: they must be served quickly so the seats turn over, and plates served at any other bar on the map count too.\n\nThey also want a centrepiece: one dish of legendary quality served to somebody in the party.\n\nIf all " + weddingGuests + " are fed and the centrepiece is served, the families pay " + WeddingFee + " silver over the price of the plates and the bar's name rises. If fewer than half are fed, it falls. Stock the ring well.",
+                    LetterDefOf.PositiveEvent, new LookTargets(this));
+                return;
+            }
+            if (weddingStage == 1)
+            {
+                if (day != weddingDay || h < BookHour) return;
+                if (BanquetOn || !open) { weddingStage = 0; Messages.Message("The wedding party found " + Label + " taken or shut, and went elsewhere.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false); reputation = Mathf.Max(0f, reputation - 4f); return; }
+                weddingStage = 2;
+                bookings = 0;
+                bool a = Invite(), b = Invite();
+                Find.LetterStack.ReceiveLetter("The wedding party", "The wedding party is arriving at " + Label + ": " + weddingGuests + " to feed before " + closeHour + "h, and one legendary dish for the centrepiece." + (a || b ? "" : " (No visitors could be called just now: those already on the map will have to do.)"), LetterDefOf.PositiveEvent, new LookTargets(this));
+                return;
+            }
+            if (day == weddingDay && h < closeHour) return;
+            // the evening is over
+            weddingStage = 0;
+            float mean = weddingServed > 0 ? weddingStars / weddingServed : 0f;
+            string tally = weddingServed + " of " + weddingGuests + " guests were fed (" + mean.ToString("0.0") + " stars), and the centrepiece " + (weddingCake ? "was served" : "never came") + ".";
+            if (weddingServed >= weddingGuests && weddingCake)
+            {
+                int fee = WeddingFee;
+                Pay(fee);
+                reputation = Mathf.Min(100f, reputation + 8f);
+                Find.LetterStack.ReceiveLetter("The wedding was a success", "At " + Label + ", " + tally + " The families have paid " + fee + " silver over the price of the plates, and half the county was there to see it.", LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            else if (weddingServed * 2 >= weddingGuests)
+                Find.LetterStack.ReceiveLetter("The wedding went well enough", "At " + Label + ", " + tally + " Nobody went home hungry enough to complain, and nobody paid more than the price of the plates.", LetterDefOf.NeutralEvent, new LookTargets(this));
+            else
+            {
+                reputation = Mathf.Max(0f, reputation - 8f);
+                Find.LetterStack.ReceiveLetter("The wedding was a failure", "At " + Label + ", " + tally + " It is what the guests will remember about the day.", LetterDefOf.NegativeEvent, new LookTargets(this));
+            }
+        }
+
         void Bookings(int now)
         {
             int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
@@ -1494,6 +1577,7 @@ namespace OpenSeas
                 bookedDay = day;
                 bookingsCalled = false;
                 if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
+                if (weddingStage >= 1 && weddingDay == day) return;
                 if (openHour > BookHour || closeHour < BookHour + 2) return;
                 int n = Rand.Chance(0.25f + reputation / 200f) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
                 if (n == 0) return;
@@ -2162,6 +2246,17 @@ namespace OpenSeas
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { festivalStars += stars; festivalPlates++; }
+            try
+            {
+                Building_SushiBar wed = feast ? null : WeddingAt();
+                if (wed != null)
+                {
+                    wed.weddingServed++; wed.weddingStars += stars;
+                    if (q == QualityCategory.Legendary && !wed.weddingCake) { wed.weddingCake = true; why += ", the centrepiece of the wedding"; Messages.Message("The wedding's centrepiece has been served: a legendary " + def.label + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false); }
+                    else why += ", at the wedding";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate at the wedding: " + e, 81223443); }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
@@ -2423,6 +2518,8 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
+            else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
             if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");
             if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: prices at 150%, a thin crowd");
             if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
