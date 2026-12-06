@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CREDIT LIMIT (tabLimit on the menu; GenerousTabs; in Finished with the tab). A bar that runs tabs sets the
+// most a regular may owe (50 to 500 silver, 200 to begin with). A plate dearer than the room left goes on the tab
+// up to the limit and the rest is paid on the spot, and the review says so. A generous limit, 300 or more, is a
+// draw in itself: regulars who may still run a tab come back a sixth sooner (in Regulars.Arrive).
+//
 // ICED TEA (icedTeas; in Finished with the pot of tea; the recipe OS_PourIcedTea). In summer, a bar with a block
 // of cut ice within its ring pours its tea over ice: the review says so, the diner tips as if they had drunk sake
 // (a third more), and one pot in four takes the block with it as it melts. Out of summer, or with no ice, tea is
@@ -631,6 +636,8 @@ namespace OpenSeas
         public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
+        public int tabLimit = 200;                  // the most a regular may owe
+        public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public bool showName = true;            // the name is drawn over the bar on the map
@@ -817,6 +824,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref collectedDay, "collectedDay", -1);
             Scribe_Values.Look(ref collectedUsed, "collectedUsed");
             Scribe_Values.Look(ref runTabs, "runTabs");
+            Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -3588,7 +3596,10 @@ namespace OpenSeas
                     Regulars.AddTab(diner, -owed);
                     Pay(settled);
                 }
-                Regulars.AddTab(diner, silver);
+                int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
+                int cash = Mathf.Max(0, silver - room);
+                if (silver - cash > 0) Regulars.AddTab(diner, silver - cash);
+                if (cash > 0) { Pay(cash); why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
             }
             else Pay(silver);
             served++;
@@ -4482,7 +4493,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1010f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1060f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -4526,6 +4537,11 @@ namespace OpenSeas
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
+            if (bar.runTabs)
+            {
+                l.Label("The most a regular may owe: " + bar.tabLimit + " silver" + (bar.tabLimit >= 300 ? " (generous: regulars with a tab come back sooner)" : ""), -1f, (TipSignal?)new TipSignal("A plate dearer than the room left on a regular's tab goes on the tab up to this limit, and the rest is paid on the spot. At 300 or more the limit is a draw in itself: regulars who may run a tab come back a sixth sooner. A tab is at risk until it is settled, and one left a season is written off."));
+                bar.tabLimit = Mathf.RoundToInt(l.Slider(Mathf.Clamp(bar.tabLimit, 50, 500), 50f, 500f) / 10f) * 10;
+            }
             l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");

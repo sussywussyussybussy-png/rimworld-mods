@@ -1079,7 +1079,9 @@ namespace OpenSeas
             for (int i = 0; i < w.regulars.Count; i++)
             {
                 Pawn r = w.regulars[i];
-                if (r == null || r.Spawned || now - w.regularSeen[i] < (HasBottle(r) ? Away * 2 / 3 : Away)) continue;     // a bottle waiting brings them back sooner
+                int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
+                if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
+                if (r == null || r.Spawned || now - w.regularSeen[i] < away) continue;
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
                 IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
