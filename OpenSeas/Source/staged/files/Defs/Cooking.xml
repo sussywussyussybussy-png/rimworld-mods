@@ -2618,4 +2618,34 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE HALL OF FAME (Source/FameScroll.cs): a scroll of the named dishes the bars have served. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FameScroll</defName>
+    <label>scroll of names</label>
+    <description>A long paper scroll hung on a stand. Whenever one of the colony's bars serves a dish fine enough to have a name, the name is written on it, and the last thirty stay. Every name is a point of beauty. Select it to see the latest, or use its Read button for all of them.</description>
+    <thingClass>OpenSeas.Building_FameScroll</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FameScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>20</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
 </Defs>

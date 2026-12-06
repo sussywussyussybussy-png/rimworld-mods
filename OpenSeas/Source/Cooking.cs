@@ -361,6 +361,8 @@ namespace OpenSeas
             }
             AddPart(StatDefOf.MarketValue, true);
             AddPart(StatDefOf.Nutrition, false);
+            try { StatPart_FameScroll.Add(); }
+            catch (Exception e) { Log.Warning("[Open Seas] the scroll of names: " + e.Message); }
             int[] n = new int[4];
             for (int i = 0; i < fish.Count; i++) { int t = FishTiers.Of(fish[i]); if (t >= 0 && t < 4) n[t]++; }
             Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) in " + recipes + " recipes.");

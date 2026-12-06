@@ -1,0 +1,105 @@
+// THE HALL OF FAME (OS_FameScroll). A long paper scroll on a stand, on which the names of the dishes the colony's
+// bars have served are written as they are served (BarWorld.famed: the last thirty, newest last). It is read on its
+// inspect pane (the latest few) and from its Read button (all of them). Every name on it is worth one point of
+// beauty to the scroll, up to thirty (StatPart_FameScroll, added to the beauty stat at startup by Dishes.Init), so
+// a famous dish leaves something behind after it has been eaten. The game keeps beauty in a grid of its own, so a
+// new name may only show in a room's beauty after the scroll is moved or the map is loaded again.
+// C# 5.
+using System;
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class Building_FameScroll : Building
+    {
+        static Texture2D readIcon;
+
+        public static List<string> Names()
+        {
+            BarWorld w = BarWorld.Get;
+            return w == null || w.famed == null ? new List<string>() : w.famed;
+        }
+
+        public override string GetInspectString()
+        {
+            var sb = new StringBuilder();
+            string b = base.GetInspectString();
+            if (!b.NullOrEmpty()) sb.AppendLine(b);
+            try
+            {
+                List<string> names = Names();
+                if (names.Count == 0) sb.AppendLine("Nothing is written on it yet. A dish fine enough to have a name, served at a bar, will be the first.");
+                else
+                {
+                    sb.AppendLine("Names written: " + names.Count + " (beauty +" + Mathf.Min(30, names.Count) + ")");
+                    var last = new StringBuilder();
+                    for (int i = names.Count - 1; i >= 0 && i >= names.Count - 3; i--)
+                    {
+                        if (last.Length > 0) last.Append(", ");
+                        last.Append("\"" + names[i] + "\"");
+                    }
+                    sb.AppendLine("Latest: " + last);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
+            return sb.ToString().TrimEndNewlines();
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            if (readIcon == null) readIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/CatchBoardRead", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Read",
+                defaultDesc = "Every named dish the colony's bars have served, newest first.",
+                icon = readIcon,
+                action = delegate
+                {
+                    List<string> names = Names();
+                    var text = new StringBuilder();
+                    text.AppendLine("Dishes that have been served at the colony's bars and are still spoken of:");
+                    text.AppendLine();
+                    if (names.Count == 0) text.AppendLine("None yet.");
+                    for (int i = names.Count - 1; i >= 0; i--) text.AppendLine((names.Count - i) + ".  \"" + names[i] + "\"");
+                    Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
+                }
+            };
+        }
+    }
+
+    // A point of beauty for every name on the scroll.
+    public class StatPart_FameScroll : StatPart
+    {
+        static float Bonus(StatRequest req)
+        {
+            if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
+            return Mathf.Min(30, Building_FameScroll.Names().Count);
+        }
+
+        public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            float b = Bonus(req);
+            if (b == 0f) return null;
+            return "Names on the scroll: +" + b.ToString("0");
+        }
+
+        public static void Add()
+        {
+            StatDef stat = StatDefOf.Beauty;
+            if (stat == null) return;
+            if (stat.parts == null) stat.parts = new List<StatPart>();
+            for (int i = 0; i < stat.parts.Count; i++) if (stat.parts[i] is StatPart_FameScroll) return;
+            var p = new StatPart_FameScroll();
+            p.parentStat = stat;
+            stat.parts.Add(p);
+        }
+    }
+}

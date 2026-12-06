@@ -673,3 +673,27 @@ def bar_sign():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarSign.png')
 
 bar_sign()
+
+
+def fame_scroll():
+    # a paper scroll hung from a rod on a stand, lines of brushwork down it and a red seal at the foot
+    S = 512; rnd = random.Random(47); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([140, 448, 372, 494], fill=(0, 0, 0, 70))
+    d.line([(180, 470), (256, 400), (332, 470)], fill=(96, 66, 40, 255), width=18)
+    d.rounded_rectangle([246, 20, 266, 420], radius=8, fill=(96, 66, 40, 255))
+    d.rounded_rectangle([110, 34, 402, 58], radius=12, fill=(60, 40, 28, 255))
+    d.rectangle([134, 58, 378, 380], fill=(240, 230, 204, 255))
+    d.rectangle([134, 58, 150, 380], fill=(72, 96, 120, 255)); d.rectangle([362, 58, 378, 380], fill=(72, 96, 120, 255))
+    d.rectangle([134, 58, 378, 70], fill=(255, 250, 232, 255))
+    for c in range(4):
+        x = 190 + c * 44; y = 90
+        while y < 300:
+            h = rnd.uniform(14, 34)
+            d.line([(x + rnd.uniform(-5, 5), y), (x + rnd.uniform(-5, 5), y + h)], fill=(40, 36, 40, 255), width=9)
+            if rnd.random() < 0.5: d.line([(x - 10, y + h * 0.5), (x + 10, y + h * 0.4)], fill=(40, 36, 40, 255), width=6)
+            y += h + rnd.uniform(8, 16)
+    d.rounded_rectangle([318, 326, 350, 358], radius=6, fill=(196, 44, 40, 255))
+    d.rounded_rectangle([122, 380, 390, 402], radius=11, fill=(60, 40, 28, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'FameScroll.png')
+
+fame_scroll()
