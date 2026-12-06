@@ -50,6 +50,18 @@ namespace OpenSeas
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
         public Pawn critic;
         public int nextCritic, plaques;
+        public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+
+        // True the first time a name is served (of the last thirty).
+        public bool Fame(string name)
+        {
+            if (name.NullOrEmpty()) return false;
+            if (famed == null) famed = new List<string>();
+            if (famed.Contains(name)) return false;
+            famed.Add(name);
+            while (famed.Count > 30) famed.RemoveAt(0);
+            return true;
+        }
 
         public BarWorld(Game game) { }
 
@@ -93,10 +105,12 @@ namespace OpenSeas
             Scribe_References.Look(ref critic, "critic");
             Scribe_Values.Look(ref nextCritic, "nextCritic");
             Scribe_Values.Look(ref plaques, "plaques");
+            Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (regulars == null) regulars = new List<Pawn>();
                 if (regularSeen == null) regularSeen = new List<int>();
+                if (famed == null) famed = new List<string>();
                 Regulars.Tidy(this);
             }
         }

@@ -154,26 +154,34 @@ namespace OpenSeas
         public CompProperties_Dish Props { get { return (CompProperties_Dish)props; } }
         public ThingDef fish;           // the fish most of it was made of (Dishes.Judge sets it); null on old dishes
         public bool live;               // made of nothing but live fish, straight from the tank
+        public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Defs.Look(ref fish, "osFish");
             Scribe_Values.Look(ref live, "osLive");
+            Scribe_Values.Look(ref name, "osName");
+        }
+
+        // A named dish says so wherever it is labelled.
+        public override string TransformLabel(string label)
+        {
+            return name.NullOrEmpty() ? label : label + " \"" + name + "\"";
         }
 
         // Dishes of different fish are different dishes, and a plate taken off a stack is of the stack's fish.
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish;
+            return o != null && o.fish == fish && o.name == name;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; }
         }
 
         public QualityCategory Quality
@@ -195,7 +203,8 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             QualityCategory q = Quality;
-            string made = fish == null ? "" : "Made of " + (live ? "live " : "") + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n";
+            string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of.\n";
+            string made = called + (fish == null ? "" : "Made of " + (live ? "live " : "") + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
     }
@@ -373,6 +382,20 @@ namespace OpenSeas
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);
+            if (dishComp != null && q >= (int)QualityCategory.Masterwork && dishComp.name.NullOrEmpty()) dishComp.name = Name();
+        }
+
+        // A name for a dish fine enough to have one, as a work of art has: "The Quiet Tide", "Nine Lanterns".
+        static readonly string[] nameFirst = { "Quiet", "Last", "Drowned", "Silver", "Winter", "Patient", "Hidden", "Morning", "Salt", "Lantern", "Pale", "Red", "Sleeping", "Thousand-Year", "Unhurried", "Black", "Glass", "Homeward", "Distant", "First" };
+        static readonly string[] nameSecond = { "Tide", "Moon", "Harbour", "Current", "Reef", "Pearl", "Storm", "Garden", "Wave", "Lantern", "Shoal", "Deep", "Shore", "Blossom", "Mist", "Bell", "Knife", "Wake", "Rain", "Crossing" };
+        static readonly string[] nameCount = { "Three", "Five", "Seven", "Nine", "A Hundred" };
+
+        public static string Name()
+        {
+            string a = nameFirst.RandomElement(), b = nameSecond.RandomElement();
+            if (a == b) b = "Sea";
+            if (Rand.Chance(0.2f)) return nameCount.RandomElement() + " " + b + "s";
+            return "The " + a + " " + b;
         }
 
         // ---- eating one

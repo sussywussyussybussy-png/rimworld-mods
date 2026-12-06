@@ -45,6 +45,10 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// NAMED DISHES. A dish of masterwork quality or better is given a name when it is made (Dishes.Name, kept on its
+// CompDish). The first time a bar serves a plate of a given name, word of it gets about: the review quotes the name
+// and the bar's reputation rises by two. The last thirty names served are remembered (BarWorld.famed).
+//
 // HAPPY HOUR (HappyNow, set on the menu). The bar may name a stretch of its day, one to four hours long, with a
 // price of its own from half to the full worth of a plate. While it runs, plates are charged at that price in place
 // of the menu's, reviews judge that price, and seats fill half as fast again. There is none during a banquet.
@@ -109,6 +113,7 @@ namespace OpenSeas
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public float banquetStars;
+        public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
         public const int LedgerDays = 10, LedgerReviews = 20;
@@ -669,6 +674,7 @@ namespace OpenSeas
             def = pick.def;
             quality = cd == null ? 2 : (int)cd.Quality;
             fish = cd == null ? null : cd.fish;
+            lastName = cd == null ? null : cd.name;
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -676,6 +682,11 @@ namespace OpenSeas
         }
 
         public void Finished(Pawn diner, ThingDef def, int quality, float value, int waited, bool request, ThingDef fish)
+        {
+            Finished(diner, def, quality, value, waited, request, fish, null);
+        }
+
+        public void Finished(Pawn diner, ThingDef def, int quality, float value, int waited, bool request, ThingDef fish, string dishName)
         {
             if (def == null || diner == null) return;
             QualityCategory q = (QualityCategory)Mathf.Clamp(quality, 0, 6);
@@ -788,6 +799,16 @@ namespace OpenSeas
             served++;
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
+            if (!dishName.NullOrEmpty())
+            {
+                why = " \"" + dishName + "\"" + why;
+                BarWorld world = BarWorld.Get;
+                if (world != null && world.Fame(dishName))
+                {
+                    reputation = Mathf.Min(100f, reputation + 2f);
+                    Messages.Message(diner.LabelShort + " ate \"" + dishName + "\" at " + Label + ", and will be telling people about it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : 1);
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { Regulars.Reviewed(this, diner, stars); }
@@ -1307,6 +1328,7 @@ namespace OpenSeas
         float value;
         bool request;
         ThingDef dish, fish;
+        string dishName;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -1324,6 +1346,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref request, "request");
             Scribe_Defs.Look(ref dish, "dish");
             Scribe_Defs.Look(ref fish, "fish");
+            Scribe_Values.Look(ref dishName, "dishName");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -1346,7 +1369,7 @@ namespace OpenSeas
                 }
                 if (!bar.HostAtPost) return;
                 if (++serving < Building_SushiBar.ServeTicks) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) ReadyForNextToil();
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
@@ -1369,7 +1392,7 @@ namespace OpenSeas
             pay.initAction = delegate
             {
                 Building_SushiBar bar = Bar;
-                if (bar != null && bar.Spawned) bar.Finished(pawn, dish, quality, value, waited, request, fish);
+                if (bar != null && bar.Spawned) bar.Finished(pawn, dish, quality, value, waited, request, fish, dishName);
             };
             pay.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return pay;
