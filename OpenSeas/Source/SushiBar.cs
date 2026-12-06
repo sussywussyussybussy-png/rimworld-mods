@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// THE QUEUE (queue, queued; Queue in BarTick). When every seat is taken, people who would have sat down wait near
+// the bar instead, up to four of them, and are given the next seats before anybody else. One who has queued for an
+// hour gives up (no review, but it is not good for the bar's name: half a point). The first time each day the queue
+// reaches three, word gets about that the place is worth queueing for, and the next party comes sooner.
+//
 // COOK TO ORDER (the button of that name; Unmet, CookToOrder). When somebody is sitting unserved and the stock has
 // no dish of the style they want, the button is there. It puts one of a dish of that style on the bill list of the
 // nearest counter or stove that can make it, at the top, for each such diner - or adds one to a bill for it that is
@@ -152,6 +157,10 @@ namespace OpenSeas
         public bool pourTea = true;
         public bool runTabs;
         public string barName;
+        public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
+        public List<int> queued = new List<int>();          // when each joined
+        public int queueDay = -1;
+        public const int QueueMost = 4, QueueFor = 2500;
 
         public override string Label { get { return barName.NullOrEmpty() ? base.Label : barName; } }
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
@@ -207,6 +216,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
+            Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
+            Scribe_Collections.Look(ref queued, "queued", LookMode.Value);
+            Scribe_Values.Look(ref queueDay, "queueDay", -1);
             Scribe_Values.Look(ref banquetStage, "banquetStage");
             Scribe_Values.Look(ref banquetUntil, "banquetUntil");
             Scribe_Values.Look(ref banquetAt, "banquetAt");
@@ -226,6 +238,11 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (seats == null) seats = new List<Pawn>();
+                if (queue == null) queue = new List<Pawn>();
+                if (queued == null) queued = new List<int>();
+                queue.RemoveAll(delegate(Pawn p) { return p == null; });
+                while (queued.Count < queue.Count) queued.Add(0);
+                while (queued.Count > queue.Count) queued.RemoveAt(queued.Count - 1);
                 if (lastReviews == null) lastReviews = new List<string>();
                 if (offMenu == null) offMenu = new List<ThingDef>();
                 if (dayTakings == null) dayTakings = new List<int>();
@@ -459,12 +476,63 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn ? 1f : 0.3f + reputation / 180f;
             if (HappyNow) chance *= 1.5f;
+            try { QueueTidy(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
+            bool full = true;
             for (int i = 0; i < SeatCount; i++)
             {
-                if (!SeatFree(i) || !Rand.Chance(chance)) continue;
+                if (!SeatFree(i)) continue;
+                // whoever has queued longest has the seat
+                if (queue.Count > 0)
+                {
+                    Pawn first = queue[0];
+                    queue.RemoveAt(0); queued.RemoveAt(0);
+                    if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(first, i); continue; }
+                }
+                full = false;
+                if (!Rand.Chance(chance)) continue;
                 Pawn guest = BarMap.Of(Map).PickGuest(this, SeatCell(i));
                 if (guest == null) break;
                 Seat(guest, i);
+            }
+            if (full && !BanquetOn && queue.Count < QueueMost && Rand.Chance(chance * 0.5f))
+            {
+                Pawn joiner = BarMap.Of(Map).PickGuest(this, SeatCell(0));
+                if (joiner != null && !queue.Contains(joiner))
+                {
+                    queue.Add(joiner); queued.Add(now);
+                    MoteMaker.ThrowText(joiner.DrawPos, Map, "Queues for " + Label, new Color(0.85f, 0.95f, 1f), 3.5f);
+                    if (queue.Count >= 3 && queueDay != GenLocalDate.DayOfYear(Map))
+                    {
+                        queueDay = GenLocalDate.DayOfYear(Map);
+                        nextDiners = Math.Min(nextDiners, now + Day / 2);
+                        Messages.Message("There is a queue at " + Label + ". People passing have noticed, and more will come.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+        }
+
+        // The queue is kept honest: those who have left the map or the visit are dropped, those who have waited too
+        // long give up, and the rest are walked back to the bar if they have drifted off.
+        void QueueTidy(int now)
+        {
+            while (queued.Count < queue.Count) queued.Add(now);
+            for (int i = queue.Count - 1; i >= 0; i--)
+            {
+                Pawn p = queue[i];
+                if (p == null || !BarMap.IsGuest(p) || p.Map != Map || p.jobs.curDriver is JobDriver_DineAtBar) { queue.RemoveAt(i); queued.RemoveAt(i); continue; }
+                if (now - queued[i] > QueueFor)
+                {
+                    queue.RemoveAt(i); queued.RemoveAt(i);
+                    reputation = Mathf.Max(0f, reputation - 0.5f);
+                    MoteMaker.ThrowText(p.DrawPos, Map, "Gave up queueing", new Color(1f, 0.5f, 0.4f), 3.5f);
+                    continue;
+                }
+                if (p.Position.InHorDistOf(Position, 6.9f) || p.CurJobDef == JobDefOf.Goto) continue;
+                IntVec3 near;
+                Map map = Map;
+                if (CellFinder.TryFindRandomCellNear(SeatCell(1), map, 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out near))
+                    p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, near), JobCondition.InterruptForced, null, false, true);
             }
         }
 
@@ -1090,6 +1158,7 @@ namespace OpenSeas
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
+            if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             int tabs = Regulars.TabTotal();
             if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
