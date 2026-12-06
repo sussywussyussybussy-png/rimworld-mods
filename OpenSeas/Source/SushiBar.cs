@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RESERVATIONS (takeBookings on the menu; bookings, Bookings in BarTick). A bar with a name (reputation 20) is sent
+// bookings in the morning: one or two seats for that evening, from 17h. From then the next people to sit down are
+// the ones who booked; free seats fill at once for them, and if nobody is visiting a party is sent for. A diner who
+// booked tips a third more. A booking still unseated at closing is a broken promise: a review of one and a half
+// stars for each. None are taken on the day of a banquet.
+//
 // BANQUET EXTRAS (banquetFish, banquetDrinks; BanquetWishes). A magnate may add a wish or two to the booking: that
 // at least one course's worth of the plates be made of a named fish, or that nobody at the party sit with an empty
 // cup (sake or tea with every plate). Each wish met adds to the fee, half as much again for the fish and a quarter
@@ -144,6 +150,7 @@ namespace OpenSeas
         public const float StockRadius = 6.9f;
         public const int OpenHour = 10, CloseHour = 22;
         public const int BanquetHour = 18;
+        public const int BookHour = 17;
         public const int Patience = 2000;           // ticks a seated diner waits to be served
         public const int ServeTicks = 150;          // ticks the host takes over one plate
         public const int EatTicks = 450;
@@ -174,6 +181,9 @@ namespace OpenSeas
         public bool pourTea = true;
         public bool runTabs;
         public string barName;
+        public bool takeBookings = true;
+        public int bookings, bookedDay = -1;
+        public bool bookingsCalled;
         public Pawn apprentice;             // the second pair of hands
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
@@ -240,6 +250,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
+            Scribe_Values.Look(ref takeBookings, "takeBookings", true);
+            Scribe_Values.Look(ref bookings, "bookings");
+            Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
+            Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
             Scribe_Collections.Look(ref queued, "queued", LookMode.Value);
             Scribe_Values.Look(ref queueDay, "queueDay", -1);
@@ -486,6 +500,8 @@ namespace OpenSeas
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             StandIn();
             Requests(now);
+            try { Bookings(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's bookings: " + e, 81223401); }
             int season = BarProgress.SeasonStyle(Map);
             if (season != seasonStyle)
             {
@@ -516,7 +532,7 @@ namespace OpenSeas
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = BanquetOn ? 1f : 0.3f + reputation / 180f;
+            float chance = BanquetOn || BookedNow ? 1f : 0.3f + reputation / 180f;
             if (HappyNow) chance *= 1.5f;
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
@@ -588,6 +604,11 @@ namespace OpenSeas
             seats[i] = guest;
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
             Rival.Seated(this, guest, Find.TickManager.TicksGame);
+            if (BookedNow)
+            {
+                JobDriver_DineAtBar booker = guest.jobs.curDriver as JobDriver_DineAtBar;
+                if (booker != null) { booker.booked = true; bookings--; }
+            }
             ThingDef pointedAt = null;
             if (!BanquetOn && Rand.Chance(0.25f))
             {
@@ -630,6 +651,40 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] calling diners to the bar: " + e, 81223370); }
             return false;
+        }
+
+        // ---- reservations
+        public bool BookedNow
+        {
+            get { return bookings > 0 && !BanquetOn && Spawned && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < CloseHour; }
+        }
+
+        void Bookings(int now)
+        {
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (bookings > 0 && (day != bookedDay || h >= CloseHour))
+            {
+                // the evening is over and they never sat down
+                for (int i = 0; i < bookings; i++) Review(1.5f, "A party that had booked: 1.5 stars. They came and there was no seat for them. \"We booked.\"", 1);
+                Messages.Message(bookings + (bookings == 1 ? " booking was" : " bookings were") + " not honoured at " + Label + " today.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+                bookings = 0;
+            }
+            if (day != bookedDay && h >= OpenHour - 2 && h < BookHour)
+            {
+                bookedDay = day;
+                bookingsCalled = false;
+                if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
+                int n = Rand.Chance(0.25f + reputation / 200f) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
+                if (n == 0) return;
+                bookings = n;
+                Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h. Keep the host free and the stock full.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            // nobody about to keep the booking: the party is on its way
+            if (BookedNow && !bookingsCalled)
+            {
+                bookingsCalled = true;
+                if (BarMap.Of(Map).GuestCount() == 0) Invite();
+            }
         }
 
         // ---- the banquet
@@ -1062,6 +1117,8 @@ namespace OpenSeas
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
             if (theUsual) tip *= 1.25f;
+            JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (feast)
             {
                 if (banquetFish != null && fish == banquetFish) banquetFishPlates++;
@@ -1253,6 +1310,7 @@ namespace OpenSeas
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
+            if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
             int tabs = Regulars.TabTotal();
             if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
@@ -1600,7 +1658,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 350f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 380f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1619,6 +1677,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
@@ -1856,6 +1915,7 @@ namespace OpenSeas
         string dishName;
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
+        public bool booked;                 // they had a reservation
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -1875,6 +1935,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref fish, "fish");
             Scribe_Values.Look(ref dishName, "dishName");
             Scribe_Defs.Look(ref pointed, "pointed");
+            Scribe_Values.Look(ref booked, "booked");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
