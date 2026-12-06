@@ -1145,3 +1145,28 @@ def plate_marks():
     g.resize((128, 128), Image.LANCZOS).save(OUT + 'PlateGlow.png')
 
 plate_marks()
+
+# ---- the noren: a split indigo curtain on a wooden rod, three panels, the house's mark (a fish) in white
+def noren():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    wood, wood2 = (150, 104, 62, 255), (104, 70, 40, 255)
+    indigo, deep, pale = (38, 58, 120, 255), (24, 38, 84, 255), (240, 238, 228, 255)
+    d.ellipse([40, 440, 472, 486], fill=(0, 0, 0, 50))
+    d.rounded_rectangle([14, 96, 498, 128], radius=14, fill=wood, outline=wood2, width=5)      # the rod
+    for k in range(3):
+        x0 = 34 + k * 150; x1 = x0 + 140
+        d.polygon([(x0, 118), (x1, 118), (x1 + (4 if k < 2 else 0), 400 + (k % 2) * 14), (x0 - (4 if k > 0 else 0), 408 - (k % 2) * 10)], fill=indigo, outline=deep)
+        d.line([(x0 + 22, 130), (x0 + 18, 392)], fill=deep, width=5)                   # a fold
+        d.line([(x1 - 26, 130), (x1 - 22, 392)], fill=(58, 82, 150, 255), width=5)     # and its light side
+        for lx in (x0 + 26, x1 - 26):
+            d.rectangle([lx - 9, 88, lx + 9, 136], fill=deep)                           # the loops over the rod
+    # the mark, across the middle panel: a simple fish
+    d.ellipse([206, 222, 300, 282], fill=pale)
+    d.polygon([(296, 252), (330, 224), (330, 280)], fill=pale)
+    d.ellipse([222, 240, 234, 252], fill=indigo)
+    d.line([(60, 300), (150, 300)], fill=pale, width=8); d.line([(364, 300), (452, 300)], fill=pale, width=8)
+    d.line([(60, 320), (150, 320)], fill=pale, width=4); d.line([(364, 320), (452, 320)], fill=pale, width=4)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Noren.png')
+
+noren()

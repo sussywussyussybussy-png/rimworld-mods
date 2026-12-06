@@ -3583,4 +3583,37 @@
     <reportString>closing up the sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- THE NOREN (BarProgress.NorenNear; JobDriver_DineAtBar): a curtain that takes the edge off a wait. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Noren</defName>
+    <label>noren</label>
+    <description>A split curtain of indigo cloth on a wooden rod, with the house's mark in white. It hangs across the way in to a sushi bar and is walked through. A diner who sits at a bar with a noren within six cells has left the street behind them: the first five seconds of their wait are not counted, neither against their patience nor in their review.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Noren</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <costList>
+      <WoodLog>10</WoodLog>
+      <Cloth>40</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <passability>Standable</passability>
+    <designationCategory>Furniture</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

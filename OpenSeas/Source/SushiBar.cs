@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE NOREN (OS_Noren; BarProgress.NorenNear, NorenGrace, the driver's norenAsked). A split indigo curtain on a
+// rod, to hang across the way in. It can be walked through. A diner who sits down at a bar with a noren within
+// six cells has stepped through the curtain and left the street behind: the first five seconds of their wait
+// (NorenGrace, 300 ticks) are not counted at all, neither against their patience nor in the review. The inspect
+// pane says the curtain is hung.
+//
 // THE SIGN OF THE DAY (dayInStock, set in BarTick; SignOfDay; BarMap.DrawSigns; in Finished). While the bar has in
 // its stock a dish made of the fish of the day, a signboard within six cells shows that fish instead of the dish
 // of the house (and shows it even when the bar has no dish of the house). The sign goes back the moment the last
@@ -506,6 +512,7 @@ namespace OpenSeas
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
         public const int BreakfastUntil = 9;
+        public const int NorenGrace = 300;          // ticks of a diner's wait that a noren takes away
         public int restEvery;                       // a day off every so many days (0: never)
         public int missDay = -1, missLeft;          // the day after one: the day, and how many are still to be seated at once
         public bool lockIn;                         // the door may be locked for a regular at closing
@@ -3331,6 +3338,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
@@ -4383,6 +4391,7 @@ namespace OpenSeas
         public string cookName;             // who cooked their plate, for the tips jar
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
+        bool norenAsked;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -4414,6 +4423,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
+            Scribe_Values.Look(ref norenAsked, "norenAsked");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -4427,6 +4437,12 @@ namespace OpenSeas
                 Building_SushiBar bar = Bar;
                 if (bar == null) { EndJobWith(JobCondition.Incompletable); return; }
                 pawn.rotationTracker.FaceTarget(job.targetA);
+                if (!norenAsked)
+                {
+                    norenAsked = true;
+                    try { if (BarProgress.NorenNear(bar)) waited -= Building_SushiBar.NorenGrace; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the noren: " + e, 81223458); }
+                }
                 waited++;
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {

@@ -379,6 +379,7 @@ namespace OpenSeas
         }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
+        public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
 
         // The waiting bench nearest this bar, within the same six cells (null if there is none).
         public static Thing BenchNear(Building_SushiBar bar)
