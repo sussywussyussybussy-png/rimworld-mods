@@ -40,6 +40,11 @@
 // Each plate is paid for as usual. If every course was served in full and the evening's reviews average four stars
 // or better, the magnate pays the booking fee and the bar's name rises; if not, it falls a long way.
 //
+// THE DISH OF THE HOUSE (house, houseStreak; chosen on the menu). One dish may be named the bar's speciality. Each
+// plate of it served adds to a streak, and each step of the streak lifts that dish's price by 2%, up to half as much
+// again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
+// dish starts it from nothing.
+//
 // HAPPY HOUR (HappyNow, set on the menu). The bar may name a stretch of its day, one to four hours long, with a
 // price of its own from half to the full worth of a plate. While it runs, plates are charged at that price in place
 // of the menu's, reviews judge that price, and seats fill half as fast again. There is none during a banquet.
@@ -95,6 +100,9 @@ namespace OpenSeas
         public float markup = 1f;
         public int happyStart = 15, happyLength;        // a length of 0 is no happy hour
         public float happyMarkup = 0.8f;
+        public ThingDef house;
+        public int houseStreak, houseDay = -1;
+        public const int HouseMost = 25;
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
         public bool setCondiments = true;
@@ -140,6 +148,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref happyStart, "happyStart", 15);
             Scribe_Values.Look(ref happyLength, "happyLength");
             Scribe_Values.Look(ref happyMarkup, "happyMarkup", 0.8f);
+            Scribe_Defs.Look(ref house, "house");
+            Scribe_Values.Look(ref houseStreak, "houseStreak");
+            Scribe_Values.Look(ref houseDay, "houseDay", -1);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
@@ -295,6 +306,30 @@ namespace OpenSeas
             get { return HostAvailable && host.Position.InHorDistOf(InteractionCell, 2.9f); }
         }
 
+        // How much the house dish's price is lifted just now.
+        public float HouseFactor { get { return 1f + 0.02f * Mathf.Min(HouseMost, houseStreak); } }
+
+        public void SetHouse(ThingDef d)
+        {
+            if (d == house) return;
+            house = d;
+            houseStreak = 0;
+            houseDay = Spawned ? GenLocalDate.DayOfYear(Map) : -1;
+        }
+
+        // Once a day, the first time the bar is open and tended: a house dish that is not there costs half its streak.
+        void HouseCheck(List<Thing> stock)
+        {
+            if (house == null) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (day == houseDay) return;
+            houseDay = day;
+            for (int i = 0; i < stock.Count; i++) if (stock[i].def == house) return;
+            if (houseStreak <= 0) return;
+            houseStreak /= 2;
+            Messages.Message(Label + " opened without its dish of the house, " + house.label + ". Its streak has fallen to " + houseStreak + ".", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+        }
+
         public bool HappyNow
         {
             get
@@ -342,6 +377,7 @@ namespace OpenSeas
             if (!open || !Hours || !HostAvailable) return;
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
+            HouseCheck(stock);
             if (stock.Count == 0) return;
             if (now >= nextDiners && !BanquetOn) CallDiners(now);
             if (!BanquetOn && Rand.Chance(0.25f))
@@ -734,6 +770,11 @@ namespace OpenSeas
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
+            if (house != null && def == house)
+            {
+                price *= HouseFactor;
+                if (houseStreak < HouseMost) houseStreak++;
+            }
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
@@ -873,6 +914,7 @@ namespace OpenSeas
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
             if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);
+            if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(CloseHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (wantDef != null)
@@ -1018,7 +1060,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 180f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 260f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1038,6 +1080,18 @@ namespace OpenSeas
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
             l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
+            if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
+            {
+                var opts = new List<FloatMenuOption>();
+                opts.Add(new FloatMenuOption("None", delegate { bar.SetHouse(null); }));
+                for (int i = 0; i < dishes.Count; i++)
+                {
+                    ThingDef pick = dishes[i];
+                    opts.Add(new FloatMenuOption(pick.LabelCap, delegate { bar.SetHouse(pick); }));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
+            }
+            l.Label("Each plate of the house dish served lifts its price by 2%, up to 50%. Opening without one halves the streak; naming another starts again.");
             l.Gap(8f);
             l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach):");
             for (int i = 0; i < dishes.Count; i++)
@@ -1085,6 +1139,7 @@ namespace OpenSeas
             l.Label("Reputation " + bar.reputation.ToString("0") + " (" + Building_SushiBar.Standing(bar.reputation) + "). " + bar.served + " plates served, " + bar.walkouts + " diners walked out, " + bar.earned + " silver taken in all." + (bar.reviews > 0 ? " " + (bar.starSum / bar.reviews).ToString("0.0") + " stars over " + bar.reviews + " reviews." : ""));
             l.GapLine();
 
+            if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
