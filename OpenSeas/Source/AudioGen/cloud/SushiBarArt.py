@@ -66,3 +66,89 @@ def icon_host():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarHost.png')
 
 bar(); icon_open(); icon_host()
+
+# ---- round 3c: two learned dishes and the bar's furniture
+def stool():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([110, 130, 420, 440], fill=(0, 0, 0, 70))
+    for x, y in ((140, 140), (372, 140), (140, 372), (372, 372)):
+        d.ellipse([x - 26, y - 26, x + 26, y + 26], fill=(60, 38, 28, 255))
+    d.ellipse([110, 110, 402, 402], fill=(70, 44, 32, 255))
+    d.ellipse([130, 130, 382, 382], fill=(168, 40, 40, 255))
+    d.ellipse([170, 160, 300, 270], fill=(196, 62, 58, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarStool.png')
+
+def lantern():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([60, 60, 452, 452], fill=(255, 190, 90, 60))
+    d.ellipse([110, 110, 402, 402], fill=(255, 200, 110, 70))
+    d.ellipse([150, 150, 362, 362], fill=(214, 56, 44, 255))
+    for k in range(5):
+        r = 106 - k * 20
+        d.ellipse([256 - r, 256 - r, 256 + r, 256 + r], outline=(170, 36, 30, 255), width=6)
+    d.ellipse([216, 216, 296, 296], fill=(255, 232, 160, 255))
+    d.ellipse([236, 236, 276, 276], fill=(40, 30, 26, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarLantern.png')
+
+def tank():
+    W, H = 1024, 580
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    rnd = random.Random(44)
+    d.rounded_rectangle([34, 60, W - 26, H - 30], radius=30, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([24, 40, W - 36, H - 50], radius=30, fill=(70, 78, 90, 255))
+    d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, fill=(46, 120, 150, 255))
+    d.rounded_rectangle([74, 90, W - 86, H - 100], radius=14, fill=(70, 160, 186, 255))
+    for k in range(40):
+        x, y = rnd.uniform(90, W - 110), rnd.uniform(380, H - 110)
+        d.ellipse([x, y, x + 30, y + 20], fill=(196, 180, 140, 255))
+    for k in range(6):
+        x, y = rnd.uniform(110, W - 130), rnd.uniform(300, 420)
+        d.line([(x, y + 60), (x + rnd.uniform(-20, 20), y)], fill=(60, 140, 90, 255), width=10)
+    for i, c in enumerate([(240, 126, 84), (226, 226, 232), (206, 46, 54), (250, 210, 90), (140, 160, 184)]):
+        x, y = 150 + i * 160 + rnd.uniform(-20, 20), 150 + rnd.uniform(0, 180)
+        fl = 1 if i % 2 else -1
+        d.ellipse([x - 54, y - 26, x + 54, y + 26], fill=c + (255,))
+        d.polygon([(x - fl * 50, y), (x - fl * 92, y - 30), (x - fl * 92, y + 30)], fill=c + (255,))
+        d.ellipse([x + fl * 30 - 6, y - 12, x + fl * 30 + 6, y], fill=(20, 20, 26, 255))
+    d.line([(100, 110), (W - 110, 110)], fill=(190, 230, 240, 160), width=8)
+    d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, outline=(170, 200, 210, 255), width=8)
+    d.rounded_rectangle([W - 150, 54, W - 70, 96], radius=10, fill=(40, 44, 52, 255))
+    img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'FishTank.png')
+
+def bowl(d, S, rim, well):
+    d.ellipse([130, 210, S - 110, S - 110], fill=(0, 0, 0, 60))
+    d.ellipse([110, 180, S - 130, S - 140], fill=rim + (255,))
+    d.ellipse([160, 228, S - 180, S - 188], fill=well + (255,))
+
+def chirashi():
+    S = 1024
+    rnd = random.Random(51); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    bowl(d, S, (40, 34, 40), (248, 246, 240))
+    cols = [(206, 46, 54), (240, 126, 84), (244, 238, 230), (250, 210, 90), (120, 170, 80), (232, 150, 150)]
+    for k in range(34):
+        x, y = rnd.uniform(240, 700), rnd.uniform(300, 720)
+        if (x - 470) ** 2 + (y - 510) ** 2 > 250 ** 2: continue
+        w, h = rnd.uniform(50, 90), rnd.uniform(26, 44)
+        l = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ld = ImageDraw.Draw(l)
+        ld.rounded_rectangle([x - w, y - h, x + w, y + h], radius=20, fill=cols[k % len(cols)] + (255,))
+        img.alpha_composite(l.rotate(rnd.uniform(0, 180), resample=Image.BICUBIC, center=(x, y)))
+    img.resize((256, 256), Image.LANCZOS).save(OUT + 'Chirashi.png')
+
+def omakase():
+    S = 1024
+    rnd = random.Random(52); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([70, 250, S - 50, S - 190], radius=40, fill=(0, 0, 0, 60))
+    d.rounded_rectangle([60, 230, S - 60, S - 210], radius=40, fill=(30, 28, 34, 255))
+    d.rounded_rectangle([84, 254, S - 84, S - 234], radius=28, fill=(52, 48, 58, 255))
+    cols = [(206, 46, 54), (240, 126, 84), (244, 238, 230), (232, 150, 150), (250, 210, 90), (170, 60, 70), (226, 226, 232), (250, 160, 110), (140, 30, 40)]
+    for i, c in enumerate(cols):
+        cx, cy = 190 + (i % 3) * 320, 350 + (i // 3) * 150
+        d.rounded_rectangle([cx - 100, cy - 30, cx + 100, cy + 46], radius=30, fill=(250, 250, 246, 255))
+        d.rounded_rectangle([cx - 110, cy - 52, cx + 110, cy + 16], radius=30, fill=c + (255,))
+        d.line([(cx - 70, cy - 34), (cx + 70, cy - 10)], fill=tuple(min(255, v + 40) for v in c) + (255,), width=8)
+    d.ellipse([S - 190, S - 330, S - 110, S - 250], fill=(120, 170, 80, 255))
+    img.resize((256, 256), Image.LANCZOS).save(OUT + 'Omakase.png')
+
+stool(); lantern(); tank(); chirashi(); omakase()

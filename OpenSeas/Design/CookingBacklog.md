@@ -4,11 +4,11 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 3 round 3c, progression and selling.** Rounds 3a (dishes, quality) and 3b (the sushi bar) are done.
-Round 3c (brief, Part 3 items 5 and 6): unlock recipes by serving dishes, by research and from leviathan kills;
-a small bar-upgrade tree (seats, decor, a fish tank that keeps fish fresh); check dishes sell to traders for a
-lot, scaled by quality. Useful hooks: `Building_SushiBar.served`, `.reputation`, `.Finished(...)` (one call per
-plate served), `Dishes.IsDish(def)`, `CompDish.Quality`, `Dishes.PriceFactor`. After 3c comes Part 5.
+**Next: Part 5, the visual overhaul of the Driller and the King of Herrings.** Parts 4, 1, 2 and 3 are done.
+Part 5 (see the brief): redraw the Driller scrappy and old (`Source/DrillerArt.cs`, `DrillerDraw.cs`) and the
+King of Herrings (`Source/EnvoyArt.cs`, `EnvoyDraw.cs`). Read both art files in full first; they paint textures
+in code. Do the Driller in one round and the King in the next. After Part 5, Part 6: take the top idea from the
+backlog at the bottom of this file, build it fully, add new ideas, repeat.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -107,10 +107,40 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
     string numbers; dev: set reputation high and wait for a request letter and a diner party; save and load
     with a diner seated; no errors with a mod such as Hospitality.
 
+- **Part 3 round 3c, progression and selling** (new `Source/BarProgress.cs`, edits in `SushiBar.cs`, `Main.cs`).
+  - `BarWorld` (game component) counts plates served by all bars. `OS_Dish_Make_Chirashi` opens at 10 plates and
+    `OS_Dish_Make_Omakase` at 30 (postfix on `RecipeDef.AvailableNow`), with a letter. Signature dishes stay
+    gated by needing their leviathan's sashimi.
+  - Research `OS_FineDining` (600) opens three pieces of furniture: `OS_BarStool` (any sittable thing on a seat
+    cell: patience x1.5, short waits forgiven), `OS_BarLantern` (within 5.9 cells: +0.5 stars), `OS_FishTank`
+    (storage for fish only, narrowed at startup by `BarSetup`; fish in it never age; within 5.9 cells of a bar
+    diners pay x1.15).
+  - Selling: postfix on `TraderKindDef.WillTrade` so every trader buys `OS_Dish_*`.
+  - Seat cells now only need to be walkable (a stool is not "standable").
+  - To check locally: the two recipes are absent from the counter's bill list until 10 and 30 plates, then a
+    letter comes and they appear; the research shows in the tree without overlapping another project
+    (`researchViewX/Y` are a guess) and unlocks the three buildings; a diner walks onto a stool and sits; the
+    tank's storage tab lists fish only and fish in it stay at full freshness; every trader lists dishes in the
+    sell column; the log's patch notes list the two "sushi bar:" lines.
+
 ## To do, in order
-1. Part 3 round 3c (above).
-2. Part 5: visual overhaul of the Driller and the King of Herrings.
-3. Part 6: backlog rounds, for ever.
+1. Part 5: visual overhaul of the Driller, then the King of Herrings.
+2. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
-(Empty until Part 3 exists. Grow this every round, ranked, with a line on why each makes the loop more fun.)
+Ranked. Build the top one fully, strike it, add new ones each round.
+1. **Diner types.** Each diner has a taste (raw, fried, stew, rich) and a purse (pauper to magnate) shown when
+   they sit; matching the taste lifts the review, the purse sets the price. Makes stocking a menu a decision.
+2. **A menu board.** A per-bar list of which dishes are on offer and at what markup; a high markup earns more
+   but costs stars. Gives the player a price lever.
+3. **Fish of the day.** Each day one fish kind is in fashion: dishes made of it earn double tips. Sends divers
+   after a particular fish.
+4. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
+5. **Critic visit.** At high reputation a critic comes alone; their review counts fivefold and can award a star
+   plaque (a beauty item) or sink the bar.
+6. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
+   and gets a quality bump.
+7. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
+8. **Regulars.** A diner who gave five stars is remembered by name and comes back with friends.
+9. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+10. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.

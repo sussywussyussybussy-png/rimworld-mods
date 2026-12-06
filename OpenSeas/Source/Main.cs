@@ -78,6 +78,7 @@ namespace OpenSeas
             Ripsaw.Patch(h, notes);
             Envoy.Patch(h, notes);
             Cooking.Patch(h, notes);
+            BarProgress.Patch(h, notes);
             Carey.Patch(h, notes);
             CareyGear.Patch(h, notes);
             PinionPaths.Patch(h, notes);

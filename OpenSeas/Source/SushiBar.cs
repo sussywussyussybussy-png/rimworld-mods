@@ -8,8 +8,8 @@
 // visitor on the map - guests, traders, a caravan's people - may come and take a seat (JobDriver_DineAtBar). The host
 // is called to the bar (JobDriver_TendBar) and serves them: one dish leaves the stock. The diner eats, pays in silver
 // (the dish's worth, more the better the bar is known, laid by the host's cell) and tips by how they liked it. They
-// leave a REVIEW of one to five stars: the dish's quality, how long they waited, how the host is with people, and the
-// room. Reviews move the bar's REPUTATION (0 to 100). A diner nobody serves walks out and says so.
+// leave a REVIEW of one to five stars: the dish's quality, how long they waited, how the host is with people, the
+// room, and the bar's furniture (BarProgress.cs). Reviews move the bar's REPUTATION (0 to 100). A diner nobody serves walks out and says so.
 //
 // Reputation brings more diners to the seats, makes them pay more, and now and then brings a party of visitors who
 // came for the bar and nothing else (the game's own visitor group, called from here). From a modest reputation up,
@@ -116,8 +116,18 @@ namespace OpenSeas
             FitSeats();
             if (seats[i] != null) return false;
             IntVec3 c = SeatCell(i);
-            return c.IsValid && c.InBounds(Map) && c.Standable(Map);
+            return c.IsValid && c.InBounds(Map) && c.Walkable(Map);        // a stool is walkable, not standable
         }
+
+        int SeatedCount()
+        {
+            int n = 0;
+            if (!Spawned) return 0;
+            for (int i = 0; i < SeatCount; i++) if (BarProgress.SeatAt(Map, SeatCell(i))) n++;
+            return n;
+        }
+
+        public int PatienceAt(IntVec3 seat) { return BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience; }
 
         public bool AnySeated
         {
@@ -331,8 +341,10 @@ namespace OpenSeas
 
             float stars = starsByQuality[(int)q];
             string why = "";
-            if (waited > 1200) { stars -= 1f; why = ", after a long wait"; }
-            else if (waited > 600) { stars -= 0.5f; why = ", after a wait"; }
+            bool seated = BarProgress.SeatAt(Map, diner.Position);
+            if (waited > 1200) { stars -= seated ? 0.5f : 1f; why = ", after a long wait"; }
+            else if (waited > 600 && !seated) { stars -= 0.5f; why = ", after a wait"; }
+            if (BarProgress.LanternNear(this)) stars += 0.5f;
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
             try
@@ -349,11 +361,13 @@ namespace OpenSeas
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
+            if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
             Pay(silver);
             served++;
+            BarProgress.Served(this);
             Review(stars, diner.LabelShort + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".");
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + silver + " silver", new Color(1f, 0.9f, 0.45f), 3.5f);
@@ -428,6 +442,9 @@ namespace OpenSeas
                 int left = wantUntil - Find.TickManager.TicksGame;
                 sb.AppendLine("Request: " + RequestLabel() + ", for " + wantReward + " silver more (" + (left / (float)Day).ToString("0.#") + " days left)");
             }
+            sb.AppendLine("Seats: " + SeatedCount() + " of " + SeatCount + " have a stool" + (BarProgress.LanternNear(this) ? ", lantern" : "") + (BarProgress.TankNear(this) ? ", fish tank" : ""));
+            string next = BarProgress.NextLine();
+            if (next != null) sb.AppendLine(next);
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
         }
@@ -494,6 +511,7 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 250 != 7) return;
             try
             {
+                BarProgress.KeepTanks(map);
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (bar != null && bar.Spawned) bar.BarTick();
             }
@@ -573,7 +591,7 @@ namespace OpenSeas
                 if (bar == null) { EndJobWith(JobCondition.Incompletable); return; }
                 pawn.rotationTracker.FaceTarget(job.targetA);
                 waited++;
-                if (!bar.open || waited > Building_SushiBar.Patience)
+                if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
