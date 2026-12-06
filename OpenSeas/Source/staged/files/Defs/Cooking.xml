@@ -1377,4 +1377,182 @@
       <li>Brewery</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- WASABI AND SOY. Two crops, their harvests, and the set made of them at the sushi counter. The plants are
+       modelled on the game's rice and cotton plants, written from memory: check them in the growing-zone list. -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Wasabi</defName>
+    <label>wasabi plant</label>
+    <description>A low plant with heart-shaped leaves, grown for the knobbly green root under it. It is slow and wants good ground. The root is grated to a paste that goes with raw fish.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WasabiPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_WasabiRoot</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowMinSkill>6</sowMinSkill>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>9</growDays>
+      <fertilitySensitivity>1</fertilitySensitivity>
+      <visualSizeRange>0.3~0.8</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_Plant_Soy</defName>
+    <label>soybean plant</label>
+    <description>A bushy plant hung with short furred pods. The beans are salted and left to work into soy sauce.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SoyPlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <maxMeshCount>4</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_Soybeans</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>OS_FineDining</li>
+      </sowResearchPrerequisites>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>5</growDays>
+      <visualSizeRange>0.3~0.9</visualSizeRange>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_WasabiRoot</defName>
+    <label>wasabi root</label>
+    <description>The green root of the wasabi plant. Grated, it is sharp enough to clear the head. A sushi counter makes it up into condiment sets with soybeans.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WasabiRoot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Soybeans</defName>
+    <label>soybeans</label>
+    <description>Small pale beans, dried. A sushi counter works them into soy sauce for condiment sets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Soybeans</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>PlantMatter</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CondimentSet</defName>
+    <label>condiment set</label>
+    <description>A dab of grated wasabi and a small dish of soy sauce. Kept within reach of a sushi bar, one goes out with every raw dish, and the dish is thought the better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CondimentSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeCondimentSets</defName>
+    <label>make condiment sets</label>
+    <description>Grate wasabi root and work soybeans into soy sauce. Four roots and eight beans make four sets.</description>
+    <jobString>Making condiment sets.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_WasabiRoot</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Soybeans</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_WasabiRoot</li>
+        <li>OS_Soybeans</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_CondimentSet>4</OS_CondimentSet>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

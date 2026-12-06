@@ -271,3 +271,65 @@ def tickets():
     out(img, 'Grand')
 
 tickets()
+
+# ---- wasabi and soy: two plants (two looks each, seen from the side as the game's crops are), their harvests,
+# and the condiment set
+def condiments():
+    import math, os
+    def plant(folder, name, seed, soy):
+        rnd = random.Random(seed); S = 512
+        img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        if soy:
+            for k in range(5):
+                x = 256 + (k - 2) * 46 + rnd.uniform(-10, 10); top = rnd.uniform(90, 170)
+                d.line([(256 + (k - 2) * 14, 500), (x, top)], fill=(96, 130, 60, 255), width=12)
+                for j in range(4):
+                    y = top + j * 80 + rnd.uniform(-10, 10); side = -1 if (j + k) % 2 else 1
+                    d.ellipse([x + side * 8 - 44, y - 26, x + side * 8 + 44, y + 26], fill=(88 + rnd.randint(-10, 10), 150 + rnd.randint(-14, 14), 70, 255))
+                    d.rounded_rectangle([x - side * 30 - 12, y + 16, x - side * 30 + 12, y + 86], radius=12, fill=(176, 190, 96, 255))
+        else:
+            for k in range(7):
+                a = math.radians(-150 + k * 20 + rnd.uniform(-6, 6)); r = rnd.uniform(130, 190)
+                x, y = 256 + r * math.cos(a), 470 + r * math.sin(a)
+                d.line([(256, 470), (x, y)], fill=(120, 160, 90, 255), width=12)
+                w = rnd.uniform(46, 62)
+                d.ellipse([x - w, y - w * 0.8, x + w, y + w * 0.8], fill=(60 + rnd.randint(-8, 8), 140 + rnd.randint(-14, 14), 70, 255))
+                d.line([(x, y + w * 0.6), (x, y - w * 0.6)], fill=(130, 190, 110, 255), width=6)
+            d.rounded_rectangle([222, 440, 290, 506], radius=24, fill=(120, 170, 90, 255))
+        os.makedirs(OUT + folder, exist_ok=True)
+        img.resize((128, 128), Image.LANCZOS).save(OUT + folder + '/' + name + '.png')
+    plant('WasabiPlant', 'WasabiPlantA', 1, False); plant('WasabiPlant', 'WasabiPlantB', 2, False)
+    plant('SoyPlant', 'SoyPlantA', 3, True); plant('SoyPlant', 'SoyPlantB', 4, True)
+
+    S = 512; rnd = random.Random(5)                               # wasabi root: two knobbly green roots
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for (x0, y0, x1, y1) in ((120, 330, 400, 190), (150, 400, 420, 320)):
+        d.line([(x0 + 8, y0 + 12), (x1 + 8, y1 + 12)], fill=(0, 0, 0, 60), width=70)
+        d.line([(x0, y0), (x1, y1)], fill=(118, 160, 84, 255), width=70)
+        d.ellipse([x0 - 35, y0 - 35, x0 + 35, y0 + 35], fill=(118, 160, 84, 255))
+        d.ellipse([x1 - 35, y1 - 35, x1 + 35, y1 + 35], fill=(160, 200, 120, 255))
+        for k in range(7):
+            t = (k + 0.5) / 7; x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + rnd.uniform(-18, 18)
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(84, 124, 62, 255))
+        d.line([(x1, y1), (x1 + 50, y1 - 50)], fill=(70, 140, 70, 255), width=14)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'WasabiRoot.png')
+
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)   # soybeans: a heap
+    for k in range(60):
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0, 1) ** 0.6 * 170
+        x, y = 256 + r * math.cos(a), 300 + r * math.sin(a) * 0.6 - (170 - r) * 0.3
+        d.ellipse([x - 30, y - 22, x + 34, y + 26], fill=(150, 120, 70, 255))
+        d.ellipse([x - 32, y - 26, x + 30, y + 20], fill=(232 + rnd.randint(-12, 8), 208 + rnd.randint(-12, 8), 140, 255))
+        d.ellipse([x - 16, y - 16, x - 2, y - 6], fill=(250, 240, 200, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Soybeans.png')
+
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)   # the set: a tray, a dish of soy, a dab of wasabi
+    d.rounded_rectangle([70, 170, 462, 410], radius=40, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([60, 150, 452, 390], radius=40, fill=(46, 44, 50, 255))
+    d.rounded_rectangle([78, 168, 434, 372], radius=28, fill=(70, 66, 74, 255))
+    d.ellipse([100, 190, 270, 350], fill=(236, 232, 224, 255)); d.ellipse([122, 210, 248, 330], fill=(44, 28, 22, 255))
+    d.ellipse([150, 226, 200, 256], fill=(110, 76, 60, 255))
+    d.ellipse([300, 220, 410, 330], fill=(110, 160, 76, 255)); d.ellipse([320, 232, 372, 276], fill=(150, 196, 110, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CondimentSet.png')
+
+condiments()

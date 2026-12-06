@@ -32,6 +32,10 @@
 // unless the menu says not to. It is charged at twice its worth, and a diner with a drink tips a third more. Now and
 // then (one in twelve) the drink goes to their head and they make a scene, which costs the review half a star.
 //
+// WASABI AND SOY (OS_CondimentSet, made at the sushi counter from wasabi root and soybeans, both grown) kept in the
+// stock ring go out with every raw dish, one set a plate, unless the menu says not to. A raw dish served with them is
+// thought half a star better and is charged a little more; other dishes have no use for them.
+//
 // DINERS ARE NOT ALIKE (Diners, at the foot of this file). Each has a TASTE - raw, fried, grilled, stew, the grand
 // dishes, or none in particular - and a PURSE, from pauper to magnate; both belong to the person and are the same
 // every time they come. They are shown over the diner's head on sitting down and on the bar's inspect pane. A diner
@@ -74,6 +78,7 @@ namespace OpenSeas
         public float markup = 1f;
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
+        public bool setCondiments = true;
         // the ledger
         public const int LedgerDays = 10, LedgerReviews = 20;
         public List<int> dayTakings = new List<int>();          // newest last
@@ -111,6 +116,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref markup, "markup", 1f);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
+            Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Collections.Look(ref dayTakings, "dayTakings", LookMode.Value);
             Scribe_Values.Look(ref takingsDay, "takingsDay", -1);
             Scribe_Collections.Look(ref soldDefs, "soldDefs", LookMode.Def);
@@ -210,10 +216,15 @@ namespace OpenSeas
         }
 
         // The first bottle of sake in reach, if the bar pours it.
-        public Thing Sake()
+        public Thing Sake() { return pourSake ? InReach("OS_Sake") : null; }
+
+        // The first set of wasabi and soy in reach, if the bar sets them out.
+        public Thing Condiments() { return setCondiments ? InReach("OS_CondimentSet") : null; }
+
+        Thing InReach(string defName)
         {
-            if (!pourSake || !Spawned) return null;
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
+            if (!Spawned) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             if (def == null) return null;
             List<Thing> all = Map.listerThings.ThingsOfDef(def);
             for (int i = 0; i < all.Count; i++)
@@ -465,6 +476,20 @@ namespace OpenSeas
             Sold(def, taste, taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
+            // wasabi and soy, with raw fish
+            float sides = 0f;
+            if (Diners.StyleOf(def) == Diners.Raw)
+            {
+                Thing set = Condiments();
+                if (set != null)
+                {
+                    sides = set.MarketValue * 2f;
+                    Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
+                    if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
+                    stars += 0.5f;
+                    why += ", with wasabi and soy";
+                }
+            }
             // a drink with it
             float drink = 0f;
             bool drank = false;
@@ -491,7 +516,7 @@ namespace OpenSeas
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
-            price += drink;
+            price += drink + sides;
             price *= Diners.PriceFactor(purse) * markup;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
@@ -747,6 +772,7 @@ namespace OpenSeas
             l.Label("Prices: " + Mathf.RoundToInt(bar.markup * 100f) + "% of a plate's worth" + (stars < 0f ? " (reviews lose " + (-stars).ToString("0.#") + " stars)" : stars > 0f ? " (reviews gain half a star)" : ""));
             bar.markup = Mathf.Round(l.Slider(bar.markup, 0.7f, 2f) * 20f) / 20f;
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
             l.Gap(8f);
             l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach):");
             for (int i = 0; i < dishes.Count; i++)
