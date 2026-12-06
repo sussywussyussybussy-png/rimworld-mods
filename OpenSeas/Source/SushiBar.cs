@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STANDING ORDERS (standing on the menu; StandingOrders, RecipeMaking; lastDefs, lastDay). The menu has a slider,
+// "keep N of each dish that sold", off at nothing. Each morning at five the bar looks at the dishes it sold on the
+// last day it sold anything (Sold keeps that day's list), and for each one still on the menu of which the stock
+// holds fewer than N it puts a bill for the shortfall on the nearest counter or stove that can make it now (or
+// raises a counted bill for it that is already there, to the shortfall and no further). One message says what
+// was ordered. Nothing is ordered on the day of a banquet.
+//
 // THE POINTED FISH ON THE TICKET (BarMap.DrawTickets, pointMats; Finished). A diner who pointed at a fish in the
 // tank has that fish's own picture on the corner of their order ticket, so the host can see whose plate must be cut
 // from what. If the plate they are given is of that fish, the review takes nothing off for the wait, however long.
@@ -256,6 +263,9 @@ namespace OpenSeas
         public bool holdFestival = true;
         public bool teaCeremony = true;
         public bool loyaltyCard = true;
+        public int standing;                            // standing orders: keep this many of each dish that sold (0: off)
+        public int standingDay = -1, lastDay = -1;      // the day they were last placed; the day lastDefs is the list of
+        public List<ThingDef> lastDefs = new List<ThingDef>();
         public const int CeremonySocial = 10, CeremonyArt = 6;
         public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
         public float festivalStars;
@@ -411,6 +421,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
             Scribe_Values.Look(ref loyaltyCard, "loyaltyCard", true);
+            Scribe_Values.Look(ref standing, "standing");
+            Scribe_Values.Look(ref standingDay, "standingDay", -1);
+            Scribe_Values.Look(ref lastDay, "lastDay", -1);
+            Scribe_Collections.Look(ref lastDefs, "lastDefs", LookMode.Def);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (lastDefs == null) lastDefs = new List<ThingDef>();
+                lastDefs.RemoveAll(delegate(ThingDef x) { return x == null; });
+            }
             Scribe_Values.Look(ref festivalDay, "festivalDay", -1);
             Scribe_Values.Look(ref festivalPlates, "festivalPlates");
             Scribe_Values.Look(ref festivalStage, "festivalStage");
@@ -677,6 +696,8 @@ namespace OpenSeas
             LastOrders();
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { StandingOrders(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's standing orders: " + e, 81223431); }
             try
             {
                 // a rare fish on show (BarProgress.ShowCrowd): looked for a few times a day, while the bar is open
@@ -2026,6 +2047,10 @@ namespace OpenSeas
         // ---- the ledger's entries
         void Sold(ThingDef def, int taste, bool met)
         {
+            int soldOn = GenLocalDate.DayOfYear(Map);
+            if (lastDefs == null) lastDefs = new List<ThingDef>();
+            if (soldOn != lastDay) { lastDay = soldOn; lastDefs.Clear(); }
+            if (def != null && !lastDefs.Contains(def)) lastDefs.Add(def);
             int at = soldDefs.IndexOf(def);
             while (soldCounts.Count < soldDefs.Count) soldCounts.Add(0);
             if (at < 0) { soldDefs.Add(def); soldCounts.Add(1); } else soldCounts[at]++;
@@ -2323,6 +2348,77 @@ namespace OpenSeas
             else Messages.Message("No counter or stove on this map can make what they are waiting for.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
         }
 
+        // ---- standing orders
+        void StandingOrders()
+        {
+            int day = GenLocalDate.DayOfYear(Map);
+            if (standing <= 0 || standingDay == day || GenLocalDate.HourOfDay(Map) < 5) return;
+            standingDay = day;
+            if (!open || banquetStage >= 2 || lastDefs == null || lastDefs.Count == 0 || lastDay == day) return;
+            List<Thing> stock = Stock();
+            int plates = 0, kinds = 0, cannot = 0;
+            for (int i = 0; i < lastDefs.Count; i++)
+            {
+                ThingDef dish = lastDefs[i];
+                if (dish == null || offMenu.Contains(dish)) continue;
+                int have = 0;
+                for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
+                int shortBy = standing - have;
+                if (shortBy <= 0) continue;
+                Building_WorkTable table;
+                RecipeDef recipe = RecipeMaking(dish, out table);
+                if (recipe == null || table == null) { cannot++; continue; }
+                Bill_Production bill = null;
+                for (int k = 0; k < table.billStack.Count; k++)
+                {
+                    Bill_Production b = table.billStack[k] as Bill_Production;
+                    if (b != null && b.recipe == recipe && b.repeatMode == BillRepeatModeDefOf.RepeatCount && !b.suspended) { bill = b; break; }
+                }
+                if (bill != null)
+                {
+                    if (bill.repeatCount >= shortBy) continue;
+                    plates += shortBy - bill.repeatCount;
+                    bill.repeatCount = shortBy;
+                }
+                else
+                {
+                    bill = recipe.MakeNewBill() as Bill_Production;
+                    if (bill == null) { cannot++; continue; }
+                    bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+                    bill.repeatCount = shortBy;
+                    table.billStack.AddBill(bill);
+                    plates += shortBy;
+                }
+                kinds++;
+            }
+            if (plates > 0) Messages.Message(Label + "'s standing orders: " + plates + (plates == 1 ? " plate" : " plates") + " of " + kinds + (kinds == 1 ? " dish" : " dishes") + " ordered from the kitchen, to keep " + standing + " of each that sold." + (cannot > 0 ? " " + cannot + " could not be ordered: nothing here can make them now." : ""), new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            else if (cannot > 0) Messages.Message(Label + "'s standing orders: no counter or stove on this map can make what sold yesterday.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // The recipe that makes this dish and can be used now, at the nearest work table that has it.
+        RecipeDef RecipeMaking(ThingDef dish, out Building_WorkTable table)
+        {
+            table = null;
+            RecipeDef best = null;
+            float bestDist = float.MaxValue;
+            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            {
+                Building_WorkTable t = b as Building_WorkTable;
+                if (t == null || !t.Spawned || t.def.AllRecipes == null) continue;
+                float dist = t.Position.DistanceToSquared(Position);
+                if (dist >= bestDist) continue;
+                List<RecipeDef> recipes = t.def.AllRecipes;
+                for (int i = 0; i < recipes.Count; i++)
+                {
+                    RecipeDef r = recipes[i];
+                    if (r == null || r.products == null || r.products.Count == 0 || !r.AvailableNow || r.products[0].thingDef != dish) continue;
+                    best = r; table = t; bestDist = dist;
+                    break;
+                }
+            }
+            return best;
+        }
+
         // The cheapest dish of this style that can be made now, and the nearest work table that makes it.
         RecipeDef RecipeFor(int style, out Building_WorkTable table)
         {
@@ -2532,7 +2628,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 630f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 690f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -2556,6 +2652,8 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
+            bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
             l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
