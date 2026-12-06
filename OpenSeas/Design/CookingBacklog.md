@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 3 (refining the sushi bar), round 2** (round 1 tidied the ledger; candidates: the menu window, which has grown past forty ticks and sliders with no headings; the bar's inspect string, which is very long; specimens at the bar, so a legendary fish matters to diners). Pick one feature of the bar, re-read its code, and fix what is unclear, clumsy or likely wrong; write what was refined in a Done entry. Three rounds, then step 4. (Leviathan rounds 1 to 3 are done; more may be taken from the list below between later steps.) Part 7 is the owner's order of 6 December and comes before
+**Next: Part 7, step 3 (refining the sushi bar), round 3** (rounds 1 and 2 tidied the ledger and the menu; do: specimens at the bar, so the grade of the fish in a dish is known to the dish and matters to diners, the price and the review). Then step 4.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1943,6 +1943,15 @@ heading with nothing under it is not shown (`Section`). Nothing new is counted o
 
 To check locally: open the ledger of a young bar (few headings) and an old one (all of them); the poach
 button still works; the window still scrolls to the last review.
+
+### Part 7 step 3 round 2, the menu tidied
+
+Done. `Dialog_BarMenu`'s controls are sorted under headings (`MenuHead`): HOURS, PRICES, DRINKS AND SIDES,
+REGULARS, BOOKINGS AND OCCASIONS, THE KITCHEN, THE DISHES. Every control is the same line it was, moved;
+the scroll height is 200 more for the headings.
+
+To check locally: open the menu; every tick and slider that was there still is and still works; the list
+scrolls to the last dish with a little room to spare (if it is cut off, raise `1260f`).
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

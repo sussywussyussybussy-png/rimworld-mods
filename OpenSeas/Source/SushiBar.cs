@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE MENU, TIDIED (Dialog_BarMenu.MenuHead). The menu's two dozen ticks and sliders, which stood in the
+// order they were written, are sorted under headings: hours, prices, drinks and sides, regulars, bookings
+// and occasions, the kitchen, the dishes. Every control is the one it was; only the order is new.
+//
 // THE LEDGER, TIDIED (Dialog_BarLedger.Section). The ledger's loose lines, which had grown to a dozen in no
 // order, are grouped under headings: the house, the staff, the rival, the regulars (with their cards), and
 // takings. A heading with nothing under it is not shown. Nothing new is counted or saved.
@@ -4504,6 +4508,16 @@ namespace OpenSeas
     // The bar's menu: the markup, and a tick for each dish it offers.
     public class Dialog_BarMenu : Window
     {
+        // A heading in the menu: a little space, then the words in grey-blue capitals.
+        static void MenuHead(Listing_Standard l, string heading)
+        {
+            l.Gap(8f);
+            Color was = GUI.color;
+            GUI.color = new Color(0.62f, 0.78f, 0.9f);
+            l.Label(heading.ToUpper());
+            GUI.color = was;
+        }
+
         Building_SushiBar bar;
         List<ThingDef> dishes = new List<ThingDef>();
         Vector2 scroll;
@@ -4542,13 +4556,14 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1060f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1260f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
             Text.Font = GameFont.Medium;
             l.Label("The menu");
             Text.Font = GameFont.Small;
+            MenuHead(l, "Hours");
             if (bar.host != null) l.Label("Host: " + bar.EveningsLine(bar.host), -1f, (TipSignal?)new TipSignal("A host can smile through five days running. From the sixth, every review of their service is half a star worse until they have one day without serving a plate: shut the bar for a day, or let the apprentice cover."));
             l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
             bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
@@ -4561,6 +4576,7 @@ namespace OpenSeas
             bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
             if (bar.happyStart < bar.openHour) bar.happyStart = bar.openHour;
             if (bar.happyStart > bar.closeHour - 1) bar.happyStart = bar.closeHour - 1;
+            MenuHead(l, "Prices");
             float stars = Building_SushiBar.MarkupStars(bar.markup, false);
             l.Label("Prices: " + Mathf.RoundToInt(bar.markup * 100f) + "% of a plate's worth" + (stars < 0f ? " (reviews lose " + (-stars).ToString("0.#") + " stars)" : stars > 0f ? " (reviews gain half a star)" : ""));
             bar.markup = Mathf.Round(l.Slider(bar.markup, 0.7f, 2f) * 20f) / 20f;
@@ -4572,28 +4588,33 @@ namespace OpenSeas
                 bar.happyStart = Mathf.RoundToInt(l.Slider(bar.happyStart, bar.openHour, bar.closeHour - 1));
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
+            MenuHead(l, "Drinks and sides");
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
-            l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
-            bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
-            l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
+            l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
+            l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
+            l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
-            l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
-            l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
-            l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
             l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
             l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
-            l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
-            l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
-            l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
+            MenuHead(l, "Regulars");
+            l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             if (bar.runTabs)
             {
                 l.Label("The most a regular may owe: " + bar.tabLimit + " silver" + (bar.tabLimit >= 300 ? " (generous: regulars with a tab come back sooner)" : ""), -1f, (TipSignal?)new TipSignal("A plate dearer than the room left on a regular's tab goes on the tab up to this limit, and the rest is paid on the spot. At 300 or more the limit is a draw in itself: regulars who may run a tab come back a sixth sooner. A tab is at risk until it is settled, and one left a season is written off."));
                 bar.tabLimit = Mathf.RoundToInt(l.Slider(Mathf.Clamp(bar.tabLimit, 50, 500), 50f, 500f) / 10f) * 10;
             }
-            l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
-            l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
-            l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
+            l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
+            MenuHead(l, "Bookings and occasions");
+            l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
+            l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
+            l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
+            l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
+            l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
+            MenuHead(l, "The kitchen");
+            l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
+            bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
+            MenuHead(l, "The dishes");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
             {
                 var opts = new List<FloatMenuOption>();
