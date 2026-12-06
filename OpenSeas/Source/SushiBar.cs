@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TEA BREAK (teaBreakDay, teaPending, collectedDay, collectedUsed; TeaBreak in BarTick; in Finished). In the
+// hour before the bar opens, if a cup of green tea (OS_TeaCup, the colony's own, not the bar's pot) lies within
+// the ring, the host is sent to drink it, after the family meal if there is one. Once the tea has them calm they
+// are collected for the evening: the first long wait of the night, which would have cost a star, costs nothing,
+// and the review says the host carried it off. One wait a night. The bar's pane says when the host is collected.
+//
 // MATCHA (OS_Matcha; MatchaName, lastMatcha and the driver's matcha; in BeginCeremony, Side and Finished). Tea
 // leaves ground to a powder at the counter or a stove. It does not go off. The tea ceremony takes a measure of it
 // before it will take a pot, and tea whisked from it is worth half a star more than tea poured ("whisked matcha").
@@ -612,6 +618,10 @@ namespace OpenSeas
         float nextTune;                             // real time; not saved
         public bool familyMeal;                     // host and apprentice eat a staff meal together before opening
         public int familyDay = -1;                  // the day it was last seen to
+        public int teaBreakDay = -1;                // the day the host was last sent for a cup before opening
+        public bool teaPending;                     // sent, and not yet seen to have drunk it
+        public int collectedDay = -1;               // the day the host is collected for
+        public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
         public string barName;
@@ -794,6 +804,10 @@ namespace OpenSeas
                 jarNames = new List<string>(); jarPlates = new List<int>();
             }
             Scribe_Values.Look(ref familyDay, "familyDay", -1);
+            Scribe_Values.Look(ref teaBreakDay, "teaBreakDay", -1);
+            Scribe_Values.Look(ref teaPending, "teaPending");
+            Scribe_Values.Look(ref collectedDay, "collectedDay", -1);
+            Scribe_Values.Look(ref collectedUsed, "collectedUsed");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
@@ -1580,6 +1594,39 @@ namespace OpenSeas
 
         // The family meal: in the hour before opening, whoever of the host and the apprentice can is sent to eat a
         // staff meal from the stock ring.
+        public bool Collected { get { return Spawned && collectedDay == GenLocalDate.DayOfYear(Map) && !collectedUsed; } }
+
+        void TeaBreak()
+        {
+            if (!open || !Spawned || host == null) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (teaPending)
+            {
+                if (teaBreakDay != day) { teaPending = false; return; }
+                HediffDef calm = DefDatabase<HediffDef>.GetNamedSilentFail("OS_TeaCalm");
+                if (calm != null && host.health != null && host.health.hediffSet.HasHediff(calm))
+                {
+                    teaPending = false;
+                    collectedDay = day; collectedUsed = false;
+                    MoteMaker.ThrowText(host.DrawPos, Map, "Collected", new Color(0.8f, 1f, 0.8f), 3.5f);
+                }
+                return;
+            }
+            if (teaBreakDay == day || GenLocalDate.HourOfDay(Map) != openHour - 1) return;
+            if (!Fit(host, Map) || host.Faction != Faction.OfPlayer) return;
+            if (host.CurJob != null && (host.CurJob.playerForced || host.CurJob.def == JobDefOf.Ingest)) return;      // after the family meal
+            Thing cup = null;
+            List<Thing> cups = InReachAll("OS_TeaCup");
+            for (int i = 0; i < cups.Count; i++)
+                if (!cups[i].IsForbidden(host) && host.CanReserveAndReach(cups[i], PathEndMode.Touch, Danger.Some, 10, 1)) { cup = cups[i]; break; }
+            if (cup == null) { teaBreakDay = day; return; }
+            Job j = JobMaker.MakeJob(JobDefOf.Ingest, cup);
+            j.count = 1;
+            if (!host.jobs.TryTakeOrderedJob(j, JobTag.Misc)) return;
+            teaBreakDay = day;
+            teaPending = true;
+        }
+
         void FamilyMeal()
         {
             if (!familyMeal || !open || !Spawned) return;
@@ -1684,6 +1731,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
+            try { TeaBreak(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea break: " + e, 81223486); }
             try
             {
                 dayInStock = false;
@@ -3172,6 +3221,7 @@ namespace OpenSeas
             if (music) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
+            else if (waited > 1200 && Collected) { collectedUsed = true; why += ", after a long wait that " + (host != null ? host.LabelShort : "the host") + ", collected, carried off without a ripple"; }
             else if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
             else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
             if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
@@ -3806,6 +3856,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine("Jade tea set in reach: the tea ceremony is worth a star and a half.");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
