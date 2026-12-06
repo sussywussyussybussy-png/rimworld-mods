@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STARS UNDER THE NAME (UnderName; drawn with the name in BarMap). Under a named bar's label is a second, small
+// line: its standing as one to five stars (a star for every twenty points of reputation, never fewer than one),
+// and one word for what tonight is, if it is anything: banquet, wedding, festival, anniversary, birthday, or
+// happy hour, the first of those that holds. Shown and hidden with the name.
+//
 // BAD WORD OF MOUTH (illUntil, illFaction; IllTalk; in Finished and the seating chance). A one-star review is,
 // one time in three, heard in town: for a day seats fill at six tenths of the usual rate. The talk is ended
 // early if somebody of the same people as the diner who complained sits down while a host is at the bar: their
@@ -593,6 +598,23 @@ namespace OpenSeas
         public int talkUntil, talkDay = -1;     // when the talk dies down; the day of the year it last started
         public int illUntil;                    // bad word of mouth: until when seats fill slower
         public Faction illFaction;              // whose diner complained; one of theirs comped ends it
+        // The small line under the bar's name: its stars, and tonight's occasion in a word.
+        public string UnderName()
+        {
+            int stars = Mathf.Clamp(Mathf.RoundToInt(reputation / 20f), 1, 5);
+            string line = "";
+            for (int i = 0; i < stars; i++) line += (i > 0 ? " " : "") + "*";
+            string word = null;
+            try
+            {
+                BarWorld w = BarWorld.Get;
+                word = BanquetOn ? "banquet" : WeddingNow ? "wedding" : FestivalNow ? "festival" : AnniversaryOn ? "anniversary"
+                    : (w != null && w.birthday != null && open) ? "birthday" : HappyNow ? "happy hour" : null;
+            }
+            catch (Exception) { }
+            return word == null ? line : line + "  " + word;
+        }
+
         public bool IllTalk { get { return illUntil > 0 && Find.TickManager.TicksGame < illUntil; } }
         public bool talkBig;                    // the next party called is a larger one
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
@@ -5078,6 +5100,7 @@ namespace OpenSeas
                     Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
                     screen.y = UI.screenHeight - screen.y;
                     GenMapUI.DrawThingLabel(screen, bar.barName, bar.open ? new Color(1f, 0.93f, 0.7f) : new Color(0.7f, 0.7f, 0.7f));
+                    GenMapUI.DrawThingLabel(screen + new Vector2(0f, 15f), bar.UnderName(), bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bars' names: " + e, 81223426); }
