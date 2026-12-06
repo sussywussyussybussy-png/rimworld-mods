@@ -89,7 +89,7 @@ namespace OpenSeas
             var cmd = new Command_Action
             {
                 defaultLabel = "Bore",
-                defaultDesc = "Pick a direction. " + p.LabelShort + " goes that way behind the running saw, " + saw.Props.reach + " cells, cutting a way two cells wide: rock is mined (ore and stone come out as they would for a miner), walls and anything else solid take a very heavy blow, enemies in the way are sawn open. The run stops at the first thing in its lane that does not break.\n\nNothing can hurt " + p.LabelShort + " during the run, and it can be given again at once. The command stays up until you right-click.",
+                defaultDesc = "Pick a direction, straight or diagonal (eight ways). " + p.LabelShort + " goes that way behind the running saw, " + saw.Props.reach + " cells, cutting a way two cells wide: rock is mined (ore and stone come out as they would for a miner), walls and anything else solid take a very heavy blow, enemies in the way are sawn open. The run stops at the first thing in its lane that does not break.\n\nNothing can hurt " + p.LabelShort + " during the run, and it can be given again at once. The command stays up until you right-click.",
                 icon = saw.parent.def.uiIcon,
                 action = delegate { Aim(p); }
             };
@@ -98,26 +98,68 @@ namespace OpenSeas
             return cmd;
         }
 
-        // The eight cells ahead in the pawn's own lane and the eight beside them, toward where the mouse is.
+        // The eight cells ahead in the pawn's own lane and the eight beside them, toward where the mouse is. The way
+        // forward is one of eight, picked from the mouse direction in 45 degree sectors. On a diagonal there is no
+        // second lane (side is zero): the cells either side of each diagonal step are cut instead.
         static void Lanes(IntVec3 from, IntVec3 to, out IntVec3 fwd, out IntVec3 side)
         {
             IntVec3 d = to - from;
+            int ax = Mathf.Abs(d.x), az = Mathf.Abs(d.z);
+            // tan(22.5 degrees) is 0.4142: past that off either axis, the direction is nearer a diagonal
+            if (Mathf.Min(ax, az) > Mathf.Max(ax, az) * 0.41421356f) { fwd = new IntVec3(d.x >= 0 ? 1 : -1, 0, d.z >= 0 ? 1 : -1); side = IntVec3.Zero; return; }
             if (Mathf.Abs(d.x) >= Mathf.Abs(d.z)) { fwd = new IntVec3(d.x >= 0 ? 1 : -1, 0, 0); side = new IntVec3(0, 0, d.z >= 0 ? 1 : -1); }
             else { fwd = new IntVec3(0, 0, d.z >= 0 ? 1 : -1); side = new IntVec3(d.x >= 0 ? 1 : -1, 0, 0); }
         }
 
         // The way forward and the side of the second lane, as one number a job can carry.
+        // Codes 0 to 7 are the four cardinal ways with the side of the second lane, as they always were, so old
+        // saves read the same. Codes 8 to 11 are the diagonals.
         public static int Encode(IntVec3 fwd, IntVec3 side)
         {
+            if (Diagonal(fwd)) return 8 + (fwd.x > 0 ? 0 : 2) + (fwd.z > 0 ? 0 : 1);
             int d = fwd.x > 0 ? 0 : fwd.x < 0 ? 1 : fwd.z > 0 ? 2 : 3;
             return d * 2 + ((side.x + side.z) < 0 ? 1 : 0);
         }
 
         public static void Decode(int code, out IntVec3 fwd, out IntVec3 side)
         {
+            if (code >= 8 && code <= 11)
+            {
+                int k = code - 8;
+                fwd = new IntVec3(k < 2 ? 1 : -1, 0, (k & 1) == 0 ? 1 : -1);
+                side = IntVec3.Zero;
+                return;
+            }
             int d = Mathf.Clamp(code / 2, 0, 3), sgn = (code & 1) == 1 ? -1 : 1;
             if (d < 2) { fwd = new IntVec3(d == 0 ? 1 : -1, 0, 0); side = new IntVec3(0, 0, sgn); }
             else { fwd = new IntVec3(0, 0, d == 2 ? 1 : -1); side = new IntVec3(sgn, 0, 0); }
+        }
+
+        public static bool Diagonal(IntVec3 fwd) { return fwd.x != 0 && fwd.z != 0; }
+
+        // The way the bearer faces on a run. A pawn has only four facings, so on a diagonal it faces east or west.
+        public static Rot4 Face(IntVec3 fwd)
+        {
+            if (fwd.x > 0) return Rot4.East;
+            if (fwd.x < 0) return Rot4.West;
+            return fwd.z < 0 ? Rot4.South : Rot4.North;
+        }
+
+        // The cells one step of a run cuts, from where the bearer stands: the cell ahead first, then the second lane,
+        // or on a diagonal the two cells either side of the step, so the corridor has no gaps at the corners.
+        public static void StepCells(IntVec3 pos, IntVec3 fwd, IntVec3 side, out IntVec3 a, out IntVec3 b, out IntVec3 c, out bool three)
+        {
+            a = pos + fwd;
+            if (Diagonal(fwd))
+            {
+                b = new IntVec3(pos.x + fwd.x, 0, pos.z);
+                c = new IntVec3(pos.x, 0, pos.z + fwd.z);
+                three = true;
+                return;
+            }
+            b = a + side;
+            c = b;
+            three = false;
         }
 
         static void Aim(Pawn p)
@@ -140,9 +182,12 @@ namespace OpenSeas
                     strip.Clear();
                     for (int k = 1; k <= saw.Props.reach; k++)
                     {
-                        IntVec3 a = from + fwd * k, b = a + side;
+                        IntVec3 a, b, c;
+                        bool three;
+                        StepCells(from + fwd * (k - 1), fwd, side, out a, out b, out c, out three);
                         if (a.InBounds(p.Map)) strip.Add(a);
                         if (b.InBounds(p.Map)) strip.Add(b);
+                        if (three && c.InBounds(p.Map)) strip.Add(c);
                     }
                     if (strip.Count > 0) GenDraw.DrawFieldEdges(strip, 2900);
                 });
@@ -205,12 +250,14 @@ namespace OpenSeas
                 if (fade <= 0f || time - r.born > 20f) { runs.RemoveAt(i); continue; }
                 if (r.map != map) continue;
                 if (live) r.last = r.pawn.DrawPos;
-                Vector3 f = r.fwd.ToVector3(), s = r.side.ToVector3();
+                // on a diagonal the way forward is made one long, and the cut is centred on the bearer's own line
+                bool diag = Diagonal(r.fwd);
+                Vector3 f = r.fwd.ToVector3().normalized, s = diag ? Vector3.zero : r.side.ToVector3();
                 Vector3 mid = (r.from + r.last) * 0.5f + s * 0.5f;
                 float len = Mathf.Abs(Vector3.Dot(r.last - r.from, f)) + 1.6f;
                 // the way cut, still glowing
                 trailMat.color = new Color(1f, 0.8f, 0.5f, 0.55f * fade);
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(mid.x, y, mid.z), Quaternion.LookRotation(f), new Vector3(2.3f, 1f, len)), trailMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(mid.x, y, mid.z), Quaternion.LookRotation(f), new Vector3(diag ? 2.7f : 2.3f, 1f, len)), trailMat, 0);
                 if (!live) continue;
                 // the saw itself: across both lanes, ahead of the bearer, a blur
                 Vector3 at = r.last + f * 0.95f + s * 0.5f;
@@ -308,26 +355,32 @@ namespace OpenSeas
             {
                 if (fwd == IntVec3.Zero) Ripsaw.Decode(job.count, out fwd, out side);
                 if (fwd == IntVec3.Zero) fwd = IntVec3.North;
-                if (side == IntVec3.Zero || side == fwd || side == -fwd) side = new IntVec3(fwd.z, 0, -fwd.x);
+                if (Ripsaw.Diagonal(fwd)) side = IntVec3.Zero;
+                else if (side == IntVec3.Zero || side == fwd || side == -fwd) side = new IntVec3(fwd.z, 0, -fwd.x);
                 if (pawn.pather != null) pawn.pather.StopDead();
-                pawn.Rotation = Rot4.FromIntVec3(fwd);
+                pawn.Rotation = Ripsaw.Face(fwd);
                 wait = 2;
                 run = Ripsaw.Begin(pawn, fwd, side);
                 Deep.Play(pawn.Map, "OS_Saw_Rip");
             };
             bore.tickAction = delegate
             {
-                pawn.Rotation = Rot4.FromIntVec3(fwd);
+                pawn.Rotation = Ripsaw.Face(fwd);
                 if (--wait > 0) return;
                 wait = StepTicks;
                 if (step >= Reach) { EndJobWith(JobCondition.Succeeded); return; }
                 step++;
                 Map map = pawn.Map;
-                IntVec3 a = pawn.Position + fwd, b = a + side;
+                IntVec3 a, b, c;
+                bool three;
+                Ripsaw.StepCells(pawn.Position, fwd, side, out a, out b, out c, out three);
                 if (!a.InBounds(map)) { EndJobWith(JobCondition.Succeeded); return; }
                 bool held = Cut(a, map);
-                if (b.InBounds(map)) Cut(b, map);
+                bool heldB = b.InBounds(map) ? Cut(b, map) || !b.Walkable(map) : true;
+                bool heldC = three ? (c.InBounds(map) ? Cut(c, map) || !c.Walkable(map) : true) : false;
                 Deep.Shake(map, 0.35f);
+                // on a diagonal, two corners that both held leave no way between them
+                if (three && heldB && heldC) held = true;
                 if (held || !a.Walkable(map))
                 {
                     // something in the way that did not give
