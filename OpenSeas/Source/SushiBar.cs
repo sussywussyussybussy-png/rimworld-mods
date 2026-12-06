@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE DAY OFF (restEvery on the menu; DayOffToday, Hours; missDay, missLeft in the seating of BarTick). The world
+// has no weekdays, so the menu has a slider instead: none, or every third to every seventh day. On its day off
+// the bar keeps no hours at all (no late shift either): nobody is seated, nobody books, the host is not called,
+// and since no plate is served the host's run of days (the host's day off, above) is broken. A banquet, a wedding
+// or a festival booked for that day opens the bar regardless. The day after, people have missed the place: the
+// first three walk-in diners are seated the moment a seat is free, whatever the hour's crowd. The inspect pane
+// says when the bar is shut for the day, and the menu when the next day off falls.
+//
 // CLOSING UP (CloseUp in BarTick, ClosedUp; closeAskDay, shineDay, shine; JobDriver_CloseUp, OS_CloseUp). When the
 // bar has shut and the last diner has gone, the host is asked once to wipe down: a short job at their post (ten
 // seconds of work, not asked of a host on a forced job, drafted or asleep). When it is done every piece of filth
@@ -459,6 +467,8 @@ namespace OpenSeas
         public bool setCondiments = true;
         public bool pourTea = true;
         public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
+        public int restEvery;                       // a day off every so many days (0: never)
+        public int missDay = -1, missLeft;          // the day after one: the day, and how many are still to be seated at once
         public bool lockIn;                         // the door may be locked for a regular at closing
         public int lockDay = -1, lockIns;           // the last day it was, and how often in all
         public Pawn musician;                       // plays at the bar of an evening
@@ -598,6 +608,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref familyMeal, "familyMeal");
             Scribe_References.Look(ref musician, "musician");
             Scribe_Values.Look(ref lockIn, "lockIn");
+            Scribe_Values.Look(ref restEvery, "restEvery");
+            Scribe_Values.Look(ref missDay, "missDay", -1);
+            Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
             Scribe_Values.Look(ref shineDay, "shineDay", -1);
             Scribe_Values.Look(ref shine, "shine");
@@ -955,11 +968,38 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+            get { if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
         }
 
         // ---- the late shift
         public const int LateShiftEnd = 2;
+
+        // ---- the day off
+        public bool DayOffOn(int dayOfYear) { return restEvery >= 3 && dayOfYear % restEvery == restEvery - 1; }
+
+        public bool DayOffToday
+        {
+            get
+            {
+                if (restEvery < 3 || !Spawned) return false;
+                int day = GenLocalDate.DayOfYear(Map);
+                // the bar opens for an occasion that falls today
+                if (banquetStage == 3 || (banquetStage == 2 && banquetAt - Find.TickManager.TicksGame < Day)) return false;
+                if (weddingStage == 2 || (weddingStage == 1 && weddingDay == day) || festivalStage > 0) return false;
+                return DayOffOn(day);
+            }
+        }
+
+        public int DaysToDayOff
+        {
+            get
+            {
+                if (restEvery < 3 || !Spawned) return -1;
+                int d = GenLocalDate.DayOfYear(Map);
+                for (int k = 0; k < 8; k++) if (DayOffOn((d + k) % 60)) return k;
+                return -1;
+            }
+        }
 
         public bool LateShiftNow
         {
@@ -1252,6 +1292,7 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
             try { CloseUp(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] closing up: " + e, 81223455); }
             try { CallMusician(); Tune(); }
@@ -1329,6 +1370,8 @@ namespace OpenSeas
             chance *= SignDraw;
             chance *= LuckyDraw;
             if (FestivalNow) chance *= 2f;
+            bool missed = missLeft > 0 && missDay == GenLocalDate.DayOfYear(Map);
+            if (missed) chance = 1f;        // the day after a day off
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
             bool full = true;
@@ -1351,6 +1394,11 @@ namespace OpenSeas
                 Pawn guest = BarMap.Of(Map).PickGuest(this, SeatCell(i));
                 if (guest == null) break;
                 Seat(guest, i);
+                if (missed)
+                {
+                    MoteMaker.ThrowText(guest.DrawPos, Map, "Missed the place", new Color(1f, 0.9f, 0.6f), 3.5f);
+                    if (--missLeft <= 0) { missed = false; chance = (0.3f + reputation / 180f) * HourCrowd; }
+                }
             }
             if (full && !BanquetOn && queue.Count < QueueMost && Rand.Chance(chance * 0.5f))
             {
@@ -2028,7 +2076,7 @@ namespace OpenSeas
                 if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 if (weddingStage >= 1 && weddingDay == day) return;
                 if (openHour > BookHour || closeHour < BookHour + 2) return;
-                int n = Rand.Chance((0.25f + reputation / 200f) * (takeDeposit ? 0.5f : 1f)) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
+                int n = DayOffToday ? 0 : Rand.Chance((0.25f + reputation / 200f) * (takeDeposit ? 0.5f : 1f)) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
                 if (n == 0) return;
                 bookings = n;
                 bookName = bookNames.RandomElement();
@@ -3052,6 +3100,7 @@ namespace OpenSeas
             }
             if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
             if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
+            if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first three diners will be seated at once.");
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing: diners wait a quarter longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
@@ -3667,7 +3716,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 840f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 890f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -3677,6 +3726,12 @@ namespace OpenSeas
             if (bar.host != null) l.Label("Host: " + bar.EveningsLine(bar.host), -1f, (TipSignal?)new TipSignal("A host can smile through five days running. From the sixth, every review of their service is half a star worse until they have one day without serving a plate: shut the bar for a day, or let the apprentice cover."));
             l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
             bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
+            {
+                int to = bar.DaysToDayOff;
+                l.Label("Day off: " + (bar.restEvery < 3 ? "none" : "every " + bar.restEvery + " days" + (to == 0 ? " (today)" : to == 1 ? " (tomorrow)" : to > 1 ? " (in " + to + " days)" : "")), -1f, (TipSignal?)new TipSignal("On its day off the bar is shut all day and the host rests, which also breaks a run of days that has tired them of smiling. The day after, the first three diners are seated at once. A banquet, wedding or festival opens the bar regardless."));
+                int rest = Mathf.RoundToInt(l.Slider(bar.restEvery < 3 ? 2f : bar.restEvery, 2f, 7f));
+                bar.restEvery = rest < 3 ? 0 : rest;
+            }
             bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
             if (bar.happyStart < bar.openHour) bar.happyStart = bar.openHour;
             if (bar.happyStart > bar.closeHour - 1) bar.happyStart = bar.closeHour - 1;
