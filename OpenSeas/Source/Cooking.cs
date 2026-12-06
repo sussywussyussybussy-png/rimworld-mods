@@ -364,10 +364,32 @@ namespace OpenSeas
                     line = where == "OS_FishTank" || where == BarProgress.ShowTankName ? "Live: swimming in the tank. It does not age here." : "Live: just out of the tank. A dish of nothing but live fish is a step better.";
                 else if (where == "OS_IceBox")
                     line = t.def.defName == IceCutting.BlockName ? "In the ice box: melts at half the pace here." : BarProgress.Iced(under) ? "On cut ice: keeps four times as long here, while the ice lasts." : "On ice: keeps twice as long here. With a block of cut ice in the box it would be four times.";
+                string season = SeasonOf(t);
+                if (season != null) line = line == null ? season : line + "\n" + season;
                 if (line == null) return;
                 __result = __result.NullOrEmpty() ? line : __result.TrimEndNewlines() + "\n" + line;
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] saying a fish is on ice: " + e, 81223429); }
+        }
+
+        // SEASON ON THE FISH. The same postfix adds, for a raw fish that has a season (FishTiers.BestSeason), its
+        // tier and where it stands now on this map: at its best (a dish of it a step finer), out of season (a step
+        // worse), or neither, with the season it is best in. So the cook can choose at the shelf without the board.
+        // It is on the inspect pane only: the label is left alone, since every list in the game draws labels.
+        static readonly string[] seasonNames = { "spring", "summer", "autumn", "winter" };
+        static string SeasonOf(Thing t)
+        {
+            int tier = FishTiers.Of(t.def);
+            if (tier < 0) return null;
+            int best = FishTiers.BestSeason(t.def);
+            string kind = FishTiers.Label(tier).CapitalizeFirst() + " fish";
+            if (best < 0) return kind + ". It has no season.";
+            int now = BarProgress.SeasonIndex(t.Map);
+            int s = now < 0 ? 0 : FishTiers.InSeason(t.def, now);
+            string when = seasonNames[best % 4];
+            if (s > 0) return kind + ". In season now (" + when + "): a dish of it is a step finer.";
+            if (s < 0) return kind + ". Out of season: a dish of it is a step worse. Best in " + when + ".";
+            return kind + ". Best in " + when + (now < 0 ? " (this place has no seasons to speak of)." : ".");
         }
 
         // After the game has made a recipe's products (and given each a quality from the cook's skill): a dish's
