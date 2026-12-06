@@ -1790,8 +1790,7 @@ Done. In `Finished`, a diner given a pot of tea in summer (`BarProgress.SeasonIn
 `SushiBar.cs`; def in `Cooking.xml`.
 
 To check locally: build, run install.ps1, restart RimWorld. In summer keep cut ice in the bar's ring (an ice box
-in the ring will do) and pour tea: reviews should say "with tea poured over ice". Note that `drank` is also what
-stops a banquet being counted dry, so iced tea now counts as a drink at a banquet. Check the new bill makes four cups.
+in the ring will do) and pour tea: reviews should say "with tea poured over ice". Check the new bill makes four cups.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
