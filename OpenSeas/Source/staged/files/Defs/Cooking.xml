@@ -3898,4 +3898,50 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- ICED TEA: a pot over a block of cut ice fills four cups (the bar's side of it is in SushiBar.cs). -->
+  <RecipeDef>
+    <defName>OS_PourIcedTea</defName>
+    <label>pour cups of iced tea</label>
+    <description>Pour a pot of tea over a block of cut ice, for the colony's own table. The ice stretches it: one pot and one block fill four cups.</description>
+    <jobString>Pouring iced tea.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>120</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_TeaPot</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_IceBlock</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_TeaPot</li>
+        <li>OS_IceBlock</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_TeaCup>4</OS_TeaCup>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

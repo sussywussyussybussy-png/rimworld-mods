@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ICED TEA (icedTeas; in Finished with the pot of tea; the recipe OS_PourIcedTea). In summer, a bar with a block
+// of cut ice within its ring pours its tea over ice: the review says so, the diner tips as if they had drunk sake
+// (a third more), and one pot in four takes the block with it as it melts. Out of summer, or with no ice, tea is
+// tea. For the colony's own table a pot poured over a block of ice at a stove or the counter fills four cups
+// where a plain pot fills three (any time of year: it is the ice that stretches it). The ledger counts them.
+//
 // THE TEA BREAK (teaBreakDay, teaPending, collectedDay, collectedUsed; TeaBreak in BarTick; in Finished). In the
 // hour before the bar opens, if a cup of green tea (OS_TeaCup, the colony's own, not the bar's pot) lies within
 // the ring, the host is sent to drink it, after the family meal if there is one. Once the tea has them calm they
@@ -604,6 +610,7 @@ namespace OpenSeas
         public int annivYear = -1;                  // the year whose anniversary has been announced
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
+        public int icedTeas;                        // pots of tea poured over ice in summer
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
@@ -779,6 +786,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref annivYear, "annivYear", -1);
             Scribe_Values.Look(ref annivCalled, "annivCalled");
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
+            Scribe_Values.Look(ref icedTeas, "icedTeas");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -3411,7 +3419,24 @@ namespace OpenSeas
                 drink = pot.MarketValue * 2f;
                 Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
                 if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
-                why += ", with a pot of tea";
+                bool iced = false;
+                try
+                {
+                    Thing ice = BarProgress.SeasonIndex(Map) == 1 ? InReach(IceCutting.BlockName) : null;
+                    if (ice != null)
+                    {
+                        iced = true;
+                        icedTeas++;
+                        drank = true;                    // they tip as for sake
+                        if (Rand.Chance(0.25f))
+                        {
+                            Thing melted = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+                            if (!melted.Destroyed) melted.Destroy(DestroyMode.Vanish);
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] iced tea: " + e, 81223487); }
+                why += iced ? ", with tea poured over ice" : ", with a pot of tea";
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
             {
@@ -4604,6 +4629,7 @@ namespace OpenSeas
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
             if (bar.firstYear >= 0) l.Label("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
+            if (bar.icedTeas > 0) l.Label("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (bar.roundsPoured > 0) l.Label("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
             string praise = bar.PraiseLine();
             BarWorld giftWorld = BarWorld.Get;
