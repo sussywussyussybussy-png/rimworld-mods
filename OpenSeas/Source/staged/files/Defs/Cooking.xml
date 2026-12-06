@@ -906,4 +906,65 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- ============================================================ the sushi bar (Source/SushiBar.cs)
+       The host stands at the interaction cell; the three cells on the other side are the seats. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SushiBar</defName>
+    <label>sushi bar</label>
+    <description>A dark bar with a red runner, three places laid, and a lantern at each end. Pick a colonist as its host and keep dishes within reach of it (a shelf will do). While it is open, from mid-morning until late evening, visitors, traders and caravan people come and sit down on the side away from the host. The host is called over and serves them a dish. They pay its worth in silver, tip if they liked it, and leave a review.\n\nReviews make the bar's reputation: the dish's quality counts most, then how long they waited, how good the host is with people, and how fine the room is. A bar that is well known is paid more for every plate, draws parties of visitors who come only to eat, and is sent requests for a particular dish at a particular quality, with a large reward.</description>
+    <thingClass>OpenSeas.Building_SushiBar</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SushiBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,1.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <WoodLog>120</WoodLog>
+      <Steel>30</Steel>
+      <Cloth>40</Cloth>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_DineAtBar</defName>
+    <driverClass>OpenSeas.JobDriver_DineAtBar</driverClass>
+    <reportString>dining at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>OS_TendBar</defName>
+    <driverClass>OpenSeas.JobDriver_TendBar</driverClass>
+    <reportString>serving at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

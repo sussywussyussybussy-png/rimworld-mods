@@ -1,0 +1,639 @@
+// The sushi bar: where the dishes are sold, one plate at a time, to whoever is visiting.
+//
+// THE BAR is a building three cells long. The host stands behind it (its interaction cell); the three cells in front
+// of it are the seats. Its STOCK is every dish lying within StockRadius of it that is not forbidden - put a shelf
+// there. It has a HOST, a colonist picked on its button, and can be shut on its other button.
+//
+// While it is open, in opening hours (OpenHour to CloseHour), with stock and with a host who is up and about, any
+// visitor on the map - guests, traders, a caravan's people - may come and take a seat (JobDriver_DineAtBar). The host
+// is called to the bar (JobDriver_TendBar) and serves them: one dish leaves the stock. The diner eats, pays in silver
+// (the dish's worth, more the better the bar is known, laid by the host's cell) and tips by how they liked it. They
+// leave a REVIEW of one to five stars: the dish's quality, how long they waited, how the host is with people, and the
+// room. Reviews move the bar's REPUTATION (0 to 100). A diner nobody serves walks out and says so.
+//
+// Reputation brings more diners to the seats, makes them pay more, and now and then brings a party of visitors who
+// came for the bar and nothing else (the game's own visitor group, called from here). From a modest reputation up,
+// somebody sends word of a SPECIAL REQUEST: a named dish of a named quality, wanted within some days, for a large
+// reward. The first diner to sit down while such a dish is in stock is the one who asked.
+// C# 5.
+using System;
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace OpenSeas
+{
+    public class Building_SushiBar : Building
+    {
+        public const float StockRadius = 6.9f;
+        public const int OpenHour = 10, CloseHour = 22;
+        public const int Patience = 2000;           // ticks a seated diner waits to be served
+        public const int ServeTicks = 150;          // ticks the host takes over one plate
+        public const int EatTicks = 450;
+        const int Day = 60000;
+
+        public bool open = true;
+        public Pawn host;
+        public float reputation;
+        public int served, reviews, earned, walkouts;
+        public float starSum;
+        public List<Pawn> seats = new List<Pawn>();
+        public List<string> lastReviews = new List<string>();
+        public int nextDiners, nextRequest;
+        // the special request, if one is standing
+        public ThingDef wantDef;
+        public int wantQuality, wantReward, wantUntil;
+
+        static JobDef dineDef, tendDef;
+        static Texture2D openIcon, hostIcon;
+        static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
+
+        public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
+        public static JobDef TendDef { get { if (tendDef == null) tendDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_TendBar"); return tendDef; } }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref open, "open", true);
+            Scribe_References.Look(ref host, "host");
+            Scribe_Values.Look(ref reputation, "reputation");
+            Scribe_Values.Look(ref served, "served");
+            Scribe_Values.Look(ref reviews, "reviews");
+            Scribe_Values.Look(ref earned, "earned");
+            Scribe_Values.Look(ref walkouts, "walkouts");
+            Scribe_Values.Look(ref starSum, "starSum");
+            Scribe_Collections.Look(ref seats, "seats", LookMode.Reference);
+            Scribe_Collections.Look(ref lastReviews, "lastReviews", LookMode.Value);
+            Scribe_Values.Look(ref nextDiners, "nextDiners");
+            Scribe_Values.Look(ref nextRequest, "nextRequest");
+            Scribe_Defs.Look(ref wantDef, "wantDef");
+            Scribe_Values.Look(ref wantQuality, "wantQuality");
+            Scribe_Values.Look(ref wantReward, "wantReward");
+            Scribe_Values.Look(ref wantUntil, "wantUntil");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (seats == null) seats = new List<Pawn>();
+                if (lastReviews == null) lastReviews = new List<string>();
+            }
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (!respawningAfterLoad)
+            {
+                int now = Find.TickManager.TicksGame;
+                nextDiners = now + Day + Rand.Range(0, Day);
+                nextRequest = now + 3 * Day;
+            }
+        }
+
+        // ---- where things are
+        public int SeatCount { get { return 3; } }
+
+        public IntVec3 SeatCell(int i)
+        {
+            int n = 0;
+            foreach (IntVec3 c in this.OccupiedRect())
+            {
+                if (n == i) return c + Rotation.FacingCell;
+                n++;
+            }
+            return IntVec3.Invalid;
+        }
+
+        void FitSeats()
+        {
+            while (seats.Count < SeatCount) seats.Add(null);
+        }
+
+        bool SeatFree(int i)
+        {
+            FitSeats();
+            if (seats[i] != null) return false;
+            IntVec3 c = SeatCell(i);
+            return c.IsValid && c.InBounds(Map) && c.Standable(Map);
+        }
+
+        public bool AnySeated
+        {
+            get
+            {
+                for (int i = 0; i < seats.Count; i++) if (seats[i] != null) return true;
+                return false;
+            }
+        }
+
+        public List<Thing> Stock()
+        {
+            var list = new List<Thing>();
+            Map map = Map;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t != null && Dishes.IsDish(t.def) && !t.IsForbidden(Faction.OfPlayer)) list.Add(t);
+                }
+            }
+            return list;
+        }
+
+        // ---- the host
+        public bool HostAvailable
+        {
+            get
+            {
+                if (host == null || host.Dead || !host.Spawned || host.Map != Map || host.Downed || host.Drafted || host.InMentalState) return false;
+                if (!host.Awake()) return false;
+                if (host.needs != null && host.needs.food != null && host.needs.food.Starving) return false;
+                return true;
+            }
+        }
+
+        public bool HostAtPost
+        {
+            get { return HostAvailable && host.Position.InHorDistOf(InteractionCell, 2.9f); }
+        }
+
+        public bool Hours
+        {
+            get { int h = GenLocalDate.HourOfDay(Map); return h >= OpenHour && h < CloseHour; }
+        }
+
+        void CallHost()
+        {
+            if (!HostAvailable || TendDef == null) return;
+            if (host.CurJobDef == TendDef) return;
+            if (host.CurJob != null && host.CurJob.playerForced) return;
+            if (!host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) return;
+            Job j = JobMaker.MakeJob(TendDef, this, InteractionCell);
+            host.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        // ---- every 250 ticks (BarMap)
+        public void BarTick()
+        {
+            int now = Find.TickManager.TicksGame;
+            FitSeats();
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null) continue;
+                JobDriver_DineAtBar d = p.Dead || !p.Spawned || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || d.Bar != this) seats[i] = null;
+            }
+            if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
+            Requests(now);
+            if (!open || !Hours || !HostAvailable) return;
+            if (AnySeated) CallHost();
+            List<Thing> stock = Stock();
+            if (stock.Count == 0) return;
+            if (now >= nextDiners) CallDiners(now);
+            float chance = 0.3f + reputation / 180f;
+            for (int i = 0; i < SeatCount; i++)
+            {
+                if (!SeatFree(i) || !Rand.Chance(chance)) continue;
+                Pawn guest = BarMap.Of(Map).PickGuest(this, SeatCell(i));
+                if (guest == null) break;
+                Seat(guest, i);
+            }
+        }
+
+        void Seat(Pawn guest, int i)
+        {
+            if (DineDef == null) return;
+            Job j = JobMaker.MakeJob(DineDef, this, SeatCell(i));
+            j.count = i;
+            guest.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true);
+            if (guest.CurJobDef != DineDef) return;
+            seats[i] = guest;
+            BarMap.Of(Map).Dined(guest);
+            CallHost();
+        }
+
+        // A party that came for the bar: the game's own visitors, asked for from here.
+        void CallDiners(int now)
+        {
+            float days = Mathf.Lerp(3.2f, 1.1f, reputation / 100f);
+            nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
+            if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
+            if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
+            try
+            {
+                IncidentDef visit = DefDatabase<IncidentDef>.GetNamedSilentFail("VisitorGroup");
+                if (visit == null || visit.Worker == null) return;
+                IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
+                parms.forced = true;
+                if (visit.Worker.TryExecute(parms))
+                    Messages.Message("Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                else nextDiners = now + Day / 2;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] calling diners to the bar: " + e, 81223370); }
+        }
+
+        // ---- special requests
+        void Requests(int now)
+        {
+            if (wantDef != null)
+            {
+                if (now > wantUntil)
+                {
+                    Messages.Message("Nobody came for the " + RequestLabel() + " that was asked of " + Label + ". The request has lapsed.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    wantDef = null;
+                    reputation = Mathf.Max(0f, reputation - 2f);
+                    nextRequest = now + Rand.Range(3 * Day, 6 * Day);
+                }
+                return;
+            }
+            if (!open || host == null || reputation < 15f || now < nextRequest) return;
+            var plain = new List<ThingDef>();
+            var signature = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!Dishes.IsDish(d)) continue;
+                CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
+                if (props != null && props.signature) signature.Add(d); else plain.Add(d);
+            }
+            if (plain.Count == 0) { nextRequest = now + Day; return; }
+            bool great = signature.Count > 0 && reputation >= 50f && Rand.Chance(0.35f);
+            wantDef = great ? signature.RandomElement() : plain.RandomElement();
+            QualityCategory q = reputation < 35f ? QualityCategory.Good : reputation < 65f ? QualityCategory.Excellent : reputation < 90f ? QualityCategory.Masterwork : QualityCategory.Legendary;
+            wantQuality = (int)q;
+            float worth = wantDef.BaseMarketValue * Dishes.PriceFactor(q) * (3f + reputation / 25f);
+            wantReward = Mathf.Max(150, Mathf.RoundToInt(worth / 10f) * 10);
+            wantUntil = now + 6 * Day;
+            Find.LetterStack.ReceiveLetter("A request for the sushi bar",
+                "Somebody who has heard of " + Label + " has sent word ahead. They want " + RequestLabel() + ", and they will pay " + wantReward + " silver for it, on top of the price.\n\nHave one in the bar's stock within six days. The first diner to sit down while it is there is the one who asked.\n\nA dish's quality comes from the cook, from how fine the fish is, and from how fresh. Dishes of common fish are never better than excellent.",
+                LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+
+        public string RequestLabel()
+        {
+            if (wantDef == null) return "";
+            return wantDef.label + " of " + ((QualityCategory)wantQuality).GetLabel() + " quality or better";
+        }
+
+        bool Wanted(Thing t)
+        {
+            if (wantDef == null || t.def != wantDef) return false;
+            CompDish d = t.TryGetComp<CompDish>();
+            return d != null && (int)d.Quality >= wantQuality;
+        }
+
+        // ---- serving one diner
+        // One dish leaves the stock. Richer bars draw diners who order the best there is; the rest take what they fancy.
+        public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request)
+        {
+            def = null; quality = 2; value = 0f; request = false;
+            List<Thing> stock = Stock();
+            if (stock.Count == 0) return false;
+            Thing pick = null;
+            for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null)
+            {
+                if (Rand.Chance(reputation / 140f))
+                {
+                    float best = -1f;
+                    for (int i = 0; i < stock.Count; i++) { float v = stock[i].MarketValue; if (v > best) { best = v; pick = stock[i]; } }
+                }
+                else pick = stock.RandomElement();
+            }
+            if (pick == null) return false;
+            CompDish cd = pick.TryGetComp<CompDish>();
+            def = pick.def;
+            quality = cd == null ? 2 : (int)cd.Quality;
+            value = pick.MarketValue;
+            Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            return true;
+        }
+
+        public void Finished(Pawn diner, ThingDef def, int quality, float value, int waited, bool request)
+        {
+            if (def == null || diner == null) return;
+            QualityCategory q = (QualityCategory)Mathf.Clamp(quality, 0, 6);
+            CompProperties_Dish props = def.GetCompProperties<CompProperties_Dish>();
+            bool signature = props != null && props.signature;
+            try
+            {
+                Dishes.Ate(diner, null, q, signature);
+                if (diner.needs != null && diner.needs.food != null)
+                    diner.needs.food.CurLevel += def.GetStatValueAbstract(StatDefOf.Nutrition) * Dishes.NutritionFactor(q);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diner eating: " + e, 81223371); }
+
+            float stars = starsByQuality[(int)q];
+            string why = "";
+            if (waited > 1200) { stars -= 1f; why = ", after a long wait"; }
+            else if (waited > 600) { stars -= 0.5f; why = ", after a wait"; }
+            int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
+            if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
+            try
+            {
+                Room room = this.GetRoom(RegionType.Set_All);
+                if (room != null && !room.PsychologicallyOutdoors)
+                {
+                    float imp = room.GetStat(RoomStatDefOf.Impressiveness);
+                    if (imp >= 120f) stars += 1f; else if (imp >= 65f) stars += 0.5f; else if (imp < 20f) stars -= 0.5f;
+                }
+            }
+            catch (Exception) { }
+            if (signature) stars += 0.5f;
+            stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
+
+            float price = value * (1.1f + 0.9f * reputation / 100f);
+            float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            if (request) silver += wantReward;
+            Pay(silver);
+            served++;
+            Review(stars, diner.LabelShort + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".");
+            if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
+            MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + silver + " silver", new Color(1f, 0.9f, 0.45f), 3.5f);
+            if (request)
+            {
+                Find.LetterStack.ReceiveLetter("The request is answered",
+                    diner.LabelShort + " was the one who sent word to " + Label + ". They ate the " + def.label + " slowly, said very little, and left " + wantReward + " silver on the bar beside the price of it.",
+                    LetterDefOf.PositiveEvent, new LookTargets(this));
+                reputation = Mathf.Min(100f, reputation + 5f);
+                wantDef = null;
+                nextRequest = Find.TickManager.TicksGame + Rand.Range(4 * Day, 8 * Day);
+            }
+        }
+
+        // Nobody served them, or there was nothing left when their turn came.
+        public void Walkout(Pawn diner, bool empty)
+        {
+            if (diner == null) return;
+            walkouts++;
+            if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.");
+            else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.");
+            if (Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, empty ? "Nothing left" : "Left unserved", new Color(1f, 0.5f, 0.4f), 3.5f);
+        }
+
+        void Review(float stars, string line)
+        {
+            reviews++;
+            starSum += stars;
+            float d = stars - 3f;
+            if (d > 0f) reputation += d * 1.6f * (1f - reputation / 130f);
+            else reputation += d * 2.2f;
+            reputation = Mathf.Clamp(reputation, 0f, 100f);
+            lastReviews.Add(line);
+            while (lastReviews.Count > 4) lastReviews.RemoveAt(0);
+        }
+
+        void Pay(int silver)
+        {
+            earned += silver;
+            while (silver > 0)
+            {
+                Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
+                s.stackCount = Mathf.Min(silver, s.def.stackLimit);
+                silver -= s.stackCount;
+                GenPlace.TryPlaceThing(s, InteractionCell, Map, ThingPlaceMode.Near);
+            }
+        }
+
+        // ---- what the player sees
+        public static string Standing(float rep)
+        {
+            return rep < 10f ? "unknown" : rep < 30f ? "spoken of" : rep < 55f ? "well liked" : rep < 80f ? "sought out" : "famous";
+        }
+
+        public override string GetInspectString()
+        {
+            var sb = new StringBuilder();
+            string b = base.GetInspectString();
+            if (!b.NullOrEmpty()) sb.AppendLine(b);
+            if (!open) sb.AppendLine("Shut.");
+            else if (host == null) sb.AppendLine("Open, but it has no host. Pick one.");
+            else if (!Hours) sb.AppendLine("Open from " + OpenHour + "h to " + CloseHour + "h. Host: " + host.LabelShort + ".");
+            else if (!HostAvailable) sb.AppendLine("Open, but " + host.LabelShort + " cannot serve just now.");
+            else sb.AppendLine("Open. Host: " + host.LabelShort + ".");
+            int dishes = 0;
+            if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
+            sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
+            sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
+            if (wantDef != null)
+            {
+                int left = wantUntil - Find.TickManager.TicksGame;
+                sb.AppendLine("Request: " + RequestLabel() + ", for " + wantReward + " silver more (" + (left / (float)Day).ToString("0.#") + " days left)");
+            }
+            if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
+            return sb.ToString().TrimEndNewlines();
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
+            if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Open",
+                defaultDesc = "While the bar is open, from " + OpenHour + "h to " + CloseHour + "h, visitors, traders and caravan people come and sit at it, and its host is called over to serve them from the dishes lying within the ring. They pay in silver, tip for a good dish, and leave a review that moves the bar's reputation.",
+                icon = openIcon,
+                isActive = () => open,
+                toggleAction = delegate { open = !open; }
+            };
+            yield return new Command_Action
+            {
+                defaultLabel = host == null ? "Pick a host" : "Host: " + host.LabelShort,
+                defaultDesc = "The colonist who serves at this bar. They go on with their own work and are called to the bar when somebody sits down. Diners like a host who is good with people (Social 8, better still 14).",
+                icon = hostIcon,
+                action = delegate { PickHost(); }
+            };
+        }
+
+        void PickHost()
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                Pawn who = p;
+                int social = who.skills == null ? 0 : who.skills.GetSkill(SkillDefOf.Social).Level;
+                opts.Add(new FloatMenuOption(who.LabelShort + " (Social " + social + ")", delegate { host = who; }));
+            }
+            if (host != null) opts.Add(new FloatMenuOption("Nobody", delegate { host = null; }));
+            if (opts.Count == 0) opts.Add(new FloatMenuOption("There is nobody to pick", null));
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+
+        public override void DrawExtraSelectionOverlays()
+        {
+            base.DrawExtraSelectionOverlays();
+            GenDraw.DrawRadiusRing(Position, StockRadius);
+            var cells = new List<IntVec3>();
+            for (int i = 0; i < SeatCount; i++) { IntVec3 c = SeatCell(i); if (c.IsValid && c.InBounds(Map)) cells.Add(c); }
+            if (cells.Count > 0) GenDraw.DrawFieldEdges(cells, new Color(1f, 0.85f, 0.4f));
+        }
+    }
+
+    // Runs the bars of one map, and knows who is a guest there and who has eaten already.
+    public class BarMap : MapComponent
+    {
+        const int Again = 45000;            // a diner does not come back sooner than this
+        Dictionary<int, int> dined = new Dictionary<int, int>();
+
+        public BarMap(Map map) : base(map) { }
+
+        public static BarMap Of(Map map) { return map.GetComponent<BarMap>(); }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 250 != 7) return;
+            try
+            {
+                foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (bar != null && bar.Spawned) bar.BarTick();
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] running the sushi bars: " + e, 81223372); }
+        }
+
+        public void Dined(Pawn p) { dined[p.thingIDNumber] = Find.TickManager.TicksGame; }
+
+        public static bool IsGuest(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Dead || p.Downed || p.RaceProps == null || !p.RaceProps.Humanlike) return false;
+            if (p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer)) return false;
+            if (p.IsPrisoner || p.HostFaction != null || p.InMentalState || p.jobs == null) return false;
+            if (!p.Awake()) return false;
+            return p.GetLord() != null;
+        }
+
+        public int GuestCount()
+        {
+            int n = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++) if (IsGuest(all[i])) n++;
+            return n;
+        }
+
+        // Somebody visiting who has not eaten at a bar lately and can walk to this seat.
+        public Pawn PickGuest(Building_SushiBar bar, IntVec3 seat)
+        {
+            int now = Find.TickManager.TicksGame;
+            var able = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (!IsGuest(p) || p.jobs.curDriver is JobDriver_DineAtBar) continue;
+                int last;
+                if (dined.TryGetValue(p.thingIDNumber, out last) && now - last < Again) continue;
+                if (!p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) continue;
+                able.Add(p);
+            }
+            return able.Count == 0 ? null : able.RandomElement();
+        }
+    }
+
+    // A visitor at the bar: walk to the seat, wait to be served, eat, pay.
+    public class JobDriver_DineAtBar : JobDriver
+    {
+        int waited, serving, quality;
+        float value;
+        bool request;
+        ThingDef dish;
+
+        public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref waited, "waited");
+            Scribe_Values.Look(ref serving, "serving");
+            Scribe_Values.Look(ref quality, "quality");
+            Scribe_Values.Look(ref value, "value");
+            Scribe_Values.Look(ref request, "request");
+            Scribe_Defs.Look(ref dish, "dish");
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+
+            Toil wait = ToilMaker.MakeToil("OS_DineWait");
+            wait.tickAction = delegate
+            {
+                Building_SushiBar bar = Bar;
+                if (bar == null) { EndJobWith(JobCondition.Incompletable); return; }
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                waited++;
+                if (!bar.open || waited > Building_SushiBar.Patience)
+                {
+                    bar.Walkout(pawn, false);
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+                if (!bar.HostAtPost) return;
+                if (++serving < Building_SushiBar.ServeTicks) return;
+                if (bar.Serve(pawn, out dish, out quality, out value, out request)) ReadyForNextToil();
+                else
+                {
+                    bar.Walkout(pawn, true);
+                    EndJobWith(JobCondition.Incompletable);
+                }
+            };
+            wait.defaultCompleteMode = ToilCompleteMode.Never;
+            wait.handlingFacing = true;
+            yield return wait;
+
+            Toil eat = ToilMaker.MakeToil("OS_DineEat");
+            eat.tickAction = delegate { pawn.rotationTracker.FaceTarget(job.targetA); };
+            eat.defaultCompleteMode = ToilCompleteMode.Delay;
+            eat.defaultDuration = Building_SushiBar.EatTicks;
+            eat.WithProgressBarToilDelay(TargetIndex.B);
+            eat.handlingFacing = true;
+            yield return eat;
+
+            Toil pay = ToilMaker.MakeToil("OS_DinePay");
+            pay.initAction = delegate
+            {
+                Building_SushiBar bar = Bar;
+                if (bar != null && bar.Spawned) bar.Finished(pawn, dish, quality, value, waited, request);
+            };
+            pay.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return pay;
+        }
+    }
+
+    // The host: go and stand behind the bar for as long as anybody is sitting at it.
+    public class JobDriver_TendBar : JobDriver
+    {
+        int idle;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil tend = ToilMaker.MakeToil("OS_TendBar");
+            tend.tickAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar == null || !bar.open || bar.host != pawn) { EndJobWith(JobCondition.Succeeded); return; }
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (bar.AnySeated) idle = 0;
+                else if (++idle > 240) EndJobWith(JobCondition.Succeeded);
+            };
+            tend.defaultCompleteMode = ToilCompleteMode.Never;
+            tend.handlingFacing = true;
+            yield return tend;
+        }
+    }
+}

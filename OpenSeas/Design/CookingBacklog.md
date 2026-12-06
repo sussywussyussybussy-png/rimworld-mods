@@ -4,13 +4,11 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 3 round 3b, the sushi bar.** Round 3a (ingredients, dishes, quality, recipes, counter) is done.
-Round 3b is the bar itself (brief, Part 3 item 4): a placeable sushi-bar building; while it is open with a
-colonist assigned, visitors (guests, traders, caravans, and a new small "diner" visitor event) come, order from
-the dishes in stock, eat, pay silver, tip by quality, and leave a review score that builds a reputation; higher
-reputation brings more and richer diners and special requests with a large reward. Then round 3c: progression
-(unlock recipes by serving, research or leviathan kills; a small bar-upgrade tree; a fish tank that keeps fish
-fresh) and selling. Useful hooks from 3a: `Dishes.IsDish(def)`, `CompDish.Quality`, `Dishes.PriceFactor`.
+**Next: Part 3 round 3c, progression and selling.** Rounds 3a (dishes, quality) and 3b (the sushi bar) are done.
+Round 3c (brief, Part 3 items 5 and 6): unlock recipes by serving dishes, by research and from leviathan kills;
+a small bar-upgrade tree (seats, decor, a fish tank that keeps fish fresh); check dishes sell to traders for a
+lot, scaled by quality. Useful hooks: `Building_SushiBar.served`, `.reputation`, `.Finished(...)` (one call per
+plate served), `Dishes.IsDish(def)`, `CompDish.Quality`, `Dishes.PriceFactor`. After 3c comes Part 5.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -86,8 +84,31 @@ Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, th
     price and nutrition change with quality (check the stat explanation); dishes of different quality do not
     stack together; the vanilla quality price factor on top of mine is not absurd (I could not check the IL).
 
+- **Part 3 round 3b, the sushi bar** (new `Source/SushiBar.cs`; defs appended to `Source/staged/files/Defs/Cooking.xml`).
+  - `Building_SushiBar` (`OS_SushiBar`, 3x1): host behind it (interaction cell), three seats in front. Stock is
+    every unforbidden dish within 6.9 cells. Buttons: Open (toggle) and Pick a host (menu of colonists).
+  - `BarMap` (map component) runs each bar every 250 ticks: in opening hours (10h to 22h), with stock and a host
+    who is up, visitors (any non-hostile humanlike of another faction that belongs to a lord: guests, traders,
+    caravans) are given `OS_DineAtBar`; the host is given `OS_TendBar`.
+  - A diner waits up to 2000 ticks, is served after 150 ticks of the host being within 2.9 cells of his cell,
+    eats for 450, then pays: the dish's market value x (1.1 to 2.0 by reputation), plus a tip by stars.
+  - Review, 1 to 5 stars: quality, wait, host's Social (8, 14), room impressiveness (indoors only), signature
+    dish. Reviews move reputation 0 to 100. Unserved diners walk out with one star.
+  - Diner parties: from a small reputation up, the game's own `VisitorGroup` incident is called every 1.1 to 3.2
+    days (by reputation) if no guests are on the map.
+  - Special requests from reputation 15: a named dish at a named quality within six days, reward on top of the
+    price; the first diner seated while one is in stock takes it. A lapsed request costs 2 reputation.
+  - Art: `SushiBar.png`, `BarOpen.png`, `BarHost.png` from `Source/AudioGen/cloud/SushiBarArt.py`.
+  - To check locally: the bar can be built and rotated, and the seat cells (yellow edges) are on the side away
+    from the host; pick a host, put dishes on a shelf in the ring; when visitors or a trader caravan are on the
+    map they sit, the host walks over, a dish leaves the stock, silver appears by the host's cell and the text
+    mote shows stars and silver; the diner goes back to what the visit was doing afterwards (traders still
+    trade, visitors still leave); closing the bar or removing the host makes seated diners walk out; inspect
+    string numbers; dev: set reputation high and wait for a request letter and a diner party; save and load
+    with a diner seated; no errors with a mod such as Hospitality.
+
 ## To do, in order
-1. Part 3 rounds 3b and 3c (above).
+1. Part 3 round 3c (above).
 2. Part 5: visual overhaul of the Driller and the King of Herrings.
 3. Part 6: backlog rounds, for ever.
 
