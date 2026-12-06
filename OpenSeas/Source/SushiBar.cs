@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SPECIMENS AT THE BAR (CompDish.grade, lastGrade, the driver's specimen; in Finished). A dish remembers
+// when it was cut from prize or legendary fish, or from trash (Dishes.Judge; FishGrade.cs), and says so when
+// selected. Served at the bar: a legendary specimen is a star on the review and half as much again on the
+// price, a prize one half a star and a fifth, trash half a star off. Dishes of different specimens do not
+// stack together.
+//
 // THE MENU, TIDIED (Dialog_BarMenu.MenuHead). The menu's two dozen ticks and sliders, which stood in the
 // order they were written, are sorted under headings: hours, prices, drinks and sides, regulars, bookings
 // and occasions, the kitchen, the dishes. Every control is the one it was; only the order is new.
@@ -726,6 +732,7 @@ namespace OpenSeas
         public float jarSilver;                     // what is in it
         public string jarLine;                      // how the last one was split, for the ledger
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
+        public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
         public const int LedgerDays = 10, LedgerReviews = 20;
@@ -3228,6 +3235,7 @@ namespace OpenSeas
             fish = cd == null ? null : cd.fish;
             lastName = cd == null ? null : cd.name;
             lastCook = cd == null ? null : cd.madeBy;
+            lastGrade = cd == null ? FishGrade.Ordinary : cd.grade;
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -3531,6 +3539,10 @@ namespace OpenSeas
             if (dear < 0f) why += ", and dear at the price";
             else if (dear > 0f) why += happy ? ", and a bargain at happy hour" : ", and a bargain";
             stars += dear;
+            int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
+            if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary specimen"; }
+            else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from a prize specimen"; }
+            else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
@@ -3554,6 +3566,7 @@ namespace OpenSeas
             if (AnniversaryOn) { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
+            if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             if (LimitOn && def == limitDef && !feast)
             {
@@ -5237,6 +5250,7 @@ namespace OpenSeas
         public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
+        public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
         public bool matcha;                 // their ceremony was whisked from matcha
@@ -5271,6 +5285,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
             Scribe_Values.Look(ref soup, "soup");
             Scribe_Values.Look(ref cookName, "cookName");
+            Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
@@ -5324,7 +5339,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);

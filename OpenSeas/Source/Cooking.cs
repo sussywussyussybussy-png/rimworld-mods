@@ -220,6 +220,7 @@ namespace OpenSeas
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
+        public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
         {
@@ -229,6 +230,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref name, "osName");
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref madeBy, "osMadeBy");
+            Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
         }
 
         // A named dish says so wherever it is labelled.
@@ -241,14 +243,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; }
         }
 
         public QualityCategory Quality
@@ -295,6 +297,7 @@ namespace OpenSeas
             QualityCategory q = Quality;
             string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of.\n";
             string made = called + (fish == null ? "" : "Made of " + (live ? "live " : "") + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
+            if (grade != FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Trash ? "trash specimens: a sushi bar's diners will know." : (grade == FishGrade.Legendary ? "a legendary specimen" : "a prize specimen") + ": a sushi bar charges more for it, and its diners say so.") + "\n";
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
     }
@@ -571,6 +574,7 @@ namespace OpenSeas
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
             float specimen = FishGrade.MeanGrade(ingredients);      // what grade of fish went into it (FishGrade.cs)
             if (specimen >= 5.5f) q += 2; else if (specimen >= 4.5f) q += 1; else if (specimen <= 0.75f) q -= 1;
+            if (dishComp != null) dishComp.grade = specimen >= 5.5f ? FishGrade.Legendary : specimen >= 4.5f ? FishGrade.Prize : specimen <= 0.75f ? FishGrade.Trash : FishGrade.Ordinary;
             if (map != null) q += FishTiers.InSeason(main, BarProgress.SeasonIndex(map));       // at its best, or poor
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             // made with stock: one step finer than this fish could otherwise be

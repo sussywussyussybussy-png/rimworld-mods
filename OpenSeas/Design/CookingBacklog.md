@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 3 (refining the sushi bar), round 3** (rounds 1 and 2 tidied the ledger and the menu; do: specimens at the bar, so the grade of the fish in a dish is known to the dish and matters to diners, the price and the review). Then step 4.
+**Next: Part 7, step 4 (all the fishable fish as animals), round 1.** See step 4 in the list below for what it is. Start by reading `Source/SeaLife.cs` (how sea creatures are chosen and surfaced), `Source/SeaCreatures.cs` and `Source/Mover.cs`, and how a `PawnKindDef`/race `ThingDef` can be made in code at startup (`DefGenerator.AddImpliedDef`), then write the plan for the rounds here before building round 1.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1952,6 +1952,17 @@ the scroll height is 200 more for the headings.
 
 To check locally: open the menu; every tick and slider that was there still is and still works; the list
 scrolls to the last dish with a little room to spare (if it is cut off, raise `1260f`).
+
+### Part 7 step 3 round 3, specimens at the bar
+
+Done. `CompDish.grade` (saved as `osSpecimen`; set in `Dishes.Judge`) is Legendary, Prize or Trash when
+the mean grade of the fish in the dish is 5.5 or more, 4.5 or more, or 0.75 or less; else Ordinary. It is
+in the dish's inspect text, and dishes of different grades do not stack. `Serve` passes it on
+(`lastGrade`, the driver's `specimen`), and `Finished` adds a star and 50% on the price for legendary,
+half a star and 20% for prize, and takes half a star for trash, with words in the review.
+
+To check locally: cook from a stack of legendary fish (dev: spawn fish until one is) and see the dish say
+so; serve it and see the review's words and the higher price; ordinary dishes unchanged; old saves load.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
