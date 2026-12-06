@@ -1220,3 +1220,33 @@ def bottle_shelf():
     img.resize((64, 128), Image.LANCZOS).save(OUT + 'ShelfBottle.png')
 
 bottle_shelf()
+
+# ---- the clean bill certificate: a framed sheet on a little stand, with a dull grey seal; and the gold seal
+# that the code draws over it while the bar's last inspection was clean (same size, transparent but for the seal)
+def certificate():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    wood, dark, paper, ink = (150, 104, 62, 255), (104, 70, 40, 255), (246, 240, 222, 255), (90, 82, 72, 255)
+    d.ellipse([130, 440, 382, 490], fill=(0, 0, 0, 70))
+    d.line([(200, 380), (170, 468)], fill=dark, width=20); d.line([(312, 380), (342, 468)], fill=dark, width=20)
+    d.rounded_rectangle([104, 60, 408, 400], radius=10, fill=wood, outline=dark, width=8)
+    d.rectangle([132, 88, 380, 372], fill=paper, outline=(200, 190, 166, 255), width=4)
+    d.line([(176, 124), (336, 124)], fill=ink, width=12)
+    for k, w in enumerate((180, 150, 170, 120)):
+        d.line([(256 - w // 2, 168 + k * 30), (256 + w // 2, 168 + k * 30)], fill=(160, 150, 136, 255), width=7)
+    d.ellipse([268, 286, 340, 358], fill=(150, 150, 146, 255), outline=(110, 110, 106, 255), width=5)        # the dull seal
+    d.line([(160, 330), (240, 330)], fill=ink, width=6)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Certificate.png')
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.polygon([(286, 340), (276, 396), (300, 378), (318, 398), (316, 340)], fill=(196, 44, 40, 255))          # ribbon
+    pts = []
+    for k in range(24):
+        a = k * math.pi / 12; r = 44 if k % 2 == 0 else 36
+        pts.append((304 + r * math.cos(a), 322 + r * math.sin(a)))
+    d.polygon(pts, fill=(236, 194, 70, 255), outline=(160, 118, 30, 255))
+    d.ellipse([280, 298, 328, 346], fill=(250, 220, 110, 255), outline=(160, 118, 30, 255), width=4)
+    d.line([(292, 322), (301, 332), (318, 310)], fill=(160, 118, 30, 255), width=7, joint='curve')
+    d.line([(336, 268), (336, 296)], fill=(255, 255, 240, 255), width=6); d.line([(322, 282), (350, 282)], fill=(255, 255, 240, 255), width=6)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CertificateSeal.png')
+
+certificate()

@@ -606,6 +606,8 @@ namespace OpenSeas
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
         public bool inspectionWarned, cleanNow;
+        public int cleanRun;                        // clean bills in a row (the certificate on the wall)
+        public bool certGiven;                      // the inspector has left the framed certificate
         float nextMurmur, nextShamisen;         // real time, not saved
         public int lastOrdersDay = -1;
         public Pawn patterHost;                             // whose memory the two lists below are
@@ -786,6 +788,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
             Scribe_Values.Look(ref cleanBills, "cleanBills");
+            Scribe_Values.Look(ref cleanRun, "cleanRun");
+            Scribe_Values.Look(ref certGiven, "certGiven");
             Scribe_Values.Look(ref inspectionWarned, "inspectionWarned");
             Scribe_Values.Look(ref cleanNow, "cleanNow");
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
@@ -2291,13 +2295,34 @@ namespace OpenSeas
             if (over == 0 && spoiling == 0)
             {
                 cleanBills++; cleanNow = true;
+                cleanRun++;
+                try
+                {
+                    ThingDef certDef = certGiven ? null : DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName);
+                    if (certDef != null)
+                    {
+                        Thing cert = ThingMaker.MakeThing(certDef);
+                        cert.SetFactionDirect(Faction.OfPlayer);
+                        Thing boxed = cert.def.Minifiable ? (Thing)cert.MakeMinified() : cert;
+                        if (GenPlace.TryPlaceThing(boxed, InteractionCell, Map, ThingPlaceMode.Near))
+                        {
+                            certGiven = true;
+                            Messages.Message("The inspector has left a framed certificate at " + Label + ". Install it within six cells of the bar: it shines while the last inspection was clean, and three clean bills in a row halve the next fine.", new LookTargets(boxed), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector's certificate: " + e, 81223480); }
                 reputation = Mathf.Min(100f, reputation + 3f);
                 Sound("OS_Bar_Bell");
                 Find.LetterStack.ReceiveLetter("A clean bill of health", "The inspector found nothing to write down at " + Label + ". The certificate goes up behind the bar (its " + cleanBills + (cleanBills == 1 ? "st" : cleanBills == 2 ? "nd" : cleanBills == 3 ? "rd" : "th") + "): the bar's name rises, and until the next inspection one diner in five will notice it, for half a star.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 return;
             }
             cleanNow = false;
-            int fine = Math.Min(400, over * 40 + spoiling * 60), owed = fine;
+            bool halved = cleanRun >= Building_BarCertificate.RunForHalf;
+            cleanRun = 0;
+            int fine = Math.Min(400, over * 40 + spoiling * 60);
+            if (halved) fine = Math.Max(1, fine / 2);
+            int owed = fine;
             List<Thing> silver = Map.listerThings.ThingsOfDef(ThingDefOf.Silver);
             for (int i = silver.Count - 1; i >= 0 && owed > 0; i--)
             {
@@ -2309,6 +2334,7 @@ namespace OpenSeas
             }
             float lost = 3f + owed / 40f;
             reputation = Mathf.Max(0f, reputation - lost);
+            if (halved) Messages.Message("Three clean bills in a row counted for something: the inspector halved the fine at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             Find.LetterStack.ReceiveLetter("The inspector's findings", "The health inspector has been over " + Label + " and was not pleased: " + filth + " pieces of filth on the floor" + (spoiling > 0 ? " and " + spoiling + " stacks of food going off" : "") + " within its ring.\n\nThe fine is " + fine + " silver" + (owed > 0 ? ", of which " + owed + " could not be found and is taken out of the bar's good name instead" : ", taken from the colony's silver") + ". The bar's reputation falls by " + lost.ToString("0.#") + ".", LetterDefOf.NegativeEvent, new LookTargets(this));
         }
 
@@ -4529,6 +4555,28 @@ namespace OpenSeas
             }
         }
 
+        // The gold seal on every certificate whose bar's last inspection was clean.
+        static Material sealMat;
+        static ThingDef certDef;
+        static bool certLooked;
+        void DrawCertificates()
+        {
+            if (!certLooked) { certLooked = true; certDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName); }
+            if (certDef == null) return;
+            List<Thing> certs = map.listerThings.ThingsOfDef(certDef);
+            if (certs.Count == 0) return;
+            if (sealMat == null) sealMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateSeal", ShaderDatabase.Transparent);
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            for (int i = 0; i < certs.Count; i++)
+            {
+                Thing t = certs[i];
+                if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map) || !Building_BarCertificate.Shining(t)) continue;
+                Vector3 at = t.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z), Quaternion.identity, Vector3.one), sealMat, 0);
+            }
+        }
+
         // The kept bottles on every bottle shelf: one for each keeper, three to a shelf, in three glazes by turns.
         static Material[] bottleMats;
         static ThingDef shelfDef;
@@ -4569,6 +4617,8 @@ namespace OpenSeas
             if (Find.CurrentMap != map) return;
             try { DrawPlates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the rims of the best dishes: " + e, 81223452); }
+            try { DrawCertificates(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
             try { DrawShelves(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the kept bottles: " + e, 81223474); }
             if (bars.Count == 0) return;

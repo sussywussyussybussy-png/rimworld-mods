@@ -3728,4 +3728,36 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE CERTIFICATE ON THE WALL (Source/BarCertificate.cs): left by the inspector after a bar's first clean bill.
+       It cannot be built (no designation category): it arrives boxed and is installed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_BarCertificate</defName>
+    <label>clean bill certificate</label>
+    <description>A framed certificate from the health inspector, on a small stand. Installed within six cells of the sushi bar that earned it, it shows the bar's clean bills and how many it has had in a row. Its gold seal shines while the bar's last inspection was clean, and is dull after a failed one. Three clean bills in a row halve the next fine.</description>
+    <thingClass>OpenSeas.Building_BarCertificate</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Certificate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>60</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
