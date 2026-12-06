@@ -798,3 +798,44 @@ def show_tank():
     img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'ShowTank.png')
 
 show_tank()
+
+
+def ice_block():
+    # two sawn blocks of clear ice, one on the other, pale blue with white edges and a few cracks
+    S = 512; rnd = random.Random(65); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 380, 450, 470], fill=(0, 0, 0, 60))
+    def block(x, y, w, h, t):
+        d.polygon([(x, y), (x + w, y), (x + w + t, y - t), (x + t, y - t)], fill=(236, 248, 255, 255))
+        d.polygon([(x + w, y), (x + w + t, y - t), (x + w + t, y + h - t), (x + w, y + h)], fill=(150, 196, 226, 255))
+        d.rectangle([x, y, x + w, y + h], fill=(190, 226, 246, 255))
+        d.rectangle([x + 10, y + 10, x + w - 10, y + 26], fill=(226, 244, 254, 255))
+        for k in range(3):
+            cx, cy = x + rnd.uniform(30, w - 30), y + rnd.uniform(40, h - 20)
+            d.line([(cx, cy), (cx + rnd.uniform(-30, 30), cy + rnd.uniform(-34, 34))], fill=(232, 246, 255, 255), width=5)
+        d.line([(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)], fill=(120, 170, 204, 255), width=6)
+    block(80, 270, 300, 150, 50)
+    block(150, 150, 220, 120, 44)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'IceBlock.png')
+
+def ice_saw():
+    # a low wooden rack seen from the front with a long toothed saw hung across it and iron tongs beside
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([60, 420, 452, 490], fill=(0, 0, 0, 70))
+    for x in (110, 380):
+        d.rounded_rectangle([x, 120, x + 28, 460], radius=8, fill=(110, 76, 46, 255))
+        d.polygon([(x - 34, 460), (x + 62, 460), (x + 40, 428), (x - 12, 428)], fill=(92, 62, 38, 255))
+    d.rounded_rectangle([96, 150, 422, 176], radius=8, fill=(134, 96, 60, 255))
+    d.rounded_rectangle([96, 330, 422, 356], radius=8, fill=(134, 96, 60, 255))
+    d.polygon([(70, 214), (444, 232), (444, 286), (70, 286)], fill=(196, 204, 214, 255))
+    d.polygon([(70, 214), (444, 232), (444, 244), (70, 228)], fill=(232, 238, 244, 255))
+    for k in range(17):
+        x = 74 + k * 22
+        d.polygon([(x, 286), (x + 22, 286), (x + 11, 312)], fill=(170, 178, 190, 255))
+    d.rounded_rectangle([26, 196, 78, 304], radius=14, fill=(84, 54, 34, 255))
+    d.rounded_rectangle([40, 214, 64, 286], radius=8, fill=(40, 28, 20, 255))
+    d.line([(300, 356), (270, 440)], fill=(60, 62, 70, 255), width=12)
+    d.line([(330, 356), (360, 440)], fill=(60, 62, 70, 255), width=12)
+    d.arc([262, 420, 368, 480], 20, 160, fill=(60, 62, 70, 255), width=12)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'IceSaw.png')
+
+ice_block(); ice_saw()

@@ -375,6 +375,20 @@ namespace OpenSeas
         // of the place put on them in that time is taken off again. A live fish (rot below nothing) is left alone.
         public const float IceFactor = 0.5f;
 
+        public const float IcedFactor = 0.25f;      // with a block of cut ice in the box (IceCutting.cs)
+
+        // Is there a block of cut ice anywhere in this box?
+        public static bool Iced(Thing box)
+        {
+            if (box == null || !box.Spawned) return false;
+            foreach (IntVec3 c in box.OccupiedRect())
+            {
+                List<Thing> here = c.GetThingList(box.Map);
+                for (int k = 0; k < here.Count; k++) if (here[k] != null && here[k].def.defName == IceCutting.BlockName) return true;
+            }
+            return false;
+        }
+
         public static void KeepIce(Map map)
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_IceBox");
@@ -384,6 +398,7 @@ namespace OpenSeas
             {
                 Thing box = boxes[i];
                 if (box == null || !box.Spawned) continue;
+                bool iced = Iced(box);
                 foreach (IntVec3 c in box.OccupiedRect())
                 {
                     float rate = GenTemperature.RotRateAtTemperature(c.GetTemperature(map));
@@ -394,7 +409,8 @@ namespace OpenSeas
                         Thing t = here[k];
                         if (t == null || t.def.category != ThingCategory.Item) continue;
                         CompRottable rot = t.TryGetComp<CompRottable>();
-                        if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - IceFactor));
+                        float keep = iced && t.def.defName != IceCutting.BlockName ? IcedFactor : IceFactor;
+                        if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - keep));
                     }
                 }
             }
@@ -488,6 +504,8 @@ namespace OpenSeas
                 var cold = new List<ThingDef>(FishTiers.AllFish);
                 ThingDef scraps = DefDatabase<ThingDef>.GetNamedSilentFail(Cooking.ScrapsName);
                 if (scraps != null) cold.Add(scraps);
+                ThingDef ice = DefDatabase<ThingDef>.GetNamedSilentFail(IceCutting.BlockName);
+                if (ice != null) cold.Add(ice);
                 Fill(box.building.fixedStorageSettings, cold);
                 Fill(box.building.defaultStorageSettings, cold);
             }
