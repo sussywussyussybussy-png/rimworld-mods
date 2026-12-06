@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CLOSING CLEAN (Scrubber, ScrubNow; in CloseUp and ClosedUp). The inspector should not be a matter of luck with
+// the cleaners. The wiping down after closing now falls to the apprentice when the host is not fit or free to do
+// it. And from the day the inspector sends word until the visit, the bar has a Scrub down button: the host, or
+// else the apprentice, is sent at once to scrub the ring (the closing-up job, at any hour, while nobody is
+// seated). When it is done with the inspector expected, a message says what is left for the visit: the filth is
+// gone, and any food going off within the ring is counted and pointed at, because that has to be carried out.
+//
 // A ROUND FOR THE BAR (roundsPoured; the driver's roundFrom; in Finished, with the kept bottle). A wealthy regular
 // drinking from their own bottle behind the bar will, one time in four when others are seated, pour for everyone:
 // each diner seated then has a cup from it, and gives half a star more in their own review when their plate is
@@ -659,6 +666,7 @@ namespace OpenSeas
         static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon, rushIcon, familyIcon;
         Building_WorkTable orderedAt;       // where Cook to order last put a bill (not saved)
         static Texture2D tabsIcon;
+        static Texture2D scrubIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -1278,12 +1286,39 @@ namespace OpenSeas
             if (hour < closeHour && hour >= 4) return;      // only in the night after closing, never in the morning before opening
             int forDay = NextOpening;
             if (closeAskDay == forDay) return;
-            if (!Fit(host, Map) || host.Faction != Faction.OfPlayer) return;
-            if (host.CurJob != null && host.CurJob.playerForced) return;
-            if (!host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) return;
+            Pawn who = Scrubber();
+            if (who == null) return;
             closeAskDay = forDay;
             Job j = JobMaker.MakeJob(CloseDef, this, InteractionCell);
-            host.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+            who.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        // Who wipes down: the host if they are fit and free, else the apprentice.
+        Pawn Scrubber()
+        {
+            Pawn[] staff = new Pawn[] { host, apprentice };
+            for (int i = 0; i < staff.Length; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || !p.Spawned || p.Map != Map || p.Faction != Faction.OfPlayer || !Fit(p, Map)) continue;
+                if (p.CurJob != null && (p.CurJob.playerForced || p.CurJob.def == CloseDef)) continue;
+                if (!p.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) continue;
+                return p;
+            }
+            return null;
+        }
+
+        // The Scrub down button: now, whatever the hour, for the inspector.
+        void ScrubNow()
+        {
+            if (CloseDef == null) return;
+            if (AnySeated) { Messages.Message("Not while somebody is sitting at " + Label + ".", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            Pawn who = Scrubber();
+            if (who == null) { Messages.Message("Neither the host nor the apprentice of " + Label + " is free and able to scrub down now.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            Job j = JobMaker.MakeJob(CloseDef, this, InteractionCell);
+            j.playerForced = true;
+            who.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+            Messages.Message(who.LabelShort + " is scrubbing down " + Label + " for the inspector.", new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // The wiping down is done: the ring is clean, and tomorrow's first diners will notice.
@@ -1301,6 +1336,17 @@ namespace OpenSeas
             shineDay = NextOpening;
             shine = 3;
             if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
+            try
+            {
+                if (inspectionWarned)
+                {
+                    int filthLeft, spoiling;
+                    Faults(out filthLeft, out spoiling);
+                    if (spoiling > 0) Messages.Message(Label + " is scrubbed for the inspector, but " + spoiling + (spoiling == 1 ? " stack of food is" : " stacks of food are") + " going off within its ring. Scrubbing does not help that: have it carried out.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+                    else Messages.Message(Label + " is scrubbed and ready for the inspector: nothing on the floor, nothing going off.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] scrubbing down for the inspector: " + e, 81223482); }
         }
 
         bool Shining { get { return shine > 0 && shineDay == Find.TickManager.TicksGame / Day; } }
@@ -3749,6 +3795,17 @@ namespace OpenSeas
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (inspectionWarned && CloseDef != null)
+            {
+                if (scrubIcon == null) scrubIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/ScrubDown", false) ?? BaseContent.BadTex;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Scrub down",
+                    defaultDesc = "The inspector is expected. Send the host, or the apprentice if the host is not free, to scrub the bar's ring now: every piece of filth in it is cleared. Food going off in the ring still has to be carried out.",
+                    icon = scrubIcon,
+                    action = delegate { ScrubNow(); }
+                };
+            }
             yield return new Command_Toggle
             {
                 defaultLabel = "Family meal",

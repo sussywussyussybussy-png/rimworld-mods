@@ -1251,3 +1251,28 @@ def certificate():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'CertificateSeal.png')
 
 certificate()
+
+# ---- the Scrub down button: a wooden bucket with suds, and a scrubbing brush leaning on it
+def scrub_down():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    wood, dark, band = (170, 122, 74, 255), (112, 76, 44, 255), (96, 104, 112, 255)
+    d.ellipse([70, 410, 400, 480], fill=(0, 0, 0, 70))
+    d.polygon([(96, 190), (360, 190), (330, 450), (126, 450)], fill=wood, outline=dark)
+    for k in range(1, 5):
+        x0 = 96 + k * 52.8; x1 = 126 + k * 40.8
+        d.line([(x0, 190), (x1, 450)], fill=dark, width=5)
+    d.polygon([(101, 240), (355, 240), (351, 272), (105, 272)], fill=band)
+    d.polygon([(118, 380), (338, 380), (334, 412), (122, 412)], fill=band)
+    d.arc([110, 60, 346, 330], 180, 360, fill=band, width=12)                         # handle
+    d.ellipse([96, 160, 360, 222], fill=(210, 232, 244, 255), outline=dark, width=6)  # water
+    for (x, y, r) in ((150, 176, 26), (196, 160, 32), (250, 170, 28), (300, 180, 24), (226, 196, 20)):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(250, 252, 255, 255), outline=(190, 210, 226, 255), width=4)
+    # the brush
+    d.rounded_rectangle([330, 330, 480, 380], radius=16, fill=(196, 150, 96, 255), outline=dark, width=6)
+    for k in range(9):
+        x = 340 + k * 16
+        d.line([(x, 380), (x - 4, 428)], fill=(236, 226, 190, 255), width=8)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'ScrubDown.png')
+
+scrub_down()
