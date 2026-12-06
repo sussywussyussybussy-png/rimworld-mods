@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SET OF THE SEASON (SetOfSeason; in Serve, Finished, the inspect pane and the menu). A set menu whose two
+// plates are both of the season's style (grilled in spring, raw in summer, fried in autumn, stew in winter) is the
+// set of the season: eight diners in ten take it instead of four, and it sells at full price instead of 90%.
+// Where the game has only one dish of the season's style, so that no such pair can be made, one plate of it is
+// enough. The review says so, and so do the menu and the inspect pane.
+//
 // THE TASTING FLIGHT (flight on the menu; Flight in Serve, lastFlight, the driver's flight; flightsSold). With the
 // box ticked, a wealthy diner, a magnate or the critic who has asked for nothing in particular takes a flight
 // half the time, if the stock can make one: three different plates of one style (three stacks that differ in
@@ -1001,6 +1007,29 @@ namespace OpenSeas
 
         // ---- the late shift
         public const int LateShiftEnd = 2;
+
+        // ---- the set of the season
+        static int[] styleDishes;           // how many dishes there are of each style
+
+        public bool SetOfSeason
+        {
+            get
+            {
+                if (setA == null || setB == null || !Spawned) return false;
+                int style = BarProgress.SeasonStyle(Map);
+                if (style == Diners.Any) return false;
+                bool a = Diners.StyleOf(setA) == style, b = Diners.StyleOf(setB) == style;
+                if (a && b) return true;
+                if (!a && !b) return false;
+                if (styleDishes == null)
+                {
+                    styleDishes = new int[6];
+                    foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                        if (Dishes.IsDish(d) && d.defName != "OS_Dish_GrilledFrame") styleDishes[Mathf.Clamp(Diners.StyleOf(d), 0, 5)]++;
+                }
+                return styleDishes[Mathf.Clamp(style, 0, 5)] < 2;
+            }
+        }
 
         // ---- the tasting flight
         // Three different stacks of one style, finest first; null if no style has three.
@@ -2617,7 +2646,7 @@ namespace OpenSeas
                     return true;
                 }
             }
-            if (pick == null && !BanquetOn && setA != null && setB != null && setA != setB && Rand.Chance(0.4f))
+            if (pick == null && !BanquetOn && setA != null && setB != null && setA != setB && Rand.Chance(SetOfSeason ? 0.8f : 0.4f))
             {
                 Thing first = null, second = null;
                 for (int i = 0; i < stock.Count; i++)
@@ -2633,7 +2662,7 @@ namespace OpenSeas
                     quality = Math.Min(qa, qb);
                     fish = ca == null ? null : ca.fish;
                     lastName = null;
-                    value = (first.MarketValue + second.MarketValue) * 0.9f;
+                    value = (first.MarketValue + second.MarketValue) * (SetOfSeason ? 1f : 0.9f);
                     Thing a1 = first.stackCount > 1 ? first.SplitOff(1) : first;
                     if (!a1.Destroyed) a1.Destroy(DestroyMode.Vanish);
                     Thing b1 = second.stackCount > 1 ? second.SplitOff(1) : second;
@@ -2720,7 +2749,7 @@ namespace OpenSeas
             bool tookSet = setDriver != null && setDriver.tookSet && setB != null;
             if (tookSet)
             {
-                why = ", the set menu with " + setB.label + ", judged by the worse plate";
+                why = (SetOfSeason ? ", the set of the season with " : ", the set menu with ") + setB.label + ", judged by the worse plate";
                 try
                 {
                     if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += setB.GetStatValueAbstract(StatDefOf.Nutrition);
@@ -3276,7 +3305,7 @@ namespace OpenSeas
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
-            if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
+            if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
             {
                 BarWorld bw = BarWorld.Get;
                 if (bw != null && bw.birthday != null && bw.birthdayBar == this) sb.AppendLine("Birthday today: " + bw.birthday.LabelShort + (bw.birthday.Spawned ? " (here)" : " (expected from " + PartyHour + "h)"));
@@ -3921,7 +3950,7 @@ namespace OpenSeas
                 }
                 Find.WindowStack.Add(new FloatMenu(first));
             }
-            if (bar.setA != null && l.ButtonText("Set menu, second plate: " + (bar.setB == null ? "pick one" : bar.setB.LabelCap + "  (the pair at 90%; four diners in ten take it)")))
+            if (bar.setA != null && l.ButtonText("Set menu, second plate: " + (bar.setB == null ? "pick one" : bar.setB.LabelCap + (bar.SetOfSeason ? "  (the set of the season: full price; eight diners in ten take it)" : "  (the pair at 90%; four diners in ten take it; both of the season's style: full price, eight in ten)"))))
             {
                 var second = new List<FloatMenuOption>();
                 for (int i = 0; i < dishes.Count; i++)
