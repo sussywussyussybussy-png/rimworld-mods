@@ -3760,4 +3760,23 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+
+  <!-- PROPER FIREWORKS (BarMap.Burst in SushiBar.cs): the thump and crackle of one burst. -->
+  <SoundDef>
+    <defName>OS_Bar_Firework</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Firework1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Firework2</clipPath></li>
+        </grains>
+        <volumeRange><min>34</min><max>40</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <distRange><min>15</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

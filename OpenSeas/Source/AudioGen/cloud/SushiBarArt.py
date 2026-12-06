@@ -1276,3 +1276,32 @@ def scrub_down():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'ScrubDown.png')
 
 scrub_down()
+
+# ---- proper fireworks: one burst in each of three colours, bright on nothing, to be drawn glowing and growing
+# by the map component (BarMap.DrawBursts). Streaks from the middle, each ending in a star, and a few loose sparks.
+def fireworks():
+    import math
+    S = 512
+    for name, core, tip in (('FireworkRed', (255, 120, 90), (255, 220, 200)), ('FireworkGold', (255, 200, 80), (255, 250, 210)), ('FireworkBlue', (110, 170, 255), (220, 240, 255))):
+        rnd = random.Random(len(name) * 7 + ord(name[8]))
+        img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        rays = 22
+        for k in range(rays):
+            a = 2 * math.pi * k / rays + rnd.uniform(-0.08, 0.08)
+            r1 = rnd.uniform(170, 236); r0 = rnd.uniform(40, 70)
+            steps = 14
+            for j in range(steps):                          # a streak that brightens toward its end
+                f0 = j / steps; f1 = (j + 1) / steps
+                x0 = 256 + math.cos(a) * (r0 + (r1 - r0) * f0); y0 = 256 + math.sin(a) * (r0 + (r1 - r0) * f0)
+                x1 = 256 + math.cos(a) * (r0 + (r1 - r0) * f1); y1 = 256 + math.sin(a) * (r0 + (r1 - r0) * f1)
+                d.line([(x0, y0), (x1, y1)], fill=core + (int(60 + 180 * f1),), width=5)
+            x = 256 + math.cos(a) * r1; y = 256 + math.sin(a) * r1
+            d.ellipse([x - 11, y - 11, x + 11, y + 11], fill=core + (255,))
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=tip + (255,))
+        for k in range(40):
+            a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(60, 240); x = 256 + math.cos(a) * r; y = 256 + math.sin(a) * r
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=tip + (rnd.randint(120, 230),))
+        d.ellipse([236, 236, 276, 276], fill=tip + (150,))
+        img.resize((256, 256), Image.LANCZOS).save(OUT + name + '.png')
+
+fireworks()

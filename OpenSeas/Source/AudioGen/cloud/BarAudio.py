@@ -180,6 +180,34 @@ def sizzle(name, seed):
         l[i] = l[i] * k + l[body + i] * (1 - k); r[i] = r[i] * k + r[body + i] * (1 - k)
     save(name, l[:body], r[:body])
 
+# ---- the fireworks over the bar after a good festival night: the thump of the shell going off, far up, and
+# the crackle of the stars as they burn out and drift.
+
+def firework(name, seed):
+    rnd = random.Random(seed); n = int(1.9 * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    lp = 0.0
+    for i in range(int(0.5 * RATE)):                       # the thump: a falling low note and a puff of noise
+        t = i / RATE
+        f = 95 - 110 * t
+        lp += (rnd.uniform(-1, 1) - lp) * 0.08
+        s = (math.sin(2 * math.pi * f * t) * math.exp(-t * 9) + lp * 1.5 * math.exp(-t * 14)) * min(1.0, t * 600)
+        l[i] += s; r[i] += s
+    t = 0.18
+    while t < 1.7:                                          # the crackle: sharp ticks, thick at first, thinning
+        n0 = int(t * RATE); g = rnd.uniform(0.25, 0.6) * (1.0 - t / 1.9); pan = rnd.uniform(0.2, 0.8)
+        hp = 0.0; prev = 0.0
+        for i in range(n0, min(n, n0 + int(0.012 * RATE))):
+            tt = (i - n0) / RATE
+            x = rnd.uniform(-1, 1)
+            hp = 0.7 * (hp + x - prev); prev = x
+            s = g * hp * math.exp(-tt * 420)
+            l[i] += s * (1 - pan); r[i] += s * pan
+        t += rnd.uniform(0.004, 0.02) * (1.0 + t * 2.5)
+    save(name, l, r)
+
 if __name__ == '__main__':
     knife('Knife1', 31)
     sizzle('Sizzle1', 32)
+    firework('Firework1', 41)
+    firework('Firework2', 42)

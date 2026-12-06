@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PROPER FIREWORKS (BarMap.Burst, DrawBursts; OS_Bar_Firework). The fireworks after a good festival night were the
+// game's own sparks. Now each one is a painted burst, in red, gold or blue by turns, drawn by the map component
+// over the bar: it opens out fast to six cells across and fades in a second and a half, with a thump and a crackle
+// of its own. The bursts are not saved (they are over in a moment) and run on the clock of the screen, not the
+// game's, so they finish even if the game is paused. The glow on the ground is still the game's.
+//
 // FIRST OF THE SEASON (BarWorld.FirstOfSeason, with the tip in Finished). The first dish served of a fish that
 // is at its best this season is news, once a season for each kind of fish across all the colony's bars: the
 // diner tips triple, the review says so, and the bar gains a point of reputation.
@@ -2269,7 +2275,8 @@ namespace OpenSeas
                     if (at.ToIntVec3().InBounds(Map))
                     {
                         FleckMaker.ThrowLightningGlow(at, Map, Rand.Range(2.5f, 4.5f));
-                        for (int i = 0; i < 6; i++) FleckMaker.ThrowMicroSparks(at + new Vector3(Rand.Range(-1.2f, 1.2f), 0f, Rand.Range(-1.2f, 1.2f)), Map);
+                        BarMap.Of(Map).Burst(at);
+                        Sound("OS_Bar_Firework");
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fireworks: " + e, 81223418); }
@@ -4628,6 +4635,45 @@ namespace OpenSeas
             }
         }
 
+        // The fireworks: each burst a place, a colour and the moment it went up.
+        const float BurstLife = 1.5f;
+        static Material[] burstMats;
+        readonly List<Vector3> burstAt = new List<Vector3>();
+        readonly List<float> burstBorn = new List<float>();
+        readonly List<int> burstKind = new List<int>();
+        int burstNext;
+
+        public void Burst(Vector3 at)
+        {
+            burstAt.Add(at); burstBorn.Add(Time.realtimeSinceStartup); burstKind.Add(burstNext++ % 3);
+            while (burstAt.Count > 24) { burstAt.RemoveAt(0); burstBorn.RemoveAt(0); burstKind.RemoveAt(0); }
+        }
+
+        void DrawBursts()
+        {
+            if (burstAt.Count == 0) return;
+            if (burstMats == null)
+                burstMats = new Material[]
+                {
+                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkRed", ShaderDatabase.MoteGlow),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkGold", ShaderDatabase.MoteGlow),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkBlue", ShaderDatabase.MoteGlow)
+                };
+            float now = Time.realtimeSinceStartup;
+            float y = AltitudeLayer.MetaOverlays.AltitudeFor();
+            for (int i = burstAt.Count - 1; i >= 0; i--)
+            {
+                float k = (now - burstBorn[i]) / BurstLife;
+                if (k >= 1f || k < 0f) { burstAt.RemoveAt(i); burstBorn.RemoveAt(i); burstKind.RemoveAt(i); continue; }
+                float open = 1f - (1f - k) * (1f - k);              // fast at first, then hanging
+                float size = Mathf.Lerp(0.8f, 6f, open);
+                float alpha = k < 0.35f ? 1f : 1f - (k - 0.35f) / 0.65f;
+                Material m = FadedMaterialPool.FadedVersionOf(burstMats[burstKind[i]], alpha);
+                Vector3 at = burstAt[i];
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z - 0.6f * k), Quaternion.identity, new Vector3(size, 1f, size)), m, 0);
+            }
+        }
+
         // The gold seal on every certificate whose bar's last inspection was clean.
         static Material sealMat;
         static ThingDef certDef;
@@ -4690,6 +4736,8 @@ namespace OpenSeas
             if (Find.CurrentMap != map) return;
             try { DrawPlates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the rims of the best dishes: " + e, 81223452); }
+            try { DrawBursts(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fireworks: " + e, 81223484); }
             try { DrawCertificates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
             try { DrawShelves(); }
