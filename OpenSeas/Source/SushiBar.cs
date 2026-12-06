@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A ROUND FOR THE BAR (roundsPoured; the driver's roundFrom; in Finished, with the kept bottle). A wealthy regular
+// drinking from their own bottle behind the bar will, one time in four when others are seated, pour for everyone:
+// each diner seated then has a cup from it, and gives half a star more in their own review when their plate is
+// done ("after a cup poured by ..."). The bottle is finished at once and comes off the shelf. The ledger counts
+// the rounds.
+//
 // THE BAR'S OWN ANNIVERSARY (firstDoy, firstYear, annivYear, annivCalled; AnniversaryOn, Anniversary in BarTick).
 // The bar remembers the day of its first plate. On the same day of every later year it keeps its anniversary: a
 // letter in the morning, and from the party hour every regular out in the world is asked at once (a party of
@@ -558,6 +564,7 @@ namespace OpenSeas
         public int firstDoy = -1, firstYear = -1;   // the day of the year and the year of the bar's first plate
         public int annivYear = -1;                  // the year whose anniversary has been announced
         public bool annivCalled;                    // and its visitors sent for
+        public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
@@ -725,6 +732,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref firstYear, "firstYear", -1);
             Scribe_Values.Look(ref annivYear, "annivYear", -1);
             Scribe_Values.Look(ref annivCalled, "annivCalled");
+            Scribe_Values.Look(ref roundsPoured, "roundsPoured");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -3172,6 +3180,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
             bool hadCeremony = setDriver != null && setDriver.ceremony;
             if (setDriver != null && setDriver.soup) { stars += 0.5f; why += ", after a cup of clear stock"; }
+            if (setDriver != null && !setDriver.roundFrom.NullOrEmpty()) { stars += 0.5f; why += ", after a cup poured by " + setDriver.roundFrom; }
             if (hadCeremony)
             {
                 stars += 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them";
@@ -3200,7 +3209,34 @@ namespace OpenSeas
                 drank = true;
                 drink = (sakeDef == null ? 10f : sakeDef.BaseMarketValue) * 2f;
                 why += ", with sake from their own bottle behind the bar";
-                if (Rand.Chance(1f / 8f))
+                bool round = false;
+                try
+                {
+                    if (purse >= Diners.Wealthy && Rand.Chance(0.25f))
+                    {
+                        int poured = 0;
+                        for (int si = 0; si < seats.Count; si++)
+                        {
+                            Pawn other = seats[si];
+                            if (other == null || other == diner || other.jobs == null) continue;
+                            JobDriver_DineAtBar od = other.jobs.curDriver as JobDriver_DineAtBar;
+                            if (od == null || !od.roundFrom.NullOrEmpty()) continue;
+                            od.roundFrom = diner.LabelShort;
+                            poured++;
+                        }
+                        if (poured > 0)
+                        {
+                            round = true;
+                            roundsPoured++;
+                            Regulars.KeepBottle(diner, false);
+                            why += ", and poured a round for the bar from it (the bottle is finished)";
+                            Sound("OS_Bar_Bell");
+                            Messages.Message(diner.LabelShort + " has stood " + Label + " a round from their own bottle: " + poured + (poured == 1 ? " diner has" : " diners have") + " a cup in hand and will think the better of the evening. The bottle is finished.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a round for the bar: " + e, 81223475); }
+                if (!round && Rand.Chance(1f / 8f))
                 {
                     Regulars.KeepBottle(diner, false);
                     why += " (the last of it)";
@@ -4376,6 +4412,7 @@ namespace OpenSeas
             if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
             if (bar.firstYear >= 0) l.Label("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
+            if (bar.roundsPoured > 0) l.Label("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
             string praise = bar.PraiseLine();
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
@@ -4756,6 +4793,7 @@ namespace OpenSeas
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
         public string fanOf;                // they asked for anything by this cook, and got it
+        public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
         bool norenAsked;
@@ -4788,6 +4826,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref soup, "soup");
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
+            Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
