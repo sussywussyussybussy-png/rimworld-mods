@@ -49,6 +49,7 @@ namespace OpenSeas
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
         public List<string> regularUsual = new List<string>(); // each one's usual, as a dish's def name ("" for none yet)
+        public List<int> regularTab = new List<int>();         // silver each owes a bar that lets regulars run a tab
         public Pawn critic;
         public int nextCritic, plaques;
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
@@ -106,6 +107,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
             Scribe_Collections.Look(ref regularUsual, "regularUsual", LookMode.Value);
+            Scribe_Collections.Look(ref regularTab, "regularTab", LookMode.Value);
             Scribe_References.Look(ref critic, "critic");
             Scribe_Values.Look(ref nextCritic, "nextCritic");
             Scribe_Values.Look(ref plaques, "plaques");
@@ -117,6 +119,7 @@ namespace OpenSeas
                 if (regulars == null) regulars = new List<Pawn>();
                 if (regularSeen == null) regularSeen = new List<int>();
                 if (regularUsual == null) regularUsual = new List<string>();
+                if (regularTab == null) regularTab = new List<int>();
                 if (famed == null) famed = new List<string>();
                 Regulars.Tidy(this);
             }
@@ -319,12 +322,15 @@ namespace OpenSeas
             if (w.regularUsual == null) w.regularUsual = new List<string>();
             while (w.regularUsual.Count < w.regulars.Count) w.regularUsual.Add("");
             while (w.regularUsual.Count > w.regulars.Count) w.regularUsual.RemoveAt(w.regularUsual.Count - 1);
+            if (w.regularTab == null) w.regularTab = new List<int>();
+            while (w.regularTab.Count < w.regulars.Count) w.regularTab.Add(0);
+            while (w.regularTab.Count > w.regulars.Count) w.regularTab.RemoveAt(w.regularTab.Count - 1);
             for (int i = w.regulars.Count - 1; i >= 0; i--)
             {
                 Pawn p = w.regulars[i];
                 if (p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer))
                 {
-                    w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i);
+                    w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i); w.regularTab.RemoveAt(i);
                 }
             }
         }
@@ -347,6 +353,34 @@ namespace OpenSeas
                 s += (s.Length > 0 ? ", " : "") + w.regulars[i].LabelShort + (u == null ? "" : " (" + u.label + ")");
             }
             return s.Length == 0 ? null : s;
+        }
+
+        // What this regular owes on their tab; and the tab changed by so much (a negative number pays it down).
+        public static int Tab(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return 0;
+            Tidy(w);
+            int at = w.regulars.IndexOf(p);
+            return at < 0 ? 0 : w.regularTab[at];
+        }
+
+        public static void AddTab(Pawn p, int silver)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            Tidy(w);
+            int at = w.regulars.IndexOf(p);
+            if (at >= 0) w.regularTab[at] = Math.Max(0, w.regularTab[at] + silver);
+        }
+
+        public static int TabTotal()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regularTab == null) return 0;
+            int n = 0;
+            for (int i = 0; i < w.regularTab.Count; i++) n += w.regularTab[i];
+            return n;
         }
 
         // The dish this regular always has: the one that won them over. Null for anybody else, or if it is not known.
@@ -397,7 +431,9 @@ namespace OpenSeas
                 if (dish != null && stars >= 4.5f && w.regularUsual[at].NullOrEmpty()) w.regularUsual[at] = dish.defName;
                 if (stars <= 2f)
                 {
-                    w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at); w.regularUsual.RemoveAt(at);
+                    int lost = w.regularTab[at];
+                    w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at); w.regularUsual.RemoveAt(at); w.regularTab.RemoveAt(at);
+                    if (lost > 0) Messages.Message(diner.LabelShort + " owed the bar " + lost + " silver on their tab. It will not be paid now.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
                     Keep(diner, false);
                     Messages.Message(diner.LabelShort + " was a regular at the bar. After today they will not be back.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
                 }
@@ -405,7 +441,7 @@ namespace OpenSeas
                 return;
             }
             if (stars < 5f || w.regulars.Count >= Most || !Rand.Chance(0.5f)) return;
-            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName);
+            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }

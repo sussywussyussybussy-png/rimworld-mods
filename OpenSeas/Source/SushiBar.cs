@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// THE TAB (runTabs, on the menu; Regulars.Tab). A bar may let its regulars run a tab. A regular's plate then goes on
+// the tab and no silver changes hands; when they next eat they settle what they owed before, and if this visit is
+// worth four stars or more they add a fifth to it for the bar's patience. A regular who is lost (a review of two or
+// less) never pays. What is owed in all is on the bar's pane and its ledger.
+//
 // TEA (OS_TeaPot, made at a stove or the sushi counter from tea leaves, which are grown) kept in the stock ring is
 // poured for a diner who has no sake: always for a pauper, for the rest when there is no sake or half the time. It
 // is charged at twice its worth and the diner tips a little more. Nobody makes a scene over tea.
@@ -129,6 +134,7 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public bool runTabs;
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public float banquetStars;
@@ -180,6 +186,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Values.Look(ref pourTea, "pourTea", true);
+            Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref banquetStage, "banquetStage");
             Scribe_Values.Look(ref banquetUntil, "banquetUntil");
             Scribe_Values.Look(ref banquetAt, "banquetAt");
@@ -851,7 +858,20 @@ namespace OpenSeas
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (request) silver += wantReward;
-            Pay(silver);
+            bool onTab = runTabs && regular && !feast && !request;
+            int settled = 0;
+            if (onTab)
+            {
+                int owed = Regulars.Tab(diner);
+                if (owed > 0)
+                {
+                    settled = Mathf.RoundToInt(owed * (stars >= 4f ? 1.2f : 1f));
+                    Regulars.AddTab(diner, -owed);
+                    Pay(settled);
+                }
+                Regulars.AddTab(diner, silver);
+            }
+            else Pay(silver);
             served++;
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
@@ -875,7 +895,7 @@ namespace OpenSeas
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
-            MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + silver + " silver", new Color(1f, 0.9f, 0.45f), 3.5f);
+            MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + (onTab ? silver + " on the tab" + (settled > 0 ? ", " + settled + " settled" : "") : silver + " silver"), new Color(1f, 0.9f, 0.45f), 3.5f);
             if (request)
             {
                 Find.LetterStack.ReceiveLetter("The request is answered",
@@ -1015,6 +1035,8 @@ namespace OpenSeas
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
+            int tabs = Regulars.TabTotal();
+            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
@@ -1170,7 +1192,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 320f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 350f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1189,6 +1211,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
@@ -1253,6 +1276,7 @@ namespace OpenSeas
             l.GapLine();
 
             if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
+            if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             l.Label("Takings, day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
