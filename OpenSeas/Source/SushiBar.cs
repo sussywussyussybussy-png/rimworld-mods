@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WORD OF MOUTH (talkDef, talkUntil, talkBig; TalkDish). A five-star plate is, a quarter of the time and at most
+// once a day, heard about in town. The next party the bar calls comes within half a day and is a larger one, and
+// for three days the first diner who is not a regular sits down wanting that very dish: given it they add half a
+// star, and without it they take half a star off. Banquet plates and a rival's are never talked about.
+//
 // THE LOYALTY CARD (loyaltyCard on the menu; Regulars.Stamp). Every plate a regular eats is a stamp on their card,
 // and every tenth is on the house: the bar takes nothing for the plate, the regular leaves double their tip, the
 // review says so, and half the time one of the people they came with is so taken with it that they become a
@@ -240,6 +245,9 @@ namespace OpenSeas
         public const int CeremonySocial = 10, CeremonyArt = 6;
         public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
         public float festivalStars;
+        public ThingDef talkDef;                // the dish heard about in town, until somebody comes for it
+        public int talkUntil, talkDay = -1;     // when the talk dies down; the day of the year it last started
+        public bool talkBig;                    // the next party called is a larger one
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
         public bool lastSet;                    // the plate Serve last handed over was the set (not saved)
         public int setsSold;
@@ -372,6 +380,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
             Scribe_Values.Look(ref openHour, "openHour", 10);
             Scribe_Defs.Look(ref setA, "setA");
+            Scribe_Defs.Look(ref talkDef, "talkDef");
+            Scribe_Values.Look(ref talkUntil, "talkUntil");
+            Scribe_Values.Look(ref talkDay, "talkDay", -1);
+            Scribe_Values.Look(ref talkBig, "talkBig");
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
@@ -788,8 +800,13 @@ namespace OpenSeas
             nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
             if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
             if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
+            bool big = talkBig;
             if (Invite())
-                Messages.Message("Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            {
+                talkBig = false;
+                Messages.Message(big && TalkDish != null ? "They have been talking in town about the " + TalkDish.label + " at " + Label + ". A large party has come to eat, and one of them wants that dish."
+                    : "Word of " + Label + " has got about. These visitors have come to eat.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
             else nextDiners = now + Day / 2;
         }
 
@@ -833,6 +850,18 @@ namespace OpenSeas
         // Asks the game for a group of visitors, now.
         bool Invite() { return Invite(null); }
 
+        // The dish they are talking about in town, while the talk lasts.
+        public ThingDef TalkDish
+        {
+            get
+            {
+                if (talkDef != null && Find.TickManager.TicksGame > talkUntil) talkDef = null;
+                return talkDef;
+            }
+        }
+
+        const float TalkPoints = 190f;      // a visiting party's size is bought with points; the game's own run to about 110
+
         // from: whose people to ask for, if they are on speaking terms with the colony; null for anybody.
         bool Invite(Faction from)
         {
@@ -849,6 +878,7 @@ namespace OpenSeas
                     parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
                     parms.forced = true;
                 }
+                if (talkBig && from == null) parms.points = TalkPoints;
                 return visit.Worker.TryExecute(parms);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] calling diners to the bar: " + e, 81223370); }
@@ -1497,6 +1527,8 @@ namespace OpenSeas
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
+            if (pick == null && !BanquetOn && TalkDish != null && !Regulars.Is(diner))
+                for (int i = 0; i < stock.Count; i++) if (stock[i].def == talkDef) { pick = stock[i]; break; }
             if (pick == null && !BanquetOn)
             {
                 ThingDef usual = Regulars.Usual(diner);
@@ -1653,6 +1685,12 @@ namespace OpenSeas
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
+            if (!regular && !feast && !request && TalkDish != null)
+            {
+                if (def == talkDef) { stars += 0.5f; why += ", the dish they had heard about in town and came for"; }
+                else { stars -= 0.5f; why += ", though they had come for the " + talkDef.label + " they heard about in town"; }
+                talkDef = null;
+            }
             bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
             if (theUsual) { stars += 0.5f; why += known ? ", and given their usual before they asked" : ", and given their usual"; }
             bool birthdayGuest = false;
@@ -1848,6 +1886,20 @@ namespace OpenSeas
                 }
             }
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + Diners.Voice(diner, stars, false, dear < 0f), critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            try
+            {
+                int talkNow = GenLocalDate.DayOfYear(Map);
+                if (stars >= 5f && !feast && !rival && TalkDish == null && talkDay != talkNow && Rand.Chance(0.25f))
+                {
+                    talkDay = talkNow;
+                    talkDef = def;
+                    talkUntil = Find.TickManager.TicksGame + Day * 3;
+                    talkBig = true;
+                    nextDiners = Math.Min(nextDiners, Find.TickManager.TicksGame + Day / 2);
+                    Messages.Message("What " + diner.LabelShort + " said about the " + def.label + " at " + Label + " has been heard in town. A larger party will come soon, and one of them will want that dish: have one in the stock.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] word of mouth: " + e, 81223422); }
             if (rival)
             {
                 Rival.Done();
@@ -2002,6 +2054,7 @@ namespace OpenSeas
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(closeHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
+            if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (wantDef != null)
             {
                 int left = wantUntil - Find.TickManager.TicksGame;
