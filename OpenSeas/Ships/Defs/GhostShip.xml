@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ghost ship as an anomaly (Source/GhostShip.cs). -->
+<Defs>
+  <HediffDef>
+    <defName>OS_Haunted</defName>
+    <label>haunted</label>
+    <description>Taken by the ghost ship. Beyond orders, beyond harm, wanting for nothing, standing at its helm for as long as the ship stays afloat. Only if the ship goes down will the hold break.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 1, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <hungerRateFactor>0</hungerRateFactor>
+        <restFallFactor>0</restFallFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <GameConditionDef>
+    <defName>OS_GhostGloom</defName>
+    <label>ghostly gloom</label>
+    <description>A ghost ship is on the water. The light has gone dim and green, and it will stay that way while it sails here.</description>
+    <conditionClass>OpenSeas.GameCondition_GhostGloom</conditionClass>
+    <canBePermanent>true</canBePermanent>
+  </GameConditionDef>
+
+  <WorkGiverDef>
+    <defName>OS_StudyGhostShip</defName>
+    <label>study the ghost ship from afar</label>
+    <giverClass>OpenSeas.WorkGiver_StudyGhostShip</giverClass>
+    <workType>Research</workType>
+    <verb>study</verb>
+    <gerund>studying</gerund>
+    <priorityInType>40</priorityInType>
+    <requiredCapacities><li>Sight</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>OS_StudyGhostShip</defName>
+    <driverClass>OpenSeas.JobDriver_StudyGhostShip</driverClass>
+    <reportString>watching the ghost ship.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <EntityCodexEntryDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>OS_GhostShip</defName>
+    <label>ghost ship</label>
+    <description>A ship that sails with no living crew, wrapped in a green fog that is not wet. The light goes dim wherever it is. It answers no hail - but whoever steps aboard while its ghosts are at their stations is taken: they walk to the helm and sail it, beyond harm and beyond reach, until the ship goes down.\n\nIt can be studied from the shore.</description>
+    <category>Basic</category>
+    <orderInCategory>720</orderInCategory>
+    <uiIconPath>MapVehiclesOcean/Things/Helm/Helm</uiIconPath>
+    <linkedIncidents><li>OS_ShipGhost</li></linkedIncidents>
+  </EntityCodexEntryDef>
+</Defs>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor's "sea decor" Architect tab and all twelve things in it, removed, with the alternate looks that point
+     at them (Looks.xml). Ocean Floor's code only names them through GetNamedSilentFail or in dev showcases. -->
+<Patch>
+
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Depths.LooksDef[thing="DP_ShipWheel" or thing="DP_OldAnchor" or thing="DP_ShipCannon" or thing="DP_TreasureChest" or thing="DP_Figurehead" or thing="DP_OldHelmet" or thing="DP_ChartDesk" or thing="DP_ShipLantern" or thing="DP_BubbleColumn" or thing="DP_HoloTable" or thing="DP_JellyTank" or thing="DP_SleepPod"]</xpath>
+  </Operation>
+
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="DP_ShipWheel" or defName="DP_OldAnchor" or defName="DP_ShipCannon" or defName="DP_TreasureChest" or defName="DP_Figurehead" or defName="DP_OldHelmet" or defName="DP_ChartDesk" or defName="DP_ShipLantern" or defName="DP_BubbleColumn" or defName="DP_HoloTable" or defName="DP_JellyTank" or defName="DP_SleepPod"]</xpath>
+  </Operation>
+
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="DP_DecorBase"]</xpath>
+  </Operation>
+
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/DesignationCategoryDef[defName="DP_SeaDecor"]</xpath>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The storm gull: the egg, the nest it is taken from, and the young gull that hatches (Source/RocYoung.cs,
+       Source/Carey.cs). The grown gull you ride is a vehicle and is in Ships/Defs/StormGullVehicle.xml, loaded only with
+       the vehicle frameworks. Her flying off the map is the two world objects at the end (Source/RocTravel.cs). -->
+
+  <!-- ============================================================ the egg -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_GullEgg</defName>
+    <label>storm gull egg</label>
+    <description>The egg of a storm gull: as long as a man's arm, grey-green and speckled, and warm. There is only ever one in a nest. Kept between 10 and 45 degrees it hatches in about six days, and what comes out will take the colony for its own.\n\nIts mother knows exactly where it is for as long as it is under the open sky.</description>
+    <graphicData>
+      <texPath>OpenSeas/Gull/Egg</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>2500</MarketValue>
+      <Mass>16</Mass>
+      <Beauty>6</Beauty>
+      <MaxHitPoints>120</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_GullEgg">
+        <days>6</days>
+        <minTemp>10</minTemp>
+        <maxTemp>45</maxTemp>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the nest -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_GullNest</defName>
+    <label>storm gull nest</label>
+    <description>A nest five paces across: driftwood, kelp, whale rib, net, and whatever shone. A storm gull lays one egg in it and does not go far.</description>
+    <graphicData>
+      <texPath>OpenSeas/Gull/Nest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <blockWind>false</blockWind>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>-2</Beauty>
+      <WorkToBuild>1500</WorkToBuild>
+    </statBases>
+    <killedLeavings>
+      <WoodLog>25</WoodLog>
+    </killedLeavings>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
+      <deconstructible>true</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <tickerType>Never</tickerType>
+  </ThingDef>
+
+  <!-- ============================================================ the young gull
+       Drawn by Open Seas (RocYoung.Draw), a little bigger every day; her own graphic is blank. Her age is her
+       growth: at half a year she is grown, and is replaced by the vehicle. -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>OS_Gull</defName>
+    <label>storm gull</label>
+    <thingClass>OpenSeas.GullYoung</thingClass>
+    <description>A young storm gull, hatched in the colony and convinced she owns it. She is mottled brown now and will be white and slate when she is grown, in about thirty days, and by then she will be the size of a ship. She eats meat, fish and eggs, in quantity.\n\nGrown, she carries a howdah on her back and can be ridden into the air.</description>
+    <statBases>
+      <MoveSpeed>4.6</MoveSpeed>
+      <MarketValue>3000</MarketValue>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+    </statBases>
+    <tools>
+      <li>
+        <label>beak</label>
+        <capacities><li>Bite</li></capacities>
+        <power>14</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Beak</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>talons</label>
+        <capacities><li>Scratch</li></capacities>
+        <power>12</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>Feet</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <body>Bird</body>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>2.4</baseHealthScale>
+      <baseHungerRate>1.6</baseHungerRate>
+      <foodType>CarnivoreAnimal, OvivoreAnimal</foodType>
+      <leatherDef>Leather_Bird</leatherDef>
+      <hasGenders>false</hasGenders>
+      <herdAnimal>false</herdAnimal>
+      <predator>false</predator>
+      <trainability>Advanced</trainability>
+      <petness>0.4</petness>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <lifeExpectancy>120</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalBaby</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>AnimalJuvenile</def>
+          <minAge>0.04</minAge>
+        </li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.5</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_GullChick</defName>
+    <label>storm gull</label>
+    <race>OS_Gull</race>
+    <combatPower>120</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <label>storm gull chick</label>
+        <labelPlural>storm gull chicks</labelPlural>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <label>young storm gull</label>
+        <labelPlural>young storm gulls</labelPlural>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ============================================================ a wild one comes to nest -->
+  <IncidentDef>
+    <defName>OS_GullNesting</defName>
+    <label>storm gull nesting</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.IncidentWorker_GullNest</workerClass>
+    <baseChance>0.9</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>15</earliestDay>
+  </IncidentDef>
+
+  <!-- ============================================================ her sounds
+       Made by Source/AudioGen/GullAudio.ps1. Played on camera, like the other great things: she is too big to be
+       heard from one place. -->
+  <SoundDef>
+    <defName>OS_Gull_Cry</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Cry3</clipPath></li>
+        </grains>
+        <volumeRange><min>55</min><max>65</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Gull_Wings</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Wings1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Gull/Wings2</clipPath></li>
+        </grains>
+        <volumeRange><min>45</min><max>55</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================ off the map -->
+  <WorldObjectDef>
+    <defName>OS_GullFlight</defName>
+    <label>storm gull</label>
+    <description>A storm gull in the high air, with whoever is on her back.</description>
+    <worldObjectClass>OpenSeas.GullFlight</worldObjectClass>
+    <texture>OpenSeas/Gull/World</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>OpenSeas/Gull/World</expandingIconTexture>
+    <expandingIconPriority>60</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <allowCaravanIncidentsWhichGenerateMap>false</allowCaravanIncidentsWhichGenerateMap>
+  </WorldObjectDef>
+
+  <WorldObjectDef>
+    <defName>OS_GullCamp</defName>
+    <label>landing place</label>
+    <description>Empty country a storm gull came down in. It is on the map for as long as she or her people are there.</description>
+    <worldObjectClass>OpenSeas.GullCamp</worldObjectClass>
+    <texture>OpenSeas/Gull/World</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>OpenSeas/Gull/World</expandingIconTexture>
+    <expandingIconPriority>50</expandingIconPriority>
+    <mapGenerator>Encounter</mapGenerator>
+  </WorldObjectDef>
+</Defs>

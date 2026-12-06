@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What Mother Carey leaves, and the gear for fighting her (Source\CareyLoot.cs). Her body is taken apart where
+       she fell; the mantle is made from her down; the storm net and the harpoon gun can be made before you ever
+       see her. -->
+
+  <!-- ============================================================ her remains -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CareyRemains</defName>
+    <label>Mother Carey's body</label>
+    <description>Mother Carey, where she came down: a gull the size of a ship, folded up on the ground with her head turned over. Someone can take her apart: her flight feathers, her down, her talons, the stones from her gizzard, her wishbone, her meat and her skin. Left alone, the sea birds will have her in a fortnight.</description>
+    <thingClass>OpenSeas.CareyRemains</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Leviathan/Blank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <blockWind>false</blockWind>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>2500</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>true</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+      <isInert>true</isInert>
+    </building>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Take what Mother Carey left</useLabel>
+        <useDuration>2500</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CareyRemains</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the roc pinion -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_RocPinion</defName>
+    <label>roc pinion</label>
+    <description>One of Mother Carey's primaries: a flight feather taller than a person, slate grey with a black tip, its shaft as thick as a wrist and harder than oak. Swung, it is a long club with a point. Held up into the wind, it still remembers what it was for.
+
+Whoever holds it can beat a gust of wind that throws people back and puts out fires, let it carry them up and over walls and water for eighteen tiles, or shake seven of its quills loose and throw them.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/RocPinion</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2.2</drawSize>
+      <onGroundRandomRotateAngle>0</onGroundRandomRotateAngle>
+    </graphicData>
+    <uiIconScale>1</uiIconScale>
+    <equippedAngleOffset>-35</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Wood</meleeHitSound>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleeBlunt</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Beauty>10</Beauty>
+      <MarketValue>3000</MarketValue>
+      <Mass>2.5</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.1</MoveSpeed>
+    </equippedStatOffsets>
+    <tools>
+      <li>
+        <label>vane</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>14</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+      <li>
+        <label>quill point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>19</power>
+        <cooldownTime>2.2</cooldownTime>
+        <armorPenetration>0.3</armorPenetration>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.CompProperties_RocPinion" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_RocPinionBearer</defName>
+    <label>holding a roc pinion</label>
+    <description>One of Mother Carey's flight feathers is in this one's hands, and it still catches the wind: enough to throw people back, or to carry its holder up and over a wall.
+
+Wherever they walk, walls with open sky over them are no obstacle: the holder goes over them instead of around. A roof over the wall, or over either side of it, stops them.</description>
+    <hediffClass>OpenSeas.Hediff_RocPinion</hediffClass>
+    <defaultLabelColor>(0.7, 0.78, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_PinionQuill</defName>
+    <label>quill</label>
+    <graphicData>
+      <texPath>OpenSeas/Carey/Quill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Arrow</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>48</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================ Mother Carey's mantle -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_CareyMantle</defName>
+    <label>Mother Carey's mantle</label>
+    <description>A long cloak of Mother Carey's down, faced with her small slate feathers so that rain runs off it the way it ran off her. Cold hardly reaches the wearer and rain does not wet them. Thrown or dropped - by her, by the Beachcomber, by the Devil Whale - they spread it and come down in a glide instead of a fall. Whoever wears it carries themselves like a queen of the sea: it is fit for the highest of royal titles, and people listen to them.</description>
+    <possessionCount>1</possessionCount>
+    <generateAllowChance>0</generateAllowChance>
+    <techLevel>Neolithic</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>230</displayPriority>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <graphicData>
+      <texPath>OpenSeas/Items/CareyMantle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costList>
+      <OS_RocDown>70</OS_RocDown>
+    </costList>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>1.1</Mass>
+      <MarketValue>2400</MarketValue>
+      <Beauty>12</Beauty>
+      <Flammability>0.6</Flammability>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Insulation_Cold>55</Insulation_Cold>
+      <Insulation_Heat>12</Insulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <PawnBeauty>2</PawnBeauty>
+      <SocialImpact>0.3</SocialImpact>
+      <NegotiationAbility>0.25</NegotiationAbility>
+      <TradePriceImprovement>0.06</TradePriceImprovement>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>OpenSeas/Carey/Mantle/CareyMantle</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>OS_CareyMantle</li>
+        <!-- fit for every royal title's torso requirement, up to the highest -->
+        <li>Royal</li>
+        <li>RoyalTier2</li>
+        <li>RoyalTier3</li>
+        <li>RoyalTier4</li>
+        <li>RoyalTier5</li>
+        <li>RoyalTier6</li>
+        <li>RoyalTier7</li>
+      </tags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <scoreOffset>4</scoreOffset>
+    </apparel>
+    <comps>
+      <li Class="CompProperties_CauseHediff_Apparel">
+        <hediff>OS_CareyMantleWorn</hediff>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_CareyMantleWorn</defName>
+    <label>Mother Carey's mantle</label>
+    <description>Wearing Mother Carey's mantle: rain runs off, and a fall becomes a glide.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.8, 0.88)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="OpenSeas.HediffCompProperties_CareyMantle" />
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_CareyMantleProud</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_CareyMantleWorn</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>wearing Mother Carey's mantle</label>
+        <description>Her feathers are on my shoulders. The rain cannot touch me, and everyone turns to look.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ============================================================ roc down -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_RocDown</defName>
+    <label>roc down</label>
+    <description>The down from under Mother Carey's feathers: grey-white, lighter than smoke, and warmer than anything else that can be woven. There is never much of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/RocDown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <MarketValue>12</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+      <StuffPower_Armor_Sharp>0.5</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.1</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.3</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>48</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>10</StuffPower_Insulation_Heat>
+    </statBases>
+    <burnableByRecipe>true</burnableByRecipe>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <stuffProps>
+      <categories>
+        <li>Fabric</li>
+      </categories>
+      <commonality>0</commonality>
+      <color>(214,218,224)</color>
+      <statFactors>
+        <Flammability>1.0</Flammability>
+        <MaxHitPoints>0.7</MaxHitPoints>
+        <Beauty>2.6</Beauty>
+      </statFactors>
+    </stuffProps>
+    <thingCategories>
+      <li>Textiles</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ============================================================ the talon -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_CareyTalon</defName>
+    <label>Mother Carey's talon</label>
+    <description>One claw off Mother Carey's foot - talons a gull has no business having - with a grip of tarred cord wound round its root. It is a knife now, more or less: a hooked one, the length of a forearm, that goes through most things.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/CareyTalon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <soundInteract>Standard_Pickup</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>5</Beauty>
+      <MarketValue>900</MarketValue>
+      <Mass>0.6</Mass>
+    </statBases>
+    <tools>
+      <li>
+        <label>hook</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>15</power>
+        <cooldownTime>1.4</cooldownTime>
+        <armorPenetration>0.35</armorPenetration>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>17</power>
+        <cooldownTime>1.5</cooldownTime>
+        <armorPenetration>0.45</armorPenetration>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ============================================================ gizzard stones -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_GizzardStones</defName>
+    <label>gizzard stones</label>
+    <description>Stones from Mother Carey's gizzard, ground against each other for longer than anyone has been on this coast: perfectly smooth, the colours of the beach they came from, and warm in the hand. Collectors will pay a great deal for them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/GizzardStones</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>6</Beauty>
+      <MaxHitPoints>200</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ============================================================ the wishbone -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CareyWishbone</defName>
+    <label>Mother Carey's wishbone</label>
+    <description>Her furcula: a fork of bone as long as a person's arm. It takes two to pull it. Whoever gets the long end gets an idea; whoever gets the short end will not talk about it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/CareyWishbone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.8</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Pull the wishbone with whoever is nearest</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_CareyWishbone</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_WishboneLost</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>got the short end of the wishbone</label>
+        <baseOpinionOffset>-3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_WishboneWon</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won the wishbone</label>
+        <description>I got the long end of Mother Carey's wishbone. I made a wish. I am not saying what.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ============================================================ the survey band -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SurveyBand</defName>
+    <label>survey band</label>
+    <description>A metal ring the size of a bracelet, worn smooth, that was on Mother Carey's right leg. Somebody caught her once and ringed her and let her go. It has a number on it, and the name of a marine survey institute that nobody has heard of. Reading it properly might lead somewhere.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/SurveyBand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>2</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Clean the band and read it</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_SurveyBand</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the petrel in a bottle -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PetrelBottle</defName>
+    <label>petrel in a bottle</label>
+    <description>A storm petrel that would not leave Mother Carey when she died, in a big green glass bottle with the cork pierced for air. It eats what it is given, watches the sky, and knows what the weather will do a day before it does it - kept on a home map, the weather keeps to what it says. It does not like you.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/PetrelBottle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>1.5</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>8</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PetrelBottle" />
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ her oil -->
+  <HediffDef>
+    <defName>OS_CareyOil</defName>
+    <label>stomach oil</label>
+    <description>Mother Carey's stomach oil, the way a fulmar throws it: it stinks, it mats clothes flat so they keep nothing warm, it slows whoever is in it, and it burns very well. Water or rain washes it off; otherwise it wears off in a day or two.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.66, 0.35)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.6</severityPerDay>
+      </li>
+      <li Class="OpenSeas.HediffCompProperties_CareyOil" />
+    </comps>
+    <stages>
+      <li>
+        <label>oiled</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ComfyTemperatureMin>10</ComfyTemperatureMin>
+          <Flammability>0.6</Flammability>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>soaked in oil</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ComfyTemperatureMin>18</ComfyTemperatureMin>
+          <Flammability>1.0</Flammability>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ the storm net -->
+  <DamageDef ParentName="StunBase">
+    <defName>OS_Net</defName>
+    <label>net</label>
+    <workerClass>DamageWorker_Stun</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} was tangled in a net.</deathMessage>
+    <defaultDamage>5</defaultDamage>
+    <causeStun>true</causeStun>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_NetCast</defName>
+    <label>thrown net</label>
+    <graphicData>
+      <texPath>OpenSeas/Carey/NetCast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>OS_Net</damageDef>
+      <damageAmountBase>5</damageAmountBase>
+      <speed>22</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>OS_StormNet</defName>
+    <label>storm net</label>
+    <description>A weighted cast net of tarred cord, the kind made for taking birds off a cliff, made big and heavy. Thrown over someone it tangles them for a few seconds. Thrown over Mother Carey while she is low, it holds her there: she cannot climb until she has torn out of it.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/StormNet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_BeatFire</soundInteract>
+    <statBases>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>3</Mass>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.7</AccuracyShort>
+      <AccuracyMedium>0.45</AccuracyMedium>
+      <AccuracyLong>0.2</AccuracyLong>
+      <RangedWeapon_Cooldown>4.5</RangedWeapon_Cooldown>
+      <Flammability>1</Flammability>
+    </statBases>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <costList>
+      <Cloth>40</Cloth>
+      <Steel>15</Steel>
+    </costList>
+    <recipeMaker Inherit="False">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>420</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OS_NetCast</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>14.9</range>
+        <soundCast>Interact_BeatFire</soundCast>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>weights</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ============================================================ the harpoon gun -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_HarpoonShot</defName>
+    <label>harpoon</label>
+    <graphicData>
+      <texPath>OpenSeas/Carey/HarpoonShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.3</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Arrow</damageDef>
+      <damageAmountBase>22</damageAmountBase>
+      <armorPenetrationBase>0.45</armorPenetrationBase>
+      <stoppingPower>2</stoppingPower>
+      <speed>42</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>OS_HarpoonGun</defName>
+    <label>harpoon gun</label>
+    <description>A whaler's shoulder gun: a short, heavy barrel that throws a barbed iron harpoon on a line. It hits hard. A harpoon in Mother Carey while she is low holds her down for a few seconds, the way the line held whales.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/HarpoonGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+      <Mass>5.5</Mass>
+      <AccuracyTouch>0.6</AccuracyTouch>
+      <AccuracyShort>0.7</AccuracyShort>
+      <AccuracyMedium>0.6</AccuracyMedium>
+      <AccuracyLong>0.4</AccuracyLong>
+      <RangedWeapon_Cooldown>3.4</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>425</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OS_HarpoonShot</defaultProjectile>
+        <warmupTime>1.6</warmupTime>
+        <range>27.9</range>
+        <soundCast>Bow_Large</soundCast>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+</Defs>

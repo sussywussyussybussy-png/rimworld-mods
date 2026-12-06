@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Driller (Source/Driller.cs): a sawshark the size of a ship that lives only under the sea and bores across
+       the levels a colony lives on. Its body is drawn and moved by OpenSeas.DrillerSea; these pawns are only
+       somewhere to hit along it (two on the saw, ten on the body). Its health is kept by Open Seas, not by them. -->
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_Driller</defName>
+    <label>Driller</label>
+    <description>A sawshark as long as a ship and wider than a house, the green of old copper with rust-red bands, lit from inside by amber pores. A third of its length is the saw: a flat bone blade edged with teeth the length of an arm, and the teeth run round it like a chain.\n\nIt does not hunt. It goes through the sea bed from one side to the other, and whatever is between is sawn through: rock, walls, machines, fish, people. It cannot be turned and it does not go around. Hurt badly enough, it will stop and deal with what hurt it.</description>
+    <thingClass>OpenSeas.DrillerPart</thingClass>
+    <statBases>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>saw</label>
+        <capacities><li>Cut</li></capacities>
+        <power>55</power>
+        <cooldownTime>3</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>34</baseBodySize>
+      <baseHealthScale>1000</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_Driller</defName>
+    <label>Driller</label>
+    <race>OS_Driller</race>
+    <combatPower>3600</combatPower>
+  </PawnKindDef>
+
+  <!-- What its saw (and the ripsaw made of it) leaves on anything of flesh that lives through it. -->
+  <HediffDef>
+    <defName>OS_SawTorn</defName>
+    <label>sawn open</label>
+    <description>Torn by the teeth of a running saw. The wounds are ragged and will not close on their own: every one of them bleeds three times as fast as it should, for most of half a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.86, 0.22, 0.18)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>24000~32000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <totalBleedFactor>3</totalBleedFactor>
+        <painOffset>0.12</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ what it leaves when it is killed -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_DrillerSaw</defName>
+    <label>Driller's saw</label>
+    <description>The saw of the Driller, cut off at the root: a flat blade of grey bone longer than two people, with a channel round its edge that the teeth ran in. Most of the teeth are still in it. It is no use as it is: nobody could lift it by the blade.\n\nA smith with enough Beachcomber chitin for a grip and a housing, and some components to drive the teeth, could make it into something a person can carry.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/DrillerSaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2.4</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>4200</MarketValue>
+      <Mass>38</Mass>
+      <Beauty>10</Beauty>
+      <MaxHitPoints>900</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_DrillerTooth</defName>
+    <label>Driller tooth</label>
+    <description>One of the loose teeth from the Driller's saw: a curved blade of something between bone and glass, as long as a forearm, that has been through rock for longer than anyone can say and is still sharp. Jewellers and toolmakers will pay well for one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/DrillerTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.6</Mass>
+      <Beauty>4</Beauty>
+      <MaxHitPoints>200</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <!-- ============================================================ the ripsaw (Source/DrillerSaw.cs) -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_Ripsaw</defName>
+    <label>ripsaw</label>
+    <description>The Driller's saw with a grip and a housing of Beachcomber chitin and a motor to run the teeth round it. It is as long as its bearer is tall and it never quite stops moving.\n\nIn the hand it cuts like nothing else. Its bearer also has one order, Bore: choose a direction, and they go that way behind the running saw for eight cells, cutting a way two cells wide. Rock in the way is mined as a miner would mine it, ore and all. Walls and anything else solid take a blow that breaks most things; the run ends at the first thing that does not break. Enemies in the way are sawn open and bleed for it. Nothing can hurt the bearer while the saw is running, and it can be run again the moment it stops.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/Ripsaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2.2</drawSize>
+      <onGroundRandomRotateAngle>0</onGroundRandomRotateAngle>
+    </graphicData>
+    <uiIconScale>1</uiIconScale>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <WorkToMake>42000</WorkToMake>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>8</Beauty>
+      <MarketValue>9500</MarketValue>
+      <Mass>9</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MiningSpeed>0.35</MiningSpeed>
+      <MeleeDodgeChance>-2</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <costList>
+      <OS_DrillerSaw>1</OS_DrillerSaw>
+      <OS_CrabChitin>40</OS_CrabChitin>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>440</displayPriority>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>housing</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>1.9</cooldownTime>
+        <armorPenetration>0.25</armorPenetration>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+      <li>
+        <label>teeth</label>
+        <labelUsedInLogs>false</labelUsedInLogs>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>38</power>
+        <cooldownTime>2.1</cooldownTime>
+        <armorPenetration>0.75</armorPenetration>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Ripsaw">
+        <reach>8</reach>
+        <wallDamage>650</wallDamage>
+        <fleshDamage>26</fleshDamage>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_SawBore</defName>
+    <driverClass>OpenSeas.JobDriver_SawBore</driverClass>
+    <reportString>boring through with the ripsaw.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+
+  <!-- ============================================================ sounds (made by Source/AudioGen/DeepAudio.ps1)
+       The Driller's are played on camera: it is too big to be heard from one place. -->
+  <SoundDef>
+    <defName>OS_Driller_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Call1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Call2</clipPath></li>
+        </grains>
+        <volumeRange><min>62</min><max>72</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Driller_Rev</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Rev1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Rev2</clipPath></li>
+        </grains>
+        <volumeRange><min>70</min><max>80</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Driller_Roar</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Roar1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Roar2</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Driller_Saw</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Saw1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Saw2</clipPath></li>
+        </grains>
+        <volumeRange><min>85</min><max>95</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Driller_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Death1</clipPath></li>
+        </grains>
+        <volumeRange><min>95</min><max>100</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.0</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Saw_Rip</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Rip1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Rip2</clipPath></li>
+        </grains>
+        <volumeRange><min>62</min><max>72</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.1</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Saw_Stop</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Driller/Stop1</clipPath></li>
+        </grains>
+        <volumeRange><min>65</min><max>75</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- A silt-out (the Feeder under the sea throws them up): nothing can be seen through it until it settles. -->
+  <HediffDef>
+    <defName>OS_Silted</defName>
+    <label>silted out</label>
+    <description>Caught in a cloud of silt thrown up off the sea floor. Nothing can be seen through it until it settles.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.66, 0.52)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>420~540</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <postFactor>0.35</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

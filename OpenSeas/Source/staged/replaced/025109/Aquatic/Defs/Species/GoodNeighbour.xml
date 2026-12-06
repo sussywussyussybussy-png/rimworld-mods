@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Good Neighbour: the anomaly's defs (race, kind, codex entry, arrival incident, its gifts, thoughts, job, sounds).
+     Its mind is Source/Tides/Species/GoodNeighbour.cs; its sounds are made by Source/AudioGen/Tides/GoodNeighbour.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_GoodNeighbour</defName>
+    <label>the Good Neighbour</label>
+    <description>A heavy, stooped thing that walks up out of the sea at dawn with a gift in its hands: a neatly dressed cut of meat, laid down on the sand and waited beside. It is patient and very polite. It hums when it is pleased.\n\nIt keeps a careful account of everything given and everything owed.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/GoodNeighbour</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>40</MinimumContainmentStrength>
+      <MoveSpeed>3.4</MoveSpeed>
+      <ArmorRating_Sharp>0.26</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <PsychicSensitivity>1.5</PsychicSensitivity>
+    </statBases>
+    <race>
+      <body>Human</body>
+      <baseBodySize>1.2</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>1800~4200</soundCallIntervalRange>
+      <soundMoving>OS_Tide_GoodNeighbour_Step</soundMoving>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_GoodNeighbour_Call</soundCall>
+          <soundAngry>OS_Tide_GoodNeighbour_Angry</soundAngry>
+          <soundWounded>OS_Tide_GoodNeighbour_Wounded</soundWounded>
+          <soundDeath>OS_Tide_GoodNeighbour_Death</soundDeath>
+          <soundAttack>OS_Tide_GoodNeighbour_Attack</soundAttack>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>left hand</label>
+        <labelNoLocation>hand</labelNoLocation>
+        <capacities><li>Blunt</li></capacities>
+        <power>15</power>
+        <cooldownTime>2.1</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>right hand</label>
+        <labelNoLocation>hand</labelNoLocation>
+        <capacities><li>Blunt</li></capacities>
+        <power>15</power>
+        <cooldownTime>2.1</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>mouth hooks</label>
+        <capacities><li>Bite</li></capacities>
+        <power>19</power>
+        <cooldownTime>2.7</cooldownTime>
+        <armorPenetration>0.25</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>GoodNeighbour</species>
+        <behaviour>OpenSeas.Tides.Species.GoodNeighbour</behaviour>
+        <station>OS_Tide_Feeder</station>
+        <call>OS_Tide_GoodNeighbour_Call</call>
+        <rule>Take each gift in before midday. Return the favour at the offering platform before it comes to collect.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>1</threshold><label>the Good Neighbour: first note</label><text>It brings meat at dawn and stands beside it until it is taken in. When nobody comes by midday it picks the gift up again, without any sign of anger. {PAWN_nameDef} thinks it is being very patient with us.</text></li>
+          <li><threshold>3</threshold><label>the Good Neighbour: the account</label><text>It counts. A gift taken in is a debt; two debts, or one gift refused, and it comes ashore in the dark to settle the account itself. It takes an animal if there is one. If there is not, it takes whoever is sleeping out in the open.</text></li>
+          <li><threshold>5</threshold><label>the Good Neighbour: returning the favour</label><text>Meat or meals left by an offering platform and handed over by a keeper square the account. It hums when it is repaid. It will not accept its own cuts back.</text></li>
+          <li><threshold>8</threshold><label>the Good Neighbour: provenance</label><text>{PAWN_nameDef} compared the cuts it brings with the animals that went into the water with it. The grain is the same. Lately the gifts have been getting smaller, and paler, and familiar.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_GoodNeighbour</defName>
+    <label>the Good Neighbour</label>
+    <race>OS_Tide_GoodNeighbour</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <combatPower>75</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/GoodNeighbour</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_GoodNeighbour</defName>
+    <label>the Good Neighbour</label>
+    <useDescriptionFrom>OS_Tide_GoodNeighbour</useDescriptionFrom>
+    <category>Basic</category>
+    <orderInCategory>703</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/GoodNeighbour</uiIconPath>
+    <linkedThings><li>OS_Tide_GoodNeighbour</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_GoodNeighbour_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_GoodNeighbour_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_GoodNeighbour_Arrival</defName>
+    <label>the Good Neighbour</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>25</minRefireDays>
+    <baseChance>0.2</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>6</earliestDay>
+    <minThreatPoints>0</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ its gifts -->
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>OS_Tide_GoodNeighbour_Cut</defName>
+    <label>neighbourly cut</label>
+    <description>A neat, pale cut of raw meat, trimmed with great care and no wasted fat. It is cold and smells only of the sea. Nobody can say what animal it came from.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Big</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.74,0.47,0.47)</color>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MarketValue>2.4</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <thingCategories><li>MeatRaw</li></thingCategories>
+    <ingestible>
+      <foodType>Meat</foodType>
+      <preferability>RawBad</preferability>
+      <tasteThought>AteRawFood</tasteThought>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>RawMeat_Eat</ingestSound>
+      <specialThoughtDirect>OS_Tide_GoodNeighbour_AteGift</specialThoughtDirect>
+      <specialThoughtAsIngredient>OS_Tide_GoodNeighbour_AteGiftCooked</specialThoughtAsIngredient>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>3</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li><compClass>OpenSeas.Tides.Species.GoodNeighbourGiftComp</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Tide_GoodNeighbour_Tooth</defName>
+    <label>human molar</label>
+    <description>A clean human molar, roots and all, set down beside the meat as if it were a garnish. There is a little brown at the neck, where a filling used to be.</description>
+    <graphicData>
+      <texPath>OpenSeas/Tides/GoodNeighbour/Tooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <statBases>
+      <MarketValue>2</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Tide_GoodNeighbour_Pearl</defName>
+    <label>warm pearl</label>
+    <description>A large pearl with a faint pink lustre. It is warm, as if someone had been holding it in their mouth for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Tides/GoodNeighbour/Pearl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+  </ThingDef>
+
+  <!-- ================================================================ thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_GoodNeighbour_Watched</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>the neighbour was watching</label><description>It stood down by the shore beside its gift the whole morning, looking up at the colony. It did not move. It just waited, politely.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_GoodNeighbour_AteGift</defName>
+    <showBubble>true</showBubble>
+    <icon>Things/Mote/ThoughtSymbol/Food</icon>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>ate the neighbour's gift</label><description>It was the best meat I have ever eaten. I cannot stop thinking about who cut it so carefully. Or what from.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_GoodNeighbour_AteGiftCooked</defName>
+    <showBubble>true</showBubble>
+    <icon>Things/Mote/ThoughtSymbol/Food</icon>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>neighbourly meal</label><description>The meat in that meal was so tender. Someone said it came from the gifts on the beach. I wish they had not told me.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_GoodNeighbour_Collected</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>the neighbour collected</label><description>We owed it, and it came in the night and took what it was owed into the sea. It was polite about it.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ================================================================ a Goto that keeps what it carries -->
+  <JobDef>
+    <defName>OS_Tide_GoodNeighbour_Drag</defName>
+    <driverClass>JobDriver_Goto</driverClass>
+    <reportString>dragging something down to the water.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <carryThingAfterJob>true</carryThingAfterJob>
+    <dropThingBeforeJob>false</dropThingBeforeJob>
+  </JobDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/GoodNeighbour) -->
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Call</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>24</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      <distRange><min>6</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Step</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.3</sustainFadeoutTime>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Step</clipFolderPath></li></grains>
+      <volumeRange><min>8</min><max>12</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+      <distRange><min>4</min><max>30</max></distRange>
+      <sustainLoop>false</sustainLoop>
+      <sustainIntervalRange><min>0.45</min><max>0.75</max></sustainIntervalRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Gift</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Gift</clipFolderPath></li></grains>
+      <volumeRange><min>18</min><max>24</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>5</min><max>40</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Exhale</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Exhale</clipFolderPath></li></grains>
+      <volumeRange><min>14</min><max>20</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.03</max></pitchRange>
+      <distRange><min>5</min><max>45</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Drag</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Drag</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>22</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+      <distRange><min>6</min><max>50</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Angry</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Angry</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>30</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.04</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Attack</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Attack</clipFolderPath></li></grains>
+      <volumeRange><min>20</min><max>28</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>50</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>18</min><max>26</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_GoodNeighbour_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/GoodNeighbour/Death</clipFolderPath></li></grains>
+      <volumeRange><min>24</min><max>32</max></volumeRange>
+      <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      <distRange><min>8</min><max>70</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

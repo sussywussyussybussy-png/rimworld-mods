@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Underfoot : the anomaly's defs (race, kind, codex entry, arrival incident, thoughts, its sounds). Its mind is Source/Tides/Species/Underfoot.cs.
+     Sounds: Source/AudioGen/Tides/Underfoot.ps1 -> Aquatic/Sounds/OpenSeas/Tides/Underfoot/<Sound>/ -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Underfoot</defName>
+    <label>Underfoot</label>
+    <description>A pale, long-fingered thing that lives where the boards meet the water. It chooses one walker and keeps pace with them along the shore from below, knocking under the planks whenever it catches up. When its walker lingers beside the water, it comes up.\n\nIt is thin and easily hurt, if anyone can catch it in the shallows.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Underfoot</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>35</MinimumContainmentStrength>
+      <MoveSpeed>3.9</MoveSpeed>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <PsychicSensitivity>1.2</PsychicSensitivity>
+    </statBases>
+    <race>
+      <baseBodySize>0.9</baseBodySize>
+      <baseHealthScale>2.2</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>3000~6000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Underfoot_Call</soundCall>
+          <soundWounded>OS_Tide_Underfoot_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Underfoot_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>long fingers</label>
+        <capacities><li>Scratch</li></capacities>
+        <power>7</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+      <li>
+        <label>jaw</label>
+        <capacities><li>Bite</li></capacities>
+        <power>11</power>
+        <cooldownTime>2.4</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Underfoot</species>
+        <landReach>2</landReach>
+        <longBody><skin>Underfoot</skin><surfaced>0.75</surfaced><wave>0.08</wave></longBody>
+        <behaviour>OpenSeas.Tides.Species.Underfoot</behaviour>
+        <station>OS_Tide_ParleyRail</station>
+        <call>OS_Tide_Underfoot_Knock</call>
+        <rule>Keep its walker away from the water's edge, or send another colonist to walk the parley rail and take their place.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>1</threshold><label>Underfoot: the walker</label><text>It answers one set of footsteps only. Others can walk the docks all day and hear nothing. Its walker hears the knocking even through a closed door, even far inland, at night.</text></li>
+          <li><threshold>2</threshold><label>Underfoot: lingering</label><text>It does not come up while its walker keeps moving. It comes up when they stop: to fish, to haul, to look at the water. Three heartbeats beside the water is enough. On a dock, the boards are no protection; it lives under them.</text></li>
+          <li><threshold>4</threshold><label>Underfoot: the rail</label><text>It can be persuaded to change walkers. Someone must walk the parley rail where it can hear them. After that it follows the new walker instead, and while that walker stands drafted at the rail, keeping watch, it stays down.</text></li>
+          <li><threshold>6</threshold><label>Underfoot: the shallows</label><text>Its body is thin and its bones are soft. It is only ever dangerous for a few seconds at a time, while it has hold of someone. Struck while it lurks, it flees to deep water and comes back hours later. Kill it while it holds on.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Underfoot</defName>
+    <label>Underfoot</label>
+    <race>OS_Tide_Underfoot</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>60</combatPower>
+    <overrideDeathOnDownedChance>0.1</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Underfoot</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Underfoot</defName>
+    <label>Underfoot</label>
+    <useDescriptionFrom>OS_Tide_Underfoot</useDescriptionFrom>
+    <category>Basic</category>
+    <orderInCategory>700</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Underfoot</uiIconPath>
+    <linkedThings><li>OS_Tide_Underfoot</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Underfoot_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Underfoot_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Underfoot_Arrival</defName>
+    <label>Underfoot</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>20</minRefireDays>
+    <baseChance>0.2</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>6</earliestDay>
+    <minThreatPoints>0</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ===================================================================== thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_Underfoot_Knocking</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>knocking under the boards</label><description>Two knocks, from underneath. There is nothing under there but water.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Underfoot_Marked</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>something follows my footsteps</label><description>When I walk by the water, something under it walks with me. When I stop, it stops.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Underfoot_Dragged</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>dragged under the docks</label><description>Long cold fingers around my ankle, and then the water. It let go. I do not know why it let go.</description><baseMoodEffect>-9</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================================================================== sounds -->
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Knock</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Knock</clipFolderPath></li></grains>
+        <volumeRange><min>30</min><max>38</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>60</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Call</clipFolderPath></li></grains>
+        <volumeRange><min>12</min><max>18</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>5</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Chuckle</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Chuckle</clipFolderPath></li></grains>
+        <volumeRange><min>22</min><max>28</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.04</max></pitchRange>
+        <distRange><min>6</min><max>55</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Lunge</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Lunge</clipFolderPath></li></grains>
+        <volumeRange><min>34</min><max>42</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>8</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Wounded</clipFolderPath></li></grains>
+        <volumeRange><min>18</min><max>26</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>5</min><max>55</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Underfoot_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Underfoot/Death</clipFolderPath></li></grains>
+        <volumeRange><min>24</min><max>32</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.03</max></pitchRange>
+        <distRange><min>8</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

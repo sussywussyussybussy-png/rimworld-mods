@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The leviathan. Its body is drawn and moved by Open Seas (OpenSeas.LeviathanSea); these pawns are its head and
+       a string of hitbox segments along its 20-tile body, so shots and blows land anywhere on it. They have no AI of
+       their own, no needs, and no drowning. -->
+
+  <ThinkTreeDef>
+    <defName>OS_LeviathanInert</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_Idle">
+          <ticks>600</ticks>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>OS_LeviathanNoReflexes</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes />
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThingDef Name="OS_LeviathanBase" ParentName="AnimalThingBase" Abstract="True">
+    <description>A thing from the lightless deep, longer than a ship and older than any map. Its pale, scarred hide is crusted with barnacles and old wounds, and its maw could swallow a raft whole. It does not hunt as animals do: it circles what angers it, and it does not forget.</description>
+    <statBases>
+      <!-- Ocean Floor's levels are airless and under pressure by the game's rules; this is no concern of its. -->
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <MoveSpeed>4</MoveSpeed>
+      <MarketValue>20000</MarketValue>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+      <PainShockThreshold>10</PainShockThreshold>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+    </statBases>
+    <!-- Never used by its own AI (it has none); present so combat-info mods and the right-click attack menu work. -->
+    <tools Inherit="False">
+      <li>
+        <label>crushing bulk</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>40</power>
+        <cooldownTime>4</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <thinkTreeMain>OS_LeviathanInert</thinkTreeMain>
+      <thinkTreeConstant>OS_LeviathanNoReflexes</thinkTreeConstant>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <herdAnimal>false</herdAnimal>
+      <predator>false</predator>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <trainability>None</trainability>
+      <lifeExpectancy>5000</lifeExpectancy>
+      <hediffGiverSets Inherit="False" />
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_Leviathan</defName>
+    <label>Devil Whale</label>
+    <thingClass>OpenSeas.LeviathanPawn</thingClass>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>55</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <!-- The scarred one: it came back, and it is far harder to kill. -->
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_LeviathanScarred</defName>
+    <label>Scarred Devil Whale</label>
+    <thingClass>OpenSeas.LeviathanPawn</thingClass>
+    <statBases>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>95</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_LeviathanBody</defName>
+    <label>Devil Whale</label>
+    <thingClass>OpenSeas.LeviathanSegment</thingClass>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>1000</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef Name="OS_LeviathanKindBase" Abstract="True">
+    <label>Devil Whale</label>
+    <combatPower>3000</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_Leviathan</defName>
+    <race>OS_Leviathan</race>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_LeviathanScarred</defName>
+    <label>Scarred Devil Whale</label>
+    <race>OS_LeviathanScarred</race>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_LeviathanBody</defName>
+    <race>OS_LeviathanBody</race>
+  </PawnKindDef>
+
+  <!-- Its fury: an aggro state of its own (so it is hostile and colonists engage it), with nothing of an
+       animal manhunter about it. Open Seas starts and ends it. -->
+  <MentalStateDef>
+    <defName>OS_LeviathanWrath</defName>
+    <label>enraged</label>
+    <stateClass>OpenSeas.MentalState_LeviathanWrath</stateClass>
+    <category>Aggro</category>
+    <minTicksBeforeRecovery>9999999</minTicksBeforeRecovery>
+    <recoveryMtbDays>9999</recoveryMtbDays>
+    <baseInspectLine>Enraged</baseInspectLine>
+  </MentalStateDef>
+
+  <!-- Sounds (generated by Source/AudioGen). Played on camera so the whole map hears it. -->
+  <SoundDef>
+    <defName>OS_Leviathan_Wail</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Wail1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Wail2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Wail3</clipPath></li>
+        </grains>
+        <volumeRange><min>70</min><max>80</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Leviathan_Roar</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Roar1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Roar2</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.0</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Leviathan_Groan</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Groan1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Groan2</clipPath></li>
+        </grains>
+        <volumeRange><min>65</min><max>75</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.1</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Leviathan_Splash</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Splash</clipPath></li>
+        </grains>
+        <volumeRange><min>85</min><max>95</max></volumeRange>
+        <pitchRange><min>0.8</min><max>1.05</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Leviathan_Slam</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Slam</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.0</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

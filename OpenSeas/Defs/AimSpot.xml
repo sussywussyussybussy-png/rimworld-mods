@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An invisible stand-in for a spot of ground or sea aimed at from a ship's deck (see Source/DeckAim.cs): a target on
+     the map that is really there, so every ability system sees "a target on another map" instead of a spot off the
+     caster's own deck. Never drawn, never selectable, never saved for long (removed after the cast). -->
+<Defs>
+  <ThingDef>
+    <defName>OS_AimSpot</defName>
+    <label>aimed spot</label>
+    <thingClass>Thing</thingClass>
+    <category>Ethereal</category>
+    <drawerType>None</drawerType>
+    <tickerType>Never</tickerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <rotatable>false</rotatable>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <seeThroughFog>true</seeThroughFog>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

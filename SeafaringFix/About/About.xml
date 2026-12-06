@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Seafaring Fix (local)</name>
+  <author>local mod</author>
+  <packageId>local.seafaringfix</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>OELS.VehicleMapFramework</li>
+    <li>OELS.MapVehicles.OceanExpansion</li>
+  </loadAfter>
+  <description>A pawn on a boat is on the ocean, and swimmers keep their gear.
+
+Rafts and ships with a walkable deck (Vehicle Map Framework) are their own little map, so every "is there water here?" thought saw a tiny map with no water. Now, aboard a sea vehicle (on its deck or in its seats), it always counts as the open ocean for:
+- Fishing: sacred (no "not enough fish");
+- the raft mod's seafarer thoughts ("pleasant sea breeze" / "at home on the ocean");
+- Alpha Memes "Water: desired";
+- Vanilla Vehicles Expanded "Sailing: required".
+
+Swimming (RimWorld 1.6's own): swimmers kept only their head above water but also lost their helmets and worn gear, with the weapon floating above them. Now helmets and gear stay on and the weapon is drawn down with them. Divers in full-body suits that hide the head (dive suit, rebreather suit) are drawn whole instead of disappearing.
+
+Boarding: everyone can swim between boats and the sea, no Float needed. The raft mod's deep water counts as safe for moving (orders, pathing, getting on and off boats, for colonists and raiders alike) and stays dangerous for idle behaviour, so nobody wanders into the sea on their own. Also stops the crash that killed orders to move a drafted pawn on, off or around a boat (the game's "is this cell forbidden?" check read the wrong map's grid); that check now answers "allowed" instead of crashing. And moving around on a deck works with Achtung! (it converted the chosen deck tile a second time, so the pawn was sent to where it already stood). Pawns get on and off wherever the whole trip is shortest, instead of always using a ladder or gangplank or a fixed edge. Leaving a deck now really uses that spot: Vehicle Map Framework dropped the chosen hop-off point when rebuilding the route, so pawns walked to a fallback spot and swam back around the ship.
+
+Pirate ships: every ship has a "Turn pirate" button. Everyone aboard and the ship itself turn hostile and attack with it, like the raft mod's own pirate ships; if some aboard are already hostile, everyone joins them. Asks first. Converted ships get the "ship layout" the raft mod's ship AI needs (it crashed without one, so the ship never moved).
+
+A ship's deck belongs to whoever owns the ship: when a ship changes hands (turned pirate, claimed or captured back), its turrets, mortars, doors, walls, hull and everything else built on it change hands too, so pirate turrets fight for the pirates and pirates no longer wreck their own ship. Ships turned before this are put right when the save loads.
+
+Weapons on a deck: mortars and every other gun with "Set forced target" (vanilla or modded) measure their minimum and maximum range from where the ship really is, and their range rings are drawn on the sea around the ship instead of being cut off at the edge of the deck.
+
+Fighting on the same deck: when the shooter and the target are on the same ship, "can I shoot there?" uses the game's own rules on the deck itself (walls, the mast, leaning around corners), handed back in Vehicle Map Framework's sea-map terms so bullets still fly as before. If a shot on the same deck is still refused, the log names what refused it. "Out of range" messages (right-click "Fire at", abilities) now measure across decks correctly, so they give the real reason.
+
+Inhabiting a pawn (Perspective Shift) at sea: firing reads the clicked tile on the right map, the pawn faces the right way on a turned ship, and a Vehicle Map Framework bug that deleted ships from the game's list of things under the mouse is fixed.
+
+Normal water at sea: the raft mod no longer paints its own copies of deep water over the sea. Its copies existed only because the game's deep water is impassable; now the game's own deep water is swimmable (path cost 75) on the same maps the raft mod used them on (ocean and lake tiles and its islands), idle pawns still keep out of it, and everything else stays as it is. Raft-mod water already in a save turns into normal deep water when the save loads, and crew of a ship sinking at sea swim instead of rolling to drown.
+
+Underwater at sea: pawns in deep water at sea are underwater for Ocean Overhaul's drowning (dive suits and rebreathers protect as on the seabed); the raft mod's Float keeps a pawn at the surface, so it never drowns. Waves sees the real ocean: its waves, and its swimming in deep water and in open shallows far from land. Melee works across the hull: a pawn on deck can hit one in the water or on a ship alongside without climbing off.
+
+Solid hulls: the water under a raft or ship is impassable for swimmers and walkers (not fliers), so pawns go around it or get on board instead of swimming through it. It follows the ship as it sails.
+
+Instant boarding: getting on and off a deck happens at once, with no slow slide across the boarding spot and no facing locked sideways.
+
+Works with any of those mods missing.</description>
+</ModMetaData>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Favor of the ocean: x2.5 move speed in water. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+      <value>
+        <li Class="OpenSeas.StatPart_OceanFavor" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="OpenSeas.StatPart_OceanFavor" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

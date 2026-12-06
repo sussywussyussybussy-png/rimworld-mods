@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A seabed of Ocean Overhaul's shelf under a sea map, made by the first dive there (Source/Diving.cs). It is a pocket
+     map of the sea above, laid out by Ocean Overhaul's own seabed steps - only those that read the map and its biome;
+     the ones that read the world tile (vent fields, seeded reefs, sites, the start) are left out. Loaded only with
+     Ocean Overhaul. -->
+<Defs>
+  <MapGeneratorDef>
+    <defName>OS_DiveShelf</defName>
+    <label>seabed</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <customMapComponents>
+      <li>Mermaid.AC_SeabedMapComponent</li>
+    </customMapComponents>
+    <pocketMapProperties>
+      <biome>AC_Shelf</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>AC_SeabedElevation</li>
+      <li>AC_SeabedRocks</li>
+      <li>AC_SeabedTerrain</li>
+      <li>Plants</li>
+      <li>AC_SeabedFlora</li>
+      <li>AC_SeabedRockChunks</li>
+      <li>Animals</li>
+    </genSteps>
+  </MapGeneratorDef>
+</Defs>

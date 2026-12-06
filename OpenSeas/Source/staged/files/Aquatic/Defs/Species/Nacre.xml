@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the Nacre : the anomaly's defs (race, kind, codex entry, arrival incident, its hediffs, job, the pearl figure and its sounds).
+     Its mind is Source/Tides/Species/Nacre.cs; its sounds are made by Source/AudioGen/Tides/Nacre.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Nacre</defName>
+    <label>the Nacre</label>
+    <description>A great shell holding half of a diver turned to pearl. The other half has stopped trying to get out.\n\nIt does not move. It opens and closes on its own clock, and while it is open the air above it shimmers. Those who spend time near it feel calm and still, and slowly stiffen: nacre forms at the corners of the mouth, then in the joints, until there is only pearl. People whose minds are worn thin, or who are already half pearl, walk down to sit beside it.\n\nPut stone grit on the offering platform. While it has grit, the shell stays shut and leaves its visitors alone.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Nacre</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>70</MinimumContainmentStrength>
+      <MoveSpeed>0</MoveSpeed>
+      <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.40</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0.5</PsychicSensitivity>
+    </statBases>
+    <killedLeavings><Silver>90</Silver></killedLeavings>
+    <race>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>8</baseHealthScale>
+      <doesntMove>true</doesntMove>
+      <bloodDef>Filth_Water</bloodDef>
+      <soundCallIntervalRange>3000~7000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Nacre_Song</soundCall>
+          <soundWounded>OS_Tide_Nacre_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Nacre_Death</soundDeath>
+          <soundAttack>OS_Tide_Nacre_Close</soundAttack>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li><label>shell lip</label><capacities><li>Blunt</li></capacities><power>16</power><cooldownTime>3.2</cooldownTime><armorPenetration>0.15</armorPenetration></li>
+      <li><label>pearled hand</label><capacities><li>Blunt</li></capacities><power>10</power><cooldownTime>2.4</cooldownTime></li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Nacre</species>
+        <behaviour>OpenSeas.Tides.Species.Nacre</behaviour>
+        <bigBody><tex>OpenSeas/Tides/Big/Nacre_Shut</tex><texOpen>OpenSeas/Tides/Big/Nacre_Open</texOpen><width>5</width><height>5</height><hullWidth>4</hullWidth><hullHeight>4</hullHeight></bigBody>
+        <station>OS_Tide_Feeder</station>
+        <call>OS_Tide_Nacre_Song</call>
+        <rule>Put stone grit on the offering platform (2 stone chunks or 25 blocks). While it has grit, the shell leaves its visitors alone.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>2</threshold><label>the Nacre: first deposits</label><text>{PAWN_nameDef} has charted where the nacre forms first: the corners of the lips and the creases of the knuckles, wherever skin folds and holds still. The researchers who sat closest stiffened fastest.</text></li>
+          <li><threshold>4</threshold><label>the Nacre: two rhythms</label><text>The shell keeps two rhythms. Open, the shimmer above it is three times as dense, and so is the deposit in anyone within twelve paces. Closed, it is only patient.</text></li>
+          <li><threshold>6</threshold><label>the Nacre: grit</label><text>Given stone grit on the offering platform, the shell draws it in, closes, and stays closed for a full day. While it has grit it leaves its visitors alone, and the ones sitting beside it stand up and walk away.</text></li>
+          <li><threshold>9</threshold><label>the Nacre: the figures</label><text>The pearl figures are not statues. There is someone inside each of them. An occupied shell can be very profitable, for a little while.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Nacre</defName>
+    <label>the Nacre</label>
+    <race>OS_Tide_Nacre</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>160</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Nacre</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Nacre</defName>
+    <label>the Nacre</label>
+    <useDescriptionFrom>OS_Tide_Nacre</useDescriptionFrom>
+    <category>Advanced</category>
+    <orderInCategory>712</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Nacre</uiIconPath>
+    <linkedThings><li>OS_Tide_Nacre</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Nacre_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Nacre_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Nacre_Arrival</defName>
+    <label>the Nacre</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.1</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <minThreatPoints>250</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ what it does to flesh -->
+  <HediffDef>
+    <defName>OS_Tide_Nacre_Pearl</defName>
+    <label>nacre</label>
+    <description>Layers of pearl are forming in the skin and the joints, smooth and lustrous and hard. It does not hurt. It flakes away slowly once the shell is far behind; near the shell it grows, three times as fast while the shell is open. When it is complete, there is nobody left inside to move.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.90, 0.88, 0.98)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.01</initialSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>lustre</label>
+        <capMods><li><capacity>Manipulation</capacity><offset>-0.03</offset></li></capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.01</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>stiffening</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.15</offset></li>
+        </capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.03</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <label>pearled joints</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.35</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.35</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.2</offset></li>
+        </capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.05</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>mostly pearl</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.6</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.6</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.5</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+        </capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.06</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_Tide_Nacre_Clamped</defName>
+    <label>clamped shut</label>
+    <description>Struck, the shell has snapped shut and will not open again for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>OS_Tide_Nacre_Sit</defName>
+    <driverClass>OpenSeas.Tides.Species.NacreSitDriver</driverClass>
+    <reportString>sitting very still by TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- What is left of someone who sat too long. The body is sealed inside; break the pearl and it falls out. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Tide_Nacre_Figure</defName>
+    <label>pearl figure</label>
+    <description>A seated figure of pearl, smooth and lustrous, the face turned toward the water. It is very beautiful, and it would sell for a great deal. Something is sealed inside it.</description>
+    <thingClass>OpenSeas.Tides.Species.NacreFigure</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Art/SculptureLarge</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+      <color>(0.94,0.92,0.98)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>true</useHitPoints>
+    <tickerType>Never</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsArt</li></thingCategories>
+    <tradeTags><li>Art</li></tradeTags>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>30</Mass>
+      <Beauty>45</Beauty>
+      <MarketValue>950</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/Nacre) -->
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Song</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Nacre/Song</clipFolderPath></li></grains>
+        <volumeRange><min>12</min><max>18</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>6</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Open</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Nacre/Open</clipFolderPath></li></grains>
+        <volumeRange><min>22</min><max>28</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+        <distRange><min>6</min><max>55</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Close</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Nacre/Close</clipFolderPath></li></grains>
+        <volumeRange><min>24</min><max>30</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+        <distRange><min>6</min><max>55</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Crackle</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Nacre/Crackle</clipFolderPath></li></grains>
+        <volumeRange><min>16</min><max>22</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>4</min><max>40</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Pearled</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Nacre/Pearled/Pearled</clipPath></li></grains>
+        <volumeRange><min>45</min><max>50</max></volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Nacre/Wounded</clipFolderPath></li></grains>
+        <volumeRange><min>20</min><max>26</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+        <distRange><min>5</min><max>50</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Nacre/Death/Death</clipPath></li></grains>
+        <volumeRange><min>30</min><max>34</max></volumeRange>
+        <distRange><min>8</min><max>70</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Nacre_OpenLoop</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>1.5</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Nacre/OpenLoop/OpenLoop</clipPath></li></grains>
+        <volumeRange><min>12</min><max>12</max></volumeRange>
+        <distRange><min>4</min><max>28</max></distRange>
+        <sustainAttack>1.5</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Sea weather. Only happens on maps at sea (Open Seas decides where; latitude bands below), scaled by the
+       "Sea weather and events" setting. swellFactor multiplies the ocean swells. -->
+
+  <WeatherDef Name="OS_SeaWeatherOvercast" Abstract="True">
+    <skyColorsDay>
+      <sky>(0.78,0.8,0.82)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.68,0.7,0.72)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsDay>
+    <skyColorsDusk>
+      <sky>(0.95,0.95,1)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.6,0.6,0.62)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsDusk>
+    <skyColorsNightEdge>
+      <sky>(0.33,0.38,0.44)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.5,0.5,0.52)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsNightEdge>
+    <skyColorsNightMid>
+      <sky>(0.33,0.38,0.44)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.5,0.5,0.52)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsNightMid>
+  </WeatherDef>
+
+  <WeatherDef ParentName="OS_SeaWeatherOvercast">
+    <defName>OS_SeaSquall</defName>
+    <label>sea squall</label>
+    <description>A sudden burst of wind and rain sweeping over the water. The swell rises while it lasts.</description>
+    <isBad>true</isBad>
+    <temperatureRange>0~999</temperatureRange>
+    <windSpeedFactor>1.8</windSpeedFactor>
+    <windSpeedOffset>1.2</windSpeedOffset>
+    <favorability>Bad</favorability>
+    <perceivePriority>2</perceivePriority>
+    <weatherThought>SoakingWet</weatherThought>
+    <accuracyMultiplier>0.8</accuracyMultiplier>
+    <rainRate>1</rainRate>
+    <moveSpeedMultiplier>0.85</moveSpeedMultiplier>
+    <durationRange>5000~14000</durationRange>
+    <ambientSounds>
+      <li>Ambient_Wind_Storm</li>
+      <li>Ambient_Rain</li>
+    </ambientSounds>
+    <eventMakers>
+      <li>
+        <averageInterval>2400</averageInterval>
+        <eventClass>WeatherEvent_LightningFlash</eventClass>
+      </li>
+    </eventMakers>
+    <overlayClasses>
+      <li>WeatherOverlay_Rain</li>
+    </overlayClasses>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>1.8</swellFactor>
+        <commonality>1.2</commonality>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+
+  <WeatherDef ParentName="OS_SeaWeatherOvercast">
+    <defName>OS_TropicalStorm</defName>
+    <label>tropical storm</label>
+    <description>A warm-water storm: driving rain, gale-force wind and a heavy, rolling sea. Small boats get tossed around.</description>
+    <isBad>true</isBad>
+    <temperatureRange>14~999</temperatureRange>
+    <windSpeedFactor>2.2</windSpeedFactor>
+    <windSpeedOffset>2</windSpeedOffset>
+    <favorability>Bad</favorability>
+    <perceivePriority>2</perceivePriority>
+    <weatherThought>SoakingWet</weatherThought>
+    <accuracyMultiplier>0.7</accuracyMultiplier>
+    <rainRate>1</rainRate>
+    <moveSpeedMultiplier>0.75</moveSpeedMultiplier>
+    <durationRange>15000~35000</durationRange>
+    <ambientSounds>
+      <li>Ambient_Wind_Storm</li>
+      <li>Ambient_TorrentialRain</li>
+    </ambientSounds>
+    <eventMakers>
+      <li>
+        <averageInterval>1400</averageInterval>
+        <eventClass>WeatherEvent_LightningFlash</eventClass>
+      </li>
+      <li>
+        <averageInterval>2600</averageInterval>
+        <eventClass>WeatherEvent_LightningStrike</eventClass>
+      </li>
+    </eventMakers>
+    <overlayClasses>
+      <li>WeatherOverlay_TorrentialRain</li>
+    </overlayClasses>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>2.6</swellFactor>
+        <commonality>0.45</commonality>
+        <maxLatitude>40</maxLatitude>
+        <waterspouts>0.5</waterspouts>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+
+  <WeatherDef ParentName="OS_SeaWeatherOvercast">
+    <defName>OS_Hurricane</defName>
+    <label>hurricane</label>
+    <description>A howling hurricane. Towering seas, screaming wind and rain that comes sideways. Everything on the water is thrown about; stay aboard and hold on.</description>
+    <isBad>true</isBad>
+    <temperatureRange>18~999</temperatureRange>
+    <windSpeedFactor>3</windSpeedFactor>
+    <windSpeedOffset>3</windSpeedOffset>
+    <favorability>VeryBad</favorability>
+    <perceivePriority>3</perceivePriority>
+    <weatherThought>SoakingWet</weatherThought>
+    <accuracyMultiplier>0.55</accuracyMultiplier>
+    <rainRate>1</rainRate>
+    <moveSpeedMultiplier>0.65</moveSpeedMultiplier>
+    <durationRange>18000~40000</durationRange>
+    <letterDef>ThreatSmall</letterDef>
+    <letterLabel>Hurricane</letterLabel>
+    <letterText>A hurricane is sweeping over the sea. Expect huge swells that push boats, rafts and swimmers around, gale-force wind and lightning. It will pass.</letterText>
+    <ambientSounds>
+      <li>Ambient_Wind_Storm</li>
+      <li>Ambient_TorrentialRain</li>
+    </ambientSounds>
+    <eventMakers>
+      <li>
+        <averageInterval>900</averageInterval>
+        <eventClass>WeatherEvent_LightningFlash</eventClass>
+      </li>
+      <li>
+        <averageInterval>1800</averageInterval>
+        <eventClass>WeatherEvent_LightningStrike</eventClass>
+      </li>
+    </eventMakers>
+    <overlayClasses>
+      <li>WeatherOverlay_TorrentialRain</li>
+    </overlayClasses>
+    <skyColorsDay>
+      <sky>(0.62,0.66,0.7)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.55,0.58,0.62)</overlay>
+      <saturation>0.75</saturation>
+    </skyColorsDay>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>4</swellFactor>
+        <commonality>0.12</commonality>
+        <maxLatitude>35</maxLatitude>
+        <waterspouts>1</waterspouts>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+
+  <WeatherDef ParentName="OS_SeaWeatherOvercast">
+    <defName>OS_PolarGale</defName>
+    <label>polar gale</label>
+    <description>Bitter wind off the ice and driving snow over a grey, heaving sea.</description>
+    <isBad>true</isBad>
+    <temperatureRange>-999~6</temperatureRange>
+    <windSpeedFactor>2.2</windSpeedFactor>
+    <windSpeedOffset>1.8</windSpeedOffset>
+    <favorability>Bad</favorability>
+    <perceivePriority>2</perceivePriority>
+    <accuracyMultiplier>0.7</accuracyMultiplier>
+    <snowRate>1.2</snowRate>
+    <moveSpeedMultiplier>0.75</moveSpeedMultiplier>
+    <durationRange>12000~30000</durationRange>
+    <ambientSounds>
+      <li>Ambient_Wind_Storm</li>
+    </ambientSounds>
+    <overlayClasses>
+      <li>WeatherOverlay_SnowHard</li>
+    </overlayClasses>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>2.4</swellFactor>
+        <commonality>0.5</commonality>
+        <minLatitude>45</minLatitude>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+
+  <WeatherDef ParentName="OS_SeaWeatherOvercast">
+    <defName>OS_SeaFog</defName>
+    <label>sea fog</label>
+    <description>A thick, wet fog rolling in off the water. The sea goes quiet and grey.</description>
+    <temperatureRange>-10~999</temperatureRange>
+    <windSpeedFactor>0.4</windSpeedFactor>
+    <favorability>Neutral</favorability>
+    <perceivePriority>1</perceivePriority>
+    <accuracyMultiplier>0.5</accuracyMultiplier>
+    <moveSpeedMultiplier>0.95</moveSpeedMultiplier>
+    <durationRange>8000~24000</durationRange>
+    <ambientSounds>
+      <li>Ambient_Wind_Fog</li>
+    </ambientSounds>
+    <overlayClasses>
+      <li>WeatherOverlay_Fog</li>
+    </overlayClasses>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>0.6</swellFactor>
+        <commonality>0.8</commonality>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+
+  <WeatherDef>
+    <defName>OS_GlassySea</defName>
+    <label>glassy calm</label>
+    <description>Not a breath of wind. The sea lies flat as glass, mirroring the sky.</description>
+    <temperatureRange>-999~999</temperatureRange>
+    <windSpeedFactor>0.1</windSpeedFactor>
+    <favorability>Good</favorability>
+    <perceivePriority>0</perceivePriority>
+    <durationRange>8000~30000</durationRange>
+    <ambientSounds>
+      <li>Ambient_Wind_Clear</li>
+    </ambientSounds>
+    <skyColorsDay>
+      <sky>(1,1,1)</sky>
+      <shadow>(0.718,0.745,0.757)</shadow>
+      <overlay>(1,1,1)</overlay>
+      <saturation>1.3</saturation>
+    </skyColorsDay>
+    <skyColorsDusk>
+      <sky>(0.858,0.650,0.423)</sky>
+      <shadow>(0.955,0.886,0.914)</shadow>
+      <overlay>(0.8,0.8,0.8)</overlay>
+      <saturation>1.3</saturation>
+    </skyColorsDusk>
+    <skyColorsNightEdge>
+      <sky>(0.482,0.603,0.682)</sky>
+      <shadow>(0.92,0.92,0.92)</shadow>
+      <overlay>(0.6,0.6,0.6)</overlay>
+      <saturation>1.3</saturation>
+    </skyColorsNightEdge>
+    <skyColorsNightMid>
+      <sky>(0.482,0.603,0.682)</sky>
+      <shadow>(0.85,0.85,0.85)</shadow>
+      <overlay>(0.6,0.6,0.6)</overlay>
+      <saturation>1.3</saturation>
+    </skyColorsNightMid>
+    <modExtensions>
+      <li Class="OpenSeas.SeaWeatherExtension">
+        <swellFactor>0.2</swellFactor>
+        <commonality>0.7</commonality>
+      </li>
+    </modExtensions>
+  </WeatherDef>
+</Defs>

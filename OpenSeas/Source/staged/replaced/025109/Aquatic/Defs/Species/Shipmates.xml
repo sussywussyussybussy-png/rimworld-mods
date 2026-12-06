@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipmates: the anomaly's defs (race, kind, codex entry, arrival incident, thoughts, job, sounds).
+     Its mind is Source/Tides/Species/Shipmates.cs; its sounds are made by Source/AudioGen/Tides/Shipmates.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Shipmates</defName>
+    <label>Shipmates</label>
+    <description>An old oilskin coat with nobody inside it: wet rope and pale roots where a body should be, water running out of the sleeves. It hums a loading song with no throat to hum it.\n\nIt comes ashore after dark and goes straight to where the cargo is stored, as if it had stowed it there itself. Every night it remembers a little more of the crew.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Shipmates</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>35</MinimumContainmentStrength>
+      <MoveSpeed>4.2</MoveSpeed>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <race>
+      <body>Human</body>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.0</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>2500~5000</soundCallIntervalRange>
+      <soundMoving>OS_Tide_Shipmates_Creak</soundMoving>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Shipmates_Call</soundCall>
+          <soundWounded>OS_Tide_Shipmates_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Shipmates_Death</soundDeath>
+          <soundAttack>OS_Tide_Shipmates_Lash</soundAttack>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>rope lash</label>
+        <labelNoLocation>rope</labelNoLocation>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>1.9</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <extraMeleeDamages>
+          <li><def>Stun</def><amount>10</amount><chance>0.55</chance></li>
+        </extraMeleeDamages>
+      </li>
+      <li>
+        <label>root fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities><li>Blunt</li></capacities>
+        <power>7</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Shipmates</species>
+        <behaviour>OpenSeas.Tides.Species.Shipmates</behaviour>
+        <station>OS_Tide_ColdCradle</station>
+        <call>OS_Tide_Shipmates_Call</call>
+        <ambient>OS_Tide_Shipmates_Drips</ambient>
+        <rule>It comes for the stores at night and runs from drafted colonists. A powered cold cradle settles the whole crew for two days.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>1</threshold><label>Shipmates: first note</label><text>It only comes ashore between seven in the evening and six in the morning. It goes straight for the stockpiles - no door stops it - takes one stack, the most valuable it can carry, and walks it out into the sea until the water is over its collar.</text></li>
+          <li><threshold>3</threshold><label>Shipmates: the watch</label><text>It will not stay near anyone standing a watch. A drafted colonist within a few strides sends it running for the water, cargo and all. Corner it and it drops what it holds and lashes out with its rope arm; the blow stuns.</text></li>
+          <li><threshold>5</threshold><label>Shipmates: the cradle</label><text>Cold makes the roots slow. {PAWN_nameDef} kept one under a powered tide cradle for two days and the whole crew stayed out on the water, all of them, even the ones nobody had chilled.</text></li>
+          <li><threshold>8</threshold><label>Shipmates: the crew list</label><text>The roots inside the coat are tied in sailors' knots. {PAWN_nameDef} counted the knots: one for every night it has been ashore. It remembers another shipmate every few nights. There are three coats on the old manifest.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Shipmates</defName>
+    <label>Shipmates</label>
+    <race>OS_Tide_Shipmates</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <combatPower>55</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Shipmates</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Shipmates</defName>
+    <label>Shipmates</label>
+    <useDescriptionFrom>OS_Tide_Shipmates</useDescriptionFrom>
+    <category>Basic</category>
+    <orderInCategory>704</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Shipmates</uiIconPath>
+    <linkedThings><li>OS_Tide_Shipmates</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Shipmates_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Shipmates_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Shipmates_Arrival</defName>
+    <label>Shipmates</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>25</minRefireDays>
+    <baseChance>0.2</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>8</earliestDay>
+    <minThreatPoints>0</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_Shipmates_Missing</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>things missing from the stores</label><description>Things went missing from the stores in the night. There were wet footprints on the floor, going one way only: down to the water.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Shipmates_SawCarrying</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>saw an empty coat carrying our things</label><description>I saw it walk past with our things in its arms. There was nobody in the coat. It was humming.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ================================================================ a Goto that keeps what it carries -->
+  <JobDef>
+    <defName>OS_Tide_Shipmates_Haul</defName>
+    <driverClass>JobDriver_Goto</driverClass>
+    <reportString>carrying something down to the water.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <carryThingAfterJob>true</carryThingAfterJob>
+    <dropThingBeforeJob>false</dropThingBeforeJob>
+  </JobDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/Shipmates) -->
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/Call</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>22</max></volumeRange>
+      <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Creak</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.3</sustainFadeoutTime>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/Creak</clipFolderPath></li></grains>
+      <volumeRange><min>7</min><max>11</max></volumeRange>
+      <pitchRange><min>0.9</min><max>1.08</max></pitchRange>
+      <distRange><min>4</min><max>28</max></distRange>
+      <sustainLoop>false</sustainLoop>
+      <sustainIntervalRange><min>0.15</min><max>0.5</max></sustainIntervalRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Drips</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.6</sustainFadeoutTime>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Shipmates/Drips/DripsLoop</clipPath></li></grains>
+      <volumeRange><min>9</min><max>9</max></volumeRange>
+      <pitchRange><min>1</min><max>1</max></pitchRange>
+      <distRange><min>3</min><max>20</max></distRange>
+      <sustainAttack>0.4</sustainAttack>
+      <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+      <randomStartPoint>true</randomStartPoint>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_TakenBelow</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/TakenBelow</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>28</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+      <distRange><min>8</min><max>65</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Lash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/Lash</clipFolderPath></li></grains>
+      <volumeRange><min>20</min><max>26</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>45</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>18</min><max>24</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>50</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Shipmates_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Shipmates/Death</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>30</max></volumeRange>
+      <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      <distRange><min>8</min><max>65</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Perspective Shift Fixes (local)</name>
+  <author>local mod</author>
+  <packageId>local.perspectiveshiftfixes</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>ferny.PerspectiveShift</li>
+    <li>MemeGoddess.RunAndGun</li>
+  </loadAfter>
+  <description>Fixes the lockup when you inhabit a pawn that isn't part of the colony (a wild animal, say) with Perspective Shift and draft it: the whole UI vanished, Esc did nothing and only WASD worked.
+
+The cause: Run and Gun's button code for drafted pawns crashes on a pawn with no faction (normally such a pawn can never be drafted), and Perspective Shift, which draws the inhabited pawn's buttons itself, let that one crash abort the game's entire UI every frame.
+
+This mod fixes Run and Gun's check, and makes Perspective Shift's button bar and UI catch errors from any mod: a broken button costs only that button, your selection and the UI stay intact, and if the buttons ever fail a "Stop inhabiting" button is always there. Each caught error is logged once.
+
+Works with either mod missing; nothing is changed on disk in either mod.</description>
+</ModMetaData>

@@ -1,0 +1,1760 @@
+// The Devil Whale. A vast thing from the deep, 20 tiles long, that very rarely passes by a sea map during storms.
+//
+// Passing: it crosses the map with only its head breaking the surface and the rest of its body a black shape
+// beneath, wailing as it goes, and leaves. It does not care about you - unless you hurt it, or something gets in
+// its path. Then it RISES: half its body heaves out of the water with a roar that shakes the screen, and it turns
+// on what provoked it.
+//
+// Fighting: it never bites like an animal. It circles its target - a boat, a swimmer, a group - and attacks in
+// turns:
+//  - Lunge: it stops swerving, turns, opens its maw, and charges straight through, wrecking everything in the way,
+//    then wheels back into its circle on the far side.
+//  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
+//  - Wail: a cry so loud everything nearby freezes in terror.
+//  - Undertow: it churns the water into a whirlpool beneath its prey.
+// After a while, or when badly hurt, it sinks and swims away. It cannot be killed outright - grievous wounds drive
+// it off. Its body is a string of hitbox segments, so every shot at any part of it lands.
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using LudeonTK;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.Sound;
+
+namespace OpenSeas
+{
+    public class LeviathanPawn : Pawn
+    {
+        public override void PostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            base.PostApplyDamage(dinfo, totalDamageDealt);
+            LeviathanSea s = LeviathanSea.For(MapHeld);
+            if (s != null) s.Hurt(dinfo);
+        }
+
+        public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
+        {
+            LeviathanSea s = LeviathanSea.For(MapHeld);
+            if (s != null && s.active && Spawned) { if (s.scarredRun) s.Slain(); else s.Wounded(); return; }   // first time: flees; scarred: dies
+            base.Kill(dinfo, exactCulprit);
+        }
+
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            LeviathanSea s = LeviathanSea.For(MapHeld);
+            if (s != null) s.ClearFootprint();
+            base.DeSpawn(mode);
+        }
+    }
+
+    public class LeviathanSegment : Pawn
+    {
+        public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+        {
+            absorbed = true;
+            LeviathanSea s = LeviathanSea.For(MapHeld);
+            if (s == null) return;
+            Pawn head = s.headPawn;
+            if (head != null && head.Spawned && !head.Dead)
+                head.TakeDamage(new DamageInfo(dinfo.Def, dinfo.Amount, dinfo.ArmorPenetrationInt, dinfo.Angle, dinfo.Instigator, null, dinfo.Weapon));
+            else s.Hurt(dinfo);
+        }
+
+        public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null) { }
+
+        public override string GetInspectString()
+        {
+            LeviathanSea s = LeviathanSea.For(MapHeld);
+            if (s == null || s.headPawn == null) return "";
+            return "Part of the Devil Whale's body. Its health: " + Mathf.RoundToInt(s.headPawn.health.summaryHealth.SummaryHealthPercent * 100f) + "%";
+        }
+    }
+
+    public partial class LeviathanSea : MapComponent      // (what it does under the sea is in LeviathanDeep.cs)
+    {
+        public enum Mode { None, Passing, Rising, Circling, LungeWindup, Lunge, LungeRecover, Slam, Diving, StalkUnder, Erupt, Maelstrom, Dying, Frenzy, Scythe, Drag, Leap }
+
+        public const float BodyLength = 20f;
+
+        public bool active;
+        public Mode mode;
+        public int modeTick;
+        public Vector3 head;
+        public float heading;            // radians
+        public float speed;
+        public Vector3 goal;
+        public Thing target;
+        public Vector3 orbit;
+        public int orbitDir = 1;
+        public int nextAttack, fightEnd, nextCall, noTargetTicks;
+        public Vector3 lungeDir;
+        public float lungeTravel;
+        public float surface, jaw, tail;  // visual: 0 = head only .. 1 = half the body; maw open; flukes raised
+        public float surfaceTarget, jawTarget, tailTarget;
+        public bool announced, roseOnce;
+        public bool scarredRun;                  // it came back: scarred, and this time it fights to the death
+        public int fightStart = -1;              // when it rose to fight
+        public Vector3 breachAt;
+        public List<Geyser> geysers = new List<Geyser>();
+        public List<Shockwave> rings = new List<Shockwave>();
+        public float Rage { get { if (!scarredRun || headPawn == null || headPawn.health == null) return 0f; return Mathf.Clamp01(1f - headPawn.health.summaryHealth.SummaryHealthPercent); } }
+        float Might { get { return 1f + 1.6f * Rage; } }
+        public List<Vector3> trail = new List<Vector3>();
+        public Pawn headPawn;
+        public List<Pawn> segs = new List<Pawn>();
+        HashSet<int> lungeHit = new HashSet<int>();
+        bool partsChecked;
+
+        static readonly Dictionary<int, LeviathanSea> byMap = new Dictionary<int, LeviathanSea>();
+
+        public LeviathanSea(Map map) : base(map) { }
+
+        public static LeviathanSea For(Map map)
+        {
+            if (map == null) return null;
+            LeviathanSea s;
+            if (byMap.TryGetValue(map.uniqueID, out s) && s.map == map) return s;
+            s = map.GetComponent<LeviathanSea>();
+            if (s != null) byMap[map.uniqueID] = s;
+            return s;
+        }
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                System.Reflection.MethodInfo stays = AccessTools.Method(AccessTools.TypeByName("RimWorldWaves.WavesApi"), "AddStaysInWater");
+                if (stays != null) { Func<Pawn, bool> f = IsPart; stays.Invoke(null, new object[] { f }); }
+                h.Patch(AccessTools.Method(typeof(ReachabilityImmediate), "CanReachImmediate",
+                    new[] { typeof(IntVec3), typeof(LocalTargetInfo), typeof(Map), typeof(PathEndMode), typeof(Pawn) }), null,
+                    new HarmonyMethod(typeof(LeviathanSea), "Reach_Post"));
+                notes.Add("Devil Whale: lurking");
+            }
+            catch (Exception e) { Log.Error("[Open Seas] leviathan setup: " + e); notes.Add("Devil Whale: FAILED"); }
+        }
+
+        public static bool IsPart(Thing t) { return t is LeviathanPawn || t is LeviathanSegment || t is FeederPart || t is CrabPart; }   // the Feeder's body and the crab's too
+
+        public override void FinalizeInit() { byMap[map.uniqueID] = this; }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref active, "active");
+            Scribe_Values.Look(ref mode, "mode");
+            Scribe_Values.Look(ref modeTick, "modeTick");
+            Scribe_Values.Look(ref head, "head");
+            Scribe_Values.Look(ref heading, "heading");
+            Scribe_Values.Look(ref speed, "speed");
+            Scribe_Values.Look(ref goal, "goal");
+            Scribe_References.Look(ref target, "target");
+            Scribe_Values.Look(ref orbit, "orbit");
+            Scribe_Values.Look(ref orbitDir, "orbitDir", 1);
+            Scribe_Values.Look(ref nextAttack, "nextAttack");
+            Scribe_Values.Look(ref fightEnd, "fightEnd");
+            Scribe_Values.Look(ref nextCall, "nextCall");
+            Scribe_Values.Look(ref lungeDir, "lungeDir");
+            Scribe_Values.Look(ref lungeTravel, "lungeTravel");
+            Scribe_Values.Look(ref surfaceTarget, "surfaceTarget");
+            Scribe_Values.Look(ref announced, "announced");
+            Scribe_Values.Look(ref roseOnce, "roseOnce");
+            Scribe_Values.Look(ref scarredRun, "scarredRun");
+            Scribe_Values.Look(ref fightStart, "fightStart", -1);
+            Scribe_Values.Look(ref breachAt, "breachAt");
+            Scribe_Values.Look(ref leapStage, "leapStage");
+            Scribe_Values.Look(ref leapStart, "leapStart");
+            Scribe_Values.Look(ref leapLand, "leapLand");
+            Scribe_Values.Look(ref leapAngle, "leapAngle");
+            Scribe_Values.Look(ref leapTravel, "leapTravel");
+            Scribe_Collections.Look(ref trail, "trail", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (trail == null) trail = new List<Vector3>();
+                surface = surfaceTarget;
+                partsChecked = false;          // parts are rebuilt fresh after loading
+            }
+        }
+
+        // ------------------------------------------------------------------ arrival and leaving
+        public override void MapComponentTick()
+        {
+            int tick = Find.TickManager.TicksGame;
+            if (!partsChecked) { partsChecked = true; ClearStrayParts(); if (active) MakeParts(); }
+            if (!active)
+            {
+                OceanWorld ow = OceanWorld.Get;
+                if (tick % 250 == 97 && OpenSeasMod.Settings.leviathan > 0f && (ow == null || !ow.leviathanSlain) && Sea.IsSeaMap(map) && Stormy()
+                    && !DeepOut() && Rand.MTBEventOccurs(18f / OpenSeasMod.Settings.leviathan, 60000f, 250f))
+                    Arrive();
+                else if (tick % 250 == 97 && Under) DeepArrival(ow);
+                return;
+            }
+            try
+            {
+                Step(tick);
+                if (!active) return;
+                TickStrikes(tick);
+                PlaceParts();
+                Calls(tick);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leviathan: " + e, 81223010); }
+        }
+
+        bool Stormy()
+        {
+            if (SeaWeather.SwellFactor(map) >= 1.7f) return true;
+            foreach (GameCondition c in map.gameConditionManager.ActiveConditions)
+                if (c.def.defName == "DP_SeaStorm" || c.def.defName == "DP_StormSwell") return true;
+            return false;
+        }
+
+        // Comes in from just beyond an edge. `through`: a point its path crosses (the dev summon uses the view centre).
+        public void Arrive(IntVec3? through = null, bool forceScarred = false)
+        {
+            if (active) return;
+            if (through.HasValue) through = Bands.ToSurface(map, through.Value);      // the sea level of a stacked map
+            Vector2 c = through.HasValue ? new Vector2(through.Value.x + 0.5f, through.Value.z + 0.5f)
+                                         : Bands.SeaCenter(map) + new Vector2(Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Width, Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Height);
+            float a = Rand.Range(0f, Mathf.PI * 2f);
+            if (Under) a = DeepCourse(c, a);          // under the sea: the way across with the least rock on it
+            Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+            // Distance from c back along -d to the map edge, and forward along d to the far edge.
+            float back = EdgeDistance(c, -d), ahead = EdgeDistance(c, d);
+            Vector2 start = c - d * (back + 3f);
+            Vector2 end = c + d * (ahead + 40f);
+            head = new Vector3(start.x, 0f, start.y);
+            goal = new Vector3(end.x, 0f, end.y);
+            heading = a;
+            speed = 0.065f;
+            trail.Clear();
+            for (int i = 26; i >= 0; i--) trail.Add(head - new Vector3(d.x, 0f, d.y) * i);
+            mode = Mode.Passing; modeTick = 0;
+            surface = surfaceTarget = 0f; jaw = jawTarget = 0f; tail = tailTarget = 0f;
+            target = null; announced = false; roseOnce = false;
+            fightStart = -1;
+            OceanWorld w = OceanWorld.Get;
+            scarredRun = forceScarred || (w != null && w.leviathanScarred && !w.leviathanSlain);
+            geysers.Clear(); rings.Clear();
+            if (Under) DeepReset();
+            nextCall = Find.TickManager.TicksGame + 300;
+            active = true;
+            if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
+            MakeParts();
+            Log.Message("[Open Seas] the Devil Whale arrives on map " + map.uniqueID + ": head at (" + Mathf.RoundToInt(head.x) + ", " + Mathf.RoundToInt(head.z)
+                + "), crossing through (" + Mathf.RoundToInt(c.x) + ", " + Mathf.RoundToInt(c.y) + "), parts " + (headPawn == null ? "MISSING" : (1 + segs.Count).ToString()) + ".");
+            if (Under) DeepArrivalLetter();
+            else if (scarredRun)
+                Find.LetterStack.ReceiveLetter("The Scarred Devil Whale",
+                    "The Devil Whale has returned. Its hide is a map of old wounds - torn fins, a clouded eye, rusted iron still buried in its flesh. It remembers.\n\n" +
+                    "It has not noticed you yet.",
+                    LetterDefOf.ThreatBig, new LookTargets(HeadCell(), map));
+            else
+            Find.LetterStack.ReceiveLetter("The Devil Whale",
+                "Something vast is moving beneath the storm. The Devil Whale - a thing from the lightless deep, longer than any ship - is passing by.\n\n" +
+                "It has not noticed you yet.",
+                LetterDefOf.ThreatSmall, new LookTargets(HeadCell(), map));
+            Play("OS_Leviathan_Wail");
+        }
+
+        float EdgeDistance(Vector2 from, Vector2 dir)
+        {
+            float t = float.MaxValue;
+            CellRect r = Bands.SeaRect(map);
+            float x0 = r.minX, x1 = r.maxX + 1, z0 = r.minZ, z1 = r.maxZ + 1;
+            if (dir.x > 1e-4f) t = Mathf.Min(t, (x1 - from.x) / dir.x);
+            if (dir.x < -1e-4f) t = Mathf.Min(t, (x0 - from.x) / dir.x);
+            if (dir.y > 1e-4f) t = Mathf.Min(t, (z1 - from.y) / dir.y);
+            if (dir.y < -1e-4f) t = Mathf.Min(t, (z0 - from.y) / dir.y);
+            return t == float.MaxValue ? 0f : Mathf.Max(0f, t);
+        }
+
+        void End()
+        {
+            active = false;
+            mode = Mode.None;
+            RemoveParts();
+            target = null;
+        }
+
+        // ------------------------------------------------------------------ parts (head + hitbox segments)
+        // One creature: a single pawn at the middle of the body, registered in every cell the body covers, so it
+        // is one big hitbox - clicked, selected, targeted, shot (stray shots through the body hit it too) and
+        // punched from anywhere along its length.
+        void MakeParts()
+        {
+            RemoveParts();
+            StripIsekaiRanks();
+            if (Under) DeepProof();
+            PawnKindDef hk = DefDatabase<PawnKindDef>.GetNamedSilentFail(scarredRun ? "OS_LeviathanScarred" : "OS_Leviathan");
+            PawnKindDef bk = DefDatabase<PawnKindDef>.GetNamedSilentFail("OS_LeviathanBody");
+            if (hk == null || bk == null) return;
+            headPawn = PawnGenerator.GeneratePawn(hk, null);
+            for (int i = 0; i < SegAt.Length + SideAt.GetLength(0); i++) segs.Add(PawnGenerator.GeneratePawn(bk, null));
+        }
+
+        public HashSet<IntVec3> foot = new HashSet<IntVec3>();
+        readonly HashSet<IntVec3> registered = new HashSet<IntVec3>();
+        public CellRect bodyRect;
+        static System.Reflection.MethodInfo regIn, deregIn;
+
+        void ComputeFootprint()
+        {
+            foot.Clear();
+            int minX = int.MaxValue, minZ = int.MaxValue, maxX = int.MinValue, maxZ = int.MinValue;
+            for (float s = -0.9f; s <= BodyLength + 0.5f; s += 0.5f)
+            {
+                Vector3 p, t;
+                Spine(s, out p, out t);
+                Vector3 side = new Vector3(-t.z, 0f, t.x);
+                float hw = LeviathanDrawer.WidthAt(s) * 0.5f;
+                for (float k = -hw; k <= hw + 0.01f; k += 0.5f)
+                {
+                    Vector3 q = p + side * k;
+                    var c = new IntVec3(Mathf.FloorToInt(q.x), 0, Mathf.FloorToInt(q.z));
+                    if (!c.InBounds(map)) continue;
+                    if (foot.Add(c))
+                    {
+                        if (c.x < minX) minX = c.x; if (c.z < minZ) minZ = c.z;
+                        if (c.x > maxX) maxX = c.x; if (c.z > maxZ) maxZ = c.z;
+                    }
+                }
+            }
+            bodyRect = foot.Count == 0 ? new CellRect(0, 0, 0, 0) : CellRect.FromLimits(minX, minZ, maxX, maxZ);
+        }
+
+        void EnsureGridMethods()
+        {
+            if (regIn != null) return;
+            regIn = AccessTools.Method(typeof(ThingGrid), "RegisterInCell");
+            deregIn = AccessTools.Method(typeof(ThingGrid), "DeregisterInCell");
+        }
+
+        public void ClearFootprint()
+        {
+            if (registered.Count == 0) return;
+            EnsureGridMethods();
+            if (headPawn != null && deregIn != null)
+                foreach (IntVec3 c in registered)
+                    if (c.InBounds(map)) deregIn.Invoke(map.thingGrid, new object[] { headPawn, c });
+            registered.Clear();
+        }
+
+        void RegisterFootprint()
+        {
+            EnsureGridMethods();
+            if (headPawn == null || !headPawn.Spawned || regIn == null) return;
+            foreach (IntVec3 c in foot)
+            {
+                if (c == headPawn.Position) continue;
+                regIn.Invoke(map.thingGrid, new object[] { headPawn, c });
+                registered.Add(c);
+            }
+        }
+
+        void RemoveParts()
+        {
+            ClearFootprint();
+            if (headPawn != null) Discard(headPawn);
+            foreach (Pawn p in segs) Discard(p);
+            headPawn = null;
+            segs.Clear();
+        }
+
+        static void Discard(Pawn p)
+        {
+            if (p == null || p.Destroyed) return;
+            if (p.Spawned) p.DeSpawn(DestroyMode.Vanish);
+            if (!p.Destroyed) p.Destroy(DestroyMode.Vanish);
+        }
+
+        void ClearStrayParts()
+        {
+            var stray = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned) if (IsPart(p)) stray.Add(p);
+            foreach (Pawn p in stray) Discard(p);
+        }
+
+        // The head (the real creature) and a string of hitbox parts along the body, each its own target; damage to
+        // any part goes to the head.
+        static readonly float[] SegAt = { 3.6f, 6.2f, 8.8f, 11.4f, 14f, 16.6f, 19f };
+        static readonly float[,] SideAt = { { 6.5f, 2.6f }, { 6.5f, -2.6f }, { 9.5f, 2.7f }, { 9.5f, -2.7f } };
+
+        void PlaceParts()
+        {
+            if (headPawn == null || headPawn.Destroyed) return;
+            if (Find.TickManager.TicksGame % 3 == 0) ComputeFootprint();      // for melee reach along the body
+            Vector3 pos, tan;
+            Spine(1.2f, out pos, out tan);
+            Place(headPawn, pos);
+            int i = 0;
+            for (; i < SegAt.Length && i < segs.Count; i++) { Spine(SegAt[i], out pos, out tan); Place(segs[i], pos); }
+            for (int k = 0; k < SideAt.GetLength(0) && i < segs.Count; k++, i++)
+            {
+                Spine(SideAt[k, 0], out pos, out tan);
+                Place(segs[i], pos + new Vector3(-tan.z, 0f, tan.x) * SideAt[k, 1]);
+            }
+            bool fighting = mode != Mode.Passing && mode != Mode.Diving && mode != Mode.None && mode != Mode.Dying;
+            SetHostile(headPawn, fighting);
+            foreach (Pawn p in segs) SetHostile(p, fighting);
+        }
+
+        void Place(Pawn p, Vector3 v)
+        {
+            if (p == null || p.Destroyed) return;
+            IntVec3 c = new IntVec3(Mathf.FloorToInt(v.x), 0, Mathf.FloorToInt(v.z));
+            if (Under) c = DeepPartCell(c);           // never into rock, a doorway or a sealed room (invalid: nowhere near)
+            if (!c.InBounds(map) || !Bands.InSea(map, c)) { if (p.Spawned) p.DeSpawn(DestroyMode.Vanish); return; }
+            if (!p.Spawned) { GenSpawn.Spawn(p, c, map); return; }
+            if (p.Position != c)
+            {
+                if (p.pather != null) p.pather.StopDead();
+                p.Position = c;
+            }
+        }
+
+        // ISEKAI RPG Leveling gives every creature a rank; a leviathan's head and body parts shouldn't each have one.
+        static void StripIsekaiRanks()
+        {
+            foreach (string dn in new[] { "OS_Leviathan", "OS_LeviathanScarred", "OS_LeviathanBody" })
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(dn);
+                if (d == null || d.comps == null) continue;
+                d.comps.RemoveAll(cp => cp != null && cp.GetType().Name == "CompProperties_MobRank");
+                if (d.inspectorTabs != null) d.inspectorTabs.RemoveAll(t => t != null && t.FullName != null && t.FullName.StartsWith("IsekaiLeveling"));
+                if (d.inspectorTabsResolved != null) d.inspectorTabsResolved.RemoveAll(t => t != null && t.GetType().FullName.StartsWith("IsekaiLeveling"));
+            }
+        }
+
+        static MentalStateDef wrath;
+
+        static void SetHostile(Pawn p, bool on)
+        {
+            if (p == null || !p.Spawned || p.mindState == null) return;
+            if (wrath == null) wrath = DefDatabase<MentalStateDef>.GetNamedSilentFail("OS_LeviathanWrath") ?? MentalStateDefOf.Manhunter;
+            bool angry = p.MentalStateDef == wrath;
+            if (on && !angry) p.mindState.mentalStateHandler.TryStartMentalState(wrath, null, true, true, false, null, true, false, false);
+            else if (!on && p.MentalState != null) p.MentalState.RecoverFromState();
+        }
+
+        // Clicking or targeting anywhere on the body picks it.
+        static void UnderMouse_Post(Vector3 clickPos, TargetingParameters clickParams, ref List<Thing> __result)
+        {
+            try
+            {
+                Map map = Find.CurrentMap;
+                LeviathanSea s = For(map);
+                if (s == null || !s.active || s.headPawn == null || !s.headPawn.Spawned) return;
+                if (!s.foot.Contains(clickPos.ToIntVec3())) return;
+                if (__result == null) __result = new List<Thing>();
+                if (__result.Contains(s.headPawn)) return;
+                if (clickParams != null && !clickParams.CanTarget(s.headPawn)) return;
+                __result.Insert(0, s.headPawn);
+            }
+            catch { }
+        }
+
+        // Melee: touching any part of the body counts.
+        static void Reach_Post(IntVec3 start, LocalTargetInfo target, Map map, PathEndMode peMode, ref bool __result)
+        {
+            if (__result || !target.HasThing || !IsPart(target.Thing)) return;
+            LeviathanSea s = For(map);
+            if (s == null || !s.active) return;
+            for (int i = 0; i < 9; i++)
+                if (s.foot.Contains(start + GenAdj.AdjacentCellsAndInside[i])) { __result = true; return; }
+        }
+
+        // ------------------------------------------------------------------ the body's shape
+        // Point s cells back along the body from the snout (following the path the head took), and the direction it faces.
+        public void Spine(float s, out Vector3 pos, out Vector3 tangent)
+        {
+            if (s < 0f)
+            {
+                // Ahead of the head point: the snout, straight out along its heading.
+                tangent = HeadDir;
+                pos = head + tangent * (-s);
+                return;
+            }
+            Vector3 prev = head;
+            float acc = 0f;
+            for (int i = trail.Count - 1; i >= 0; i--)
+            {
+                Vector3 q = trail[i];
+                float seg = (prev - q).magnitude;
+                if (seg < 0.0001f) continue;
+                if (acc + seg >= s)
+                {
+                    float t = (s - acc) / seg;
+                    pos = Vector3.Lerp(prev, q, t);
+                    tangent = (prev - q) / seg;
+                    return;
+                }
+                acc += seg;
+                prev = q;
+            }
+            Vector3 dir = new Vector3(Mathf.Cos(heading), 0f, Mathf.Sin(heading));
+            tangent = dir;
+            pos = prev - dir * (s - acc);
+        }
+
+        public Vector3 HeadDir { get { return new Vector3(Mathf.Cos(heading), 0f, Mathf.Sin(heading)); } }
+
+        // ------------------------------------------------------------------ behaviour
+        void Step(int tick)
+        {
+            modeTick++;
+            Vector2 c = Bands.SeaCenter(map);
+            switch (mode)
+            {
+                case Mode.Passing:
+                {
+                    float weave = 0.35f * Mathf.Sin(tick / 700f) + 0.15f * Mathf.Sin(tick / 233f);
+                    Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x) + weave, 0.6f);
+                    speed = Mathf.MoveTowards(speed, 0.065f, 0.002f);
+                    surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
+                    if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
+                    if (Gone()) { End(); return; }
+                    break;
+                }
+                case Mode.Rising:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.015f, 0.003f);
+                    surfaceTarget = 1f;
+                    if (modeTick == 2)
+                    {
+                        Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Splash");
+                        Shake(7f);
+                        jawTarget = 1f;
+                        Terrify(30f, 150);
+                        Splashes(BodyLength * 0.55f, 14, 4f);
+                        if (!roseOnce)
+                        {
+                            roseOnce = true;
+                            if (Under) DeepTurnLetter();
+                            else
+                            Find.LetterStack.ReceiveLetter(scarredRun ? "The Scarred Devil Whale rises" : "The Devil Whale rises",
+                                scarredRun
+                                ? "The Scarred Devil Whale has turned on " + (target == null ? "you" : target.LabelShort) + ". It heaves out of the sea with a roar that shakes the world. This time, it will not leave."
+                                : "The Devil Whale has turned on " + (target == null ? "you" : target.LabelShort) + ". Half its body heaves out of the sea and it roars.",
+                                LetterDefOf.ThreatBig, new LookTargets(HeadCell(), map));
+                        }
+                    }
+                    if (modeTick == 130) jawTarget = 0f;
+                    if (modeTick >= 220) StartCircling(tick);
+                    break;
+                }
+                case Mode.Circling:
+                {
+                    surfaceTarget = 0.55f; jawTarget = 0f; tailTarget = 0f;
+                    if (!ValidTarget(target)) target = PickTarget();
+                    if (target == null)
+                    {
+                        if (++noTargetTicks > 900) { Dive("It has lost interest."); return; }
+                        Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x), 0.8f);
+                        speed = Mathf.MoveTowards(speed, 0.08f, 0.003f);
+                        break;
+                    }
+                    noTargetTicks = 0;
+                    Vector3 tp = target.DrawPos;
+                    orbit = Vector3.Lerp(orbit, tp, 0.03f);
+                    float R = 13f + TargetRadius(target);
+                    float a = Mathf.Atan2(head.z - orbit.z, head.x - orbit.x);
+                    float dist = new Vector2(head.x - orbit.x, head.z - orbit.z).magnitude;
+                    float lead = 0.45f * orbitDir;
+                    Vector3 want = orbit + new Vector3(Mathf.Cos(a + lead), 0f, Mathf.Sin(a + lead)) * R;
+                    // Drift in or out to hold the ring.
+                    want += (orbit - head).normalized * (dist - R) * 0.4f;
+                    Steer(Mathf.Atan2(want.z - head.z, want.x - head.x), 1.6f);
+                    speed = Mathf.MoveTowards(speed, 0.12f + 0.09f * Rage, 0.003f);
+                    if (!scarredRun && headPawn != null && headPawn.Spawned && headPawn.health.summaryHealth.SummaryHealthPercent < 0.5f) { Wounded(); return; }
+                    if (tick >= fightEnd) { Dive(Under ? "The Devil Whale breaks off and swims away into the dark." : "The Devil Whale breaks off and sinks back into the deep."); return; }
+                    if (Under) DeepFar(tick, dist > R * 1.6f);
+                    if (tick >= nextAttack && dist < R * 1.6f && (!Under || DeepCanStrike(tick))) Attack(tick);
+                    break;
+                }
+                case Mode.LungeWindup:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.02f, 0.004f);
+                    jawTarget = 0.7f; surfaceTarget = 0.7f;
+                    if (ValidTarget(target)) Steer(Mathf.Atan2(target.DrawPos.z - head.z, target.DrawPos.x - head.x), 2.6f);
+                    if (modeTick % 20 == 0) Splashes(5f, 3, 2.5f);
+                    if (modeTick >= 100)
+                    {
+                        lungeDir = HeadDir;
+                        lungeTravel = 0f;
+                        lungeHit.Clear();
+                        mode = Mode.Lunge; modeTick = 0;
+                        Play("OS_Leviathan_Splash");
+                        Shake(3f);
+                    }
+                    break;
+                }
+                case Mode.Lunge:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.55f, 0.08f);
+                    jawTarget = 1f; surfaceTarget = 0.85f;
+                    lungeTravel += speed;
+                    LungeHits();
+                    if (modeTick % 3 == 0) Splashes(4f, 2, 3.5f);
+                    float R = 13f + TargetRadius(target);
+                    if (lungeTravel > 2f * R + 10f || OutOfReach()) { mode = Mode.LungeRecover; modeTick = 0; Play("OS_Leviathan_Groan"); }
+                    break;
+                }
+                case Mode.LungeRecover:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.08f, 0.01f);
+                    jawTarget = 0f;
+                    Steer(heading + 0.04f * orbitDir * 60f * Mathf.Deg2Rad, 2f);
+                    if (modeTick >= 90) { if (Rand.Chance(0.3f)) orbitDir = -orbitDir; StartCircling(tick, false); }
+                    break;
+                }
+                case Mode.Slam:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.04f, 0.004f);
+                    tailTarget = modeTick < 70 ? 1f : 0f;
+                    if (modeTick == 70) TailSlam();
+                    if (modeTick >= 150) StartCircling(tick, false);
+                    break;
+                }
+                case Mode.StalkUnder:
+                {
+                    // Gone below; only a churning darkness under the target gives it away.
+                    surfaceTarget = -0.6f; jawTarget = 0f;
+                    if (ValidTarget(target)) breachAt = Vector3.Lerp(breachAt, target.DrawPos, 0.08f);
+                    Steer(Mathf.Atan2(breachAt.z - head.z, breachAt.x - head.x), 3f + 2f * Rage);
+                    speed = Mathf.MoveTowards(speed, 0.2f + 0.12f * Rage, 0.01f);
+                    if (modeTick % 12 == 0) Bubbles(breachAt, 3.5f);
+                    float d2 = new Vector2(breachAt.x - head.x, breachAt.z - head.z).magnitude;
+                    if (d2 < 2.5f || modeTick > 420) { mode = Mode.Erupt; modeTick = 0; }
+                    break;
+                }
+                case Mode.Erupt:
+                {
+                    speed = Mathf.MoveTowards(speed, 0.03f, 0.02f);
+                    surfaceTarget = 1.3f; jawTarget = 1f;
+                    if (modeTick == 1)
+                    {
+                        surface = Mathf.Max(surface, 0.6f);
+                        Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Slam"); Play("OS_Leviathan_Splash");
+                        Shake(9f);
+                        Blast(head, 6.5f + 1.5f * Rage, 30f, 120f, 5, 160);
+                        Splashes(6f, 30, 6f);
+                    }
+                    if (modeTick >= 100) { jawTarget = 0f; StartCircling(tick, false); }
+                    break;
+                }
+                case Mode.Maelstrom:
+                {
+                    // Tight, fast circles that drag the sea around its prey, waves converging from all sides.
+                    surfaceTarget = 0.7f; jawTarget = 0.3f;
+                    if (!ValidTarget(target)) { StartCircling(tick, false); break; }
+                    orbit = Vector3.Lerp(orbit, target.DrawPos, 0.05f);
+                    float a = Mathf.Atan2(head.z - orbit.z, head.x - orbit.x);
+                    Vector3 want = orbit + new Vector3(Mathf.Cos(a + orbitDir * 0.6f), 0f, Mathf.Sin(a + orbitDir * 0.6f)) * 8.5f;
+                    Steer(Mathf.Atan2(want.z - head.z, want.x - head.x), 4f);
+                    speed = Mathf.MoveTowards(speed, 0.24f + 0.1f * Rage, 0.01f);
+                    if (modeTick % 110 == 1) Converge(target.DrawPos, Rage > 0.5f ? 3 : 2, 6);
+                    if (modeTick % 20 == 0) Splashes(BodyLength, 4, 3f);
+                    if (modeTick >= 380 + (int)(160 * Rage)) StartCircling(tick, false);
+                    break;
+                }
+                case Mode.Frenzy:
+                {
+                    // Leaps wildly around its circle, then gulps everything inside it and spits it all back out.
+                    if (frenzyStage == 0)
+                    {
+                        surfaceTarget = 1.3f; jawTarget = 0.4f;
+                        Steer(Mathf.Atan2(leapTo.z - head.z, leapTo.x - head.x), 7f);
+                        speed = Mathf.MoveTowards(speed, 0.5f, 0.05f);
+                        if (modeTick % 4 == 0) Splashes(4f, 2, 3f);
+                        if (new Vector2(leapTo.x - head.x, leapTo.z - head.z).magnitude < 2.2f || modeTick > 200)
+                        {
+                            Play("OS_Leviathan_Splash"); Shake(3.5f);
+                            Splashes(BodyLength * 0.6f, 14, 5f);
+                            modeTick = 0;
+                            if (--leapsLeft > 0) PickLeap(); else frenzyStage = 1;
+                        }
+                    }
+                    else if (frenzyStage == 1)
+                    {
+                        speed = Mathf.MoveTowards(speed, 0.05f, 0.05f);
+                        jawTarget = 1f;
+                        if (modeTick == 10) Gulp();
+                        if (modeTick >= 40) { frenzyStage = 2; modeTick = 0; Play("OS_Leviathan_Groan"); }
+                    }
+                    else if (frenzyStage == 2)
+                    {
+                        jawTarget = 0f; speed = 0.03f;
+                        HoldGulped();
+                        if (modeTick >= 130) { frenzyStage = 3; modeTick = 0; }
+                    }
+                    else
+                    {
+                        jawTarget = 1f;
+                        if (modeTick == 8) Spit();
+                        if (modeTick >= 60) { jawTarget = 0f; StartCircling(tick, false); }
+                    }
+                    break;
+                }
+                case Mode.Leap:
+                {
+                    if (Under) { DeepRam(tick); break; }      // nothing leaps under the sea: there, this is the long charge
+                    Vector3 ld = new Vector3(Mathf.Cos(leapAngle), 0f, Mathf.Sin(leapAngle));
+                    if (leapStage == 0)
+                    {
+                        // Sounding: flukes up, down into the black, and around behind where it will launch.
+                        surfaceTarget = -1.6f; surface = Mathf.MoveTowards(surface, -1.6f, 0.012f);
+                        jawTarget = 0f; tailTarget = modeTick < 40 ? 1f : 0f;
+                        if (modeTick == 25) { Play("OS_Leviathan_Splash"); Splashes(BodyLength * 0.6f, 10, 4f); }
+                        Vector3 app = leapStart - ld * 14f;
+                        Steer(Mathf.Atan2(app.z - head.z, app.x - head.x), 3.5f);
+                        speed = Mathf.MoveTowards(speed, 0.32f, 0.01f);
+                        if (new Vector2(app.x - head.x, app.z - head.z).magnitude < 3f || modeTick > 320) { leapStage = 1; modeTick = 0; }
+                    }
+                    else if (leapStage == 1)
+                    {
+                        // Rushing up from the deep.
+                        surfaceTarget = -1.6f;
+                        Steer(Mathf.Atan2(leapStart.z - head.z, leapStart.x - head.x), 6f);
+                        speed = Mathf.MoveTowards(speed, 0.38f, 0.02f);
+                        if (modeTick % 12 == 0) SplashAt(leapStart, 3f, 2);
+                        if (new Vector2(leapStart.x - head.x, leapStart.z - head.z).magnitude < 1.5f || modeTick > 160)
+                        {
+                            head = leapStart; heading = leapAngle;
+                            trail.Clear();
+                            for (int i = 26; i >= 0; i--) trail.Add(head - ld * i);
+                            leapStage = 2; modeTick = 0; leapTravel = 0f; speed = 0.3f;
+                            Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Splash");
+                            Shake(7f);
+                            SplashAt(leapStart, 6f, 26);
+                        }
+                    }
+                    else if (leapStage == 2)
+                    {
+                        // Airborne: the whole body hurled out of the sea in an arc, jaws agape on the way up.
+                        heading = leapAngle; speed = 0.3f;
+                        leapTravel += speed;
+                        jawTarget = leapTravel < LeapLen * 0.55f ? 1f : 0.2f; tailTarget = 0.6f;
+                        surface = surfaceTarget = 1f;
+                        if (!leapImpact && leapTravel >= LeapLen + 7f) { leapImpact = true; LeapImpact(); }
+                        if (leapTravel >= LeapLen + BodyLength + 1f) { leapStage = 3; modeTick = 0; surface = -0.4f; surfaceTarget = 0.55f; }
+                    }
+                    else
+                    {
+                        speed = Mathf.MoveTowards(speed, 0.1f, 0.01f);
+                        jawTarget = 0f; tailTarget = 0f; surfaceTarget = 0.55f;
+                        if (modeTick >= 90) StartCircling(tick, false);
+                    }
+                    break;
+                }
+                case Mode.Scythe:
+                {
+                    // Whips its whole body around a pivot: the tail sweeps a full circle.
+                    surfaceTarget = 1f; jawTarget = 0.5f;
+                    float ang = Mathf.Atan2(head.z - spinPivot.z, head.x - spinPivot.x);
+                    Vector3 want = spinPivot + new Vector3(Mathf.Cos(ang + 0.5f * orbitDir), 0f, Mathf.Sin(ang + 0.5f * orbitDir)) * 7.5f;
+                    Steer(Mathf.Atan2(want.z - head.z, want.x - head.x), 9f);
+                    speed = Mathf.MoveTowards(speed, 0.38f + 0.12f * Rage, 0.04f);
+                    if (modeTick > 30) ScytheHits();
+                    if (modeTick % 3 == 0) Splashes(BodyLength, 3, 3.5f);
+                    if (modeTick >= 150) StartCircling(tick, false);
+                    break;
+                }
+                case Mode.Drag:
+                {
+                    // Drags everyone near toward its jaws, then snaps them shut.
+                    speed = Mathf.MoveTowards(speed, 0.02f, 0.01f);
+                    surfaceTarget = 0.8f; jawTarget = 0.85f;
+                    if (ValidTarget(target)) Steer(Mathf.Atan2(target.DrawPos.z - head.z, target.DrawPos.x - head.x), 2f);
+                    if (modeTick % 15 == 0) DragPull(modeTick % 30 == 0);
+                    if (modeTick == 230)
+                    {
+                        Play("OS_Leviathan_Roar"); Shake(5f);
+                        jaw = 0f; jawTarget = 0f;
+                        Vector3 sp, st;
+                        Spine(-1f, out sp, out st);
+                        Blast(sp, 3.8f, 24f, 60f, 2, 90);
+                    }
+                    if (modeTick >= 260) StartCircling(tick, false);
+                    break;
+                }
+                case Mode.Dying:
+                {
+                    jawTarget = modeTick < 260 ? 1f : 0.3f;
+                    speed = Mathf.MoveTowards(speed, 0.01f, 0.004f);
+                    Steer(heading + 0.3f * Mathf.Deg2Rad, 0.4f);
+                    surfaceTarget = modeTick < 200 ? 1.3f : -1.2f;
+                    if (modeTick == 200) { Play("OS_Leviathan_Wail"); Shake(4f); }
+                    if (modeTick % 15 == 0) Splashes(BodyLength, 3, 3.5f);
+                    if (modeTick >= 720) { End(); return; }
+                    break;
+                }
+                case Mode.Diving:
+                {
+                    surfaceTarget = -0.4f; jawTarget = 0f; tailTarget = 0f;
+                    Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x), 1.2f);
+                    speed = Mathf.MoveTowards(speed, 0.1f, 0.003f);
+                    if (Gone()) { End(); return; }
+                    break;
+                }
+            }
+            // Move.
+            // It keeps to the water: it bends along the coast, and comes about where the way is shut. (A leap is in
+            // the air; a lunge that meets the shore ends there.)
+            bool go = true;
+            if (Under) go = DeepWay(tick);            // under the sea it keeps clear of rock instead of land
+            else if (mode == Mode.Lunge)
+            {
+                if (!WaterWay.Clear(map, head, Mathf.Atan2(lungeDir.z, lungeDir.x), 3.5f, 0f))
+                { go = false; speed = 0.02f; mode = Mode.LungeRecover; modeTick = 0; Play("OS_Leviathan_Groan"); }
+            }
+            else if (mode != Mode.Dying && !(mode == Mode.Leap && leapStage == 2))
+                go = WaterWay.Guard(map, head, ref heading, speed, 2.5f, 5f);
+            Vector3 dir = mode == Mode.Lunge ? lungeDir : HeadDir;
+            if (go) head += dir * speed;
+            if (trail.Count == 0 || (head - trail[trail.Count - 1]).sqrMagnitude > 0.09f)
+            {
+                trail.Add(head);
+                float total = 0f;
+                int keep = trail.Count - 1;
+                for (int i = trail.Count - 1; i > 0; i--) { total += (trail[i] - trail[i - 1]).magnitude; keep = i - 1; if (total > BodyLength + 6f) break; }
+                if (keep > 0) trail.RemoveRange(0, keep);
+            }
+            surface = Mathf.MoveTowards(surface, surfaceTarget, 0.008f);
+            jaw = Mathf.MoveTowards(jaw, jawTarget, 0.04f);
+            tail = Mathf.MoveTowards(tail, tailTarget, 0.03f);
+        }
+
+        void Steer(float want, float maxDegPerTick)
+        {
+            float d = Mathf.DeltaAngle(heading * Mathf.Rad2Deg, want * Mathf.Rad2Deg);
+            heading += Mathf.Clamp(d, -maxDegPerTick, maxDegPerTick) * Mathf.Deg2Rad;
+        }
+
+        bool Gone()
+        {
+            Vector3 tailPos, t;
+            Spine(BodyLength, out tailPos, out t);
+            float m = 8f;
+            CellRect r = Bands.SeaRect(map);
+            bool headOut = head.x < r.minX - m || head.z < r.minZ - m || head.x > r.maxX + 1 + m || head.z > r.maxZ + 1 + m;
+            bool tailOut = tailPos.x < r.minX - m || tailPos.z < r.minZ - m || tailPos.x > r.maxX + 1 + m || tailPos.z > r.maxZ + 1 + m;
+            Vector2 sc = Bands.SeaCenter(map);
+            bool away = Vector3.Dot(HeadDir, head - new Vector3(sc.x, 0f, sc.y)) > 0f;
+            return headOut && tailOut && away;
+        }
+
+        bool OutOfReach()
+        {
+            CellRect r = Bands.SeaRect(map);
+            return head.x < r.minX - 6f || head.z < r.minZ - 6f || head.x > r.maxX + 7f || head.z > r.maxZ + 7f;
+        }
+
+        IntVec3 HeadCell()
+        {
+            CellRect r = Bands.SeaRect(map);
+            return new IntVec3(Mathf.Clamp(Mathf.FloorToInt(head.x), r.minX, r.maxX), 0, Mathf.Clamp(Mathf.FloorToInt(head.z), r.minZ, r.maxZ));
+        }
+
+        void StartCircling(int tick, bool fresh = true)
+        {
+            mode = Mode.Circling; modeTick = 0;
+            if (fresh) { fightEnd = scarredRun ? int.MaxValue : tick + Rand.RangeInclusive(7000, 11000); orbit = ValidTarget(target) ? target.DrawPos : head; }
+            nextAttack = tick + Rand.RangeInclusive(300, 600);
+        }
+
+        public void Dive(string why)
+        {
+            if (mode == Mode.Diving || !active) return;
+            mode = Mode.Diving; modeTick = 0;
+            Vector2 c = Bands.SeaCenter(map);
+            Vector2 away = new Vector2(head.x - c.x, head.z - c.y);
+            if (away.sqrMagnitude < 1f) away = new Vector2(Mathf.Cos(heading), Mathf.Sin(heading));
+            away.Normalize();
+            float half = Bands.SeaHalfDiagonal(map);
+            goal = new Vector3(c.x + away.x * (half + 50f), 0f, c.y + away.y * (half + 50f));
+            Play("OS_Leviathan_Wail");
+            Messages.Message(why, new LookTargets(HeadCell(), map), MessageTypeDefOf.PositiveEvent, true);
+        }
+
+        // Grievously hurt: it heals its worst wounds enough to live and flees.
+        public void Wounded()
+        {
+            OceanWorld w = OceanWorld.Get;
+            if (w != null && !scarredRun) w.leviathanScarred = true;        // it will remember this
+            if (headPawn != null && headPawn.health != null)
+            {
+                var heal = new List<Hediff>();
+                foreach (Hediff h in headPawn.health.hediffSet.hediffs) if (h is Hediff_Injury || h is Hediff_MissingPart) heal.Add(h);
+                foreach (Hediff h in heal) headPawn.health.RemoveHediff(h);
+            }
+            Play("OS_Leviathan_Roar");
+            Shake(5f);
+            Dive(Under ? "Grievously wounded, the Devil Whale flees into the black water." : "Grievously wounded, the Devil Whale sinks away into the black water.");
+        }
+
+        public void Hurt(DamageInfo dinfo)
+        {
+            if (!active) return;
+            Thing by = dinfo.Instigator;
+            if (by != null && by.MapHeld != map) by = VehicleOrSelf(by);
+            if (mode == Mode.Dying) return;
+            if (mode == Mode.Passing) Provoke(by);
+            else if (mode == Mode.Circling && !ValidTarget(target) && ValidTarget(by)) target = by;
+        }
+
+        // Someone on a ship's deck counts as the ship.
+        Thing VehicleOrSelf(Thing t)
+        {
+            Thing best = null;
+            float bd = float.MaxValue;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Mover.IsVehicle(p)) continue;
+                float d = (p.DrawPos - head).sqrMagnitude;
+                if (d < bd) { bd = d; best = p; }
+            }
+            return best ?? t;
+        }
+
+        void Provoke(Thing by)
+        {
+            if (mode != Mode.Passing) return;
+            target = ValidTarget(by) ? by : PickTarget();
+            mode = Mode.Rising; modeTick = 0;
+            fightStart = Find.TickManager.TicksGame;
+        }
+
+        // The Scarred Devil Whale fights with the sea itself: while it fights, the tides are at 500% at least, climbing
+        // toward 1000% the longer the fight drags on (full after about ten minutes at normal speed). 0 = no hold on them.
+        public const int TideClimbTicks = 36000;
+        public static float FightTides(Map map)
+        {
+            LeviathanSea s = For(map);
+            if (s == null || !s.active || !s.scarredRun || !s.roseOnce || s.Under) return 0f;      // (under the sea there are no tides to seize)
+            if (s.mode == Mode.Passing || s.mode == Mode.Dying || s.mode == Mode.Diving || s.mode == Mode.None) return 0f;
+            if (s.fightStart < 0) s.fightStart = Find.TickManager.TicksGame;      // a save from before this was tracked
+            float k = Mathf.Clamp01((Find.TickManager.TicksGame - s.fightStart) / (float)TideClimbTicks);
+            return Mathf.Lerp(5f, 10f, k * k * (3f - 2f * k));
+        }
+
+        // Anything right in its way while passing.
+        Thing InPath()
+        {
+            Vector3 d = HeadDir;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (IsPart(p) || p.Dead || p.Flying || Mover.IsFish(p)) continue;
+                Vector3 rel = p.DrawPos - head;
+                float ahead = rel.x * d.x + rel.z * d.z;
+                float side = Mathf.Abs(rel.x * -d.z + rel.z * d.x);
+                if (ahead > -1f && ahead < 9f && side < 4f + (Mover.IsVehicle(p) ? 1.5f : 0f) && (!Under || DeepNotices(p))) return p;
+            }
+            return null;
+        }
+
+        bool ValidTarget(Thing t)
+        {
+            if (t == null || !t.Spawned || t.Map != map || !Bands.InSea(map, t.Position)) return false;
+            Pawn p = t as Pawn;
+            if (p != null && (p.Dead || IsPart(p))) return false;
+            return Under ? DeepPrey(t.Position) : Sea.IsSeaWater(t.Position, map);
+        }
+
+        Thing PickTarget()
+        {
+            Thing best = null;
+            float bestScore = float.MaxValue;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (IsPart(p) || p.Dead || p.Flying || Mover.IsFish(p) || !(Under ? DeepPrey(p.Position) : Sea.IsSeaWater(p.Position, map)) || !Bands.InSea(map, p.Position)) continue;
+                float d = (p.DrawPos - head).magnitude;
+                if (d > 90f) continue;
+                float score = d * (p.Faction == Faction.OfPlayer || PirateShips.IsPirateShip(p) ? 0.6f : 1f) * (Mover.IsVehicle(p) ? 0.8f : 1f);
+                if (score < bestScore) { bestScore = score; best = p; }
+            }
+            return best;
+        }
+
+        static float TargetRadius(Thing t)
+        {
+            if (t == null) return 0f;
+            try { CellRect r = t.OccupiedRect(); return Mathf.Max(r.Width, r.Height) * 0.5f; } catch { return 0.5f; }
+        }
+
+        // ------------------------------------------------------------------ attacks
+        void Attack(int tick)
+        {
+            if (scarredRun) { ScarredAttack(tick); return; }
+            float r = Rand.Value;
+            if (r < 0.4f) { mode = Mode.LungeWindup; modeTick = 0; Play("OS_Leviathan_Roar"); Shake(2.5f); }
+            else if (r < 0.65f) { mode = Mode.Slam; modeTick = 0; Play("OS_Leviathan_Groan"); }
+            else if (r < 0.85f) { WailAttack(); }
+            else { Undertow(); }
+            nextAttack = tick + Rand.RangeInclusive(420, 760);
+        }
+
+        // ------------------------------------------------------------------ the scarred one's moveset
+        // Breach (from below), geyser barrage, shockwave roar, maelstrom - and near death, the abyssal tide. Every
+        // wound makes it faster, more frequent and harder-hitting (Rage 0 at full health .. 1 near death).
+        void ScarredAttack(int tick)
+        {
+            float rage = Rage;
+            if (rage >= 0.9f && tick >= nextLastStand) LastStand(tick);          // below 10%: the drowning dark
+            var options = new List<KeyValuePair<int, float>>
+            {
+                new KeyValuePair<int, float>(0, 0.32f),                    // breach
+                new KeyValuePair<int, float>(1, 0.26f),                    // geyser barrage
+                new KeyValuePair<int, float>(2, 0.2f),                     // shockwave roar
+                new KeyValuePair<int, float>(3, 0.22f),                    // maelstrom
+            };
+            if (rage > 0.55f) options.Add(new KeyValuePair<int, float>(4, 0.2f + 0.3f * rage));   // abyssal tide
+            options.Add(new KeyValuePair<int, float>(5, 0.16f));                 // leaping frenzy (no damage)
+            options.Add(new KeyValuePair<int, float>(6, 0.2f));                  // tail scythe
+            options.Add(new KeyValuePair<int, float>(7, 0.2f));                  // undertow drag
+            options.Add(new KeyValuePair<int, float>(8, 0.2f + 0.15f * rage));   // the leap: sounds deep, then hurls itself out of the sea
+            KeyValuePair<int, float> pick;
+            options.TryRandomElementByWeight(o => o.Value, out pick);
+            switch (pick.Key)
+            {
+                case 0:
+                    breachAt = ValidTarget(target) ? target.DrawPos : head;
+                    mode = Mode.StalkUnder; modeTick = 0;
+                    Play("OS_Leviathan_Groan");
+                    break;
+                case 1:
+                    GeyserBarrage(tick);
+                    break;
+                case 2:
+                    Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Wail");
+                    Shake(5f + 3f * rage);
+                    jaw = Mathf.Max(jaw, 0.8f);
+                    rings.Add(new Shockwave { center = head, radius = 0f, maxRadius = 22f + 10f * rage });
+                    break;
+                case 3:
+                    mode = Mode.Maelstrom; modeTick = 0;
+                    if (ValidTarget(target)) orbit = target.DrawPos;
+                    Events ev = Events.For(map);
+                    if (Under) { if (ValidTarget(target)) DeepVortex(target.DrawPos, 9f, 700 + (int)(400 * rage), orbitDir > 0); }
+                    else
+                    if (ev != null && ValidTarget(target))
+                    {
+                        var w = new Whirlpool { center = target.Position, radius = 9f, clockwise = orbitDir > 0 };
+                        w.totalTicks = w.ticksLeft = 700 + (int)(400 * rage);
+                        ev.whirlpools.Add(w);
+                    }
+                    Play("OS_Leviathan_Groan");
+                    break;
+                case 4:
+                    AbyssalTide();
+                    break;
+                case 5:
+                    mode = Mode.Frenzy; modeTick = 0; frenzyStage = 0;
+                    leapsLeft = 3 + (rage > 0.7f ? 1 : 0);
+                    if (ValidTarget(target)) orbit = target.DrawPos;
+                    PickLeap();
+                    break;
+                case 8:
+                    StartLeap();
+                    break;
+                case 6:
+                    mode = Mode.Scythe; modeTick = 0;
+                    { Vector3 pv, pt; Spine(9.5f, out pv, out pt); spinPivot = pv; }
+                    scytheHit.Clear();
+                    Play("OS_Leviathan_Roar"); Shake(3f);
+                    break;
+                case 7:
+                    mode = Mode.Drag; modeTick = 0;
+                    Play("OS_Leviathan_Groan"); Play("OS_Leviathan_Wail");
+                    break;
+            }
+            // Frenzy: near death, it strikes again almost at once.
+            float gap = Mathf.Lerp(560f, 170f, rage);
+            nextAttack = tick + Mathf.RoundToInt(gap * Rand.Range(0.8f, 1.2f));
+            if (rage > 0.7f && pick.Key != 0 && pick.Key != 3 && Rand.Chance(0.4f)) GeyserBarrage(tick + 40);
+        }
+
+        // ---- leaping frenzy (no damage: it only scatters formations)
+        int frenzyStage, leapsLeft;
+        // The Leap (Scarred only): 0 sounding into the deep, 1 rushing up, 2 airborne, 3 settling after the crash.
+        public int leapStage;
+        public Vector3 leapStart, leapLand;
+        public float leapAngle, leapTravel;
+        public const float LeapLen = 28f;        // launch to landing, along the water
+        bool leapImpact;
+
+        // How high (0..1) the body is at `s` cells behind the snout, mid-leap.
+        public float LeapHeight(float s)
+        {
+            if (mode != Mode.Leap || leapStage != 2) return 0f;
+            float u = leapTravel - s;
+            if (u <= 0f || u >= LeapLen) return 0f;
+            return Mathf.Sin(Mathf.PI * u / LeapLen);
+        }
+
+        public void StartLeap()
+        {
+            if (Under) { DeepStartRam(); return; }            // nothing leaps under the sea: the long charge
+            Vector3 aim = ValidTarget(target) ? target.DrawPos : head;
+            CellRect r = Bands.SeaRect(map).ContractedBy(4);
+            float a = Rand.Range(0f, Mathf.PI * 2f);
+            for (int i = 0; i < 16; i++)
+            {
+                float t = Rand.Range(0f, Mathf.PI * 2f);
+                Vector3 d = new Vector3(Mathf.Cos(t), 0f, Mathf.Sin(t));
+                Vector3 st = aim - d * LeapLen, ap = st - d * 14f;
+                if (r.Contains(st.ToIntVec3()) && r.Contains(ap.ToIntVec3()) && Sea.IsSeaWater(st.ToIntVec3(), map)) { a = t; break; }
+            }
+            leapAngle = a;
+            Vector3 ld = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            leapLand = aim;
+            leapStart = aim - ld * LeapLen;
+            leapStage = 0; leapTravel = 0f; leapImpact = false;
+            mode = Mode.Leap; modeTick = 0;
+            Play("OS_Leviathan_Groan");
+        }
+
+        void LeapImpact()
+        {
+            Vector3 ld = new Vector3(Mathf.Cos(leapAngle), 0f, Mathf.Sin(leapAngle));
+            Vector3 at = leapLand + ld * 2f;
+            Play("OS_Leviathan_Slam"); Play("OS_Leviathan_Splash"); Play("OS_Leviathan_Roar");
+            Shake(12f);
+            Blast(at, 8f + 2f * Rage, 34f, 140f, 6, 180);
+            rings.Add(new Shockwave { center = at, radius = 0f, maxRadius = 34f + 10f * Rage });
+            SplashAt(at, 11f, 45);
+            // Monstrous waves out in every direction.
+            Events ev = Events.For(map);
+            if (ev != null)
+            {
+                int n = 16;
+                float off = Rand.Range(0f, Mathf.PI * 2f);
+                for (int k = 0; k < n; k++)
+                    SwellSystem.SpawnFrom(ev, new Vector2(at.x, at.z), off + k * Mathf.PI * 2f / n, 4, 26f + 8f * Rage);
+            }
+        }
+
+        void SplashAt(Vector3 c, float radius, int count)
+        {
+            if (Find.CurrentMap != map) return;
+            if (Under) { Deep.Bubbles(c, map, radius, count); Deep.Silt(c, map, radius, Mathf.Max(1, count / 6)); return; }
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 o = Rand.InsideUnitCircle * radius;
+                Vector3 p = c + new Vector3(o.x, 0f, o.y);
+                IntVec3 cell = p.ToIntVec3();
+                if (cell.InBounds(map) && cell.ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(p, map, Rand.Range(3f, 6.5f), Rand.Range(4f, 10f));
+            }
+        }
+        Vector3 leapTo;
+        readonly List<Thing> gulped = new List<Thing>();
+        public Vector3 spinPivot;
+        readonly HashSet<int> scytheHit = new HashSet<int>();
+
+        float CircleRadius { get { return 13f + TargetRadius(target); } }
+
+        void PickLeap()
+        {
+            float a = Rand.Range(0f, Mathf.PI * 2f);
+            leapTo = orbit + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * CircleRadius * Rand.Range(0.4f, 0.9f);
+            CellRect r = Bands.SeaRect(map);
+            leapTo.x = Mathf.Clamp(leapTo.x, r.minX + 2, r.maxX - 2);
+            leapTo.z = Mathf.Clamp(leapTo.z, r.minZ + 2, r.maxZ - 2);
+            if (Under) leapTo = DeepDartPoint(leapTo);
+            Play("OS_Leviathan_Roar");
+        }
+
+        void Gulp()
+        {
+            gulped.Clear();
+            Play("OS_Leviathan_Splash"); Play("OS_Leviathan_Roar");
+            Shake(6f);
+            float R = CircleRadius;
+            foreach (Pawn p in new List<Pawn>(map.mapPawns.AllPawnsSpawned))
+            {
+                if (IsPart(p) || p.Dead || Favor.Has(p) || !Bands.InSea(map, p.Position)) continue;
+                if ((p.DrawPos - orbit).sqrMagnitude > R * R) continue;
+                if (Under && DeepSheltered(head, p)) continue;
+                if (Mover.IsVehicle(p))
+                {
+                    Vector3 o = p.DrawPos - orbit;
+                    Mover.TryShove(p, Mover.StepFor(new Vector2(o.x, o.z)), Rand.RangeInclusive(4, 8), true);    // too big to swallow: tossed
+                    continue;
+                }
+                gulped.Add(p);
+            }
+            foreach (Thing t in new List<Thing>(GenRadial.RadialDistinctThingsAround(orbit.ToIntVec3(), map, R, true)))
+                if (t.def.category == ThingCategory.Item && t.Spawned && Bands.InSea(map, t.Position) && !(Under && DeepSheltered(head, t))) gulped.Add(t);
+            HoldGulped();
+            if (gulped.Count > 0)
+                Messages.Message("The Devil Whale swallows everything in its circle!", new LookTargets(HeadCell(), map), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        // Inside its mouth: kept at its head, helpless.
+        void HoldGulped()
+        {
+            Vector3 hp, ht;
+            Spine(0.8f, out hp, out ht);
+            foreach (Thing t in gulped)
+            {
+                if (t == null || !t.Spawned) continue;
+                IntVec3 c = (hp + new Vector3(Rand.Range(-1.2f, 1.2f), 0f, Rand.Range(-1.2f, 1.2f))).ToIntVec3();
+                Pawn p = t as Pawn;
+                if (p != null)
+                {
+                    if (p.Position != c) Mover.Teleport(p, c);
+                    if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(60, headPawn, false, false, false);
+                }
+            }
+        }
+
+        // Spat back out in every direction - no harm done, but the formation is gone.
+        void Spit()
+        {
+            Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Splash");
+            Shake(4f);
+            foreach (Thing t in gulped)
+            {
+                if (t == null || !t.Spawned) continue;
+                float a = Rand.Range(0f, Mathf.PI * 2f);
+                Mover.TryShove(t, Mover.StepFor(new Vector2(Mathf.Cos(a), Mathf.Sin(a))), Rand.RangeInclusive(6, 13), true);
+                Pawn p = t as Pawn;
+                if (p != null && p.Spawned && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(70, headPawn, false, true, false);
+                if (Under) { if (t.Spawned) Deep.Splash(t.DrawPos, map, 2.5f, 5f); }
+                else
+                if (t.Spawned && t.Position.ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(t.DrawPos, map, 2.5f, 5f);
+            }
+            gulped.Clear();
+        }
+
+        // ---- tail scythe
+        void ScytheHits()
+        {
+            float m = Might;
+            for (float s = 11f; s <= BodyLength; s += 2.5f)
+            {
+                Vector3 p, t;
+                Spine(s, out p, out t);
+                IntVec3 c = p.ToIntVec3();
+                if (!c.InBounds(map)) continue;
+                foreach (Thing th in new List<Thing>(GenRadial.RadialDistinctThingsAround(c, map, 3.2f, true)))
+                {
+                    Pawn pw = th as Pawn;
+                    if (pw == null || IsPart(pw) || pw.Dead || scytheHit.Contains(pw.thingIDNumber)) continue;
+                    if (Under && DeepSheltered(p, pw)) continue;
+                    scytheHit.Add(pw.thingIDNumber);
+                    Vector3 o = pw.DrawPos - spinPivot;
+                    IntVec3 step = Mover.StepFor(new Vector2(o.x, o.z));
+                    pw.TakeDamage(new DamageInfo(DamageDefOf.Blunt, (Mover.IsVehicle(pw) ? 50f : 18f) * m * Rand.Range(0.8f, 1.2f), 0.3f, -1f, headPawn));
+                    if (pw.Spawned && !pw.Dead)
+                    {
+                        if (!Mover.IsVehicle(pw) && pw.stances != null && pw.stances.stunner != null) pw.stances.stunner.StunFor(90, headPawn, false, true, false);
+                        Mover.TryShove(pw, step, Mover.IsVehicle(pw) ? 3 : Rand.RangeInclusive(4, 6), true);
+                        if (Under) DeepCrush(pw, step);
+                    }
+                    Play("OS_Leviathan_Splash");
+                }
+            }
+        }
+
+        // ---- undertow drag
+        void DragPull(bool vehiclesToo)
+        {
+            Vector3 hp, ht;
+            Spine(-1f, out hp, out ht);
+            foreach (Pawn p in new List<Pawn>(map.mapPawns.AllPawnsSpawned))
+            {
+                if (IsPart(p) || p.Dead || Favor.Has(p) || !Bands.InSea(map, p.Position)) continue;
+                Vector3 o = hp - p.DrawPos;
+                if (o.sqrMagnitude > 17f * 17f || o.sqrMagnitude < 2.5f) continue;
+                if (Mover.IsVehicle(p) && !vehiclesToo) continue;
+                if (Under && DeepSheltered(hp, p)) continue;
+                Mover.TryShove(p, Mover.StepFor(new Vector2(o.x, o.z)), 1, true);
+                if (!Mover.IsVehicle(p) && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(20, headPawn, false, false, false);
+                if (Under) { if (p.Spawned && Rand.Chance(0.4f)) Deep.Splash(p.DrawPos, map, 1.4f, 2.5f); }
+                else
+                if (p.Spawned && p.Position.ShouldSpawnMotesAt(map) && Rand.Chance(0.4f)) FleckMaker.WaterSplash(p.DrawPos, map, 1.4f, 2.5f);
+            }
+        }
+
+        // ---- below 10%: the drowning dark
+        int nextLastStand;
+
+        void LastStand(int tick)
+        {
+            nextLastStand = tick + 2400;
+            Play("OS_Leviathan_Wail"); Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Slam");
+            Shake(10f);
+            if (Under) { DeepLastStand(tick); return; }       // no sea to drag down there: the water itself is set spinning
+            Events ev = Events.For(map);
+            if (ev != null)
+            {
+                ev.surgeUntil = tick + 1800; ev.surgeMult = 2.5f;          // the whole sea heaves
+                int n = 0;
+                foreach (Pawn p in new List<Pawn>(map.mapPawns.AllPawnsSpawned))
+                {
+                    if (n >= 6) break;
+                    if (IsPart(p) || p.Dead || Favor.Has(p) || !Bands.InSea(map, p.Position) || !Sea.IsSeaWater(p.Position, map)) continue;
+                    if ((p.DrawPos - head).sqrMagnitude > 35f * 35f) continue;
+                    var w = new Whirlpool { center = p.Position, radius = 5f, clockwise = Rand.Bool };
+                    w.totalTicks = w.ticksLeft = 900;
+                    ev.whirlpools.Add(w);
+                    n++;
+                }
+            }
+            if (ValidTarget(target)) Converge(target.DrawPos, 4, 4);
+            Messages.Message("Dying, the Devil Whale drags the whole sea down with it!", new LookTargets(HeadCell(), map), MessageTypeDefOf.ThreatBig, false);
+        }
+
+        void GeyserBarrage(int from)
+        {
+            Vector3 c = ValidTarget(target) ? target.DrawPos : head;
+            int n = 4 + Mathf.RoundToInt(7f * Rage);
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 at = c + new Vector3(Rand.Range(-7f, 7f), 0f, Rand.Range(-7f, 7f));
+                if (i == 0) at = c;                                       // one always right under the target
+                IntVec3 cell = at.ToIntVec3();
+                if (!cell.InBounds(map) || !(Under ? DeepPrey(cell) : Powers.IsWater(cell, map))) continue;
+                geysers.Add(new Geyser { at = at, fireTick = from + 70 + Mathf.RoundToInt(i * Mathf.Lerp(28f, 12f, Rage)), radius = 1.9f });
+            }
+            Play("OS_Leviathan_Groan");
+        }
+
+        void AbyssalTide()
+        {
+            if (Under) { DeepTide(); return; }                // no waves under the sea: currents
+            Events ev = Events.For(map);
+            if (ev == null || !ValidTarget(target)) return;
+            Play("OS_Leviathan_Wail"); Play("OS_Leviathan_Roar");
+            Shake(6f);
+            Vector2 c = Bands.SeaCenter(map);
+            Vector2 tp = new Vector2(target.DrawPos.x, target.DrawPos.z);
+            float baseA = Rand.Range(0f, Mathf.PI * 2f);
+            for (int k = 0; k < 3; k++)
+            {
+                float a = baseA + k * Mathf.PI * 2f / 3f;
+                Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                Swell s = SwellSystem.SpawnFrom(ev, tp - d * 40f, a, 4, 30f);
+                s.speed = 0.14f;
+            }
+            Messages.Message("The sea rises at the Devil Whale's call.", new LookTargets(target), MessageTypeDefOf.ThreatBig, false);
+        }
+
+        // Swells converging on a point from every side.
+        void Converge(Vector3 at, int tier, int dirs)
+        {
+            if (Under) { DeepConverge(at, tier, dirs); return; }
+            Events ev = Events.For(map);
+            if (ev == null) return;
+            Vector2 c = Bands.SeaCenter(map);
+            Vector2 tp = new Vector2(at.x, at.z);
+            float spin = Rand.Range(0f, Mathf.PI * 2f);
+            for (int k = 0; k < dirs; k++)
+            {
+                float a = spin + k * Mathf.PI * 2f / dirs;
+                Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                Swell s = SwellSystem.SpawnFrom(ev, tp - d * 18f, a, tier, 10f);
+                s.speed = 0.15f;
+                s.endPos = Vector2.Dot(tp - c, s.dir) + 2f;
+            }
+        }
+
+        // Everything within `radius` of a point: hit and hurled outward. Damage grows with its rage.
+        void Blast(Vector3 at, float radius, float pawnDmg, float hullDmg, int shove, int stun)
+        {
+            IntVec3 c = at.ToIntVec3();
+            if (!c.InBounds(map)) return;
+            float m = Might;
+            foreach (Thing th in GenRadial.RadialDistinctThingsAround(c, map, radius, true))
+            {
+                if (th == null || !th.Spawned || IsPart(th)) continue;
+                if (Under && DeepSheltered(at, th)) continue;         // rock and walls shelter what is behind them
+                Pawn pw = th as Pawn;
+                Vector3 outward = th.DrawPos - at;
+                IntVec3 step = Mover.StepFor(new Vector2(outward.x, outward.z).sqrMagnitude < 0.01f ? new Vector2(1f, 0f) : new Vector2(outward.x, outward.z));
+                if (pw != null && Mover.IsVehicle(pw))
+                {
+                    pw.TakeDamage(new DamageInfo(DamageDefOf.Blunt, hullDmg * m * Rand.Range(0.8f, 1.2f), 0.5f, -1f, headPawn));
+                    if (pw.Spawned) Mover.TryShove(pw, step, shove, true);
+                }
+                else if (pw != null)
+                {
+                    pw.TakeDamage(new DamageInfo(DamageDefOf.Bite, pawnDmg * m * Rand.Range(0.8f, 1.2f), 0.6f, -1f, headPawn));
+                    if (pw.Spawned && !pw.Dead)
+                    {
+                        if (pw.stances != null && pw.stances.stunner != null) pw.stances.stunner.StunFor(stun, headPawn, false, true, false);
+                        Mover.TryShove(pw, step, shove, true);
+                        if (Under) DeepCrush(pw, step);
+                    }
+                }
+                else if (th.def.category == ThingCategory.Item) Mover.TryShove(th, step, shove, true);
+            }
+        }
+
+        void Bubbles(Vector3 at, float r)
+        {
+            if (Under) { DeepChurn(at, r); return; }
+            for (int i = 0; i < 2; i++)
+            {
+                Vector3 p = at + new Vector3(Rand.Range(-r, r), 0f, Rand.Range(-r, r));
+                IntVec3 c = p.ToIntVec3();
+                if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(p, map, Rand.Range(0.8f, 1.6f), Rand.Range(1f, 2f));
+            }
+        }
+
+        // Geysers erupt on time; shockwave rings spread and hit what they cross.
+        void TickStrikes(int tick)
+        {
+            if (Under) DeepStrikes(tick);
+            for (int i = geysers.Count - 1; i >= 0; i--)
+            {
+                Geyser g = geysers[i];
+                if (tick < g.fireTick) continue;
+                geysers.RemoveAt(i);
+                IntVec3 c = g.at.ToIntVec3();
+                if (!c.InBounds(map)) continue;
+                if (i % 2 == 0) Play("OS_Leviathan_Splash");
+                Shake(1.5f);
+                if (Under) DeepBurst(g.at, g.radius);         // no geyser there: the water bursts where it stands
+                else
+                for (int k = 0; k < 6; k++)
+                {
+                    Vector3 p = g.at + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f));
+                    if (p.ToIntVec3().InBounds(map) && p.ToIntVec3().ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(p, map, Rand.Range(2.5f, 4.5f), Rand.Range(6f, 11f));
+                }
+                Blast(g.at, g.radius, 15f, 35f, 3, 70);
+            }
+            for (int i = rings.Count - 1; i >= 0; i--)
+            {
+                Shockwave r = rings[i];
+                float prev = r.radius;
+                r.radius += 0.45f;
+                if (r.radius > r.maxRadius) { rings.RemoveAt(i); continue; }
+                if (tick % 2 != 0) continue;
+                float m = Might;
+                foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (IsPart(p) || p.Dead || r.hit.Contains(p.thingIDNumber)) continue;
+                    if (Under && DeepIndoors(p.Position)) continue;      // (a sealed room keeps the pressure out)
+                    float d = new Vector2(p.DrawPos.x - r.center.x, p.DrawPos.z - r.center.z).magnitude;
+                    if (d < prev - 1.5f || d > r.radius + 0.5f) continue;
+                    r.hit.Add(p.thingIDNumber);
+                    Vector3 o = p.DrawPos - r.center;
+                    IntVec3 step = Mover.StepFor(new Vector2(o.x, o.z));
+                    if (Mover.IsVehicle(p))
+                    {
+                        p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 30f * m, 0f, -1f, headPawn));
+                        if (p.Spawned) Mover.TryShove(p, step, 2, true);
+                    }
+                    else
+                    {
+                        p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 13f * m, 0f, -1f, headPawn));
+                        if (p.Spawned && !p.Dead)
+                        {
+                            if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(100, headPawn, false, true, false);
+                            Mover.TryShove(p, step, 3, true);
+                        }
+                    }
+                }
+            }
+        }
+
+        // The end: no fleeing this time. It rears up one last time, roars, and sinks for good - leaving its heart.
+        public void Slain()
+        {
+            if (mode == Mode.Dying) return;
+            mode = Mode.Dying; modeTick = 0;
+            geysers.Clear(); rings.Clear();
+            OceanWorld w = OceanWorld.Get;
+            if (w != null) w.leviathanSlain = true;
+            Play("OS_Leviathan_Roar"); Play("OS_Leviathan_Wail");
+            Shake(8f);
+            if (headPawn != null && headPawn.mindState != null && headPawn.MentalState != null) headPawn.MentalState.RecoverFromState();
+            foreach (Pawn p in segs) if (p != null && p.MentalState != null) p.MentalState.RecoverFromState();
+            ThingDef heartDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HeartOfTheSea");
+            IntVec3 at = HeadCell();
+            Thing heart = null;
+            if (heartDef != null)
+            {
+                Thing h = ThingMaker.MakeThing(heartDef);
+                GenPlace.TryPlaceThing(h, at, map, ThingPlaceMode.Near, out heart);
+            }
+            Find.LetterStack.ReceiveLetter("The Devil Whale is dead",
+                Under ? DeepDeathText() :
+                "The Scarred Devil Whale rears up one last time, roars, and sinks into the deep it came from. It will not return.\n\n" +
+                "Something glows in the water where it fell: the heart of the sea.",
+                LetterDefOf.PositiveEvent, heart != null ? new LookTargets(heart) : new LookTargets(at, map));
+        }
+
+        void LungeHits()
+        {
+            Vector3 front, t;
+            Spine(0f, out front, out t);
+            for (int k = 0; k < 3; k++)
+            {
+                Vector3 p;
+                Spine(k * 2f, out p, out t);
+                IntVec3 c = new IntVec3(Mathf.FloorToInt(p.x), 0, Mathf.FloorToInt(p.z));
+                if (!c.InBounds(map)) continue;
+                foreach (Thing th in GenRadial.RadialDistinctThingsAround(c, map, 3.4f, true))
+                {
+                    if (th == null || !th.Spawned || IsPart(th) || lungeHit.Contains(th.thingIDNumber)) continue;
+                    Pawn pw = th as Pawn;
+                    if (pw == null && th.def.category != ThingCategory.Item) continue;
+                    if (Under && DeepSheltered(p, th)) continue;
+                    lungeHit.Add(th.thingIDNumber);
+                    Vector3 side = new Vector3(-lungeDir.z, 0f, lungeDir.x);
+                    float sgn = Mathf.Sign(Vector3.Dot(th.DrawPos - p, side));
+                    if (sgn == 0f) sgn = 1f;
+                    IntVec3 shove = Mover.StepFor(new Vector2(side.x * sgn + lungeDir.x * 0.6f, side.z * sgn + lungeDir.z * 0.6f));
+                    if (pw != null && Mover.IsVehicle(pw))
+                    {
+                        pw.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(55f, 95f), 0.4f, -1f, headPawn));
+                        if (pw.Spawned) Mover.TryShove(pw, shove, Rand.RangeInclusive(3, 6), true);
+                        Shake(4f);
+                    }
+                    else if (pw != null)
+                    {
+                        pw.TakeDamage(new DamageInfo(DamageDefOf.Bite, Rand.Range(18f, 34f), 0.5f, -1f, headPawn));
+                        if (pw.Spawned && !pw.Dead)
+                        {
+                            if (pw.stances != null && pw.stances.stunner != null) pw.stances.stunner.StunFor(150, headPawn, false, true, false);
+                            Mover.TryShove(pw, shove, Rand.RangeInclusive(3, 5), true);
+                            if (Under) DeepCrush(pw, shove);
+                        }
+                    }
+                    else Mover.TryShove(th, shove, Rand.RangeInclusive(2, 5), true);
+                }
+            }
+        }
+
+        void TailSlam()
+        {
+            if (Under) { DeepTailBlow(); return; }            // no wave to throw there: a blow, silt, and a surge of water
+            Vector3 tp, tan;
+            Spine(BodyLength, out tp, out tan);
+            Play("OS_Leviathan_Slam");
+            Shake(5f);
+            IntVec3 tc = new IntVec3(Mathf.FloorToInt(tp.x), 0, Mathf.FloorToInt(tp.z));
+            for (int i = 0; i < 10; i++)
+            {
+                Vector3 sp = tp + new Vector3(Rand.Range(-3f, 3f), 0f, Rand.Range(-3f, 3f));
+                IntVec3 sc = sp.ToIntVec3();
+                if (sc.InBounds(map) && sc.ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(sp, map, Rand.Range(3f, 6f), Rand.Range(4f, 8f));
+            }
+            if (tc.InBounds(map))
+                foreach (Thing th in GenRadial.RadialDistinctThingsAround(tc, map, 4.5f, true))
+                {
+                    Pawn pw = th as Pawn;
+                    if (pw == null || IsPart(pw) || pw.Dead) continue;
+                    pw.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Mover.IsVehicle(pw) ? Rand.Range(35f, 60f) : Rand.Range(12f, 22f), 0f, -1f, headPawn));
+                }
+            // The wave it throws.
+            Events ev = Events.For(map);
+            Vector3 at = ValidTarget(target) ? target.DrawPos : head;
+            Vector2 d = new Vector2(at.x - tp.x, at.z - tp.z);
+            if (ev != null && d.sqrMagnitude > 0.01f)
+            {
+                float ang = Mathf.Atan2(d.y, d.x);
+                SwellSystem.SpawnFrom(ev, new Vector2(tp.x, tp.z), ang, Rand.Chance(0.4f) ? 4 : 3, 26f);
+            }
+        }
+
+        void WailAttack()
+        {
+            Play("OS_Leviathan_Wail");
+            Play("OS_Leviathan_Roar");
+            Shake(5f);
+            jawTarget = 0.6f;
+            Terrify(35f, 180);
+            Messages.Message("The Devil Whale's wail freezes everyone near it in terror.", new LookTargets(HeadCell(), map), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        void Undertow()
+        {
+            if (Under) { DeepUndertow(); return; }            // no whirlpool on a surface there: a spinning current
+            Events ev = Events.For(map);
+            if (ev == null || !ValidTarget(target)) return;
+            Play("OS_Leviathan_Groan");
+            var w = new Whirlpool { center = target.Position, radius = Rand.Range(6f, 8f), clockwise = orbitDir > 0 };
+            w.totalTicks = w.ticksLeft = Rand.RangeInclusive(1200, 2000);
+            ev.whirlpools.Add(w);
+            Messages.Message("The Devil Whale churns the sea into a whirlpool beneath " + target.LabelShort + "!", new LookTargets(target), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        void Terrify(float radius, int ticks)
+        {
+            Vector3 h = head;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (IsPart(p) || p.Dead || Mover.IsVehicle(p) || !Bands.InSea(map, p.Position)) continue;
+                if ((p.DrawPos - h).sqrMagnitude > radius * radius) continue;
+                if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(ticks, headPawn, false, true, false);
+            }
+        }
+
+        void Splashes(float alongLen, int count, float size)
+        {
+            if (Under) { DeepSplashes(alongLen, count, size); return; }      // bubbles and silt, where nothing can splash
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 p, t;
+                Spine(Rand.Range(0f, alongLen), out p, out t);
+                Vector3 side = new Vector3(-t.z, 0f, t.x) * Rand.Range(-3.2f, 3.2f);
+                Vector3 at = p + side;
+                IntVec3 c = at.ToIntVec3();
+                if (c.InBounds(map) && c.ShouldSpawnMotesAt(map)) FleckMaker.WaterSplash(at, map, Rand.Range(size * 0.7f, size * 1.3f), Rand.Range(2f, 5f));
+            }
+        }
+
+        // ------------------------------------------------------------------ voice and screen
+        void Calls(int tick)
+        {
+            if (tick < nextCall) return;
+            bool fighting = mode != Mode.Passing && mode != Mode.Diving;
+            if (fighting)
+            {
+                Play(Rand.Chance(0.35f) ? "OS_Leviathan_Wail" : "OS_Leviathan_Groan");
+                nextCall = tick + Rand.RangeInclusive(300, 650);
+            }
+            else
+            {
+                Play(Rand.Chance(0.7f) ? "OS_Leviathan_Wail" : "OS_Leviathan_Groan");
+                nextCall = tick + Rand.RangeInclusive(900, 1700);
+            }
+        }
+
+        void Play(string def)
+        {
+            if (def == "OS_Leviathan_Splash" && Under) return;          // nothing splashes under the sea
+            SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(def);
+            if (sd != null && Find.CurrentMap == map) sd.PlayOneShotOnCamera(map);
+            if (Find.CurrentMap == map)
+            {
+                if (def == "OS_Leviathan_Roar" || def == "OS_Leviathan_Slam") FightMusic.Duck(0.55f);
+                else if (def == "OS_Leviathan_Wail") FightMusic.Duck(0.4f);
+                else if (def == "OS_Leviathan_Splash") FightMusic.Duck(0.25f);
+            }
+        }
+
+        void Shake(float mag)
+        {
+            if (Find.CurrentMap == map && Find.CameraDriver != null && Find.CameraDriver.shaker != null) Find.CameraDriver.shaker.DoShake(mag);
+        }
+
+        public override void MapComponentUpdate()
+        {
+            if (!active || Find.CurrentMap != map) return;
+            try { LeviathanDrawer.Draw(this); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the Devil Whale: " + e, 81223011); }
+        }
+    }
+
+    public static class LeviathanDebug
+    {
+        [DebugAction("Open Seas", "Summon the Devil Whale", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void Summon()
+        {
+            LeviathanSea s = LeviathanSea.For(Find.CurrentMap);
+            if (s == null) return;
+            if (s.active) { Messages.Message("The Devil Whale is already here.", MessageTypeDefOf.RejectInput, false); return; }
+            s.Arrive(Find.CameraDriver.MapPosition);
+        }
+
+        [DebugAction("Open Seas", "Summon the Scarred Devil Whale", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void SummonScarred()
+        {
+            LeviathanSea s = LeviathanSea.For(Find.CurrentMap);
+            if (s == null) return;
+            if (s.active) { Messages.Message("The Devil Whale is already here.", MessageTypeDefOf.RejectInput, false); return; }
+            s.Arrive(Find.CameraDriver.MapPosition, true);        // (leaves the world's memory alone: once slain, it never comes back by itself)
+        }
+
+        [DebugAction("Open Seas", "Spawn the heart of the sea", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void SpawnHeart()
+        {
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HeartOfTheSea");
+            if (d != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(d), Find.CameraDriver.MapPosition, Find.CurrentMap, ThingPlaceMode.Near);
+        }
+
+        [DebugAction("Open Seas", "Provoke the Devil Whale", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void Provoke()
+        {
+            LeviathanSea s = LeviathanSea.For(Find.CurrentMap);
+            if (s != null && s.active) s.Hurt(new DamageInfo(DamageDefOf.Blunt, 1f));
+        }
+
+        [DebugAction("Open Seas", "Make the Devil Whale leap", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void Leap()
+        {
+            LeviathanSea s = LeviathanSea.For(Find.CurrentMap);
+            if (s == null || !s.active) { Messages.Message("The Devil Whale isn't here.", MessageTypeDefOf.RejectInput, false); return; }
+            if (s.mode == LeviathanSea.Mode.Passing) s.Hurt(new DamageInfo(DamageDefOf.Blunt, 1f));
+            s.StartLeap();
+        }
+
+        [DebugAction("Open Seas", "Send a tsunami (now, through the view)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void TsunamiNow()
+        {
+            Map map = Find.CurrentMap;
+            Events ev = Events.For(map);
+            if (ev == null) return;
+            float a = Rand.Range(0f, Mathf.PI * 2f);
+            Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a)), perp = new Vector2(-d.y, d.x);
+            IntVec3 cam = Find.CameraDriver.MapPosition;
+            Vector2 rel = new Vector2(cam.x + 0.5f, cam.z + 0.5f) - Bands.SeaCenter(map);
+            Tsunami.Spawn(ev, a, Vector2.Dot(rel, perp), Tsunami.Width(Bands.SeaSize(map)), Rand.Range(0.85f, 1.25f));
+        }
+
+        [DebugAction("Open Seas", "Tsunami warning (strikes in ~10 s)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void TsunamiSoon()
+        {
+            Events ev = Events.For(Find.CurrentMap);
+            if (ev != null) Tsunami.Warn(ev, true);
+        }
+
+        [DebugAction("Open Seas", "Tsunami warning (normal)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void TsunamiWarn()
+        {
+            Events ev = Events.For(Find.CurrentMap);
+            if (ev != null) Tsunami.Warn(ev, false);
+        }
+
+        [DebugAction("Open Seas", "Send a monstrous wave", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void Wave()
+        {
+            Map map = Find.CurrentMap;
+            Events ev = Events.For(map);
+            if (ev == null) return;
+            SwellSystem.SpawnTier(ev, SwellField.Intensity(map), Bands.SeaCenter(map), 4, ev.prevailing, 0f);
+        }
+    }
+}
+
+namespace OpenSeas
+{
+    public class MentalState_LeviathanWrath : MentalState
+    {
+        public override RandomSocialMode SocialModeMax() { return RandomSocialMode.Off; }
+    }
+}
+
+namespace OpenSeas
+{
+    public class Geyser : IExposable
+    {
+        public Vector3 at;
+        public int fireTick;
+        public float radius;
+        public void ExposeData() { Scribe_Values.Look(ref at, "at"); Scribe_Values.Look(ref fireTick, "fireTick"); Scribe_Values.Look(ref radius, "radius"); }
+    }
+
+    public class Shockwave
+    {
+        public Vector3 center;
+        public float radius, maxRadius;
+        public HashSet<int> hit = new HashSet<int>();
+    }
+}

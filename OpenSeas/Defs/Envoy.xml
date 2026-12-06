@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The King of Herrings (Source/Envoy.cs): a giant oarfish, the messenger from the sea god's palace, and what
+       comes before God. Its body is drawn and moved by OpenSeas.EnvoySea; these pawns are somewhere to select it
+       (its three messages are buttons on them) and, for those who want it dead, somewhere to hit. -->
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_Envoy</defName>
+    <label>King of Herrings</label>
+    <description>An oarfish longer than a street: a ribbon of mirror silver no thicker than a doorway, with a crest of long red rays streaming from its head and two fins like oars. Sailors have always said that the oarfish is the messenger from the sea god's palace, and that it only comes up when there is word to carry.\n\nIt breaks nothing and harms no one. While it is here it will carry one message for the colony: to buy time, to reach the dead, or to go ahead of you to strangers. It remembers who has been kind to it, and it remembers who has not.</description>
+    <thingClass>OpenSeas.EnvoyPart</thingClass>
+    <statBases>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>body</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>18</power>
+        <cooldownTime>3</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>20</baseBodySize>
+      <baseHealthScale>1000</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_Envoy</defName>
+    <label>King of Herrings</label>
+    <race>OS_Envoy</race>
+    <combatPower>1800</combatPower>
+  </PawnKindDef>
+
+  <JobDef>
+    <defName>OS_EnvoySpeak</defName>
+    <driverClass>OpenSeas.JobDriver_EnvoySpeak</driverClass>
+    <reportString>giving word to the King of Herrings.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- "Word to the lost": what a colonist is left with in place of their grief. -->
+  <ThoughtDef>
+    <defName>OS_WordFromBelow</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>word from below</label>
+        <description>We sent word down with the King of Herrings to the ones we lost. I do not know how I know there was an answer. There was, and it was kind.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Its toll: an hour is taken from everyone near its head. It lasts exactly as long as what was taken. -->
+  <HediffDef>
+    <defName>OS_HourLost</defName>
+    <label>an hour gone</label>
+    <description>The King of Herrings tolled, and it was an hour later. Nothing happened in that hour, and this one's body has not caught up with it yet: slow, a little stupid, a step behind everything.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.85, 1.0)</defaultLabelColor>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ herring-silver
+       It sheds the end of its tail every time it leaves unharmed, as oarfish do; a great deal more comes off a
+       dead one. A cloth of mirror scales: heat slides off it, and it is beautiful. -->
+  <ThingDef ParentName="LeatherBase">
+    <defName>OS_HerringSilver</defName>
+    <label>herring-silver</label>
+    <description>Skin from the King of Herrings: no scales, only a film of pure silver that comes off on the fingers and never runs out. Oarfish shed the ends of their tails and do not miss them. Made up into clothing it is a mirror: heat and fire slide off it, it is warm in the cold and cool in the sun, and nobody can look away from whoever wears it. It turns a blade poorly and a club not at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Items/HerringSilver</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.02</Mass>
+      <Flammability>0</Flammability>
+      <StuffPower_Armor_Sharp>0.72</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.2</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>2.6</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>22</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>30</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(214,224,236)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <MaxHitPoints>1.2</MaxHitPoints>
+        <Beauty>3.2</Beauty>
+        <Mass>0.6</Mass>
+        <Flammability>0</Flammability>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <!-- ============================================================ the King's crest (only from killing it) -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_KingsCrest</defName>
+    <label>King's crest</label>
+    <description>The crest of the King of Herrings: a dozen red rays as long as a person, bound at the root, that still lift and stream as if there were a current. Worn at the belt it trails behind whoever has it, and strangers find that they are listening before they have decided to: this was a messenger's, and what a messenger says is heard.\n\nWhoever wears it bargains, persuades and recruits far better than they should. The one it was cut from carries no word for anyone any more.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Items/KingsCrest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.3</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>6500</MarketValue>
+      <Mass>0.8</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <NegotiationAbility>0.4</NegotiationAbility>
+      <SocialImpact>0.3</SocialImpact>
+      <TradePriceImprovement>0.12</TradePriceImprovement>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>4</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <!-- ============================================================ the King's seals (only from killing it) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_KingsSeal</defName>
+    <label>King's seal</label>
+    <description>A disc of hard red wax the size of a plate, pressed with a mark nobody can read twice the same way. The King of Herrings was carrying three: messages already written, not yet delivered.\n\nBreak one and it is delivered. Whoever it was addressed to grants what the King would have asked for you: for five days no great threat is sent against the colony, and the Driller keeps away. There is nobody left to write another.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/KingsSeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>3</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>1800</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>6</Beauty>
+      <MaxHitPoints>80</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Break the King's seal</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_KingsSeal</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ sounds (made by Source/AudioGen/DeepAudio.ps1) -->
+  <SoundDef>
+    <defName>OS_Envoy_Song</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Song1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Song2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Song3</clipPath></li>
+        </grains>
+        <volumeRange><min>55</min><max>65</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Envoy_Lash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Lash1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Lash2</clipPath></li>
+        </grains>
+        <volumeRange><min>75</min><max>85</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Envoy_Toll</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Envoy/Toll1</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

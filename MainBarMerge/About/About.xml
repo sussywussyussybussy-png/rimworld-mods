@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Main Bar Merge (UI Rethemed)</name>
+  <author>local patch</author>
+  <packageId>local.mainbarmerge</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>LazyFridayStudio.UIRethemed.MainBar</packageId>
+      <displayName>[LFS] UI Rethemed - Main Bar</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3826865706</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>LazyFridayStudio.UIRethemed.MainBar</li>
+  </loadAfter>
+  <description>Local patch: tucks extra main-bar buttons into UI Rethemed's existing groups, the way the Progression pack does, so the bar fits on one row again.
+
+- "Character" goes into the Customize group.
+- "Colony Pokémon" and "Pokédex" go into the Animals group.
+
+It only changes the layout in memory at startup; your saved UI Rethemed layout is not rewritten, so disabling this mod puts everything back. More merges can be added in Defs/Merges.xml.</description>
+</ModMetaData>

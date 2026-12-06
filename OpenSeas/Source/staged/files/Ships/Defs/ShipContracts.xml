@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contracts at sea (Source/ShipContracts.cs): an offer by letter to escort a convoy, collect a bounty on a pirate
+     captain, or stop a treasure ship. Each is also in the dev menu ("Open Seas: ships"). -->
+<Defs>
+  <LetterDef>
+    <defName>OS_ContractOffer</defName>
+    <letterClass>OpenSeas.Letter_Contract</letterClass>
+    <color>(95, 151, 191)</color>
+    <flashInterval>-1</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
+
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipContract</defName>
+    <label>sea contract</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipContract</workerClass>
+    <baseChance>1.3</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+</Defs>

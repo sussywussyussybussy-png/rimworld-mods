@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Drifter: a player-only vehicle-map ship, modelled on Map Vehicles - Ocean Expansion's Keel (MVO_Keel) at
+     2.5 times the size. This folder only loads when OELS.MapVehicles.OceanExpansion is active (see LoadFolders.xml).
+
+     It "comes uninstalled": the only way to get one is to place OS_Drifter_Blueprint on water and deliver the packed
+     hull item OS_DrifterHull to it. Open Seas' C# keys its wave/tsunami immunity on the defName OS_Drifter.
+
+     Art and deck cells both come from Source/AudioGen/DrifterArt.ps1; the numbers in VehicleMapProps below are the
+     ones that script prints. Change the hull there, not here. -->
+<Defs>
+
+  <!-- ============================ the packed hull (the only build cost) ============================ -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_DrifterHull</defName>
+    <label>the Drifter (packed)</label>
+    <description>A ship folded shut like a seed. It is black, hard and cold, heavier than it has any right to be, and here and there a pearl shows where the folds meet. Nobody built it and nobody can build another.\n\nSet it down on open water and it will unfold into the Drifter: choose the Drifter in the vehicles build menu, place it on any water, and have this carried there.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/DrifterPacked</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <generateCommonality>0</generateCommonality>
+    <generateAllowChance>0</generateAllowChance>
+    <statBases>
+      <MarketValue>12000</MarketValue>
+      <Mass>150</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>20</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <!-- ============================ the blueprint / frame ============================ -->
+  <Vehicles.VehicleBuildDef ParentName="VehicleBoatWithMapBaseBuildable">
+    <defName>OS_Drifter_Blueprint</defName>
+    <label>the Drifter</label>
+    <description>Unfold the packed Drifter on the water. It needs nothing but the packed hull itself and a little time.\n\nA long black ship, grown rather than built, with a deck you can walk and build on. Waves and tsunamis pass under it as if it were not there.</description>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <graphicData>
+      <texPath>OpenSeas/Drifter/Drifter</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(20,40)</drawSize>
+    </graphicData>
+
+    <statBases>
+      <MaxHitPoints>17500</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+
+    <size>(13,35)</size>
+
+    <costList>
+      <OS_DrifterHull>1</OS_DrifterHull>
+    </costList>
+
+    <building>
+      <!-- Ship equipment with PlaceWorker_VehicleRelatedBuildings can only be built on a hull that lists it here. -->
+      <relatedBuildCommands>
+        <li>MVO_RigOneTiered</li>
+        <li>MVO_RigTwoTiered</li>
+        <li>MVO_RigThreeTiered</li>
+        <li>MVO_OutboardMotor</li>
+        <li>MVO_Oar</li>
+        <li>MVO_Helm</li>
+        <li>MVO_Hatch</li>
+      </relatedBuildCommands>
+      <destroyEffecter>MVO_SpawnSinker</destroyEffecter>
+    </building>
+
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+
+    <thingToSpawn>OS_Drifter</thingToSpawn>
+
+    <terrainAffordanceNeeded>VMF_DeepWater</terrainAffordanceNeeded>
+  </Vehicles.VehicleBuildDef>
+
+  <!-- ============================ the ship ============================ -->
+  <Vehicles.VehicleDef ParentName="BaseSeaVehiclePawnWithMap">
+    <defName>OS_Drifter</defName>
+    <label>the Drifter</label>
+    <description>A long black ship that nobody built. Its hull is something the sea grew: hard as stone, cold, slick with a faint oily sheen, and set along its bottom with pearls the size of a fist. It is two and a half times the size of a keel and many times as tough, it does not burn, and it moves a little even with no sail set.\n\nThe sea does not push it. Waves, great swells and tsunamis pass under the Drifter as if it were not there.</description>
+
+    <graphicData>
+      <texPath>OpenSeas/Drifter/Drifter</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>CutoutComplexPattern</shaderType>
+      <pattern>VMF_RGBMask</pattern>
+      <drawSize>(20,40)</drawSize>
+      <!-- The mask files are plain black, so these three never tint anything: the hull stays black. They only
+           fill the swatches of the vehicle colour dialog. -->
+      <color>(14,14,18)</color>
+      <colorTwo>(228,216,190)</colorTwo>
+      <colorThree>(240,234,242)</colorThree>
+    </graphicData>
+
+    <fillPercent>0.35</fillPercent>
+
+    <buildDef>OS_Drifter_Blueprint</buildDef>
+
+    <size>(13,35)</size>
+
+    <vehicleCategory>Combat</vehicleCategory>
+    <techLevel>Medieval</techLevel>
+    <vehicleType>Sea</vehicleType>
+
+    <statBases>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+      <MarketValue>12000</MarketValue>
+    </statBases>
+
+    <vehicleStats>
+      <Mass>5400</Mass>
+      <MoveSpeed>0.5</MoveSpeed>
+      <CargoCapacity>1900</CargoCapacity>
+      <RepairRate>4</RepairRate>
+      <MaximumPayload>19000</MaximumPayload>
+    </vehicleStats>
+
+    <combatPower>400</combatPower>
+
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <fleshType>MetalVehicle</fleshType>
+    </race>
+
+    <!-- Player only: Vehicle Framework's raid picker and Vehicle Map Framework's sea-threat picker both skip it. -->
+    <enabled>Player</enabled>
+    <properties>
+      <manhunterTargetsVehicle>true</manhunterTargetsVehicle>
+      <winterSpeedMultiplier>1</winterSpeedMultiplier>
+      <riverCost>1</riverCost>
+      <visibilityWeight>24</visibilityWeight>
+
+      <track Class="Vehicles.VehicleTrack_Wake">
+        <speed>1</speed>
+      </track>
+    </properties>
+
+    <components>
+      <li>
+        <key>Body</key>
+        <label>Body</label>
+        <health>11500</health>
+        <depth>External</depth>
+        <hitbox>
+          <side>Body</side>
+        </hitbox>
+      </li>
+    </components>
+
+    <comps>
+      <li Class="VehicleMapFramework.CompProperties_RelatedBuildCommands"/>
+      <li Class="VehicleMapFramework.CompProperties_DelayedKill">
+        <message>VMF_BeginToSink</message>
+        <effecterDef>MVO_SinkSplash</effecterDef>
+        <moveVector>(0,0,-0.05)</moveVector>
+      </li>
+      <!-- no CompProperties_NpcVehicleMap: it is never an NPC ship -->
+    </comps>
+
+    <modExtensions>
+      <!-- Deck map, 15 x 32 cells, row 0 at the stern. Columns 0 and 14 lie off the hull (as on the Keel).
+           offsetX = where the map's centre sits in the X-facing sprite, in cells from the sprite's centre:
+           the deck is centred on hull point (0,-1.5) and every sprite draws the deck 0.6 above its centre. -->
+      <li Class="VehicleMapFramework.VehicleMapProps">
+        <size>(15,32)</size>
+        <offsetNorth>(0,0,-0.9)</offsetNorth>
+        <offsetSouth>(0,0,2.1)</offsetSouth>
+        <offsetEast>(-1.5,0,0.6)</offsetEast>
+        <edgeSpace>
+          <space>0.2</space>
+        </edgeSpace>
+        <emptyStructureCellRects>
+          <li>(4,0,4,1)</li>
+          <li>(10,0,10,1)</li>
+          <li>(3,1,3,3)</li>
+          <li>(11,1,11,3)</li>
+          <li>(2,4,2,5)</li>
+          <li>(12,4,12,5)</li>
+          <li>(1,6,1,11)</li>
+          <li>(13,6,13,11)</li>
+          <li>(1,20,1,25)</li>
+          <li>(13,20,13,25)</li>
+          <li>(2,25,2,27)</li>
+          <li>(12,25,12,27)</li>
+          <li>(3,28,3,29)</li>
+          <li>(11,28,11,29)</li>
+          <li>(4,30,4,31)</li>
+          <li>(10,30,10,31)</li>
+        </emptyStructureCellRects>
+        <outOfBoundsCellRects>
+          <li>(0,0,3,0)</li>
+          <li>(11,0,14,0)</li>
+          <li>(0,1,2,3)</li>
+          <li>(12,1,14,3)</li>
+          <li>(0,4,1,5)</li>
+          <li>(13,4,14,5)</li>
+          <li>(0,6,0,31)</li>
+          <li>(14,6,14,31)</li>
+          <li>(1,26,1,31)</li>
+          <li>(13,26,13,31)</li>
+          <li>(2,28,2,31)</li>
+          <li>(12,28,12,31)</li>
+          <li>(3,30,3,31)</li>
+          <li>(11,30,11,31)</li>
+        </outOfBoundsCellRects>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleDef>
+</Defs>

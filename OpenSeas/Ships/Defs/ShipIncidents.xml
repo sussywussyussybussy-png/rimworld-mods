@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ship encounters (Source/ShipEncounters.cs). They need open sea at a map edge; each is also in the dev menu. -->
+<Defs>
+  <IncidentDef Name="OS_ShipIncidentBase" Abstract="True">
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <minRefireDays>4</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipTrader</defName>
+    <label>trade ship</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipTrader</workerClass>
+    <baseChance>2.2</baseChance>
+    <minRefireDays>5</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipConvoy</defName>
+    <label>merchant convoy</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipConvoy</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>10</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipTradingFleet</defName>
+    <label>trading fleet</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipTradingFleet</workerClass>
+    <baseChance>0.9</baseChance>
+    <minRefireDays>10</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipSmugglers</defName>
+    <label>smugglers</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipSmugglers</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>12</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipSlavers</defName>
+    <label>slave traders</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipSlavers</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipWanderers</defName>
+    <label>wandering boats</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipWanderers</workerClass>
+    <baseChance>2.0</baseChance>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPasser</defName>
+    <label>passing ship</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPasser</workerClass>
+    <baseChance>2.0</baseChance>
+    <minRefireDays>2</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPilgrims</defName>
+    <label>pilgrim boat</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPilgrims</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipYacht</defName>
+    <label>noble's yacht</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipYacht</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>10</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipFishing</defName>
+    <label>fishing fleet</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipFishing</workerClass>
+    <baseChance>1.5</baseChance>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipRoyal</defName>
+    <label>royal procession</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipRoyal</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipMilitary</defName>
+    <label>military passing</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipMilitary</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>12</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipGhost</defName>
+    <label>ghost ship</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipGhost</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>20</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipRefugees</defName>
+    <label>refugee boat</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipRefugees</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPirateScouts</defName>
+    <label>pirate scouts</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPirateScouts</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPirateFleet</defName>
+    <label>pirate fleet</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPirateFleet</workerClass>
+    <category>ThreatBig</category>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>15</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPirateWanderers</defName>
+    <label>pirates at sea</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPirateWanderers</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.9</baseChance>
+    <minRefireDays>6</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipShoreRaid</defName>
+    <label>raiders from the sea</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipShoreRaid</workerClass>
+    <category>ThreatBig</category>
+    <baseChance>0.9</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipNetFishers</defName>
+    <label>trawlers</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipNetFishers</workerClass>
+    <baseChance>1.2</baseChance>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPirateNetFishers</defName>
+    <label>pirate trawlers</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPirateNetFishers</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipPirateRodFishers</defName>
+    <label>pirate fishing boat</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipPirateRodFishers</workerClass>
+    <category>ThreatSmall</category>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>8</minRefireDays>
+  </IncidentDef>
+  <IncidentDef ParentName="OS_ShipIncidentBase">
+    <defName>OS_ShipKamikaze</defName>
+    <label>fire ship</label>
+    <workerClass>OpenSeas.IncidentWorker_ShipKamikaze</workerClass>
+    <category>ThreatBig</category>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>12</minRefireDays>
+  </IncidentDef>
+</Defs>

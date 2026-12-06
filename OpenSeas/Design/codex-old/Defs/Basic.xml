@@ -1,0 +1,155 @@
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Underfoot</defName><label>Underfoot</label>
+    <description>Knuckles tap the underside of the dock. A second set of footsteps stops when its chosen walker does.\n\nKeep the marked walker inland or send another colonist to walk the parley rail and take their place.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Underfoot</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>3.6</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Underfoot</species><station>OS_Tide_ParleyRail</station><call>OS_TideSound_WetStep1</call><rule>Keep the marked walker inland or send another colonist to walk the parley rail and take their place.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>Underfoot field note</label><text>The knocks answer a heel strike, even when nobody else can hear the boot.</text></li>
+        <li><threshold>2</threshold><label>Underfoot containment note</label><text>Keep the marked walker inland or send another colonist to walk the parley rail and take their place.</text></li>
+        <li><threshold>3</threshold><label>Underfoot final observation</label><text>Across dry ground the animal loses the rhythm.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Underfoot</defName><label>Underfoot</label><race>OS_Tide_Underfoot</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Underfoot</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Underfoot</defName><label>Underfoot</label><useDescriptionFrom>OS_Tide_Underfoot</useDescriptionFrom><category>Basic</category><orderInCategory>700</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Underfoot</uiIconPath><linkedThings><li>OS_Tide_Underfoot</li></linkedThings><linkedIncidents><li>OS_Tide_Underfoot_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Underfoot_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Underfoot_Arrival</defName><label>Underfoot</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_MarrowChoir</defName><label>the Marrow Choir</label>
+    <description>Barnacles have rooted in a joint of bone. A chord rises when a living skeleton passes.\n\nA powered cold cradle slows the colony. Keep the specimen in range of its coils.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/MarrowChoir</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>MarrowChoir</species><station>OS_Tide_ColdCradle</station><call>OS_TideSound_ReefCrackleLoop</call><rule>A powered cold cradle slows the colony. Keep the specimen in range of its coils.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>the Marrow Choir field note</label><text>The loudest note comes from bone that still carries weight.</text></li>
+        <li><threshold>2</threshold><label>the Marrow Choir containment note</label><text>A powered cold cradle slows the colony. Keep the specimen in range of its coils.</text></li>
+        <li><threshold>3</threshold><label>the Marrow Choir final observation</label><text>The wardens recognise their own voices in the upper register.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_MarrowChoir</defName><label>the Marrow Choir</label><race>OS_Tide_MarrowChoir</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/MarrowChoir/Body</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_MarrowChoir</defName><label>the Marrow Choir</label><useDescriptionFrom>OS_Tide_MarrowChoir</useDescriptionFrom><category>Basic</category><orderInCategory>701</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/MarrowChoir</uiIconPath><linkedThings><li>OS_Tide_MarrowChoir</li></linkedThings><linkedIncidents><li>OS_Tide_MarrowChoir_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_MarrowChoir_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_MarrowChoir_Arrival</defName><label>the Marrow Choir</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_NinthBell</defName><label>the Ninth Bell</label>
+    <description>A bell sounds below the water. A translucent animal opens its mouth at every stroke.\n\nAt dusk count the strokes. Send a colonist to answer from the shore bell with one additional stroke.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/NinthBell</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>NinthBell</species><station>OS_Tide_BellFrame</station><call>OS_TideSound_BellDry</call><rule>At dusk count the strokes. Send a colonist to answer from the shore bell with one additional stroke.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>the Ninth Bell field note</label><text>The pause after the last stroke is long enough for a reply.</text></li>
+        <li><threshold>2</threshold><label>the Ninth Bell containment note</label><text>At dusk count the strokes. Send a colonist to answer from the shore bell with one additional stroke.</text></li>
+        <li><threshold>3</threshold><label>the Ninth Bell final observation</label><text>The mouth stays open until the shore answers.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_NinthBell</defName><label>the Ninth Bell</label><race>OS_Tide_NinthBell</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/NinthBell/Body</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.9</drawSize></bodyGraphicData><swimmingGraphicData><texPath>OpenSeas/Tides/NinthBell/Swimming</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.9</drawSize></swimmingGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_NinthBell</defName><label>the Ninth Bell</label><useDescriptionFrom>OS_Tide_NinthBell</useDescriptionFrom><category>Basic</category><orderInCategory>702</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/NinthBell</uiIconPath><linkedThings><li>OS_Tide_NinthBell</li></linkedThings><linkedIncidents><li>OS_Tide_NinthBell_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_NinthBell_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_NinthBell_Arrival</defName><label>the Ninth Bell</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_GoodNeighbour</defName><label>the Good Neighbour</label>
+    <description>A neatly dressed cut of meat lies on the shore. Something waits beside it with both hands empty.\n\nCollect each gift before the next delivery. Stock the feeding platform to make a reciprocal offering.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/GoodNeighbour</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>3.6</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>GoodNeighbour</species><station>OS_Tide_Feeder</station><call>OS_TideSound_WetStep2</call><rule>Collect each gift before the next delivery. Stock the feeding platform to make a reciprocal offering.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>the Good Neighbour field note</label><text>The cuts match the distance between the two smallest claws.</text></li>
+        <li><threshold>2</threshold><label>the Good Neighbour containment note</label><text>Collect each gift before the next delivery. Stock the feeding platform to make a reciprocal offering.</text></li>
+        <li><threshold>3</threshold><label>the Good Neighbour final observation</label><text>It watches the doorway where the meat was taken.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_GoodNeighbour</defName><label>the Good Neighbour</label><race>OS_Tide_GoodNeighbour</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/GoodNeighbour</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_GoodNeighbour</defName><label>the Good Neighbour</label><useDescriptionFrom>OS_Tide_GoodNeighbour</useDescriptionFrom><category>Basic</category><orderInCategory>703</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/GoodNeighbour</uiIconPath><linkedThings><li>OS_Tide_GoodNeighbour</li></linkedThings><linkedIncidents><li>OS_Tide_GoodNeighbour_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_GoodNeighbour_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_GoodNeighbour_Arrival</defName><label>the Good Neighbour</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Shipmates</defName><label>Shipmates</label>
+    <description>Wet rope and pale roots fill an old coat. The figure remembers where the cargo was stored.\n\nCool the roots at a cold cradle. Intercept the carrier before it takes another loose stack.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Shipmates</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>3.6</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Shipmates</species><station>OS_Tide_ColdCradle</station><call>OS_TideSound_VaultDrips</call><rule>Cool the roots at a cold cradle. Intercept the carrier before it takes another loose stack.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>Shipmates field note</label><text>It takes one object from the stockpile each trip.</text></li>
+        <li><threshold>2</threshold><label>Shipmates containment note</label><text>Cool the roots at a cold cradle. Intercept the carrier before it takes another loose stack.</text></li>
+        <li><threshold>3</threshold><label>Shipmates final observation</label><text>The boots are empty. The roots remember the walk.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Shipmates</defName><label>Shipmates</label><race>OS_Tide_Shipmates</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Shipmates</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Shipmates</defName><label>Shipmates</label><useDescriptionFrom>OS_Tide_Shipmates</useDescriptionFrom><category>Basic</category><orderInCategory>704</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Shipmates</uiIconPath><linkedThings><li>OS_Tide_Shipmates</li></linkedThings><linkedIncidents><li>OS_Tide_Shipmates_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Shipmates_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Shipmates_Arrival</defName><label>Shipmates</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_ExtraHand</defName><label>the Extra Hand</label>
+    <description>There is a vacant chair on the beach. Everyone remembers who used to sit there. Nobody gives the same name.\n\nEnter one more name at the keeper's desk and leave a meal for the missing hand.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/ExtraHand</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>ExtraHand</species><station>OS_Tide_LedgerDesk</station><call>OS_TideSound_ChildHum</call><rule>Enter one more name at the keeper's desk and leave a meal for the missing hand.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>the Extra Hand field note</label><text>The kitchen has issued one more portion than the census allows.</text></li>
+        <li><threshold>2</threshold><label>the Extra Hand containment note</label><text>Enter one more name at the keeper's desk and leave a meal for the missing hand.</text></li>
+        <li><threshold>3</threshold><label>the Extra Hand final observation</label><text>The extra portion always comes back on a clean plate.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_ExtraHand</defName><label>the Extra Hand</label><race>OS_Tide_ExtraHand</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/ExtraHand</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_ExtraHand</defName><label>the Extra Hand</label><useDescriptionFrom>OS_Tide_ExtraHand</useDescriptionFrom><category>Basic</category><orderInCategory>705</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/ExtraHand</uiIconPath><linkedThings><li>OS_Tide_ExtraHand</li></linkedThings><linkedIncidents><li>OS_Tide_ExtraHand_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_ExtraHand_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_ExtraHand_Arrival</defName><label>the Extra Hand</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Heralds</defName><label>the Heralds</label>
+    <description>Silver hatchetfish gather around one person's reflection. Every eye in the shoal is turned upward.\n\nCover the viewing basin. Opening it reveals which colonist the shoal is following.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Heralds</uiIconPath>
+    <statBases><MinimumContainmentStrength>35</MinimumContainmentStrength><MoveSpeed>3.6</MoveSpeed></statBases>
+    <race><baseBodySize>1.15</baseBodySize><baseHealthScale>1.4</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Heralds</species><station>OS_Tide_BlackBasin</station><call>OS_TideSound_Sonar</call><rule>Cover the viewing basin. Opening it reveals which colonist the shoal is following.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Basic</knowledgeCategory><anomalyKnowledge>1</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>1</threshold><label>the Heralds field note</label><text>The fish draw together when the patient grows weaker.</text></li>
+        <li><threshold>2</threshold><label>the Heralds containment note</label><text>Cover the viewing basin. Opening it reveals which colonist the shoal is following.</text></li>
+        <li><threshold>3</threshold><label>the Heralds final observation</label><text>There are no bite marks on anyone the fish have watched.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Heralds</defName><label>the Heralds</label><race>OS_Tide_Heralds</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>70</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Heralds</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.9</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Heralds</defName><label>the Heralds</label><useDescriptionFrom>OS_Tide_Heralds</useDescriptionFrom><category>Basic</category><orderInCategory>706</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Heralds</uiIconPath><linkedThings><li>OS_Tide_Heralds</li></linkedThings><linkedIncidents><li>OS_Tide_Heralds_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Heralds_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Heralds_Arrival</defName><label>the Heralds</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.18</baseChance><minAnomalyThreatLevel>1</minAnomalyThreatLevel><earliestDay>8</earliestDay><minThreatPoints>0</minThreatPoints></IncidentDef>
+</Defs>

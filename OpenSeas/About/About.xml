@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Open Seas (local)</name>
+  <author>local mod</author>
+  <packageId>local.openseas</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>patrickschwarzer.waves</li>
+    <li>OELS.VehicleMapFramework</li>
+    <li>OELS.MapVehicles.OceanExpansion</li>
+    <li>local.seafaringfix</li>
+  </loadAfter>
+  <description>The open ocean, alive.
+
+Ocean swells are separate wave fronts that sweep across the map, independent of the shore waves from RimWorld: Waves. They arrive already grown out at sea, each travelling its own way around the sea's prevailing direction (which slowly turns). Most of the time the sea is calm: small, gentle swells now and then. Big ones (up to half the map wide) are occasional in fair weather and common in storms, and only in rough weather does one sometimes keep building as it crosses. Its length is its strength: when its crest passes over a raft, a boat, a swimmer or an animal (never fish), it hits it (big swells hurt swimmers and batter hulls a little) and then carries it along. You see exactly that: a dark face, a breaking foam crest and foam streaks trailing behind, where the swell really is. Big swells are common; storms bring more, bigger and faster ones, a choppy, foam-streaked sea and blowing spray, while a glassy calm lies nearly flat. Rarely, a tsunami: you get a warning, the sea draws back and the lane it will come down is marked on the water and the land. Then a monstrous wall of water about a third of the sea wide tears through from any direction (sometimes two, from different directions), out of the water and on across any land in its path to the far edge of the map, battering, sweeping away and smashing everything it reaches. Get out of its lane - inland is no refuge.
+
+Swells come in five strengths, from gentle to monstrous. A wave heavy enough catches what it hits and carries it along on its crest: swimmers tumble, stunned, swallowing water (drowning builds fast); boats are battered and swept along until they smash into something.
+
+The Devil Whale: very rarely, in a storm, something vast passes by. Twenty tiles long, only its scarred head breaks the surface; the rest is a black shape beneath. Leave it be and it leaves. Hurt it, or get in its way, and half its body heaves out of the sea with a roar that shakes the world. It never bites like an animal: it circles what angered it and strikes - lunging straight through with its maw agape, slamming its tail to hurl huge waves, wailing until everyone near freezes in terror, churning whirlpools beneath its prey - until it tires or is wounded badly enough to sink away. Every part of its body can be hit. The first time, grievous wounds drive it off. It remembers: when it returns it is scarred - torn fins, a clouded eye, harpoons still in its flesh - and if it fights again, it fights to the death, with a new and far deadlier moveset that grows more furious the closer it comes to dying. Slay it and it leaves behind the heart of the sea.
+
+Crushing the heart of the sea grants the favor of the ocean: waves never touch you; in water you are fast, never drown, never tire and fear no pressure (Ocean Overhaul's deepest depth rating); you can call the swell onto a spot (waves from every side, then a towering wave crashing down for 500 damage), open a deep whirlpool that swallows everything and gives it back drowned, and command the strength of every tide in the world up to 1000%.
+
+The Beachcomber: a crab the size of a house, a little smaller than the Devil Whale and by far the gentlest thing in the sea. He lives on the shore, not the deep, and he is never still: he fidgets, taps his feet, clicks his claws and watches whoever walks past. He comes by to comb your beach - digging up what the tide buried, eating what washed up dead, and now and then taking something of yours that caught his eye and leaving something he thinks is worth as much. What he likes he sticks to his shell, and you can see it there. Some evenings he comes ashore to dance, to his own tune, with hundreds of crablings; colonists who join in go home happy. Every so often he hauls out to molt, leaving his old shell on your beach with everything that was stuck to it, and rests there soft and defenceless. Sometimes he only walks past under the water and waves. Be kind to him and he grows fond of you, and brings a pearl. You can shoo him off, and he will sulk.
+
+He does not want to fight. Hurt him enough and he will: pinching, slamming his crusher claw, scuttling sideways straight through you, blowing bursting bubbles, burrowing to burst up beneath you, and "the drop" - which you will know when the music stops. His shell turns most blows and his claws nearly all, but hit him hard enough and he lands on his back, soft belly up. The first time he is badly hurt he throws off his shell and runs for the sea, and he holds the grudge; fight him again and it is to the death. His shell and hide give chitin; beaten, he drops his castanets (click them on a shore and he comes to dance - or, if he is dead or sulking, only his crablings do); killed, his cutting claw (a weapon with three moves of its own: clamp someone and hurl them, snap it shut to fire a cavitation jet down a line, or sweep it round to cut everyone close), the stone of balance from behind his eyes, a pearl and a great deal of crab meat.
+
+Dev mode (Open Seas): "Summon the Devil Whale", "Summon the Scarred Devil Whale", "Provoke the Devil Whale", "Make the Devil Whale leap", "Send a monstrous wave", "Send a tsunami", "Tsunami warning", "Spawn the heart of the sea"; "Crab: comb the beach", "Crab: rave", "Crab: molt", "Crab: pass by (the wave)", "Crab: provoke (start the fight)", one "Crab: ... now" for each of his attacks, "Crab: flip him on his back", "Crab: fondness +4", "Crab: send him home".
+
+Sea weather (at sea only, by latitude): sea squalls, tropical storms and hurricanes in warm waters, polar gales in cold ones, sea fog and glassy calm. Whirlpools and waterspouts turn up now and then, mostly in storms.
+
+Flotsam drifts in from the open sea: driftwood, lost cargo, the odd bottle.
+
+Loose things at sea: out on the open water, floating items and bodies are carried by the current and shoved or swept along by the swells; only within 14 tiles of land does Waves' drift ashore pull them in. What drifts off the edge of the sea is lost to it (except your own dead and the heart of the sea).
+
+The Devil Whale fights to its own score, mixed live with the fight: it rises with the whale, goes muffled when the whale dives under, gives way to its roars, and quickens as the end nears. The Beachcomber has two tunes of his own, a dance and a quarrel, both kept in time by claw-clicks; his dance follows the music beat for beat, and goes on (quietly) while the game is paused.
+
+Sea life surfaces: fish now and then, and very rarely something enormous from the deep. What comes up depends on how deep it normally lives and where in the world the map is. Everything that surfaces goes back down after a while.
+
+Fishing from ships on the world map: a ship caravan out at sea can stop and "Fish here" - everyone aboard who can fish does, at their own Fishing speed and yield (the Animals skill), more fishers bringing in more - or go net fishing with fishing nets rigged at its decks' sides, filling them a little on every stretch of sea it sails through (coasts and cold waters are richest, dawn and dusk best). The fish are the sea's own for those waters; every stretch of sea can be fished out for a while.
+
+With Ocean Overhaul - Vehicles: its cogs, carracks, longships and cruisers sail in Open Seas' own encounters too - traders, slavers, convoys, wanderers and pirates - armed and crewed its way, their decks laid out in the encounter's style (a merchant's cargo, a noble's furnishings, a pirate's barricades and loot, a navy's sandbags and shells). Its armed pirate ships fight your ships with its own sea-battle captain, and Open Seas' pirate orders take over to patrol, raid and board. Every other ship - the raft mod's hulls, Age of Sail's, rowboats and the rest - turns as smoothly as its own.
+
+Swimmer's exhaustion: a swimmer who runs out of energy in deep water struggles, slows down and starts slipping under, instead of being anesthetized on the spot. The raft mod's Float keeps them up.
+
+Settings (Mod settings > Open Seas): ocean swell intensity from 0% (off) to 100%, how often tsunamis, sea weather, flotsam, surfacing and the Beachcomber's visits happen, and how loud the leviathans' music is.
+
+Works with any of the related mods missing.</description>
+</ModMetaData>

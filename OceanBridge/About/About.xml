@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Ocean Floor + Reefkin Bridge</name>
+  <author>local patch</author>
+  <packageId>local.oceanfloorreefkinbridge</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>we1tall.depths</packageId>
+      <displayName>Ocean Floor</displayName>
+    </li>
+    <li>
+      <packageId>pigeaca.reefkin</packageId>
+      <displayName>Reefkin – Ocean Overhaul</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>we1tall.depths</li>
+    <li>pigeaca.reefkin</li>
+    <li>pigeaca.oceanoverhaul.events</li>
+    <li>pigeaca.oceanoverhaul.strangeseas</li>
+    <li>OELS.MapVehicles.OceanExpansion</li>
+  </loadAfter>
+  <description>Local compatibility patch between Ocean Floor and Reefkin – Ocean Overhaul. Load it last.
+
+- Ocean Floor sea creatures no longer suffocate out of water (anywhere).
+- One set of stats for both mods: Reefkin's Water breathing and Depth rating.
+  * Ocean Floor gear, the Ocean Floor gills / deep body genes and Ocean Floor sea animals count toward them.
+  * Ocean Floor's own checks (gills, deep body, sealed suit, breathing under its sea) read them, so Reefkin gear, genes and creatures work on Ocean Floor maps.
+- Reefkin sea creatures no longer suffocate while in Ocean Floor water.
+- Ocean Floor's sea atlas is gone: no button or window, no "seen"/"caught" messages, research bonus, milestone letters, study order, first step or atlas wording (English).
+- Ocean Floor's "sea decor" Architect tab and its twelve buildings are gone.
+- New "waterproof" condition (permanent, whole body): full water breathing, depth rating 3, and immune to every water hazard of both mods (drowning, pressure, ascent sickness, decompression and bends, nitrogen, out of water). Add it in dev mode or a scenario.
+
+Lives in the local Mods folder, so Steam updates do not touch it.</description>
+</ModMetaData>

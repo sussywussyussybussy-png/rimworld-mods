@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Patient Guest (Ultimate, parley rail): the race, kind, codex entry, arrival, its appointment hediff, the thoughts
+     it leaves and its voice. Its mind is Source/Tides/Species/PatientGuest.cs; its sounds are made by
+     Source/AudioGen/Tides/PatientGuest.ps1 into Aquatic/Sounds/OpenSeas/Tides/PatientGuest/. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_PatientGuest</defName>
+    <label>the Patient Guest</label>
+    <description>A narrow eel that stands upright in the water, as politely as a guest at a door. It names one person and a date three mornings away, and until then it only waits: it follows its guest along the shore and says, every morning, how many mornings are left.\n\nBefore the date nothing harms it. It sinks, and comes back a little closer. On the date it leaves the water for the one it named, and for nobody else.\n\nIt can be spoken to from a parley rail, once a day.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/PatientGuest</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>130</MinimumContainmentStrength>
+      <MoveSpeed>4.8</MoveSpeed>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <PsychicSensitivity>0.5</PsychicSensitivity>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>needle teeth</label>
+        <capacities><li>Bite</li></capacities>
+        <power>24</power>
+        <cooldownTime>2.0</cooldownTime>
+        <armorPenetration>0.45</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>coil</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>17</power>
+        <cooldownTime>2.6</cooldownTime>
+        <armorPenetration>0.2</armorPenetration>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>10</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>3000~6000</soundCallIntervalRange>
+      <soundCallIntervalAggressiveFactor>0.3</soundCallIntervalAggressiveFactor>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_PatientGuest_Call</soundCall>
+          <soundAngry>OS_Tide_PatientGuest_Name</soundAngry>
+          <soundWounded>OS_Tide_PatientGuest_Wounded</soundWounded>
+          <soundDeath>OS_Tide_PatientGuest_Death</soundDeath>
+          <soundAttack>OS_Tide_PatientGuest_Attack</soundAttack>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>PatientGuest</species>
+        <longBody><skin>PatientGuest</skin><surfaced>0.6</surfaced><wave>0.25</wave><lash>8</lash><lashEvery>160</lashEvery></longBody>
+        <behaviour>OpenSeas.Tides.Species.PatientGuest</behaviour>
+        <station>OS_Tide_ParleyRail</station>
+        <call>OS_Tide_PatientGuest_Call</call>
+        <rule>A guest until its date: harm only sends it under, and it comes back closer. A negotiator at a parley rail may move the date, once a day.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>3</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>3</threshold><label>the Patient Guest: tally marks</label><text>Its flank carries small cuts in sets of three, like tally marks. {PAWN_nameDef} counted them twice and got two different numbers. One set, it seems, for every appointment it has kept.</text></li>
+          <li><threshold>6</threshold><label>the Patient Guest: untouchable</label><text>Before the date it cannot really be hurt. Wounded, it goes under and comes back hours later, whole and a little nearer. It holds no grudge. It simply stands closer.</text></li>
+          <li><threshold>9</threshold><label>the Patient Guest: terms</label><text>Speech moves the date. A good liar at the parley rail buys a morning; a poor one is noticed, and the date comes forward. It will also accept a substitute, if one is offered freely.</text></li>
+          <li><threshold>12</threshold><label>the Patient Guest: the morning</label><text>On the date it leaves the water. Doors, walls and people between it and its guest are only things in the way. If its guest is not here, it waits. It has always been very good at waiting.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_PatientGuest</defName>
+    <label>the Patient Guest</label>
+    <race>OS_Tide_PatientGuest</race>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>450</combatPower>
+    <overrideDeathOnDownedChance>0.3</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/PatientGuest</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.65</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_PatientGuest</defName>
+    <label>the Patient Guest</label>
+    <useDescriptionFrom>OS_Tide_PatientGuest</useDescriptionFrom>
+    <category>Ultimate</category>
+    <orderInCategory>714</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/PatientGuest</uiIconPath>
+    <linkedThings><li>OS_Tide_PatientGuest</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_PatientGuest_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_PatientGuest_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_PatientGuest_Arrival</defName>
+    <label>the Patient Guest</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.06</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>60</earliestDay>
+    <minThreatPoints>600</minThreatPoints>
+  </IncidentDef>
+
+  <!-- the morning of the appointment: very fast, very strong, past pain -->
+  <HediffDef>
+    <defName>OS_Tide_PatientGuest_Appointment</defName>
+    <label>appointment</label>
+    <description>It is the morning of the appointment. Nothing else matters to it now.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.45, 0.40)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <statOffsets><MoveSpeed>2.4</MoveSpeed></statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_PatientGuest_Named</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>an appointment</label><description>Something in the water said my name and a date. Every morning it tells me how many mornings are left.</description><baseMoodEffect>-10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_PatientGuest_Due</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the morning of the appointment</label><description>It is morning. It came out of the water, and it is coming for me.</description><baseMoodEffect>-20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_PatientGuest_Kept</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>it kept its appointment</label><description>I watched it carry them into the sea. It was so gentle about it.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_PatientGuest_Cancelled</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>appointment cancelled</label><description>The thing that had my name is dead. Nobody is coming for me in the morning.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================================================== voice ===================================================== -->
+  <SoundDef><defName>OS_Tide_PatientGuest_Call</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Call</clipFolderPath></li></grains>
+    <volumeRange>14~20</volumeRange><pitchRange>0.97~1.03</pitchRange><distRange>6~60</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Countdown</defName><context>MapOnly</context><maxVoices>1</maxVoices><subSounds><li>
+    <onCamera>true</onCamera>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Countdown</clipFolderPath></li></grains>
+    <volumeRange>26~32</volumeRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Appointment</defName><context>MapOnly</context><maxVoices>1</maxVoices><subSounds><li>
+    <onCamera>true</onCamera>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Appointment</clipFolderPath></li></grains>
+    <volumeRange>62~70</volumeRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Name</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Name</clipFolderPath></li></grains>
+    <volumeRange>16~22</volumeRange><pitchRange>0.96~1.04</pitchRange><distRange>4~50</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Rush</defName><sustain>true</sustain><context>MapOnly</context><maxVoices>2</maxVoices><priorityMode>PrioritizeNearest</priorityMode><subSounds><li>
+    <muteWhenPaused>true</muteWhenPaused>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Rush</clipFolderPath></li></grains>
+    <volumeRange>14~22</volumeRange><pitchRange>0.9~1.1</pitchRange><distRange>4~45</distRange>
+    <sustainLoop>false</sustainLoop><sustainIntervalRange>-0.35~0.0</sustainIntervalRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Sink</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Sink</clipFolderPath></li></grains>
+    <volumeRange>24~32</volumeRange><pitchRange>0.95~1.05</pitchRange><distRange>8~75</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Rise</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Rise</clipFolderPath></li></grains>
+    <volumeRange>24~30</volumeRange><pitchRange>0.95~1.05</pitchRange><distRange>8~75</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Attack</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Attack</clipFolderPath></li></grains>
+    <volumeRange>20~28</volumeRange><pitchRange>0.94~1.06</pitchRange><distRange>5~55</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Wounded</defName><context>MapOnly</context><maxVoices>2</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Wounded</clipFolderPath></li></grains>
+    <volumeRange>16~24</volumeRange><pitchRange>0.95~1.05</pitchRange><distRange>5~55</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+  <SoundDef><defName>OS_Tide_PatientGuest_Death</defName><context>MapOnly</context><maxVoices>1</maxVoices><subSounds><li>
+    <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/PatientGuest/Death</clipFolderPath></li></grains>
+    <volumeRange>28~34</volumeRange><distRange>8~80</distRange><repeatMode>NeverTwice</repeatMode>
+  </li></subSounds></SoundDef>
+</Defs>

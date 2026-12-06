@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Seafaring Fix: the sea biomes list the game's normal deep water instead of the raft mod's copies (which it adds
+     to Ocean and Lake). Does nothing if the raft mod isn't loaded. The rest of the switch is in the code (NormalSea). -->
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/BiomeDef/terrainsByFertility/li/terrain[text()="MVO_WaterOceanDeepPassable"]</xpath>
+    <value>
+      <terrain>WaterOceanDeep</terrain>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/BiomeDef/terrainsByFertility/li/terrain[text()="MVO_WaterDeepPassable"]</xpath>
+    <value>
+      <terrain>WaterDeep</terrain>
+    </value>
+  </Operation>
+</Patch>

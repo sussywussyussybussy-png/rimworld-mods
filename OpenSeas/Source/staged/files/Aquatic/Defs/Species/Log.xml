@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the Log : the anomaly's defs (race, kind, codex entry, arrival incident, its hediff, jobs and sounds).
+     Its mind is Source/Tides/Species/Log.cs (class LogLedger); its sounds are made by Source/AudioGen/Tides/Log.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Log</defName>
+    <label>the Log</label>
+    <description>A ship's ledger washed ashore, swollen with seawater. It should be pulp. The pages turn cleanly, and they are filled in the handwriting of whoever last opened it.\n\nEvery dawn it writes an entry about one of the colonists and an hour later that day. At that hour, what it wrote happens.\n\nSubmerge the ledger in the black basin. Each day it stays dry, another page fills in.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Log</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>65</MinimumContainmentStrength>
+      <MoveSpeed>0</MoveSpeed>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.50</ArmorRating_Heat>
+      <Flammability>0.1</Flammability>
+      <PsychicSensitivity>1.5</PsychicSensitivity>
+    </statBases>
+    <race>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>5</baseHealthScale>
+      <doesntMove>true</doesntMove>
+      <bloodDef>Filth_Water</bloodDef>
+      <soundCallIntervalRange>2500~6000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Log_Page</soundCall>
+          <soundWounded>OS_Tide_Log_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Log_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li><label>swollen boards</label><capacities><li>Blunt</li></capacities><power>5</power><cooldownTime>3</cooldownTime></li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Log</species>
+        <behaviour>OpenSeas.Tides.Species.LogLedger</behaviour>
+        <!-- it never moves; it only shivers when an entry is nearly due (Life.cs) -->
+        <life><bob>0</bob><sway>0</sway><hop>0</hop><ripples>false</ripples></life>
+        <station>OS_Tide_BlackBasin</station>
+        <call>OS_Tide_Log_Page</call>
+        <ambient>OS_Tide_Log_Drips</ambient>
+        <rule>Submerge the ledger in the black basin. Each day it stays dry, another page fills in.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>2</threshold><label>the Log: the hand</label><text>{PAWN_nameDef} has compared the entries. The handwriting always belongs to the last person who opened the ledger, and the next entry is always about them. Studying it counts as opening it.</text></li>
+          <li><threshold>4</threshold><label>the Log: the basin</label><text>The ink runs backwards when the book is immersed. Every entry dated today unwrites itself, and the next dawn's page stays blank. Submerge the ledger in the black basin each day it stays dry.</text></li>
+          <li><threshold>6</threshold><label>the Log: dry pages</label><text>Each day it stays dry, another page fills in. After the fourth dry day it writes two entries each dawn, and the entries are worse.</text></li>
+          <li><threshold>9</threshold><label>the Log: the first page</label><text>Every recovered page begins with the reader's own name. The oldest page, under the ship's weather, begins with {PAWN_nameDef}'s.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Log</defName>
+    <label>the Log</label>
+    <race>OS_Tide_Log</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>140</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Log</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Log</defName>
+    <label>the Log</label>
+    <useDescriptionFrom>OS_Tide_Log</useDescriptionFrom>
+    <category>Advanced</category>
+    <orderInCategory>713</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Log</uiIconPath>
+    <linkedThings><li>OS_Tide_Log</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Log_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Log_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Log_Arrival</defName>
+    <label>the Log</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.1</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <minThreatPoints>250</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ the written fates -->
+  <HediffDef>
+    <defName>OS_Tide_Log_Brine</defName>
+    <label>brine in the lungs</label>
+    <description>Seawater in the lungs that was never swallowed. It is coughed up a little at a time, over a day or so. More of it, and the body drowns on dry land.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.75, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <lethalSeverity>1</lethalSeverity>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <makesSickThought>true</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.6</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>a wet cough</label>
+        <capMods><li><capacity>Breathing</capacity><offset>-0.1</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>brine in the lungs</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.3</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>drowning on land</label>
+        <painOffset>0.18</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.55</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.85</minSeverity>
+        <label>drowning</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.25</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.8</offset></li>
+          <li><capacity>Consciousness</capacity><setMax>0.3</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>OS_Tide_Log_Walk</defName>
+    <driverClass>OpenSeas.Tides.Species.LogWalkDriver</driverClass>
+    <reportString>walking into the sea, as it was written.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>OS_Tide_Log_Read</defName>
+    <driverClass>OpenSeas.Tides.Species.LogReadDriver</driverClass>
+    <reportString>reading TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/Log) -->
+  <SoundDef>
+    <defName>OS_Tide_Log_Page</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Page</clipFolderPath></li></grains>
+        <volumeRange><min>14</min><max>20</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+        <distRange><min>4</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Quill</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Quill</clipFolderPath></li></grains>
+        <volumeRange><min>18</min><max>24</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>4</min><max>40</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Drip</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Drip</clipFolderPath></li></grains>
+        <volumeRange><min>16</min><max>22</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.1</max></pitchRange>
+        <distRange><min>4</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Drips</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.6</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Drip</clipFolderPath></li></grains>
+        <volumeRange><min>7</min><max>11</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.1</max></pitchRange>
+        <distRange><min>3</min><max>22</max></distRange>
+        <sustainLoop>false</sustainLoop>
+        <sustainIntervalRange><min>1.2</min><max>4.5</max></sustainIntervalRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Fate</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Fate</clipFolderPath></li></grains>
+        <volumeRange><min>32</min><max>38</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.02</max></pitchRange>
+        <distRange><min>10</min><max>90</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Log/Wounded</clipFolderPath></li></grains>
+        <volumeRange><min>18</min><max>24</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <distRange><min>5</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Log_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Log/Death/Death</clipPath></li></grains>
+        <volumeRange><min>26</min><max>30</max></volumeRange>
+        <distRange><min>8</min><max>60</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

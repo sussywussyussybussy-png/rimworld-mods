@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Each merge puts buttons into one of UI Rethemed's groups.
+       group:        the group's name as shown on the bar.
+       groupHint:    buttons that are in that group, used to find it if it has been renamed.
+       buttons:      main buttons to move in, by defName.
+       buttonLabels: main buttons to move in, by their label (for buttons whose defName is not known in advance). -->
+
+  <MainBarMerge.MergeDef>
+    <defName>MBM_Customize</defName>
+    <group>Customize</group>
+    <groupHint>
+      <li>HatHairControlSettings</li>
+      <li>NLFaceSelectTab</li>
+      <li>Rimblings_VoiceEditor</li>
+    </groupHint>
+    <buttonLabels>
+      <li>Character</li>
+    </buttonLabels>
+  </MainBarMerge.MergeDef>
+
+  <MainBarMerge.MergeDef>
+    <defName>MBM_Animals</defName>
+    <group>Animals</group>
+    <groupHint>
+      <li>Wildlife</li>
+      <li>Animals</li>
+    </groupHint>
+    <buttons>
+      <li>PWS_DraftMapPokemon</li>
+      <li>PW_Pokedex</li>
+    </buttons>
+  </MainBarMerge.MergeDef>
+
+  <MainBarMerge.MergeDef>
+    <defName>MBM_World</defName>
+    <group>World</group>
+    <groupHint>
+      <li>World</li>
+      <li>Quests</li>
+      <li>Factions</li>
+    </groupHint>
+    <buttons>
+      <li>BN_MainButton</li>          <!-- Breaking News -->
+      <li>DeltaV_Fleets</li>          <!-- RimExodus: Delta-V fleet management -->
+    </buttons>
+  </MainBarMerge.MergeDef>
+
+</Defs>

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Beachcomber, the giant crab. He is drawn and moved by Open Seas (OpenSeas.CrabSea / CrabDrawer); these
+       pawns are only his hitboxes: one in the middle of his shell, three around it, one on each claw, there while
+       he is out of the deep water. They have no AI, no needs and no drowning, and they take no damage themselves:
+       every hit is passed to his own health. (The inert think trees are the Feeder's, Defs/Feeder.xml.) -->
+
+  <ThingDef Name="OS_CrabBase" ParentName="AnimalThingBase" Abstract="True">
+    <thingClass>OpenSeas.CrabPart</thingClass>
+    <description>A decorator crab the size of a barn: eleven tiles across the shell, hung with barnacles, weed, and whatever he has picked up along a great many shores. He lives in the deep water off the coast and comes up onto the beach to see what the tide has left. He digs, he eats what is dead, he trades in his own fashion, and on some evenings he dances. He is the least of the great things in this sea, and the only friendly one.</description>
+    <statBases>
+      <!-- Ocean Floor's levels are airless and under pressure by the game's rules; this is no concern of its. -->
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <MoveSpeed>4</MoveSpeed>
+      <MarketValue>6000</MarketValue>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.45</ArmorRating_Heat>
+      <PainShockThreshold>10</PainShockThreshold>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+    </statBases>
+    <!-- Never used by his own AI (he has none); present so combat-info mods and the right-click attack menu work. -->
+    <tools Inherit="False">
+      <li>
+        <label>claw</label>
+        <capacities><li>Cut</li></capacities>
+        <power>20</power>
+        <cooldownTime>2.5</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>BeetleLikeWithClaw</body>
+      <thinkTreeMain>OS_FeederInert</thinkTreeMain>
+      <thinkTreeConstant>OS_FeederNoReflexes</thinkTreeConstant>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <herdAnimal>false</herdAnimal>
+      <predator>false</predator>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <trainability>None</trainability>
+      <lifeExpectancy>900</lifeExpectancy>
+      <hediffGiverSets Inherit="False" />
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="OS_CrabBase">
+    <defName>OS_Crab</defName>
+    <label>Beachcomber</label>
+    <race>
+      <baseBodySize>20</baseBodySize>
+      <baseHealthScale>20</baseHealthScale>
+      <meatLabel>Beachcomber meat</meatLabel>
+      <meatColor>(238,214,196)</meatColor>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_CrabBase">
+    <defName>OS_CrabBody</defName>
+    <label>Beachcomber</label>
+    <race>
+      <baseBodySize>20</baseBodySize>
+      <baseHealthScale>20</baseHealthScale>
+      <useMeatFrom>OS_Crab</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef Name="OS_CrabKindBase" Abstract="True">
+    <label>Beachcomber</label>
+    <combatPower>900</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_CrabKindBase">
+    <defName>OS_Crab</defName>
+    <race>OS_Crab</race>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_CrabKindBase">
+    <defName>OS_CrabBody</defName>
+    <race>OS_CrabBody</race>
+  </PawnKindDef>
+
+  <!-- Hurt, and fighting back: an aggro state of his own (hostile, so colonists engage him), nothing of an animal
+       manhunter. Open Seas starts and ends it. -->
+  <MentalStateDef>
+    <defName>OS_CrabWrath</defName>
+    <label>provoked</label>
+    <stateClass>OpenSeas.MentalState_CrabWrath</stateClass>
+    <category>Aggro</category>
+    <minTicksBeforeRecovery>9999999</minTicksBeforeRecovery>
+    <recoveryMtbDays>9999</recoveryMtbDays>
+    <baseInspectLine>Provoked</baseInspectLine>
+  </MentalStateDef>
+
+  <!-- ============================================================ the rave -->
+  <JobDef>
+    <defName>OS_CrabRaveDance</defName>
+    <driverClass>OpenSeas.JobDriver_CrabRave</driverClass>
+    <reportString>dancing with the Beachcomber.</reportString>
+    <joyKind>Social</joyKind>
+    <casualInterruptible>true</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_CrabRave</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>crab rave</label>
+        <description>A crab the size of a barn came up out of the sea and danced on our beach, with all his children. I cannot stop humming it.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ============================================================ his sounds
+       Made by Source/AudioGen/CrabAudio.ps1. Played on camera: he is too big to be heard from one place. -->
+  <SoundDef>
+    <defName>OS_Crab_Click</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Click1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Click2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Click3</clipPath></li>
+        </grains>
+        <volumeRange><min>55</min><max>65</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Snap</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Snap1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Snap2</clipPath></li>
+        </grains>
+        <volumeRange><min>70</min><max>80</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Slam</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Slam1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Slam2</clipPath></li>
+        </grains>
+        <volumeRange><min>85</min><max>95</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Pop</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Pop1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Pop2</clipPath></li>
+        </grains>
+        <volumeRange><min>60</min><max>70</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.15</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Chitter</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Chitter1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Chitter2</clipPath></li>
+        </grains>
+        <volumeRange><min>60</min><max>70</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Scuttle</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Scuttle1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Scuttle2</clipPath></li>
+        </grains>
+        <volumeRange><min>45</min><max>55</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Crack</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Crack1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Crack2</clipPath></li>
+        </grains>
+        <volumeRange><min>75</min><max>85</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Dig</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Dig1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Dig2</clipPath></li>
+        </grains>
+        <volumeRange><min>55</min><max>65</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Blub</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Blub1</clipPath></li>
+        </grains>
+        <volumeRange><min>60</min><max>70</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.1</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Crab_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Call1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Call2</clipPath></li>
+        </grains>
+        <volumeRange><min>80</min><max>90</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the castanets in a colonist's hand: heard where they stand -->
+  <SoundDef>
+    <defName>OS_Crab_Castanets</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Crab/Castanets1</clipPath></li>
+        </grains>
+        <volumeRange><min>70</min><max>80</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>0</min><max>70</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

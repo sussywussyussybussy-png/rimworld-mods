@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Piers and the harbour master (Source/ShipFleet.cs, ShipWork.cs). -->
+<Defs>
+  <!-- Any water at all takes a pier (Source/ShipWork.cs gives this to every water terrain): the sea here is not always
+       the game's own bridgeable water. -->
+  <TerrainAffordanceDef>
+    <defName>OS_Pierable</defName>
+    <label>water a pier can stand in</label>
+    <order>2</order>
+  </TerrainAffordanceDef>
+
+  <!-- A pier: a sturdy wooden walkway out over the water. Trade ships berth alongside it by preference (their
+       trader steps straight onto it) and stay longer. Ships cannot sail through it. -->
+  <TerrainDef ParentName="BridgeBase">
+    <defName>OS_Pier</defName>
+    <label>pier</label>
+    <description>A sturdy wooden pier built out over the water on driven piles. Trade ships coming to your shore berth alongside a pier rather than anywhere else, their traders step straight onto it, and they stay a good while longer. Ships cannot sail through a pier.</description>
+    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
+    <bridgePropsPath>Terrain/Misc/BridgeProps</bridgePropsPath>
+    <spaceBridgePropsPath>Terrain/Misc/BridgeSpaceProps</spaceBridgePropsPath>
+    <color>(126,96,64)</color>
+    <uiIconPath>Terrain/Surfaces/Bridge_MenuIcon</uiIconPath>
+    <terrainAffordanceNeeded>OS_Pierable</terrainAffordanceNeeded>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+    </affordances>
+    <constructEffect>ConstructWood</constructEffect>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0.7</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>16</WoodLog>
+    </costList>
+    <destroyOnBombDamageThreshold>60</destroyOnBombDamageThreshold>
+  </TerrainDef>
+
+  <!-- The harbour master: hails passing ships and keeps the colony's harbour. More ships and ship events come
+       (trade ships most of all), as with the lighthouse; traders at a harbour stay longer. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_HarbourMaster</defName>
+    <label>harbour master's console</label>
+    <description>A signal console and log desk for keeping a harbour: it hails passing ships and tells them where to berth. While one stands in the colony, ships and ship events come more often - trade ships and trading fleets most of all - and traders who come ashore stay longer.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/CommsConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,4)</drawSize>
+      <color>(150,120,88)</color>
+      <damageData>
+        <rect>(0,0,3,1.8)</rect>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,2)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Mass>40</Mass>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>80</WoodLog>
+      <Steel>20</Steel>
+      <Cloth>20</Cloth>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+  </ThingDef>
+</Defs>

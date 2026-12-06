@@ -1,0 +1,26 @@
+<Defs>
+  <!-- The anomalies' minds: whatever the species behaviour wants (Source/Tides/Species), else drift near home water. -->
+  <ThinkTreeDef><defName>OS_TideMind</defName><thinkRoot Class="OpenSeas.Tides.ThinkNode_TideOnMap"><subNodes>
+    <!-- Escaping a holding platform or the vault: the vanilla escape behaviour first. -->
+    <li Class="ThinkNodeConditional_EscapingHoldingPlatform"><subNodes><li Class="JobGiver_EscapingHoldingPlatform" /></subNodes></li>
+    <li Class="OpenSeas.Tides.JobGiver_Tide"/>
+    <li Class="OpenSeas.Tides.JobGiver_TideDrift"/>
+    <li Class="JobGiver_Idle"><ticks>120</ticks></li>
+  </subNodes></thinkRoot></ThinkTreeDef>
+  <ThinkTreeDef><defName>OS_TideConstant</defName><thinkRoot Class="ThinkNode_Priority"><subNodes/></thinkRoot></ThinkTreeDef>
+  <ThingDef Name="OS_TidePawn" ParentName="BasePawn" Abstract="True">
+    <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered><tradeability>None</tradeability>
+    <statBases><ComfyTemperatureMin>-60</ComfyTemperatureMin><ComfyTemperatureMax>70</ComfyTemperatureMax><Flammability>0.3</Flammability><ToxicResistance>1</ToxicResistance><ArmorRating_Sharp>0.22</ArmorRating_Sharp><ArmorRating_Blunt>0.16</ArmorRating_Blunt><IncomingDamageFactor>0.65</IncomingDamageFactor></statBases>
+    <race><body>Devourer</body><renderTree>Misc</renderTree><thinkTreeMain>OS_TideMind</thinkTreeMain><thinkTreeConstant>OS_TideConstant</thinkTreeConstant><intelligence>ToolUser</intelligence><fleshType>EntityFlesh</fleshType><foodType>None</foodType><needsRest>false</needsRest><alwaysAwake>true</alwaysAwake><hasCorpse>false</hasCorpse><hasGenders>false</hasGenders><lifeExpectancy>400</lifeExpectancy><trainability>None</trainability><waterCellCost>1</waterCellCost><bloodDef>Filth_DarkBlood</bloodDef><bleedRateFactor>0</bleedRateFactor><soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge><lifeStageAges><li><def>EntityFullyFormed</def></li></lifeStageAges><hediffGiverSets><li>AnomalyEntity</li></hediffGiverSets></race>
+    <tools><li><label>jaw</label><capacities><li>Bite</li></capacities><power>13</power><cooldownTime>3</cooldownTime></li></tools>
+    <inspectorTabs><li>ITab_StudyNotes</li></inspectorTabs>
+    <comps><li Class="CompProperties_HoldingPlatformTarget"><baseEscapeIntervalMtbDays>45</baseEscapeIntervalMtbDays><lookForTargetOnEscape>false</lookForTargetOnEscape></li>
+      <li Class="CompProperties_AttachPoints"><points><li><offset>(-0.4,0,0.4)</offset><type>PlatformRestraint0</type></li><li><offset>(0.4,0,0.4)</offset><type>PlatformRestraint1</type></li><li><offset>(0.4,0,-0.4)</offset><type>PlatformRestraint2</type></li><li><offset>(-0.4,0,-0.4)</offset><type>PlatformRestraint3</type></li></points></li>
+      <li Class="CompProperties_ProducesBioferrite"><bioferriteDensity>1.7</bioferriteDensity></li></comps>
+  </ThingDef>
+  <!-- A thing of the sea on dry ground (the ones with a landReach, or waterOnly): TideEntity.Leash gives and takes it. -->
+  <HediffDef><defName>OS_Tide_Beached</defName><label>out of the water</label><description>A thing of the sea, out of it. It drags itself over the ground, slow and exposed, and it will not go far from the water.</description><hediffClass>HediffWithComps</hediffClass><defaultLabelColor>(0.75, 0.8, 0.9)</defaultLabelColor><isBad>false</isBad><stages><li><statFactors><MoveSpeed>0.45</MoveSpeed><IncomingDamageFactor>1.25</IncomingDamageFactor></statFactors></li></stages></HediffDef>
+  <JobDef><defName>OS_Tide_Tend</defName><driverClass>OpenSeas.Tides.TendTide</driverClass><reportString>working at TargetA.</reportString><casualInterruptible>false</casualInterruptible></JobDef>
+  <ThoughtDef><defName>OS_Tide_Dread</defName><durationDays>0.6</durationDays><stackLimit>1</stackLimit><thoughtClass>Thought_Memory</thoughtClass><stages><li><label>something in the water</label><description>I can still remember what happened by the water.</description><baseMoodEffect>-3</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>OS_Tide_Lustre</defName><durationDays>0.45</durationDays><stackLimit>1</stackLimit><thoughtClass>Thought_Memory</thoughtClass><stages><li><label>pearl stillness</label><description>For a little while I wanted everything to hold still.</description><baseMoodEffect>4</baseMoodEffect></li></stages></ThoughtDef>
+</Defs>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Dead Sea (replaces the Wrong Shore). Not a creature: a game condition of the water on ANY map with water.
+     Code: Source/Tides/Species/DeadSea.cs (DeadSeaCondition, DeadSeaMouth, DeadSeaWaterLayer, DeadSeaIncident, the dev
+     summon "[Ultimate] the Dead Sea" in Open Seas > Summon an aquatic anomaly...).
+     Art: Aquatic/Textures/OpenSeas/Tides/DeadSea/ (Source/Art/Tides/DeadSea.ps1): Hands1..3 (overlays drawn on gripped
+     pawns), Mouth (the source), Codex + Codex_Silhouette.
+     Sounds: Aquatic/Sounds/OpenSeas/Tides/DeadSea/<Sound>/ (Source/AudioGen/Tides/DeadSea.ps1). -->
+<Defs>
+  <GameConditionDef>
+    <defName>OS_Tide_DeadSea</defName>
+    <conditionClass>OpenSeas.Tides.Species.DeadSeaCondition</conditionClass>
+    <label>the Dead Sea</label>
+    <description>All the water here has gone black, and it whispers. Anything that stands in it is taken hold of by hands from below, and held harder the longer it stays. Whatever dies in the water is dragged down and does not come back.\n\nThe source is a drowned mouth in the deepest water. Destroying it ends this.</description>
+    <endMessage>The water is clearing. The whispering has stopped.</endMessage>
+    <natural>false</natural>
+    <canBePermanent>false</canBePermanent>
+    <fishPopulationOffsetPerDay>-0.3</fishPopulationOffsetPerDay>
+  </GameConditionDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_DeadSea_Arrival</defName>
+    <label>the Dead Sea</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.Species.DeadSeaIncident</workerClass>
+    <letterLabel>The Dead Sea</letterLabel>
+    <letterText>Between one wave and the next, the water stopped moving. Now it is black - every pond, every river, the sea itself - black as ink, and it is whispering.\n\nSomething is waiting under the surface with its hands open. Keep everyone out of the water: anyone standing in it will be taken hold of, and held tighter the longer they stay. Whatever dies in it will be pulled under and will not come back.\n\nThe whispering is loudest over the deepest water, where something has opened its mouth.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <baseChance>0.05</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>50</earliestDay>
+    <minRefireDays>40</minRefireDays>
+    <minThreatPoints>500</minThreatPoints>
+  </IncidentDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_DeadSea</defName>
+    <label>the Dead Sea</label>
+    <description>For a day or three, all the water on the map goes black and whispers: sea, lake, river, marsh. Hands come up from under the surface for anything standing in it, person or animal, and they hold harder the longer it stays, crushing, slowing, and finally killing. Whatever dies in the water is dragged down and deleted from the world.\n\nThe source is a drowned mouth that opens in the deepest water. It can be studied, at a cost to whoever wades out to it, and it can be destroyed, which ends the Dead Sea early. Hurting it makes every hand in the water grip harder.</description>
+    <category>Ultimate</category>
+    <orderInCategory>721</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/DeadSea/Codex</uiIconPath>
+    <linkedThings><li>OS_Tide_DeadSeaMouth</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_DeadSea_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_DeadSea_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <!-- The source: a building spawned on the deepest water cell. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Tide_DeadSeaMouth</defName>
+    <label>drowned mouth</label>
+    <description>A mouth open in the black water, as wide as a rowing boat, ringed with pale hands that reach back up out of it. Its lips move as if it were counting. This is where the hands come from.\n\nDestroying it ends the Dead Sea, but it is vast, and it spits black tar at anyone who comes near or hurts it. It is in the water: whoever wades out to it is taken hold of too, and every wound it suffers makes the hands grip harder. Most would rather wait for it to close.</description>
+    <thingClass>OpenSeas.Tides.Species.DeadSeaMouth</thingClass>
+    <category>Building</category>
+    <size>(1,1)</size>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded IsNull="True"/>
+    <useHitPoints>true</useHitPoints>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Tides/Big/Mouth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6, 6)</drawSize>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+      <isInert>true</isInert>
+    </building>
+    <statBases>
+      <MaxHitPoints>20000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-60</Beauty>
+    </statBases>
+    <killedLeavingsRanges>
+      <Bioferrite>20~35</Bioferrite>
+    </killedLeavingsRanges>
+    <inspectorTabs><li>ITab_StudyNotes</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>60000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>5</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>5</threshold><label>drowned mouth: the count</label><text>{PAWN_nameDef} watched its lips for an hour. It is counting. When someone in the water stops struggling, the count goes up by one.</text></li>
+          <li><threshold>10</threshold><label>drowned mouth: the hands</label><text>{PAWN_nameDef} confirmed the hands only reach what stands in the water. A dock, a bridge, a raft or a deck over the black water is out of their reach. They let go slowly once you are out.</text></li>
+          <li><threshold>15</threshold><label>drowned mouth: closing it</label><text>{PAWN_nameDef} wrote it plainly: destroying the mouth clears the water, but it is vast and it spits black tar at whoever comes near or hurts it, tar that gums the limbs and drags the tarred under faster. It is usually wiser to stay out of the water and wait until it closes on its own.</text></li>
+        </studyNotes>
+      </li>
+      <li Class="CompProperties_AmbientSound">
+        <sound>OS_Tide_DeadSea_Mouth</sound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The hands: grows each second in the water (DeadSeaCondition), fades by itself out of it. -->
+  <HediffDef>
+    <defName>OS_Tide_DeadSea_Hands</defName>
+    <label>the hands</label>
+    <labelNoun>drowned hands</labelNoun>
+    <description>Pale, drowned hands from under the black water have taken hold. They grip harder every moment spent in the water and let go only slowly once out of it. If they close all the way, they do not let go at all.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.72, 0.68)</defaultLabelColor>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-3.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>brushed</label>
+      </li>
+      <li>
+        <minSeverity>0.15</minSeverity>
+        <label>held</label>
+        <painOffset>0.05</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>gripped</label>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.35</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>pulled</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.3</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.6</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.3</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.85</minSeverity>
+        <label>going under</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.4</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.85</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.5</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_DeadSea_Gripped</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages><li><label>hands in the water</label><description>Something under the black water took hold of me. They were hands. Cold, soft, very many. I can still feel where they held.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_DeadSea_HeardWhispers</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages><li><label>the water whispers</label><description>The water is black and it keeps talking. It says it is warm down there. It says it kept a place for me.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ================================================================ sounds -->
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Whispers</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>2.5</sustainFadeoutTime>
+    <subSounds><li>
+      <onCamera>true</onCamera>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/DeadSea/Whispers/WhispersLoop</clipPath></li></grains>
+      <volumeRange><min>16</min><max>16</max></volumeRange>
+      <sustainAttack>3</sustainAttack>
+      <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+      <randomStartPoint>true</randomStartPoint>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Grip</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/DeadSea/Grip</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>28</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Under</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/DeadSea/Under</clipFolderPath></li></grains>
+      <volumeRange><min>30</min><max>36</max></volumeRange>
+      <pitchRange><min>0.9</min><max>1.02</max></pitchRange>
+      <distRange><min>10</min><max>85</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Onset</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <onCamera>true</onCamera>
+      <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/DeadSea/Onset/Onset</clipPath></li></grains>
+      <volumeRange><min>55</min><max>60</max></volumeRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Clear</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <onCamera>true</onCamera>
+      <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/DeadSea/Clear/Clear</clipPath></li></grains>
+      <volumeRange><min>42</min><max>48</max></volumeRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_DeadSea_Mouth</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>1.0</sustainFadeoutTime>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/DeadSea/Mouth/MouthLoop</clipPath></li></grains>
+      <volumeRange><min>16</min><max>16</max></volumeRange>
+      <distRange><min>4</min><max>40</max></distRange>
+      <sustainAttack>1</sustainAttack>
+      <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+      <randomStartPoint>true</randomStartPoint>
+    </li></subSounds>
+  </SoundDef>
+  <!-- The mouth spits tar (DeadSeaMouth.Tick / DeadSeaTarSpit). -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OS_Tide_DeadSea_TarSpit</defName>
+    <label>black tar</label>
+    <thingClass>OpenSeas.Tides.Species.DeadSeaTarSpit</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/FleshmassSpitterProjectileSheet</texPath>
+      <graphicClass>Graphic_Single_AgeSecs</graphicClass>
+      <drawSize>(1.1, 1.1)</drawSize>
+      <shaderType>Transparent</shaderType>
+      <color>(22, 20, 26)</color>
+    </graphicData>
+    <projectile>
+      <useGraphicClass>True</useGraphicClass>
+      <shadowSize>1</shadowSize>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>7</damageAmountBase>
+      <speed>26</speed>
+      <arcHeightFactor>1.4</arcHeightFactor>
+      <flyOverhead>true</flyOverhead>
+      <spinRate>12</spinRate>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>OS_Tide_DeadSea_Tar</defName>
+    <label>black tar</label>
+    <statBases><Beauty>-25</Beauty><Cleanliness>-12</Cleanliness></statBases>
+    <graphicData><texPath>Things/Filth/Spatter</texPath><color>(14, 12, 18, 230)</color></graphicData>
+    <filth>
+      <disappearsInDays>6~9</disappearsInDays>
+      <rainWashes>false</rainWashes>
+      <cleaningWorkToReduceThickness>140</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+    </filth>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_Tide_DeadSea_Tarred</defName>
+    <label>tarred</label>
+    <description>Coated in the drowned mouth's black tar. It is heavy, it will not come off, and it gums the joints. In the black water, the hands find a tarred body easier to hold.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.35, 0.33, 0.4)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.3</initialSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-1.2</severityPerDay></li></comps>
+    <stages>
+      <li><label>spattered</label><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.4</minSeverity><label>coated</label><capMods><li><capacity>Moving</capacity><offset>-0.3</offset></li><li><capacity>Manipulation</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>0.75</minSeverity><label>smothered</label><capMods><li><capacity>Moving</capacity><offset>-0.5</offset></li><li><capacity>Manipulation</capacity><offset>-0.3</offset></li><li><capacity>Breathing</capacity><offset>-0.15</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+</Defs>

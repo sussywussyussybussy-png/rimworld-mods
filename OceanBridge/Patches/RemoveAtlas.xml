@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor's sea atlas, removed. Depths.SeaAtlas itself stays: it is also the mod's internal list of sea animals
+     (size tiers for tanks and catching). Everything a player sees of it goes; OceanBridge.dll does the code side. -->
+<Patch>
+
+  <!-- The button and window. Only Ocean Floor's dev self-tests look it up by name. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/MainButtonDef[defName="DP_SeaAtlas"]</xpath>
+  </Operation>
+
+  <!-- The tissue-sample bill keeps working; it just no longer points at the atlas. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="DP_ReadTissueSample"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="DP_ReadTissueSample"]/description</xpath>
+      <value>
+        <description>Read one tissue sample of a sea animal. It may show the trace of one of the genes that kind of animal carries, or nothing. When enough traces of one gene from one kind of animal have been read, a genepack is made of them.</description>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

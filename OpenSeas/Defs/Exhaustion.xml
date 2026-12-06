@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Replaces Waves' "out of energy in deep water -> anesthetized" with a gradual struggle. -->
+  <HediffDef>
+    <defName>OS_SwimExhaustion</defName>
+    <label>swimmer's exhaustion</label>
+    <description>Too tired to keep swimming properly. Arms and legs are giving out: the swimmer slows down and, when fully spent, starts slipping under the surface between breaths. Rest on a boat, on land or with a float to recover.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.75, 0.95)</defaultLabelColor>
+    <initialSeverity>0.05</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <label>tiring</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>struggling</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.30</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>going under</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.45</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.40</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.10</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.98</minSeverity>
+        <label>spent</label>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.55</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.50</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.20</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

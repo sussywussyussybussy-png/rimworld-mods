@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor (we1tall.depths) + Reefkin (pigeaca.reefkin) bridge.
+     Reefkin's AC_WaterBreathing and AC_DepthRating are the one set of stats; OceanBridge.dll makes Ocean Floor read them. -->
+<Patch>
+
+  <!-- 1. Ocean Floor's "out of water" (Depths.MapComponent_Stranded) no longer hurts or kills. Its code still adds the hediff
+          (+0.04 per check, it kills only through lethalSeverity), so it is kept as a hidden, harmless def. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffDef[defName="DP_OutOfWater"]</xpath>
+    <value>
+      <HediffDef>
+        <defName>DP_OutOfWater</defName>
+        <label>out of water</label>
+        <description>A creature of the sea on a dry floor. (Disabled by the Ocean Floor + Reefkin Bridge: it does no harm.)</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.55, 0.75, 1)</defaultLabelColor>
+        <isBad>false</isBad>
+        <initialSeverity>0.01</initialSeverity>
+        <maxSeverity>0.01</maxSeverity>
+        <scenarioCanAdd>false</scenarioCanAdd>
+        <stages>
+          <li>
+            <becomeVisible>false</becomeVisible>
+          </li>
+        </stages>
+      </HediffDef>
+    </value>
+  </Operation>
+
+  <!-- 2. Ocean Floor gear gets Reefkin depth ratings (Reefkin takes the best item, never a sum).
+          Light = Reefkin rebreather (1), heavy = Reefkin dive suit (2), deep-rated = Reefkin hard suit (3).
+          Their water breathing off Ocean Floor maps comes from OceanBridge.StatPart_OceanFloorBreathing. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DP_Wetsuit" or defName="DP_Aqualung"]/modExtensions</xpath>
+    <value>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>1</rating></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DP_DivingSuit" or defName="DP_DivingHelmet"]/modExtensions</xpath>
+    <value>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>2</rating></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DP_Hardsuit" or defName="DP_HardsuitHelmet" or defName="DP_ResonanceArmor" or defName="DP_ResonanceHelmet" or defName="DP_Exosuit" or defName="DP_ExosuitCanopy"]/modExtensions</xpath>
+    <value>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>3</rating></li>
+    </value>
+  </Operation>
+
+  <!-- 3. Ocean Floor genes: gills = Reefkin gills' depth rating (2); deep body = abyss (3). Their water breathing comes from
+          the stat part below. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="DP_Gills"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/GeneDef[defName="DP_Gills"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/GeneDef[defName="DP_Gills"]/modExtensions</xpath>
+        <value>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>2</rating></li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/GeneDef[defName="DP_Gills"]</xpath>
+        <value>
+          <modExtensions>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>2</rating></li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="DP_DeepBody"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/GeneDef[defName="DP_DeepBody"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/GeneDef[defName="DP_DeepBody"]/modExtensions</xpath>
+        <value>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>3</rating></li>
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/GeneDef[defName="DP_DeepBody"]</xpath>
+        <value>
+          <modExtensions>
+      <li Class="Mermaid.AC_DepthRatingExtension"><rating>3</rating></li>
+          </modExtensions>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <!-- 4. Stat parts. Prepended to AC_WaterBreathing so Reefkin's own caps still apply after it (as Reefkin does for the
+          vacsuit pair). Appended to VacuumResistance, which is what Ocean Floor's water uses for drowning. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="AC_WaterBreathing"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="AC_WaterBreathing"]/parts</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="OceanBridge.StatPart_OceanFloorBreathing" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="AC_WaterBreathing"]</xpath>
+      <value>
+        <parts>
+          <li Class="OceanBridge.StatPart_OceanFloorBreathing" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="VacuumResistance"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="VacuumResistance"]/parts</xpath>
+      <value>
+        <li Class="OceanBridge.StatPart_WaterBreathingUnderSea" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="VacuumResistance"]</xpath>
+      <value>
+        <parts>
+          <li Class="OceanBridge.StatPart_WaterBreathingUnderSea" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Feeder. Its body is drawn and moved by Open Seas (OpenSeas.FeederSea / FeederDrawer); these pawns are only
+       its hammer and a string of hitbox parts along its 57-tile body (and, while it pins its prey, the pinning fin), spawned while it hunts or fights (a
+       feeding or passing Feeder has none: it cannot be touched). They have no AI, no needs and no drowning, and they
+       take no damage themselves: every hit is passed to the Feeder's own health. -->
+
+  <ThinkTreeDef>
+    <defName>OS_FeederInert</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_Idle">
+          <ticks>600</ticks>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>OS_FeederNoReflexes</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes />
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThingDef Name="OS_FeederBase" ParentName="AnimalThingBase" Abstract="True">
+    <thingClass>OpenSeas.FeederPart</thingClass>
+    <description>Something from far below the deep the Devil Whale comes from: a four-finned hammerhead eel as long as a village. Its head is a plated crossbar wider than a house, with clusters of small glinting eyes at its tips and a maw between them ringed with crushing teeth. It eats what dies in the sea. Now and then it hunts. It does not bite what fights it; it hammers it.</description>
+    <statBases>
+      <!-- Ocean Floor's levels are airless and under pressure by the game's rules; this is no concern of its. -->
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <MoveSpeed>4</MoveSpeed>
+      <MarketValue>30000</MarketValue>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+      <PainShockThreshold>10</PainShockThreshold>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+    </statBases>
+    <!-- Never used by its own AI (it has none); present so combat-info mods and the right-click attack menu work. -->
+    <tools Inherit="False">
+      <li>
+        <label>crushing bulk</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>60</power>
+        <cooldownTime>4</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <thinkTreeMain>OS_FeederInert</thinkTreeMain>
+      <thinkTreeConstant>OS_FeederNoReflexes</thinkTreeConstant>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <herdAnimal>false</herdAnimal>
+      <predator>false</predator>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <trainability>None</trainability>
+      <lifeExpectancy>5000</lifeExpectancy>
+      <hediffGiverSets Inherit="False" />
+      <leatherDef>OS_Leather_Feeder</leatherDef>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FeederBase">
+    <defName>OS_Feeder</defName>
+    <label>Feeder</label>
+    <race>
+      <baseBodySize>60</baseBodySize>
+      <baseHealthScale>60</baseHealthScale>
+      <meatLabel>Feeder flesh</meatLabel>
+      <meatColor>(120,74,88)</meatColor>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_FeederBase">
+    <defName>OS_FeederBody</defName>
+    <label>Feeder</label>
+    <race>
+      <baseBodySize>60</baseBodySize>
+      <baseHealthScale>60</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef Name="OS_FeederKindBase" Abstract="True">
+    <label>Feeder</label>
+    <combatPower>5000</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Leviathan/Blank</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_Feeder</defName>
+    <race>OS_Feeder</race>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_FeederBody</defName>
+    <race>OS_FeederBody</race>
+  </PawnKindDef>
+
+  <!-- Its fury: an aggro state of its own (hostile, so colonists engage it), nothing of an animal manhunter.
+       Open Seas starts and ends it. -->
+  <MentalStateDef>
+    <defName>OS_FeederWrath</defName>
+    <label>enraged</label>
+    <stateClass>OpenSeas.MentalState_FeederWrath</stateClass>
+    <category>Aggro</category>
+    <minTicksBeforeRecovery>9999999</minTicksBeforeRecovery>
+    <recoveryMtbDays>9999</recoveryMtbDays>
+    <baseInspectLine>Enraged</baseInspectLine>
+  </MentalStateDef>
+
+  <!-- What it leaves when it dies (with 600 of its flesh). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FeederTooth</defName>
+    <label>Feeder's tooth</label>
+    <description>A crushing tooth from the Feeder's maw: a blunt, cracked molar of stone-hard bone the size of a man's chest, stained dark at the root. Collectors and bone-carvers on every continent will pay a fortune for one, and some of them will not ask how you got it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Feeder/Tooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>1400</MarketValue>
+      <Mass>9</Mass>
+      <Beauty>6</Beauty>
+      <MaxHitPoints>400</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <ThingDef ParentName="LeatherBase">
+    <defName>OS_Leather_Feeder</defName>
+    <label>Feeder hide</label>
+    <description>Plated, barnacle-scarred hide from the Feeder, scraped and cured. Heavy, cold to the touch, and almost impossible to cut.</description>
+    <graphicData>
+      <color>(78,72,90)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <StuffPower_Armor_Sharp>1.6</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.55</StuffPower_Armor_Blunt>
+      <StuffPower_Insulation_Cold>12</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>12</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(78,72,90)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <MaxHitPoints>1.8</MaxHitPoints>
+        <Beauty>1.2</Beauty>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <!-- Sounds (generated by Source/AudioGen/FeederAudio.ps1). Played on camera: it is too big to be heard from one
+       place. The code lowers the volume of the far-off groans while it is deep. -->
+  <SoundDef>
+    <defName>OS_Feeder_Groan</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Groan1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Groan2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Groan3</clipPath></li>
+        </grains>
+        <volumeRange><min>75</min><max>85</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Roar</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Roar1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Roar2</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.88</min><max>1.0</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Exhale</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Exhale1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Exhale2</clipPath></li>
+        </grains>
+        <volumeRange><min>75</min><max>85</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Breach</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Breach1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Breach2</clipPath></li>
+        </grains>
+        <volumeRange><min>88</min><max>98</max></volumeRange>
+        <pitchRange><min>0.88</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Bite</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Bite1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Bite2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Bite3</clipPath></li>
+        </grains>
+        <volumeRange><min>85</min><max>95</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.0</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Chew</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Chew1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Chew2</clipPath></li>
+        </grains>
+        <volumeRange><min>72</min><max>82</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Impact</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Impact1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Impact2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Impact3</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Thrash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Thrash1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Thrash2</clipPath></li>
+        </grains>
+        <volumeRange><min>85</min><max>95</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Bulge</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Bulge1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Bulge2</clipPath></li>
+        </grains>
+        <volumeRange><min>75</min><max>85</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Death1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Death2</clipPath></li>
+        </grains>
+        <volumeRange><min>92</min><max>100</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.0</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- The fight's own sounds: the hammer's swing (whoosh and crunch), the seabed hammer's blows and the shore
+       giving way, a fin crashing down, the seabed torn up, a stone landing. -->
+  <SoundDef>
+    <defName>OS_Feeder_Swing</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Swing1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Swing2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Swing3</clipPath></li>
+        </grains>
+        <volumeRange><min>88</min><max>98</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Hammer</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Hammer1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Hammer2</clipPath></li>
+        </grains>
+        <volumeRange><min>88</min><max>98</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Collapse</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Collapse1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Collapse2</clipPath></li>
+        </grains>
+        <volumeRange><min>92</min><max>100</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.0</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Crash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Crash1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Crash2</clipPath></li>
+        </grains>
+        <volumeRange><min>90</min><max>100</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Heave</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Heave1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Heave2</clipPath></li>
+        </grains>
+        <volumeRange><min>82</min><max>92</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Stone</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Stone1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Stone2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Stone3</clipPath></li>
+        </grains>
+        <volumeRange><min>70</min><max>82</max></volumeRange>
+        <pitchRange><min>0.85</min><max>1.1</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_Weep</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Weep1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Weep2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/Weep3</clipPath></li>
+        </grains>
+        <volumeRange><min>88</min><max>100</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Feeder_RoarWeep</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/RoarWeep1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Feeder/RoarWeep2</clipPath></li>
+        </grains>
+        <volumeRange><min>92</min><max>100</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.02</max></pitchRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

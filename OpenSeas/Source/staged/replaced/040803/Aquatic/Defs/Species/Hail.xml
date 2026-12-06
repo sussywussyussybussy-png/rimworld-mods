@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Hail: race, kind, codex entry, arrival incident, thoughts and sounds. Its mind is Source/Tides/Species/Hail.cs.
+     Advanced: a fast, hit-and-run hunter once it is answered; until then a voice offshore. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Hail</defName>
+    <label>the Hail</label>
+    <description>A long, pale, eel-like thing that lies in the swell well offshore. Its mouth is wrong: too wide and too soft, with the lips and small square teeth of a person, and a second mouth some way down inside the first.\n\nIt speaks. It learns names by listening to the shore, and voices by listening to the people who say them, and it uses both to call one person down to the water. It does not come ashore until it is answered, and almost anything counts as an answer.\n\nSilence at the parley rail bores it for a while.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Hail</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>75</MinimumContainmentStrength>
+      <MoveSpeed>5.4</MoveSpeed>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <PsychicSensitivity>1.5</PsychicSensitivity>
+    </statBases>
+    <race>
+      <baseBodySize>1.5</baseBodySize>
+      <baseHealthScale>5.5</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>1600~3600</soundCallIntervalRange>
+      <soundCallIntervalAggressiveFactor>0.35</soundCallIntervalAggressiveFactor>
+      <soundMeleeHitPawn>Pawn_Melee_HumanBite_Hit</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_HumanBite_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Hail_Idle</soundCall>
+          <soundAngry>OS_Tide_Hail_Taunt</soundAngry>
+          <soundWounded>OS_Tide_Hail_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Hail_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>too-human mouth</label>
+        <labelNoLocation>mouth</labelNoLocation>
+        <capacities><li>Bite</li></capacities>
+        <power>19</power>
+        <cooldownTime>2.0</cooldownTime>
+        <armorPenetration>0.28</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>coils</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>11</power>
+        <cooldownTime>2.6</cooldownTime>
+        <chanceFactor>0.4</chanceFactor>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Hail</species>
+        <longBody><skin>Hail</skin><surfaced>0.35</surfaced><wave>0.3</wave><lash>9</lash><lashEvery>180</lashEvery></longBody>
+        <behaviour>OpenSeas.Tides.Species.Hail</behaviour>
+        <station>OS_Tide_ParleyRail</station>
+        <call>OS_Tide_Hail_Idle</call>
+        <rule>Keep a silent vigil at the parley rail. Do not answer it: a word, a shot, a step down to the water all count.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>2</threshold><label>the Hail: the voices</label><text>{PAWN_nameDef} listened to it for a night. It has no voice of its own that it likes to use. It borrows them: from the people the listener trusts, and from the people the listener has lost. It is never quite right. There is always a second voice underneath, an octave too low, a beat too late.</text></li>
+          <li><threshold>4</threshold><label>the Hail: the answer</label><text>It cannot come up out of the water until it is answered. An answer is anything that reaches it: a word called back from the rail, a shot fired at it, the listener walking down to the waterline in the dark, or the listener's mind simply giving way. A silent vigil at the parley rail bores it for a day.</text></li>
+          <li><threshold>6</threshold><label>the Hail: the hunt</label><text>Once answered it wants only its listener. It bites and goes back into the water to talk about it, and comes again. It fights anyone who hurts it, briefly, and then remembers what it came for. It will not finish them on dry land.</text></li>
+          <li><threshold>8</threshold><label>the Hail: the second mouth</label><text>The inner mouth does not breathe. It holds the names. {PAWN_nameDef} is fairly sure that when the Hail finishes with someone, it starts on the person who loved them most, and that it brings the first one up in conversation.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Hail</defName>
+    <label>the Hail</label>
+    <race>OS_Tide_Hail</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>160</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Hail</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.4</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Hail</defName>
+    <label>the Hail</label>
+    <useDescriptionFrom>OS_Tide_Hail</useDescriptionFrom>
+    <category>Advanced</category>
+    <orderInCategory>707</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Hail</uiIconPath>
+    <linkedThings><li>OS_Tide_Hail</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Hail_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Hail_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Hail_Arrival</defName>
+    <label>the Hail</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.11</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <minThreatPoints>250</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ===================================================================== thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_Hail_Called</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.5</durationDays>
+    <stackLimit>4</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages><li><label>it knows my name</label><description>Something out in the water keeps calling my name. It sounds like people I know. It sounds like people I lost.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Hail_Overheard</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a voice from the sea</label><description>I heard something offshore calling one of us by name. It was almost a person.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Hail_MyVoice</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>it used my voice</label><description>That thing in the water was talking with my voice. Calling someone I care about down to it, and it sounded exactly like me.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================================================================== sounds (Source/AudioGen/Tides/Hail.ps1) -->
+  <!-- The calls carry across water at night: large distRange. One def per borrowed voice; the C# picks it. -->
+  <SoundDef>
+    <defName>OS_Tide_Hail_CallMan</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/CallMan</clipFolderPath></li></grains>
+      <volumeRange><min>26</min><max>32</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      <distRange><min>12</min><max>95</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_CallWoman</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/CallWoman</clipFolderPath></li></grains>
+      <volumeRange><min>26</min><max>32</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      <distRange><min>12</min><max>95</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_CallChild</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/CallChild</clipFolderPath></li></grains>
+      <volumeRange><min>26</min><max>32</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      <distRange><min>12</min><max>95</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Taunt</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Taunt</clipFolderPath></li></grains>
+      <volumeRange><min>24</min><max>30</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>10</min><max>90</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Laugh</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Laugh</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>28</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>8</min><max>80</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Lunge</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Lunge</clipFolderPath></li></grains>
+      <volumeRange><min>30</min><max>36</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>8</min><max>70</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>20</min><max>26</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Death</clipFolderPath></li></grains>
+      <volumeRange><min>28</min><max>34</max></volumeRange>
+      <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      <distRange><min>8</min><max>70</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Hail_Idle</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Hail/Idle</clipFolderPath></li></grains>
+      <volumeRange><min>10</min><max>14</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>6</min><max>45</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

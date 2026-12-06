@@ -1,0 +1,59 @@
+    // ---- a film strip of the pincer's attacks, posed exactly as the game poses them (Source\CrabPincerPose.cs):
+    // the holder is the grey disc, aiming to the right; six tiles to a frame. Read left to right, top to bottom.
+    static void Dot(FeederTex o, float cx, float cy, float rad, byte r, byte g, byte b)
+    {
+        for (int y = (int)(cy - rad - 1); y <= (int)(cy + rad + 1); y++)
+            for (int x = (int)(cx - rad - 1); x <= (int)(cx + rad + 1); x++)
+            {
+                if (x < 0 || y < 0 || x >= o.W || y >= o.H) continue;
+                if (Sq(x + 0.5f - cx) + Sq(y + 0.5f - cy) > rad * rad) continue;
+                int q = (y * o.W + x) * 4; o.Px[q] = r; o.Px[q + 1] = g; o.Px[q + 2] = b; o.Px[q + 3] = 255;
+            }
+    }
+
+    static FeederTex PincerFilm()
+    {
+        const int Cell = 320, Cols = 8;
+        int[][] kinds = {
+            new[] { 0, 0, 0, 0, 0, 0, 0, 0 }, new[] { 1, 1, 1, 1, 1, 1, 1, 1 }, new[] { 1, 1, 1, 1, 1, 1, 1, 1 }, new[] { 1, 1, 2, 2, 2, 2, 2, 2 },
+            new[] { 3, 3, 3, 3, 3, 3, 3, 3 }, new[] { 3, 3, 3, 4, 4, 4, 4, 4 }, new[] { 4, 4, 4, 4, 4, 4, 4, 4 }, new[] { 4, 4, 4, 4, 4, 4, 4, 4 } };
+        float[][] times = {
+            new[] { 0f, 3, 6, 9, 12, 15, 18, 21 }, new[] { 0f, 1, 2, 3, 4, 5, 6, 8 }, new[] { 9f, 10, 11, 12, 13, 14, 16, 18 }, new[] { 21f, 25, 0, 3, 6, 9, 12, 15 },
+            new[] { 0f, 0.6f, 1.2f, 2, 3, 5, 8, 11 }, new[] { 14f, 17, 19.5f, 0, 2, 4, 5, 6 }, new[] { 7f, 8, 9, 10, 11, 12, 13, 14 }, new[] { 15f, 16, 17, 18, 19, 20.5f, 24, 30 } };
+        int N = Cell * Cols;
+        var o = new FeederTex { W = N, H = N, Px = new byte[N * N * 4] };
+        for (int i = 0; i < N * N; i++)
+        {
+            int x = i % N, y = i / N;
+            bool line = x % Cell == 0 || y % Cell == 0;
+            byte v = (byte)(line ? 90 : ((x / Cell + y / Cell) % 2 == 0 ? 46 : 52));
+            o.Px[i * 4] = v; o.Px[i * 4 + 1] = (byte)(v + 8); o.Px[i * 4 + 2] = (byte)(v + 16); o.Px[i * 4 + 3] = 255;
+        }
+        FeederTex body = Pincer(true, false), finger = PincerFinger();
+        float ppt = Cell / 6f;
+        for (int row = 0; row < 8; row++)
+            for (int col = 0; col < Cols; col++)
+            {
+                float cx = col * Cell + Cell * 0.42f, cy = N - (row * Cell + Cell * 0.5f);
+                Dot(o, cx, cy, 0.3f * ppt, 150, 150, 150);
+                float ang, grip, lift, size, open;
+                PincerPose.Of(kinds[row][col], 90f, times[row][col], out ang, out grip, out lift, out size, out open);
+                double ar = ang * Math.PI / 180.0;
+                float s = PincerPose.DrawSize * size;
+                float px = cx + (float)Math.Sin(ar) * (grip + PincerPose.HaftEnd * s) * ppt, py = cy + (float)Math.Cos(ar) * (grip + PincerPose.HaftEnd * s) * ppt + lift * ppt;
+                float sc = s * ppt / body.W;
+                float turn = ang - 45f;
+                Blit(o, body, px, py, -turn, sc);
+                double tr = turn * Math.PI / 180.0; float cs = (float)Math.Cos(tr), sn = (float)Math.Sin(tr);
+                float hx = PincerPose.HingeX * s, hz = PincerPose.HingeZ * s;
+                Blit(o, finger, px + (hx * cs + hz * sn) * ppt, py + (-hx * sn + hz * cs) * ppt, -(turn - open), sc);
+                int kd = kinds[row][col];
+                if (kd == 2 || kd == 3)
+                {
+                    float m = PincerPose.MuzzleAlong * s * ppt;
+                    Dot(o, px + (float)Math.Sin(ar) * m, py + (float)Math.Cos(ar) * m, 4f, 90, 230, 255);
+                }
+            }
+        return o;
+    }
+

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What comes of knowing the Beachcomber (Source/CrabLoot.cs). His cast shell and his chitin come in peace, every
+       time he molts; a pearl when he has grown fond of you. The castanets come when he is beaten out of his shell;
+       his pincer and his statolith only when he is killed. None of it can be made or bought. -->
+
+  <!-- ============================================================ the cast shell -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CrabMolt</defName>
+    <label>Beachcomber's cast shell</label>
+    <description>The shell the Beachcomber backed out of: eleven tiles of old chitin, split down the back, still crusted with barnacles and weed, an anchor and a sea chest grown into it. It is empty and it is going nowhere. Taken apart, it yields a great deal of chitin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Molt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12.2,12.2)</drawSize>
+      <color>(205,195,185)</color>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <blockWind>false</blockWind>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+      <WorkToBuild>9000</WorkToBuild>
+      <MarketValue>600</MarketValue>
+    </statBases>
+    <costList>
+      <OS_CrabChitin>60</OS_CrabChitin>
+    </costList>
+    <killedLeavings>
+      <OS_CrabChitin>25</OS_CrabChitin>
+    </killedLeavings>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
+      <deconstructible>true</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <tickerType>Never</tickerType>
+  </ThingDef>
+
+  <!-- ============================================================ chitin -->
+  <ThingDef ParentName="LeatherBase">
+    <defName>OS_CrabChitin</defName>
+    <label>Beachcomber chitin</label>
+    <description>Plates of the Beachcomber's shell, sawn to size. Light, stiff and very hard to cut, with a red glaze that never quite dulls. Worked like heavy leather, it makes armour better than most metals manage at that weight - though a hard knock still goes through it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Chitin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>7</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.2</Flammability>
+      <StuffPower_Armor_Sharp>1.45</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.62</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.3</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>14</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(196,72,40)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <MaxHitPoints>1.6</MaxHitPoints>
+        <Beauty>1.3</Beauty>
+        <Mass>0.8</Mass>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <!-- ============================================================ the pearl -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CrabPearl</defName>
+    <label>Beachcomber's pearl</label>
+    <description>A pearl the size of a fist, in half of the shell it grew in. The Beachcomber carried it for longer than your colony has stood, and gave it away (or had it taken from him). It is worth a small fortune to anyone, and looking at it is worth something too.</description>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Pearl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <Mass>0.8</Mass>
+      <Beauty>60</Beauty>
+      <MaxHitPoints>200</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <!-- ============================================================ the castanets -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_CrabCastanets</defName>
+    <label>Beachcomber's castanets</label>
+    <description>Two halves of a scallop the size of dinner plates, on a tarred cord: the Beachcomber kept time with them. Clicked in his rhythm on a shore by the sea, they call him up out of the water to dance with whoever called. If he is dead, or not speaking to you, his crablings come without him. Worn at the belt.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Castanets</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>1800</MarketValue>
+      <Mass>1.2</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>3</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <comps>
+      <li Class="OpenSeas.CompProperties_CrabCastanets">
+        <cooldownTicks>600000</cooldownTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the pincer -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>OS_CrabPincer</defName>
+    <label>Beachcomber's pincer</label>
+    <description>The Beachcomber's cutting claw, the slim left one, bound to a haft with its hinge still working. It closes on a pull of the cord, as fast as it ever did, and what it closes on comes apart. Quick for its size, and it goes through armour the way it went through anchor cable.
+
+Whoever holds it can also clamp someone and hurl them several tiles, snap it shut hard enough to fire a jet of water (or air) thirteen tiles down a line, knocking back everyone in it, or sweep it round to cut everyone close by.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Pincer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.9</drawSize>
+      <onGroundRandomRotateAngle>0</onGroundRandomRotateAngle>
+    </graphicData>
+    <uiIconScale>1</uiIconScale>
+    <equippedAngleOffset>-25</equippedAngleOffset>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>8</Beauty>
+      <MarketValue>2600</MarketValue>
+      <Mass>4.5</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeDodgeChance>3</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <tools>
+      <li>
+        <label>haft</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>1.9</cooldownTime>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+      <li>
+        <label>claw tips</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>21</power>
+        <cooldownTime>1.9</cooldownTime>
+        <armorPenetration>0.45</armorPenetration>
+        <chanceFactor>0.6</chanceFactor>
+      </li>
+      <li>
+        <label>pincer</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>29</power>
+        <cooldownTime>2.3</cooldownTime>
+        <armorPenetration>0.6</armorPenetration>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.CompProperties_CrabPincer" />
+    </comps>
+  </ThingDef>
+
+  <!-- The pincer's three attacks (Source/CrabPincer.cs): the holder's hediff carries the commands. -->
+  <HediffDef>
+    <defName>OS_CrabPincerBearer</defName>
+    <label>holding the Beachcomber's pincer</label>
+    <description>The Beachcomber's cutting claw is in this one's hands, and it still snaps the way it did on him: hard enough to throw a person, or to burst the water out of its jaws in a jet.</description>
+    <hediffClass>OpenSeas.Hediff_CrabPincer</hediffClass>
+    <defaultLabelColor>(0.95, 0.62, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>OS_PincerHurlFlyer</defName>
+    <label>hurled</label>
+    <thingClass>OpenSeas.PincerHurlFlyer</thingClass>
+    <pawnFlyer>
+      <flightDurationMin>0.35</flightDurationMin>
+      <flightSpeed>14</flightSpeed>
+      <heightFactor>1.4</heightFactor>
+    </pawnFlyer>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_PincerHurl</defName>
+    <driverClass>OpenSeas.JobDriver_PincerStrike</driverClass>
+    <reportString>clamping TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>OS_PincerSnap</defName>
+    <driverClass>OpenSeas.JobDriver_PincerStrike</driverClass>
+    <reportString>snapping at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- ============================================================ the statolith -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CrabStatolith</defName>
+    <label>Beachcomber's statolith</label>
+    <description>The stone of balance from behind the Beachcomber's eyes, still in its sac, trailing nerves. It is how something that size walked sideways across a heaving seabed without ever once falling over. Set against the bone behind the ear it finds its own way in, and whoever carries it always knows exactly which way is down.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Crab/Statolith</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>3200</MarketValue>
+      <Mass>0.9</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Graft the statolith</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>OS_CrabStatolithGraft</hediffDef>
+        <bodyPart>Head</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_CrabStatolithGraft</defName>
+    <label>statolith</label>
+    <description>The Beachcomber's stone of balance, seated behind the ear. This person cannot be put off their feet: they move a little faster over any ground, slip blows that should have landed, and shake off a stagger in half the time.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <defaultLabelColor>(0.95, 0.72, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <StaggerDurationFactor>0.5</StaggerDurationFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

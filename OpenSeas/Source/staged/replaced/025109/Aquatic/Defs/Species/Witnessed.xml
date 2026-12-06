@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Witnessed: a wet mark that becomes whatever is written about it. Mind: Source/Tides/Species/Witnessed.cs.
+     Its definition (0..100) lives in the behaviour and is mirrored into the hediff OS_Tide_Witnessed_Definition
+     (severity = definition / 100), whose stages carry the bone (armour), the reach and the speed.
+     Sounds: Aquatic/Sounds/OpenSeas/Tides/Witnessed/<Sound>/ (Source/AudioGen/Tides/Witnessed.ps1). -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Witnessed</defName>
+    <label>the Witnessed</label>
+    <description>A wet mark that rose out of the water and stood up. It is hard to say what it looks like; the parts that have been described are true, and they have hardened into bone. The rest is still undecided.\n\nWhen it is watched it holds perfectly still, like a sitter for a portrait. When nobody is watching, it moves. Every colonist who looks at it describes it a little more, and the one who has described it most is the one it will come for, once there is enough of it.\n\nLeft unwatched for a day it begins to lose its edges. Sealing the field notes at the keeper's desk takes some of it back.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Witnessed</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>125</MinimumContainmentStrength>
+      <MoveSpeed>1.4</MoveSpeed>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <PsychicSensitivity>1.5</PsychicSensitivity>
+    </statBases>
+    <race>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>3.0</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundMoving>OS_Tide_Witnessed_Creak</soundMoving>
+      <soundCallIntervalRange>2500~6000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Witnessed_Whisper</soundCall>
+          <soundWounded>OS_Tide_Witnessed_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Witnessed_Death</soundDeath>
+          <soundAttack>OS_Tide_Witnessed_Lash</soundAttack>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>the mouth drawn open</label>
+        <capacities><li>Bite</li></capacities>
+        <power>14</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>hand with too many knuckles</label>
+        <labelNoLocation>hand</labelNoLocation>
+        <capacities><li>Scratch</li></capacities>
+        <power>11</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Witnessed</species>
+        <behaviour>OpenSeas.Tides.Species.Witnessed</behaviour>
+        <station>OS_Tide_LedgerDesk</station>
+        <call>OS_Tide_Witnessed_Whisper</call>
+        <rule>Every look describes it; what is described becomes true. Seal the field notes at the keeper's desk.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>4</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>4</threshold><label>the Witnessed: the first drawing</label><text>{PAWN_nameDef} compared the first sketch of it with the thing itself. The tooth in the report was not in the drawing. It is in the thing now.</text></li>
+          <li><threshold>8</threshold><label>the Witnessed: who is looking</label><text>{PAWN_nameDef} counted. It holds still only while someone can see it, and only in light or up close. In the dark, from across the room, nobody is looking at it at all.</text></li>
+          <li><threshold>12</threshold><label>the Witnessed: the study</label><text>{PAWN_nameDef} realised too late that every session of study is a description, the most careful one of all. Each one gives it more edges. The margin of the notes contains a sketch of the desk {PAWN_nameDef} was sitting at.</text></li>
+          <li><threshold>20</threshold><label>the Witnessed: sealing</label><text>{PAWN_nameDef} sealed a set of notes at the keeper's desk as a test. Something it had was gone afterwards. Unread, unlooked-at for a day, it forgets itself. It hunts only once there is enough of it, and it hunts whoever wrote the most.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Witnessed</defName>
+    <label>the Witnessed</label>
+    <race>OS_Tide_Witnessed</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>280</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Witnessed</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.65</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- Its definition as a hediff: severity = definition / 100, set by its mind. -->
+  <HediffDef>
+    <defName>OS_Tide_Witnessed_Definition</defName>
+    <label>described</label>
+    <description>How much of it has been described. Whatever has been written down about it is true.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.001</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <alwaysShowSeverity>true</alwaysShowSeverity>
+    <stages>
+      <li>
+        <label>amorphous</label>
+      </li>
+      <li>
+        <minSeverity>0.10</minSeverity>
+        <label>boned</label>
+        <statOffsets>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.30</minSeverity>
+        <label>it has a reach</label>
+        <statOffsets>
+          <ArmorRating_Sharp>0.32</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.24</ArmorRating_Blunt>
+          <MoveSpeed>0.9</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.60</minSeverity>
+        <label>fully described</label>
+        <statOffsets>
+          <ArmorRating_Sharp>0.42</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.32</ArmorRating_Blunt>
+          <MoveSpeed>3.1</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_Witnessed_Described</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages><li><label>I described it</label><description>I wrote down what I saw. Now it has that. I keep thinking of better words for it, and I do not want to.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Witnessed_WetMark</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages><li><label>something stood over me</label><description>There was a wet mark on the floor beside me, the shape of something standing. I did not see it. Nobody was looking.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Witnessed</defName>
+    <label>the Witnessed</label>
+    <useDescriptionFrom>OS_Tide_Witnessed</useDescriptionFrom>
+    <category>Ultimate</category>
+    <orderInCategory>720</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Witnessed</uiIconPath>
+    <linkedThings><li>OS_Tide_Witnessed</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Witnessed_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Witnessed_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Witnessed_Arrival</defName>
+    <label>the Witnessed</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.06</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>60</earliestDay>
+    <minThreatPoints>700</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ sounds -->
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Whisper</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Whisper</clipFolderPath></li></grains>
+      <volumeRange><min>18</min><max>24</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>6</min><max>50</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Scratch</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Scratch</clipFolderPath></li></grains>
+      <volumeRange><min>9</min><max>13</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+      <distRange><min>3</min><max>28</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Creak</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Creak</clipFolderPath></li></grains>
+      <volumeRange><min>7</min><max>11</max></volumeRange>
+      <pitchRange><min>0.9</min><max>1.08</max></pitchRange>
+      <distRange><min>4</min><max>30</max></distRange>
+      <sustainLoop>false</sustainLoop>
+      <sustainIntervalRange><min>0.4</min><max>1.1</max></sustainIntervalRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Bone</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Bone</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>28</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Lash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Lash</clipFolderPath></li></grains>
+      <volumeRange><min>26</min><max>32</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>18</min><max>24</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>5</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Witnessed_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Witnessed/Death</clipFolderPath></li></grains>
+      <volumeRange><min>28</min><max>34</max></volumeRange>
+      <distRange><min>8</min><max>70</max></distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

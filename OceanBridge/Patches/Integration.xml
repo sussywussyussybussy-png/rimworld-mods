@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor + Ocean Overhaul, one sea. Each mod decides "this is underwater" from a marker on the map's biome, so
+     each biome gets the other mod's marker too. Each mod's floors get the other's ground type, Ocean Overhaul's ways
+     of arriving work on Ocean Floor's sea floor, and its underwater events (and Ocean Overhaul - Events', if loaded)
+     can be chosen there. The code half is Source\Integration.cs. The entrances stay as they were: Ocean Floor's sea
+     floor is still reached by diving (dive shaft, deep shaft), Ocean Overhaul's seabed by its own ways. -->
+<Patch>
+
+  <!-- ============ Ocean Floor's sea floors count as Ocean Overhaul seabed (pocket maps: never picked for the world) -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="DP_SeaFloor" or defName="DP_SeaFloor_Coral" or defName="DP_SeaFloor_DeadReef" or defName="DP_SeaFloor_Ice"]</xpath>
+    <value>
+      <li Class="Mermaid.AC_BandExtension"><band>Shelf</band><hullTier>1</hullTier><pocket>true</pocket></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="DP_SeaFloor_Cold" or defName="DP_SeaFloor_Vents" or defName="DP_SeaFloor_Glow"]</xpath>
+    <value>
+      <li Class="Mermaid.AC_BandExtension"><band>Slope</band><hullTier>2</hullTier><pocket>true</pocket></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="DP_Abyss"]</xpath>
+    <value>
+      <li Class="Mermaid.AC_BandExtension"><band>Abyssal</band><hullTier>3</hullTier><pocket>true</pocket></li>
+    </value>
+  </Operation>
+
+  <!-- ============ Ocean Overhaul's (and Strange Seas') seabeds count as Ocean Floor's sea floor -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="AC_Shelf"]</xpath>
+    <value><li Class="Depths.SeaBiomeExtension"><sea>coral</sea></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="AC_Slope"]</xpath>
+    <value><li Class="Depths.SeaBiomeExtension"><sea>cold</sea></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/BiomeDef[defName="AC_AbyssalBiome" or defName="AC_Hadal" or defName="AC_DepthsBiome"]</xpath>
+    <value><li Class="Depths.SeaBiomeExtension"><abyss>true</abyss></li></value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef[defName="SS_ColdReef"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/BiomeDef[defName="SS_ColdReef"]</xpath>
+      <value><li Class="Depths.SeaBiomeExtension"><sea>cold</sea></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef[defName="SS_PillowLava"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/BiomeDef[defName="SS_PillowLava"]</xpath>
+      <value><li Class="Depths.SeaBiomeExtension"><sea>vents</sea></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef[defName="SS_GlowGarden"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/BiomeDef[defName="SS_GlowGarden"]</xpath>
+      <value><li Class="Depths.SeaBiomeExtension"><abyss>true</abyss></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef[defName="SS_WasteGround"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/BiomeDef[defName="SS_WasteGround"]</xpath>
+      <value><li Class="Depths.SeaBiomeExtension"><sea>deadreef</sea></li></value>
+    </match>
+  </Operation>
+
+  <!-- ============ Ocean Floor's sea-floor ground carries Ocean Overhaul's "seabed" ground type (its farms, vents,
+       turbines, lures and lights need it). Added to the def's own list, which RimWorld appends to the parent's. -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/TerrainDef[defName="DP_Seabed" or defName="DP_Silt" or defName="DP_CoralSand" or defName="DP_Gravel" or defName="DP_BlackSand" or defName="DP_AbyssOoze" or defName="DP_DuneSand" or defName="DP_IceSilt" or defName="DP_GlowSilt" or defName="DP_PeatSilt" or defName="DP_PillowLava" or defName="DP_SaltCrust"]/affordances</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/TerrainDef[defName="DP_Seabed" or defName="DP_Silt" or defName="DP_CoralSand" or defName="DP_Gravel" or defName="DP_BlackSand" or defName="DP_AbyssOoze" or defName="DP_DuneSand" or defName="DP_IceSilt" or defName="DP_GlowSilt" or defName="DP_PeatSilt" or defName="DP_PillowLava" or defName="DP_SaltCrust"]/affordances</xpath>
+          <value><li>AC_Seabed</li></value>
+        </match>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/TerrainDef[(defName="DP_Seabed" or defName="DP_Silt" or defName="DP_CoralSand" or defName="DP_Gravel" or defName="DP_BlackSand" or defName="DP_AbyssOoze" or defName="DP_DuneSand" or defName="DP_IceSilt" or defName="DP_GlowSilt" or defName="DP_PeatSilt" or defName="DP_PillowLava" or defName="DP_SaltCrust") and not(affordances)]</xpath>
+        <value><affordances><li>AC_Seabed</li></affordances></value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- ============ Ocean Overhaul's ways of arriving underwater (swimming in, descending) work on Ocean Floor's sea floor -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnsArrivalModeDef[defName="AC_EdgeWalkIn" or defName="AC_EdgeWalkInGroups" or defName="AC_Descent" or defName="AC_MechWalkIn" or defName="AC_MechWalkInGroups"]/biomeWhitelist</xpath>
+    <value>
+      <li>DP_SeaFloor</li>
+      <li>DP_SeaFloor_Coral</li>
+      <li>DP_SeaFloor_Cold</li>
+      <li>DP_SeaFloor_Vents</li>
+      <li>DP_SeaFloor_Ice</li>
+      <li>DP_SeaFloor_DeadReef</li>
+      <li>DP_SeaFloor_Glow</li>
+      <li>DP_Abyss</li>
+    </value>
+  </Operation>
+
+  <!-- ============ The underwater events of Ocean Overhaul (and its Events and Strange Seas add-ons) may be chosen for
+       Ocean Floor's sea floor (which says so with OB_SeaFloorHome while colonists are down there) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/IncidentDef[allowedBiomes/li="AC_Shelf" or allowedBiomes/li="AC_Slope" or allowedBiomes/li="AC_AbyssalBiome" or allowedBiomes/li="AC_Hadal" or allowedBiomes/li="AC_DepthsBiome"]/targetTags</xpath>
+    <value><li>OB_SeaFloorHome</li></value>
+  </Operation>
+  <!-- (most of the Events add-on's inherit their tags from a parent: a list of their own is added to the parent's) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/IncidentDef[(allowedBiomes/li="AC_Shelf" or allowedBiomes/li="AC_Slope" or allowedBiomes/li="AC_AbyssalBiome" or allowedBiomes/li="AC_Hadal" or allowedBiomes/li="AC_DepthsBiome") and not(targetTags)]</xpath>
+    <value><targetTags><li>OB_SeaFloorHome</li></targetTags></value>
+  </Operation>
+  <!-- and the storytellers' parts that look at the colony's homes also look at the sea floor (they only ever choose
+       an event there that carries the tag, so vanilla raids and visitors never come down) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StorytellerDef/comps/li/allowedTargetTags[li="Map_PlayerHome"]</xpath>
+    <value><li>OB_SeaFloorHome</li></value>
+  </Operation>
+</Patch>

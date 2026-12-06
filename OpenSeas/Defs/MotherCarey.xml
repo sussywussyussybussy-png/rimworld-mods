@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Mother Carey's fight (Source\CareyFight.cs). She is drawn and flown by Open Seas; these pawns are only where she
+       can be hit while she is low or on the ground: her body, each wing, and the red spot on her bill. Like the
+       Feeder's parts they have no AI and take no damage themselves: every hit goes to her own health. -->
+
+  <ThingDef Name="OS_CareyBase" ParentName="OS_FeederBase" Abstract="True">
+    <thingClass>OpenSeas.CareyPart</thingClass>
+    <description>A gull the size of a ship: white head and breast, slate wings thirty-six tiles from tip to tip, a yellow bill with a red spot on it, and a pale eye in a red ring. Sailors called the storm petrels Mother Carey's chickens. Nobody ever said what Mother Carey was.</description>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.2</ArmorRating_Heat>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>bill</label>
+        <capacities><li>Stab</li></capacities>
+        <power>22</power>
+        <cooldownTime>2.4</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <trainability>None</trainability>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_CareyBase">
+    <defName>OS_Carey</defName>
+    <label>Mother Carey</label>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>30</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_CareyBase">
+    <defName>OS_CareyWing</defName>
+    <label>Mother Carey's wing</label>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>30</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_CareyBase">
+    <defName>OS_CareyBill</defName>
+    <label>red spot on Mother Carey's bill</label>
+    <race>
+      <baseBodySize>30</baseBodySize>
+      <baseHealthScale>30</baseHealthScale>
+      <useMeatFrom>OS_Feeder</useMeatFrom>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_Carey</defName>
+    <label>Mother Carey</label>
+    <race>OS_Carey</race>
+    <combatPower>3000</combatPower>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_CareyWing</defName>
+    <label>Mother Carey's wing</label>
+    <race>OS_CareyWing</race>
+    <combatPower>3000</combatPower>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="OS_FeederKindBase">
+    <defName>OS_CareyBill</defName>
+    <label>red spot on Mother Carey's bill</label>
+    <race>OS_CareyBill</race>
+    <combatPower>3000</combatPower>
+  </PawnKindDef>
+
+  <!-- Her fury: hostile, so colonists and turrets engage her parts. Open Seas starts and ends it. -->
+  <MentalStateDef>
+    <defName>OS_CareyWrath</defName>
+    <label>fighting</label>
+    <stateClass>OpenSeas.MentalState_CareyWrath</stateClass>
+    <category>Aggro</category>
+    <minTicksBeforeRecovery>9999999</minTicksBeforeRecovery>
+    <recoveryMtbDays>9999</recoveryMtbDays>
+    <baseInspectLine>Fighting</baseInspectLine>
+  </MentalStateDef>
+
+  <!-- Her call in mourning. -->
+  <ThoughtDef>
+    <defName>OS_CareyDirge</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard Mother Carey's dirge</label>
+        <description>A gull's long call, pitched down until it was the size of the sky, and slowed until it was grief. It was for her egg. It sounded like it was for everyone.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

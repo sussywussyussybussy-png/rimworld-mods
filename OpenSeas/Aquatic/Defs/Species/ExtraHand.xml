@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Extra Hand: the anomaly's defs (race, kind, codex entry, arrival incident, thoughts, sounds).
+     Its mind is Source/Tides/Species/ExtraHand.cs; its sounds are made by Source/AudioGen/Tides/ExtraHand.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_ExtraHand</defName>
+    <label>the Extra Hand</label>
+    <description>A chair pulled out from a table, wet through and hung with weed, with a glove resting on the arm as if someone had only just stood up. It is very hard to look at directly. At mealtimes it is at the table.\n\nEveryone remembers who used to sit there. Nobody gives the same name.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/ExtraHand</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>30</MinimumContainmentStrength>
+      <MoveSpeed>3.0</MoveSpeed>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <PsychicSensitivity>2</PsychicSensitivity>
+    </statBases>
+    <race>
+      <body>Human</body>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>2</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>3000~7000</soundCallIntervalRange>
+      <soundMoving>OS_Tide_ExtraHand_Step</soundMoving>
+      <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_ExtraHand_Whisper</soundCall>
+          <soundWounded>OS_Tide_ExtraHand_Wounded</soundWounded>
+          <soundDeath>OS_Tide_ExtraHand_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>cold glove</label>
+        <labelNoLocation>glove</labelNoLocation>
+        <capacities><li>Blunt</li></capacities>
+        <power>5</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>chair leg</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>6</power>
+        <cooldownTime>2.5</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>ExtraHand</species>
+        <behaviour>OpenSeas.Tides.Species.ExtraHand</behaviour>
+        <!-- it does not step, it glides; but it stands in rings in the water like anything else (Life.cs) -->
+        <life><bob>0.02</bob><breath>5</breath><sway>0</sway><hop>0</hop><rippleSize>1.4</rippleSize></life>
+        <station>OS_Tide_LedgerDesk</station>
+        <call>OS_Tide_ExtraHand_Whisper</call>
+        <rule>Write the name it is given at the keeper's desk and leave it a meal. Nobody should sleep alone.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>1</threshold><label>the Extra Hand: first note</label><text>At breakfast, lunch and dinner it comes up from the water and takes a seat at the table. A meal goes missing from the stores each time. Those who eat beside it come away tired and unsure of themselves.</text></li>
+          <li><threshold>3</threshold><label>the Extra Hand: the name</label><text>Every day someone in the colony starts to miss a person who never lived here. The name is different every time. {PAWN_nameDef} has started to remember one too, and had to stop writing it down because the ink kept running.</text></li>
+          <li><threshold>5</threshold><label>the Extra Hand: a place laid</label><text>A meal and the name entered in the ledger at the keeper's desk keep it content. Left without a place for two days, it takes one: whoever sleeps alone, farthest from anyone else, wakes up in the water, and it is lying in their bed.</text></li>
+          <li><threshold>8</threshold><label>the Extra Hand: the census</label><text>{PAWN_nameDef} went back through the colony's records. The headcount has always been one higher than the number of people. It was always one higher.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_ExtraHand</defName>
+    <label>the Extra Hand</label>
+    <race>OS_Tide_ExtraHand</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <combatPower>45</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li>
+        <!-- barely there: drawn faint; the behaviour draws it more solid when it sits, lies in a bed or is struck -->
+        <bodyGraphicData>
+          <texPath>OpenSeas/Tides/ExtraHand</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(1,1,1,0.22)</color>
+          <drawSize>1.9</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_ExtraHand</defName>
+    <label>the Extra Hand</label>
+    <useDescriptionFrom>OS_Tide_ExtraHand</useDescriptionFrom>
+    <category>Basic</category>
+    <orderInCategory>705</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/ExtraHand</uiIconPath>
+    <linkedThings><li>OS_Tide_ExtraHand</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_ExtraHand_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_ExtraHand_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_ExtraHand_Arrival</defName>
+    <label>the Extra Hand</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>25</minRefireDays>
+    <baseChance>0.18</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>8</earliestDay>
+    <minThreatPoints>0</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_ExtraHand_Missing</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>OpenSeas.Tides.Species.ExtraHandMissingThought</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>missing someone</label><description>I keep setting a place for [NAME]. [NAME] always sat next to me at dinner. Nobody else remembers [NAME] at all, and every time I try to picture [NAME]'s face it is a little wetter.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_ExtraHand_SharedTable</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>someone else at the table</label><description>There was someone else at the table. I could hear a spoon. When I looked up there was only a wet chair, pulled out.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_ExtraHand_InMyBed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>woke up in the water</label><description>I went to sleep in my own bed and woke up in the sea, choking. When I got back, something was lying in my bed. It had my blanket pulled up.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_ExtraHand_SawInBed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>saw it sleeping in a bed</label><description>It was lying in one of our beds, in someone else's place, as if it had always slept there.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/ExtraHand) -->
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Whisper</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Whisper</clipFolderPath></li></grains>
+      <volumeRange><min>12</min><max>17</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>4</min><max>35</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Scrape</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Scrape</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>22</max></volumeRange>
+      <pitchRange><min>0.93</min><max>1.07</max></pitchRange>
+      <distRange><min>5</min><max>40</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Spoon</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Spoon</clipFolderPath></li></grains>
+      <volumeRange><min>12</min><max>17</max></volumeRange>
+      <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      <distRange><min>4</min><max>32</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Gasp</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Gasp</clipFolderPath></li></grains>
+      <volumeRange><min>24</min><max>30</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+      <distRange><min>8</min><max>65</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>22</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>5</min><max>45</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Death</clipFolderPath></li></grains>
+      <volumeRange><min>22</min><max>28</max></volumeRange>
+      <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_ExtraHand_Step</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.3</sustainFadeoutTime>
+    <subSounds><li>
+      <muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/ExtraHand/Step</clipFolderPath></li></grains>
+      <volumeRange><min>5</min><max>8</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+      <distRange><min>3</min><max>20</max></distRange>
+      <sustainLoop>false</sustainLoop>
+      <sustainIntervalRange><min>0.35</min><max>0.6</max></sustainIntervalRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

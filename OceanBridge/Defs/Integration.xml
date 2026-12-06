@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Ocean Floor + Ocean Overhaul, one sea (Source\Integration.cs, Patches\Integration.xml). -->
+
+  <!-- Ocean Floor's sea-floor maps, while colonists are down there, are a home for the sea's own events: Ocean
+       Overhaul's underwater events carry this tag too, and the storytellers look at maps with it. Vanilla events do
+       not carry it, so raids and the like still never come to the sea floor. -->
+  <IncidentTargetTagDef>
+    <defName>OB_SeaFloorHome</defName>
+  </IncidentTargetTagDef>
+
+  <!-- Ocean Floor's own events are allowed on Ocean Overhaul's seabeds (Ocean Overhaul turns away every event it was
+       not told about). -->
+  <Mermaid.AC_SeabedIncidentPolicyDef>
+    <defName>OB_OceanFloorEvents</defName>
+    <allowed>
+      <li>DP_MimicLures</li>
+      <li>Mambo_Arrival</li>
+    </allowed>
+  </Mermaid.AC_SeabedIncidentPolicyDef>
+
+  <!-- Ocean Floor's buildings were made for its sea and keep its own rules for water: Ocean Overhaul's air rule (which
+       shorts and douses machines standing in flooded cells) leaves them alone. -->
+  <Mermaid.AC_AirRulePolicyDef>
+    <defName>OB_OceanFloorBuildings</defName>
+    <exempt>
+      <li>DP_AbyssAltar</li>
+      <li>DP_AbyssHeart</li>
+      <li>DP_AirStation</li>
+      <li>DP_Airlock</li>
+      <li>DP_Amphora</li>
+      <li>DP_AncientWhale</li>
+      <li>DP_AncientWhaleSmall</li>
+      <li>DP_Aquarium</li>
+      <li>DP_ArcEmitter</li>
+      <li>DP_Bathyscaphe</li>
+      <li>DP_BlackSmoker</li>
+      <li>DP_BoatEngine</li>
+      <li>DP_BoatHatch</li>
+      <li>DP_BoatHelm</li>
+      <li>DP_BoatMagazine</li>
+      <li>DP_BoatPump</li>
+      <li>DP_BoneGarden</li>
+      <li>DP_Brinicle</li>
+      <li>DP_BurialHatch</li>
+      <li>DP_BuriedCache</li>
+      <li>DP_CaptainSafe</li>
+      <li>DP_Conch</li>
+      <li>DP_CrabPot</li>
+      <li>DP_CraneNetPad</li>
+      <li>DP_CrystalCluster</li>
+      <li>DP_CrystalReactor</li>
+      <li>DP_CurrentTurbine</li>
+      <li>DP_DeckTube</li>
+      <li>DP_Decompressor</li>
+      <li>DP_DeepShaft</li>
+      <li>DP_DenCharge</li>
+      <li>DP_DenCrates</li>
+      <li>DP_DenHoard</li>
+      <li>DP_DenNet</li>
+      <li>DP_DenWatchPost</li>
+      <li>DP_DiveShaft</li>
+      <li>DP_DrainPump</li>
+      <li>DP_Dredge</li>
+      <li>DP_DriftNet</li>
+      <li>DP_DriftingMine</li>
+      <li>DP_DryingRack</li>
+      <li>DP_DugPit</li>
+      <li>DP_EelArray</li>
+      <li>DP_EelBattery</li>
+      <li>DP_FieldTurret</li>
+      <li>DP_FishCage</li>
+      <li>DP_FloodDoor</li>
+      <li>DP_Galley</li>
+      <li>DP_GelLantern</li>
+      <li>DP_GhostNet</li>
+      <li>DP_GlassWall</li>
+      <li>DP_GrandAquarium</li>
+      <li>DP_GunBench</li>
+      <li>DP_HarpoonBattery</li>
+      <li>DP_HarpoonTurret</li>
+      <li>DP_HeartCage</li>
+      <li>DP_HomeNest</li>
+      <li>DP_HullWall</li>
+      <li>DP_HydrateMound</li>
+      <li>DP_KelpRaft</li>
+      <li>DP_LabConsole</li>
+      <li>DP_Lighthouse</li>
+      <li>DP_LureBuoy</li>
+      <li>DP_MethaneSeep</li>
+      <li>DP_MineNode</li>
+      <li>DP_Mural</li>
+      <li>DP_MusselRaft</li>
+      <li>DP_NoduleCrawler</li>
+      <li>DP_OilDrill</li>
+      <li>DP_OysterBed</li>
+      <li>DP_PetJar</li>
+      <li>DP_PlatformCrane</li>
+      <li>DP_PredatorClutch</li>
+      <li>DP_ReefPlaque</li>
+      <li>DP_ResearchBuoy</li>
+      <li>DP_SaltLump</li>
+      <li>DP_SalvagedStatue</li>
+      <li>DP_SandMound</li>
+      <li>DP_ScuttlingCharge</li>
+      <li>DP_SeaLamp</li>
+      <li>DP_SeaMine</li>
+      <li>DP_SeaPen</li>
+      <li>DP_SeaSilkTapestry</li>
+      <li>DP_ShellCase</li>
+      <li>DP_Shrine</li>
+      <li>DP_SmokerCollector</li>
+      <li>DP_Sonar</li>
+      <li>DP_Stele</li>
+      <li>DP_StrangePlate</li>
+      <li>DP_Strongbox</li>
+      <li>DP_StrutGrowLight</li>
+      <li>DP_StrutHeater</li>
+      <li>DP_StrutNet</li>
+      <li>DP_SubEngine</li>
+      <li>DP_SubExtender</li>
+      <li>DP_SubHelm</li>
+      <li>DP_SubPropeller</li>
+      <li>DP_SubTank</li>
+      <li>DP_SuitStand</li>
+      <li>DP_SunkContainerDry</li>
+      <li>DP_SunkContainerReefer</li>
+      <li>DP_SunkContainerTank</li>
+      <li>DP_SunkEngine</li>
+      <li>DP_SunkHullSection</li>
+      <li>DP_SunkShuttle</li>
+      <li>DP_SunkStatue</li>
+      <li>DP_SurfaceCrate</li>
+      <li>DP_TankLarge</li>
+      <li>DP_TankMedium</li>
+      <li>DP_TankSmall</li>
+      <li>DP_TieredRackFive</li>
+      <li>DP_TieredRackThree</li>
+      <li>DP_TorpedoTurret</li>
+      <li>DP_TrophyWall</li>
+      <li>DP_TubeStation</li>
+      <li>DP_TurtleNest</li>
+      <li>DP_Vault</li>
+      <li>DP_VentGenerator</li>
+      <li>DP_Viewport</li>
+      <li>DP_WasteChute</li>
+      <li>DP_WaveGenerator</li>
+      <li>DP_WhaleBones</li>
+      <li>DP_WhaleFall</li>
+      <li>DP_WreckDoor</li>
+      <li>DP_WreckWall</li>
+      <li>DP_WreckerTube</li>
+      <li>Mambo_DanceSpot</li>
+    </exempt>
+  </Mermaid.AC_AirRulePolicyDef>
+</Defs>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Gorge: race, kind, codex entry, arrival incident, its "gorged" hediff, thoughts and sounds. Its mind is
+     Source/Tides/Species/Gorge.cs. Advanced: tough, hard-biting, slowish on land; loud while it eats, silent while
+     it hunts. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Gorge</defName>
+    <label>the Gorge</label>
+    <description>A black gullet as long as a boat: mostly throat, ringed inside with rows of hooked teeth, with a few small pale eyes along its back. It eats anything dead that the sea brings within its reach, and the sound of it eating carries over the whole shore.\n\nWhile it is chewing it pays attention to nothing else. When the chewing stops, it is listening for the next thing to eat, and it is very quiet about it.\n\nMeat left on an offering platform keeps it busy for a day.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Gorge</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>85</MinimumContainmentStrength>
+      <MoveSpeed>3.6</MoveSpeed>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <baseBodySize>2.6</baseBodySize>
+      <baseHealthScale>8</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>2000~4500</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Gorge_Idle</soundCall>
+          <soundWounded>OS_Tide_Gorge_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Gorge_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>gullet</label>
+        <capacities><li>Bite</li></capacities>
+        <power>26</power>
+        <cooldownTime>2.8</cooldownTime>
+        <armorPenetration>0.4</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>tail</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>16</power>
+        <cooldownTime>3.2</cooldownTime>
+        <chanceFactor>0.35</chanceFactor>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Gorge</species>
+        <longBody><skin>Gorge</skin><surfaced>0.5</surfaced><wave>0.22</wave><lash>14</lash><lashEvery>150</lashEvery></longBody>
+        <behaviour>OpenSeas.Tides.Species.Gorge</behaviour>
+        <station>OS_Tide_Feeder</station>
+        <call>OS_Tide_Gorge_Idle</call>
+        <rule>Feed it at the offering platform (18 raw meat). While it chews it is busy. When the chewing stops, keep away from the water and the hulls.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>2</threshold><label>the Gorge: appetite</label><text>{PAWN_nameDef} counted forty-one bites to one carcass. It does not need to chew that much. It chews because it can, with its whole throat, and the bones go one after another like green sticks. Everything it eats heals it a little and swells it a little.</text></li>
+          <li><threshold>4</threshold><label>the Gorge: the quiet</label><text>It eats whatever is dead near the water first: corpses, meat on the shore, animals it can catch. When there is nothing left the noise stops all at once, and that is the only warning. Then it moves along the shore without a sound toward whatever is still alive and close to the water.</text></li>
+          <li><threshold>6</threshold><label>the Gorge: the platform</label><text>Eighteen pieces of raw meat on the offering platform keep it chewing, and fed, for a day. It does not hunt while it is fed. Hurt it badly enough while it holds someone and it lets go.</text></li>
+          <li><threshold>8</threshold><label>the Gorge: hulls</label><text>When it is hungry and there is nobody near the water, it goes for the hulls. {PAWN_nameDef} thinks it has learned that people fall out of them.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Gorge</defName>
+    <label>the Gorge</label>
+    <race>OS_Tide_Gorge</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>200</combatPower>
+    <overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>OpenSeas/Tides/Gorge/Body</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.8</drawSize></bodyGraphicData>
+        <swimmingGraphicData><texPath>OpenSeas/Tides/Gorge/Swimming</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.8</drawSize></swimmingGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Gorge</defName>
+    <label>the Gorge</label>
+    <useDescriptionFrom>OS_Tide_Gorge</useDescriptionFrom>
+    <category>Advanced</category>
+    <orderInCategory>708</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Gorge</uiIconPath>
+    <linkedThings><li>OS_Tide_Gorge</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Gorge_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Gorge_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Gorge_Arrival</defName>
+    <label>the Gorge</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.11</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <minThreatPoints>250</minThreatPoints>
+  </IncidentDef>
+
+  <!-- Eating swells it: it hits harder and shrugs off damage while the meal lasts. -->
+  <HediffDef>
+    <defName>OS_Tide_Gorge_Gorged</defName>
+    <label>gorged</label>
+    <description>Swollen with everything it has eaten. It bites harder and shrugs off wounds while the meal lasts.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.3, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>0.02</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps><li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.15</severityPerDay></li></comps>
+    <stages>
+      <li><minSeverity>0</minSeverity><label>fed</label><statFactors><MeleeDamageFactor>1.05</MeleeDamageFactor></statFactors></li>
+      <li><minSeverity>0.35</minSeverity><label>swollen</label><statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>0.7</minSeverity><label>engorged</label><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor><IncomingDamageFactor>0.8</IncomingDamageFactor><MoveSpeed>0.9</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===================================================================== thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_Gorge_Heard</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.6</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <stages><li><label>the eating</label><description>That noise from the shore. Bones going one after another. It doesn't stop. It just doesn't stop.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Gorge_HeardFriend</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>heard it eating one of us</label><description>We all heard it. We knew what it was eating, and we heard every mouthful.</description><baseMoodEffect>-8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Gorge_AteOne</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>nothing left to bury</label><description>The thing in the shallows ate one of us. There was nothing left to bury.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_Gorge_Seized</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>it had me in its throat</label><description>It came out of nowhere. Not a sound. Then I was inside its mouth and it was pulling me into the sea.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================================================================== sounds (Source/AudioGen/Tides/Gorge.ps1) -->
+  <!-- The chewing: a code-owned sustainer (Gorge.Tick) while it eats. Two layers: one on camera, so the whole map
+       hears it wherever the camera is, and a very loud positional one near it. No fade-out: when it stops, it STOPS. -->
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Chew</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>0.04</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <muteWhenPaused>true</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Chew</clipFolderPath></li></grains>
+        <volumeRange><min>16</min><max>16</max></volumeRange>
+        <sustainAttack>0.25</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Chew</clipFolderPath></li></grains>
+        <volumeRange><min>45</min><max>45</max></volumeRange>
+        <distRange><min>6</min><max>85</max></distRange>
+        <sustainAttack>0.25</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Bite</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Bite</clipFolderPath></li></grains>
+      <volumeRange><min>34</min><max>42</max></volumeRange>
+      <pitchRange><min>0.9</min><max>1.06</max></pitchRange>
+      <distRange><min>8</min><max>80</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Gulp</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Gulp</clipFolderPath></li></grains>
+      <volumeRange><min>30</min><max>36</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.04</max></pitchRange>
+      <distRange><min>8</min><max>75</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Roar</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Roar</clipFolderPath></li></grains>
+      <volumeRange><min>48</min><max>55</max></volumeRange>
+      <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+      <distRange><min>10</min><max>95</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Idle</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Idle</clipFolderPath></li></grains>
+      <volumeRange><min>16</min><max>22</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>55</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Wounded</clipFolderPath></li></grains>
+      <volumeRange><min>24</min><max>30</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.06</max></pitchRange>
+      <distRange><min>6</min><max>60</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Death</clipFolderPath></li></grains>
+      <volumeRange><min>32</min><max>38</max></volumeRange>
+      <pitchRange><min>0.95</min><max>1.03</max></pitchRange>
+      <distRange><min>8</min><max>80</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Gorge_Ram</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds><li>
+      <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Gorge/Ram</clipFolderPath></li></grains>
+      <volumeRange><min>38</min><max>45</max></volumeRange>
+      <pitchRange><min>0.92</min><max>1.05</max></pitchRange>
+      <distRange><min>8</min><max>85</max></distRange>
+      <repeatMode>NeverTwice</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

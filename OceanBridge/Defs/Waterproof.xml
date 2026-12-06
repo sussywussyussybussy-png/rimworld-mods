@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Waterproof: a permanent whole-body condition. Through the shared stats it gives full water breathing and depth
+       rating 3 (Reefkin's maximum), which both mods now read; OceanBridge.HediffComp_Waterproof also clears and blocks
+       every water hazard of both mods that does not go through those stats (see Waterproof.Hazards in the source).
+       Add it with dev mode (Debug actions > Add hediff), in a scenario, or from another mod. -->
+  <HediffDef>
+    <defName>OB_Waterproof</defName>
+    <label>waterproof</label>
+    <description>This creature's body takes no harm from water of any depth. It breathes water as easily as air, the pressure of the abyss does not touch it, and it can come up from the deep or lie on a dry floor without ill effect.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.8, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <AC_WaterBreathing>1</AC_WaterBreathing>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="OceanBridge.HediffCompProperties_Waterproof" />
+    </comps>
+    <modExtensions>
+      <li Class="Mermaid.AC_DepthRatingExtension">
+        <rating>3</rating>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+</Defs>

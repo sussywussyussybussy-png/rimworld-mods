@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Alpha Vehicles - Age of Sail: its ships scaled up to the size of Map Vehicles - Ocean Expansion's ships.
+       Every ship is doubled (footprint and drawn size together, and its blueprint's), so a caravel (4x7 -> 8x14) is
+       as long as a keel (5x14). Hitboxes are by side (Body, Back) and follow the footprint by themselves; what is
+       given in cells (the exposed helmsman's drawn seat, the broadsides' shot origin and aim pie) is doubled too.
+       The tub boat is not part of this mod and is left as it is. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Alpha Vehicles - Age of Sail</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- AV_Cog -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Cog"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Cog"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Cog_Blueprint"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Cog_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <!-- AV_Junk -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Junk_Blueprint"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Junk_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <!-- AV_Longship -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Longship_Blueprint"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Longship_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(16,16)</drawSize></value></li>
+        <!-- AV_Sloop -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Sloop"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Sloop"]/graphicData/drawSize</xpath><value><drawSize>(14,14)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Sloop_Blueprint"]/size</xpath><value><size>(6,12)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Sloop_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(14,14)</drawSize></value></li>
+        <!-- AV_Caravel -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Caravel"]/size</xpath><value><size>(8,14)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Caravel"]/graphicData/drawSize</xpath><value><drawSize>(20,20)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Caravel_Blueprint"]/size</xpath><value><size>(8,14)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Caravel_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(20,20)</drawSize></value></li>
+        <!-- AV_PirateCaravel -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_PirateCaravel"]/size</xpath><value><size>(8,14)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_PirateCaravel"]/graphicData/drawSize</xpath><value><drawSize>(20,20)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_PirateCaravel_Blueprint"]/size</xpath><value><size>(8,14)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_PirateCaravel_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(20,20)</drawSize></value></li>
+        <!-- AV_Brig -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Brig"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Brig"]/graphicData/drawSize</xpath><value><drawSize>(30,30)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Brig_Blueprint"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Brig_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(30,30)</drawSize></value></li>
+        <!-- AV_Frigate -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Frigate"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Frigate"]/graphicData/drawSize</xpath><value><drawSize>(32,32)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Frigate_Blueprint"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Frigate_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(32,32)</drawSize></value></li>
+        <!-- AV_Galleon -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Galleon"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Galleon"]/graphicData/drawSize</xpath><value><drawSize>(30,30)</drawSize></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Galleon_Blueprint"]/size</xpath><value><size>(10,18)</size></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleBuildDef[defName="AV_Galleon_Blueprint"]/graphicData/drawSize</xpath><value><drawSize>(30,30)</drawSize></value></li>
+        <!-- the exposed helmsman sits where he did on the hull, twice as far from its middle -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetNorth</xpath><value><drawOffsetNorth>(0,0,-1.1)</drawOffsetNorth></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetSouth</xpath><value><drawOffsetSouth>(0,0,1.1)</drawOffsetSouth></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetEast</xpath><value><drawOffsetEast>(-1.1,0,-1)</drawOffsetEast></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Junk"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetWest</xpath><value><drawOffsetWest>(1.1,0,-1)</drawOffsetWest></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetNorth</xpath><value><drawOffsetNorth>(0,0,-1.1)</drawOffsetNorth></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetSouth</xpath><value><drawOffsetSouth>(0,0,1.1)</drawOffsetSouth></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetEast</xpath><value><drawOffsetEast>(-1.1,0,-0.8)</drawOffsetEast></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Longship"]/properties/roles/li[key="driver"]/pawnRenderer/drawOffsetWest</xpath><value><drawOffsetWest>(1.1,0,-0.8)</drawOffsetWest></value></li>
+        <!-- broadsides: shots leave from the gunwale of the wider hull, the aim pie drawn where it was relative to it -->
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_PirateCaravel"]/comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li/aimPieOffset</xpath><value><aimPieOffset>(0, 5.1)</aimPieOffset></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleTurretDef[defName="AV_PirateCaravel_MainTurret" or defName="AV_PirateCaravel_SecondTurret"]/projectileOffset</xpath><value><projectileOffset>5</projectileOffset></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleDef[defName="AV_Frigate"]/comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li/aimPieOffset</xpath><value><aimPieOffset>(0, 5.1)</aimPieOffset></value></li>
+        <li Class="PatchOperationReplace"><xpath>Defs/Vehicles.VehicleTurretDef[defName="AV_Frigate_MainTurret" or defName="AV_Frigate_SecondTurret"]/projectileOffset</xpath><value><projectileOffset>5</projectileOffset></value></li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The heart of the sea: dropped by the scarred leviathan when it finally dies. Crushing it grants Favor of the Ocean. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_HeartOfTheSea</defName>
+    <label>heart of the sea</label>
+    <description>The heart of the Devil Whale, hardened into something between flesh and pearl. It is cold, and wet no matter how long it is kept dry, and it pulses slowly in time with tides that are not there. Those who crush it in their hands take the sea into themselves: the waves will never touch them again, and the water will answer when they call.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Items/HeartOfTheSea</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.15</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>12000</MarketValue>
+      <Mass>3</Mass>
+      <Beauty>40</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Crush the heart of the sea</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_OceanFavor</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(70,190,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_FavorOfTheOcean</defName>
+    <label>favor of the ocean</label>
+    <description>The heart of the sea runs in this one's blood. The waves will not touch them, whatever their size. In the water they move like one of its own: far faster than any swimmer, never tiring, never drowning, untroubled by pressure at any depth. And the sea answers their call: they can summon waves from every side onto one spot, open a whirlpool that swallows everything into the deep, and command the strength of every tide in the world.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.35, 0.85, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="OpenSeas.HediffCompProperties_OceanFavor" />
+    </comps>
+  </HediffDef>
+
+  <AbilityDef>
+    <defName>OS_CallTheSwell</defName>
+    <label>call the swell</label>
+    <description>Call the sea onto one spot of water. Waves roll in toward it from every direction and on through it, small at first and growing with every ring; each one strikes everything in the water it crosses, harder than the last (by the last rings they sweep people off their feet and carry them), until a towering wave rises at the far end of that water and sweeps down onto the spot: 500 damage to everything in a 10x10 area, and a blow that throws them far. You are never touched by it.</description>
+    <iconPath>OpenSeas/Abilities/CallTheSwell</iconPath>
+    <cooldownTicksRange>12000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <displayOrder>200</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>49.9</range>
+      <warmupTime>1.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_CallTheSwell" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>OS_DeepWhirlpool</defName>
+    <label>deep whirlpool</label>
+    <description>Open a deep whirlpool on a 2x2 spot of water. It drags everything around it into its eye, and what reaches the eye is swallowed by the sea. Some time later it all comes back up - and whatever was alive comes back drowned, along with everything it carried. Boats are not swallowed, but the whirlpool grinds at their hulls.</description>
+    <iconPath>OpenSeas/Abilities/DeepWhirlpool</iconPath>
+    <cooldownTicksRange>18000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <displayOrder>201</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>44.9</range>
+      <warmupTime>2</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_DeepWhirlpool" />
+    </comps>
+  </AbilityDef>
+  <!-- Breath of the Sea: a lesser, temporary share of the favor. -->
+  <HediffDef>
+    <defName>OS_TideBlessed</defName>
+    <label>breath of the sea</label>
+    <description>The favored one has shared the sea's breath. For a while, the water will not drown this one, the waves pass them by, and they move through the water far faster than any swimmer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="OpenSeas.HediffCompProperties_TideBlessed" />
+    </comps>
+  </HediffDef>
+
+  <AbilityDef Name="OS_SeaAbilityBase" Abstract="True">
+    <aiCanUse>false</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <requireLineOfSight>false</requireLineOfSight>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef ParentName="OS_SeaAbilityBase">
+    <defName>OS_TidalStep</defName>
+    <label>tidal step</label>
+    <description>Dissolve into the water and surge out of it somewhere else, shoving away whatever stands near where you rise. Must target water.</description>
+    <iconPath>OpenSeas/Abilities/TidalStep</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayOrder>202</displayOrder>
+    <verbProperties>
+      <range>39.9</range>
+      <warmupTime>0.4</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_TidalStep" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="OS_SeaAbilityBase">
+    <defName>OS_CallOfTheDeep</defName>
+    <label>call of the deep</label>
+    <description>Call a predator of these waters - a shark, an orca, whatever hunts here - up from the deep. It fights at your side for half a day, then returns to the depths. Must target water.</description>
+    <iconPath>OpenSeas/Abilities/CallOfTheDeep</iconPath>
+    <cooldownTicksRange>40000</cooldownTicksRange>
+    <displayOrder>203</displayOrder>
+    <verbProperties>
+      <range>24.9</range>
+      <warmupTime>2</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_CallOfTheDeep" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="OS_SeaAbilityBase">
+    <defName>OS_RiptideLash</defName>
+    <label>riptide lash</label>
+    <description>A whip of water seizes someone and drags them across the water to you, stunned. Enemies are bruised by it.</description>
+    <iconPath>OpenSeas/Abilities/RiptideLash</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <displayOrder>204</displayOrder>
+    <hostile>true</hostile>
+    <verbProperties>
+      <range>29.9</range>
+      <warmupTime>0.6</warmupTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_RiptideLash" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="OS_SeaAbilityBase">
+    <defName>OS_BreathOfTheSea</defName>
+    <label>breath of the sea</label>
+    <description>Share a lesser favor of the ocean with your allies within 8 tiles for a day: they cannot drown, waves pass them by, and they move through the water far faster.</description>
+    <iconPath>OpenSeas/Abilities/BreathOfTheSea</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <displayOrder>205</displayOrder>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <range>0</range>
+      <warmupTime>1</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_BreathOfTheSea" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="OS_SeaAbilityBase">
+    <defName>OS_RogueWave</defName>
+    <label>rogue wave</label>
+    <description>Launch the greatest wave the sea can raise, a monstrous wall of water, from behind you toward a spot: it smashes and sweeps along everything in its path. Must target water. It never touches you or anyone blessed by the sea.</description>
+    <iconPath>OpenSeas/Abilities/RogueWave</iconPath>
+    <cooldownTicksRange>8000</cooldownTicksRange>
+    <displayOrder>206</displayOrder>
+    <hostile>true</hostile>
+    <verbProperties>
+      <range>44.9</range>
+      <warmupTime>1</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OpenSeas.CompProperties_RogueWave" />
+    </comps>
+  </AbilityDef>
+</Defs>

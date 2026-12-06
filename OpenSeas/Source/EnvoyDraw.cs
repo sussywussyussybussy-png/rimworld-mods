@@ -1,0 +1,240 @@
+// How the King of Herrings is drawn (EnvoyArt paints it). The body is a ribbon along the way its head went, with an
+// oarfish's own slow wave running down it on top of that. Seven red rays stream back from its head and spread into a
+// crown when it attends to someone, bows, or is roused; its two oars trail from behind the head and row. The lights
+// down its flanks breathe. Before it lashes, the part of it that will is marked; before the toll, a ring grows out
+// from its head to as far as the toll will reach.
+using System;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    [StaticConstructorOnStartup]
+    public static class EnvoyDraw
+    {
+        const int N = 150, RN = 10, Rays = 7;
+        static System.Threading.Thread artThread;
+        static EnvoySkin skin;
+        static Exception artError;
+        static Material bodyMat, glowMat, rayMat, oarMat, ringMat, markMat;
+        static Mesh bodyMesh;
+        static readonly Vector3[] bv = new Vector3[N * 2];
+        static readonly Vector2[] buv = new Vector2[N * 2];
+        static readonly int[] tris = new int[(N - 1) * 6];
+        static readonly Mesh[] rayMesh = new Mesh[Rays + 2];
+        static readonly Vector3[][] rv = new Vector3[Rays + 2][];
+        static Vector2[] ruv;
+        static int[] rtris;
+        static float phase, lastReal;
+
+        static EnvoyDraw()
+        {
+            artThread = new System.Threading.Thread(PaintArt);
+            artThread.IsBackground = true;
+            artThread.Priority = System.Threading.ThreadPriority.BelowNormal;
+            artThread.Start();
+        }
+
+        static void PaintArt()
+        {
+            try { skin = EnvoyArt.Skin(); }
+            catch (Exception e) { artError = e; }
+        }
+
+        // Where the body really is at s: the path its head took, and its own wave on top.
+        static Vector3 At(EnvoySea d, float s, out Vector3 side)
+        {
+            Vector3 p, t;
+            d.Spine(s, out p, out t);
+            side = new Vector3(-t.z, 0f, t.x);
+            float swim = 0.45f + 0.55f * Mathf.Clamp01(d.speed / 0.05f);
+            float amp = (0.12f + 0.95f * Mathf.Clamp01(s / 22f)) * swim;
+            float w = amp * Mathf.Sin(phase - s * 0.46f);
+            if (d.mode == EnvoySea.Mode.LashWind)
+            {
+                float k = Mathf.Exp(-(s - d.lashAt) * (s - d.lashAt) / 30f);
+                w += k * 2.4f * Mathf.Sin(d.modeTick * 0.3f) * Mathf.Clamp01(d.modeTick / 55f);
+            }
+            return p + side * w;
+        }
+
+        public static void Draw(EnvoySea d)
+        {
+            Ensure();
+            float time = Time.realtimeSinceStartup;
+            float dt = Mathf.Clamp(time - lastReal, 0f, 0.1f);
+            lastReal = time;
+            float rate = Find.TickManager.Paused ? 0f : Mathf.Min(3f, Find.TickManager.TickRateMultiplier);
+            phase += dt * rate * (1.1f + 26f * Mathf.Clamp(d.speed, 0f, 0.14f));
+            if (phase > 6283f) phase -= 6283f;
+            float y = AltitudeLayer.Pawn.AltitudeFor() + 0.34f;
+            bool under = Deep.Is(d.map);
+
+            // body
+            for (int i = 0; i < N; i++)
+            {
+                float s = EnvoyArt.Front + EnvoyArt.Total * i / (N - 1);
+                Vector3 side;
+                Vector3 p = At(d, s, out side);
+                float w = EnvoyArt.MeshWidth * 0.5f;
+                bv[i * 2] = new Vector3(p.x - side.x * w, y, p.z - side.z * w);
+                bv[i * 2 + 1] = new Vector3(p.x + side.x * w, y, p.z + side.z * w);
+                float vv = (s - EnvoyArt.Front) / EnvoyArt.Total;
+                buv[i * 2] = new Vector2(0f, 1f - vv);
+                buv[i * 2 + 1] = new Vector2(1f, 1f - vv);
+            }
+            bodyMesh.Clear();
+            bodyMesh.vertices = bv;
+            bodyMesh.uv = buv;
+            bodyMesh.triangles = tris;
+            bodyMesh.RecalculateBounds();
+            bool dying = d.mode == EnvoySea.Mode.Dying;
+            float life = dying ? Mathf.Clamp01(1f - d.modeTick / 200f) : 1f;
+            // at the surface it is just under the water: a little blue, a little faint
+            bodyMat.color = under ? new Color(1f, 1f, 1f, 1f) : new Color(0.86f, 0.94f, 1f, 0.9f);
+            if (dying) bodyMat.color = Color.Lerp(new Color(0.55f, 0.58f, 0.62f, bodyMat.color.a), bodyMat.color, life);
+            Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, bodyMat, 0);
+            glowMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.5f + 0.3f * Mathf.Sin(time * 1.7f) + 0.4f * d.flare));
+            Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, glowMat, 0);
+
+            // the crest: rays lying back along the body, spreading into a crown as it flares
+            float flare = d.flare * life;
+            for (int r = 0; r < Rays; r++)
+            {
+                float fan = (r - (Rays - 1) * 0.5f) / ((Rays - 1) * 0.5f);            // -1 .. 1 across the crown
+                float len = 7.5f - 2.2f * Mathf.Abs(fan) + 0.8f * Mathf.Sin(r * 2.4f);
+                Ray(d, r, 0.25f, 0f, len * (1f - 0.3f * flare), fan * (0.45f + 3.4f * flare), 0.36f, y + 0.004f + r * 0.0002f, time, r * 1.31f);
+                Graphics.DrawMesh(rayMesh[r], Matrix4x4.identity, rayMat, 0);
+            }
+            // the oars
+            for (int o = 0; o < 2; o++)
+            {
+                float sg = o == 0 ? -1f : 1f;
+                float row = 0.55f + 0.45f * Mathf.Sin(phase * 0.55f + o * Mathf.PI);
+                Ray(d, Rays + o, 3.1f, sg * 0.85f, 9.5f, sg * (0.9f + 2.5f * row + 1.2f * flare), 0.95f, y - 0.002f, time, 4f + o);
+                Graphics.DrawMesh(rayMesh[Rays + o], Matrix4x4.identity, oarMat, 0);
+            }
+
+            // what it is about to do
+            if (d.mode == EnvoySea.Mode.TollWind)
+            {
+                float k = Mathf.Clamp01(d.modeTick / 100f), rad = 17f * k;
+                ringMat.color = new Color(0.75f, 0.92f, 1f, 0.35f + 0.4f * k);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(d.head.x, AltitudeLayer.MetaOverlays.AltitudeFor(), d.head.z), Quaternion.identity, new Vector3(rad * 2f, 1f, rad * 2f)), ringMat, 0);
+            }
+            if (d.mode == EnvoySea.Mode.LashWind)
+            {
+                Vector3 p, t;
+                d.Spine(d.lashAt, out p, out t);
+                markMat.color = new Color(1f, 0.5f, 0.35f, (0.25f + 0.2f * Mathf.Sin(time * 12f)) * Mathf.Clamp01(d.modeTick / 15f));
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(p.x, AltitudeLayer.MetaOverlays.AltitudeFor(), p.z), Quaternion.LookRotation(t), new Vector3(7.4f, 1f, 11f)), markMat, 0);
+            }
+        }
+
+        // One ray as a strip: rooted at s0 on the body (off to one side by x0), lying back along it for len, drawn out
+        // sideways by spread toward its tip, with a ripple of its own.
+        static void Ray(EnvoySea d, int idx, float s0, float x0, float len, float spread, float width, float y, float time, float seed)
+        {
+            Vector3[] v = rv[idx];
+            Vector3 prev = Vector3.zero;
+            for (int k = 0; k < RN; k++)
+            {
+                float f = k / (float)(RN - 1);
+                Vector3 side;
+                Vector3 p = At(d, s0 + len * f, out side);
+                float ripple = Mathf.Sin(phase * 1.3f + time * 0.9f + seed - f * 4.2f) * 0.28f * f;
+                p += side * (x0 + spread * Mathf.Pow(f, 0.85f) + ripple);
+                Vector3 along = k == 0 ? -side : (p - prev);
+                Vector3 across;
+                if (k == 0) across = new Vector3(-d.HeadDir.z, 0f, d.HeadDir.x);
+                else { along.y = 0f; along.Normalize(); across = new Vector3(along.z, 0f, -along.x); }
+                prev = p;
+                float w = width * 0.5f;
+                v[k * 2] = new Vector3(p.x - across.x * w, y, p.z - across.z * w);
+                v[k * 2 + 1] = new Vector3(p.x + across.x * w, y, p.z + across.z * w);
+            }
+            Mesh m = rayMesh[idx];
+            m.Clear();
+            m.vertices = v;
+            m.uv = ruv;
+            m.triangles = rtris;
+            m.RecalculateBounds();
+        }
+
+        static void Ensure()
+        {
+            if (bodyMat != null) return;
+            for (int i = 0; i < N - 1; i++)
+            {
+                int a = i * 2;
+                tris[i * 6] = a; tris[i * 6 + 1] = a + 2; tris[i * 6 + 2] = a + 1;
+                tris[i * 6 + 3] = a + 1; tris[i * 6 + 4] = a + 2; tris[i * 6 + 5] = a + 3;
+            }
+            bodyMesh = new Mesh(); bodyMesh.MarkDynamic();
+            ruv = new Vector2[RN * 2];
+            // both faces of a ray, so it shows whichever way it has been swept
+            rtris = new int[(RN - 1) * 12];
+            for (int k = 0; k < RN; k++) { float f = k / (float)(RN - 1); ruv[k * 2] = new Vector2(0f, f); ruv[k * 2 + 1] = new Vector2(1f, f); }
+            for (int i = 0; i < RN - 1; i++)
+            {
+                int a = i * 2, o = i * 12;
+                rtris[o] = a; rtris[o + 1] = a + 2; rtris[o + 2] = a + 1;
+                rtris[o + 3] = a + 1; rtris[o + 4] = a + 2; rtris[o + 5] = a + 3;
+                rtris[o + 6] = a; rtris[o + 7] = a + 1; rtris[o + 8] = a + 2;
+                rtris[o + 9] = a + 1; rtris[o + 10] = a + 3; rtris[o + 11] = a + 2;
+            }
+            for (int r = 0; r < rayMesh.Length; r++) { rayMesh[r] = new Mesh(); rayMesh[r].MarkDynamic(); rv[r] = new Vector3[RN * 2]; }
+            if (artThread != null) { artThread.Join(); artThread = null; }
+            if (skin == null)
+            {
+                if (artError != null) Log.Warning("[Open Seas] painting the King of Herrings in the background failed (" + artError.Message + "): painting it now.");
+                skin = EnvoyArt.Skin();
+            }
+            bodyMat = Deep.MakeMat(Tex(skin.body), ShaderDatabase.Transparent, 3060);
+            glowMat = Deep.MakeMat(Tex(skin.glow), ShaderDatabase.MoteGlow, 3061);
+            rayMat = Deep.MakeMat(Tex(skin.ray), ShaderDatabase.Transparent, 3062);
+            oarMat = Deep.MakeMat(Tex(skin.oar), ShaderDatabase.Transparent, 3059);
+            skin = null;
+            ringMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3400);
+            markMat = Deep.MakeMat(MarkTex(), ShaderDatabase.Transparent, 3400);
+        }
+
+        static Texture2D Tex(FeederTex f)
+        {
+            var px = new Color32[f.W * f.H];
+            for (int i = 0; i < px.Length; i++) px[i] = new Color32(f.Px[i * 4], f.Px[i * 4 + 1], f.Px[i * 4 + 2], f.Px[i * 4 + 3]);
+            return Deep.MakeTex(px, f.W, f.H);
+        }
+
+        static Texture2D RingTex()
+        {
+            const int S0 = 256;
+            var px = new Color32[S0 * S0];
+            for (int yy = 0; yy < S0; yy++)
+                for (int xx = 0; xx < S0; xx++)
+                {
+                    float dx = (xx + 0.5f) / S0 * 2f - 1f, dy = (yy + 0.5f) / S0 * 2f - 1f, dd = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Exp(-(dd - 0.94f) * (dd - 0.94f) / 0.0012f) + (dd < 0.94f ? 0.1f * dd : 0f);
+                    // the hours of a clock face, faintly
+                    float ang = Mathf.Atan2(dy, dx);
+                    float tick = Mathf.Pow(Mathf.Abs(Mathf.Cos(ang * 6f)), 60f) * (dd > 0.78f && dd < 0.92f ? 0.7f : 0f);
+                    px[yy * S0 + xx] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a + tick) * 255f));
+                }
+            return Deep.MakeTex(px, S0, S0);
+        }
+
+        static Texture2D MarkTex()
+        {
+            const int S0 = 64;
+            var px = new Color32[S0 * S0];
+            for (int yy = 0; yy < S0; yy++)
+                for (int xx = 0; xx < S0; xx++)
+                {
+                    float dx = Mathf.Abs((xx + 0.5f) / S0 * 2f - 1f), dy = Mathf.Abs((yy + 0.5f) / S0 * 2f - 1f);
+                    float a = Mathf.Clamp01((1f - dx) * 4f) * Mathf.Clamp01((1f - dy) * 4f) * (0.5f + 0.5f * Mathf.Max(dx, dy));
+                    px[yy * S0 + xx] = new Color32(255, 255, 255, (byte)(a * 255f));
+                }
+            return Deep.MakeTex(px, S0, S0);
+        }
+    }
+}

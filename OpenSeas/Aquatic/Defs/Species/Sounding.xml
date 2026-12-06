@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the Sounding : the anomaly's defs (race, kind, codex entry, arrival incident, its hediffs, thoughts, job and sounds).
+     Its mind is Source/Tides/Species/Sounding.cs; its sounds are made by Source/AudioGen/Tides/Sounding.ps1. -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Sounding</defName>
+    <label>the Sounding</label>
+    <description>A lead line coiled on the shore that returns the same depth from every sounding, and a keeper's book with that depth written on every page. The keeper has stopped saying the figure aloud.\n\nWhile nobody keeps the book, it sounds one of the colonists each night, and they walk into the sea to see how deep it is. Entrust the record to one keeper at the desk; then only the keeper carries it, and it wears them down. Pass the book on before its keeper dies or breaks.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Sounding</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>120</MinimumContainmentStrength>
+      <MoveSpeed>0</MoveSpeed>
+      <ArmorRating_Sharp>0.65</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.60</ArmorRating_Heat>
+      <Flammability>0</Flammability>
+      <PsychicSensitivity>2</PsychicSensitivity>
+    </statBases>
+    <race>
+      <baseBodySize>2.3</baseBodySize>
+      <baseHealthScale>10</baseHealthScale>
+      <doesntMove>true</doesntMove>
+      <bloodDef>Filth_Water</bloodDef>
+      <soundCallIntervalRange>3000~8000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_Sounding_Buoy</soundCall>
+          <soundWounded>OS_Tide_Sounding_Wounded</soundWounded>
+          <soundDeath>OS_Tide_Sounding_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li><label>lead</label><capacities><li>Blunt</li></capacities><power>18</power><cooldownTime>3.5</cooldownTime><armorPenetration>0.2</armorPenetration></li>
+      <li><label>line</label><capacities><li>Blunt</li></capacities><power>8</power><cooldownTime>2</cooldownTime></li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>Sounding</species>
+        <behaviour>OpenSeas.Tides.Species.Sounding</behaviour>
+        <bigBody><tex>OpenSeas/Tides/Big/Sounding_Coil</tex><width>2.6</width><height>2.6</height><hullWidth>2.2</hullWidth><hullHeight>2.2</hullHeight><lineTex>OpenSeas/Tides/Big/Sounding_Line</lineTex><leadTex>OpenSeas/Tides/Big/Sounding_Lead</leadTex></bigBody>
+        <station>OS_Tide_LedgerDesk</station>
+        <call>OS_Tide_Sounding_Buoy</call>
+        <ambient>OS_Tide_Sounding_Ambience</ambient>
+        <rule>Entrust the record to one keeper at the desk. Pass the book on before its keeper dies or breaks.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>3</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>3</threshold><label>the Sounding: one entry</label><text>The lead comes up wet from dry sand. The book has one entry, the same depth written on every page, and no two readers remember the same handwriting. {PAWN_nameDef} would rather not say what the depth is.</text></li>
+          <li><threshold>6</threshold><label>the Sounding: unkept</label><text>While nobody keeps the book, it takes a sounding every night, and the one it sounds walks into the sea to find the depth. The figure stays in them and pulls them back to the water for days.</text></li>
+          <li><threshold>9</threshold><label>the Sounding: the keeper</label><text>Entrust the record to one keeper at the desk. Only the keeper carries the figure then, and it wears them down. Pass the book on before its keeper dies or breaks: if they do, everyone learns the figure at once.</text></li>
+          <li><threshold>12</threshold><label>the Sounding: the last depth</label><text>The last depth in the book was taken in an empty bucket.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_Sounding</defName>
+    <label>the Sounding</label>
+    <race>OS_Tide_Sounding</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>300</combatPower>
+    <overrideDeathOnDownedChance>0.1</overrideDeathOnDownedChance>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>OpenSeas/Tides/Sounding</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.65</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_Sounding</defName>
+    <label>the Sounding</label>
+    <useDescriptionFrom>OS_Tide_Sounding</useDescriptionFrom>
+    <category>Ultimate</category>
+    <orderInCategory>717</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/Sounding</uiIconPath>
+    <linkedThings><li>OS_Tide_Sounding</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_Sounding_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_Sounding_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_Sounding_Arrival</defName>
+    <label>the Sounding</label>
+    <category>ThreatBig</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>40</minRefireDays>
+    <baseChance>0.06</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>60</earliestDay>
+    <minThreatPoints>650</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ================================================================ the figure -->
+  <HediffDef>
+    <defName>OS_Tide_Sounding_Figure</defName>
+    <label>the figure</label>
+    <description>This person knows a depth. They count toward it under their breath and stop just short, again and again, and part of them wants to walk into the sea and see. It fades over a few days, and faster each time they go down to the water and stand there. Becoming the Sounding's keeper takes it out of them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.72, 0.86)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.3</initialSeverity>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.3</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>knows the figure</label>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.04</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>counting</label>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.08</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>owned by the figure</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.3</offset></li>
+        </capMods>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.12</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_Tide_Sounding_Keeper</defName>
+    <label>keeping the sounding</label>
+    <description>This person keeps the Sounding's book: they hold the figure so that nobody else has to, and they must never say it. It wears on them a little more every day. The book must be handed on before they break.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.70, 0.78, 0.90)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.01</initialSeverity>
+    <alwaysShowSeverity>true</alwaysShowSeverity>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <label>holding the figure</label>
+        <statOffsets><VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.05</VAEI_SanityGainPerDay></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>the figure unsaid</label>
+        <capMods><li><capacity>Consciousness</capacity><offset>-0.05</offset></li></capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.04</MentalBreakThreshold>
+          <VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.08</VAEI_SanityGainPerDay>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>the figure fills the mouth</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.12</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.4</offset></li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.08</MentalBreakThreshold>
+          <VAEI_SanityGainPerDay MayRequire="VanillaExpanded.VAnomalyEInsanity">-0.12</VAEI_SanityGainPerDay>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_Tide_Sounding_Under</defName>
+    <label>water closing over</label>
+    <description>They stood in the sea at the depth until the water closed over them. Their lungs are full of it. It clears in a day if they get out; if they stay, they drown.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.65, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <lethalSeverity>1</lethalSeverity>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.02</initialSeverity>
+    <makesSickThought>true</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-1.2</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>holding breath</label>
+        <capMods><li><capacity>Breathing</capacity><offset>-0.1</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>swallowing water</label>
+        <painOffset>0.1</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.35</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.65</minSeverity>
+        <label>going under</label>
+        <lifeThreatening>true</lifeThreatening>
+        <painOffset>0.2</painOffset>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.7</offset></li>
+          <li><capacity>Consciousness</capacity><setMax>0.35</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_Sounding_FigureThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_Tide_Sounding_Figure</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>the figure</label><description>I know how deep it is. I keep counting toward it.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>counting</label><description>By the mark... and a quarter... I stop every time. I want to see.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>owned by the figure</label><description>There is nothing in my head but the number I will not say.</description><baseMoodEffect>-12</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_Sounding_KeeperThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_Tide_Sounding_Keeper</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>keeping the book</label><description>Someone has to carry it, so nobody else does.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>the figure unsaid</label><description>It is on the tip of my tongue all day. I must not say it.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>the figure fills my mouth</label><description>Every word I start is the figure. I need someone to take the book.</description><baseMoodEffect>-12</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_Tide_Sounding_HandedOn</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li><label>handed the book on</label><description>Someone else carries it now. I can say whatever I like. I keep almost saying it anyway.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <JobDef>
+    <defName>OS_Tide_Sounding_Walk</defName>
+    <driverClass>OpenSeas.Tides.Species.SoundingWalkDriver</driverClass>
+    <reportString>counting, and walking into the sea to the depth.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- ================================================================ sounds (Aquatic/Sounds/OpenSeas/Tides/Sounding) -->
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Buoy</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Sounding/Buoy</clipFolderPath></li></grains>
+        <volumeRange><min>16</min><max>22</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>10</min><max>85</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Plumb</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Sounding/Plumb</clipFolderPath></li></grains>
+        <volumeRange><min>24</min><max>30</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.04</max></pitchRange>
+        <distRange><min>8</min><max>70</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Count</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Sounding/Count</clipFolderPath></li></grains>
+        <volumeRange><min>14</min><max>20</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.05</max></pitchRange>
+        <distRange><min>4</min><max>32</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Spill</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Sounding/Spill/Spill</clipPath></li></grains>
+        <volumeRange><min>55</min><max>60</max></volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/Sounding/Wounded</clipFolderPath></li></grains>
+        <volumeRange><min>20</min><max>26</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>5</min><max>50</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Sounding/Death/Death</clipPath></li></grains>
+        <volumeRange><min>32</min><max>36</max></volumeRange>
+        <distRange><min>10</min><max>90</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_Sounding_Ambience</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>1.0</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <muteWhenPaused>true</muteWhenPaused>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OpenSeas/Tides/Sounding/Ambience/AmbienceLoop</clipPath></li></grains>
+        <volumeRange><min>10</min><max>10</max></volumeRange>
+        <distRange><min>3</min><max>24</max></distRange>
+        <sustainAttack>1.0</sustainAttack>
+        <sustainSkipFirstAttack>false</sustainSkipFirstAttack>
+        <randomStartPoint>true</randomStartPoint>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The grown storm gull (Source/Roc.cs and the other Roc*.cs). To the game she is a land vehicle with a deck of
+       two cells by four - the howdah on her back - and no helm: Open Seas answers "can she move" for her. Her own
+       graphic is blank; she is drawn by RocDrawer, far bigger than her two-by-four footprint. She is never built:
+       a young gull (Defs/StormGull.xml) grows into her. The blueprint below exists because the frameworks want
+       every vehicle to have one; it is in no build menu. -->
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleWithMapBaseBuildable">
+    <defName>OS_StormGull_Blueprint</defName>
+    <label>storm gull</label>
+    <description>A storm gull is raised, not built.</description>
+    <designationCategory Inherit="False" />
+    <graphicData>
+      <texPath>OpenSeas/Gull/Hull</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,4)</drawSize>
+    </graphicData>
+    <size>(2,4)</size>
+    <statBases>
+      <MaxHitPoints>2400</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>1</WoodLog>
+    </costList>
+    <thingToSpawn>OS_StormGull</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawnWithMap">
+    <defName>OS_StormGull</defName>
+    <label>storm gull</label>
+    <description>A storm gull, grown: white and slate, thirty paces from wingtip to wingtip, with a howdah of planks and whale rib girthed onto her back. The howdah is two cells by four. It is boarded like a ship's deck, and can be built on and shot from.\n\nRidden, she walks where she is sent, and Soar takes her up. In the air she never stops moving: she circles until she is sent somewhere else. Soaring, she can grab what is loose on the ground and drop it; from the high air she can dive, and leave the map to cross the world.\n\nWith nobody on her back she is her own bird. She stoops on raiders and carries in what is lying out in the open.</description>
+    <graphicData>
+      <texPath>OpenSeas/Gull/Hull</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>CutoutComplexPattern</shaderType>
+      <drawSize>(2,4)</drawSize>
+      <color>(255,255,255)</color>
+      <colorTwo>(255,255,255)</colorTwo>
+      <colorThree>(255,255,255)</colorThree>
+    </graphicData>
+
+    <fillPercent>0.4</fillPercent>
+    <buildDef>OS_StormGull_Blueprint</buildDef>
+    <size>(2,4)</size>
+    <nameable>true</nameable>
+
+    <vehicleCategory>Combat</vehicleCategory>
+    <techLevel>Neolithic</techLevel>
+    <vehicleType>Land</vehicleType>
+
+    <statBases>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.2</ArmorRating_Heat>
+      <Flammability>0.3</Flammability>
+      <MarketValue>14000</MarketValue>
+    </statBases>
+
+    <vehicleStats>
+      <Mass>900</Mass>
+      <MoveSpeed>3.4</MoveSpeed>
+      <CargoCapacity>150</CargoCapacity>
+      <RepairRate>1.5</RepairRate>
+      <MaximumPayload>2500</MaximumPayload>
+    </vehicleStats>
+
+    <combatPower>400</combatPower>
+
+    <race>
+      <baseBodySize>12</baseBodySize>
+    </race>
+
+    <properties>
+      <manhunterTargetsVehicle>true</manhunterTargetsVehicle>
+    </properties>
+
+    <components>
+      <li>
+        <key>Body</key>
+        <label>Body</label>
+        <health>2400</health>
+        <depth>External</depth>
+        <hitbox>
+          <side>Body</side>
+        </hitbox>
+      </li>
+    </components>
+
+    <modExtensions>
+      <li Class="VehicleMapFramework.VehicleMapProps">
+        <size>(2,4)</size>
+        <offsetNorth>(0,0,0)</offsetNorth>
+        <offsetSouth>(0,0,0)</offsetSouth>
+        <offsetEast>(0,0,0)</offsetEast>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleDef>
+</Defs>

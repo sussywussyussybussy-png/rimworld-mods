@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The slave traders' trader (Source/SlaveShips.cs, ShipEncounters.Slavers). Only slave ships are given it: it is in no
+     faction's list. Its slaves come aboard its ship and walk ashore with it; it buys prisoners. -->
+<Defs>
+  <TraderKindDef>
+    <defName>OS_SeaSlaver</defName>
+    <label>slave trader</label>
+    <requestable>false</requestable>
+    <category>Slaver</category>
+    <stockGenerators>
+
+      <!-- Resources -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>900~1500</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineHerbal</thingDef>
+        <countRange>5~15</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineIndustrial</thingDef>
+        <countRange>-2~4</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Pemmican</thingDef>
+        <countRange>100~250</countRange>
+      </li>
+
+      <!-- Drugs: what keeps the hold quiet -->
+      <li Class="StockGenerator_Category">
+        <categoryDef>Drugs</categoryDef>
+        <thingDefCountRange>1~3</thingDefCountRange>
+        <totalPriceRange>300~700</totalPriceRange>
+      </li>
+
+      <!-- Slaves: more of them than a slaver caravan brings -->
+      <li Class="StockGenerator_Slaves">
+        <countRange>3~6</countRange>
+      </li>
+
+      <!-- Buying -->
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+      <li Class="StockGenerator_BuyTradeTag"><tag>Art</tag></li>
+      <li Class="StockGenerator_BuyTradeTag"><tag>MusicalInstrument</tag></li>
+
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

@@ -1,0 +1,155 @@
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Hail</defName><label>the Hail</label>
+    <description>An offshore voice knows a colonist's name. It asks, very politely, to be allowed ashore.\n\nKeep silent at the parley rail. Answering gives the hunter permission to close on its listener.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Hail</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>4</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Hail</species><station>OS_Tide_ParleyRail</station><call>OS_TideSound_Taunt1</call><rule>Keep silent at the parley rail. Answering gives the hunter permission to close on its listener.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Hail field note</label><text>There is a second mouth deep inside the first.</text></li>
+        <li><threshold>4</threshold><label>the Hail containment note</label><text>Keep silent at the parley rail. Answering gives the hunter permission to close on its listener.</text></li>
+        <li><threshold>6</threshold><label>the Hail final observation</label><text>The outer mouth breathes. The inner mouth waits for an answer.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Hail</defName><label>the Hail</label><race>OS_Tide_Hail</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Hail</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Hail</defName><label>the Hail</label><useDescriptionFrom>OS_Tide_Hail</useDescriptionFrom><category>Advanced</category><orderInCategory>707</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Hail</uiIconPath><linkedThings><li>OS_Tide_Hail</li></linkedThings><linkedIncidents><li>OS_Tide_Hail_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Hail_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Hail_Arrival</defName><label>the Hail</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Gorge</defName><label>the Gorge</label>
+    <description>A black gullet works its way along the shore. Its feeding is loud enough to wake the colony. Then it stops.\n\nStock the feeding platform with meat. When chewing stops, move away from the hulls.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Gorge</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>4</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Gorge</species><station>OS_Tide_Feeder</station><call>OS_TideSound_EaterChewLoop1</call><rule>Stock the feeding platform with meat. When chewing stops, move away from the hulls.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Gorge field note</label><text>It swallows along the length of a hull, one frame at a time.</text></li>
+        <li><threshold>4</threshold><label>the Gorge containment note</label><text>Stock the feeding platform with meat. When chewing stops, move away from the hulls.</text></li>
+        <li><threshold>6</threshold><label>the Gorge final observation</label><text>The listening shift ends only when chewing resumes.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Gorge</defName><label>the Gorge</label><race>OS_Tide_Gorge</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Gorge/Body</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.15</drawSize></bodyGraphicData><swimmingGraphicData><texPath>OpenSeas/Tides/Gorge/Swimming</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.15</drawSize></swimmingGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Gorge</defName><label>the Gorge</label><useDescriptionFrom>OS_Tide_Gorge</useDescriptionFrom><category>Advanced</category><orderInCategory>708</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Gorge</uiIconPath><linkedThings><li>OS_Tide_Gorge</li></linkedThings><linkedIncidents><li>OS_Tide_Gorge_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Gorge_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Gorge_Arrival</defName><label>the Gorge</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Hammerjaw</defName><label>Hammerjaw</label>
+    <description>One mineral claw rests against a socket in the shell. The flash reaches shore before the noise.\n\nLower the dampers on a black basin. Keep pawns clear of the concussion radius.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Hammerjaw</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>4</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>false</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Hammerjaw</species><station>OS_Tide_BlackBasin</station><call>OS_TideSound_CavitationSnap</call><rule>Lower the dampers on a black basin. Keep pawns clear of the concussion radius.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>Hammerjaw field note</label><text>One claw never opens. It is the anvil.</text></li>
+        <li><threshold>4</threshold><label>Hammerjaw containment note</label><text>Lower the dampers on a black basin. Keep pawns clear of the concussion radius.</text></li>
+        <li><threshold>6</threshold><label>Hammerjaw final observation</label><text>The basin lining carries the shock into the mud.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Hammerjaw</defName><label>Hammerjaw</label><race>OS_Tide_Hammerjaw</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Hammerjaw</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Hammerjaw</defName><label>Hammerjaw</label><useDescriptionFrom>OS_Tide_Hammerjaw</useDescriptionFrom><category>Advanced</category><orderInCategory>709</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Hammerjaw</uiIconPath><linkedThings><li>OS_Tide_Hammerjaw</li></linkedThings><linkedIncidents><li>OS_Tide_Hammerjaw_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Hammerjaw_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Hammerjaw_Arrival</defName><label>Hammerjaw</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Table</defName><label>the Table</label>
+    <description>A wreath of hagfish is feeding in strict order. There is room for one more mouth.\n\nLay a meal on the feeding platform before the next sitting. Lone diners hear the empty place.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Table</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Table</species><station>OS_Tide_Feeder</station><call>OS_TideSound_ChewOnce</call><rule>Lay a meal on the feeding platform before the next sitting. Lone diners hear the empty place.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Table field note</label><text>Each animal waits for its neighbour to finish.</text></li>
+        <li><threshold>4</threshold><label>the Table containment note</label><text>Lay a meal on the feeding platform before the next sitting. Lone diners hear the empty place.</text></li>
+        <li><threshold>6</threshold><label>the Table final observation</label><text>On the place card recovered from the shore the ink was still wet.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Table</defName><label>the Table</label><race>OS_Tide_Table</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Table</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Table</defName><label>the Table</label><useDescriptionFrom>OS_Tide_Table</useDescriptionFrom><category>Advanced</category><orderInCategory>710</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Table</uiIconPath><linkedThings><li>OS_Tide_Table</li></linkedThings><linkedIncidents><li>OS_Tide_Table_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Table_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Table_Arrival</defName><label>the Table</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Slick</defName><label>the Slick</label>
+    <description>In an oily patch of water a hand struggles to the surface. Its owner is still on shore.\n\nKeep the covered basin in darkness. A lamp lets the reflection run ahead again.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Slick</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Slick</species><station>OS_Tide_BlackBasin</station><call>OS_TideSound_SecondPulse</call><rule>Keep the covered basin in darkness. A lamp lets the reflection run ahead again.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Slick field note</label><text>The ripples around the hand precede its movement.</text></li>
+        <li><threshold>4</threshold><label>the Slick containment note</label><text>Keep the covered basin in darkness. A lamp lets the reflection run ahead again.</text></li>
+        <li><threshold>6</threshold><label>the Slick final observation</label><text>A closed lid casts no reflection.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Slick</defName><label>the Slick</label><race>OS_Tide_Slick</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Slick</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Slick</defName><label>the Slick</label><useDescriptionFrom>OS_Tide_Slick</useDescriptionFrom><category>Advanced</category><orderInCategory>711</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Slick</uiIconPath><linkedThings><li>OS_Tide_Slick</li></linkedThings><linkedIncidents><li>OS_Tide_Slick_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Slick_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Slick_Arrival</defName><label>the Slick</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Nacre</defName><label>the Nacre</label>
+    <description>One half of a diver has turned to pearl inside a living shell. The other half has stopped trying to get out.\n\nPut stone grit on the feeding platform. While it has grit, the shell leaves its visitors alone.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Nacre</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Nacre</species><station>OS_Tide_Feeder</station><call>OS_TideSound_ReefCrackleLoop</call><rule>Put stone grit on the feeding platform. While it has grit, the shell leaves its visitors alone.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Nacre field note</label><text>The earliest deposits form at the corners of the lips.</text></li>
+        <li><threshold>4</threshold><label>the Nacre containment note</label><text>Put stone grit on the feeding platform. While it has grit, the shell leaves its visitors alone.</text></li>
+        <li><threshold>6</threshold><label>the Nacre final observation</label><text>An occupied shell can be very profitable for a little while.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Nacre</defName><label>the Nacre</label><race>OS_Tide_Nacre</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Nacre</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Nacre</defName><label>the Nacre</label><useDescriptionFrom>OS_Tide_Nacre</useDescriptionFrom><category>Advanced</category><orderInCategory>712</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Nacre</uiIconPath><linkedThings><li>OS_Tide_Nacre</li></linkedThings><linkedIncidents><li>OS_Tide_Nacre_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Nacre_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Nacre_Arrival</defName><label>the Nacre</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_Log</defName><label>the Log</label>
+    <description>Tomorrow's date heads an entry in the handwriting of the last person to open this ledger.\n\nSubmerge the ledger in the black basin. Each day it stays dry, another page fills in.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/Log</uiIconPath>
+    <statBases><MinimumContainmentStrength>65</MinimumContainmentStrength><MoveSpeed>0</MoveSpeed></statBases>
+    <race><baseBodySize>1.6</baseBodySize><baseHealthScale>2.2</baseHealthScale><doesntMove>true</doesntMove></race>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties"><species>Log</species><station>OS_Tide_BlackBasin</station><call>OS_TideSound_VaultDrips</call><rule>Submerge the ledger in the black basin. Each day it stays dry, another page fills in.</rule></li>
+      <li Class="CompProperties_Studiable"><frequencyTicks>90000</frequencyTicks><knowledgeCategory>Advanced</knowledgeCategory><anomalyKnowledge>2</anomalyKnowledge><minMonolithLevelForStudy>1</minMonolithLevelForStudy><studyEnabledByDefault>false</studyEnabledByDefault><showToggleGizmo>true</showToggleGizmo></li>
+      <li Class="CompProperties_StudyUnlocks"><studyNotes>
+        <li><threshold>2</threshold><label>the Log field note</label><text>The ink runs backwards when the book is immersed.</text></li>
+        <li><threshold>4</threshold><label>the Log containment note</label><text>Submerge the ledger in the black basin. Each day it stays dry, another page fills in.</text></li>
+        <li><threshold>6</threshold><label>the Log final observation</label><text>Every recovered page begins with the reader's own name.</text></li>
+      </studyNotes></li>
+    </comps>
+  </ThingDef>
+  <PawnKindDef><defName>OS_Tide_Log</defName><label>the Log</label><race>OS_Tide_Log</race><defaultFactionDef>Entities</defaultFactionDef><combatPower>145</combatPower><overrideDeathOnDownedChance>0.12</overrideDeathOnDownedChance>
+    <lifeStages><li><bodyGraphicData><texPath>OpenSeas/Tides/Log</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.15</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <EntityCodexEntryDef><defName>OS_Tide_Log</defName><label>the Log</label><useDescriptionFrom>OS_Tide_Log</useDescriptionFrom><category>Advanced</category><orderInCategory>713</orderInCategory><uiIconPath>OpenSeas/Tides/Codex/Log</uiIconPath><linkedThings><li>OS_Tide_Log</li></linkedThings><linkedIncidents><li>OS_Tide_Log_Arrival</li></linkedIncidents><provocationIncidents><li>OS_Tide_Log_Arrival</li></provocationIncidents></EntityCodexEntryDef>
+  <IncidentDef ParentName="AnomalyIncidentBase"><defName>OS_Tide_Log_Arrival</defName><label>the Log</label><category>ThreatBig</category><targetTags><li>Map_PlayerHome</li></targetTags><workerClass>OpenSeas.Tides.TideArrival</workerClass><requireColonistsPresent>true</requireColonistsPresent><minRefireDays>25</minRefireDays><baseChance>0.11</baseChance><minAnomalyThreatLevel>2</minAnomalyThreatLevel><earliestDay>32</earliestDay><minThreatPoints>250</minThreatPoints></IncidentDef>
+</Defs>

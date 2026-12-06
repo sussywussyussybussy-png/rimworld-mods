@@ -1,0 +1,7 @@
+*.bak
+*.old
+*.orig
+*.tmp
+OpenSeas/Source/old_dlls/
+OpenSeas/Source/old_src/
+OpenSeas/Source/staged/dlls/

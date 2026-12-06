@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NinthBell : the anomaly's defs (race, kind, codex entry, arrival incident, the midnight compulsions, thoughts, its sounds).
+     Its mind is Source/Tides/Species/NinthBell.cs. Sounds: Source/AudioGen/Tides/NinthBell.ps1 -> Aquatic/Sounds/OpenSeas/Tides/NinthBell/<Sound>/ -->
+<Defs>
+  <ThingDef ParentName="OS_TidePawn">
+    <defName>OS_Tide_NinthBell</defName>
+    <label>the Ninth Bell</label>
+    <description>A translucent animal as wide as a small boat that drifts off the coast with a bell hung inside it where a heart would be, trailing stinging threads three paces behind it. At dusk it tolls, and each evening it tolls once more than the evening before. It expects the shore to answer, and to answer with a little more than it was given.\n\nThose who hear it and are not answered for walk down to the water at midnight. It is counting toward something.</description>
+    <uiIconPath>OpenSeas/Tides/Codex/NinthBell</uiIconPath>
+    <statBases>
+      <MinimumContainmentStrength>40</MinimumContainmentStrength>
+      <MoveSpeed>1.6</MoveSpeed>
+      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <PsychicSensitivity>1.3</PsychicSensitivity>
+    </statBases>
+    <race>
+      <!-- (a bell three tiles across: more of it to hit, more of it to kill) -->
+      <baseBodySize>2.6</baseBodySize>
+      <baseHealthScale>1.7</baseHealthScale>
+      <doesntMove>false</doesntMove>
+      <soundCallIntervalRange>3000~6000</soundCallIntervalRange>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>OS_Tide_NinthBell_Call</soundCall>
+          <soundWounded>OS_Tide_NinthBell_Wounded</soundWounded>
+          <soundDeath>OS_Tide_NinthBell_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>stinging fringe</label>
+        <capacities><li>Scratch</li></capacities>
+        <power>6</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+      <li>
+        <label>bell rim</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>3</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="OpenSeas.Tides.TideProperties">
+        <species>NinthBell</species>
+        <behaviour>OpenSeas.Tides.Species.NinthBell</behaviour>
+        <!-- a bell of jelly on a 3x3 square (NinthBell.BigPose), its mouth shown when it rises to feed; the tentacles are drawn by NinthBell.DrawBigExtra -->
+        <bigBody><tex>OpenSeas/Tides/Big/NinthBell</tex><texOpen>OpenSeas/Tides/Big/NinthBell_Open</texOpen><width>4.4</width><height>4.4</height><hullWidth>3</hullWidth><hullHeight>3</hullHeight><heldOnAny>true</heldOnAny></bigBody>
+        <station>OS_Tide_BellFrame</station>
+        <call>OS_Tide_NinthBell_Call</call>
+        <waterOnly>true</waterOnly>
+        <rule>At dusk, count the strokes. Before midnight, answer from a shore answering bell with one stroke more. Do not swim within three cells of it.</rule>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>90000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <studyEnabledByDefault>false</studyEnabledByDefault>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li><threshold>1</threshold><label>The Ninth Bell: the count</label><text>It tolls at dusk, and every evening it tolls one stroke more than the last: once, twice, three times. It has never been heard to toll more than nine.</text></li>
+          <li><threshold>2</threshold><label>The Ninth Bell: the answer</label><text>The pause after its last stroke is long enough for a reply. Rung back from a shore answering bell before midnight, with exactly one stroke more than it gave, it falls silent and drifts out to sea until the next dusk. Any other count is answered by a second bell, from under the water.</text></li>
+          <li><threshold>4</threshold><label>The Ninth Bell: midnight</label><text>Those who heard it and went unanswered for get up at midnight and walk down to the shore nearest it, and stand there staring out. Drafted colonists can resist. The weakest of them wades out until the water reaches the neck.</text></li>
+          <li><threshold>6</threshold><label>The Ninth Bell: the ninth</label><text>At the ninth stroke the count is finished. If the shore does not answer the ninth, it rises under whoever is standing in the water and takes them, and then begins again from one. If the ninth is answered, it goes down and does not come back.</text></li>
+        </studyNotes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Tide_NinthBell</defName>
+    <label>the Ninth Bell</label>
+    <race>OS_Tide_NinthBell</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
+    <combatPower>55</combatPower>
+    <overrideDeathOnDownedChance>0.1</overrideDeathOnDownedChance>
+    <lifeStages>
+      <li>
+        <bodyGraphicData><texPath>OpenSeas/Tides/NinthBell/Body</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.9</drawSize></bodyGraphicData>
+        <swimmingGraphicData><texPath>OpenSeas/Tides/NinthBell/Swimming</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.9</drawSize></swimmingGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <EntityCodexEntryDef>
+    <defName>OS_Tide_NinthBell</defName>
+    <label>the Ninth Bell</label>
+    <useDescriptionFrom>OS_Tide_NinthBell</useDescriptionFrom>
+    <category>Basic</category>
+    <orderInCategory>702</orderInCategory>
+    <uiIconPath>OpenSeas/Tides/Codex/NinthBell</uiIconPath>
+    <linkedThings><li>OS_Tide_NinthBell</li></linkedThings>
+    <linkedIncidents><li>OS_Tide_NinthBell_Arrival</li></linkedIncidents>
+    <provocationIncidents><li>OS_Tide_NinthBell_Arrival</li></provocationIncidents>
+  </EntityCodexEntryDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>OS_Tide_NinthBell_Arrival</defName>
+    <label>the Ninth Bell</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>OpenSeas.Tides.TideArrival</workerClass>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <minRefireDays>30</minRefireDays>
+    <baseChance>0.15</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>12</earliestDay>
+    <minThreatPoints>0</minThreatPoints>
+  </IncidentDef>
+
+  <!-- ===================================================================== the midnight compulsions -->
+  <JobDef>
+    <defName>OS_Tide_NinthBell_Stare</defName>
+    <driverClass>OpenSeas.Tides.Species.NinthBellStare</driverClass>
+    <reportString>staring out at the water.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <checkOverrideOnDamage>OnlyIfInstigatorNotJobTarget</checkOverrideOnDamage>
+    <alwaysShowReport>true</alwaysShowReport>
+  </JobDef>
+  <JobDef>
+    <defName>OS_Tide_NinthBell_Wade</defName>
+    <driverClass>OpenSeas.Tides.Species.NinthBellStare</driverClass>
+    <reportString>wading out toward the bell.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <checkOverrideOnDamage>OnlyIfInstigatorNotJobTarget</checkOverrideOnDamage>
+    <alwaysShowReport>true</alwaysShowReport>
+  </JobDef>
+
+  <!-- ===================================================================== thoughts -->
+  <ThoughtDef>
+    <defName>OS_Tide_NinthBell_Heard</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.8</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>the bell at dusk</label><description>A bell tolled under the water as the light went. I counted without meaning to. I cannot stop counting.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_NinthBell_Stood</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.6</stackedEffectMultiplier>
+    <nullifyingHediffs><li>Inhumanized</li></nullifyingHediffs>
+    <stages><li><label>stood at the water at midnight</label><description>I woke up at the edge of the sea, looking out at nothing. I had been waiting for someone to answer.</description><baseMoodEffect>-6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Tide_NinthBell_Answered</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>answered the bell</label><description>I rang the count back across the water, and it went quiet. For tonight, it went quiet.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================================================================== sounds -->
+  <!-- One drowned stroke per file; C# plays N of them 2.5 s apart. Each rings ~8 s, so up to four overlap. -->
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Toll</defName>
+    <context>MapOnly</context>
+    <maxVoices>5</maxVoices>
+    <maxSimultaneous>5</maxSimultaneous>
+    <priorityMode>PrioritizeNewest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Toll</clipFolderPath></li></grains>
+        <volumeRange><min>46</min><max>52</max></volumeRange>
+        <pitchRange><min>0.995</min><max>1.005</max></pitchRange>
+        <distRange><min>25</min><max>150</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Answer</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Answer</clipFolderPath></li></grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.995</min><max>1.005</max></pitchRange>
+        <distRange><min>20</min><max>120</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_SecondBell</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/SecondBell</clipFolderPath></li></grains>
+        <volumeRange><min>46</min><max>50</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+        <distRange><min>25</min><max>150</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Inhale</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Inhale</clipFolderPath></li></grains>
+        <volumeRange><min>36</min><max>42</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>10</min><max>90</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Swallow</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Swallow</clipFolderPath></li></grains>
+        <volumeRange><min>46</min><max>52</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>15</min><max>120</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Call</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Call</clipFolderPath></li></grains>
+        <volumeRange><min>10</min><max>16</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+        <distRange><min>5</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Wounded</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Wounded</clipFolderPath></li></grains>
+        <volumeRange><min>18</min><max>24</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>5</min><max>55</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>OS_Tide_NinthBell_Death</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>OpenSeas/Tides/NinthBell/Death</clipFolderPath></li></grains>
+        <volumeRange><min>28</min><max>34</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>10</min><max>90</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

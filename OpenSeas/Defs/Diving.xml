@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diving and surfacing (Source/Diving.cs): the job of walking to a spot and changing level there. -->
+<Defs>
+  <JobDef>
+    <defName>OS_SeaLevel</defName>
+    <driverClass>OpenSeas.JobDriver_SeaLevel</driverClass>
+    <reportString>going to dive or surface.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

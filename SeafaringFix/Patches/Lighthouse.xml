@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor's lighthouse, ten times bigger: 30x30 cells, drawn with detailed art made for that size
+     (Textures/SeafaringFix/Lighthouse.png, its stone tinted by what it is built of through Lighthouse_m.png) that fills
+     its footprint exactly; no cast shadow; its light reaches further and its two beams are long and wide. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DP_Lighthouse"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/size</xpath>
+          <value><size>(30,30)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/graphicData/texPath</xpath>
+          <value><texPath>SeafaringFix/Lighthouse</texPath></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/graphicData/drawSize</xpath>
+          <value><drawSize>(30,30)</drawSize></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/castEdgeShadows</xpath>
+          <value><castEdgeShadows>false</castEdgeShadows></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/staticSunShadowHeight</xpath>
+          <value><staticSunShadowHeight>0</staticSunShadowHeight></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/comps/li[@Class="CompProperties_Glower"]/glowRadius</xpath>
+          <value><glowRadius>30</glowRadius></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="DP_Lighthouse"]/comps/li[@Class="Depths.CompProperties_Lighthouse"]</xpath>
+          <value>
+            <beamTexPath>SeafaringFix/LighthouseCone</beamTexPath>
+            <beamLength>110</beamLength>
+            <beamWidth>70</beamWidth>
+            <turnSeconds>10</turnSeconds>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>
