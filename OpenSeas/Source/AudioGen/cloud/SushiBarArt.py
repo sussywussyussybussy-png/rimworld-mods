@@ -954,3 +954,26 @@ def bar_planter():
     img.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'BarPlanter.png')
 
 bar_planter()
+
+
+def pickles():
+    # a squat brown glazed crock with its wooden lid set askew, slices of white radish and green scallion showing
+    S = 512; rnd = random.Random(71); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([80, 380, 440, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([96, 190, 416, 450], radius=70, fill=(120, 74, 46, 255))
+    d.rounded_rectangle([96, 190, 180, 450], radius=60, fill=(146, 94, 60, 255))
+    d.rectangle([110, 300, 402, 326], fill=(84, 50, 32, 255))
+    d.ellipse([96, 130, 416, 260], fill=(92, 56, 36, 255))
+    d.ellipse([120, 146, 392, 244], fill=(214, 206, 150, 255))
+    for k in range(9):
+        x, y = rnd.uniform(150, 330), rnd.uniform(160, 210)
+        d.ellipse([x, y, x + 46, y + 28], fill=(246, 244, 232, 255)); d.ellipse([x + 8, y + 6, x + 38, y + 22], fill=(232, 228, 210, 255))
+    for k in range(7):
+        x, y = rnd.uniform(150, 340), rnd.uniform(160, 220)
+        d.line([(x, y), (x + rnd.uniform(18, 34), y + rnd.uniform(-8, 8))], fill=(96, 164, 84, 255), width=9)
+    d.pieslice([150, 70, 450, 250], 180, 360, fill=(160, 116, 70, 255))
+    d.rectangle([150, 150, 450, 166], fill=(134, 94, 56, 255))
+    d.rounded_rectangle([276, 44, 324, 84], radius=12, fill=(110, 76, 46, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Pickles.png')
+
+pickles()

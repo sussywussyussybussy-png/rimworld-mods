@@ -3060,4 +3060,71 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- PICKLES (Building_SushiBar.Finished): a side for any style when the proper one is missing. They do not rot. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Pickles</defName>
+    <label>pickles</label>
+    <description>Radish and scallion salted down in a small crock. They keep for as long as anyone needs them to. Kept within reach of a sushi bar, a dish of them goes out with any plate that has no side of its own to go with it: not as good as the right garnish, but a bar with a crock is never quite without.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Pickles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+      <Mass>0.08</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakePickles</defName>
+    <label>pickle radish and scallion</label>
+    <description>Salt down radish roots and scallion stalks in a crock. Three of each make eight dishes of pickles.</description>
+    <jobString>Pickling.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_RadishRoot</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_ScallionStalks</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_RadishRoot</li>
+        <li>OS_ScallionStalks</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Pickles>8</OS_Pickles>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

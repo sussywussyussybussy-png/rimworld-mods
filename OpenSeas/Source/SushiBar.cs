@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PICKLES (OS_Pickles; in Finished, after Side). A crock of pickled radish and scallion, made at a stove or the
+// counter, does not go off. When a plate goes out and the side that belongs to its style is not in reach, a dish
+// of pickles goes with it instead, whatever the style: a quarter star (which the rounding to half stars lets
+// through about half the time, when the plate is already on a quarter) and its price on the bill. So a bar with
+// a crock is never quite without. It follows the same "set condiments" tick as the other sides.
+//
 // THE LONG BAR (OS_SushiBarLong; SeatCount, PlaceWorker_LongBar). A bar five cells long with five seats. It is the
 // same building in every other way (a bar has as many seats as it is cells long). It may only be placed on a map
 // where a bar already stands with a reputation of LongBarName or better, so a bar has to earn the room to grow.
@@ -1821,6 +1827,18 @@ namespace OpenSeas
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += 0.5f;
                     why += ", " + sideWords;
+                }
+                else if (setCondiments)
+                {
+                    Thing crock = InReach("OS_Pickles");
+                    if (crock != null)
+                    {
+                        sides = crock.MarketValue * 2f;
+                        Thing dishOf = crock.stackCount > 1 ? crock.SplitOff(1) : crock;
+                        if (!dishOf.Destroyed) dishOf.Destroy(DestroyMode.Vanish);
+                        stars += 0.25f;
+                        why += ", with a dish of pickles";
+                    }
                 }
             }
             // a drink with it
