@@ -89,6 +89,11 @@ namespace OpenSeas
             float flap = Mathf.Sin(time * (angry ? 1.6f : 0.9f));
             DrawFins(l, yDark - 0.0004f, yBright - 0.002f, surfaceLen, flap);
             DrawFlukes(l, yDark - 0.0004f, yBright - 0.002f, time);
+            if (l.mode == LeviathanSea.Mode.Passing && l.pilotLeft > 0 && l.pilotFish != null)
+            {
+                try { DrawPilots(l, time); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the pilot fish: " + e, 81223498); }
+            }
 
             // Body: whole silhouette below; surfaced part in full.
             BuildMesh(l, darkMesh, dv, duv, dcol, Snout, LeviathanSea.BodyLength, yDark);
@@ -576,6 +581,24 @@ namespace OpenSeas
         }
 
         // A textured quad centred at pos, facing `forward` (texture v runs along it), `across` x `along` in size.
+        // The pilot fish at its flank: the fish's own picture, gilded, weaving a little as they keep pace.
+        static void DrawPilots(LeviathanSea l, float time)
+        {
+            Graphic g = l.pilotFish.graphic;
+            if (g == null) return;
+            Material m = FishGrade.VariantNow(g.MatSingle, FishGrade.Gilded);
+            if (m == null) return;
+            Vector3 dir = l.HeadDir;
+            Vector3 side = new Vector3(-dir.z, 0f, dir.x);
+            float y = AltitudeLayer.Pawn.AltitudeFor();
+            for (int i = 0; i < l.pilotLeft; i++)
+            {
+                Vector3 pos = l.PilotPos(i) + side * (Mathf.Sin(time * 2.1f + i * 1.7f) * 0.35f);
+                pos.y = y;
+                DrawQuad(m, pos, dir + side * (Mathf.Cos(time * 2.1f + i * 1.7f) * 0.25f), 0.95f, 0.95f);
+            }
+        }
+
         static void DrawQuad(Material m, Vector3 pos, Vector3 forward, float across, float along)
         {
             forward.y = 0f;

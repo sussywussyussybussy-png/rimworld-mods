@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 2 (leviathans), round 2: the top of the leviathan list just below.** Part 7 is the owner's order of 6 December and comes before
+**Next: Part 7, step 2 (leviathans), round 3: the top of the leviathan list just below.** (After round 3 go on to step 3.) Part 7 is the owner's order of 6 December and comes before
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -25,14 +25,15 @@ Part 6 resumes. Its steps, in this order:
 
 Leviathan ideas, ranked (build the top one, strike it, add one):
 
-1. **Barnacle fish.** While the Devil Whale passes unprovoked, a few prize or legendary fish swim at its
-   flank; a diver or a boat that dares come close (without touching it) can take one, and may provoke it.
-2. **The whale remembers the bar.** A colony whose bar has served Devil Whale sashimi is noticed sooner by
+1. **The whale remembers the bar.** A colony whose bar has served Devil Whale sashimi is noticed sooner by
    the scarred whale: it rises from further off.
-3. **Whale song before the storm.** A day before it can arrive, its wail is heard far off and a message
+2. **Whale song before the storm.** A day before it can arrive, its wail is heard far off and a message
    says the sea feels wrong, so there is time to bring the boats in.
-4. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
+3. **Old iron.** Each time it is driven off, one more harpoon scar shows on the scarred whale's picture, and
    its ledger of visits (passes, fights, wounds) can be read from the catch board.
+
+4. **Pilot fish on the board.** The catch board names the kind of pilot fish swimming with a passing whale
+   and how many are left, and a diver can be ordered to try for one from the whale's gizmo.
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
@@ -1910,6 +1911,18 @@ better of two rolls. A message when it leaves; `WakeLine()` on the catch board c
 
 To check locally: dev-summon the whale, let it pass; see the message, the catch board's line, and that
 fish caught in the next day are noticeably better graded; the wake ends on time and survives save/load.
+
+### Part 7 step 2 round 2, pilot fish
+
+Done (this was "Barnacle fish"). Two or three gilded fish of one random kind swim at the passing Devil
+Whale's flank (`SetPilots`, `PilotPos`, drawn by `LeviathanDrawer.DrawPilots` with the fish item's own
+picture). A player's swimmer or boat within 2.6 cells of one takes it (`PilotCheck`, `TakePilot`): 3 to 6
+fish of that kind, prize (1 in 5 legendary), into their inventory or the water; 1 chance in 3 the whale
+rises. `pilotLeft`, `pilotSide`, `pilotFish` are saved. None under the sea.
+
+To check locally: dev-summon the whale; see the small gold fish keeping pace beside it (if their picture
+points the wrong way or is too small, say so); bring a boat or swimmer to them without crossing ahead of
+the head; get the fish and the message; sometimes it rises. No fish drawn once it rises or dives.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

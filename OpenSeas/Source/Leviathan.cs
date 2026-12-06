@@ -12,6 +12,14 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// PILOT FISH (pilotLeft, pilotFish, pilotSide; SetPilots in Arrive, PilotCheck while passing, drawn by
+// LeviathanDrawer.DrawPilots). Two or three fish of one kind, gilded, swim at the passing whale's flank, six
+// cells out from its body and well behind its head. One of yours (a swimmer or a boat) who comes within two
+// and a half cells of one takes it: a few fish of that kind, prize specimens (one time in five legendary),
+// into what they carry. Each one taken, there is one chance in three that the whale notices and rises. They
+// are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
+// head is four cells either side, so the flank can be reached without crossing it - just.
+//
 // THE WAKE (wakeUntil; in End, read by FishGrade.RollGrade and the catch board). Shoals follow the Devil Whale
 // and feed on what it stirs up. When it leaves a map, for a day (two if it rose and fought, three if it died
 // there) fish caught while the wake lasts are finer specimens: each is rolled twice and the better kept. A
@@ -168,6 +176,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref scarredRun, "scarredRun");
             Scribe_Values.Look(ref fightStart, "fightStart", -1);
             Scribe_Values.Look(ref wakeUntil, "wakeUntil", -1);
+            Scribe_Values.Look(ref pilotLeft, "pilotLeft");
+            Scribe_Values.Look(ref pilotSide, "pilotSide", 1);
+            Scribe_Defs.Look(ref pilotFish, "pilotFish");
             Scribe_Values.Look(ref breachAt, "breachAt");
             Scribe_Values.Look(ref leapStage, "leapStage");
             Scribe_Values.Look(ref leapStart, "leapStart");
@@ -246,6 +257,7 @@ namespace OpenSeas
             if (Under) DeepReset();
             nextCall = Find.TickManager.TicksGame + 300;
             active = true;
+            try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             MakeParts();
             Log.Message("[Open Seas] the Devil Whale arrives on map " + map.uniqueID + ": head at (" + Mathf.RoundToInt(head.x) + ", " + Mathf.RoundToInt(head.z)
@@ -274,6 +286,73 @@ namespace OpenSeas
             if (dir.y > 1e-4f) t = Mathf.Min(t, (z1 - from.y) / dir.y);
             if (dir.y < -1e-4f) t = Mathf.Min(t, (z0 - from.y) / dir.y);
             return t == float.MaxValue ? 0f : Mathf.Max(0f, t);
+        }
+
+        // ---- pilot fish
+        public int pilotLeft, pilotSide = 1;
+        public ThingDef pilotFish;
+
+        void SetPilots()
+        {
+            pilotLeft = 0; pilotFish = null;
+            if (Under) return;
+            var kinds = new List<ThingDef>();
+            List<ThingDef> all = FishTiers.AllFish;
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] != null && !FishTiers.IsSashimi(all[i]) && all[i].graphic != null) kinds.Add(all[i]);
+            if (kinds.Count == 0) return;
+            pilotFish = kinds.RandomElement();
+            pilotLeft = Rand.RangeInclusive(2, 3);
+            pilotSide = Rand.Bool ? 1 : -1;
+        }
+
+        // Where the i-th pilot fish swims.
+        public Vector3 PilotPos(int i)
+        {
+            Vector3 pos, tan;
+            Spine(6f + 3.5f * i, out pos, out tan);
+            return pos + new Vector3(-tan.z, 0f, tan.x) * (6.5f * pilotSide);
+        }
+
+        void PilotCheck()
+        {
+            if (pilotLeft <= 0 || pilotFish == null) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int k = 0; k < all.Count; k++)
+            {
+                Pawn p = all[k];
+                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || IsPart(p)) continue;
+                if (!(Mover.IsVehicle(p) || (p.RaceProps != null && p.RaceProps.Humanlike))) continue;
+                for (int i = 0; i < pilotLeft; i++)
+                {
+                    Vector3 rel = p.DrawPos - PilotPos(i);
+                    rel.y = 0f;
+                    if (rel.sqrMagnitude > 2.6f * 2.6f) continue;
+                    TakePilot(p);
+                    return;
+                }
+            }
+        }
+
+        void TakePilot(Pawn p)
+        {
+            pilotLeft--;
+            bool legend = Rand.Chance(0.2f);
+            Thing fish;
+            CompFishGrade.nextGrade = legend ? FishGrade.Legendary : FishGrade.Prize;
+            CompFishGrade.nextLook = -1;
+            try { fish = ThingMaker.MakeThing(pilotFish); }
+            finally { CompFishGrade.nextGrade = -1; }
+            fish.stackCount = Mathf.Clamp(Rand.RangeInclusive(3, 6), 1, Mathf.Max(1, pilotFish.stackLimit));
+            string what = fish.LabelCap;
+            bool carried = false;
+            try { carried = p.inventory != null && p.inventory.innerContainer.TryAdd(fish); } catch (Exception) { }
+            if (!carried) GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
+            bool noticed = Rand.Chance(0.33f);
+            Messages.Message(p.LabelShortCap + " has taken a pilot fish from the Devil Whale's flank: " + what + (carried ? ", stowed." : ", in the water beside them.")
+                + (noticed ? " The whale has noticed." : pilotLeft > 0 ? " It has not noticed. " + pilotLeft + " still swim there." : " It has not noticed."),
+                new LookTargets(p), noticed ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, true);
+            if (noticed) Provoke(p);
         }
 
         // ---- the wake
@@ -561,6 +640,11 @@ namespace OpenSeas
                     speed = Mathf.MoveTowards(speed, 0.065f, 0.002f);
                     surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
                     if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
+                    if (modeTick % 30 == 7 && mode == Mode.Passing)
+                    {
+                        try { PilotCheck(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the Devil Whale's pilot fish: " + e, 81223497); }
+                    }
                     if (Gone()) { End(); return; }
                     break;
                 }
