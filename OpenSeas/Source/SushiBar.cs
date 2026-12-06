@@ -21,6 +21,9 @@
 // less: above 125% a review loses half a star, above 160% a whole one (paupers mind sooner, magnates not at all); at
 // 85% or less it gains half a star for the bargain.
 //
+// ORDER TICKETS (BarMap.MapComponentUpdate). Over each diner who is seated and not yet served hangs a ticket with a
+// picture of what they want, and under it a bar of their patience running down, green to red. They are only drawn.
+//
 // THE LEDGER (the Ledger button, Dialog_BarLedger): the bar's takings for each of the last ten days, how many of each
 // dish it has sold, how often each taste was asked for and how often it went unmet, and its last twenty reviews in
 // full. Nothing in it changes anything; it is there to be read.
@@ -845,7 +848,54 @@ namespace OpenSeas
         const int Again = 45000;            // a diner does not come back sooner than this
         Dictionary<int, int> dined = new Dictionary<int, int>();
 
+        List<Building_SushiBar> bars = new List<Building_SushiBar>();
+        static readonly string[] ticketNames = { "Any", "Raw", "Fried", "Grilled", "Stew", "Grand" };
+        static Material[] ticketMat;
+        static Material barBack, barGood, barMid, barBad;
+
         public BarMap(Map map) : base(map) { }
+
+        // The tickets over waiting diners, for the map on screen.
+        public override void MapComponentUpdate()
+        {
+            if (Find.CurrentMap != map || bars.Count == 0) return;
+            try { DrawTickets(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }
+        }
+
+        void DrawTickets()
+        {
+            if (ticketMat == null)
+            {
+                ticketMat = new Material[ticketNames.Length];
+                for (int i = 0; i < ticketNames.Length; i++) ticketMat[i] = MaterialPool.MatFrom("OpenSeas/Cooking/Ticket_" + ticketNames[i], ShaderDatabase.MetaOverlay);
+                barBack = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.08f, 0.1f, 0.85f));
+                barGood = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.45f, 0.85f, 0.4f));
+                barMid = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.8f, 0.3f));
+                barBad = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.35f, 0.3f));
+            }
+            float y = AltitudeLayer.MetaOverlays.AltitudeFor();
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned) continue;
+                for (int i = 0; i < bar.seats.Count; i++)
+                {
+                    Pawn p = bar.seats[i];
+                    if (p == null || !p.Spawned || p.jobs == null) continue;
+                    JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                    if (d == null || !d.Unserved || p.Position != bar.SeatCell(i)) continue;
+                    Vector3 at = p.DrawPos;
+                    int taste = Mathf.Clamp(Diners.Taste(p), 0, ticketMat.Length - 1);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 1.05f), Quaternion.identity, new Vector3(0.78f, 1f, 0.78f)), ticketMat[taste], 0);
+                    float left = Mathf.Clamp01(1f - d.Waited / (float)Mathf.Max(1, bar.PatienceAt(p.Position)));
+                    const float w = 0.8f, h = 0.09f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y + 0.001f, at.z + 0.58f), Quaternion.identity, new Vector3(w + 0.05f, 1f, h + 0.05f)), barBack, 0);
+                    Material fill = left > 0.5f ? barGood : left > 0.25f ? barMid : barBad;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x - w * 0.5f * (1f - left), y + 0.002f, at.z + 0.58f), Quaternion.identity, new Vector3(Mathf.Max(0.01f, w * left), 1f, h)), fill, 0);
+                }
+            }
+        }
 
         public static BarMap Of(Map map) { return map.GetComponent<BarMap>(); }
 
@@ -855,8 +905,10 @@ namespace OpenSeas
             try
             {
                 BarProgress.KeepTanks(map);
+                bars.Clear();
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
-                    if (bar != null && bar.Spawned) bar.BarTick();
+                    if (bar != null && bar.Spawned) bars.Add(bar);
+                for (int i = 0; i < bars.Count; i++) bars[i].BarTick();
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] running the sushi bars: " + e, 81223372); }
         }
@@ -911,6 +963,8 @@ namespace OpenSeas
         ThingDef dish, fish;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
+        public int Waited { get { return waited; } }
+        public bool Unserved { get { return dish == null; } }
 
         public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
 

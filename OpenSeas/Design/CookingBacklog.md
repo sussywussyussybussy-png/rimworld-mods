@@ -4,15 +4,15 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 9: order tickets** (top of the backlog at the bottom). Rounds 1 to 8 (diner types, menu
-board, fish of the day, regulars, the critic, sake, the ledger, live fish) are done. Part 6 goes on for ever:
-each round, take the top idea from the backlog, build it fully (code, defs, art, "to check locally" notes
-here), strike it from the list, add at least two new ideas, re-rank, commit, push. For order tickets: draw,
-each frame, over every seated diner who is still waiting, a small icon for their taste (five icons to paint:
-raw, fried, grilled, stew, grand; none for "anything") and a patience bar. `BarMap` is a MapComponent: add
-`MapComponentUpdate` (see `CarcassMap` in `Carcass.cs`) and draw with `Graphics.DrawMesh(MeshPool.plane10, ...)`
-and materials from `MaterialPool.MatFrom(path, ShaderDatabase.MetaOverlay)`. The driver's `waited` is private:
-expose it and the patience (`Building_SushiBar.PatienceAt`).
+**Next: Part 6, round 10: wasabi and soy** (top of the backlog at the bottom). Rounds 1 to 9 (diner types, menu
+board, fish of the day, regulars, the critic, sake, the ledger, live fish, order tickets) are done. Part 6
+goes on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art, "to check
+locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push. For wasabi
+and soy: two plant defs (model on the game's rice plant def: copy its structure carefully, this is XML written
+without the game's files to hand), two raw items, and a recipe making a "condiment set" item at the sushi
+counter; `Building_SushiBar.Finished` uses one per plate from the stock ring as `Sake()` does (+0.5 stars for
+raw-style dishes only). Keep the def risk low: if a plant def is too uncertain, make the two ingredients
+trader-bought and craftable from existing crops (soy from RawRice plus salt is wrong; pick honestly).
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -251,38 +251,48 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     rot progress is negative: watch for odd inspect text); cook from the tank and the dish says "live" and is
     usually a step better than the same cook makes from a shelf; sashimi dishes are unaffected.
 
+- **Part 6 round 9, order tickets** (`Source/SushiBar.cs`: `BarMap.MapComponentUpdate`, `DrawTickets`).
+  - Over each seated, unserved diner: a ticket icon for their taste (six textures `Ticket_*.png`, drawn with
+    `ShaderDatabase.MetaOverlay`) and a patience bar (solid colour quads; green, yellow under half, red under
+    a quarter). `BarMap` keeps its list of bars from the last tick so nothing is searched per frame.
+  - To check locally: tickets appear over waiting diners only, sit above the head and do not hide the pawn;
+    the bar runs down and the diner walks out as it empties; nothing is drawn for a map not on screen; frame
+    rate is unchanged.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
-   sitting), so the player can cook to order before patience runs out.
-2. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
-3. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
+1. **Wasabi and soy.** Two crops and a condiment item; a bar stocked with them adds half a star.
+2. **A banquet.** A magnate books the whole bar for an evening: three courses of different styles, a deadline,
    a very large payment, a reputation crash if it fails.
-4. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
-5. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
-6. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
-7. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
+3. **Leftover scraps.** Cooking fine fish leaves trimmings that make a cheap staff meal or bait.
+4. **Bar sounds and a jingle** when silver lands; polish for the art of dishes and bar.
+5. **Happy hour.** A per-bar hour range with its own markup; diners seated then are more numerous.
+6. **Dish of the house.** Mark one dish as the bar's speciality: each one served adds to a streak that lifts
     its price, and the streak breaks the first day it is out of stock.
-8. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
+7. **Catch board.** A small building listing what the colony has in fish by tier and what today's fish is, so
     the player can plan a dive without opening every shelf.
-9. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
+8. **Named dishes.** A masterwork or legendary dish gets a name like art does, and a diner who eats one
     spreads word of it (reputation bonus, once per name).
-10. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
+9. **The regular's usual.** A regular's favourite dish (def and fish) is remembered from their first five
     stars; having it in stock when they come is worth a full star and a gift from their faction.
-11. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
+10. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
-12. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
+11. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
     dishes get half a star.
-13. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
+12. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
     bonus, and paupers always take it.
-14. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
+13. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
     stayed good.
-15. **Reviews with a voice.** Review lines drawn from a few dozen phrases by stars, taste and purse, so the
+14. **Reviews with a voice.** Review lines drawn from a few dozen phrases by stars, taste and purse, so the
     ledger reads like people wrote it.
-16. **Bar name.** Let the player name each bar (a rename button); letters, reviews and the ledger use it.
-17. **Tank on show.** Diners at a bar with a stocked tank may point at a fish: that fish, cooked to order
+15. **Bar name.** Let the player name each bar (a rename button); letters, reviews and the ledger use it.
+16. **Tank on show.** Diners at a bar with a stocked tank may point at a fish: that fish, cooked to order
     within the patience time, earns a full star.
-18. **Ice house.** A cheap unpowered store that keeps fish at half rot speed: the step before a freezer.
+17. **Ice house.** A cheap unpowered store that keeps fish at half rot speed: the step before a freezer.
+18. **Cook to order.** A button on a waiting diner's ticket queues one bill of a dish to their taste at the
+    nearest counter, at the top of its list.
+19. **Queue outside.** When all seats are taken, further diners wait near the bar instead of wandering off,
+    and a long queue itself draws more.

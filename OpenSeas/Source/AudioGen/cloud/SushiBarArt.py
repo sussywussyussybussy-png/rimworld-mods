@@ -222,3 +222,52 @@ def icon_ledger():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarLedger.png')
 
 icon_ledger()
+
+# ---- order tickets: a slip of paper with a picture of what the diner wants
+def tickets():
+    import math
+    def base():
+        S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        d.rounded_rectangle([70, 54, 450, 470], radius=40, fill=(0, 0, 0, 90))
+        d.rounded_rectangle([60, 40, 440, 456], radius=40, fill=(40, 34, 36, 255))
+        d.rounded_rectangle([78, 58, 422, 438], radius=28, fill=(250, 244, 226, 255))
+        d.polygon([(220, 452), (280, 452), (250, 500)], fill=(40, 34, 36, 255))
+        return img, d
+    def out(img, name): img.resize((128, 128), Image.LANCZOS).save(OUT + 'Ticket_' + name + '.png')
+    img, d = base()                                              # anything: a pair of chopsticks
+    d.line([(150, 380), (330, 120)], fill=(150, 104, 62, 255), width=22)
+    d.line([(210, 390), (370, 150)], fill=(150, 104, 62, 255), width=22)
+    out(img, 'Any')
+    img, d = base()                                              # raw: a piece of nigiri
+    d.rounded_rectangle([130, 250, 370, 350], radius=44, fill=(236, 236, 230, 255))
+    d.rounded_rectangle([114, 180, 386, 290], radius=50, fill=(232, 96, 70, 255))
+    for k in range(4): d.line([(160 + k * 56, 196), (190 + k * 56, 274)], fill=(250, 190, 170, 255), width=12)
+    out(img, 'Raw')
+    img, d = base()                                              # fried: a tempura prawn
+    for k in range(40):
+        a = k * 2.4; r = 20 + (k * 37) % 36
+        x, y = 190 + (k % 8) * 20 + math.cos(a) * 14, 180 + (k // 8) * 34 + math.sin(a) * 14
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(238, 190 + (k * 13) % 30, 104, 255))
+    d.polygon([(330, 130), (400, 90), (392, 170)], fill=(226, 90, 60, 255))
+    out(img, 'Fried')
+    img, d = base()                                              # grilled: a fish with bars across it
+    d.ellipse([110, 180, 350, 320], fill=(150, 160, 170, 255))
+    d.polygon([(330, 250), (410, 180), (410, 320)], fill=(150, 160, 170, 255))
+    for k in range(4): d.line([(160 + k * 50, 180), (140 + k * 50, 320)], fill=(60, 44, 36, 255), width=16)
+    d.ellipse([140, 226, 164, 250], fill=(20, 20, 26, 255))
+    out(img, 'Grilled')
+    img, d = base()                                              # stew: a bowl, steaming
+    d.pieslice([110, 150, 390, 430], 0, 180, fill=(60, 80, 130, 255))
+    d.ellipse([110, 250, 390, 330], fill=(214, 150, 84, 255))
+    for k in range(3):
+        x = 190 + k * 60
+        d.arc([x - 20, 110, x + 20, 170], 90, 270, fill=(150, 150, 150, 255), width=12)
+        d.arc([x - 20, 170, x + 20, 230], 270, 90, fill=(150, 150, 150, 255), width=12)
+    out(img, 'Stew')
+    img, d = base()                                              # grand: a crown
+    d.polygon([(120, 350), (120, 190), (190, 270), (250, 150), (310, 270), (380, 190), (380, 350)], fill=(226, 180, 60, 255))
+    d.rectangle([120, 330, 380, 370], fill=(196, 150, 40, 255))
+    d.ellipse([228, 286, 272, 330], fill=(206, 46, 54, 255))
+    out(img, 'Grand')
+
+tickets()
