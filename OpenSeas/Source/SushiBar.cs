@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TEA CEREMONY (BeginCeremony; teaCeremony on the menu; the driver's ceremony). A host with Social 10 and Artistic
+// 6 does not simply hand a plate to a magnate or to the critic. With a pot of tea in the ring they make tea for the
+// guest first: the service takes four times as long, the pot is used, and the review is a whole star better. One
+// such guest in three then stays for a second dish, taken from the stock at once and paid for with the first.
+//
 // FESTIVAL NIGHT (Festival in BarTick, FestivalNow; holdFestival on the menu). Twice a year, on the 23rd day of the
 // year and the 53rd (midsummer and midwinter by the calendar), a bar that is open with a host and has reputation
 // 20 holds a festival evening from 16h (or its opening hour) to closing. A letter says so in the morning. That
@@ -225,6 +230,8 @@ namespace OpenSeas
         public const float StockRadius = 6.9f;
         public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
         public bool holdFestival = true;
+        public bool teaCeremony = true;
+        public const int CeremonySocial = 10, CeremonyArt = 6;
         public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
         public float festivalStars;
         public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
@@ -360,6 +367,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref setA, "setA");
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
+            Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
             Scribe_Values.Look(ref festivalDay, "festivalDay", -1);
             Scribe_Values.Look(ref festivalPlates, "festivalPlates");
             Scribe_Values.Look(ref festivalStage, "festivalStage");
@@ -976,6 +984,29 @@ namespace OpenSeas
             if (seated < 2) return;
             nextMurmur = real + 5.5f;
             Sound("OS_Bar_Murmur");
+        }
+
+        // ---- the tea ceremony
+        public bool CeremonyHost
+        {
+            get
+            {
+                if (host == null || host.skills == null) return false;
+                return host.skills.GetSkill(SkillDefOf.Social).Level >= CeremonySocial && host.skills.GetSkill(SkillDefOf.Artistic).Level >= CeremonyArt;
+            }
+        }
+
+        // Called once as the host turns to a seated guest. True if tea is made for them first.
+        public bool BeginCeremony(Pawn guest)
+        {
+            if (!teaCeremony || guest == null || BanquetOn || !CeremonyHost) return false;
+            if (!Critic.Is(guest) && Diners.Purse(guest) != Diners.Magnate) return false;
+            Thing pot = InReach("OS_TeaPot");
+            if (pot == null) return false;
+            Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
+            if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
+            MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + " makes tea", new Color(0.8f, 1f, 0.8f), 5f);
+            return true;
         }
 
         // ---- festival night
@@ -1652,7 +1683,29 @@ namespace OpenSeas
             bool ownBottle = false;
             try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
-            bool tea = pot != null && !ownBottle && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
+            bool hadCeremony = setDriver != null && setDriver.ceremony;
+            if (hadCeremony)
+            {
+                stars += 1f; why += ", after " + (host != null ? host.LabelShort : "the host") + " had made tea for them";
+                if (Rand.Chance(1f / 3f))
+                {
+                    try
+                    {
+                        ThingDef d2, f2; int q2; float v2; bool r2;
+                        string keepName = lastName;
+                        if (Serve(diner, out d2, out q2, out v2, out r2, out f2))
+                        {
+                            value += v2;
+                            Sold(d2, Diners.Any, true);
+                            why += ", and stayed for a second dish, the " + d2.label;
+                            if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += d2.GetStatValueAbstract(StatDefOf.Nutrition);
+                        }
+                        lastName = keepName; lastSet = false;
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a second dish after tea: " + e, 81223420); }
+                }
+            }
+            bool tea = pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
             if (ownBottle)
             {
                 ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
@@ -2309,7 +2362,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 570f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 600f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -2333,6 +2386,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
@@ -2635,6 +2689,8 @@ namespace OpenSeas
         public bool booked;                 // they had a reservation
         public bool late;                   // they sat down after last orders
         public bool tookSet;                // they were served the set menu: two plates
+        public bool ceremony;               // the host made tea for them before the plate
+        bool ceremonyAsked;
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -2657,6 +2713,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref booked, "booked");
             Scribe_Values.Look(ref late, "late");
             Scribe_Values.Look(ref tookSet, "tookSet");
+            Scribe_Values.Look(ref ceremony, "ceremony");
+            Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -2684,7 +2742,13 @@ namespace OpenSeas
                     if (waited % 60 != 0 || bar.DishOf(pointed) == null) return;
                     ready = true;
                 }
-                if (++serving < bar.ServeTicksNow) return;
+                if (!ceremonyAsked)
+                {
+                    ceremonyAsked = true;
+                    try { ceremony = bar.BeginCeremony(pawn); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea ceremony: " + e, 81223419); }
+                }
+                if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
                 if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; tookSet = bar.lastSet; ReadyForNextToil(); }
                 else
                 {
