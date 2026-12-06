@@ -3553,4 +3553,12 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE HOUSE MUSICIAN (Building_SushiBar.CallMusician, JobDriver_PlayAtBar). -->
+  <JobDef>
+    <defName>OS_PlayAtBar</defName>
+    <driverClass>OpenSeas.JobDriver_PlayAtBar</driverClass>
+    <reportString>playing at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

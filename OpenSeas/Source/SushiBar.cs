@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOUSE MUSICIAN (musician, the Musician button; CallMusician and Tune in BarTick, MusicNow; JobDriver_PlayAtBar,
+// OS_PlayAtBar). A colonist with a passion for art may be named the bar's musician. From 17h, while the bar is
+// open and somebody is seated, they are called to stand near it and play (they are not called away from a forced
+// job, and they stop when the seats have been empty a while). While they play, the shamisen phrase is heard again
+// every few seconds, seated diners will wait a quarter longer before walking out and count a quarter less of
+// their wait against the review, every plate that is tipped puts two silver more in the till for the player, and
+// the musician learns a little Artistic. The inspect pane says who plays and what they have earned.
+//
 // QUALITY ON THE PLATE (BarMap.DrawPlates, FindPlates; PlateRim.png, PlateGlow.png). The best dishes can be told
 // at a glance wherever they lie: a masterwork dish has a thin gold ring drawn round it with a glint at one corner,
 // and a legendary one has the ring and a soft golden light as well. Nothing about the dish's own picture changes;
@@ -433,6 +441,9 @@ namespace OpenSeas
         public bool pourSake = true;
         public bool setCondiments = true;
         public bool pourTea = true;
+        public Pawn musician;                       // plays at the bar of an evening
+        public int musicTips;                       // what their playing has brought in
+        float nextTune;                             // real time; not saved
         public bool familyMeal;                     // host and apprentice eat a staff meal together before opening
         public int familyDay = -1;                  // the day it was last seen to
         public bool soupCourse;                     // a cup of clear stock before the plate
@@ -516,6 +527,8 @@ namespace OpenSeas
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
+        static JobDef playDef;
+        public static JobDef PlayDef { get { if (playDef == null) playDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_PlayAtBar"); return playDef; } }
         public static JobDef TendDef { get { if (tendDef == null) tendDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_TendBar"); return tendDef; } }
 
         public override void ExposeData()
@@ -561,6 +574,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref soupCourse, "soupCourse");
             Scribe_Values.Look(ref familyMeal, "familyMeal");
+            Scribe_References.Look(ref musician, "musician");
+            Scribe_Values.Look(ref musicTips, "musicTips");
             Scribe_Collections.Look(ref jarNames, "jarNames", LookMode.Value);
             Scribe_Collections.Look(ref jarPlates, "jarPlates", LookMode.Value);
             Scribe_Values.Look(ref jarSilver, "jarSilver");
@@ -788,7 +803,7 @@ namespace OpenSeas
             return n;
         }
 
-        public int PatienceAt(IntVec3 seat) { return BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience; }
+        public int PatienceAt(IntVec3 seat) { int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience; return MusicNow ? p * 5 / 4 : p; }
 
         public bool AnySeated
         {
@@ -926,6 +941,62 @@ namespace OpenSeas
                 int h = GenLocalDate.HourOfDay(Map);
                 return h < LateShiftEnd || h >= Mathf.Max(LateFrom, closeHour);
             }
+        }
+
+        // ---- the house musician
+        public const int MusicFrom = 17;
+
+        public bool MusicNow
+        {
+            get { return musician != null && Spawned && musician.Spawned && musician.Map == Map && PlayDef != null && musician.CurJobDef == PlayDef && musician.Position.InHorDistOf(Position, 6.9f); }
+        }
+
+        public static bool CanPlay(Pawn p)
+        {
+            if (p == null || p.skills == null) return false;
+            SkillRecord art = p.skills.GetSkill(SkillDefOf.Artistic);
+            return art != null && !art.TotallyDisabled && art.passion != Passion.None;
+        }
+
+        void CallMusician()
+        {
+            if (musician == null) return;
+            if (musician.Dead || musician.Destroyed || musician.Faction != Faction.OfPlayer) { musician = null; return; }
+            if (musician == host || PlayDef == null || !open || !Hours || !AnySeated || GenLocalDate.HourOfDay(Map) < MusicFrom && !LateShiftNow) return;
+            if (!Fit(musician, Map) || musician.CurJobDef == PlayDef) return;
+            if (musician.CurJob != null && musician.CurJob.playerForced) return;
+            IntVec3 stand;
+            Map map = Map;
+            Pawn who = musician;
+            IntVec3 post = InteractionCell;
+            if (!CellFinder.TryFindRandomCellNear(Position, map, 3, delegate(IntVec3 c) { return c.Standable(map) && c != post && !c.Fogged(map) && c.GetFirstPawn(map) == null && who.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out stand)) return;
+            Job j = JobMaker.MakeJob(PlayDef, this, stand);
+            musician.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        // The phrase again, every few seconds of real time, for as long as they are playing.
+        void Tune()
+        {
+            if (!MusicNow) return;
+            float real = Time.realtimeSinceStartup;
+            if (real < nextTune) return;
+            nextTune = real + 4.2f;
+            Sound("OS_Bar_Shamisen");
+        }
+
+        void PickMusician()
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                Pawn who = p;
+                if (who == host || who == apprentice || !CanPlay(who)) continue;
+                int art = who.skills.GetSkill(SkillDefOf.Artistic).Level;
+                opts.Add(new FloatMenuOption(who.LabelShort + " (Artistic " + art + ")", delegate { musician = who; }));
+            }
+            if (musician != null) opts.Add(new FloatMenuOption("Nobody", delegate { musician = null; }));
+            if (opts.Count == 0) opts.Add(new FloatMenuOption("Nobody here has a passion for art", null));
+            Find.WindowStack.Add(new FloatMenu(opts));
         }
 
         // The tips jar. A plate sold: a tenth of its tip goes in, and its server and its cook each have a share.
@@ -1066,6 +1137,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { CallMusician(); Tune(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the house musician: " + e, 81223453); }
             try { JarShare(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
@@ -2360,6 +2433,8 @@ namespace OpenSeas
             try { known = Knows(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
             if (known) waited /= 2;
+            bool music = MusicNow;
+            if (music) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
             else if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
@@ -2601,6 +2676,7 @@ namespace OpenSeas
             if (drank) tip *= 1.33f;
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            if (music && tip > 0f) { silver += 2; musicTips += 2; }
             try { JarNote(price * tip * 0.1f, host == null ? null : host.LabelShort, dining == null ? null : dining.cookName); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tips jar: " + e, 81223449); }
             if (loyaltyCard && regular && !feast)
@@ -2855,6 +2931,7 @@ namespace OpenSeas
                 if (manner != null) sb.AppendLine("Host's manner: " + manner + ".");
             }
             if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
+            if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing: diners wait a quarter longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
@@ -2958,6 +3035,13 @@ namespace OpenSeas
                     icon = hostIcon,
                     action = delegate { PickApprentice(); }
                 };
+            yield return new Command_Action
+            {
+                defaultLabel = musician == null ? "Pick a musician" : "Musician: " + musician.LabelShort,
+                defaultDesc = "A colonist with a passion for art, to play at this bar of an evening. From " + MusicFrom + "h, while somebody is seated, they stand by the bar and play: diners wait a quarter longer without minding, each tipped plate brings two silver more, and the musician learns a little Artistic.",
+                icon = hostIcon,
+                action = delegate { PickMusician(); }
+            };
             if (menuIcon == null) menuIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex;
             yield return new Command_Action
             {
@@ -4044,6 +4128,33 @@ namespace OpenSeas
             tend.defaultCompleteMode = ToilCompleteMode.Never;
             tend.handlingFacing = true;
             yield return tend;
+        }
+    }
+
+    // The house musician: go and stand by the bar and play for as long as anybody is sitting at it.
+    public class JobDriver_PlayAtBar : JobDriver
+    {
+        int idle;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil play = ToilMaker.MakeToil("OS_PlayAtBar");
+            play.tickAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar == null || !bar.open || !bar.Hours || bar.musician != pawn) { EndJobWith(JobCondition.Succeeded); return; }
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (pawn.skills != null) pawn.skills.Learn(SkillDefOf.Artistic, 0.03f);
+                if (bar.AnySeated) idle = 0;
+                else if (++idle > 600) EndJobWith(JobCondition.Succeeded);
+            };
+            play.defaultCompleteMode = ToilCompleteMode.Never;
+            play.handlingFacing = true;
+            yield return play;
         }
     }
 
