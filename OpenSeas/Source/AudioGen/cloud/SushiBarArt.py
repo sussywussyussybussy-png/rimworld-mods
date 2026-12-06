@@ -1121,3 +1121,27 @@ def lucky_cat():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'LuckyCat.png')
 
 lucky_cat()
+
+# ---- quality on the plate: a thin gold ring with a glint, drawn over masterwork dishes, and a soft golden
+# light, drawn (additively) under the ring on legendary ones
+def plate_marks():
+    import math
+    from PIL import ImageFilter
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([12, 12, 500, 500], outline=(120, 86, 20, 200), width=14)
+    d.ellipse([15, 15, 497, 497], outline=(238, 196, 76, 255), width=8)
+    d.arc([15, 15, 497, 497], 200, 250, fill=(255, 240, 180, 255), width=8)
+    cx, cy = 426, 86                                   # the glint: a four-pointed star at the upper right
+    for r, w, col in ((58, 0, (255, 246, 200, 255)),):
+        d.polygon([(cx, cy - r), (cx + 9, cy - 9), (cx + r, cy), (cx + 9, cy + 9), (cx, cy + r), (cx - 9, cy + 9), (cx - r, cy), (cx - 9, cy - 9)], fill=col)
+    d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=(255, 255, 255, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'PlateRim.png')
+    g = Image.new('RGBA', (S, S), (0, 0, 0, 255)); gd = ImageDraw.Draw(g)
+    for k in range(40, 0, -1):
+        r = 240 * k / 40.0; v = int(70 * (1 - k / 40.0) ** 1.5)
+        gd.ellipse([256 - r, 256 - r, 256 + r, 256 + r], fill=(v, int(v * 0.8), int(v * 0.35), 255))
+    g = g.filter(ImageFilter.GaussianBlur(10))
+    g.resize((128, 128), Image.LANCZOS).save(OUT + 'PlateGlow.png')
+
+plate_marks()

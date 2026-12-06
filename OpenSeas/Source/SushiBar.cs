@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// QUALITY ON THE PLATE (BarMap.DrawPlates, FindPlates; PlateRim.png, PlateGlow.png). The best dishes can be told
+// at a glance wherever they lie: a masterwork dish has a thin gold ring drawn round it with a glint at one corner,
+// and a legendary one has the ring and a soft golden light as well. Nothing about the dish's own picture changes;
+// the map component draws the ring over each such dish that is lying on the map in view (not one being carried),
+// and looks for them afresh every 250 ticks.
+//
 // THE LUCKY CAT (OS_LuckyCat; LuckyDraw, BarProgress.LuckyCatNear). A porcelain beckoning cat within six cells of a
 // bar waves people in: seats fill a tenth faster. If the bar has a living cat of its own as well (the stray from
 // the back door, wherever it happens to be), the two together are worth a fifth. More than one statue does nothing
@@ -3643,9 +3649,59 @@ namespace OpenSeas
         public BarMap(Map map) : base(map) { }
 
         // The tickets over waiting diners, for the map on screen.
+        List<Thing> plates = new List<Thing>();             // dishes of masterwork quality or better lying on this map
+        static List<ThingDef> dishDefs;
+        static Material rimMat, glowMat;
+
+        void FindPlates()
+        {
+            if (dishDefs == null)
+            {
+                dishDefs = new List<ThingDef>();
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading) if (Dishes.IsDish(d)) dishDefs.Add(d);
+            }
+            plates.Clear();
+            for (int i = 0; i < dishDefs.Count; i++)
+            {
+                List<Thing> all = map.listerThings.ThingsOfDef(dishDefs[i]);
+                for (int k = 0; k < all.Count; k++)
+                {
+                    CompQuality q = all[k] == null ? null : all[k].TryGetComp<CompQuality>();
+                    if (q != null && q.Quality >= QualityCategory.Masterwork) plates.Add(all[k]);
+                }
+            }
+        }
+
+        void DrawPlates()
+        {
+            if (plates.Count == 0) return;
+            if (rimMat == null)
+            {
+                rimMat = MaterialPool.MatFrom("OpenSeas/Cooking/PlateRim", ShaderDatabase.Transparent);
+                glowMat = MaterialPool.MatFrom("OpenSeas/Cooking/PlateGlow", ShaderDatabase.MoteGlow);
+            }
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.ItemImportant.AltitudeFor() + 0.01f;
+            for (int i = 0; i < plates.Count; i++)
+            {
+                Thing t = plates[i];
+                if (t == null || t.Destroyed || !t.Spawned || t.Map != map || !view.Contains(t.Position) || t.Position.Fogged(map)) continue;
+                CompQuality q = t.TryGetComp<CompQuality>();
+                if (q == null) continue;
+                Vector3 at = t.DrawPos;
+                float size = t.def.graphicData == null ? 1f : Mathf.Max(t.def.graphicData.drawSize.x, t.def.graphicData.drawSize.y);
+                if (q.Quality >= QualityCategory.Legendary)
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z), Quaternion.identity, new Vector3(size * 1.7f, 1f, size * 1.7f)), glowMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y + 0.002f, at.z), Quaternion.identity, new Vector3(size * 1.2f, 1f, size * 1.2f)), rimMat, 0);
+            }
+        }
+
         public override void MapComponentUpdate()
         {
-            if (Find.CurrentMap != map || bars.Count == 0) return;
+            if (Find.CurrentMap != map) return;
+            try { DrawPlates(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the rims of the best dishes: " + e, 81223452); }
+            if (bars.Count == 0) return;
             try { DrawTickets(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }
             try { DrawSigns(); }
@@ -3763,6 +3819,7 @@ namespace OpenSeas
             {
                 BarProgress.KeepTanks(map);
                 BarProgress.KeepIce(map);
+                FindPlates();
                 bars.Clear();
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (bar != null && bar.Spawned) bars.Add(bar);
