@@ -8,6 +8,9 @@
 // chair - lets a diner wait half as long again and forgive a short wait. A paper lantern near the bar is worth half a
 // star. A fish tank near the bar makes diners pay more, and fish stored in a tank do not age at all.
 //
+// LIVE FISH. A fish that is in a tank, or came out of one within the hour, is live (FishTiers.Live); a dish made of
+// nothing but live fish is one step better, within what its fish allows (Dishes.Judge), and says so.
+//
 // FISH OF THE DAY. Each morning, if the colony keeps a bar, one kind of fish (never a leviathan's flesh; more often a
 // common fish) is in fashion until the next. A dish remembers the fish most of it was made of (CompDish.fish), and a
 // diner served one made of the day's fish tips double and thinks half a star better of the bar.
@@ -223,7 +226,9 @@ namespace OpenSeas
                         Thing t = here[k];
                         if (t == null || t.def.category != ThingCategory.Item) continue;
                         CompRottable rot = t.TryGetComp<CompRottable>();
-                        if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f);
+                        // held below nothing: that is how a fish is known to be LIVE (FishTiers.Live). Out of the
+                        // tank it climbs back, and after about an hour in the warm it is only fresh.
+                        if (rot != null && rot.RotProgress > -FishTiers.LiveRot) rot.RotProgress = -FishTiers.LiveRot;
                     }
                 }
             }

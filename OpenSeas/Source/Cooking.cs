@@ -53,6 +53,21 @@ namespace OpenSeas
             return tiers.TryGetValue(d, out t) ? t : -1;
         }
 
+        // A fish kept in a tank has its rot held this far below nothing (BarProgress.KeepTanks); taken out, it is live
+        // for as long as that takes to run off (an hour or so in the warm; on ice it does not run off at all).
+        public const float LiveRot = 3000f;
+
+        public static bool Live(Thing t)
+        {
+            if (t == null) return false;
+            try
+            {
+                CompRottable rot = t.TryGetComp<CompRottable>();
+                return rot != null && rot.RotProgress < -1f;
+            }
+            catch (Exception) { return false; }
+        }
+
         public static float Freshness(Thing t)
         {
             if (t == null) return 1f;
@@ -137,11 +152,13 @@ namespace OpenSeas
     {
         public CompProperties_Dish Props { get { return (CompProperties_Dish)props; } }
         public ThingDef fish;           // the fish most of it was made of (Dishes.Judge sets it); null on old dishes
+        public bool live;               // made of nothing but live fish, straight from the tank
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Defs.Look(ref fish, "osFish");
+            Scribe_Values.Look(ref live, "osLive");
         }
 
         // Dishes of different fish are different dishes, and a plate taken off a stack is of the stack's fish.
@@ -155,7 +172,7 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) o.fish = fish;
+            if (o != null) { o.fish = fish; o.live = live; }
         }
 
         public QualityCategory Quality
@@ -177,7 +194,7 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             QualityCategory q = Quality;
-            string made = fish == null ? "" : "Made of " + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n";
+            string made = fish == null ? "" : "Made of " + (live ? "live " : "") + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n";
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
     }
@@ -306,6 +323,7 @@ namespace OpenSeas
             if (cq == null) return;
             float tierSum = 0f, freshSum = 0f, weight = 0f, mainW = 0f;
             ThingDef main = null;
+            bool allLive = true;
             int best = -1;
             for (int i = 0; i < ingredients.Count; i++)
             {
@@ -316,16 +334,18 @@ namespace OpenSeas
                 float w = Mathf.Max(1, ing.stackCount);
                 tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
                 if (w > mainW) { mainW = w; main = ing.def; }
+                if (!FishTiers.Live(ing)) allLive = false;
                 if (t > best) best = t;
             }
             if (weight <= 0f) return;
             CompDish dishComp = dish.TryGetComp<CompDish>();
-            if (dishComp != null) dishComp.fish = main;
+            if (dishComp != null) { dishComp.fish = main; dishComp.live = allLive; }
             int tier = Mathf.RoundToInt(tierSum / weight);
             float fresh = freshSum / weight;
             int q = (int)cq.Quality;
             if (tier >= FishTiers.Legendary) q += 2; else if (tier == FishTiers.Rare) q += 1;
             if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
+            if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);
         }

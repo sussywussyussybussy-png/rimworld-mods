@@ -1201,7 +1201,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_FishTank</defName>
     <label>fish tank</label>
-    <description>A long glass tank of sea water with a pump that runs off nothing much. Fish stored in it are alive and do not age at all, so they are as fresh as the moment they were caught whenever the cook wants them. It holds fish only, and not a leviathan's flesh.\n\nDiners at a sushi bar with a tank within six cells pay more for every plate: they like to see what they are about to eat.</description>
+    <description>A long glass tank of sea water with a pump that runs off nothing much. Fish stored in it are alive and do not age at all, so they are as fresh as the moment they were caught whenever the cook wants them. It holds fish only, and not a leviathan's flesh. A fish taken from the tank is still live for about an hour (longer on ice), and a dish made of nothing but live fish comes out one step better than the cook and the fish would otherwise make it.\n\nDiners at a sushi bar with a tank within six cells pay more for every plate: they like to see what they are about to eat.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/FishTank</texPath>
