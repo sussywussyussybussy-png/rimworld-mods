@@ -189,3 +189,20 @@ def plaque():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'CriticPlaque.png')
 
 plaque()
+
+# ---- sake: a stoneware bottle and a cup
+def sake():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([110, 400, 420, 470], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([150, 190, 300, 440], radius=60, fill=(214, 220, 214, 255))
+    d.rounded_rectangle([196, 80, 254, 220], radius=22, fill=(214, 220, 214, 255))
+    d.rounded_rectangle([186, 66, 264, 100], radius=14, fill=(180, 190, 186, 255))
+    d.rounded_rectangle([150, 280, 300, 360], radius=6, fill=(60, 84, 130, 255))
+    d.ellipse([200, 296, 250, 346], fill=(232, 236, 232, 255))
+    d.rounded_rectangle([166, 200, 190, 420], radius=12, fill=(240, 244, 240, 255))
+    d.rounded_rectangle([320, 360, 410, 440], radius=20, fill=(196, 204, 198, 255))
+    d.ellipse([320, 346, 410, 386], fill=(226, 232, 226, 255))
+    d.ellipse([332, 354, 398, 380], fill=(170, 200, 214, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Sake.png')
+
+sake()

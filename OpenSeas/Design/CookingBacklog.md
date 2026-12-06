@@ -4,13 +4,13 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 6: sake** (top of the backlog at the bottom). Rounds 1 to 5 (diner types, menu board,
-fish of the day, regulars, the critic) are done. Part 6 goes on for ever: each round, take the top idea from
-the backlog, build it fully (code, defs, art, "to check locally" notes here), strike it from the list, add at
-least two new ideas, re-rank, commit, push. For sake: a drink item brewed from rice (model the def on the
-game's beer: fermenting barrel or a simple recipe at the brewery), kept in the bar's stock ring like dishes;
-`Building_SushiBar.Finished` would take one bottle if there is one (bigger tip, small chance of a rowdy
-diner who costs half a star). Look at how `Stock()` finds dishes and add a `Drinks()` beside it.
+**Next: Part 6, round 7: the bar ledger** (I moved it to the top of the backlog: six rounds of mechanics now
+need a place the player can read them). Rounds 1 to 6 (diner types, menu board, fish of the day, regulars, the
+critic, sake) are done. Part 6 goes on for ever: each round, take the top idea from the backlog, build it
+fully (code, defs, art, "to check locally" notes here), strike it from the list, add at least two new ideas,
+re-rank, commit, push. For the ledger: `Building_SushiBar.Review` keeps only four lines in `lastReviews`;
+keep twenty, add saved per-day takings (a short list of ints, shifted at each new day), counts of plates per
+dish def and of tastes that went unmet, and show them in a `Window` like `Dialog_BarMenu` from a new button.
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -221,12 +221,24 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     seated first; the review letter matches the stars; the plaque appears minified, can be installed, and
     raises prices (compare silver per plate with and without); the critic leaving unfed gives the message.
 
+- **Part 6 round 6, sake** (`Source/SushiBar.cs`: `Sake()`, `pourSake`; defs appended to `Source/staged/files/Defs/Cooking.xml`).
+  - `OS_Sake` (a drug def modelled on beer from memory: AlcoholHigh, AlcoholTolerance, CompProperties_Drug)
+    and recipe `OS_BrewSake` at the Brewery: 10 rice, 5 bottles, no fermenting.
+  - In `Finished`: if the bar pours sake and a bottle is in the stock ring, one is used (paupers 40% of the
+    time): price + twice the bottle's worth, tip x1.33, and a 1 in 12 chance of a scene (-0.5 stars).
+  - A tick box on the menu window turns pouring off. Art `Sake.png`.
+  - To check locally: NO RED ERRORS on load from the sake def (it was written without the game's beer def to
+    hand: if `Ingest_Beer`, `Recipe_Brewing`, `DrugBase` or a field name is wrong, tell the next run the error
+    text); the Brewery lists "brew sake"; colonists drink it as beer; a diner with sake in reach pays more
+    and the review says "with sake"; the menu tick box stops it.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-5. **Sake.** A brewed drink from rice served with a plate: bigger tips, small chance of a rowdy diner.
+0. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
+    which tastes went unmet. Turns the numbers into something the player can act on.
 6. **Live fish.** Diving brings back fish alive for the tank; a dish made straight from the tank is always fresh
    and gets a quality bump.
 7. **Order tickets.** Seated diners show a small icon of what they want over their heads (not just text on
@@ -247,7 +259,9 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     stars; having it in stock when they come is worth a full star and a gift from their faction.
 17. **Rival bar.** At high reputation a rival sends a saboteur diner who complains loudly; spotting them
     (host Social check) turns the review into a bonus.
-18. **Bar ledger.** A window on the bar: the last twenty reviews in full, takings by day, best-selling dish,
-    which tastes went unmet. Turns the numbers into something the player can act on.
 19. **Seasonal menu.** Each quadrum one dish style is in season (stew in winter, raw in summer): matching
     dishes get half a star.
+20. **Tea.** A second drink with no alcohol (from a tea crop or from a trader): no scenes, a smaller tip
+    bonus, and paupers always take it.
+21. **Tab.** Regulars run a tab and settle it in one large payment each visit, with interest if the bar
+    stayed good.
