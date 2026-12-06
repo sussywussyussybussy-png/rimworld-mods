@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// NO-SHOWS (heldUntil, takeDeposit on the menu; in Bookings and the seating loop of BarTick). About one evening in
+// eight that has a booking, one booked party does not come. Nobody knows until the hour is up: from 17h the bar's
+// last seat is held empty for them for an hour (nobody is seated there, though the queue may form), and then a
+// message says they never came. The booking is struck off without the bad review an unhonoured one gets. With
+// "Take a deposit" ticked the bar keeps a deposit when that happens (15 silver and a quarter of its reputation),
+// but people book half as often.
+//
 // BOOKED BY NAME (bookName, bookWish; JobDriver_DineAtBar.wish, wishName; in Bookings, Seat, Serve, Finished). The
 // day's bookings are made in a name ("the Okuda party") and with a wish, told in the morning's message: a style of
 // dish, or the fish of the day. The first booked diner to sit down carries the wish. The bar gives them a dish
@@ -384,6 +391,8 @@ namespace OpenSeas
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
+        public int heldUntil;                       // a seat is held empty until then for a party that will not come
+        public bool takeDeposit;                    // bookings pay a deposit, kept if they do not turn up
         public string bookName;                     // whose booking it is, and what they asked for (0: nothing)
         public int bookWish;
         public const int WishDay = 6;
@@ -501,6 +510,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookings, "bookings");
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
             Scribe_Values.Look(ref bookName, "bookName");
+            Scribe_Values.Look(ref heldUntil, "heldUntil");
+            Scribe_Values.Look(ref takeDeposit, "takeDeposit");
             Scribe_Values.Look(ref bookWish, "bookWish");
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
@@ -955,6 +966,7 @@ namespace OpenSeas
             for (int i = 0; i < SeatCount; i++)
             {
                 if (!SeatFree(i)) continue;
+                if (heldUntil > now && i == SeatCount - 1 && !BanquetOn) continue;     // held for a booking (that will not come)
                 // whoever has queued longest has the seat
                 if (queue.Count > 0)
                 {
@@ -1598,17 +1610,31 @@ namespace OpenSeas
                 if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 if (weddingStage >= 1 && weddingDay == day) return;
                 if (openHour > BookHour || closeHour < BookHour + 2) return;
-                int n = Rand.Chance(0.25f + reputation / 200f) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
+                int n = Rand.Chance((0.25f + reputation / 200f) * (takeDeposit ? 0.5f : 1f)) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
                 if (n == 0) return;
                 bookings = n;
                 bookName = bookNames.RandomElement();
                 bookWish = BarProgress.FishOfDay != null && Rand.Chance(0.3f) ? WishDay : Rand.RangeInclusive(Diners.Raw, Diners.Stew);
                 Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h, in the name of " + bookName + ". They have asked for " + WishLabel(bookWish) + ": have it in the stock and their tip is doubled. Keep the host free.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
+            if (heldUntil > 0 && now >= heldUntil)
+            {
+                heldUntil = 0;
+                int deposit = takeDeposit ? 15 + Mathf.RoundToInt(reputation / 4f) : 0;
+                if (deposit > 0) Pay(deposit);
+                Messages.Message("A party that had booked at " + Label + " never came. The seat was held for them for an hour." + (deposit > 0 ? " Their deposit of " + deposit + " silver is the bar's." : " A deposit (on the menu) would have paid for it."), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
             // nobody about to keep the booking: the party is on its way
             if (BookedNow && !bookingsCalled)
             {
                 bookingsCalled = true;
+                if (Rand.Chance(0.125f))
+                {
+                    // one of them will not come, and the bar does not know it yet
+                    bookings--;
+                    heldUntil = now + 2500;
+                    if (bookings == 0) return;
+                }
                 if (BarMap.Of(Map).GuestCount() == 0) Invite();
             }
         }
@@ -2559,6 +2585,7 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
             if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");
@@ -3141,7 +3168,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 720f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 750f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -3172,6 +3199,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
+            l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
