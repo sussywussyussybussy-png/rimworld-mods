@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BANQUET EXTRAS (banquetFish, banquetDrinks; BanquetWishes). A magnate may add a wish or two to the booking: that
+// at least one course's worth of the plates be made of a named fish, or that nobody at the party sit with an empty
+// cup (sake or tea with every plate). Each wish met adds to the fee, half as much again for the fish and a quarter
+// for the drinks; a wish missed costs nothing but that. A banquet in which every course is served and the reviews
+// average 4.75 or more is perfect, and the magnate leaves gold on the bar as well.
+//
 // WASABI AND SOY (OS_CondimentSet, made at the sushi counter from wasabi root and soybeans, both grown) kept in the
 // stock ring go out with every raw dish, one set a plate, unless the menu says not to. A raw dish served with them is
 // thought half a star better and is charged a little more; other dishes have no use for them.
@@ -179,6 +185,9 @@ namespace OpenSeas
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public float banquetStars;
+        public ThingDef banquetFish;        // a fish the magnate asks for, or null
+        public bool banquetDrinks;          // the magnate wants a drink with every plate
+        public int banquetFishPlates, banquetDry;
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
@@ -242,6 +251,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref banquetPlates, "banquetPlates");
             Scribe_Values.Look(ref banquetStars, "banquetStars");
             Scribe_Values.Look(ref nextBanquet, "nextBanquet");
+            Scribe_Defs.Look(ref banquetFish, "banquetFish");
+            Scribe_Values.Look(ref banquetDrinks, "banquetDrinks");
+            Scribe_Values.Look(ref banquetFishPlates, "banquetFishPlates");
+            Scribe_Values.Look(ref banquetDry, "banquetDry");
             Scribe_Collections.Look(ref banquetStyles, "banquetStyles", LookMode.Value);
             Scribe_Collections.Look(ref banquetDone, "banquetDone", LookMode.Value);
             Scribe_Collections.Look(ref dayTakings, "dayTakings", LookMode.Value);
@@ -635,6 +648,15 @@ namespace OpenSeas
             return sb.ToString();
         }
 
+        // The magnate's extra wishes, as a sentence or two for a letter, or nothing.
+        public string BanquetWishes()
+        {
+            string s = "";
+            if (banquetFish != null) s += " They would like at least " + banquetPer + " of the plates to be made of " + banquetFish.label + ", and will add half as much again to the fee if they are.";
+            if (banquetDrinks) s += " They would like sake or tea with every plate, and will add a quarter to the fee if nobody goes without.";
+            return s;
+        }
+
         bool BanquetComplete
         {
             get
@@ -672,10 +694,19 @@ namespace OpenSeas
                 }
                 banquetPer = reputation >= 75f ? 3 : 2;
                 banquetPay = Mathf.RoundToInt((400f + reputation * 12f) * (banquetPer / 2f) / 10f) * 10;
+                banquetFish = null;
+                banquetDrinks = false;
+                if (reputation >= 55f && Rand.Chance(0.4f))
+                {
+                    var kinds = new List<ThingDef>();
+                    foreach (ThingDef d in FishTiers.AllFish) if (!FishTiers.IsSashimi(d) && FishTiers.Of(d) <= FishTiers.Rare) kinds.Add(d);
+                    if (kinds.Count > 0) banquetFish = kinds.RandomElement();
+                }
+                if (reputation >= 50f && Rand.Chance(0.4f)) banquetDrinks = true;
                 banquetUntil = now + 2 * Day;
                 banquetStage = 1;
                 Find.LetterStack.ReceiveLetter("A banquet at the sushi bar",
-                    "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends. They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way.\n\nDeclining costs nothing. The offer stands for two days.",
+                    "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends. They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way." + (BanquetWishes().Length > 0 ? "\n\n" + BanquetWishes().Trim() : "") + "\n\nDeclining costs nothing. The offer stands for two days.",
                     LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else if (banquetStage == 1)
@@ -717,6 +748,8 @@ namespace OpenSeas
         {
             banquetStage = 3;
             banquetPlates = 0;
+            banquetFishPlates = 0;
+            banquetDry = 0;
             banquetStars = 0f;
             for (int i = 0; i < banquetDone.Count; i++) banquetDone[i] = 0;
             Invite();
@@ -734,10 +767,33 @@ namespace OpenSeas
             nextBanquet = now + Rand.Range(8 * Day, 14 * Day);
             if (full && mean >= 4f)
             {
-                Pay(banquetPay);
+                int fee = banquetPay;
+                string extras = "";
+                if (banquetFish != null)
+                {
+                    if (banquetFishPlates >= banquetPer) { fee += banquetPay / 2; extras += " The " + banquetFish.label + " was on the table as they had asked, and they paid for the pleasure."; }
+                    else extras += " There was not the " + banquetFish.label + " they had hoped for (" + banquetFishPlates + " of " + banquetPer + " plates).";
+                }
+                if (banquetDrinks)
+                {
+                    if (banquetDry == 0 && banquetPlates > 0) { fee += banquetPay / 4; extras += " No cup stood empty all evening."; }
+                    else extras += " " + banquetDry + (banquetDry == 1 ? " plate" : " plates") + " went out with nothing to drink.";
+                }
+                if (mean >= 4.75f)
+                {
+                    try
+                    {
+                        Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
+                        gold.stackCount = Mathf.Clamp(Mathf.RoundToInt(banquetPay / 40f), 10, 60);
+                        int n = gold.stackCount;
+                        if (GenPlace.TryPlaceThing(gold, InteractionCell, Map, ThingPlaceMode.Near)) extras += " It was a perfect evening, and the magnate left " + n + " gold on the bar on the way out.";
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate's gift: " + e, 81223400); }
+                }
+                Pay(fee);
                 reputation = Mathf.Min(100f, reputation + 10f);
                 Find.LetterStack.ReceiveLetter("The banquet was a success",
-                    "Every course came to the bar as it was asked for, and the party's reviews came to " + mean.ToString("0.0") + " stars. The magnate has paid " + banquetPay + " silver over the price of the plates, and will be talking about " + Label + " for some time.",
+                    "Every course came to the bar as it was asked for, and the party's reviews came to " + mean.ToString("0.0") + " stars. The magnate has paid " + fee + " silver over the price of the plates, and will be talking about " + Label + " for some time." + extras,
                     LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else
@@ -1006,6 +1062,11 @@ namespace OpenSeas
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
             if (theUsual) tip *= 1.25f;
+            if (feast)
+            {
+                if (banquetFish != null && fish == banquetFish) banquetFishPlates++;
+                if (!drank && !tea) banquetDry++;
+            }
             if (drank) tip *= 1.33f;
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
@@ -1184,6 +1245,8 @@ namespace OpenSeas
             if (banquetStage == 1) sb.AppendLine("A banquet is asked for: " + BanquetCourses(false) + ", " + banquetPer + " plates of each, for " + banquetPay + " silver. Accept or decline.");
             else if (banquetStage == 2) sb.AppendLine("Banquet booked, in " + (Mathf.Max(0, banquetAt - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.");
             else if (banquetStage == 3) sb.AppendLine("THE BANQUET: " + BanquetCourses(true) + ".");
+            if (banquetStage >= 1 && banquetFish != null) sb.AppendLine("The magnate asks for " + banquetFish.label + (banquetStage == 3 ? ": " + banquetFishPlates + "/" + banquetPer + " plates" : ", " + banquetPer + " plates of it"));
+            if (banquetStage >= 1 && banquetDrinks) sb.AppendLine("The magnate asks for a drink with every plate" + (banquetStage == 3 ? ": " + banquetDry + " without so far" : ""));
             sb.AppendLine("Seats: " + SeatedCount() + " of " + SeatCount + " have a stool" + (BarProgress.LanternNear(this) ? ", lantern" : "") + (BarProgress.TankNear(this) ? ", fish tank" : ""));
             string next = BarProgress.NextLine();
             if (next != null) sb.AppendLine(next);
