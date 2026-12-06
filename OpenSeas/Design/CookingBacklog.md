@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 3 (refining the sushi bar), round 1.** Pick one feature of the bar, re-read its code, and fix what is unclear, clumsy or likely wrong; write what was refined in a Done entry. Three rounds, then step 4. (Leviathan rounds 1 to 3 are done; more may be taken from the list below between later steps.) Part 7 is the owner's order of 6 December and comes before
+**Next: Part 7, step 3 (refining the sushi bar), round 2** (round 1 tidied the ledger; candidates: the menu window, which has grown past forty ticks and sliders with no headings; the bar's inspect string, which is very long; specimens at the bar, so a legendary fish matters to diners). Pick one feature of the bar, re-read its code, and fix what is unclear, clumsy or likely wrong; write what was refined in a Done entry. Three rounds, then step 4. (Leviathan rounds 1 to 3 are done; more may be taken from the list below between later steps.) Part 7 is the owner's order of 6 December and comes before
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1933,6 +1933,16 @@ Dev summons are not delayed.
 
 To check locally: with the leviathan setting high and a storm on, wait for the message and the far wail,
 then see it arrive one to two hours later; save and load between the two and see it still come.
+
+### Part 7 step 3 round 1, the ledger tidied
+
+Done. The ledger's dozen loose lines are grouped under headings in `Dialog_BarLedger`: THE HOUSE (dish of
+the house, first plate, iced tea), THE STAFF (tips jar, last jar, cooks praised), THE RIVAL (its line and
+the bonus button), THE REGULARS (tabs, bad debts, rounds, birthdays, then the cards table), TAKINGS. A
+heading with nothing under it is not shown (`Section`). Nothing new is counted or saved.
+
+To check locally: open the ledger of a young bar (few headings) and an old one (all of them); the poach
+button still works; the window still scrolls to the last review.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

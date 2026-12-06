@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LEDGER, TIDIED (Dialog_BarLedger.Section). The ledger's loose lines, which had grown to a dozen in no
+// order, are grouped under headings: the house, the staff, the rival, the regulars (with their cards), and
+// takings. A heading with nothing under it is not shown. Nothing new is counted or saved.
+//
 // THE GOLD CARD (Regulars.Gold, GoldGuest; GoldInQueue, GoldSeated; in Finished with the cards).
 // A regular whose loyalty card has thirty stamps (three cards filled) holds a gold card, and a
 // message says so on the thirtieth plate. In a queue they have the next seat before anybody, the
@@ -4670,6 +4674,19 @@ namespace OpenSeas
 
         public override Vector2 InitialSize { get { return new Vector2(620f, 680f); } }
 
+        // A heading in grey and the lines under it; nothing at all if there are no lines (the rival's
+        // heading is still shown for its button alone).
+        static void Section(Listing_Standard l, string heading, List<string> lines)
+        {
+            if (lines.Count == 0 && heading != "The rival") return;
+            Color was = GUI.color;
+            GUI.color = new Color(0.62f, 0.78f, 0.9f);
+            l.Label(heading.ToUpper());
+            GUI.color = was;
+            for (int i = 0; i < lines.Count; i++) l.Label("  " + lines[i]);
+            l.Gap(6f);
+        }
+
         // The regulars' cards, as a table: a line of headings, then a row for each regular.
         static readonly string[] cardHeads = new string[] { "Regular", "Usual", "Stamps", "Tab", "Bottle", "Birthday" };
         static readonly float[] cardWidths = new float[] { 0.20f, 0.30f, 0.12f, 0.15f, 0.09f, 0.14f };
@@ -4722,25 +4739,45 @@ namespace OpenSeas
             l.Label("Reputation " + bar.reputation.ToString("0") + " (" + Building_SushiBar.Standing(bar.reputation) + "). " + bar.served + " plates served, " + bar.walkouts + " diners walked out, " + bar.earned + " silver taken in all." + (bar.reviews > 0 ? " " + (bar.starSum / bar.reviews).ToString("0.0") + " stars over " + bar.reviews + " reviews." : ""));
             l.GapLine();
 
-            if (bar.house != null) l.Label("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
-            if (Regulars.TabTotal() > 0) l.Label("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
-            if (Regulars.DebtLine() != null) l.Label(Regulars.DebtLine());
-            if (Rival.LedgerLine() != null) l.Label(Rival.LedgerLine());
-            string poachLine = Rival.PoachLine();
-            if (poachLine != null && l.ButtonText(poachLine)) Rival.PayBonus(bar);
-            if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) l.Label("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
-            if (bar.firstYear >= 0) l.Label("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
-            if (!bar.jarLine.NullOrEmpty()) l.Label("Last tips jar: " + bar.jarLine + ".");
-            if (bar.icedTeas > 0) l.Label("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
-            if (bar.roundsPoured > 0) l.Label("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
+            // The house, the staff, the rival and the regulars, each under its own heading; a heading with
+            // nothing under it is not shown.
+            var houseLines = new List<string>();
+            if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
+            if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
+            if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
+            Section(l, "The house", houseLines);
+
+            var staffLines = new List<string>();
+            if (bar.jarSilver >= 0.05f || bar.jarNames.Count > 0) staffLines.Add("Tips jar tonight: " + bar.jarSilver.ToString("0.#") + " silver so far, between " + bar.jarNames.Count + " of the staff.");
+            if (!bar.jarLine.NullOrEmpty()) staffLines.Add("Last tips jar: " + bar.jarLine + ".");
             string praise = bar.PraiseLine();
+            if (praise != null) staffLines.Add("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
+            Section(l, "The staff", staffLines);
+
+            var rivalLines = new List<string>();
+            if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
+            string poachLine = Rival.PoachLine();
+            if (rivalLines.Count > 0 || poachLine != null)
+            {
+                Section(l, "The rival", rivalLines);
+                if (poachLine != null && l.ButtonText(poachLine)) Rival.PayBonus(bar);
+            }
+
+            var regularLines = new List<string>();
+            if (Regulars.TabTotal() > 0) regularLines.Add("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
+            if (Regulars.DebtLine() != null) regularLines.Add(Regulars.DebtLine());
+            if (bar.roundsPoured > 0) regularLines.Add("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
-                l.Label("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
-            if (praise != null) l.Label("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
+                regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
+            Section(l, "The regulars", regularLines);
             try { CardsTable(l); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] The ledger could not draw the regulars' cards: " + e, 81223489); }
-            l.Label("Takings, day by day (today last):");
+            Color headWas = GUI.color;
+            GUI.color = new Color(0.62f, 0.78f, 0.9f);
+            l.Label("TAKINGS");
+            GUI.color = headWas;
+            l.Label("Day by day (today last):");
             if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
             else
             {
