@@ -2,6 +2,12 @@
 // colony has on this map, tier by tier and kind by kind, how many of them are live from a tank, what the fish of the
 // day is and whether there is any, and what each sushi bar's request or banquet is still waiting for. It is read on
 // its inspect pane in brief and in full from its Read button, so a dive can be planned without opening every shelf.
+//
+// THE DIVE LIST AND THE DISHES (Wanted). The board opens with what is missing. "To dive for": the fish of the day
+// when there is none in store, and a fish a booked banquet's magnate asked for. "To cook": a request no plate in
+// the bar's stock answers, the plates a banquet still lacks course by course, and a dish of the house with none in
+// the stock. Under each bar it also counts the dishes in its stock ring by style, and warns when a diner seated
+// there wants a style of which there is none.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +44,15 @@ namespace OpenSeas
         {
             var lines = new List<string>();
             if (map == null) return lines;
+            try
+            {
+                List<string> dive, cook;
+                Wanted(map, out dive, out cook);
+                if (dive.Count > 0) lines.Add("TO DIVE FOR: " + string.Join("; ", dive.ToArray()) + ".");
+                if (cook.Count > 0) lines.Add("TO COOK: " + string.Join("; ", cook.ToArray()) + ".");
+                if (dive.Count == 0 && cook.Count == 0) lines.Add("Nothing is wanted that the stores and the bars' stock lack.");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dive list: " + e, 81223408); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
@@ -73,8 +88,61 @@ namespace OpenSeas
                 else if (bar.banquetStage == 2) lines.Add(bar.LabelCap + " has a banquet booked: " + bar.BanquetCourses(false) + ", " + bar.banquetPer + " plates of each.");
                 else if (bar.banquetStage == 3) lines.Add(bar.LabelCap + " is holding a banquet: " + bar.BanquetCourses(true) + ".");
                 if (bar.house != null) lines.Add(bar.LabelCap + "'s dish of the house is " + bar.house.label + " (streak " + bar.houseStreak + ").");
+                // the dishes in its ring, by style, and anyone seated who wants what is not there
+                List<Thing> stock = bar.Stock();
+                int[] byStyle = new int[6];
+                for (int i = 0; i < stock.Count; i++) byStyle[Mathf.Clamp(Diners.StyleOf(stock[i].def), 0, 5)] += stock[i].stackCount;
+                lines.Add(bar.LabelCap + "'s stock: " + byStyle[Diners.Raw] + " raw, " + byStyle[Diners.Fried] + " fried, " + byStyle[Diners.Grilled] + " grilled, " + byStyle[Diners.Stew] + " stew, " + byStyle[Diners.Grand] + " grand" + (byStyle[Diners.Any] > 0 ? ", " + byStyle[Diners.Any] + " other" : "") + ".");
+                for (int i = 0; i < bar.seats.Count; i++)
+                {
+                    Pawn p = bar.seats[i];
+                    if (p == null) continue;
+                    int taste = Diners.Taste(p);
+                    if (taste > Diners.Any && taste <= Diners.Grand && byStyle[taste] == 0)
+                        lines.Add("  " + p.LabelShort + " is seated there and wants " + Diners.TasteLabel(taste) + ": there is none.");
+                }
             }
             return lines;
+        }
+
+        // What is missing: fish to bring up, and plates to make.
+        public static void Wanted(Map map, out List<string> dive, out List<string> cook)
+        {
+            dive = new List<string>(); cook = new List<string>();
+            if (map == null) return;
+            int live;
+            ThingDef today = BarProgress.FishOfDay;
+            if (today != null && Count(map, today, out live) == 0) dive.Add(today.label + " (the fish of the day)");
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !bar.Spawned) continue;
+                List<Thing> stock = bar.Stock();
+                int[] byStyle = new int[6];
+                bool houseHere = false, askedHere = false;
+                for (int i = 0; i < stock.Count; i++)
+                {
+                    byStyle[Mathf.Clamp(Diners.StyleOf(stock[i].def), 0, 5)] += stock[i].stackCount;
+                    if (bar.house != null && stock[i].def == bar.house) houseHere = true;
+                    if (bar.Wanted(stock[i])) askedHere = true;
+                }
+                if (bar.wantDef != null && !askedHere) cook.Add(bar.RequestLabel() + " (asked for at " + bar.Label + ")");
+                if (bar.house != null && !houseHere) cook.Add(bar.house.label + " (" + bar.Label + "'s dish of the house, none in its stock)");
+                if (bar.banquetStage >= 2)
+                {
+                    for (int k = 0; k < bar.banquetStyles.Count; k++)
+                    {
+                        int style = bar.banquetStyles[k];
+                        int need = bar.banquetStage == 3 ? bar.BanquetOwed(style) : bar.banquetPer;
+                        int have = style >= 0 && style < 6 ? byStyle[style] : 0;
+                        if (have < need) cook.Add((need - have) + " more of " + Diners.TasteLabel(style) + " (" + bar.Label + "'s banquet)");
+                    }
+                    if (bar.banquetFish != null && Count(map, bar.banquetFish, out live) == 0)
+                    {
+                        string wish = bar.banquetFish.label + " (the magnate's wish at " + bar.Label + ")";
+                        if (!dive.Contains(wish)) dive.Add(wish);
+                    }
+                }
+            }
         }
 
         public override string GetInspectString()
@@ -98,6 +166,10 @@ namespace OpenSeas
                         n[tier] += Count(Map, fish[i], out live);
                     }
                     sb.AppendLine("Fish in store: " + n[3] + " legendary, " + n[2] + " rare, " + n[1] + " fine, " + n[0] + " common");
+                    List<string> dive, cook;
+                    Wanted(Map, out dive, out cook);
+                    if (dive.Count > 0) sb.AppendLine("To dive for: " + string.Join("; ", dive.ToArray()));
+                    if (cook.Count > 0) sb.AppendLine("To cook: " + string.Join("; ", cook.ToArray()));
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the catch board: " + e, 81223394); }

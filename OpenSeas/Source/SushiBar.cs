@@ -1027,7 +1027,7 @@ namespace OpenSeas
         }
 
         // How many plates of this style the party is still owed.
-        int BanquetOwed(int style)
+        public int BanquetOwed(int style)
         {
             int k = banquetStyles.IndexOf(style);
             if (k < 0 || k >= banquetDone.Count) return 0;
@@ -1208,7 +1208,7 @@ namespace OpenSeas
             return wantDef.label + " of " + ((QualityCategory)wantQuality).GetLabel() + " quality or better";
         }
 
-        bool Wanted(Thing t)
+        public bool Wanted(Thing t)
         {
             if (wantDef == null || t.def != wantDef) return false;
             CompDish d = t.TryGetComp<CompDish>();
