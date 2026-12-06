@@ -1885,7 +1885,10 @@ namespace OpenSeas
                     Messages.Message(diner.LabelShort + " ate \"" + dishName + "\" at " + Label + ", and will be telling people about it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
-            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + Diners.Voice(diner, stars, false, dear < 0f), critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            string voiced = Diners.Voice(diner, stars, false, dear < 0f);
+            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest book: " + e, 81223424); }
             try
             {
                 int talkNow = GenLocalDate.DayOfYear(Map);

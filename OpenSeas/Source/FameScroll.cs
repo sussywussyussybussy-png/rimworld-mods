@@ -78,6 +78,7 @@ namespace OpenSeas
     {
         static float Bonus(StatRequest req)
         {
+            if (req.HasThing && req.Thing is Building_GuestBook) return GuestBook.Beauty();
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
             return Mathf.Min(30, Building_FameScroll.Names().Count);
         }
@@ -88,7 +89,7 @@ namespace OpenSeas
         {
             float b = Bonus(req);
             if (b == 0f) return null;
-            return "Names on the scroll: +" + b.ToString("0");
+            return (req.Thing is Building_GuestBook ? "Pages written in: +" : "Names on the scroll: +") + b.ToString("0");
         }
 
         public static void Add()

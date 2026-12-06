@@ -2766,4 +2766,33 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- THE GUEST BOOK (Source/GuestBook.cs): the best thing said at the bar each day, kept for good. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_GuestBook</defName>
+    <label>guest book</label>
+    <description>A thick book open on a small stand, with a brush beside it. While the colony has one, the best thing a diner says at the bar each day is written in it when the day is over, and the last hundred entries stay. Every ten entries are a point of beauty, up to ten. Select it to see the latest, or use its Read button for all of them. One book is enough for a map.</description>
+    <thingClass>OpenSeas.Building_GuestBook</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/GuestBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>25</WoodLog>
+      <Cloth>10</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

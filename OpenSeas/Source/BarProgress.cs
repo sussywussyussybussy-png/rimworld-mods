@@ -56,6 +56,10 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public List<string> guestBook = new List<string>();    // the guest book's entries, newest last (GuestBook.cs)
+        public string bookLine;         // the best thing said today, and its stars and day, until the day is over
+        public float bookStars;
+        public int bookDay = -1;
         public List<Pawn> cardOf = new List<Pawn>();           // regulars with stamps on a loyalty card
         public List<int> cardStamps = new List<int>();         // and how many plates each has had
         public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
@@ -143,6 +147,10 @@ namespace OpenSeas
             Scribe_References.Look(ref rival, "rival");
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
+            Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
+            Scribe_Values.Look(ref bookLine, "bookLine");
+            Scribe_Values.Look(ref bookStars, "bookStars");
+            Scribe_Values.Look(ref bookDay, "bookDay", -1);
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
             Scribe_References.Look(ref birthday, "birthday");
             Scribe_Values.Look(ref rivalName, "rivalName");
@@ -167,6 +175,7 @@ namespace OpenSeas
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
                 if (cardOf == null) cardOf = new List<Pawn>();
+                if (guestBook == null) guestBook = new List<string>();
                 if (cardStamps == null) cardStamps = new List<int>();
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);

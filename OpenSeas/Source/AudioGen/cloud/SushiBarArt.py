@@ -733,3 +733,31 @@ def icon_tabs():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarTabs.png')
 
 icon_tabs()
+
+
+def guest_book():
+    # a thick book lying open on a low wooden stand, lines of writing on both pages, a ribbon, a brush at its side
+    S = 512; rnd = random.Random(58); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 400, 442, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([120, 330, 392, 450], radius=14, fill=(84, 56, 36, 255))
+    d.rounded_rectangle([96, 300, 416, 348], radius=12, fill=(124, 86, 54, 255))
+    d.rounded_rectangle([96, 300, 416, 316], radius=8, fill=(150, 108, 70, 255))
+    d.polygon([(52, 120), (256, 150), (460, 120), (460, 316), (256, 340), (52, 316)], fill=(120, 34, 40, 255))
+    d.polygon([(68, 112), (256, 140), (256, 322), (68, 300)], fill=(246, 238, 216, 255))
+    d.polygon([(444, 112), (256, 140), (256, 322), (444, 300)], fill=(236, 226, 200, 255))
+    d.polygon([(68, 300), (256, 322), (256, 334), (68, 312)], fill=(204, 194, 170, 255))
+    d.polygon([(444, 300), (256, 322), (256, 334), (444, 312)], fill=(196, 186, 162, 255))
+    d.line([(256, 140), (256, 330)], fill=(150, 138, 116, 255), width=6)
+    for side in (0, 1):
+        for k in range(6):
+            y = 160 + k * 24
+            if side == 1 and k > 2: break
+            x0 = 92 if side == 0 else 280; slope = 0.14 if side == 0 else -0.14
+            w = rnd.uniform(90, 140)
+            d.line([(x0, y + (x0 - 256) * -slope * 0 + (0 if side else -6)), (x0 + w, y + w * slope + (0 if side else -6))], fill=(52, 46, 52, 255), width=8)
+    d.polygon([(250, 322), (264, 322), (270, 400), (257, 386), (244, 400)], fill=(206, 168, 70, 255))
+    d.line([(404, 356), (470, 250)], fill=(60, 40, 28, 255), width=12)
+    d.polygon([(398, 368), (410, 348), (386, 392)], fill=(30, 28, 32, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'GuestBook.png')
+
+guest_book()
