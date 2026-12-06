@@ -62,6 +62,23 @@ namespace OpenSeas
             }
             string season = BarProgress.SeasonLine(map);
             if (season != null) lines.Add(season + ".");
+            try
+            {
+                int idx = BarProgress.SeasonIndex(map);
+                if (idx >= 0)
+                {
+                    var best = new List<string>(); var poor = new List<string>();
+                    List<ThingDef> kinds = FishTiers.AllFish;
+                    for (int i = 0; i < kinds.Count; i++)
+                    {
+                        int s = FishTiers.InSeason(kinds[i], idx);
+                        if (s > 0) best.Add(kinds[i].label); else if (s < 0) poor.Add(kinds[i].label);
+                    }
+                    if (best.Count > 0) lines.Add("At their best this season (a dish of them is a step finer): " + Some(best) + ".");
+                    if (poor.Count > 0) lines.Add("Poor this season (a step worse): " + Some(poor) + ".");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's fish: " + e, 81223416); }
             List<ThingDef> fish = FishTiers.AllFish;
             for (int tier = FishTiers.Legendary; tier >= FishTiers.Common; tier--)
             {
@@ -103,6 +120,13 @@ namespace OpenSeas
                 }
             }
             return lines;
+        }
+
+        static string Some(List<string> names)
+        {
+            names.Sort();
+            if (names.Count <= 10) return string.Join(", ", names.ToArray());
+            return string.Join(", ", names.GetRange(0, 10).ToArray()) + " and " + (names.Count - 10) + " more";
         }
 
         // What is missing: fish to bring up, and plates to make.

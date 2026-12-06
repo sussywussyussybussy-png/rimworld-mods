@@ -16,6 +16,12 @@
 // (CompDish.PostIngested). Quality multiplies the dish's nutrition a little and its price a lot, steeply at the top
 // (StatPart_DishQuality, added to the two stats at startup, on top of whatever the game already does for quality).
 //
+// SEASONAL FISH (FishTiers.BestSeason, InSeason; BarProgress.SeasonIndex). Every kind of fish below the legendary has
+// one season of the four in which it is at its best, and the season opposite in which it is poor. Which is settled
+// by the letters of its def name, so it is the same in every game and needs no saving. A dish whose main fish is at
+// its best is a quality step better (within the tier's cap); one whose main fish is poor is a step worse. The map
+// is the cook's. The catch board lists both.
+//
 // SIGNED BY THE COOK (CompDish.cook, Cooking.Signed, BarWorld.namers). The postfix also takes the call's arguments
 // (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
@@ -48,6 +54,25 @@ namespace OpenSeas
         public static bool IsSashimi(ThingDef d) { return d != null && d.defName != null && d.defName.StartsWith("OS_Sashimi_"); }
 
         public static List<ThingDef> AllFish { get { Ensure(); return all; } }
+
+        // The season (0 spring to 3 winter) in which this fish is at its best; -1 for what has no season.
+        public static int BestSeason(ThingDef d)
+        {
+            if (d == null || d.defName == null) return -1;
+            int tier = Of(d);
+            if (tier < 0 || tier >= Legendary) return -1;
+            int h = 7;
+            for (int i = 0; i < d.defName.Length; i++) h = (h * 31 + d.defName[i]) % 100003;
+            return h % 4;
+        }
+
+        // +1 if this fish is at its best in that season, -1 if it is poor, 0 otherwise.
+        public static int InSeason(ThingDef d, int season)
+        {
+            int best = BestSeason(d);
+            if (best < 0 || season < 0) return 0;
+            return best == season ? 1 : (best + 2) % 4 == season ? -1 : 0;
+        }
 
         // -1 if it is not a fish at all.
         public static int Of(ThingDef d)
@@ -272,7 +297,7 @@ namespace OpenSeas
             {
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients); if (Dishes.IsDish(t.def)) { dish = true; Signed(t, cook); } }
+                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Signed(t, cook); } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                 }
                 yield return t;
@@ -381,7 +406,10 @@ namespace OpenSeas
 
         // The cook's own result, moved by the fish: a tier better than fine lifts it, fish going off drags it down, and
         // the tier caps it.
-        public static void Judge(Thing dish, List<Thing> ingredients)
+        public static void Judge(Thing dish, List<Thing> ingredients) { Judge(dish, ingredients, null); }
+
+        // map: where it was cooked, for the season; null if not known.
+        public static void Judge(Thing dish, List<Thing> ingredients, Map map)
         {
             if (dish == null || !IsDish(dish.def) || ingredients == null) return;
             CompQuality cq = dish.TryGetComp<CompQuality>();
@@ -411,6 +439,7 @@ namespace OpenSeas
             if (tier >= FishTiers.Legendary) q += 2; else if (tier == FishTiers.Rare) q += 1;
             if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
+            if (map != null) q += FishTiers.InSeason(main, BarProgress.SeasonIndex(map));       // at its best, or poor
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             // made with stock: one step finer than this fish could otherwise be
             for (int i = 0; i < ingredients.Count; i++)

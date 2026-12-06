@@ -212,6 +212,13 @@ namespace OpenSeas
             return Diners.Any;
         }
 
+        // The season as a number: spring 0, summer 1, fall 2, winter 3; -1 where there is none to speak of.
+        public static int SeasonIndex(Map map)
+        {
+            int style = SeasonStyle(map);
+            return style == Diners.Grilled ? 0 : style == Diners.Raw ? 1 : style == Diners.Fried ? 2 : style == Diners.Stew ? 3 : -1;
+        }
+
         public static string SeasonLine(Map map)
         {
             int style = SeasonStyle(map);
