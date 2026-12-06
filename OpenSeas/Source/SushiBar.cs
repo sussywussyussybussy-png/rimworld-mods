@@ -45,6 +45,12 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// THE APPRENTICE (apprentice, covering; StandIn in BarTick). A bar may have a second colonist. Whenever the host
+// cannot serve (asleep, drafted, downed, away) and the apprentice can, the two change places and the apprentice is
+// the host for as long as that lasts; when the first host is fit again and nobody is sitting, they change back. An
+// apprentice on the map learns a little Social from every plate the host serves. With two people a bar need never
+// be without somebody behind it.
+//
 // GARNISHES (Side). As wasabi and soy go with raw dishes, so grated radish goes with fried ones (OS_Garnish_Radish),
 // a cut citron with grilled fish (OS_Garnish_Citron) and chopped scallion with stew (OS_Garnish_Scallion): each is
 // grown, made up at a counter or stove, kept in the stock ring and used one a plate, for half a star and a little on
@@ -162,6 +168,8 @@ namespace OpenSeas
         public bool pourTea = true;
         public bool runTabs;
         public string barName;
+        public Pawn apprentice;             // the second pair of hands
+        public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
         public List<int> queued = new List<int>();          // when each joined
         public int queueDay = -1;
@@ -193,6 +201,8 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref open, "open", true);
             Scribe_References.Look(ref host, "host");
+            Scribe_References.Look(ref apprentice, "apprentice");
+            Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref reputation, "reputation");
             Scribe_Values.Look(ref served, "served");
             Scribe_Values.Look(ref reviews, "reviews");
@@ -460,6 +470,8 @@ namespace OpenSeas
                 if (d == null || d.Bar != this) seats[i] = null;
             }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
+            if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
+            StandIn();
             Requests(now);
             int season = BarProgress.SeasonStyle(Map);
             if (season != seasonStyle)
@@ -1035,6 +1047,7 @@ namespace OpenSeas
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
+            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + (onTab ? silver + " on the tab" + (settled > 0 ? ", " + settled + " settled" : "") : silver + " silver"), new Color(1f, 0.9f, 0.45f), 3.5f);
             if (request)
             {
@@ -1151,6 +1164,7 @@ namespace OpenSeas
             else if (!Hours) sb.AppendLine("Open from " + OpenHour + "h to " + CloseHour + "h. Host: " + host.LabelShort + ".");
             else if (!HostAvailable) sb.AppendLine("Open, but " + host.LabelShort + " cannot serve just now.");
             else sb.AppendLine("Open. Host: " + host.LabelShort + ".");
+            if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
@@ -1207,6 +1221,14 @@ namespace OpenSeas
                 icon = hostIcon,
                 action = delegate { PickHost(); }
             };
+            if (host != null)
+                yield return new Command_Action
+                {
+                    defaultLabel = apprentice == null ? "Pick an apprentice" : (covering ? "Standing in for: " : "Apprentice: ") + apprentice.LabelShort,
+                    defaultDesc = "A second colonist for this bar. They take it over whenever the host cannot serve - asleep, drafted, hurt, away - and hand it back afterwards, and they learn a little Social from every plate the host serves.",
+                    icon = hostIcon,
+                    action = delegate { PickApprentice(); }
+                };
             if (menuIcon == null) menuIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex;
             yield return new Command_Action
             {
@@ -1376,6 +1398,46 @@ namespace OpenSeas
             Messages.Message((host != null ? host.LabelShort : "The host") + " showed " + plant.LabelShort + " the door, politely and in front of everybody. A rival's money has been wasted.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        static bool Fit(Pawn p, Map map)
+        {
+            if (p == null || p.Dead || !p.Spawned || p.Map != map || p.Downed || p.Drafted || p.InMentalState) return false;
+            if (!p.Awake()) return false;
+            if (p.needs != null && p.needs.food != null && p.needs.food.Starving) return false;
+            return true;
+        }
+
+        // The apprentice takes the bar when the host cannot, and gives it back when the host can and nobody is sitting.
+        void StandIn()
+        {
+            if (apprentice == null) { covering = false; return; }
+            if (host == null) { host = apprentice; apprentice = null; covering = false; return; }
+            bool hostFit = Fit(host, Map), otherFit = Fit(apprentice, Map);
+            if (!covering && !hostFit && otherFit && open && Hours)
+            {
+                Pawn was = host; host = apprentice; apprentice = was; covering = true;
+                Messages.Message(host.LabelShort + " has taken over " + Label + " while " + apprentice.LabelShort + " cannot serve.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            else if (covering && otherFit && !AnySeated)
+            {
+                Pawn was = host; host = apprentice; apprentice = was; covering = false;
+            }
+        }
+
+        void PickApprentice()
+        {
+            var opts = new List<FloatMenuOption>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                Pawn who = p;
+                if (who == host) continue;
+                int social = who.skills == null ? 0 : who.skills.GetSkill(SkillDefOf.Social).Level;
+                opts.Add(new FloatMenuOption(who.LabelShort + " (Social " + social + ")", delegate { apprentice = who; covering = false; }));
+            }
+            if (apprentice != null) opts.Add(new FloatMenuOption("Nobody", delegate { apprentice = null; covering = false; }));
+            if (opts.Count == 0) opts.Add(new FloatMenuOption("There is nobody to pick", null));
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+
         void PickHost()
         {
             var opts = new List<FloatMenuOption>();
@@ -1383,7 +1445,7 @@ namespace OpenSeas
             {
                 Pawn who = p;
                 int social = who.skills == null ? 0 : who.skills.GetSkill(SkillDefOf.Social).Level;
-                opts.Add(new FloatMenuOption(who.LabelShort + " (Social " + social + ")", delegate { host = who; }));
+                opts.Add(new FloatMenuOption(who.LabelShort + " (Social " + social + ")", delegate { host = who; covering = false; if (apprentice == who) apprentice = null; }));
             }
             if (host != null) opts.Add(new FloatMenuOption("Nobody", delegate { host = null; }));
             if (opts.Count == 0) opts.Add(new FloatMenuOption("There is nobody to pick", null));
