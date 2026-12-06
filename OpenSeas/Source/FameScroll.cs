@@ -8,6 +8,9 @@
 // WHO ATE IT. Beside each name the scroll keeps who cooked the dish, who ate it, where, and the stars they gave
 // (BarWorld.famedNote, written by the bar when the name is first served), and the Read button shows it. A scroll
 // with ten names or more, within six cells of a bar, starts every diner there half a star up (BarProgress.ScrollNear).
+//
+// LOST DISHES. Under the names served, the Read button lists in grey the named dishes that were never served: left
+// to rot, or eaten at home (BarWorld.lost, the last twelve). The inspect pane counts them.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +55,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
+            BarWorld lw = BarWorld.Get;
+            if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
             return sb.ToString().TrimEndNewlines();
         }
 
@@ -77,6 +82,13 @@ namespace OpenSeas
                     {
                         string note = w == null ? null : w.NoteOf(i);
                         text.AppendLine((names.Count - i) + ".  \"" + names[i] + "\"" + (note == null ? "" : "  -  " + note));
+                    }
+                    if (w != null && w.lost != null && w.lost.Count > 0)
+                    {
+                        text.AppendLine();
+                        text.AppendLine("<color=#8a8a8a>Never served (" + w.lostCount + " in all; every third costs the bars standing):</color>");
+                        for (int i = w.lost.Count - 1; i >= 0; i--)
+                            text.AppendLine("<color=#8a8a8a>\"" + w.lost[i] + "\"" + (w.lostNote != null && i < w.lostNote.Count && !w.lostNote[i].NullOrEmpty() ? "  -  " + w.lostNote[i] : "") + "</color>");
                     }
                     Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
                 }

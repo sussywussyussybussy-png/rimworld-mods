@@ -265,6 +265,29 @@ namespace OpenSeas
             base.PostIngested(ingester);
             try { Dishes.Ate(ingester, parent, Quality, Props.signature); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] eating a dish: " + e, 81223360); }
+            // LOST DISHES: a named dish eaten at home was never served (a bar does not have its plates eaten: it
+            // takes them off the stock itself, so this is only ever somebody's dinner).
+            try
+            {
+                BarWorld w = name.NullOrEmpty() ? null : BarWorld.Get;
+                if (w != null && ingester != null) w.Lost(name, "eaten by " + ingester.LabelShort);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost dish eaten: " + e, 81223469); }
+        }
+
+        // LOST DISHES: and one that rotted away on a shelf was never served either.
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            try
+            {
+                if (name.NullOrEmpty() || mode != DestroyMode.Vanish) return;
+                CompRottable rot = parent.TryGetComp<CompRottable>();
+                if (rot == null || rot.PropsRot == null || rot.RotProgress < rot.PropsRot.TicksToRotStart) return;
+                BarWorld w = BarWorld.Get;
+                if (w != null) w.Lost(name, "left to rot");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost dish rotted: " + e, 81223470); }
         }
 
         public override string CompInspectStringExtra()

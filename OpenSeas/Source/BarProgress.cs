@@ -110,6 +110,45 @@ namespace OpenSeas
             return famedNote == null || at < 0 || at >= famedNote.Count || famedNote[at].NullOrEmpty() ? null : famedNote[at];
         }
 
+        // LOST DISHES (lost, lostNote, lostCount; Lost). A dish fine enough to be given a name, that then rots on a
+        // shelf or is eaten at home by one of the colony's own (CompDish tells), was never served. Its name is written
+        // on the scroll all the same, in grey, with how it went. Every third one costs each of the colony's bars two
+        // points of standing: people hear what the kitchen does with its best work. A name that had already been
+        // served (another plate of the same stack) is not lost, and a name is only lost once.
+        public List<string> lost = new List<string>();
+        public List<string> lostNote = new List<string>();
+        public int lostCount;
+
+        public void Lost(string name, string how)
+        {
+            if (name.NullOrEmpty()) return;
+            if (lost == null) lost = new List<string>();
+            if (lostNote == null) lostNote = new List<string>();
+            while (lostNote.Count < lost.Count) lostNote.Add("");
+            if (lost.Contains(name) || (famed != null && famed.Contains(name))) return;
+            lost.Add(name);
+            lostNote.Add(how ?? "");
+            while (lost.Count > 12) { lost.RemoveAt(0); lostNote.RemoveAt(0); }
+            lostCount++;
+            bool cost = lostCount % 3 == 0;
+            int bars = 0;
+            if (cost)
+            {
+                List<Map> maps = Find.Maps;
+                for (int i = 0; i < maps.Count; i++)
+                {
+                    if (!maps[i].IsPlayerHome) continue;
+                    foreach (Building_SushiBar bar in maps[i].listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    {
+                        if (bar == null || !bar.Spawned) continue;
+                        bar.reputation = Mathf.Max(0f, bar.reputation - 2f);
+                        bars++;
+                    }
+                }
+            }
+            Messages.Message("\"" + name + "\" was never served: " + how + ". It is on the scroll in grey." + (cost && bars > 0 ? " That is " + lostCount + " named dishes lost, and word has got round: the colony's bars lose 2 reputation." : ""), cost && bars > 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
         // True the first time a name is served (of the last thirty).
         public bool Fame(string name)
         {
@@ -231,6 +270,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref famedNote, "famedNote", LookMode.Value);
+            Scribe_Collections.Look(ref lost, "lostDishes", LookMode.Value);
+            Scribe_Collections.Look(ref lostNote, "lostDishNotes", LookMode.Value);
+            Scribe_Values.Look(ref lostCount, "lostDishCount");
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
             Scribe_References.Look(ref graduate, "graduate");
@@ -262,6 +304,9 @@ namespace OpenSeas
                 if (regularTab == null) regularTab = new List<int>();
                 if (famed == null) famed = new List<string>();
                 if (famedNote == null) famedNote = new List<string>();
+                if (lost == null) lost = new List<string>();
+                if (lostNote == null) lostNote = new List<string>();
+                while (lostNote.Count < lost.Count) lostNote.Add("");
                 while (famedNote.Count < famed.Count) famedNote.Add("");
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
