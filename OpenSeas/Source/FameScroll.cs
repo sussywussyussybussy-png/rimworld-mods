@@ -4,6 +4,10 @@
 // beauty to the scroll, up to thirty (StatPart_FameScroll, added to the beauty stat at startup by Dishes.Init), so
 // a famous dish leaves something behind after it has been eaten. The game keeps beauty in a grid of its own, so a
 // new name may only show in a room's beauty after the scroll is moved or the map is loaded again.
+//
+// WHO ATE IT. Beside each name the scroll keeps who cooked the dish, who ate it, where, and the stars they gave
+// (BarWorld.famedNote, written by the bar when the name is first served), and the Read button shows it. A scroll
+// with ten names or more, within six cells of a bar, starts every diner there half a star up (BarProgress.ScrollNear).
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +47,8 @@ namespace OpenSeas
                         last.Append("\"" + names[i] + "\"");
                     }
                     sb.AppendLine("Latest: " + last);
+                    if (names.Count >= BarProgress.ScrollNames) sb.AppendLine("Diners at a bar within " + BarProgress.DecorRadius.ToString("0") + " cells start half a star up.");
+                    else sb.AppendLine("At " + BarProgress.ScrollNames + " names, diners at a bar within " + BarProgress.DecorRadius.ToString("0") + " cells start half a star up.");
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
@@ -66,7 +72,12 @@ namespace OpenSeas
                     text.AppendLine("Dishes that have been served at the colony's bars and are still spoken of:");
                     text.AppendLine();
                     if (names.Count == 0) text.AppendLine("None yet.");
-                    for (int i = names.Count - 1; i >= 0; i--) text.AppendLine((names.Count - i) + ".  \"" + names[i] + "\"");
+                    BarWorld w = BarWorld.Get;
+                    for (int i = names.Count - 1; i >= 0; i--)
+                    {
+                        string note = w == null ? null : w.NoteOf(i);
+                        text.AppendLine((names.Count - i) + ".  \"" + names[i] + "\"" + (note == null ? "" : "  -  " + note));
+                    }
                     Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
                 }
             };

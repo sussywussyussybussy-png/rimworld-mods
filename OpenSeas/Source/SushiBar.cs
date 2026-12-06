@@ -3149,6 +3149,8 @@ namespace OpenSeas
             if (dear < 0f) why += ", and dear at the price";
             else if (dear > 0f) why += happy ? ", and a bargain at happy hour" : ", and a bargain";
             stars += dear;
+            try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
@@ -3281,6 +3283,14 @@ namespace OpenSeas
                 if (!dishName.NullOrEmpty() && !by.NullOrEmpty() && stars >= 5f && !rival) Praise(by);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's name in the review: " + e, 81223464); }
+            try
+            {
+                BarWorld scrollWorld = BarWorld.Get;
+                string scrollCook = dining == null ? null : dining.cookName;
+                if (scrollWorld != null && !dishName.NullOrEmpty())
+                    scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             string voiced = Diners.Voice(diner, stars, false, dear < 0f);
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
             try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced); }
@@ -3532,6 +3542,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");

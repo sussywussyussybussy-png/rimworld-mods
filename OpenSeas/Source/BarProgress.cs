@@ -56,6 +56,7 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public List<string> famedNote = new List<string>();    // beside each: who cooked it, who ate it and the stars ("" on old ones)
         public List<string> guestBook = new List<string>();    // the guest book's entries, newest last (GuestBook.cs)
         public string bookLine;         // the best thing said today, and its stars and day, until the day is over
         public float bookStars;
@@ -93,14 +94,34 @@ namespace OpenSeas
             return namerCount[at];
         }
 
+        // WHO ATE IT (famedNote, FameNote, NoteOf; BarProgress.ScrollNear). Beside each name the scroll keeps who cooked
+        // the dish, who ate it and the stars they gave, written when it is first served. And a diner seated within six
+        // cells of a scroll with ten names or more starts half a star up: they can see what company they are in.
+        public void FameNote(string name, string note)
+        {
+            if (name.NullOrEmpty() || famed == null || famedNote == null) return;
+            int at = famed.LastIndexOf(name);
+            if (at < 0 || at >= famedNote.Count || !famedNote[at].NullOrEmpty()) return;
+            famedNote[at] = note ?? "";
+        }
+
+        public string NoteOf(int at)
+        {
+            return famedNote == null || at < 0 || at >= famedNote.Count || famedNote[at].NullOrEmpty() ? null : famedNote[at];
+        }
+
         // True the first time a name is served (of the last thirty).
         public bool Fame(string name)
         {
             if (name.NullOrEmpty()) return false;
             if (famed == null) famed = new List<string>();
+            if (famedNote == null) famedNote = new List<string>();
+            while (famedNote.Count < famed.Count) famedNote.Add("");
+            while (famedNote.Count > famed.Count) famedNote.RemoveAt(famedNote.Count - 1);
             if (famed.Contains(name)) return false;
             famed.Add(name);
-            while (famed.Count > 30) famed.RemoveAt(0);
+            famedNote.Add("");
+            while (famed.Count > 30) { famed.RemoveAt(0); famedNote.RemoveAt(0); }
             return true;
         }
 
@@ -209,6 +230,7 @@ namespace OpenSeas
             Scribe_References.Look(ref rival, "rival");
             Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
+            Scribe_Collections.Look(ref famedNote, "famedNote", LookMode.Value);
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
             Scribe_References.Look(ref graduate, "graduate");
@@ -239,6 +261,8 @@ namespace OpenSeas
                 if (regularUsual == null) regularUsual = new List<string>();
                 if (regularTab == null) regularTab = new List<int>();
                 if (famed == null) famed = new List<string>();
+                if (famedNote == null) famedNote = new List<string>();
+                while (famedNote.Count < famed.Count) famedNote.Add("");
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
                 if (cardOf == null) cardOf = new List<Pawn>();
@@ -439,6 +463,12 @@ namespace OpenSeas
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
+        public const int ScrollNames = 10;
+        public static bool ScrollNear(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && w.famed != null && w.famed.Count >= ScrollNames && Near(bar, "OS_FameScroll");
+        }
 
         // The waiting bench nearest this bar, within the same six cells (null if there is none).
         public static Thing BenchNear(Building_SushiBar bar)
