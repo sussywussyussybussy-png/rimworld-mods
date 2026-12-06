@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FESTIVAL DISH (FestivalStyle, FestivalDish; in Finished and the festival's letter). Each festival has its
+// dish: anything grilled at midsummer, a stew at midwinter. On the night, a plate of it sells a quarter dearer (the
+// festival price, said in the review) and counts as two plates toward the four the fireworks want, with its stars
+// counted twice in the evening's average. The letter in the morning names the dish, and so does the bar's pane.
+//
 // PROPER FIREWORKS (BarMap.Burst, DrawBursts; OS_Bar_Firework). The fireworks after a good festival night were the
 // game's own sparks. Now each one is a painted burst, in red, gold or blue by turns, drawn by the map component
 // over the bar: it opens out fast to six cells across and fades in a second and a half, with a thump and a crackle
@@ -2263,6 +2268,8 @@ namespace OpenSeas
         public static bool FestivalDate(int dayOfYear) { return dayOfYear == 22 || dayOfYear == 52; }
         int FestivalHour { get { return Mathf.Max(openHour, Mathf.Min(16, closeHour - 4)); } }
         public bool FestivalNow { get { return festivalStage == 2; } }
+        public int FestivalStyle { get { return festivalDay >= 0 && festivalDay < 30 ? Diners.Grilled : Diners.Stew; } }
+        public bool FestivalDish(ThingDef def) { return FestivalNow && def != null && Diners.StyleOf(def) == FestivalStyle; }
 
         void Festival(int now)
         {
@@ -2288,7 +2295,7 @@ namespace OpenSeas
                 festivalDay = day;
                 if (!holdFestival || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 festivalStage = 1; festivalPlates = 0; festivalStars = 0f;
-                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + (day < 30 ? "midsummer" : "midwinter") + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + (day < 30 ? "midsummer" : "midwinter") + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 return;
             }
             bool over = day != festivalDay || h >= closeHour;
@@ -3372,7 +3379,7 @@ namespace OpenSeas
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
             if (feast) { banquetStars += stars; banquetPlates++; }
-            if (FestivalNow) { festivalStars += stars; festivalPlates++; }
+            if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
             try
             {
                 Building_SushiBar wed = feast ? null : WeddingAt();
@@ -3387,6 +3394,7 @@ namespace OpenSeas
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (AnniversaryOn) { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
+            if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             if (LimitOn && def == limitDef && !feast)
@@ -3795,7 +3803,7 @@ namespace OpenSeas
                 sb.AppendLine("Inspector in " + (Mathf.Max(0, nextInspection - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days. Now: " + dirt + " filth (3 forgiven), " + off + " spoiling." + (cleanNow ? " Clean bill held." : ""));
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
-            else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT: " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
+            else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
