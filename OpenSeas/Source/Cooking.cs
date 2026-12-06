@@ -277,6 +277,7 @@ namespace OpenSeas
         // Cutting fine fish for a dish leaves trimmings: the better the best fish in it, the more of them (one for fine,
         // two for rare, three for legendary; common fish leave none worth keeping). They come off the board with the dish.
         public const string ScrapsName = "OS_FishScraps";
+        public const string StockName = "OS_FishStock";        // a pot of it in a stew makes the stew a step finer
 
         static Thing Scraps(List<Thing> ingredients)
         {
@@ -381,6 +382,9 @@ namespace OpenSeas
             if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
+            // made with stock: one step finer than this fish could otherwise be
+            for (int i = 0; i < ingredients.Count; i++)
+                if (ingredients[i] != null && ingredients[i].def.defName == Cooking.StockName) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);
             if (dishComp != null && q >= (int)QualityCategory.Masterwork && dishComp.name.NullOrEmpty()) dishComp.name = Name();
         }

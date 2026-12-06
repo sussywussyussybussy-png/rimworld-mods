@@ -2344,4 +2344,140 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- FISH STOCK. Trimmings simmered down at a stove into pots of stock. A stew made by the "with stock" recipe takes
+       a pot, and Dishes.Judge makes it one step finer (Cooking.StockName). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FishStock</defName>
+    <label>fish stock</label>
+    <description>A pot of clear golden stock, simmered for hours from the trimmings of fine fish and skimmed until nothing clouds it. Nobody eats it as it is. A fish stew made with a pot of it is a step finer than one made with water. It keeps for a few days, longer in the cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FishStock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>7</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>5</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_SimmerStock</defName>
+    <label>simmer fish stock</label>
+    <description>Simmer fish trimmings for hours and strain what is left. Ten trimmings make two pots of stock.</description>
+    <jobString>Simmering fish stock.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>1200</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishScraps</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_FishScraps</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_FishStock>2</OS_FishStock>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_FishStewStock</defName>
+    <label>make fish stew with stock</label>
+    <description>Simmer fish with vegetables in a pot of fish stock instead of water. The stew comes out a step finer than the same fish would make without it.</description>
+    <jobString>Making fish stew.</jobString>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishStock</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+        <li>OS_FishStock</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_FishStew>1</OS_Dish_FishStew>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

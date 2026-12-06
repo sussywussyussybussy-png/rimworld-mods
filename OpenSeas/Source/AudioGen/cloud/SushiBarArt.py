@@ -633,3 +633,24 @@ def soy_sauce():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'SoySauce.png')
 
 soy_sauce()
+
+
+def fish_stock():
+    # a dark iron pot seen a little from above, full of clear golden stock, a ladle in it
+    S = 512; rnd = random.Random(35); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([80, 360, 440, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([96, 220, 416, 440], radius=70, fill=(52, 50, 58, 255))
+    d.rounded_rectangle([40, 250, 110, 290], radius=18, fill=(40, 38, 46, 255))
+    d.rounded_rectangle([402, 250, 472, 290], radius=18, fill=(40, 38, 46, 255))
+    d.ellipse([84, 150, 428, 310], fill=(70, 68, 78, 255))
+    d.ellipse([104, 166, 408, 296], fill=(232, 186, 84, 255))
+    d.ellipse([130, 180, 380, 270], fill=(244, 208, 112, 255))
+    for k in range(9):
+        x, y = rnd.uniform(150, 350), rnd.uniform(190, 270); r = rnd.uniform(8, 18)
+        d.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], outline=(255, 236, 170, 255), width=4)
+    d.line([(300, 230), (410, 70)], fill=(150, 104, 62, 255), width=22)
+    d.ellipse([262, 206, 330, 250], fill=(120, 124, 134, 255))
+    d.rounded_rectangle([120, 300, 140, 410], radius=10, fill=(92, 90, 102, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'FishStock.png')
+
+fish_stock()
