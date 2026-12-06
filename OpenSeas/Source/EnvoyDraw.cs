@@ -3,6 +3,10 @@
 // crown when it attends to someone, bows, or is roused; its two oars trail from behind the head and row. The lights
 // down its flanks breathe. Before it lashes, the part of it that will is marked; before the toll, a ring grows out
 // from its head to as far as the toll will reach.
+// The fight's other warnings are drawn here too, each with a material of its own (a material has one colour a
+// frame): the lines its crest rays will take and the flash when they are thrown; the ring it coils round what it
+// means to crush; the runs the herring will make and the herring themselves; the wide ring of the long toll and
+// the stopped water inside it afterwards; and the ring that goes out from its head when it roars.
 using System;
 using UnityEngine;
 using Verse;
@@ -17,6 +21,7 @@ namespace OpenSeas
         static EnvoySkin skin;
         static Exception artError;
         static Material bodyMat, glowMat, rayMat, oarMat, ringMat, markMat;
+        static Material aimMat, beamMat, coilMat, stopMat, roarMat, laneMat, dartMat;
         static Mesh bodyMesh;
         static readonly Vector3[] bv = new Vector3[N * 2];
         static readonly Vector2[] buv = new Vector2[N * 2];
@@ -94,7 +99,9 @@ namespace OpenSeas
             bodyMat.color = under ? new Color(1f, 1f, 1f, 1f) : new Color(0.86f, 0.94f, 1f, 0.9f);
             if (dying) bodyMat.color = Color.Lerp(new Color(0.55f, 0.58f, 0.62f, bodyMat.color.a), bodyMat.color, life);
             Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, bodyMat, 0);
-            glowMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.5f + 0.3f * Mathf.Sin(time * 1.7f) + 0.4f * d.flare));
+            // its lights breathe; roused, they quicken with each phase of the fight
+            float pulse = d.angry ? 1.7f + 2.2f * (d.phase - 1) : 1.7f;
+            glowMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.5f + 0.3f * Mathf.Sin(time * pulse) + 0.4f * d.flare + (d.angry ? 0.12f * (d.phase - 1) : 0f)));
             Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, glowMat, 0);
 
             // the crest: rays lying back along the body, spreading into a crown as it flares
@@ -118,17 +125,117 @@ namespace OpenSeas
             // what it is about to do
             if (d.mode == EnvoySea.Mode.TollWind)
             {
-                float k = Mathf.Clamp01(d.modeTick / 100f), rad = 17f * k;
+                float k = Mathf.Clamp01(d.modeTick / 100f), rad = d.TollRadius * k;
                 ringMat.color = new Color(0.75f, 0.92f, 1f, 0.35f + 0.4f * k);
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(d.head.x, AltitudeLayer.MetaOverlays.AltitudeFor(), d.head.z), Quaternion.identity, new Vector3(rad * 2f, 1f, rad * 2f)), ringMat, 0);
             }
+            if (d.angry) Warnings(d, time);
             if (d.mode == EnvoySea.Mode.LashWind)
             {
                 Vector3 p, t;
                 d.Spine(d.lashAt, out p, out t);
                 markMat.color = new Color(1f, 0.5f, 0.35f, (0.25f + 0.2f * Mathf.Sin(time * 12f)) * Mathf.Clamp01(d.modeTick / 15f));
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(p.x, AltitudeLayer.MetaOverlays.AltitudeFor(), p.z), Quaternion.LookRotation(t), new Vector3(7.4f, 1f, 11f)), markMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(p.x, AltitudeLayer.MetaOverlays.AltitudeFor(), p.z), Quaternion.LookRotation(t), new Vector3(7.4f, 1f, 11f + 4f * (d.phase - 1))), markMat, 0);
             }
+        }
+
+        // A flat strip on the water from a point, along a bearing.
+        static void Strip(Vector3 from, float ang, float length, float width, float y, Material mat)
+        {
+            Vector3 dir = new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang));
+            Vector3 mid = from + dir * (length * 0.5f);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(mid.x, y, mid.z), Quaternion.LookRotation(dir), new Vector3(width, 1f, length)), mat, 0);
+        }
+
+        static void Ring(Vector3 at, float radius, float y, float turn, Material mat)
+        {
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z), Quaternion.AngleAxis(turn, Vector3.up), new Vector3(radius * 2f, 1f, radius * 2f)), mat, 0);
+        }
+
+        // What the fight marks on the water.
+        static void Warnings(EnvoySea d, float time)
+        {
+            float y = AltitudeLayer.MetaOverlays.AltitudeFor();
+            int tick = Find.TickManager.TicksGame;
+
+            // the crest rays: thin lines that thicken and redden until they are thrown
+            if (d.mode == EnvoySea.Mode.RayWind)
+            {
+                float k = Mathf.Clamp01(d.modeTick / (float)d.RayWindTicks);
+                aimMat.color = new Color(1f, 0.32f + 0.3f * (1f - k), 0.25f, 0.18f + 0.45f * k + 0.12f * Mathf.Sin(time * 16f) * k);
+                for (int i = 0; i < d.rayCount; i++)
+                    Strip(d.rayFrom, d.RayBearing(d.rayAng, d.rayCount, i), EnvoySea.RayLength, EnvoySea.RayHalfWidth * 2f * (0.35f + 0.65f * k), y, aimMat);
+            }
+            int since = tick - d.flashTick;
+            if (since >= 0 && since < 16)
+            {
+                float k = 1f - since / 16f;
+                beamMat.color = new Color(1f, 0.55f, 0.45f, k);
+                for (int i = 0; i < d.flashCount; i++)
+                    Strip(d.flashFrom, d.RayBearing(d.flashAng, d.flashCount, i), EnvoySea.RayLength, EnvoySea.RayHalfWidth * (2.2f + 1.5f * (1f - k)), y + 0.002f, beamMat);
+            }
+
+            // the coil: the ring it is closing, brighter as it tightens
+            if (d.mode == EnvoySea.Mode.CoilWind)
+            {
+                float k = Mathf.Clamp01(d.coilTicks / 240f);
+                coilMat.color = new Color(1f, 0.45f, 0.3f, 0.25f + 0.5f * k + 0.15f * Mathf.Sin(time * (6f + 14f * k)));
+                Ring(d.coilAt, EnvoySea.CrushRadius * (1.12f - 0.12f * k), y, -time * 40f, coilMat);
+            }
+
+            // the long toll: the ring grows to where time will stop, and then the stopped water is marked until it starts
+            if (d.mode == EnvoySea.Mode.LongTollWind)
+            {
+                float k = Mathf.Clamp01(d.modeTick / 175f);
+                stopMat.color = new Color(0.7f, 0.9f, 1f, 0.3f + 0.45f * k);
+                Ring(d.head, EnvoySea.StopRadius * k, y, time * 25f, stopMat);
+            }
+            else if (d.stopUntil > tick)
+            {
+                float left = Mathf.Clamp01((d.stopUntil - tick) / 90f);
+                stopMat.color = new Color(0.7f, 0.9f, 1f, (0.5f + 0.12f * Mathf.Sin(time * 3f)) * left);
+                // the clock face does not turn: time has stopped
+                Ring(d.stopAt, EnvoySea.StopRadius, y, 0f, stopMat);
+            }
+
+            // the roar
+            if (d.mode == EnvoySea.Mode.Roar)
+            {
+                float k = Mathf.Clamp01(d.modeTick / 85f);
+                roarMat.color = new Color(1f, 0.85f, 0.8f, 0.8f * (1f - k));
+                Ring(d.head, 4f + 34f * Mathf.Sqrt(k), y, 0f, roarMat);
+            }
+
+            // the herring: first the run each school will make, then the school itself, a shoal of silver darts
+            bool lane = false, darts = false;
+            for (int i = 0; i < d.schoolAge.Count && i < d.schoolPos.Count && i < d.schoolDir.Count; i++)
+            {
+                Vector3 dir = d.schoolDir[i];
+                float ang = Mathf.Atan2(dir.z, dir.x);
+                int age = d.schoolAge[i];
+                if (age < 0)
+                {
+                    if (age < -EnvoySea.SchoolWarn) continue;
+                    lane = true;
+                    Strip(d.schoolPos[i], ang, EnvoySea.SchoolRun, 4.8f, y, laneMat);
+                    continue;
+                }
+                darts = true;
+                Vector3 at = d.schoolPos[i];
+                Quaternion face = Quaternion.LookRotation(dir);
+                Vector3 side = new Vector3(-dir.z, 0f, dir.x);
+                for (int k = 0; k < 22; k++)
+                {
+                    // each fish keeps its own place in the shoal, and weaves a little
+                    float a = k * 2.399f + i * 1.7f;
+                    float along = Mathf.Sin(a * 1.3f) * 2.6f + Mathf.Sin(time * 5f + a) * 0.25f;
+                    float across = Mathf.Cos(a) * 2.0f * (0.4f + 0.6f * Mathf.Abs(Mathf.Sin(a * 0.77f))) + Mathf.Sin(time * 7f + a * 2f) * 0.18f;
+                    Vector3 q = at + dir * along + side * across;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(q.x, y + 0.001f, q.z), face, new Vector3(0.34f, 1f, 1.05f)), dartMat, 0);
+                }
+            }
+            if (lane) laneMat.color = new Color(0.8f, 0.92f, 1f, 0.2f + 0.1f * Mathf.Sin(time * 9f));
+            if (darts) dartMat.color = new Color(0.9f, 0.96f, 1f, 0.9f);
         }
 
         // One ray as a strip: rooted at s0 on the body (off to one side by x0), lying back along it for len, drawn out
@@ -197,6 +304,47 @@ namespace OpenSeas
             skin = null;
             ringMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3400);
             markMat = Deep.MakeMat(MarkTex(), ShaderDatabase.Transparent, 3400);
+            aimMat = Deep.MakeMat(BeamTex(), ShaderDatabase.Transparent, 3401);
+            beamMat = Deep.MakeMat(BeamTex(), ShaderDatabase.MoteGlow, 3402);
+            coilMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3403);
+            stopMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3404);
+            roarMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3405);
+            laneMat = Deep.MakeMat(MarkTex(), ShaderDatabase.Transparent, 3406);
+            dartMat = Deep.MakeMat(DartTex(), ShaderDatabase.Transparent, 3407);
+        }
+
+        // A ray: bright down the middle, soft at the sides, thinning to nothing at the far end.
+        static Texture2D BeamTex()
+        {
+            const int W0 = 32, H0 = 128;
+            var px = new Color32[W0 * H0];
+            for (int yy = 0; yy < H0; yy++)
+                for (int xx = 0; xx < W0; xx++)
+                {
+                    float u = Mathf.Abs((xx + 0.5f) / W0 * 2f - 1f), v = (yy + 0.5f) / H0;
+                    float a = Mathf.Clamp01((1f - u) * 1.6f) * Mathf.Clamp01((1f - v) * 5f) * Mathf.Clamp01(v * 30f);
+                    a = a * (0.55f + 0.45f * Mathf.Clamp01(1f - u * 3f));
+                    px[yy * W0 + xx] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a) * 255f));
+                }
+            return Deep.MakeTex(px, W0, H0);
+        }
+
+        // One herring from above: a sliver, pointed at both ends, with a darker back.
+        static Texture2D DartTex()
+        {
+            const int W0 = 16, H0 = 48;
+            var px = new Color32[W0 * H0];
+            for (int yy = 0; yy < H0; yy++)
+                for (int xx = 0; xx < W0; xx++)
+                {
+                    float u = Mathf.Abs((xx + 0.5f) / W0 * 2f - 1f), v = (yy + 0.5f) / H0;
+                    float wide = Mathf.Sin(Mathf.Clamp01(v) * Mathf.PI) * (0.55f + 0.45f * v);
+                    float a = Mathf.Clamp01((wide - u) * 5f);
+                    float shade = 0.62f + 0.38f * u / Mathf.Max(0.05f, wide);
+                    byte g = (byte)(Mathf.Clamp01(shade) * 255f);
+                    px[yy * W0 + xx] = new Color32((byte)(g * 0.86f), (byte)(g * 0.93f), g, (byte)(a * 255f));
+                }
+            return Deep.MakeTex(px, W0, H0);
         }
 
         static Texture2D Tex(FeederTex f)

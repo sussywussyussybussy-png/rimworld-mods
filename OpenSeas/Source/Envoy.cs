@@ -10,9 +10,14 @@
 // The third time it carries word, there is an answer: it leaves the nautilus horn that calls God (it used to come
 // from the Feeder). Each time it goes unharmed it sheds the end of its tail, as oarfish do: herring-silver.
 // It can be killed, and then it leaves the horn at once, its crest, a great deal of silver and three of its seals
-// (each is one more "ask for time"), but nobody carries word any more. Attacked, it defends itself (a lash of its
-// body; a toll that takes an hour from everyone near its head, stunning them) and makes for the open sea; it
-// remembers, and will carry nothing the next time it comes.
+// (each is one more "ask for time"), but nobody carries word any more.
+// Attacked, it is a real fight, and an optional one. It does not leave on a timer: it fights until it is dead or
+// until nobody has hurt it for a long while (DisengageTicks), and then it goes and remembers. The fight has three
+// phases, by its health (above two thirds, above one third, below), and each begins with a roar:
+//   1: the lash of its body; the toll that takes an hour from everyone near its head; a barrage of crest rays.
+//   2: it coils round someone, the ring closes and crushes; it calls schools of herring that cut across the water.
+//   3: the long toll, which stops time round its head for a while; two volleys of rays; a second lash.
+// Everything it does is marked on the water first (EnvoyDraw). Its score is EnvoyMusic.
 // Its health is its own; the pawns along it are only somewhere to hit and to select. C# 5.
 using System;
 using System.Collections.Generic;
@@ -63,7 +68,14 @@ namespace OpenSeas
             EnvoySea s = EnvoySea.For(MapHeld);
             EnvoyWorld w = EnvoyWorld.Get;
             if (s == null || w == null || !s.active) return "";
-            if (s.angry) return "The King of Herrings, attacked. Health: " + Mathf.Max(0, Mathf.CeilToInt(w.hp / Envoy.MaxHp * 100f)) + "%\nIt is making for the open sea.";
+            if (s.angry)
+            {
+                string fight = "The King of Herrings, roused. Health: " + Mathf.Max(0, Mathf.CeilToInt(w.hp / Envoy.MaxHp * 100f)) + "%";
+                if (s.mode == EnvoySea.Mode.Flee) return fight + "\nNobody has hurt it for a long while. It is making for the open sea.";
+                fight += "\n" + (s.phase <= 1 ? "It lashes, tolls, and throws the rays of its crest." : s.phase == 2 ? "Its crest is spread wide. It coils to crush, and it calls the herring." : "Its lights are racing. It can stop time round its head.");
+                fight += "\nIt will fight until it is dead, or until nobody has hurt it for a long while.";
+                return fight;
+            }
             string line = "The King of Herrings, the sea god's messenger. It harms nobody.";
             if (w.grudge) line += "\nIt keeps its distance. It was attacked the last time it came, and it will carry nothing for you this time.";
             else if (s.carried) line += "\nIt has taken your word. It carries one message each time it comes.";
@@ -98,7 +110,8 @@ namespace OpenSeas
 
     public static class Envoy
     {
-        public const float MaxHp = 2400f;
+        public const float MaxHp = 9000f;
+        public const int DisengageTicks = 10000;     // four hours of the day with nobody hurting it, and it goes
         public const int TruceTicks = 5 * 60000;
         public const string SpeakJob = "OS_EnvoySpeak";
         static Texture2D[] icons;
@@ -111,6 +124,8 @@ namespace OpenSeas
                 System.Reflection.MethodInfo fire = AccessTools.Method(typeof(Storyteller), "TryFire");
                 if (fire != null) h.Patch(fire, new HarmonyMethod(typeof(Envoy), "Truce_Pre"));
                 else notes.Add("King of Herrings: the storyteller's TryFire was not found, so asking for time does nothing");
+                try { EnvoyMusic.Patch(h); }
+                catch (Exception e) { Log.Warning("[Open Seas] the King of Herrings' score could not be set up: " + e.Message); }
                 notes.Add("King of Herrings: abroad");
             }
             catch (Exception e) { Log.Error("[Open Seas] the King of Herrings' setup: " + e); notes.Add("King of Herrings: FAILED"); }
@@ -216,7 +231,7 @@ namespace OpenSeas
 
     public class EnvoySea : MapComponent
     {
-        public enum Mode { None, Glide, Attend, Bow, Leave, Fight, LashWind, TollWind, Flee, Dying }
+        public enum Mode { None, Glide, Attend, Bow, Leave, Fight, LashWind, TollWind, Flee, Dying, Roar, RayWind, CoilWind, CallWind, LongTollWind }
 
         public const float BodyLength = EnvoyArt.BodyLength;
         public bool active;
@@ -237,6 +252,27 @@ namespace OpenSeas
         public IntVec3 shedAt = IntVec3.Invalid;     // where it turned to go: what it leaves is left there
         public List<Pawn> parts = new List<Pawn>();
         bool partsChecked;
+
+        // ---- the fight
+        public const float RayLength = 30f, RayHalfWidth = 1.3f, RayStep = 0.16f, CoilRadius = 9f, CrushRadius = 8f, StopRadius = 24f, SchoolRun = 52f, SchoolSpeed = 0.2f;
+        public const int SchoolWarn = 70, StopTicks = 420;
+        public int phase = 1;               // 1..3, by its health
+        public int lastHurt;                // when it was last hurt: a long while with nothing, and it goes
+        public bool roarDue;
+        public int volleys;                 // ray volleys (or lashes) still to come in this attack
+        public Vector3 rayFrom;             // where the rays start, and the bearing of the middle one
+        public float rayAng;
+        public int rayCount;
+        public Vector3 coilAt, stopAt;
+        public int coilTicks, stopUntil, nextLongToll;
+        public List<Vector3> schoolPos = new List<Vector3>(), schoolDir = new List<Vector3>();
+        public List<int> schoolAge = new List<int>();          // below zero: still only marked on the water
+        // only for the drawing: the volley just thrown
+        public Vector3 flashFrom; public float flashAng; public int flashCount, flashTick = -9999;
+
+        public float PhaseMult { get { return phase <= 1 ? 1f : phase == 2 ? 1.25f : 1.55f; } }
+        public float TollRadius { get { return 17f + 3f * (phase - 1); } }
+        public int RayWindTicks { get { return phase >= 3 ? 58 : 72; } }
 
         static readonly Dictionary<int, EnvoySea> byMap = new Dictionary<int, EnvoySea>();
         static readonly float[] PartAt = { 1f, 7f, 13f, 19f, 25f, 31f, 37f, 43f };
@@ -279,9 +315,31 @@ namespace OpenSeas
             Scribe_Values.Look(ref shedAt, "shedAt", IntVec3.Invalid);
             Scribe_References.Look(ref target, "target");
             Scribe_Collections.Look(ref trail, "trail", LookMode.Value);
+            Scribe_Values.Look(ref phase, "phase", 1);
+            Scribe_Values.Look(ref lastHurt, "lastHurt");
+            Scribe_Values.Look(ref roarDue, "roarDue");
+            Scribe_Values.Look(ref volleys, "volleys");
+            Scribe_Values.Look(ref rayFrom, "rayFrom");
+            Scribe_Values.Look(ref rayAng, "rayAng");
+            Scribe_Values.Look(ref rayCount, "rayCount");
+            Scribe_Values.Look(ref coilAt, "coilAt");
+            Scribe_Values.Look(ref coilTicks, "coilTicks");
+            Scribe_Values.Look(ref stopAt, "stopAt");
+            Scribe_Values.Look(ref stopUntil, "stopUntil");
+            Scribe_Values.Look(ref nextLongToll, "nextLongToll");
+            Scribe_Collections.Look(ref schoolPos, "schoolPos", LookMode.Value);
+            Scribe_Collections.Look(ref schoolDir, "schoolDir", LookMode.Value);
+            Scribe_Collections.Look(ref schoolAge, "schoolAge", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (trail == null) trail = new List<Vector3>();
+                if (schoolPos == null || schoolDir == null || schoolAge == null || schoolPos.Count != schoolDir.Count || schoolPos.Count != schoolAge.Count)
+                {
+                    schoolPos = new List<Vector3>(); schoolDir = new List<Vector3>(); schoolAge = new List<int>();
+                }
+                if (phase < 1) phase = 1;
+                // a save from before the fight had no timer: it starts counting from now
+                if (angry && lastHurt == 0) lastHurt = Find.TickManager.TicksGame;
                 partsChecked = false;
             }
         }
@@ -333,8 +391,11 @@ namespace OpenSeas
             stayUntil = Find.TickManager.TicksGame + Rand.RangeInclusive(60000, 100000);
             speaker = null; errand = 0; carried = false; angry = false; hornDue = false; target = null; lastAttacker = null; shedAt = IntVec3.Invalid;
             flare = 0f; flareTarget = 0f;
+            roarDue = false; volleys = 0; stopUntil = 0; nextLongToll = 0; coilTicks = 0;
+            schoolPos.Clear(); schoolDir.Clear(); schoolAge.Clear();
             if (w.hp <= 0f) w.hp = Envoy.MaxHp;
             else w.hp = Mathf.Min(Envoy.MaxHp, w.hp + Envoy.MaxHp * 0.5f);
+            phase = PhaseFor(w.hp);
             w.visits++;
             active = true;
             MakeParts();
@@ -344,7 +405,8 @@ namespace OpenSeas
             string text = w.visits <= 1
                 ? "Something very long and very bright is coming in from the open water: a ribbon of mirror silver the length of a street, with a red crest streaming from its head like a crown.\n\n"
                   + "Sailors call the oarfish the King of Herrings, and the old ones call it the messenger from the sea god's palace. This is the one they mean. It breaks nothing and it harms nobody. It will swim about for a day or so and go.\n\n"
-                  + "While it is here it will carry word for you. Select it and choose what to send: one message each time it comes."
+                  + "While it is here it will carry word for you. Select it and choose what to send: one message each time it comes.\n\n"
+                  + "It can be fought, and nothing says it must be. Left alone it never harms anyone. Attacked, it does not run: it fights to the end, and it is a king."
                 : "The King of Herrings has come back." + (w.grudge ? "\n\nIt is keeping well away from you. It was attacked the last time, and it will carry nothing this time." : "\n\nIt will carry one message for you, as before. Select it and choose what to send.");
             Find.LetterStack.ReceiveLetter("The King of Herrings", text, LetterDefOf.PositiveEvent, new LookTargets(look, map));
             Deep.Play(map, "OS_Envoy_Song");
@@ -550,6 +612,7 @@ namespace OpenSeas
             modeTick++;
             EnvoyWorld w = EnvoyWorld.Get;
             flare = Mathf.MoveTowards(flare, flareTarget, 0.02f);
+            if (angry && mode != Mode.Dying) { Schools(tick); HoldTime(tick); }
             switch (mode)
             {
                 case Mode.Glide:
@@ -600,34 +663,125 @@ namespace OpenSeas
                 case Mode.Fight:
                 {
                     flareTarget = 1f;
-                    if (tick > fightEnd) { Set(Mode.Flee); way = ExitPoint(); break; }
+                    // it does not leave on a timer: only when nobody has hurt it for a long while
+                    if (tick - lastHurt > Envoy.DisengageTicks)
+                    {
+                        Set(Mode.Flee); way = ExitPoint();
+                        schoolPos.Clear(); schoolDir.Clear(); schoolAge.Clear(); stopUntil = 0;
+                        Messages.Message("Nobody has hurt the King of Herrings for a long while. It breaks off and makes for the open sea.", new LookTargets(head.ToIntVec3(), map), MessageTypeDefOf.NeutralEvent, false);
+                        break;
+                    }
+                    if (roarDue) { roarDue = false; Set(Mode.Roar); break; }
                     if (!ValidTarget(target)) Retarget();
                     Vector3 aim = ValidTarget(target) ? target.DrawPos + new Vector3(Mathf.Cos(tick / 140f), 0f, Mathf.Sin(tick / 140f)) * 12f : way;
                     SteerTo(aim, 0.035f);
-                    speed = Mathf.MoveTowards(speed, 0.085f, 0.003f);
+                    speed = Mathf.MoveTowards(speed, 0.085f + 0.015f * (phase - 1), 0.003f);
                     Advance();
-                    if (tick >= nextAttack && ValidTarget(target))
-                    {
-                        float s;
-                        float d = NearestOnBody(target.DrawPos, out s);
-                        float hd = (target.DrawPos - head).MagnitudeHorizontal();
-                        if (d < 6f) { lashAt = s; Set(Mode.LashWind); Deep.Play(map, "OS_Envoy_Lash"); }
-                        else if (hd < 19f) { Set(Mode.TollWind); Deep.Play(map, "OS_Envoy_Song"); }
-                    }
+                    if (tick >= nextAttack && ValidTarget(target)) PickAttack(tick);
                     break;
                 }
+
+                case Mode.Roar:
+                    // the turn of the fight: it rears, its crest goes wide, and everything hears it
+                    flareTarget = 1f;
+                    speed = Mathf.MoveTowards(speed, 0.015f, 0.006f);
+                    Advance();
+                    if (modeTick == 1)
+                    {
+                        EnvoyMusic.Roar();
+                        Deep.Play(map, "OS_Envoy_Song");
+                        Deep.Shake(map, 2.6f);
+                        Messages.Message(phase == 2 ? "The King of Herrings spreads its crest wide and roars. It begins to coil, and the herring answer it." : "The King of Herrings' lights are racing down its flanks. The bell under the sea begins to toll.", new LookTargets(head.ToIntVec3(), map), MessageTypeDefOf.ThreatBig, false);
+                    }
+                    if (modeTick % 8 == 0)
+                    {
+                        Vector3 p, t;
+                        Spine(Rand.Range(0f, 14f), out p, out t);
+                        if (Deep.Is(map)) Deep.Bubbles(p, map, 3f, 6); else Deep.Splash(p + new Vector3(Rand.Range(-2f, 2f), 0f, Rand.Range(-2f, 2f)), map, 2f, 2.5f);
+                    }
+                    if (modeTick == 40) Deep.Shake(map, 1.4f);
+                    if (modeTick >= 85) { nextAttack = tick + 30; Set(Mode.Fight); }
+                    break;
 
                 case Mode.LashWind:
                     speed = Mathf.MoveTowards(speed, 0.02f, 0.004f);
                     Advance();
-                    if (modeTick >= 55) { Lash(); nextAttack = tick + Rand.RangeInclusive(150, 260); Set(Mode.Fight); }
+                    if (modeTick >= 55)
+                    {
+                        Lash();
+                        // at the last it lashes twice: again, at once, wherever its target has got to
+                        if (volleys > 0 && ValidTarget(target))
+                        {
+                            volleys--;
+                            float s2;
+                            if (NearestOnBody(target.DrawPos, out s2) < 9f) { lashAt = s2; Set(Mode.LashWind); modeTick = 22; Deep.Play(map, "OS_Envoy_Lash"); break; }
+                        }
+                        volleys = 0;
+                        nextAttack = tick + AttackGap(150, 260); Set(Mode.Fight);
+                    }
                     break;
 
                 case Mode.TollWind:
                     flareTarget = 1f;
                     speed = Mathf.MoveTowards(speed, 0f, 0.004f);
                     Advance();
-                    if (modeTick >= 100) { Toll(); nextAttack = tick + Rand.RangeInclusive(220, 340); Set(Mode.Fight); }
+                    if (modeTick >= 100) { Toll(); nextAttack = tick + AttackGap(220, 340); Set(Mode.Fight); }
+                    break;
+
+                case Mode.RayWind:
+                    // the crest stands up and takes aim: the lines on the water are where the rays will go
+                    flareTarget = 1f;
+                    speed = Mathf.MoveTowards(speed, 0f, 0.012f);
+                    Advance();
+                    if (modeTick >= RayWindTicks)
+                    {
+                        Rays();
+                        if (volleys > 0 && ValidTarget(target))
+                        {
+                            volleys--;
+                            AimRays(target.DrawPos);
+                            Set(Mode.RayWind);
+                            modeTick = 14;
+                            break;
+                        }
+                        volleys = 0;
+                        nextAttack = tick + AttackGap(170, 280); Set(Mode.Fight);
+                    }
+                    break;
+
+                case Mode.CoilWind:
+                {
+                    // round and round what it has chosen, closing the ring; then the ring tightens
+                    flareTarget = 0.7f;
+                    Vector3 rel = head - coilAt;
+                    float dist = rel.MagnitudeHorizontal();
+                    float ang = Mathf.Atan2(rel.z, rel.x);
+                    Steer(ang + Mathf.PI * 0.5f + Mathf.Clamp((dist - CoilRadius) / CoilRadius, -1f, 1f) * 0.9f, 0.06f);
+                    speed = Mathf.MoveTowards(speed, 0.17f, 0.006f);
+                    Advance();
+                    if (dist < CoilRadius + 4f) coilTicks++;
+                    if (coilTicks == 150) Deep.Play(map, "OS_Envoy_Lash");
+                    if (coilTicks >= 240) { Crush(); nextAttack = tick + AttackGap(200, 300); Set(Mode.Fight); }
+                    else if (modeTick > 700) { nextAttack = tick + 60; Set(Mode.Fight); }
+                    break;
+                }
+
+                case Mode.CallWind:
+                    // it sings, and the herring come: their runs are marked on the water before they arrive
+                    flareTarget = 1f;
+                    speed = Mathf.MoveTowards(speed, 0.03f, 0.004f);
+                    Advance();
+                    if (modeTick >= SchoolWarn) { nextAttack = tick + AttackGap(120, 200); Set(Mode.Fight); }
+                    break;
+
+                case Mode.LongTollWind:
+                    // the long toll: a ring grows from its head to as far as time will stop
+                    flareTarget = 1f;
+                    speed = Mathf.MoveTowards(speed, 0f, 0.006f);
+                    Advance();
+                    stopAt = head;
+                    if (modeTick == 60 || modeTick == 120) { Deep.Play(map, "OS_Envoy_Toll"); Deep.Shake(map, 0.8f); }
+                    if (modeTick >= 175) { LongToll(tick); nextAttack = tick + 50; Set(Mode.Fight); }
                     break;
 
                 case Mode.Flee:
@@ -652,7 +806,12 @@ namespace OpenSeas
                     if (modeTick >= 200) Slain();
                     break;
             }
-            if (active && mode != Mode.Dying && w != null && w.hp <= 0f) { Set(Mode.Dying); EndSpeaking(); Deep.Play(map, "OS_Envoy_Song"); }
+            if (active && mode != Mode.Dying && w != null && w.hp <= 0f)
+            {
+                Set(Mode.Dying); EndSpeaking(); Deep.Play(map, "OS_Envoy_Song");
+                schoolPos.Clear(); schoolDir.Clear(); schoolAge.Clear(); stopUntil = 0; volleys = 0; roarDue = false;
+                if (angry) { EnvoyMusic.Roar(); Deep.Shake(map, 2.2f); }
+            }
         }
 
         Vector3 ExitPoint()
@@ -705,7 +864,7 @@ namespace OpenSeas
             else if (fled)
             {
                 if (w != null) w.grudge = true;
-                Messages.Message("The King of Herrings has got away. It will remember this.", MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The King of Herrings has gone. It will remember this: it will carry nothing the next time it comes, and it will come back mended.", MessageTypeDefOf.NegativeEvent, false);
             }
             if (!fled && w != null && !angry) w.grudge = false;
             End();
@@ -847,6 +1006,13 @@ namespace OpenSeas
             int tick = Find.TickManager.TicksGame;
             Thing by = dinfo.Instigator;
             if (by != null && by.Spawned && by.Map == map && !(by is EnvoyPart)) lastAttacker = by;
+            if (angry)
+            {
+                lastHurt = tick;
+                if (mode == Mode.Flee && w.hp > 0f) { nextAttack = tick + 60; Set(Mode.Fight); }      // hurt on its way out, it turns back
+                int ph = PhaseFor(w.hp);
+                if (ph > phase && w.hp > 0f) { phase = ph; roarDue = true; }
+            }
             if (part != null && part.Spawned && Rand.Chance(0.4f)) { if (Deep.Is(map)) Deep.Blood(part.DrawPos, map, 0.8f, 1); }
             if (!angry)
             {
@@ -856,16 +1022,19 @@ namespace OpenSeas
                 angry = true;
                 w.grudge = true;
                 errand = 0; EndSpeaking();
-                fightStart = tick; fightEnd = tick + 2700; nextAttack = tick + 80;
+                fightStart = tick; lastHurt = tick; nextAttack = tick + 80;
+                phase = PhaseFor(w.hp); roarDue = false; volleys = 0; coilTicks = 0; stopUntil = 0; nextLongToll = tick + 300;
                 Retarget();
                 Set(Mode.Fight);
                 Deep.Play(map, "OS_Envoy_Lash");
-                Find.LetterStack.ReceiveLetter("The messenger was attacked",
-                    "The King of Herrings has been hurt. It is not a fighter: it will defend itself and make for the open sea, and if it gets there it will not carry word for this colony the next time it comes.\n\n"
+                Deep.Shake(map, 1.5f);
+                EnvoyMusic.Prepare();
+                Find.LetterStack.ReceiveLetter("The King of Herrings is roused",
+                    "The King of Herrings has been hurt, and it has turned. It does not run. It will fight until it is dead, or until nobody has hurt it for a long while; if it goes, it goes mended the next time and carries nothing for this colony then.\n\n"
+                    + "It lashes with its body, it tolls a bell that takes an hour from everyone near its head, and it throws the rays of its crest. Everything it does is marked on the water first: watch the water, and move. It will have worse as it weakens, at two thirds of its health and again at one third.\n\n"
                     + "If it is killed, nobody carries word again. What it has on it would be yours.",
-                    LetterDefOf.NegativeEvent, new LookTargets(head.ToIntVec3(), map));
+                    LetterDefOf.ThreatBig, new LookTargets(head.ToIntVec3(), map));
             }
-            else fightEnd = Mathf.Min(fightStart + 5400, Mathf.Max(fightEnd, tick + 900));
         }
 
         // The body whips sideways where someone is close to it.
@@ -876,7 +1045,8 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
             {
                 if (p is EnvoyPart || p.Dead || LeviathanSea.IsPart(p) || p is DrillerPart) continue;
-                for (float s = lashAt - 5f; s <= lashAt + 5f; s += 1.25f)
+                float half = 5f + 2f * (phase - 1);
+                for (float s = lashAt - half; s <= lashAt + half; s += 1.25f)
                 {
                     if (s < 0f || s > BodyLength) continue;
                     Vector3 q, t;
@@ -890,8 +1060,219 @@ namespace OpenSeas
             Deep.Shake(map, 1.2f);
             foreach (Pawn p in hit)
             {
-                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(14f, 22f), 0.2f, -1f, by));
+                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(14f, 22f) * PhaseMult, 0.2f, -1f, by));
                 if (!p.Dead && p.Spawned && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(90, by, false, true, false);
+            }
+        }
+
+        // ------------------------------------------------------------------ the fight
+        public static int PhaseFor(float hp)
+        {
+            float f = hp / Envoy.MaxHp;
+            return f > 0.66f ? 1 : f > 0.33f ? 2 : 3;
+        }
+
+        // The wait before its next attack: shorter as it weakens.
+        int AttackGap(int min, int max) { return Mathf.RoundToInt(Rand.RangeInclusive(min, max) / (1f + 0.3f * (phase - 1))); }
+
+        bool Struck(Pawn p)
+        {
+            return !(p is EnvoyPart) && !p.Dead && !LeviathanSea.IsPart(p) && !(p is DrillerPart) && !Deep.Great(p);
+        }
+
+        void PickAttack(int tick)
+        {
+            float s;
+            float d = NearestOnBody(target.DrawPos, out s);
+            float hd = (target.DrawPos - head).MagnitudeHorizontal();
+            if (phase >= 3 && tick >= nextLongToll && tick >= stopUntil && hd < 32f)
+            {
+                nextLongToll = tick + 2600;
+                stopAt = head;
+                Set(Mode.LongTollWind);
+                Deep.Play(map, "OS_Envoy_Toll");
+                return;
+            }
+            float r = Rand.Value;
+            if (d < 6f && r < 0.6f) { BeginLash(s); return; }
+            r = Rand.Value;
+            if (phase >= 2 && r < 0.26f && hd < 46f)
+            {
+                coilAt = target.DrawPos; coilAt.y = 0f; coilTicks = 0;
+                Set(Mode.CoilWind);
+                Deep.Play(map, "OS_Envoy_Song");
+                return;
+            }
+            if (phase >= 2 && r < 0.48f && schoolAge.Count == 0) { CallSchools(); Set(Mode.CallWind); Deep.Play(map, "OS_Envoy_Song"); return; }
+            if (hd < TollRadius + 2f && r < 0.72f) { Set(Mode.TollWind); Deep.Play(map, "OS_Envoy_Song"); return; }
+            if (hd < RayLength + 4f)
+            {
+                rayCount = 1 + 2 * phase;
+                volleys = phase >= 3 ? 1 : 0;
+                AimRays(target.DrawPos);
+                Set(Mode.RayWind);
+                Deep.Play(map, "OS_Envoy_Lash");
+                return;
+            }
+            if (d < 6f) BeginLash(s);
+        }
+
+        void BeginLash(float s)
+        {
+            lashAt = s;
+            volleys = phase >= 3 ? 1 : 0;
+            Set(Mode.LashWind);
+            Deep.Play(map, "OS_Envoy_Lash");
+        }
+
+        void AimRays(Vector3 at)
+        {
+            rayFrom = head + HeadDir * 0.6f; rayFrom.y = 0f;
+            rayAng = Mathf.Atan2(at.z - rayFrom.z, at.x - rayFrom.x);
+        }
+
+        public float RayBearing(float mid, int count, int i) { return mid + (i - (count - 1) * 0.5f) * RayStep; }
+
+        // The rays of its crest, thrown: long straight lines out from its head, a fan of them.
+        void Rays()
+        {
+            Thing by = parts.Count > 0 ? parts[0] : null;
+            flashFrom = rayFrom; flashAng = rayAng; flashCount = rayCount; flashTick = Find.TickManager.TicksGame;
+            Deep.Shake(map, 1f + 0.3f * phase);
+            Deep.Play(map, "OS_Envoy_Lash");
+            var hit = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Struck(p)) continue;
+                Vector3 rel = p.DrawPos - rayFrom; rel.y = 0f;
+                for (int i = 0; i < rayCount; i++)
+                {
+                    float a = RayBearing(rayAng, rayCount, i);
+                    Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    float along = Vector3.Dot(rel, dir);
+                    if (along < 0.5f || along > RayLength) continue;
+                    if ((rel - dir * along).sqrMagnitude < RayHalfWidth * RayHalfWidth) { hit.Add(p); break; }
+                }
+            }
+            for (int i = 0; i < rayCount; i++)
+            {
+                float a = RayBearing(rayAng, rayCount, i);
+                Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                for (float f = 3f; f < RayLength; f += 6f)
+                {
+                    Vector3 q = rayFrom + dir * f;
+                    if (!q.ToIntVec3().InBounds(map)) break;
+                    if (Deep.Is(map)) Deep.Bubbles(q, map, 0.6f, 2); else Deep.Splash(q, map, 0.9f, 1.2f);
+                }
+            }
+            foreach (Pawn p in hit)
+            {
+                p.TakeDamage(new DamageInfo(DamageDefOf.Cut, Rand.Range(15f, 23f) * PhaseMult, 0.35f, -1f, by));
+                if (!p.Dead && p.Spawned && Deep.Is(map)) Deep.Blood(p.DrawPos, map, 0.8f, 2);
+            }
+        }
+
+        // The ring it has made closes on whatever is still inside it.
+        void Crush()
+        {
+            Thing by = parts.Count > 0 ? parts[0] : null;
+            Deep.Shake(map, 2.6f);
+            Deep.Play(map, "OS_Envoy_Lash");
+            if (Deep.Is(map)) { Deep.Silt(coilAt, map, 6f, 8); Deep.Bubbles(coilAt, map, 7f, 26); } else { Deep.Splash(coilAt, map, 7f, 5f); Deep.Splash(coilAt, map, 4f, 3f); }
+            var hit = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Struck(p)) continue;
+                if ((p.DrawPos - coilAt).MagnitudeHorizontalSquared() < CrushRadius * CrushRadius) hit.Add(p);
+            }
+            foreach (Pawn p in hit)
+            {
+                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(26f, 38f) * PhaseMult, 0.4f, -1f, by));
+                if (!p.Dead && p.Spawned && p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(150, by, false, true, false);
+            }
+        }
+
+        // The herring it calls: each school is a run straight across the water through somebody of the colony's.
+        void CallSchools()
+        {
+            int n = phase >= 3 ? 4 : 2;
+            var who = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned) if (p.Faction == Faction.OfPlayer && ValidTarget(p)) who.Add(p);
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 through = who.Count > 0 ? who[Rand.Range(0, who.Count)].DrawPos : (ValidTarget(target) ? target.DrawPos : head);
+                through.y = 0f;
+                float a = Rand.Range(0f, Mathf.PI * 2f);
+                Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                schoolPos.Add(through - dir * (SchoolRun * 0.5f));
+                schoolDir.Add(dir);
+                schoolAge.Add(-SchoolWarn - i * 25);
+            }
+        }
+
+        void Schools(int tick)
+        {
+            if (schoolAge.Count == 0) return;
+            Thing by = parts.Count > 0 ? parts[0] : null;
+            int life = Mathf.RoundToInt(SchoolRun / SchoolSpeed);
+            for (int i = schoolAge.Count - 1; i >= 0; i--)
+            {
+                int age = schoolAge[i] + 1;
+                schoolAge[i] = age;
+                if (age < 0) continue;
+                if (age > life) { schoolAge.RemoveAt(i); schoolPos.RemoveAt(i); schoolDir.RemoveAt(i); continue; }
+                Vector3 at = schoolPos[i] + schoolDir[i] * SchoolSpeed;
+                schoolPos[i] = at;
+                if (age % 15 != 0) continue;
+                IntVec3 c = at.ToIntVec3();
+                if (!c.InBounds(map)) continue;
+                if (Deep.Is(map)) Deep.Bubbles(at, map, 1.6f, 3);
+                else if (c.ShouldSpawnMotesAt(map) && Sea.IsSeaWater(c, map)) FleckMaker.WaterRipple(at, map, 1.8f);
+                var hit = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (!Struck(p)) continue;
+                    if ((p.DrawPos - at).MagnitudeHorizontalSquared() < 2.4f * 2.4f) hit.Add(p);
+                }
+                foreach (Pawn p in hit) p.TakeDamage(new DamageInfo(DamageDefOf.Cut, Rand.Range(5f, 8f) * PhaseMult, 0.1f, -1f, by));
+            }
+        }
+
+        // The long toll: time stops round where its head was. Whoever is inside stands as they were until it starts
+        // again; the King does not wait for them.
+        void LongToll(int tick)
+        {
+            stopAt = head; stopAt.y = 0f;
+            stopUntil = tick + StopTicks;
+            Deep.Shake(map, 3f);
+            Deep.Play(map, "OS_Envoy_Toll");
+            EnvoyMusic.Duck(0.7f);
+            HediffDef lost = DefDatabase<HediffDef>.GetNamedSilentFail("OS_HourLost");
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Struck(p) || p.Downed) continue;
+                if ((p.DrawPos - stopAt).MagnitudeHorizontalSquared() > StopRadius * StopRadius) continue;
+                if (lost != null && p.RaceProps != null && p.RaceProps.IsFlesh && p.health != null && p.health.hediffSet.GetFirstHediffOfDef(lost, false) == null) p.health.AddHediff(lost, null, null, null);
+                if (Deep.Is(map)) Deep.Bubbles(p.DrawPos, map, 0.8f, 3);
+            }
+            StunInside();
+        }
+
+        void HoldTime(int tick)
+        {
+            if (stopUntil <= 0) return;
+            if (tick >= stopUntil) { stopUntil = 0; return; }
+            if (tick % 20 == 0) StunInside();
+        }
+
+        void StunInside()
+        {
+            Thing by = parts.Count > 0 ? parts[0] : null;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Struck(p) || p.Downed) continue;
+                if ((p.DrawPos - stopAt).MagnitudeHorizontalSquared() > StopRadius * StopRadius) continue;
+                if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(30, by, false, false, false);
             }
         }
 
@@ -902,11 +1283,12 @@ namespace OpenSeas
             HediffDef lost = DefDatabase<HediffDef>.GetNamedSilentFail("OS_HourLost");
             Deep.Shake(map, 2f);
             Deep.Play(map, "OS_Envoy_Toll");
+            EnvoyMusic.Duck(0.5f);
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
             {
                 if (p is EnvoyPart || p.Dead || p.Downed || LeviathanSea.IsPart(p) || p is DrillerPart) continue;
-                if ((p.DrawPos - head).MagnitudeHorizontalSquared() > 17f * 17f) continue;
-                if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(200, by, false, true, false);
+                if ((p.DrawPos - head).MagnitudeHorizontalSquared() > TollRadius * TollRadius) continue;
+                if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(200 + 60 * (phase - 1), by, false, true, false);
                 if (lost != null && p.RaceProps != null && p.RaceProps.IsFlesh && p.health != null && p.health.hediffSet.GetFirstHediffOfDef(lost, false) == null) p.health.AddHediff(lost, null, null, null);
                 if (Deep.Is(map)) Deep.Bubbles(p.DrawPos, map, 0.8f, 3);
             }

@@ -4,8 +4,11 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 1 (the King of Herrings as a real optional boss fight).** Start by reading `Source/Envoy.cs`,
-`EnvoyDraw.cs`, `EnvoyArt.cs`, `Defs/Envoy.xml`, and the Devil Whale and Feeder attack code for the telegraph style.
+**Next: Part 2 (leviathan carcasses that break into loot and sashimi).** Start with `OS_CrabMolt` in
+`Defs/CrabLoot.xml` and each creature's `Slain()` (list in the brief). Nothing of Part 2 exists yet.
+
+Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
+`cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
 
 ## Done
 - **Part 4, diagonal ripsaw boring** (`Source/DrillerSaw.cs`).
@@ -19,12 +22,26 @@ below is **untested in the game** until it is built locally.
   - To check locally: build; bore in all eight directions through rock; check the preview matches what is cut;
     queue a second run during a first; load an old save with a bore job under way; bore diagonally at the map edge.
 
+- **Part 1, the King of Herrings boss fight** (`Source/Envoy.cs`, `EnvoyDraw.cs`, new `EnvoyMusic.cs`, `Defs/Envoy.xml`).
+  - No flee timer. It fights until dead, or until nobody has hurt it for `Envoy.DisengageTicks` (10000). Hurt
+    while leaving, it turns back. `MaxHp` raised from 2400 to 9000.
+  - Three phases by health (above 66%, above 33%, below), each opened by `Mode.Roar` (roar, shake, message).
+  - Attacks, all marked on the water first: lash (wider and harder each phase, twice in phase 3), toll (wider,
+    longer stun), crest-ray barrage (3/5/7 rays, two volleys in phase 3), coil and crush (phase 2+), herring
+    schools (phase 2+, 2 then 4), long toll that stops time round its head for 420 ticks (phase 3).
+  - `EnvoyMusic`: the score and the roar are synthesized at run time on a background thread (no audio files),
+    mixed like `FeederMusic`; opens up and rises in pitch by phase.
+  - Letters, inspect string and the `OS_Envoy` description updated. Peaceful route untouched.
+  - To check locally: build; attack it and watch all three phases (dev: damage it to 60% and 30%); each
+    telegraph shows and matches what gets hit; the music starts, changes by phase and stops on death or flight;
+    the roar is heard; stop attacking for 10000 ticks and it leaves; save and load mid-fight (schools, time stop,
+    phase survive); balance of damage numbers and the 9000 health; an old save with it mid-fight.
+
 ## To do, in order
-1. Part 1: King of Herrings boss fight.
-2. Part 2: leviathan carcasses that break into loot and sashimi.
-3. Part 3: cooking and sushi-bar update.
-4. Part 5: visual overhaul of the Driller and the King of Herrings.
-5. Part 6: backlog rounds, for ever.
+1. Part 2: leviathan carcasses that break into loot and sashimi.
+2. Part 3: cooking and sushi-bar update.
+3. Part 5: visual overhaul of the Driller and the King of Herrings.
+4. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 (Empty until Part 3 exists. Grow this every round, ranked, with a line on why each makes the loop more fun.)
