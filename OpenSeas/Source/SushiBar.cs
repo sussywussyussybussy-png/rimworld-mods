@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RUSH THE ORDER (the "Rush it" button, beside "Cook to order"; RushOrder). When diners wait for what the stock does
+// not have and the bar has a host who can leave it, the host may be sent to cook it themselves: the dishes are put
+// on the bills exactly as "Cook to order" does, and then the host is given the game's own order to work that table
+// (the same one a right click gives), so they will only go if they are able to cook there and the fish is in reach.
+// While they are away nobody serves, so everyone at the bar waits; the bar calls them back when the job is done.
+//
 // STANDING ORDERS (standing on the menu; StandingOrders, RecipeMaking; lastDefs, lastDay). The menu has a slider,
 // "keep N of each dish that sold", off at nothing. Each morning at five the bar looks at the dishes it sold on the
 // last day it sold anything (Sold keeps that day's list), and for each one still on the menu of which the stock
@@ -351,7 +357,8 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon, nameIcon, orderIcon, rushIcon;
+        Building_WorkTable orderedAt;       // where Cook to order last put a bill (not saved)
         static Texture2D tabsIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
@@ -2253,6 +2260,21 @@ namespace OpenSeas
                     icon = orderIcon,
                     action = delegate { CookToOrder(); }
                 };
+                if (HostAvailable)
+                {
+                    if (rushIcon == null) rushIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarRush", false) ?? BaseContent.BadTex;
+                    yield return new Command_Action
+                    {
+                        defaultLabel = "Rush it",
+                        defaultDesc = "Order the same dishes, and send " + host.LabelShort + " from the bar to cook them at once. Nobody is served while the host is away, so everyone at the bar waits. The host goes only if they can cook at that table and the fish is in reach.",
+                        icon = rushIcon,
+                        action = delegate
+                        {
+                            try { RushOrder(); }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] rushing an order: " + e, 81223432); }
+                        }
+                    };
+                }
             }
             Pawn plant = Rival.Spotted(this);
             if (plant != null)
@@ -2310,6 +2332,32 @@ namespace OpenSeas
             return list;
         }
 
+        void RushOrder()
+        {
+            orderedAt = null;
+            CookToOrder();
+            Building_WorkTable table = orderedAt;
+            if (table == null || !HostAvailable) return;
+            Job job = null;
+            foreach (WorkGiverDef wg in DefDatabase<WorkGiverDef>.AllDefsListForReading)
+            {
+                if (wg == null || wg.fixedBillGiverDefs == null || !wg.fixedBillGiverDefs.Contains(table.def)) continue;
+                WorkGiver_Scanner scanner = wg.Worker as WorkGiver_Scanner;
+                if (scanner == null) continue;
+                if (wg.workType != null && host.WorkTypeIsDisabled(wg.workType)) continue;
+                job = scanner.JobOnThing(host, table, true);
+                if (job != null) break;
+            }
+            if (job == null)
+            {
+                Messages.Message(host.LabelShort + " cannot cook that at the " + table.LabelShort + " now: they are not able to, or what it needs is not in reach. The order stands for the cooks.", new LookTargets(table), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            job.playerForced = true;
+            host.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            Messages.Message(host.LabelShort + " has left " + Label + " to cook the order. Nobody is served until they are back.", new LookTargets(host), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         void CookToOrder()
         {
             List<int> unmet = Unmet();
@@ -2340,6 +2388,7 @@ namespace OpenSeas
                     int at = table.billStack.IndexOf(bill);
                     if (at > 0) table.billStack.Reorder(bill, -at);
                     placed++;
+                    orderedAt = table;
                     where = table.LabelShort;
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] cooking to order: " + e, 81223398); }

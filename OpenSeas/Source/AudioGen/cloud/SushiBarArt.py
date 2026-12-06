@@ -839,3 +839,18 @@ def ice_saw():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'IceSaw.png')
 
 ice_block(); ice_saw()
+
+
+# ---- the Rush it button: a kitchen knife flying to the right with speed lines behind it
+def icon_rush():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for k, (y, x0, x1) in enumerate(((150, 40, 170), (230, 20, 130), (310, 50, 180), (386, 90, 210))):
+        d.rounded_rectangle([x0, y, x1, y + 22], radius=11, fill=(255, 226, 150, 255))
+    d.polygon([(190, 196), (470, 236), (440, 316), (190, 316)], fill=(226, 232, 240, 255))
+    d.polygon([(190, 196), (470, 236), (462, 250), (190, 216)], fill=(255, 255, 255, 255))
+    d.polygon([(190, 300), (446, 300), (440, 316), (190, 316)], fill=(170, 180, 194, 255))
+    d.rounded_rectangle([70, 222, 200, 300], radius=20, fill=(96, 62, 38, 255))
+    d.ellipse([100, 250, 122, 272], fill=(214, 176, 90, 255)); d.ellipse([150, 250, 172, 272], fill=(214, 176, 90, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarRush.png')
+
+icon_rush()
