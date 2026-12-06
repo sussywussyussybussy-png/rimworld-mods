@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE PATRON (patronName, patronEvenings; in Banquet and EndBanquet). A magnate whose banquet was perfect (every
+// course served and the reviews at 4.75 stars or better) becomes the bar's patron and is given a name. From then on
+// the banquets are theirs: the next is asked for a season (fifteen days) after the last instead of when chance has
+// it, the letters are in their name, and the fee is a quarter larger for every perfect evening they have had here,
+// up to two and a half times. An evening that is merely a success keeps them; a failed one loses them for good,
+// and the next magnate is a stranger. The patron is a name on the bar and not a pawn: the party is the game's
+// own visitors, as at any banquet.
+//
 // GRADUATION (Graduate from the plate that teaches the apprentice; BarWorld.graduate, graduateRep, graduated;
 // SpawnSetup). An apprentice who reaches Social GraduateAt at a bar whose own reputation is 20 or more is offered a
 // bar of their own, once in their life: a letter says so. The next sushi bar (of either length) finished on any
@@ -387,6 +395,10 @@ namespace OpenSeas
         public override string Label { get { return barName.NullOrEmpty() ? base.Label : barName; } }
         // the banquet: 0 none, 1 asked for, 2 booked, 3 going on
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
+        public string patronName;                   // the magnate who has become this bar's patron
+        public int patronEvenings;                  // how many perfect evenings they have had here
+        static readonly string[] patronFirst = { "Madame", "Lord", "Lady", "Captain", "Old", "Doctor", "Baron", "Mistress" };
+        static readonly string[] patronLast = { "Okuda", "Vance", "Maro", "Sellick", "Itsuki", "Corbray", "Teng", "Halloran", "Mizuno", "Arkwright", "Sato", "Delacroix" };
         public float banquetStars;
         public ThingDef banquetFish;        // a fish the magnate asks for, or null
         public bool banquetDrinks;          // the magnate wants a drink with every plate
@@ -518,6 +530,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref banquetPlates, "banquetPlates");
             Scribe_Values.Look(ref banquetStars, "banquetStars");
             Scribe_Values.Look(ref nextBanquet, "nextBanquet");
+            Scribe_Values.Look(ref patronName, "patronName");
+            Scribe_Values.Look(ref patronEvenings, "patronEvenings");
             Scribe_Defs.Look(ref banquetFish, "banquetFish");
             Scribe_Values.Look(ref banquetDrinks, "banquetDrinks");
             Scribe_Values.Look(ref banquetFishPlates, "banquetFishPlates");
@@ -1556,6 +1570,7 @@ namespace OpenSeas
                 }
                 banquetPer = reputation >= 75f ? 3 : 2;
                 banquetPay = Mathf.RoundToInt((400f + reputation * 12f) * (banquetPer / 2f) / 10f) * 10;
+                if (!patronName.NullOrEmpty()) banquetPay = Mathf.RoundToInt(banquetPay * Mathf.Min(2.5f, 1f + 0.25f * patronEvenings) / 10f) * 10;
                 banquetFish = null;
                 banquetDrinks = false;
                 if (reputation >= 55f && Rand.Chance(0.4f))
@@ -1567,8 +1582,8 @@ namespace OpenSeas
                 if (reputation >= 50f && Rand.Chance(0.4f)) banquetDrinks = true;
                 banquetUntil = now + 2 * Day;
                 banquetStage = 1;
-                Find.LetterStack.ReceiveLetter("A banquet at the sushi bar",
-                    "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends. They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way." + (BanquetWishes().Length > 0 ? "\n\n" + BanquetWishes().Trim() : "") + "\n\nDeclining costs nothing. The offer stands for two days.",
+                Find.LetterStack.ReceiveLetter(patronName.NullOrEmpty() ? "A banquet at the sushi bar" : patronName + " books the bar",
+                    (patronName.NullOrEmpty() ? "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends." : patronName + ", the patron of " + Label + ", wants it for an evening again, as they do every season (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + " here so far, and the fee has grown with them). Fail them once and they will not be back.") + " They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way." + (BanquetWishes().Length > 0 ? "\n\n" + BanquetWishes().Trim() : "") + "\n\nDeclining costs nothing. The offer stands for two days.",
                     LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else if (banquetStage == 1)
@@ -1627,6 +1642,31 @@ namespace OpenSeas
             float mean = banquetPlates > 0 ? banquetStars / banquetPlates : 0f;
             banquetStage = 0;
             nextBanquet = now + Rand.Range(8 * Day, 14 * Day);
+            string patronWords = "";
+            try
+            {
+                if (full && mean >= 4.75f)
+                {
+                    if (patronName.NullOrEmpty())
+                    {
+                        patronName = patronFirst.RandomElement() + " " + patronLast.RandomElement();
+                        patronEvenings = 1;
+                        patronWords = "\n\nThe magnate has given their name, which they had not before: " + patronName + ". They mean to make a habit of " + Label + ", and will book it again in a season. They are the bar's patron now, and their fee will grow with every evening as good as this one.";
+                    }
+                    else
+                    {
+                        patronEvenings++;
+                        patronWords = "\n\n" + patronName + " has had " + patronEvenings + " perfect evenings here, and will be back in a season.";
+                    }
+                }
+                else if (!patronName.NullOrEmpty() && !(full && mean >= 4f))
+                {
+                    patronWords = "\n\n" + patronName + " was the bar's patron. They are not any more.";
+                    patronName = null; patronEvenings = 0;
+                }
+                if (!patronName.NullOrEmpty()) nextBanquet = now + 15 * Day;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's patron: " + e, 81223441); }
             if (full && mean >= 4f)
             {
                 int fee = banquetPay;
@@ -1655,7 +1695,7 @@ namespace OpenSeas
                 Pay(fee);
                 reputation = Mathf.Min(100f, reputation + 10f);
                 Find.LetterStack.ReceiveLetter("The banquet was a success",
-                    "Every course came to the bar as it was asked for, and the party's reviews came to " + mean.ToString("0.0") + " stars. The magnate has paid " + fee + " silver over the price of the plates, and will be talking about " + Label + " for some time." + extras,
+                    "Every course came to the bar as it was asked for, and the party's reviews came to " + mean.ToString("0.0") + " stars. The magnate has paid " + fee + " silver over the price of the plates, and will be talking about " + Label + " for some time." + extras + patronWords,
                     LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else
@@ -1663,7 +1703,7 @@ namespace OpenSeas
                 reputation = Mathf.Max(0f, reputation - 15f);
                 string what = !full ? "The courses were not all served (" + BanquetCourses(true) + ")." : "Every course was served, but the party's reviews came to only " + mean.ToString("0.0") + " stars.";
                 Find.LetterStack.ReceiveLetter("The banquet failed",
-                    what + " The magnate has paid for the plates and nothing more, and will be talking about " + Label + " for some time.",
+                    what + " The magnate has paid for the plates and nothing more, and will be talking about " + Label + " for some time." + patronWords,
                     LetterDefOf.NegativeEvent, new LookTargets(this));
             }
         }
@@ -2383,6 +2423,7 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");
             if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: prices at 150%, a thin crowd");
             if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
             if (wantDef != null)
