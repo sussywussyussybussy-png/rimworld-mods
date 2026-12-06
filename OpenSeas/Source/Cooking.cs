@@ -569,6 +569,8 @@ namespace OpenSeas
             if (tier >= FishTiers.Legendary) q += 2; else if (tier == FishTiers.Rare) q += 1;
             if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
+            float specimen = FishGrade.MeanGrade(ingredients);      // what grade of fish went into it (FishGrade.cs)
+            if (specimen >= 5.5f) q += 2; else if (specimen >= 4.5f) q += 1; else if (specimen <= 0.75f) q -= 1;
             if (map != null) q += FishTiers.InSeason(main, BarProgress.SeasonIndex(map));       // at its best, or poor
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             // made with stock: one step finer than this fish could otherwise be

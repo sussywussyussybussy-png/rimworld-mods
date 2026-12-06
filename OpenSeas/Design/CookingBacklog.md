@@ -4,7 +4,28 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 128: the top idea in the backlog at the bottom** (it is "Talk of the town board"). Rounds 1 to
+**Next: Part 7, step 2 (leviathans), round 1.** Part 7 is the owner's order of 6 December and comes before
+Part 6 resumes. Its steps, in this order:
+
+1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
+   round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
+   the catch board and the bar's menu naming a legendary specimen; diners paying more for a dish of one.
+2. **Leviathans: keep adding improvements.** At least three rounds. Read `Source/Leviathan*.cs` and
+   `Defs/Leviathan.xml` first, write the ideas down here as a short ranked list, build the best one each
+   round. One round each, then go on to step 3; come back for more leviathan rounds between later steps.
+3. **Refine aspects of the sushi bar.** At least three rounds of refining what is there rather than adding:
+   re-read a feature, fix what is unclear, clumsy or likely wrong, tidy its messages and tooltips.
+4. **All the fishable fish as animals.** Every fish that can be caught (`FishTiers.AllFish`, sashimi
+   excepted) also swims as a pawn: an animal kind per fish, made at startup in code (no list by hand) or in
+   XML if that cannot be done safely, spawning in the waters that list the fish, drawn with the fish's own
+   picture, graded as specimens are, and giving that fish (not meat) of its own grade and look when
+   butchered (`CompFishGrade.nextGrade/nextLook` are there for this). Several rounds.
+5. **Then back to Part 6**, the sushi bar's backlog at the bottom, for ever, as before (it resumes at
+   round 128, "Talk of the town board").
+
+The Part 6 text that follows is kept as it was for when step 5 comes.
+
+**Part 6, round 128 (after Part 7): the top idea in the backlog at the bottom** (it is "Talk of the town board"). Rounds 1 to
 127 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
@@ -1846,6 +1867,29 @@ To check locally: with the loyalty card on, get a regular to 30 stamps (dev: edi
 and see the message; fill the bar so a queue forms with that regular in it and see them seated first;
 see the "brought along" message when they sit, the friend described as a magnate and seated next, and
 no second friend within 15 days; an old save loads without errors (three new lists).
+
+### Part 7 step 1, specimens
+
+Done. `Source/FishGrade.cs` (new). Every caught fish and every sea creature is one of seven grades (trash,
+poor, ordinary, good, excellent, prize, legendary; 6/16/44/20/9/4/1 in a hundred) with a look for each
+grade but ordinary: scarred or sickly; nicked or dull; glossy; vivid; gilded or sapphire; pale, rainbow or
+blackened. The look is painted onto a copy of the creature's own picture at run time (`Repaint`: a blit to
+a render texture, read back, recoloured pixel by pixel, slashes and blotches added), so it works for any
+mod's fish. Items: `CompFishGrade` is added to every fish def at startup (`Attach`); label, inspect line,
+stacks only with its like, price by grade (`GetStatFactor`), repainted picture printed over the plain one
+on the ground (`PostPrintOnto`); `Dishes.Judge` moves a dish a step or two by `FishGrade.MeanGrade`.
+Creatures: hediff `OS_FishGrade` (`Hediff_FishGrade`, def in `staged/files/Defs/Cooking.xml`) given in a
+postfix on `Pawn.SpawnSetup` to aquatic animals (`SeaCreatures.IsAquatic`), stages scale meat, value and
+damage taken; drawn through a postfix on every `PawnRenderNodeWorker.GetMaterial`, as `Ghostly.cs` does,
+with the repainting done in `FishGrade.MainThread` (called from `ShipFleet` `GameComponentUpdate`).
+
+To check locally (all of it is unverified): the startup log says how many kinds of fish come in grades;
+caught fish show "(poor, nicked)" and the like, stack only with their like, and are priced by grade; a
+graded fish on the ground looks different from a plain one and the overlay sits exactly on it (if the
+fish's def turns its picture at random on the ground, the overlay will be askew: say so and it will be
+fixed); sea animals show "specimen (legendary, rainbow)" in the health tab and are drawn so, alive and as
+corpses, with no error spam and no stutter when many surface at once; a legendary one gives about twice
+the meat; old saves load, their fish all ordinary. Dev: spawn a few dozen of one sea animal to see the looks.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

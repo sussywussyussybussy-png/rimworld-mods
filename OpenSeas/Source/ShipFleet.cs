@@ -155,6 +155,7 @@ namespace OpenSeas
         public override void GameComponentUpdate()
         {
             try { Ghostly.MainThread(); } catch { }
+            try { FishGrade.MainThread(); } catch { }
             try { if (Find.CurrentMap != null) ShipWork.DrawNets(Find.CurrentMap); } catch { }
             try { if (Find.CurrentMap != null) ShipWork.DrawRods(Decks.Root(Find.CurrentMap)); } catch { }
             try { if (Find.CurrentMap != null) GhostShip.Draw(Decks.Root(Find.CurrentMap)); } catch { }

@@ -3944,4 +3944,79 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- Specimens (FishGrade.cs): the grade of a sea creature. Its severity is set in code and never changes. -->
+  <HediffDef>
+    <defName>OS_FishGrade</defName>
+    <label>specimen</label>
+    <description>What kind of specimen this creature is. A poor one is thin and worth little; a prize or a legendary one carries more meat, is worth far more and is harder to hurt. Its look goes with its grade.</description>
+    <hediffClass>OpenSeas.Hediff_FishGrade</hediffClass>
+    <defaultLabelColor>(0.75, 0.87, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <label>trash</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <MeatAmount>0.6</MeatAmount>
+          <MarketValue>0.4</MarketValue>
+          <IncomingDamageFactor>1.2</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>poor</label>
+        <minSeverity>0.1</minSeverity>
+        <statFactors>
+          <MeatAmount>0.8</MeatAmount>
+          <MarketValue>0.7</MarketValue>
+          <IncomingDamageFactor>1.1</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>ordinary</label>
+        <minSeverity>0.2</minSeverity>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <label>good</label>
+        <minSeverity>0.3</minSeverity>
+        <statFactors>
+          <MeatAmount>1.15</MeatAmount>
+          <MarketValue>1.25</MarketValue>
+          <IncomingDamageFactor>1</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>excellent</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <MeatAmount>1.3</MeatAmount>
+          <MarketValue>1.6</MarketValue>
+          <IncomingDamageFactor>0.95</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>prize</label>
+        <minSeverity>0.5</minSeverity>
+        <statFactors>
+          <MeatAmount>1.5</MeatAmount>
+          <MarketValue>2.2</MarketValue>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>legendary</label>
+        <minSeverity>0.6</minSeverity>
+        <statFactors>
+          <MeatAmount>2</MeatAmount>
+          <MarketValue>4</MarketValue>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>
