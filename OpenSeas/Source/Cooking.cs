@@ -83,6 +83,15 @@ namespace OpenSeas
             return (local ? "swims in " : "swims in the waters of ") + sb;
         }
 
+        // Do this map's waters list this fish as a catch?
+        public static bool SwimsHere(ThingDef d, Map map)
+        {
+            if (d == null || map == null || map.Biome == null) return false;
+            Ensure();
+            List<string> names;
+            return waters.TryGetValue(d, out names) && names.Contains(map.Biome.label ?? map.Biome.defName);
+        }
+
         // The season (0 spring to 3 winter) in which this fish is at its best; -1 for what has no season.
         public static int BestSeason(ThingDef d)
         {

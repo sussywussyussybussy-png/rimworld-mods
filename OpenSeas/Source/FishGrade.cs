@@ -27,6 +27,8 @@
 // stages of the hediff carry what the grade does: how much meat, what it is worth, how hard it is to hurt.
 // An ordinary one shows nothing in the health tab. The look is drawn on the live animal and on its corpse.
 //
+// Swimming fish (FishSwim.cs) are specimens too, and what is butchered from one has its grade and look.
+//
 // In the Devil Whale's wake (Leviathan.cs, THE WAKE) each fish is rolled twice and the better grade kept.
 //
 // Not tested in the game. C# 5.
@@ -223,6 +225,12 @@ namespace OpenSeas
             {
                 Pawn p = __1.pawn;
                 if (__result == null || p == null) return;
+                // a swimming fish (FishSwim.cs) wears the fish's own picture in place of the kind's plain one
+                if (p is FishPawn && (object)__result == (object)FishSwim.Placeholder)
+                {
+                    Material fishMat = FishSwim.Base(p.thingIDNumber);
+                    if (fishMat != null) __result = fishMat;
+                }
                 int look;
                 lock (gate)
                 {

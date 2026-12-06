@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 7, step 4 (all the fishable fish as animals), round 1.** See step 4 in the list below for what it is. Start by reading `Source/SeaLife.cs` (how sea creatures are chosen and surfaced), `Source/SeaCreatures.cs` and `Source/Mover.cs`, and how a `PawnKindDef`/race `ThingDef` can be made in code at startup (`DefGenerator.AddImpliedDef`), then write the plan for the rounds here before building round 1.
+**Next: Part 7, step 4 (all the fishable fish as animals), round 2.** Round 1 built the whole thing in one kind (see "Part 7 step 4 round 1" below). Rounds still to do, in order: (2) size and worth by the fish: body size, health and speed from the fish's tier and market value, drawn bigger or smaller to match, and a shoal that is all one fish; (3) the catch board lists what is swimming on the map now and a legendary swimmer gets a message; (4) hunting them: check that a hunter or a spear-diver can be sent for one, and add a gizmo or designation if the ordinary hunt does not reach into the water. Then step 5 (Part 6 again).
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -1963,6 +1963,26 @@ half a star and 20% for prize, and takes half a star for trash, with words in th
 
 To check locally: cook from a stack of legendary fish (dev: spawn fish until one is) and see the dish say
 so; serve it and see the review's words and the higher price; ordinary dishes unchanged; old saves load.
+
+### Part 7 step 4 round 1, swimming fish
+
+Done. Decision: not a generated animal def per fish (defs made in code after loading need corpses, hashes
+and bodies made by hand and cannot be tested here) but ONE kind, `OS_Fish`, whose every pawn is some
+catchable fish. `Source/FishSwim.cs` (new): `FishPawn : Pawn` holds `fish` (saved), chosen in `SpawnSetup`
+by `FishSwim.Pick(map)` from the map's own fish if `FishTiers.SwimsHere` finds any (else any fish),
+weighted 6 / 3 / 1.2 / 0.3 by tier; its labels are the fish's; `ButcherProducts` gives only that fish,
+half its meat amount in number (1 to 40), carrying the pawn's grade and look. Drawing: where the kind's
+plain picture (`Textures/OpenSeas/Cooking/SwimFish.png`) would be drawn, `FishGrade.Part_Post` puts the
+fish item's own material (`FishSwim.Base`), then the specimen's look. `SeaLife.Build` lists the kind as
+common, weight 2.5, shoals of 2 to 4, so `Surfacing` brings them up. Defs (race on the Snake body, kind)
+in `staged/files/Defs/Cooking.xml`.
+
+To check locally: startup has no red errors about `OS_Fish` (the race is the riskiest part: the Snake
+body, `useMeatFrom` Cobra, one life stage); on a sea map fish surface in small shoals, named for real
+fish ("tuna"), drawn with the fish item's picture, swimming and keeping to water; the health tab shows
+the specimen; kill and butcher one and get that fish, of its grade, and no meat or leather; save and load
+keeps what fish each is. Dev: spawn pawn kind "fish". Known gaps: every fish is the same size; a shoal
+is mixed kinds; the corpse's label may still say "fish corpse".
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

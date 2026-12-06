@@ -4019,4 +4019,81 @@
       </li>
     </stages>
   </HediffDef>
+
+  <!-- Swimming fish (FishSwim.cs): one kind of animal that is whichever catchable fish it was chosen to be.
+       It never spawns as ordinary wildlife (ecoSystemWeight 0): Surfacing.cs brings it up with the sea's life.
+       The snake's body is borrowed, as the nearest thing to a fish's. -->
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>OS_Fish</defName>
+    <label>fish</label>
+    <thingClass>OpenSeas.FishPawn</thingClass>
+    <description>A fish, swimming. Whatever kind it is, it is the same fish that comes up on a line, and butchered it gives that fish and nothing else. Like all the sea's creatures it is a specimen of some grade, and looks it.</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+      <MarketValue>25</MarketValue>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+    </statBases>
+    <tools>
+      <li>
+        <label>teeth</label>
+        <capacities><li>Bite</li></capacities>
+        <power>3</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <baseBodySize>0.3</baseBodySize>
+      <baseHealthScale>0.35</baseHealthScale>
+      <baseHungerRate>0.1</baseHungerRate>
+      <foodType>OmnivoreRoughAnimal</foodType>
+      <useMeatFrom>Cobra</useMeatFrom>
+      <hasGenders>false</hasGenders>
+      <herdAnimal>true</herdAnimal>
+      <predator>false</predator>
+      <trainability>None</trainability>
+      <petness>0</petness>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <lifeExpectancy>8</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>OS_Fish</defName>
+    <label>fish</label>
+    <race>OS_Fish</race>
+    <combatPower>8</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <wildGroupSize>2~4</wildGroupSize>
+    <lifeStages>
+      <li>
+        <label>fish</label>
+        <labelPlural>fish</labelPlural>
+        <bodyGraphicData>
+          <texPath>OpenSeas/Cooking/SwimFish</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
 </Defs>

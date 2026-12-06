@@ -114,6 +114,12 @@ namespace OpenSeas
                     if (Legendary.Contains(k.defName)) { e.tier = SurfaceTier.Legendary; e.groupMin = e.groupMax = 1; }
                     else if (Uncommon.ContainsKey(k.defName)) { e.tier = SurfaceTier.Uncommon; e.weight = Uncommon[k.defName]; e.groupMax = Math.Min(e.groupMax, 3); }
                     else if (Shore.TryGetValue(k.defName, out band)) { e.tier = SurfaceTier.Common; e.shore = true; e.minLat = band[0]; e.maxLat = band[1]; e.weight = 0.8f; }
+                    else if (k.defName == FishSwim.KindName)                        // this mod's own: every catchable fish, swimming (FishSwim.cs)
+                    {
+                        e.tier = SurfaceTier.Common; e.weight = 2.5f;
+                        e.groupMin = 2; e.groupMax = 4;
+                        aquaticKinds.Add(k.shortHash);
+                    }
                     else if (strange) { skipped++; continue; }                     // Strange Seas: never seen up here
                     else if (swim != null)
                     {

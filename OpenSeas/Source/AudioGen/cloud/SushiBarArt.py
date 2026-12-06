@@ -1353,3 +1353,20 @@ def matcha():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'Matcha.png')
 
 matcha()
+
+
+def swim_fish():
+    # the plain picture of a swimming fish, seen from above; only shown if the fish it is has no picture of its own
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(40, 256), (130, 170), (130, 342)], fill=(70, 96, 120, 255))                # tail
+    d.ellipse([110, 176, 470, 336], fill=(96, 132, 160, 255), outline=(40, 58, 76, 255), width=8)
+    d.polygon([(250, 180), (300, 120), (340, 184)], fill=(70, 96, 120, 255))               # fins
+    d.polygon([(250, 332), (300, 392), (340, 328)], fill=(70, 96, 120, 255))
+    d.ellipse([160, 200, 420, 262], fill=(140, 176, 200, 255))                              # the light along its back
+    d.ellipse([410, 236, 436, 262], fill=(20, 26, 34, 255))                                 # eye
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SwimFish.png')
+
+
+swim_fish()
