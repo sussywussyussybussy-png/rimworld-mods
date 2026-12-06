@@ -697,3 +697,21 @@ def fame_scroll():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'FameScroll.png')
 
 fame_scroll()
+
+
+def tea_cup():
+    # a handleless stoneware cup of green tea on a small saucer, seen a little from above
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([96, 350, 416, 460], fill=(0, 0, 0, 70))
+    d.ellipse([84, 320, 428, 440], fill=(96, 70, 52, 255)); d.ellipse([104, 330, 408, 424], fill=(124, 92, 68, 255))
+    d.polygon([(150, 190), (362, 190), (330, 390), (182, 390)], fill=(70, 96, 110, 255))
+    d.ellipse([182, 366, 330, 414], fill=(70, 96, 110, 255))
+    d.polygon([(150, 190), (196, 190), (214, 390), (182, 390)], fill=(96, 126, 142, 255))
+    d.ellipse([146, 150, 366, 232], fill=(54, 76, 88, 255))
+    d.ellipse([160, 160, 352, 222], fill=(150, 184, 84, 255))
+    d.ellipse([186, 170, 290, 200], fill=(184, 212, 120, 255))
+    d.arc([200, 60, 260, 150], 200, 340, fill=(255, 255, 255, 110), width=8)
+    d.arc([250, 40, 310, 140], 200, 340, fill=(255, 255, 255, 90), width=8)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'TeaCup.png')
+
+tea_cup()

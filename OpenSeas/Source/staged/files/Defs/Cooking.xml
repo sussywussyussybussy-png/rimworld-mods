@@ -2648,4 +2648,122 @@
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
 
+  <!-- DRINKABLE TEA. The bar's pot is left as it was; a pot is poured out into three cups for the colony's own
+       table. A cup is drunk for pleasure, as chocolate is eaten, and leaves the drinker calm for a few hours (a
+       small mood) and a little less tired. Modelled on the game's chocolate and on the staff meal's hediff above. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TeaCup</defName>
+    <label>cup of green tea</label>
+    <description>A cup of green tea, poured from the pot. Colonists drink it for pleasure. It leaves them calm for a few hours and takes the edge off their tiredness. It does not go off, and nobody has ever needed it badly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TeaCup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MarketValue>2.5</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Nutrition>0.02</Nutrition>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Fluid, Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <joyKind>Gluttonous</joyKind>
+      <joy>0.12</joy>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <ingestSound>Ingest_Beer</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>25</chairSearchRadius>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_TeaCalm</hediffDef>
+          <severity>0.5</severity>
+        </li>
+        <li Class="IngestionOutcomeDoer_OffsetNeed">
+          <need>Rest</need>
+          <offset>0.04</offset>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_TeaCalm</defName>
+    <label>calm from tea</label>
+    <description>A cup of green tea, a few minutes ago. Nothing seems urgent.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.9, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>10000~10000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li />
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_TeaCalmThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_TeaCalm</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>a quiet cup of tea</label>
+        <description>I sat down with a cup of tea, and for as long as it lasted nobody wanted anything from me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RecipeDef>
+    <defName>OS_PourTea</defName>
+    <label>pour cups of tea</label>
+    <description>Pour a pot of tea out into cups for the colony's own table. One pot fills three cups.</description>
+    <jobString>Pouring tea.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>120</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_TeaPot</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_TeaPot</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_TeaCup>3</OS_TeaCup>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
