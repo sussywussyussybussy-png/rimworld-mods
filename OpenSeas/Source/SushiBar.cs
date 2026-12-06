@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LAST ORDERS (LastOrders in BarTick, LastOrdersNow; the driver's late). Half an hour before closing the bell is
+// rung and a message says so, once a day, if the bar is open with a host. A diner seated in that half hour and
+// served before the bar shuts is glad to have been squeezed in: a quarter more tip (never less than a small one).
+//
 // BAR MURMUR (Murmur in BarTick; OS_Bar_Murmur, OS_Bar_Shamisen). While two or more diners are seated the room
 // talks: a six-second clip of low voices, played again every five and a half seconds of real time so that one
 // fades into the next whatever the game's speed. A five-star review is answered by a phrase on the shamisen (not
@@ -212,6 +216,7 @@ namespace OpenSeas
         public Pawn cat;
         public int catDay = -1, nextCat;
         float nextMurmur, nextShamisen;         // real time, not saved
+        public int lastOrdersDay = -1;
         public Pawn patterHost;                             // whose memory the two lists below are
         public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
         public List<int> hostTimes = new List<int>();       // and how often
@@ -287,6 +292,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
+            Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
             Scribe_References.Look(ref cat, "barCat");
             Scribe_Values.Look(ref catDay, "catDay", -1);
             Scribe_Values.Look(ref nextCat, "nextCat");
@@ -539,6 +545,7 @@ namespace OpenSeas
             StandIn();
             Requests(now);
             Murmur();
+            LastOrders();
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Bookings(now); }
@@ -650,6 +657,11 @@ namespace OpenSeas
                 JobDriver_DineAtBar booker = guest.jobs.curDriver as JobDriver_DineAtBar;
                 if (booker != null) { booker.booked = true; bookings--; }
             }
+            if (LastOrdersNow)
+            {
+                JobDriver_DineAtBar latecomer = guest.jobs.curDriver as JobDriver_DineAtBar;
+                if (latecomer != null) latecomer.late = true;
+            }
             ThingDef pointedAt = null;
             if (!BanquetOn && Rand.Chance(0.25f))
             {
@@ -742,6 +754,29 @@ namespace OpenSeas
             hostTimes[at]++;
             if (hostTimes[at] == KnowsAfter)
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---- last orders
+        public bool LastOrdersNow
+        {
+            get
+            {
+                if (!Spawned) return false;
+                float h = GenLocalDate.DayPercent(Map) * 24f;
+                return h >= CloseHour - 0.5f && h < CloseHour;
+            }
+        }
+
+        void LastOrders()
+        {
+            if (!LastOrdersNow) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (day == lastOrdersDay) return;
+            lastOrdersDay = day;
+            if (!open || host == null) return;
+            Sound("OS_Bar_Bell");
+            if (AnySeated || BarMap.Of(Map).GuestCount() > 0)
+                Messages.Message("Last orders at " + Label + ": it shuts at " + CloseHour + "h. Anyone seated now and served in time will tip a quarter more.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---- the room's murmur
@@ -1310,6 +1345,7 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
+            if (dining != null && dining.late && Hours) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", squeezed in before closing"; }
             if (feast)
             {
                 if (banquetFish != null && fish == banquetFish) banquetFishPlates++;
@@ -2120,6 +2156,7 @@ namespace OpenSeas
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
         public bool booked;                 // they had a reservation
+        public bool late;                   // they sat down after last orders
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -2140,6 +2177,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref dishName, "dishName");
             Scribe_Defs.Look(ref pointed, "pointed");
             Scribe_Values.Look(ref booked, "booked");
+            Scribe_Values.Look(ref late, "late");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
