@@ -110,6 +110,9 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STAFF PERKS (HostFed, ServeTicksNow). A host who has eaten a staff meal is "fed by the house" (a hediff the meal
+// gives for half a day, with a small mood and quicker cooking for anyone) and serves each plate a third faster.
+//
 // THE HOST'S PATTER (Manner, HostManner, Knows; hostKnown, hostServed). Who the host is shows in the reviews. A kind
 // host has a kind word for half the diners (half a star); an abrasive one is sharp with half of them (half a star
 // off). A good-looking host is tipped a tenth more for each degree of beauty, and one with a passion for social
@@ -718,10 +721,24 @@ namespace OpenSeas
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---- staff perks
+        public bool HostFed
+        {
+            get
+            {
+                if (host == null || host.health == null || host.health.hediffSet == null) return false;
+                HediffDef fed = DefDatabase<HediffDef>.GetNamedSilentFail("OS_FedByTheHouse");
+                return fed != null && host.health.hediffSet.HasHediff(fed);
+            }
+        }
+
+        public int ServeTicksNow { get { return HostFed ? ServeTicks * 2 / 3 : ServeTicks; } }
+
         public string HostManner()
         {
             if (host == null) return null;
             List<string> parts = new List<string>();
+            if (HostFed) parts.Add("fed by the house (serves a third faster)");
             if (TraitDegree(host, "Kind") != 0) parts.Add("kind (half a star from half the diners)");
             if (TraitDegree(host, "Abrasive") != 0) parts.Add("abrasive (half a star lost with half the diners)");
             int looks = TraitDegree(host, "Beauty");
@@ -2062,7 +2079,7 @@ namespace OpenSeas
                     if (waited % 60 != 0 || bar.DishOf(pointed) == null) return;
                     ready = true;
                 }
-                if (++serving < Building_SushiBar.ServeTicks) return;
+                if (++serving < bar.ServeTicksNow) return;
                 if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; ReadyForNextToil(); }
                 else
                 {

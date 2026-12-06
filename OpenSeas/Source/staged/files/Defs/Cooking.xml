@@ -1598,6 +1598,12 @@
       <preferability>MealSimple</preferability>
       <ingestEffect>EatMeat</ingestEffect>
       <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>OS_FedByTheHouse</hediffDef>
+          <severity>0.5</severity>
+        </li>
+      </outcomeDoers>
     </ingestible>
     <comps>
       <li Class="CompProperties_Rottable">
@@ -2479,5 +2485,45 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- STAFF PERKS. Whoever eats a staff meal is "fed by the house" for half a day: a small mood, quicker cooking,
+       and a host so fed serves each plate a third faster (Building_SushiBar.ServeTicksNow). -->
+  <HediffDef>
+    <defName>OS_FedByTheHouse</defName>
+    <label>fed by the house</label>
+    <description>A hot staff meal eaten standing in the kitchen before the doors open. For half a day this person cooks a little faster, and if they are the host of a sushi bar they serve each plate a third faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.82, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CookSpeed>0.15</CookSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_FedByTheHouseThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_FedByTheHouse</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>fed by the house</label>
+        <description>They fed us before the doors opened. It is a small thing, and it is why I work here.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 
 </Defs>
