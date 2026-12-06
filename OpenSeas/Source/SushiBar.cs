@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LUCKY CAT (OS_LuckyCat; LuckyDraw, BarProgress.LuckyCatNear). A porcelain beckoning cat within six cells of a
+// bar waves people in: seats fill a tenth faster. If the bar has a living cat of its own as well (the stray from
+// the back door, wherever it happens to be), the two together are worth a fifth. More than one statue does nothing
+// more. The inspect pane says which.
+//
 // THE STAFF TIPS JAR (jarNames, jarPlates, jarSilver, jarLine; JarNote in Finished, JarShare in BarTick; CompDish.madeBy,
 // lastCook, the driver's cookName). A tenth of every tip goes in a jar behind the bar - on paper: the bar's takings
 // are not touched. Each plate sold is one share for the host who served it and one for the cook who made it (every
@@ -1126,6 +1131,7 @@ namespace OpenSeas
             float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
             chance *= SignDraw;
+            chance *= LuckyDraw;
             if (FestivalNow) chance *= 2f;
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
@@ -1467,6 +1473,15 @@ namespace OpenSeas
         }
 
         // ---- the house signboard
+        public float LuckyDraw
+        {
+            get
+            {
+                if (!BarProgress.LuckyCatNear(this)) return 1f;
+                return cat != null && !cat.Dead && !cat.Destroyed ? 1.2f : 1.1f;
+            }
+        }
+
         public float SignDraw
         {
             get { return house != null && BarProgress.SignNear(this) ? 1.15f + 0.02f * houseStreak : 1f; }
@@ -2886,6 +2901,7 @@ namespace OpenSeas
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT: " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
+            if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();

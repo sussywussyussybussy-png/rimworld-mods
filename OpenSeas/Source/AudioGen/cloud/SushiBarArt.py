@@ -1090,3 +1090,34 @@ def cat_bowl():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'CatBowl.png')
 
 cat_bowl()
+
+# ---- the lucky cat: a white porcelain beckoning cat on a red stand, one paw up, a gold coin on its chest
+def lucky_cat():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    white, shade, red, gold, ink = (246, 243, 236, 255), (214, 208, 198, 255), (196, 44, 40, 255), (232, 190, 70, 255), (40, 34, 32, 255)
+    d.ellipse([110, 420, 402, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([130, 400, 382, 456], radius=14, fill=red, outline=(120, 24, 24, 255), width=5)       # the stand
+    d.ellipse([150, 220, 362, 430], fill=white, outline=shade, width=6)                # body
+    d.polygon([(168, 130), (176, 50), (236, 104)], fill=white, outline=shade)          # ears
+    d.polygon([(344, 130), (336, 50), (276, 104)], fill=white, outline=shade)
+    d.polygon([(184, 112), (188, 76), (216, 100)], fill=(240, 150, 150, 255))
+    d.polygon([(328, 112), (324, 76), (296, 100)], fill=(240, 150, 150, 255))
+    d.ellipse([156, 80, 356, 260], fill=white, outline=shade, width=6)                 # head
+    d.rounded_rectangle([352, 96, 404, 250], radius=24, fill=white, outline=shade, width=6)      # the raised paw
+    d.line([(366, 112), (366, 132)], fill=shade, width=4); d.line([(390, 112), (390, 132)], fill=shade, width=4)
+    d.arc([196, 150, 244, 190], 200, 340, fill=ink, width=7)                           # smiling eyes
+    d.arc([268, 150, 316, 190], 200, 340, fill=ink, width=7)
+    d.polygon([(246, 194), (266, 194), (256, 206)], fill=(230, 120, 120, 255))
+    d.arc([232, 198, 258, 224], 20, 160, fill=ink, width=5); d.arc([254, 198, 280, 224], 20, 160, fill=ink, width=5)
+    for dy in (-8, 4):
+        d.line([(170, 196 + dy), (214, 202 + dy // 2)], fill=ink, width=3); d.line([(342, 196 + dy), (298, 202 + dy // 2)], fill=ink, width=3)
+    d.rounded_rectangle([186, 246, 326, 268], radius=10, fill=red)                     # collar
+    d.ellipse([240, 258, 272, 290], fill=gold, outline=(150, 110, 30, 255), width=4)   # bell
+    d.ellipse([206, 300, 306, 400], fill=gold, outline=(150, 110, 30, 255), width=6)   # the coin
+    d.rectangle([244, 330, 268, 370], outline=(150, 110, 30, 255), width=6)
+    d.ellipse([150, 380, 214, 424], fill=white, outline=shade, width=5)                # feet
+    d.ellipse([298, 380, 362, 424], fill=white, outline=shade, width=5)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'LuckyCat.png')
+
+lucky_cat()

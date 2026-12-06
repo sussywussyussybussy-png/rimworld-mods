@@ -3474,4 +3474,37 @@
       <li>ITab_Storage</li>
     </inspectorTabs>
   </ThingDef>
+
+  <!-- THE LUCKY CAT (Building_SushiBar.LuckyDraw): a beckoning cat that fills seats faster. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_LuckyCat</defName>
+    <label>lucky cat</label>
+    <description>A white porcelain cat on a little stand, one paw raised, a gold coin against its chest. It beckons people in: a sushi bar with one within six cells fills its seats a tenth faster. If the bar has a living cat of its own as well, the two together are worth a fifth. A second statue adds nothing.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LuckyCat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Silver>80</Silver>
+      <WoodLog>10</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>
