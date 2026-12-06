@@ -4,11 +4,11 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 5 round 5b, the King of Herrings' visual overhaul.** The Driller (round 5a) is done.
-Round 5b (see the brief, Part 5): `Source/EnvoyArt.cs`, `EnvoyDraw.cs`. Regal and otherworldly: a mirror sheen
-that shifts as it moves, iridescent edges, a crest of long translucent red rays that ripple independently,
-flowing oar fins, bioluminescent pulses along the flanks, a crown-like crest; the boss phases (`phase` on
-`EnvoySea`) visible in its look. After 5b, Part 6: take the top idea from the backlog at the bottom of this file.
+**Next: Part 6, round 1: diner types** (idea 1 in the backlog at the bottom). Parts 4, 1, 2, 3 and 5 are done.
+Part 6 goes on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art,
+"to check locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push.
+For diner types the hooks are in `Source/SushiBar.cs`: `Building_SushiBar.Serve` (which dish a diner takes),
+`Finished` (stars, price) and `JobDriver_DineAtBar` (state per diner; add taste and purse there and save them).
 
 Tooling note for cloud runs: `apt-get update && apt-get install -y mono-mcs`, then
 `cd OpenSeas/Source && mcs --parse -langversion:5 *.cs` checks syntax and C# 5 only (not the game API).
@@ -143,9 +143,25 @@ and turn the dump into a PNG with Pillow (`mcs -langversion:5 Harness.cs Driller
     slits sit on the painted gills and follow the body's sway; specks appear at the flanks and do not flood the
     screen at charge speed; the chain's stutter reads as grinding, not as lag; its carcass still draws.
 
+- **Part 5 round 5b, the King of Herrings, regal** (`Source/EnvoyArt.cs`, `EnvoyDraw.cs`).
+  - Body (192x2048): mirror scales, lapis back with gold flecks, oil-colour edges, a second row of small flank
+    lights, and a crown on the brow (chased gold band, red stone, five gold points with lit beads).
+  - Rays repainted (48x256): a red spine, a translucent ribbed web, a flag paling to gold; `rayGlow` is the
+    lit parts only. Oars the same, longer and wider.
+  - Three overlay strips (`sheen`, `iris`, `pulse`, 48x256 each, tiling along the body) drawn on a new
+    `hullMesh` that follows the hull's width, as `MoteGlow` with `mainTextureScale`/`Offset`: sheen slides
+    with its swimming, iris creeps the other way, pulses run head to tail along the flank lights.
+  - Crest: nine rays rooted on the crown, each with its own ripple speed and wavelength, with the glow pass.
+  - Phases: body tint (blue at 2, blood at 3), iris stronger, pulse colour and speed (pale blue 0.11, violet
+    0.34, red 0.8 strips a second), crest never flatter than 0.2 per phase and 14% longer per phase.
+  - Checked in the cloud by rendering the textures. Not checked: anything in `EnvoyDraw`.
+  - To check locally: build; it looks as described at peace; the overlays sit inside the hull and do not
+    show as a rectangle (if they do, the MoteGlow shader ignores texture scale: tell the next run); pulses run
+    head to tail; damage it past 66% and 33% and the look changes each time; the crest rays spring from the
+    crown and do not cross the head; its carcass still draws; frame rate with it on screen.
+
 ## To do, in order
-1. Part 5 round 5b: visual overhaul of the King of Herrings.
-2. Part 6: backlog rounds, for ever.
+1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.

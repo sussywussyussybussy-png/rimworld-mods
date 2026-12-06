@@ -1,4 +1,12 @@
-// How the King of Herrings is drawn (EnvoyArt paints it). The body is a ribbon along the way its head went, with an
+// How the King of Herrings is drawn (EnvoyArt paints it).
+// Over its skin three things slide along it, each on a strip that follows the hull exactly: the SHEEN, streaks of
+// light that move down its flank as it swims, so the mirror seems to turn; the IRIS, the oil colours at its edges,
+// which creep the other way; and the PULSE, a band of light that runs down each row of its flank lights from head to
+// tail, one after another. Its crest is nine rays, each rippling to its own time, with a light of their own down
+// the spine and in the flag of each.
+// THE FIGHT SHOWS ON IT. With each phase the crest stands wider and longer and burns brighter, the colours of its
+// edges come up, its silver deepens (toward blue, then toward blood), and the pulses down its flanks change colour
+// (pale blue, violet, red) and race. The body is a ribbon along the way its head went, with an
 // oarfish's own slow wave running down it on top of that. Seven red rays stream back from its head and spread into a
 // crown when it attends to someone, bows, or is roused; its two oars trail from behind the head and row. The lights
 // down its flanks breathe. Before it lashes, the part of it that will is marked; before the toll, a ring grows out
@@ -16,11 +24,16 @@ namespace OpenSeas
     [StaticConstructorOnStartup]
     public static class EnvoyDraw
     {
-        const int N = 150, RN = 10, Rays = 7;
+        const int N = 150, RN = 12, Rays = 9;
         static System.Threading.Thread artThread;
         static EnvoySkin skin;
         static Exception artError;
         static Material bodyMat, glowMat, rayMat, oarMat, ringMat, markMat;
+        static Material sheenMat, irisMat, pulseMat, rayGlowMat;
+        static Mesh hullMesh;
+        static readonly Vector3[] hv = new Vector3[N * 2];
+        static readonly Vector2[] huv = new Vector2[N * 2];
+        static float pulseOff;
         static Material aimMat, beamMat, coilMat, stopMat, roarMat, laneMat, dartMat;
         static Mesh bodyMesh;
         static readonly Vector3[] bv = new Vector3[N * 2];
@@ -87,7 +100,18 @@ namespace OpenSeas
                 float vv = (s - EnvoyArt.Front) / EnvoyArt.Total;
                 buv[i * 2] = new Vector2(0f, 1f - vv);
                 buv[i * 2 + 1] = new Vector2(1f, 1f - vv);
+                // the strip the overlays ride on: exactly as wide as the hull here, and measured in cells along it
+                float hw = Mathf.Max(0.01f, EnvoyArt.HalfAt(s));
+                hv[i * 2] = new Vector3(p.x - side.x * hw, y + 0.001f, p.z - side.z * hw);
+                hv[i * 2 + 1] = new Vector3(p.x + side.x * hw, y + 0.001f, p.z + side.z * hw);
+                huv[i * 2] = new Vector2(0f, -s);
+                huv[i * 2 + 1] = new Vector2(1f, -s);
             }
+            hullMesh.Clear();
+            hullMesh.vertices = hv;
+            hullMesh.uv = huv;
+            hullMesh.triangles = tris;
+            hullMesh.RecalculateBounds();
             bodyMesh.Clear();
             bodyMesh.vertices = bv;
             bodyMesh.uv = buv;
@@ -97,28 +121,54 @@ namespace OpenSeas
             float life = dying ? Mathf.Clamp01(1f - d.modeTick / 200f) : 1f;
             // at the surface it is just under the water: a little blue, a little faint
             bodyMat.color = under ? new Color(1f, 1f, 1f, 1f) : new Color(0.86f, 0.94f, 1f, 0.9f);
+            // roused, its silver deepens with each phase: toward blue, then toward blood
+            int ph = d.angry ? Mathf.Clamp(d.phase, 1, 3) : 1;
+            float heat = ph - 1;                               // 0, 1, 2
+            if (ph == 2) bodyMat.color = bodyMat.color * new Color(0.86f, 0.9f, 1f, 1f);
+            else if (ph == 3) bodyMat.color = bodyMat.color * new Color(1f, 0.82f, 0.85f, 1f);
             if (dying) bodyMat.color = Color.Lerp(new Color(0.55f, 0.58f, 0.62f, bodyMat.color.a), bodyMat.color, life);
             Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, bodyMat, 0);
+
+            // the mirror: streaks of light that slide down the flank as it swims (phase runs with its speed)
+            float live = rate > 0f ? 1f : 0f;
+            sheenMat.mainTextureOffset = new Vector2(0f, Frac(phase * 0.045f + time * 0.012f * live));
+            sheenMat.color = new Color(1f, 1f, 1f, life * (under ? 0.5f : 0.38f) * (0.8f + 0.2f * Mathf.Sin(time * 0.7f)));
+            Graphics.DrawMesh(hullMesh, Matrix4x4.identity, sheenMat, 0);
+            // the oil colours at its edges, creeping the other way; they come up as it is roused
+            irisMat.mainTextureOffset = new Vector2(0f, Frac(-phase * 0.02f - time * 0.02f * live));
+            irisMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.3f + 0.2f * heat + 0.25f * d.flare));
+            Graphics.DrawMesh(hullMesh, Matrix4x4.identity, irisMat, 0);
+            // the pulses down its flank lights: slow and pale blue at peace, violet and quick, then red and racing
+            pulseOff = Frac(pulseOff + dt * rate * (ph == 1 ? 0.11f : ph == 2 ? 0.34f : 0.8f));
+            Color pc = ph == 1 ? new Color(0.66f, 0.9f, 1f) : ph == 2 ? new Color(0.78f, 0.6f, 1f) : new Color(1f, 0.42f, 0.36f);
+            pc.a = life * Mathf.Clamp01(0.6f + 0.15f * heat + 0.3f * d.flare);
+            pulseMat.color = pc;
+            pulseMat.mainTextureOffset = new Vector2(0f, pulseOff);
+            Graphics.DrawMesh(hullMesh, Matrix4x4.identity, pulseMat, 0);
             // its lights breathe; roused, they quicken with each phase of the fight
-            float pulse = d.angry ? 1.7f + 2.2f * (d.phase - 1) : 1.7f;
+            float pulse = 1.7f + 2.2f * heat;
             glowMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.5f + 0.3f * Mathf.Sin(time * pulse) + 0.4f * d.flare + (d.angry ? 0.12f * (d.phase - 1) : 0f)));
             Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, glowMat, 0);
 
             // the crest: rays lying back along the body, spreading into a crown as it flares
-            float flare = d.flare * life;
+            // In the fight it never lies quite flat again: each phase it stands wider and longer.
+            float flare = Mathf.Max(d.flare, 0.2f * heat) * life;
+            rayMat.color = ph == 1 ? Color.white : ph == 2 ? new Color(1f, 0.9f, 0.9f, 1f) : new Color(1f, 0.78f, 0.78f, 1f);
+            rayGlowMat.color = new Color(1f, 1f, 1f, life * Mathf.Clamp01(0.14f + 0.5f * flare + 0.16f * heat + 0.1f * Mathf.Sin(time * (2f + 2f * heat))));
             for (int r = 0; r < Rays; r++)
             {
                 float fan = (r - (Rays - 1) * 0.5f) / ((Rays - 1) * 0.5f);            // -1 .. 1 across the crown
-                float len = 7.5f - 2.2f * Mathf.Abs(fan) + 0.8f * Mathf.Sin(r * 2.4f);
-                Ray(d, r, 0.25f, 0f, len * (1f - 0.3f * flare), fan * (0.45f + 3.4f * flare), 0.36f, y + 0.004f + r * 0.0002f, time, r * 1.31f);
+                float len = (8.2f - 2.6f * Mathf.Abs(fan) + 0.9f * Mathf.Sin(r * 2.4f)) * (1f + 0.14f * heat);
+                Ray(d, r, 1.7f, fan * 0.5f, len * (1f - 0.3f * flare), fan * (0.5f + 3.6f * flare + 0.5f * heat * flare), 0.5f, y + 0.004f + r * 0.0002f, time, r * 1.31f);
                 Graphics.DrawMesh(rayMesh[r], Matrix4x4.identity, rayMat, 0);
+                Graphics.DrawMesh(rayMesh[r], Matrix4x4.identity, rayGlowMat, 0);
             }
             // the oars
             for (int o = 0; o < 2; o++)
             {
                 float sg = o == 0 ? -1f : 1f;
                 float row = 0.55f + 0.45f * Mathf.Sin(phase * 0.55f + o * Mathf.PI);
-                Ray(d, Rays + o, 3.1f, sg * 0.85f, 9.5f, sg * (0.9f + 2.5f * row + 1.2f * flare), 0.95f, y - 0.002f, time, 4f + o);
+                Ray(d, Rays + o, 3.1f, sg * 0.85f, 10.5f, sg * (0.9f + 2.5f * row + 1.2f * flare), 1.15f, y - 0.002f, time, 4f + o);
                 Graphics.DrawMesh(rayMesh[Rays + o], Matrix4x4.identity, oarMat, 0);
             }
 
@@ -249,7 +299,10 @@ namespace OpenSeas
                 float f = k / (float)(RN - 1);
                 Vector3 side;
                 Vector3 p = At(d, s0 + len * f, out side);
-                float ripple = Mathf.Sin(phase * 1.3f + time * 0.9f + seed - f * 4.2f) * 0.28f * f;
+                // each ray to its own time: its own speed, its own wavelength, and a quicker shiver toward the tip
+                float own = seed * 0.61f - Mathf.Floor(seed * 0.61f);
+                float ripple = Mathf.Sin(phase * 1.3f + time * (0.7f + 0.7f * own) + seed - f * (3.3f + 2.2f * own)) * (0.22f + 0.14f * own) * f
+                             + Mathf.Sin(time * (2.1f + 1.3f * own) + seed * 3.3f - f * 7.5f) * 0.1f * f * f;
                 p += side * (x0 + spread * Mathf.Pow(f, 0.85f) + ripple);
                 Vector3 along = k == 0 ? -side : (p - prev);
                 Vector3 across;
@@ -268,6 +321,8 @@ namespace OpenSeas
             m.RecalculateBounds();
         }
 
+        static float Frac(float x) { return x - Mathf.Floor(x); }
+
         // Its skin, for its carcass (Carcass.cs).
         public static Texture2D CarcassTex()
         {
@@ -285,6 +340,7 @@ namespace OpenSeas
                 tris[i * 6 + 3] = a + 1; tris[i * 6 + 4] = a + 2; tris[i * 6 + 5] = a + 3;
             }
             bodyMesh = new Mesh(); bodyMesh.MarkDynamic();
+            hullMesh = new Mesh(); hullMesh.MarkDynamic();
             ruv = new Vector2[RN * 2];
             // both faces of a ray, so it shows whichever way it has been swept
             rtris = new int[(RN - 1) * 12];
@@ -308,6 +364,10 @@ namespace OpenSeas
             glowMat = Deep.MakeMat(Tex(skin.glow), ShaderDatabase.MoteGlow, 3061);
             rayMat = Deep.MakeMat(Tex(skin.ray), ShaderDatabase.Transparent, 3062);
             oarMat = Deep.MakeMat(Tex(skin.oar), ShaderDatabase.Transparent, 3059);
+            rayGlowMat = Deep.MakeMat(Tex(skin.rayGlow), ShaderDatabase.MoteGlow, 3063);
+            sheenMat = Overlay(skin.sheen, EnvoyArt.SheenPeriod, 3060);
+            irisMat = Overlay(skin.iris, EnvoyArt.IrisPeriod, 3060);
+            pulseMat = Overlay(skin.pulse, EnvoyArt.PulsePeriod, 3061);
             skin = null;
             ringMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3400);
             markMat = Deep.MakeMat(MarkTex(), ShaderDatabase.Transparent, 3400);
@@ -318,6 +378,16 @@ namespace OpenSeas
             roarMat = Deep.MakeMat(RingTex(), ShaderDatabase.MoteGlow, 3405);
             laneMat = Deep.MakeMat(MarkTex(), ShaderDatabase.Transparent, 3406);
             dartMat = Deep.MakeMat(DartTex(), ShaderDatabase.Transparent, 3407);
+        }
+
+        // A strip that repeats along the body every so many cells, added over it as light.
+        static Material Overlay(FeederTex f, float period, int queue)
+        {
+            Texture2D t = Tex(f);
+            t.wrapMode = TextureWrapMode.Repeat;
+            Material m = Deep.MakeMat(t, ShaderDatabase.MoteGlow, queue);
+            m.mainTextureScale = new Vector2(1f, 1f / period);
+            return m;
         }
 
         // A ray: bright down the middle, soft at the sides, thinning to nothing at the far end.
