@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// OPENING HOURS (openHour, closeHour on the menu; HourCrowd, HourPrice). Each bar keeps its own hours: it may open
+// from 6h to 20h and must close at least four hours later, by midnight. Before noon is lunch: seats fill a third
+// faster and plates are paid at 85%. From 22h is the late trade: seats fill at six tenths the rate and plates are
+// paid a quarter more. Bookings are only taken by a bar open from 17h until 19h or later, and banquets by one
+// open from 18h until 20h or later. The cost of long hours is the host's day.
+//
 // LAST ORDERS (LastOrders in BarTick, LastOrdersNow; the driver's late). Half an hour before closing the bell is
 // rung and a message says so, once a day, if the bar is open with a host. A diner seated in that half hour and
 // served before the bar shuts is glad to have been squeezed in: a quarter more tip (never less than a small one).
@@ -174,7 +180,8 @@ namespace OpenSeas
     public class Building_SushiBar : Building
     {
         public const float StockRadius = 6.9f;
-        public const int OpenHour = 10, CloseHour = 22;
+        public int openHour = 10, closeHour = 22;   // each bar keeps its own hours (set on the menu)
+        public const int LunchUntil = 12, LateFrom = 22;
         public const int BanquetHour = 18;
         public const int BookHour = 17;
         public const int Patience = 2000;           // ticks a seated diner waits to be served
@@ -293,6 +300,8 @@ namespace OpenSeas
             Scribe_References.Look(ref patterHost, "patterHost");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
+            Scribe_Values.Look(ref openHour, "openHour", 10);
+            Scribe_Values.Look(ref closeHour, "closeHour", 22);
             Scribe_References.Look(ref cat, "barCat");
             Scribe_Values.Look(ref catDay, "catDay", -1);
             Scribe_Values.Look(ref nextCat, "nextCat");
@@ -346,7 +355,7 @@ namespace OpenSeas
                 offMenu.RemoveAll(delegate(ThingDef d) { return d == null; });
                 if (markup < 0.5f || markup > 3f) markup = 1f;
                 if (happyMarkup < 0.5f || happyMarkup > 1f) happyMarkup = 0.8f;
-                happyStart = Mathf.Clamp(happyStart, OpenHour, CloseHour - 1);
+                happyStart = Mathf.Clamp(happyStart, openHour, closeHour - 1);
                 happyLength = Mathf.Clamp(happyLength, 0, 4);
             }
         }
@@ -506,7 +515,7 @@ namespace OpenSeas
             {
                 if (happyLength <= 0 || BanquetOn || !Spawned) return false;
                 int h = GenLocalDate.HourOfDay(Map);
-                return h >= happyStart && h < Mathf.Min(CloseHour, happyStart + happyLength);
+                return h >= happyStart && h < Mathf.Min(closeHour, happyStart + happyLength);
             }
         }
 
@@ -515,7 +524,7 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { int h = GenLocalDate.HourOfDay(Map); return h >= OpenHour && h < CloseHour; }
+            get { int h = GenLocalDate.HourOfDay(Map); return h >= openHour && h < closeHour; }
         }
 
         void CallHost()
@@ -580,7 +589,7 @@ namespace OpenSeas
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = BanquetOn || BookedNow ? 1f : 0.3f + reputation / 180f;
+            float chance = BanquetOn || BookedNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
@@ -756,6 +765,19 @@ namespace OpenSeas
                 Messages.Message(host.LabelShort + " knows " + diner.LabelShort + " by now, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---- opening hours
+        public float HourCrowd
+        {
+            get { int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 1.33f : h >= LateFrom ? 0.6f : 1f; }
+        }
+
+        public float HourPrice
+        {
+            get { int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 0.85f : h >= LateFrom ? 1.25f : 1f; }
+        }
+
+        public bool BanquetHours { get { return openHour <= BanquetHour && closeHour >= BanquetHour + 2; } }
+
         // ---- last orders
         public bool LastOrdersNow
         {
@@ -763,7 +785,7 @@ namespace OpenSeas
             {
                 if (!Spawned) return false;
                 float h = GenLocalDate.DayPercent(Map) * 24f;
-                return h >= CloseHour - 0.5f && h < CloseHour;
+                return h >= closeHour - 0.5f && h < closeHour;
             }
         }
 
@@ -776,7 +798,7 @@ namespace OpenSeas
             if (!open || host == null) return;
             Sound("OS_Bar_Bell");
             if (AnySeated || BarMap.Of(Map).GuestCount() > 0)
-                Messages.Message("Last orders at " + Label + ": it shuts at " + CloseHour + "h. Anyone seated now and served in time will tip a quarter more.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("Last orders at " + Label + ": it shuts at " + closeHour + "h. Anyone seated now and served in time will tip a quarter more.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---- the room's murmur
@@ -870,24 +892,25 @@ namespace OpenSeas
         // ---- reservations
         public bool BookedNow
         {
-            get { return bookings > 0 && !BanquetOn && Spawned && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < CloseHour; }
+            get { return bookings > 0 && !BanquetOn && Spawned && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < closeHour; }
         }
 
         void Bookings(int now)
         {
             int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
-            if (bookings > 0 && (day != bookedDay || h >= CloseHour))
+            if (bookings > 0 && (day != bookedDay || h >= closeHour))
             {
                 // the evening is over and they never sat down
                 for (int i = 0; i < bookings; i++) Review(1.5f, "A party that had booked: 1.5 stars. They came and there was no seat for them. \"We booked.\"", 1);
                 Messages.Message(bookings + (bookings == 1 ? " booking was" : " bookings were") + " not honoured at " + Label + " today.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
                 bookings = 0;
             }
-            if (day != bookedDay && h >= OpenHour - 2 && h < BookHour)
+            if (day != bookedDay && h >= openHour - 2 && h < BookHour)
             {
                 bookedDay = day;
                 bookingsCalled = false;
                 if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
+                if (openHour > BookHour || closeHour < BookHour + 2) return;
                 int n = Rand.Chance(0.25f + reputation / 200f) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
                 if (n == 0) return;
                 bookings = n;
@@ -948,7 +971,7 @@ namespace OpenSeas
             int h = GenLocalDate.HourOfDay(Map);
             if (banquetStage == 0)
             {
-                if (!open || host == null || reputation < 40f || now < nextBanquet) return;
+                if (!open || host == null || reputation < 40f || now < nextBanquet || !BanquetHours) return;
                 if (nextBanquet == 0) { nextBanquet = now + Rand.Range(3 * Day, 6 * Day); return; }
                 var styles = new List<int> { Diners.Raw, Diners.Fried, Diners.Grilled, Diners.Stew };
                 if (reputation >= 70f) styles.Add(Diners.Grand);
@@ -987,11 +1010,11 @@ namespace OpenSeas
             }
             else if (banquetStage == 2)
             {
-                if (now >= banquetAt - 2500 && h >= BanquetHour && h < CloseHour) BeginBanquet(now);
+                if (now >= banquetAt - 2500 && h >= BanquetHour && h < closeHour) BeginBanquet(now);
             }
             else if (banquetStage == 3)
             {
-                if ((h < BanquetHour || h >= CloseHour) && (!AnySeated || h != CloseHour)) EndBanquet(now);
+                if ((h < BanquetHour || h >= closeHour) && (!AnySeated || h != closeHour)) EndBanquet(now);
             }
         }
 
@@ -1024,7 +1047,7 @@ namespace OpenSeas
             Invite();
             Sound("OS_Bar_Gong");
             Find.LetterStack.ReceiveLetter("The banquet begins",
-                "The magnate's party has come to " + Label + ". Until it closes at " + CloseHour + "h the bar is theirs: " + banquetPer + " plates each of " + BanquetCourses(false) + ". Keep the host at the bar and the stock within the ring.",
+                "The magnate's party has come to " + Label + ". Until it closes at " + closeHour + "h the bar is theirs: " + banquetPer + " plates each of " + BanquetCourses(false) + ". Keep the host at the bar and the stock within the ring.",
                 LetterDefOf.NeutralEvent, new LookTargets(this));
         }
 
@@ -1335,6 +1358,7 @@ namespace OpenSeas
             }
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
+            if (!feast) price *= HourPrice;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
@@ -1511,7 +1535,7 @@ namespace OpenSeas
             if (!b.NullOrEmpty()) sb.AppendLine(b);
             if (!open) sb.AppendLine("Shut.");
             else if (host == null) sb.AppendLine("Open, but it has no host. Pick one.");
-            else if (!Hours) sb.AppendLine("Open from " + OpenHour + "h to " + CloseHour + "h. Host: " + host.LabelShort + ".");
+            else if (!Hours) sb.AppendLine("Open from " + openHour + "h to " + closeHour + "h. Host: " + host.LabelShort + ".");
             else if (!HostAvailable) sb.AppendLine("Open, but " + host.LabelShort + " cannot serve just now.");
             else sb.AppendLine("Open. Host: " + host.LabelShort + ".");
             if (open && host != null)
@@ -1530,7 +1554,7 @@ namespace OpenSeas
             string seasonLine = Spawned ? BarProgress.SeasonLine(Map) : null;
             if (seasonLine != null) sb.AppendLine(seasonLine);
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
-            if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(CloseHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
+            if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(closeHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (wantDef != null)
             {
@@ -1569,7 +1593,7 @@ namespace OpenSeas
             yield return new Command_Toggle
             {
                 defaultLabel = "Open",
-                defaultDesc = "While the bar is open, from " + OpenHour + "h to " + CloseHour + "h, visitors, traders and caravan people come and sit at it, and its host is called over to serve them from the dishes lying within the ring. They pay in silver, tip for a good dish, and leave a review that moves the bar's reputation.",
+                defaultDesc = "While the bar is open, from " + openHour + "h to " + closeHour + "h, visitors, traders and caravan people come and sit at it, and its host is called over to serve them from the dishes lying within the ring. They pay in silver, tip for a good dish, and leave a review that moves the bar's reputation.",
                 icon = openIcon,
                 isActive = () => open,
                 toggleAction = delegate { open = !open; }
@@ -1897,22 +1921,27 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 410f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 480f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
             Text.Font = GameFont.Medium;
             l.Label("The menu");
             Text.Font = GameFont.Small;
+            l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
+            bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
+            bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
+            if (bar.happyStart < bar.openHour) bar.happyStart = bar.openHour;
+            if (bar.happyStart > bar.closeHour - 1) bar.happyStart = bar.closeHour - 1;
             float stars = Building_SushiBar.MarkupStars(bar.markup, false);
             l.Label("Prices: " + Mathf.RoundToInt(bar.markup * 100f) + "% of a plate's worth" + (stars < 0f ? " (reviews lose " + (-stars).ToString("0.#") + " stars)" : stars > 0f ? " (reviews gain half a star)" : ""));
             bar.markup = Mathf.Round(l.Slider(bar.markup, 0.7f, 2f) * 20f) / 20f;
-            int end = Mathf.Min(Building_SushiBar.CloseHour, bar.happyStart + bar.happyLength);
+            int end = Mathf.Min(bar.closeHour, bar.happyStart + bar.happyLength);
             l.Label(bar.happyLength <= 0 ? "Happy hour: none" : "Happy hour: " + bar.happyStart + "h to " + end + "h, prices at " + Mathf.RoundToInt(bar.happyMarkup * 100f) + "% (seats fill half as fast again)");
             bar.happyLength = Mathf.RoundToInt(l.Slider(bar.happyLength, 0f, 4f));
             if (bar.happyLength > 0)
             {
-                bar.happyStart = Mathf.RoundToInt(l.Slider(bar.happyStart, Building_SushiBar.OpenHour, Building_SushiBar.CloseHour - 1));
+                bar.happyStart = Mathf.RoundToInt(l.Slider(bar.happyStart, bar.openHour, bar.closeHour - 1));
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
