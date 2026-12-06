@@ -57,5 +57,19 @@ The Bore command only goes in the four cardinal directions, because `Lanes` snap
 - The preview strip, the spinning-disc drawing (`Ripsaw.Draw` uses `fwd`/`side`), the glowing trail, the run's `EndCell` and the queued-next-run preview all need to follow the diagonal.
 - Stopping rules are unchanged: the run stops at the first cell in the bearer's own lane that holds something unbreakable or is not walkable.
 
+## Part 5: a complete visual overhaul of the Driller and the King of Herrings
+Files: `Source\DrillerArt.cs`, `DrillerDraw.cs`, `EnvoyArt.cs`, `EnvoyDraw.cs` (procedural art painted on `LeviathanArt`'s canvas, off the main thread). The bar to meet is the Devil Whale and the Feeder: look at `LeviathanArt.cs`, `FeederPaint.cs` and their drawers, and match or beat them in detail, shading, depth and animation.
+- **The Driller** must look far better, and **scrappy and old**: a survivor. Give it scarred, pitted, patched hide; barnacle and coral crusts; old harpoon heads and broken teeth stuck in it; a chipped, uneven saw with missing and mismatched teeth, rust stains and old repairs where its teeth grew back crooked; torn fins with notches; a cloudy eye; dried silt in its folds. Keep the verdigris and rust palette and the amber glow, but weathered. Animate it more: gill flutter, a jerky, grinding chain of teeth, debris shaken off as it moves.
+- **The King of Herrings** must look regal and otherworldly: a true mirror sheen that shifts with its movement, iridescent edges, a crest of long translucent red rays that ripple independently, flowing oar fins, gentle bioluminescent pulses along its flanks, and a crown-like crest at the head. Make the boss phases visible in its look (the crest flares, the colours deepen, the lights race).
+- Keep everything in C# 5. Painting must stay off the main thread, and textures must stay a reasonable size.
+
+## Part 6: keep going (the sushi-bar loop, for as long as there is time)
+When Parts 1–5 are done, do not stop. Treat the cooking and sushi-bar loop as a product to perfect, and keep improving it in rounds:
+1. Keep `OpenSeas/Design/CookingBacklog.md` up to date: a ranked list of ideas, each with a line on why it makes the loop more fun. Grow it every round. Ideas include more fish species, with art, for every biome, depth and the deep levels; more cooking mechanics (prep steps, sauces, combos, presentation, aging and curing, a fish tank, signature dishes); more consumerism (diner types with tastes, a menu board, pricing, rivals, critics, festivals, delivery to other factions, staff and wages, decor that matters, bar levels); and anything else that makes the dive-cook-serve loop better.
+2. Take the best few ideas, build them fully (code, defs, art and sounds by script), commit them with a clear message, and push.
+3. Re-read what you built for bugs and C# 5 violations, then go back to step 1.
+
+Each round must leave the branch in a consistent state: never stop halfway through a round. If you are about to run out of time or usage, finish the round, commit, push, and write in the backlog exactly where to pick up.
+
 ## Order of work
-Part 4 first (it is small), then Part 1, Part 2 and Part 3. Build and check the IL after each part. If time runs short, finish and stage what is complete, and list what is left.
+Part 4 first (it is small), then Part 1, Part 2, Part 3, Part 5, and then Part 6 for as long as you can. Build and check the IL after each part. If time runs short, finish and stage what is complete, and list what is left.
