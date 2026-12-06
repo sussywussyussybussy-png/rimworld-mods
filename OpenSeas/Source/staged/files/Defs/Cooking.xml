@@ -3631,4 +3631,42 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- RIVAL COOKS (BarWorld.RivalCooks in BarProgress.cs): the cook ahead in named dishes is proud, the one behind driven. -->
+  <ThoughtDef>
+    <defName>OS_CookAhead</defName>
+    <durationDays>1.2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ahead at the board</label>
+        <description>More of my dishes have been given a name than the other cook's. I do not say so. I do not have to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_CookDrive</defName>
+    <label>driven at the board</label>
+    <description>Another cook here has more named dishes to their credit. This one means to catch up, and cooks a tenth faster for it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.7, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>72000~72000</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CookSpeed>0.1</CookSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

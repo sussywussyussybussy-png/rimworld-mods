@@ -104,6 +104,58 @@ namespace OpenSeas
             return true;
         }
 
+        // RIVAL COOKS (cooksDay, CookScore, CooksLine, RivalCooks). Where two colonists on a map have each made a dish
+        // fine enough to be given a name, they keep score by those dishes. Once a day the two with the most are looked
+        // at: the one ahead is proud of it (the thought OS_CookAhead), and the one behind is driven (the hediff
+        // OS_CookDrive: they cook a tenth faster) until they draw level. Level, nobody gets either. Both last a little
+        // over a day and are given again each morning while the score stands. The catch board chalks up the score.
+        public int cooksDay = -1;
+
+        // The two colonists on this map with the most named dishes, the leader first; false if there are not two.
+        public bool CookScore(Map map, out Pawn first, out int firstN, out Pawn second, out int secondN)
+        {
+            first = null; second = null; firstN = 0; secondN = 0;
+            if (map == null || namers == null || namerCount == null) return false;
+            for (int i = 0; i < namers.Count && i < namerCount.Count; i++)
+            {
+                Pawn p = namers[i];
+                if (p == null || p.Dead || !p.Spawned || p.Map != map || !p.IsFreeColonist) continue;
+                int n = namerCount[i];
+                if (n > firstN) { second = first; secondN = firstN; first = p; firstN = n; }
+                else if (n > secondN) { second = p; secondN = n; }
+            }
+            return first != null && second != null;
+        }
+
+        // For the catch board; null where there is no score to keep.
+        public string CooksLine(Map map)
+        {
+            Pawn a, b; int an, bn;
+            if (!CookScore(map, out a, out an, out b, out bn)) return null;
+            if (an == bn) return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". Level: neither gives way.";
+            return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". " + a.LabelShort + " is proud to be ahead; " + b.LabelShort + " is driven, and cooks a tenth faster.";
+        }
+
+        void RivalCooks()
+        {
+            ThoughtDef pride = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookAhead");
+            HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (!maps[i].IsPlayerHome) continue;
+                Pawn a, b; int an, bn;
+                if (!CookScore(maps[i], out a, out an, out b, out bn) || an == bn) continue;
+                if (pride != null && a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(pride);
+                if (drive != null && b.health != null)
+                {
+                    Hediff old = b.health.hediffSet.GetFirstHediffOfDef(drive);
+                    if (old != null) b.health.RemoveHediff(old);
+                    b.health.AddHediff(drive);
+                }
+            }
+        }
+
         public BarWorld(Game game) { }
 
         // Each morning, if the colony keeps a bar, one kind of fish comes into fashion.
@@ -112,6 +164,12 @@ namespace OpenSeas
             int now = Find.TickManager.TicksGame;
             if (now % 1000 != 11) return;
             int day = now / 60000;
+            if (day != cooksDay)
+            {
+                cooksDay = day;
+                try { RivalCooks(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival cooks: " + e, 81223465); }
+            }
             if (day == fishDay) return;
             try
             {
@@ -160,6 +218,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookStars, "bookStars");
             Scribe_Values.Look(ref bookDay, "bookDay", -1);
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
+            Scribe_Values.Look(ref cooksDay, "cooksDay", -1);
             Scribe_References.Look(ref birthday, "birthday");
             Scribe_Values.Look(ref rivalName, "rivalName");
             Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);

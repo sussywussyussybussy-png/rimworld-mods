@@ -15,6 +15,9 @@
 // that list it as a catch (FishTiers.Where), this map's own first. A fish that stays on the list is not told twice.
 // The def has tickerType Rare for this.
 //
+// THE COOKS' SCORE. Where two cooks on the map have each made a named dish, the board says who is ahead and by
+// how many (BarWorld.CooksLine, with the rival cooks in BarProgress.cs).
+//
 // THE PREP LIST (PrepList, prepBills, ClearPrep). A button on the board. One press turns the "to cook" list into
 // bills: a plate of a requested dish no plate in the bar's stock answers, a plate of a dish of the house with none
 // in the stock, and the plates a booked or running banquet still lacks, style by style. Each goes on the nearest
@@ -284,6 +287,13 @@ namespace OpenSeas
                 }
                 lines.Add(FishTiers.Label(tier).CapitalizeFirst() + ": " + (total == 0 ? "none" : total + " - " + sb));
             }
+            try
+            {
+                BarWorld world = BarWorld.Get;
+                string score = world == null ? null : world.CooksLine(map);
+                if (score != null) lines.Add(score);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cooks' score: " + e, 81223466); }
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
             {
                 if (bar == null || !bar.Spawned) continue;
