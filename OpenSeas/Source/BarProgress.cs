@@ -56,6 +56,8 @@ namespace OpenSeas
         public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
+        public List<Pawn> cardOf = new List<Pawn>();           // regulars with stamps on a loyalty card
+        public List<int> cardStamps = new List<int>();         // and how many plates each has had
         public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
         public float rivalStanding = 60f;
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
@@ -144,6 +146,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
             Scribe_References.Look(ref birthday, "birthday");
             Scribe_Values.Look(ref rivalName, "rivalName");
+            Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);
+            Scribe_Collections.Look(ref cardStamps, "cardStamps", LookMode.Value);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
@@ -162,6 +166,8 @@ namespace OpenSeas
                 if (famed == null) famed = new List<string>();
                 if (namers == null) namers = new List<Pawn>();
                 if (bottleKeepers == null) bottleKeepers = new List<Pawn>();
+                if (cardOf == null) cardOf = new List<Pawn>();
+                if (cardStamps == null) cardStamps = new List<int>();
                 if (namerCount == null) namerCount = new List<int>();
                 Regulars.Tidy(this);
             }
@@ -613,6 +619,26 @@ namespace OpenSeas
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE LOYALTY CARD. One more stamp for this regular; the answer is how many plates that makes. The cards of
+        // those who are regulars no longer are thrown away.
+        public const int CardFull = 10;
+
+        public static int Stamp(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || !w.regulars.Contains(p)) return 0;
+            if (w.cardOf == null) w.cardOf = new List<Pawn>();
+            if (w.cardStamps == null) w.cardStamps = new List<int>();
+            while (w.cardStamps.Count < w.cardOf.Count) w.cardStamps.Add(0);
+            while (w.cardStamps.Count > w.cardOf.Count) w.cardStamps.RemoveAt(w.cardStamps.Count - 1);
+            for (int i = w.cardOf.Count - 1; i >= 0; i--)
+                if (w.cardOf[i] == null || !w.regulars.Contains(w.cardOf[i])) { w.cardOf.RemoveAt(i); w.cardStamps.RemoveAt(i); }
+            int at = w.cardOf.IndexOf(p);
+            if (at < 0) { w.cardOf.Add(p); w.cardStamps.Add(1); return 1; }
+            w.cardStamps[at]++;
+            return w.cardStamps[at];
+        }
+
         // The kept bottle: a regular's own sake behind the bar. Whoever is no longer a regular loses theirs.
         public static bool HasBottle(Pawn p)
         {
@@ -694,7 +720,7 @@ namespace OpenSeas
                 if (f == null || f == regular || !f.Spawned || !f.RaceProps.Humanlike || w.regulars.Contains(f)) continue;
                 w.regulars.Add(f); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(""); w.regularTab.Add(0);
                 Keep(f, true);
-                Messages.Message(f.LabelShort + " came for " + regular.LabelShort + "'s birthday and has seen how the bar looks after its own: the bar has a new regular (" + Diners.Describe(f) + ").", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(f.LabelShort + " came with " + regular.LabelShort + " and has seen how the bar looks after its own: the bar has a new regular (" + Diners.Describe(f) + ").", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

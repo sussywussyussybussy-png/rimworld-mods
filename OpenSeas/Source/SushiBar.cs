@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LOYALTY CARD (loyaltyCard on the menu; Regulars.Stamp). Every plate a regular eats is a stamp on their card,
+// and every tenth is on the house: the bar takes nothing for the plate, the regular leaves double their tip, the
+// review says so, and half the time one of the people they came with is so taken with it that they become a
+// regular on the spot. Banquet plates are not stamped.
+//
 // THE TEA CEREMONY (BeginCeremony; teaCeremony on the menu; the driver's ceremony). A host with Social 10 and Artistic
 // 6 does not simply hand a plate to a magnate or to the critic. With a pot of tea in the ring they make tea for the
 // guest first: the service takes four times as long, the pot is used, and the review is a whole star better. One
@@ -231,6 +236,7 @@ namespace OpenSeas
         public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
         public bool holdFestival = true;
         public bool teaCeremony = true;
+        public bool loyaltyCard = true;
         public const int CeremonySocial = 10, CeremonyArt = 6;
         public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
         public float festivalStars;
@@ -369,6 +375,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
+            Scribe_Values.Look(ref loyaltyCard, "loyaltyCard", true);
             Scribe_Values.Look(ref festivalDay, "festivalDay", -1);
             Scribe_Values.Look(ref festivalPlates, "festivalPlates");
             Scribe_Values.Look(ref festivalStage, "festivalStage");
@@ -1797,6 +1804,21 @@ namespace OpenSeas
             if (drank) tip *= 1.33f;
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            if (loyaltyCard && regular && !feast)
+            {
+                try
+                {
+                    int stamps = Regulars.Stamp(diner);
+                    if (stamps > 0 && stamps % Regulars.CardFull == 0)
+                    {
+                        silver = Mathf.Max(0, Mathf.RoundToInt(price * tip * 2f));
+                        why += ", on the house: plate " + stamps + " on their card";
+                        if (Rand.Chance(0.5f)) Regulars.Befriend(this, diner);
+                    }
+                    else if (stamps % Regulars.CardFull == Regulars.CardFull - 1) why += ", one stamp short of a plate on the house";
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyalty card: " + e, 81223421); }
+            }
             if (request) silver += wantReward;
             bool onTab = runTabs && regular && !feast && !request;
             int settled = 0;
@@ -2376,7 +2398,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 600f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 630f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -2400,6 +2422,7 @@ namespace OpenSeas
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
