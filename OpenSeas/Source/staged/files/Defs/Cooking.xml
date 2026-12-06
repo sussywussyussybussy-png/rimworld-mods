@@ -3421,4 +3421,57 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE CAT'S BOWL (Building_CatBowl): keeps the bar's cat near, and feeds it towards kittens. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CatBowl</defName>
+    <label>cat's bowl</label>
+    <description>A glazed dish for the floor, for the cat that came to the back door. It holds fish trimmings and nothing else. Stood within twelve cells of a sushi bar that has a cat, and kept filled, it keeps the cat close to the bar without a zone, and the cat eats one trimming from it a day. A cat fed at the bowl every day for a season (fifteen days) brings two kittens to it, which are the colony's to keep or sell.</description>
+    <thingClass>OpenSeas.Building_CatBowl</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CatBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>10</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>OS_FishScraps</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>OS_FishScraps</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+  </ThingDef>
 </Defs>

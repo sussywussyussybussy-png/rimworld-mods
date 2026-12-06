@@ -1072,3 +1072,21 @@ def fish_frame():
         img.resize((128, 128), Image.LANCZOS).save(OUT + name + '.png')
 
 fish_frame()
+
+# ---- the cat's bowl: a glazed dish on the floor with a few trimmings and a paw print on its side
+def cat_bowl():
+    S = 512
+    img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([86, 330, 426, 430], fill=(0, 0, 0, 70))
+    d.ellipse([90, 200, 422, 400], fill=(58, 92, 128, 255))           # the body, blue glaze
+    d.ellipse([90, 170, 422, 330], fill=(84, 126, 166, 255))          # the rim
+    d.ellipse([118, 190, 394, 310], fill=(40, 62, 88, 255))           # the hollow
+    for x, y, w, h, c in ((170, 236, 60, 20, (232, 120, 96)), (256, 226, 70, 22, (240, 222, 210)), (300, 258, 56, 18, (206, 60, 62)), (214, 266, 64, 18, (244, 160, 130))):
+        d.rounded_rectangle([x - w // 2, y - h // 2, x + w // 2, y + h // 2], radius=h // 2, fill=c + (255,))
+    # paw print
+    d.ellipse([236, 352, 276, 384], fill=(236, 232, 220, 255))
+    for px in (226, 246, 266, 286):
+        d.ellipse([px - 8, 334 - (6 if px in (246, 266) else 0), px + 8, 350 - (6 if px in (246, 266) else 0)], fill=(236, 232, 220, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'CatBowl.png')
+
+cat_bowl()
