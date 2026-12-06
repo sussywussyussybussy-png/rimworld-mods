@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FIRST OF THE SEASON (BarWorld.FirstOfSeason, with the tip in Finished). The first dish served of a fish that
+// is at its best this season is news, once a season for each kind of fish across all the colony's bars: the
+// diner tips triple, the review says so, and the bar gains a point of reputation.
+//
 // CLOSING CLEAN (Scrubber, ScrubNow; in CloseUp and ClosedUp). The inspector should not be a matter of luck with
 // the cleaners. The wiping down after closing now falls to the apprentice when the host is not fit or free to do
 // it. And from the day the inspector sends word until the visit, the bar has a Scrub down button: the host, or
@@ -3405,6 +3409,18 @@ namespace OpenSeas
             if (regular) tip *= 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
+            try
+            {
+                BarWorld firstWorld = BarWorld.Get;
+                if (firstWorld != null && fish != null && !rival && firstWorld.FirstOfSeason(Map, fish))
+                {
+                    tip = Mathf.Max(tip, 0.1f) * 3f;
+                    reputation = Mathf.Min(100f, reputation + 1f);
+                    why += ", the first " + fish.label + " of the season";
+                    Messages.Message(diner.LabelShort + " had the first " + fish.label + " of the season at " + Label + ". That is news: they tip triple, and the bar's name rises a point.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first of the season: " + e, 81223483); }
             int looks = TraitDegree(host, "Beauty");
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);

@@ -155,6 +155,24 @@ namespace OpenSeas
             Messages.Message("\"" + name + "\" was never served: " + how + ". It is on the scroll in grey." + (cost && bars > 0 ? " That is " + lostCount + " named dishes lost, and word has got round: the colony's bars lose 2 reputation." : ""), cost && bars > 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // FIRST OF THE SEASON (firstOf, FirstOfSeason). When a fish comes into its season, the first dish of it any of
+        // the colony's bars serves is news: that diner tips triple and the bar gains a point of reputation (in the
+        // bar's Finished). Once a season for each kind of fish; the last sixty are remembered, as year:season:fish.
+        public List<string> firstOf = new List<string>();
+
+        public bool FirstOfSeason(Map map, ThingDef fish)
+        {
+            if (map == null || fish == null) return false;
+            int season = BarProgress.SeasonIndex(map);
+            if (season < 0 || FishTiers.InSeason(fish, season) <= 0) return false;
+            if (firstOf == null) firstOf = new List<string>();
+            string key = GenLocalDate.Year(map) + ":" + season + ":" + fish.defName;
+            if (firstOf.Contains(key)) return false;
+            firstOf.Add(key);
+            while (firstOf.Count > 60) firstOf.RemoveAt(0);
+            return true;
+        }
+
         // True the first time a name is served (of the last thirty).
         public bool Fame(string name)
         {
@@ -279,6 +297,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             Scribe_Collections.Look(ref famedNote, "famedNote", LookMode.Value);
             Scribe_Collections.Look(ref lost, "lostDishes", LookMode.Value);
+            Scribe_Collections.Look(ref firstOf, "firstOfSeason", LookMode.Value);
             Scribe_Collections.Look(ref lostNote, "lostDishNotes", LookMode.Value);
             Scribe_Values.Look(ref lostCount, "lostDishCount");
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
@@ -322,6 +341,7 @@ namespace OpenSeas
                 if (famed == null) famed = new List<string>();
                 if (famedNote == null) famedNote = new List<string>();
                 if (lost == null) lost = new List<string>();
+                if (firstOf == null) firstOf = new List<string>();
                 if (lostNote == null) lostNote = new List<string>();
                 while (lostNote.Count < lost.Count) lostNote.Add("");
                 while (famedNote.Count < famed.Count) famedNote.Add("");
