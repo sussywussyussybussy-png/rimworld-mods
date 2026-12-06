@@ -40,6 +40,10 @@
 // Each plate is paid for as usual. If every course was served in full and the evening's reviews average four stars
 // or better, the magnate pays the booking fee and the bar's name rises; if not, it falls a long way.
 //
+// HAPPY HOUR (HappyNow, set on the menu). The bar may name a stretch of its day, one to four hours long, with a
+// price of its own from half to the full worth of a plate. While it runs, plates are charged at that price in place
+// of the menu's, reviews judge that price, and seats fill half as fast again. There is none during a banquet.
+//
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
@@ -89,6 +93,8 @@ namespace OpenSeas
         public int wantQuality, wantReward, wantUntil;
         // the menu
         public float markup = 1f;
+        public int happyStart = 15, happyLength;        // a length of 0 is no happy hour
+        public float happyMarkup = 0.8f;
         public List<ThingDef> offMenu = new List<ThingDef>();
         public bool pourSake = true;
         public bool setCondiments = true;
@@ -131,6 +137,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref wantReward, "wantReward");
             Scribe_Values.Look(ref wantUntil, "wantUntil");
             Scribe_Values.Look(ref markup, "markup", 1f);
+            Scribe_Values.Look(ref happyStart, "happyStart", 15);
+            Scribe_Values.Look(ref happyLength, "happyLength");
+            Scribe_Values.Look(ref happyMarkup, "happyMarkup", 0.8f);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
@@ -169,6 +178,9 @@ namespace OpenSeas
                     if (soldDefs[i] == null || i >= soldCounts.Count) { soldDefs.RemoveAt(i); if (i < soldCounts.Count) soldCounts.RemoveAt(i); }
                 offMenu.RemoveAll(delegate(ThingDef d) { return d == null; });
                 if (markup < 0.5f || markup > 3f) markup = 1f;
+                if (happyMarkup < 0.5f || happyMarkup > 1f) happyMarkup = 0.8f;
+                happyStart = Mathf.Clamp(happyStart, OpenHour, CloseHour - 1);
+                happyLength = Mathf.Clamp(happyLength, 0, 4);
             }
         }
 
@@ -283,6 +295,19 @@ namespace OpenSeas
             get { return HostAvailable && host.Position.InHorDistOf(InteractionCell, 2.9f); }
         }
 
+        public bool HappyNow
+        {
+            get
+            {
+                if (happyLength <= 0 || BanquetOn || !Spawned) return false;
+                int h = GenLocalDate.HourOfDay(Map);
+                return h >= happyStart && h < Mathf.Min(CloseHour, happyStart + happyLength);
+            }
+        }
+
+        // What a plate is charged at just now.
+        public float PriceNow { get { return HappyNow ? happyMarkup : markup; } }
+
         public bool Hours
         {
             get { int h = GenLocalDate.HourOfDay(Map); return h >= OpenHour && h < CloseHour; }
@@ -334,6 +359,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn ? 1f : 0.3f + reputation / 180f;
+            if (HappyNow) chance *= 1.5f;
             for (int i = 0; i < SeatCount; i++)
             {
                 if (!SeatFree(i) || !Rand.Chance(chance)) continue;
@@ -696,9 +722,11 @@ namespace OpenSeas
                 }
             }
             // what the menu asks
-            float dear = purse == Diners.Magnate ? 0f : MarkupStars(markup, purse == Diners.Pauper);
+            bool happy = HappyNow;
+            float charged = PriceNow;
+            float dear = purse == Diners.Magnate ? 0f : MarkupStars(charged, purse == Diners.Pauper);
             if (dear < 0f) why += ", and dear at the price";
-            else if (dear > 0f) why += ", and a bargain";
+            else if (dear > 0f) why += happy ? ", and a bargain at happy hour" : ", and a bargain";
             stars += dear;
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             if (feast) { banquetStars += stars; banquetPlates++; }
@@ -707,7 +735,7 @@ namespace OpenSeas
             if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             price += drink + sides;
-            price *= Diners.PriceFactor(purse) * markup;
+            price *= Diners.PriceFactor(purse) * charged;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
@@ -845,6 +873,7 @@ namespace OpenSeas
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
             if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);
+            if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(CloseHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (wantDef != null)
             {
@@ -999,6 +1028,14 @@ namespace OpenSeas
             float stars = Building_SushiBar.MarkupStars(bar.markup, false);
             l.Label("Prices: " + Mathf.RoundToInt(bar.markup * 100f) + "% of a plate's worth" + (stars < 0f ? " (reviews lose " + (-stars).ToString("0.#") + " stars)" : stars > 0f ? " (reviews gain half a star)" : ""));
             bar.markup = Mathf.Round(l.Slider(bar.markup, 0.7f, 2f) * 20f) / 20f;
+            int end = Mathf.Min(Building_SushiBar.CloseHour, bar.happyStart + bar.happyLength);
+            l.Label(bar.happyLength <= 0 ? "Happy hour: none" : "Happy hour: " + bar.happyStart + "h to " + end + "h, prices at " + Mathf.RoundToInt(bar.happyMarkup * 100f) + "% (seats fill half as fast again)");
+            bar.happyLength = Mathf.RoundToInt(l.Slider(bar.happyLength, 0f, 4f));
+            if (bar.happyLength > 0)
+            {
+                bar.happyStart = Mathf.RoundToInt(l.Slider(bar.happyStart, Building_SushiBar.OpenHour, Building_SushiBar.CloseHour - 1));
+                bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
+            }
             l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
             l.CheckboxLabeled("Set out wasabi and soy with raw dishes (one set a plate, from the stock ring)", ref bar.setCondiments, "A raw dish served with them gains half a star and is charged for the set at twice its worth. Other dishes do not use them.");
             l.Gap(8f);
