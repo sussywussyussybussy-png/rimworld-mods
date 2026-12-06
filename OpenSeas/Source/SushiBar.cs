@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE QUEUE FOR TOMORROW (earlyDay, earlyStage, earlyCount, earlySeated, earlyIds; EarlyQueue in BarTick, set by
+// SoldOut, counted where the queue is seated). The day after a bar sells out, people come early. In the hour
+// before it opens, up to three visitors already on the map join the queue at the door ("Waiting for the doors");
+// their wait in the queue is counted from the opening hour, not from when they came. If every one of them has
+// been given a seat by the end of the first hour, the sell-out's gain in reputation is doubled (another +1.5);
+// if any gave up or was left standing, nothing more comes of it, and a message says which. Nothing happens on
+// the bar's day off, or if nobody is about that early.
+//
 // THE NOREN (OS_Noren; BarProgress.NorenNear, NorenGrace, the driver's norenAsked). A split indigo curtain on a
 // rod, to hang across the way in. It can be walked through. A diner who sits down at a bar with a noren within
 // six cells has stepped through the curtain and left the street behind: the first five seconds of their wait
@@ -504,6 +512,8 @@ namespace OpenSeas
         public bool setCondiments = true;
         public bool pourTea = true;
         public int closeAskDay = -1, shineDay = -1, shine;  // closing up: the day it was asked for, the day its bonus is for, reviews left
+        public int earlyDay = -1, earlyStage, earlyCount, earlySeated;     // the queue for tomorrow: its day; 1 expected, 2 at the door
+        public List<int> earlyIds = new List<int>();        // who is in it and not yet seated
         public bool dayInStock;                     // a dish of the fish of the day is in the stock now (not saved)
         public bool flight;                         // tasting flights for the wealthy and the critic
         public int flightsSold;
@@ -654,6 +664,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref familyMeal, "familyMeal");
             Scribe_References.Look(ref musician, "musician");
             Scribe_Values.Look(ref lockIn, "lockIn");
+            Scribe_Values.Look(ref earlyDay, "earlyDay", -1);
+            Scribe_Values.Look(ref earlyStage, "earlyStage");
+            Scribe_Values.Look(ref earlyCount, "earlyCount");
+            Scribe_Values.Look(ref earlySeated, "earlySeated");
+            Scribe_Collections.Look(ref earlyIds, "earlyIds", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && earlyIds == null) earlyIds = new List<int>();
             Scribe_Values.Look(ref restEvery, "restEvery");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref flightsSold, "flightsSold");
@@ -1023,6 +1039,46 @@ namespace OpenSeas
 
         // ---- the late shift
         public const int LateShiftEnd = 2;
+
+        // ---- the queue for tomorrow
+        void EarlyQueue(int now)
+        {
+            if (earlyStage == 0) return;
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (day != earlyDay)
+            {
+                if (earlyStage == 2 || (day != (earlyDay + 59) % 60)) { earlyStage = 0; earlyIds.Clear(); }      // its day has gone by
+                return;
+            }
+            if (earlyStage == 1)
+            {
+                if (h < openHour - 1) return;
+                if (h >= openHour || !open || DayOffToday) { earlyStage = 0; return; }
+                earlyStage = 2;
+                for (int k = 0; k < 3 && queue.Count < QueueMost; k++)
+                {
+                    Pawn early = BarMap.Of(Map).PickGuest(this, SeatCell(0));
+                    if (early == null || queue.Contains(early)) break;
+                    queue.Add(early); queued.Add(now + 2500);          // their wait is counted from opening
+                    earlyIds.Add(early.thingIDNumber);
+                    earlyCount++;
+                    MoteMaker.ThrowText(early.DrawPos, Map, "Waiting for the doors", new Color(0.85f, 0.95f, 1f), 3.5f);
+                }
+                if (earlyCount == 0) { earlyStage = 0; return; }
+                Messages.Message(Label + " sold out yesterday, and " + earlyCount + (earlyCount == 1 ? " person is" : " people are") + " at the door an hour before it opens. Seat " + (earlyCount == 1 ? "them" : "them all") + " within the first hour and yesterday's talk doubles.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (h < openHour + 1) return;
+            earlyStage = 0;
+            bool all = earlySeated >= earlyCount;
+            earlyIds.Clear();
+            if (all)
+            {
+                reputation = Mathf.Clamp(reputation + 1.5f, 0f, 100f);
+                Messages.Message("Everyone who queued early at " + Label + " was seated within the hour. Yesterday's sell-out is talked of twice over (reputation +1.5).", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else Messages.Message("Not everyone who queued early at " + Label + " got a seat in the first hour (" + earlySeated + " of " + earlyCount + "). Nothing more comes of yesterday's sell-out.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
 
         // ---- the set of the season
         static int[] styleDishes;           // how many dishes there are of each style
@@ -1422,6 +1478,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
             if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
+            try { EarlyQueue(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue for tomorrow: " + e, 81223459); }
             try { CloseUp(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] closing up: " + e, 81223455); }
             try { CallMusician(); Tune(); }
@@ -1531,7 +1589,12 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
                     Pawn first = queue[at];
                     queue.RemoveAt(at); queued.RemoveAt(at);
-                    if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(first, i); continue; }
+                    if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some))
+                    {
+                        if (earlyIds.Remove(first.thingIDNumber)) earlySeated++;
+                        Seat(first, i);
+                        continue;
+                    }
                 }
                 full = false;
                 if (!Rand.Chance(chance)) continue;
@@ -1854,6 +1917,7 @@ namespace OpenSeas
             }
             if (gone == null) return;
             soldOutDay = day;
+            earlyDay = (day + 1) % 60; earlyStage = 1; earlyCount = 0; earlySeated = 0; earlyIds.Clear();
             reputation = Mathf.Clamp(reputation + 1.5f, 0f, 100f);
             MoteMaker.ThrowText(DrawPos, Map, "Sold out", new Color(1f, 0.85f, 0.4f), 5f);
             Sound("OS_Bar_Bell");
@@ -3339,6 +3403,8 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
+            if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
+            else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
