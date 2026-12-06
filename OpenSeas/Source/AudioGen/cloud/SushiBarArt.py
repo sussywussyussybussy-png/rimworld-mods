@@ -417,3 +417,18 @@ def catch_board():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'CatchBoardRead.png')
 
 catch_board()
+
+# ---- the Show them the door button: an open doorway and an arrow out of it
+def icon_door():
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([90, 60, 330, 460], radius=14, fill=(110, 76, 46, 255))
+    d.rectangle([116, 86, 304, 460], fill=(30, 34, 44, 255))
+    d.polygon([(116, 86), (236, 130), (236, 460), (116, 460)], fill=(170, 120, 70, 255))
+    d.ellipse([204, 270, 226, 292], fill=(236, 200, 90, 255))
+    d.line([(270, 280), (420, 280)], fill=(120, 30, 26, 255), width=60)
+    d.polygon([(400, 200), (490, 280), (400, 360)], fill=(120, 30, 26, 255))
+    d.line([(270, 280), (414, 280)], fill=(236, 90, 80, 255), width=36)
+    d.polygon([(408, 226), (470, 280), (408, 334)], fill=(236, 90, 80, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BarDoor.png')
+
+icon_door()

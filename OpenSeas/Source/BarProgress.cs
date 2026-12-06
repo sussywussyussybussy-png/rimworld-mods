@@ -51,6 +51,8 @@ namespace OpenSeas
         public List<string> regularUsual = new List<string>(); // each one's usual, as a dish's def name ("" for none yet)
         public Pawn critic;
         public int nextCritic, plaques;
+        public Pawn rival;              // a diner sent by a rival bar to give a bad review, while they sit (Rival)
+        public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
 
         // True the first time a name is served (of the last thirty).
@@ -107,6 +109,8 @@ namespace OpenSeas
             Scribe_References.Look(ref critic, "critic");
             Scribe_Values.Look(ref nextCritic, "nextCritic");
             Scribe_Values.Look(ref plaques, "plaques");
+            Scribe_References.Look(ref rival, "rival");
+            Scribe_Values.Look(ref nextRival, "nextRival");
             Scribe_Collections.Look(ref famed, "famed", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -412,6 +416,63 @@ namespace OpenSeas
                 Messages.Message(r.LabelShort + ", a regular at the bar, has come along with them.", new LookTargets(r), MessageTypeDefOf.PositiveEvent, false);
                 return;                                 // one at a time
             }
+        }
+    }
+
+    // A bar that is well known has rivals. Now and then one of them pays a visitor to sit down, eat, and complain: one
+    // star whatever is served, and a review worth three. A host who is good with people (Social 8) can tell before the
+    // plate goes out, and the bar can then show them the door, which the other diners rather enjoy.
+    public static class Rival
+    {
+        public const int Weight = 3;
+        public const int SpotSkill = 8;
+        const int Day = 60000;
+
+        public static bool Is(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.rival == p;
+        }
+
+        // Somebody has just sat down at this bar: they may be the one.
+        public static void Seated(Building_SushiBar bar, Pawn guest, int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || guest == null || bar == null || w.rival != null || bar.BanquetOn) return;
+            if (w.nextRival == 0) w.nextRival = now + Rand.Range(6 * Day, 10 * Day);
+            if (now < w.nextRival || bar.reputation < 60f) return;
+            if (Critic.Is(guest) || Regulars.Is(guest) || !Rand.Chance(0.3f)) return;
+            w.rival = guest;
+            w.nextRival = now + Rand.Range(12 * Day, 18 * Day);
+        }
+
+        // One who has got up and gone is forgotten.
+        public static void Tidy()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.rival == null) return;
+            Pawn p = w.rival;
+            if (p.Dead || p.Destroyed || !p.Spawned || p.jobs == null || !(p.jobs.curDriver is JobDriver_DineAtBar)) w.rival = null;
+        }
+
+        public static void Done()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w != null) w.rival = null;
+        }
+
+        // The rival's diner, if they sit at this bar with nothing in front of them yet and the host can tell.
+        public static Pawn Spotted(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.rival == null || bar == null || !bar.Spawned) return null;
+            Pawn p = w.rival;
+            if (!p.Spawned || p.jobs == null) return null;
+            JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+            if (d == null || d.Bar != bar || !d.Unserved) return null;
+            Pawn host = bar.host;
+            if (host == null || host.skills == null || !bar.HostAtPost) return null;
+            return host.skills.GetSkill(SkillDefOf.Social).Level >= SpotSkill ? p : null;
         }
     }
 

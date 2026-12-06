@@ -45,6 +45,11 @@
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
 //
+// A RIVAL'S DINER (Rival, in BarProgress.cs). At reputation 60 and over, once in a fortnight or so, one of the people
+// who sit down has been paid by a rival bar: whatever they are served they give one star, in a review that counts as
+// three. Before the plate goes out, a host with Social 8 who is at their post can tell (the bar's pane says so), and
+// the Show them the door button sends them off with no review, which gains the bar a little.
+//
 // THE USUAL (Regulars.Usual). The dish that won a regular over is their usual. They take it whenever the stock has
 // it, whatever else their taste or purse would reach for, think half a star better of the bar for it and tip a
 // quarter more. It is shown beside their name on the bar's pane and over their head as they sit down.
@@ -128,7 +133,7 @@ namespace OpenSeas
         public List<int> tasteAsked = new List<int>(), tasteUnmet = new List<int>();     // by Diners' taste numbers
 
         static JobDef dineDef, tendDef;
-        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon;
+        static Texture2D openIcon, hostIcon, menuIcon, ledgerIcon, yesIcon, noIcon, doorIcon;
         static readonly float[] starsByQuality = { 1f, 2f, 3f, 3.5f, 4f, 4.5f, 5f };
 
         public static JobDef DineDef { get { if (dineDef == null) dineDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_DineAtBar"); return dineDef; } }
@@ -381,6 +386,7 @@ namespace OpenSeas
             }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             Requests(now);
+            Rival.Tidy();
             try { Banquet(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the banquet: " + e, 81223391); }
             if (!open || !Hours || !HostAvailable) return;
@@ -423,6 +429,7 @@ namespace OpenSeas
             if (guest.CurJobDef != DineDef) return;
             seats[i] = guest;
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
+            Rival.Seated(this, guest, Find.TickManager.TicksGame);
             BarMap.Of(Map).Dined(guest);
             ThingDef usual = Regulars.Usual(guest);
             MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest) + (usual == null ? "" : ", the usual: " + usual.label), new Color(0.85f, 0.95f, 1f), 4f);
@@ -789,6 +796,8 @@ namespace OpenSeas
             else if (dear > 0f) why += happy ? ", and a bargain at happy hour" : ", and a bargain";
             stars += dear;
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
+            bool rival = Rival.Is(diner);
+            if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
             if (feast) { banquetStars += stars; banquetPlates++; }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
@@ -823,7 +832,12 @@ namespace OpenSeas
                     Messages.Message(diner.LabelShort + " ate \"" + dishName + "\" at " + Label + ", and will be telling people about it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
-            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : 1);
+            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + ".", critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            if (rival)
+            {
+                Rival.Done();
+                Messages.Message(diner.LabelShort + " was paid by a rival bar to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+            }
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
@@ -857,7 +871,8 @@ namespace OpenSeas
             if (diner == null) return;
             walkouts++;
             if (BanquetOn) { banquetStars += empty ? 2f : 1f; banquetPlates++; }
-            int weight = Critic.Is(diner) ? Critic.Weight : 1;
+            int weight = Critic.Is(diner) ? Critic.Weight : Rival.Is(diner) ? Rival.Weight : 1;
+            if (Rival.Is(diner)) Rival.Done();
             if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left.", weight);
             else Review(1f, diner.LabelShort + ": 1 star. Nobody served them.", weight);
             if (weight > 1) Critic.Verdict(this, diner, empty ? 2f : 1f, null);
@@ -965,6 +980,8 @@ namespace OpenSeas
             if (next != null) sb.AppendLine(next);
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + ")");
+            Pawn plant = Rival.Spotted(this);
+            if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
@@ -1008,6 +1025,18 @@ namespace OpenSeas
                 icon = ledgerIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarLedger(this)); }
             };
+            Pawn plant = Rival.Spotted(this);
+            if (plant != null)
+            {
+                if (doorIcon == null) doorIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarDoor", false) ?? BaseContent.BadTex;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Show " + plant.LabelShort + " the door",
+                    defaultDesc = host.LabelShort + " has seen this kind before: " + plant.LabelShort + " was sent by a rival bar to eat here and write a one-star review that counts as three. Send them off before the plate goes out and there is no review at all, and the other diners think the better of the bar.",
+                    icon = doorIcon,
+                    action = delegate { ShowTheDoor(plant); }
+                };
+            }
             if (banquetStage == 1)
             {
                 if (yesIcon == null) yesIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BanquetYes", false) ?? BaseContent.BadTex;
@@ -1028,6 +1057,17 @@ namespace OpenSeas
                     action = delegate { DeclineBanquet(); }
                 };
             }
+        }
+
+        void ShowTheDoor(Pawn plant)
+        {
+            if (plant == null || !Rival.Is(plant) || plant.jobs == null) return;
+            Rival.Done();
+            for (int i = 0; i < seats.Count; i++) if (seats[i] == plant) seats[i] = null;
+            if (plant.jobs.curDriver is JobDriver_DineAtBar) plant.jobs.EndCurrentJob(JobCondition.InterruptForced, true, true);
+            reputation = Mathf.Min(100f, reputation + 3f);
+            Sound("OS_Bar_Bell");
+            Messages.Message((host != null ? host.LabelShort : "The host") + " showed " + plant.LabelShort + " the door, politely and in front of everybody. A rival's money has been wasted.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         void PickHost()
