@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SET MENU (setA, setB on the menu; lastSet; the driver's tookSet). The bar may offer two dishes as a pair. When
+// both are in the stock, four diners in ten who had no other wish (no request, no fish pointed at, no usual, no
+// banquet) take the set: they are served both plates at once, pay nine tenths of the two together, and judge the
+// pair by the worse of them. The review says so, and both plates count in the ledger's sales.
+//
 // OPENING HOURS (openHour, closeHour on the menu; HourCrowd, HourPrice). Each bar keeps its own hours: it may open
 // from 6h to 20h and must close at least four hours later, by midnight. Before noon is lunch: seats fill a third
 // faster and plates are paid at 85%. From 22h is the late trade: seats fill at six tenths the rate and plates are
@@ -180,6 +185,9 @@ namespace OpenSeas
     public class Building_SushiBar : Building
     {
         public const float StockRadius = 6.9f;
+        public ThingDef setA, setB;             // the set menu's two dishes (both null or both set)
+        public bool lastSet;                    // the plate Serve last handed over was the set (not saved)
+        public int setsSold;
         public int openHour = 10, closeHour = 22;   // each bar keeps its own hours (set on the menu)
         public const int LunchUntil = 12, LateFrom = 22;
         public const int BanquetHour = 18;
@@ -301,6 +309,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
             Scribe_Values.Look(ref openHour, "openHour", 10);
+            Scribe_Defs.Look(ref setA, "setA");
+            Scribe_Defs.Look(ref setB, "setB");
+            Scribe_Values.Look(ref setsSold, "setsSold");
             Scribe_Values.Look(ref closeHour, "closeHour", 22);
             Scribe_References.Look(ref cat, "barCat");
             Scribe_Values.Look(ref catDay, "catDay", -1);
@@ -1174,6 +1185,7 @@ namespace OpenSeas
         public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request, out ThingDef fish)
         {
             def = null; quality = 2; value = 0f; request = false; fish = null;
+            lastSet = false;
             List<Thing> stock = Stock();
             if (stock.Count == 0) return false;
             Thing pick = null;
@@ -1193,6 +1205,33 @@ namespace OpenSeas
                 {
                     int owed = BanquetOwed(Diners.StyleOf(stock[i].def));
                     if (owed > most || (owed > 0 && owed == most && pick != null && stock[i].MarketValue > pick.MarketValue)) { most = owed; pick = stock[i]; }
+                }
+            }
+            // the set menu, for one with no wish of their own
+            if (pick == null && !BanquetOn && setA != null && setB != null && setA != setB && Rand.Chance(0.4f))
+            {
+                Thing first = null, second = null;
+                for (int i = 0; i < stock.Count; i++)
+                {
+                    if (first == null && stock[i].def == setA) first = stock[i];
+                    else if (second == null && stock[i].def == setB) second = stock[i];
+                }
+                if (first != null && second != null)
+                {
+                    CompDish ca = first.TryGetComp<CompDish>(), cb = second.TryGetComp<CompDish>();
+                    int qa = ca == null ? 2 : (int)ca.Quality, qb = cb == null ? 2 : (int)cb.Quality;
+                    def = setA;
+                    quality = Math.Min(qa, qb);
+                    fish = ca == null ? null : ca.fish;
+                    lastName = null;
+                    value = (first.MarketValue + second.MarketValue) * 0.9f;
+                    Thing a1 = first.stackCount > 1 ? first.SplitOff(1) : first;
+                    if (!a1.Destroyed) a1.Destroy(DestroyMode.Vanish);
+                    Thing b1 = second.stackCount > 1 ? second.SplitOff(1) : second;
+                    if (!b1.Destroyed) b1.Destroy(DestroyMode.Vanish);
+                    lastSet = true;
+                    setsSold++;
+                    return true;
                 }
             }
             if (pick == null)
@@ -1246,13 +1285,25 @@ namespace OpenSeas
 
             float stars = starsByQuality[(int)q];
             string why = "";
+            JobDriver_DineAtBar setDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            bool tookSet = setDriver != null && setDriver.tookSet && setB != null;
+            if (tookSet)
+            {
+                why = ", the set menu with " + setB.label + ", judged by the worse plate";
+                try
+                {
+                    if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += setB.GetStatValueAbstract(StatDefOf.Nutrition);
+                    Sold(setB, Diners.Any, true);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the set menu: " + e, 81223405); }
+            }
             bool seated = BarProgress.SeatAt(Map, diner.Position);
             bool known = false;
             try { known = Knows(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
             if (known) waited /= 2;
-            if (waited > 1200) { stars -= seated ? 0.5f : 1f; why = ", after a long wait"; }
-            else if (waited > 600 && !seated) { stars -= 0.5f; why = ", after a wait"; }
+            if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
+            else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
             if (BarProgress.LanternNear(this)) stars += 0.5f;
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
@@ -1572,6 +1623,7 @@ namespace OpenSeas
             for (int i = 0; i < seats.Count; i++)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
+            if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + " at 90% (" + setsSold + " sold)");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats"));
             int tabs = Regulars.TabTotal();
@@ -1921,7 +1973,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 480f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 540f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -1960,6 +2012,27 @@ namespace OpenSeas
                     opts.Add(new FloatMenuOption(pick.LabelCap, delegate { bar.SetHouse(pick); }));
                 }
                 Find.WindowStack.Add(new FloatMenu(opts));
+            }
+            if (l.ButtonText("Set menu, first plate: " + (bar.setA == null ? "none" : bar.setA.LabelCap)))
+            {
+                var first = new List<FloatMenuOption>();
+                first.Add(new FloatMenuOption("None (no set menu)", delegate { bar.setA = null; bar.setB = null; }));
+                for (int i = 0; i < dishes.Count; i++)
+                {
+                    ThingDef one = dishes[i];
+                    if (one != bar.setB) first.Add(new FloatMenuOption(one.LabelCap, delegate { bar.setA = one; }));
+                }
+                Find.WindowStack.Add(new FloatMenu(first));
+            }
+            if (bar.setA != null && l.ButtonText("Set menu, second plate: " + (bar.setB == null ? "pick one" : bar.setB.LabelCap + "  (the pair at 90%; four diners in ten take it)")))
+            {
+                var second = new List<FloatMenuOption>();
+                for (int i = 0; i < dishes.Count; i++)
+                {
+                    ThingDef two = dishes[i];
+                    if (two != bar.setA) second.Add(new FloatMenuOption(two.LabelCap, delegate { bar.setB = two; }));
+                }
+                Find.WindowStack.Add(new FloatMenu(second));
             }
             string seasonLine = BarProgress.SeasonLine(bar.Map);
             if (seasonLine != null) l.Label(seasonLine + ".");
@@ -2186,6 +2259,7 @@ namespace OpenSeas
         bool ready;                         // its dish has been seen in the stock
         public bool booked;                 // they had a reservation
         public bool late;                   // they sat down after last orders
+        public bool tookSet;                // they were served the set menu: two plates
 
         public Building_SushiBar Bar { get { return job.targetA.Thing as Building_SushiBar; } }
         public int Waited { get { return waited; } }
@@ -2207,6 +2281,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref pointed, "pointed");
             Scribe_Values.Look(ref booked, "booked");
             Scribe_Values.Look(ref late, "late");
+            Scribe_Values.Look(ref tookSet, "tookSet");
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -2235,7 +2310,7 @@ namespace OpenSeas
                     ready = true;
                 }
                 if (++serving < bar.ServeTicksNow) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; tookSet = bar.lastSet; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
