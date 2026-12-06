@@ -294,6 +294,16 @@ namespace OpenSeas
                 if (wake != null) lines.Add(wake);
                 string swimming = FishSwim.SwimmingLine(map);
                 if (swimming != null) lines.Add(swimming);
+                // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate
+                foreach (Building_SushiBar talkBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    if (talkBar == null || !talkBar.Spawned || talkBar.TalkDish == null) continue;
+                    int talkLive;
+                    int plates = Count(map, talkBar.TalkDish, out talkLive);
+                    int hours = Mathf.Max(1, Mathf.CeilToInt((talkBar.talkUntil - Find.TickManager.TicksGame) / 2500f));
+                    lines.Add("Talked about in town: the " + talkBar.TalkDish.label + " at " + talkBar.Label + ", for " + (hours >= 48 ? (hours / 24) + " more days" : hours + (hours == 1 ? " more hour" : " more hours"))
+                        + ". " + (plates > 0 ? plates + (plates == 1 ? " plate" : " plates") + " in store." : "None in store: whoever comes for it will be let down."));
+                }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake on the catch board: " + e, 81223496); }
             try
