@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LATE SHIFT (lateShift on the menu; LateShiftNow, LateShift in BarTick, lateOn). A bar with an apprentice may
+// stay open from 22h (or from its closing hour, if that is later) until 2h. When the late shift begins, the
+// apprentice and the host change places if the apprentice is up and able, and change back when it is over and the
+// seats are empty; if the apprentice is asleep the day host carries on, so give the apprentice a night schedule.
+// The late crowd is thin (seats fill at half the pace, and most visitors are asleep), pays half as much again,
+// and when it drinks sake it makes a scene one time in four instead of one in twelve.
+//
 // EXPORT ORDERS (exportDef, exportCount, exportPay, exportUntil, exportFaction, nextExport; Exports in BarTick, the
 // "Send the order" button, ShipExport). A bar with a name (reputation 25) is, every two or three weeks, sent an
 // order from a friendly faction for something the bar's kitchen bottles: soy sauce, aged soy, sake or pickles, ten
@@ -361,6 +368,8 @@ namespace OpenSeas
         public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
         public List<int> hostTimes = new List<int>();       // and how often
         public Pawn apprentice;             // the second pair of hands
+        public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
+        public bool lateOn;                 // the late shift has begun and the two have changed places for it
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
         public List<int> queued = new List<int>();          // when each joined
@@ -402,6 +411,8 @@ namespace OpenSeas
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_Values.Look(ref covering, "covering");
+            Scribe_Values.Look(ref lateShift, "lateShift");
+            Scribe_Values.Look(ref lateOn, "lateOn");
             Scribe_Values.Look(ref reputation, "reputation");
             Scribe_Values.Look(ref served, "served");
             Scribe_Values.Look(ref reviews, "reviews");
@@ -714,7 +725,37 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { int h = GenLocalDate.HourOfDay(Map); return h >= openHour && h < closeHour; }
+            get { int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+        }
+
+        // ---- the late shift
+        public const int LateShiftEnd = 2;
+
+        public bool LateShiftNow
+        {
+            get
+            {
+                if (!lateShift || !Spawned || apprentice == null) return false;
+                int h = GenLocalDate.HourOfDay(Map);
+                return h < LateShiftEnd || h >= Mathf.Max(LateFrom, closeHour);
+            }
+        }
+
+        void LateShift()
+        {
+            bool late = LateShiftNow && open;
+            if (late && !lateOn)
+            {
+                if (apprentice == null || covering || !Fit(apprentice, Map) || AnySeated) return;
+                Pawn was = host; host = apprentice; apprentice = was;
+                lateOn = true;
+                Messages.Message("The late shift has begun at " + Label + ": " + host.LabelShort + " has the bar until " + LateShiftEnd + "h.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            else if (!late && lateOn && !AnySeated)
+            {
+                lateOn = false;
+                if (apprentice != null && !covering) { Pawn was = host; host = apprentice; apprentice = was; }
+            }
         }
 
         void CallHost()
@@ -741,6 +782,8 @@ namespace OpenSeas
             }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
+            try { LateShift(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
             Requests(now);
             Murmur();
@@ -1111,12 +1154,12 @@ namespace OpenSeas
         // ---- opening hours
         public float HourCrowd
         {
-            get { int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 1.33f : h >= LateFrom ? 0.6f : 1f; }
+            get { if (LateShiftNow) return 0.5f; int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 1.33f : h >= LateFrom ? 0.6f : 1f; }
         }
 
         public float HourPrice
         {
-            get { int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 0.85f : h >= LateFrom ? 1.25f : 1f; }
+            get { if (LateShiftNow) return 1.5f; int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 0.85f : h >= LateFrom ? 1.25f : 1f; }
         }
 
         public bool BanquetHours { get { return openHour <= BanquetHour && closeHour >= BanquetHour + 2; } }
@@ -2002,7 +2045,7 @@ namespace OpenSeas
                     Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
                     if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                     why += ", with sake";
-                    if (Rand.Chance(1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
+                    if (Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
                     else if (regular && !feast && Rand.Chance(1f / 3f))
                     {
                         // a second bottle, bought whole and left behind the bar with their name on it
@@ -2290,6 +2333,7 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: prices at 150%, a thin crowd");
             if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
             if (wantDef != null)
             {
@@ -2868,7 +2912,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 690f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 720f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -2898,6 +2942,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
+            l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
