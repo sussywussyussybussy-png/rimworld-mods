@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HEALTH INSPECTOR (Inspection in BarTick, Faults; nextInspection, cleanBills). A bar with a name (reputation 30)
+// is inspected every fifteen days or so, with a day's warning by letter. Nobody walks in: the inspector's findings
+// arrive as a letter. What is counted, within the stock ring: filth on the floor (the first three pieces are
+// forgiven) and stacks of food that have begun to go off. A clean bar gets a clean bill of health: three reputation,
+// and from then until the next inspection every review mentions nothing but one diner in five notices the
+// certificate, for half a star. Faults cost a fine in silver (40 a piece of filth, 60 a spoiling stack, 400 at
+// most), taken from the colony's silver on this map; what cannot be paid costs reputation instead, and any failed
+// inspection costs three. The inspect pane counts the faults as they stand, and the days to the next visit.
+//
 // THE KEPT BOTTLE (Regulars.HasBottle, KeepBottle; BarWorld.bottleKeepers). A regular who drinks sake at the bar may
 // (one time in three, if there is a second bottle in the stock) buy a whole bottle and leave it behind the bar
 // with their name on it: the bottle is paid for there and then. After that their sake is poured from it: it takes
@@ -254,6 +263,8 @@ namespace OpenSeas
         public bool catWelcome = true;
         public Pawn cat;
         public int catDay = -1, nextCat;
+        public int nextInspection, cleanBills;
+        public bool inspectionWarned, cleanNow;
         float nextMurmur, nextShamisen;         // real time, not saved
         public int lastOrdersDay = -1;
         public Pawn patterHost;                             // whose memory the two lists below are
@@ -331,6 +342,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
+            Scribe_Values.Look(ref nextInspection, "nextInspection");
+            Scribe_Values.Look(ref cleanBills, "cleanBills");
+            Scribe_Values.Look(ref inspectionWarned, "inspectionWarned");
+            Scribe_Values.Look(ref cleanNow, "cleanNow");
             Scribe_Values.Look(ref lastOrdersDay, "lastOrdersDay", -1);
             Scribe_Values.Look(ref openHour, "openHour", 10);
             Scribe_Defs.Look(ref setA, "setA");
@@ -594,6 +609,8 @@ namespace OpenSeas
             Requests(now);
             Murmur();
             LastOrders();
+            try { Inspection(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
             try { Birthday(now); }
@@ -941,6 +958,66 @@ namespace OpenSeas
             if (seated < 2) return;
             nextMurmur = real + 5.5f;
             Sound("OS_Bar_Murmur");
+        }
+
+        // ---- the health inspector
+        public void Faults(out int filth, out int spoiling)
+        {
+            filth = 0; spoiling = 0;
+            if (!Spawned) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t == null) continue;
+                    if (t.def.category == ThingCategory.Filth) { filth++; continue; }
+                    if (t.def.category != ThingCategory.Item || t.def.ingestible == null) continue;
+                    CompRottable rot = t.TryGetComp<CompRottable>();
+                    if (rot != null && rot.Stage != RotStage.Fresh) spoiling++;
+                }
+            }
+        }
+
+        void Inspection(int now)
+        {
+            if (nextInspection == 0) { nextInspection = now + Rand.Range(10 * Day, 15 * Day); return; }
+            if (!open || reputation < 30f) { if (now > nextInspection - Day) nextInspection = now + Day; inspectionWarned = false; return; }
+            if (!inspectionWarned && now >= nextInspection - Day)
+            {
+                inspectionWarned = true;
+                Find.LetterStack.ReceiveLetter("Inspector tomorrow", "The health inspector will look over " + Label + " in a day. What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off. A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+            if (now < nextInspection) return;
+            nextInspection = now + Rand.Range(13 * Day, 17 * Day);
+            inspectionWarned = false;
+            int filth, spoiling;
+            Faults(out filth, out spoiling);
+            int over = Math.Max(0, filth - 3);
+            if (over == 0 && spoiling == 0)
+            {
+                cleanBills++; cleanNow = true;
+                reputation = Mathf.Min(100f, reputation + 3f);
+                Sound("OS_Bar_Bell");
+                Find.LetterStack.ReceiveLetter("A clean bill of health", "The inspector found nothing to write down at " + Label + ". The certificate goes up behind the bar (its " + cleanBills + (cleanBills == 1 ? "st" : cleanBills == 2 ? "nd" : cleanBills == 3 ? "rd" : "th") + "): the bar's name rises, and until the next inspection one diner in five will notice it, for half a star.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                return;
+            }
+            cleanNow = false;
+            int fine = Math.Min(400, over * 40 + spoiling * 60), owed = fine;
+            List<Thing> silver = Map.listerThings.ThingsOfDef(ThingDefOf.Silver);
+            for (int i = silver.Count - 1; i >= 0 && owed > 0; i--)
+            {
+                Thing s = silver[i];
+                if (s == null || !s.Spawned || s.IsForbidden(Faction.OfPlayer) || s.Position.Fogged(Map)) continue;
+                int take = Math.Min(owed, s.stackCount);
+                owed -= take;
+                if (take >= s.stackCount) s.Destroy(DestroyMode.Vanish); else s.stackCount -= take;
+            }
+            float lost = 3f + owed / 40f;
+            reputation = Mathf.Max(0f, reputation - lost);
+            Find.LetterStack.ReceiveLetter("The inspector's findings", "The health inspector has been over " + Label + " and was not pleased: " + filth + " pieces of filth on the floor" + (spoiling > 0 ? " and " + spoiling + " stacks of food going off" : "") + " within its ring.\n\nThe fine is " + fine + " silver" + (owed > 0 ? ", of which " + owed + " could not be found and is taken out of the bar's good name instead" : ", taken from the colony's silver") + ". The bar's reputation falls by " + lost.ToString("0.#") + ".", LetterDefOf.NegativeEvent, new LookTargets(this));
         }
 
         // ---- the cat at the back door
@@ -1440,6 +1517,7 @@ namespace OpenSeas
             catch (Exception) { }
             if (signature) stars += 0.5f;
             if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
+            if (cleanNow && Rand.Chance(0.2f)) { stars += 0.5f; why += ", under a clean bill of health"; }
             // to their taste, or not
             int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
             bool feast = BanquetOn;
@@ -1798,6 +1876,12 @@ namespace OpenSeas
             {
                 BarWorld bw = BarWorld.Get;
                 if (bw != null && bw.birthday != null && bw.birthdayBar == this) sb.AppendLine("Birthday today: " + bw.birthday.LabelShort + (bw.birthday.Spawned ? " (here)" : " (expected from " + PartyHour + "h)"));
+            }
+            if (Spawned && nextInspection > 0 && reputation >= 30f)
+            {
+                int dirt, off;
+                Faults(out dirt, out off);
+                sb.AppendLine("Inspector in " + (Mathf.Max(0, nextInspection - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days. Now: " + dirt + " filth (3 forgiven), " + off + " spoiling." + (cleanNow ? " Clean bill held." : ""));
             }
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
