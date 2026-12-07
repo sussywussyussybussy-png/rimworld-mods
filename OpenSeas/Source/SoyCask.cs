@@ -107,6 +107,32 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the soy cask: " + e, 81223434); }
         }
 
+        // CELLAR BOOK: what is in this cask and how far along, in one line.
+        public string StateLine()
+        {
+            int soy = 0, old = 0;
+            List<Thing> a = Holding(SoyName), b = Holding(AgedName);
+            for (int i = 0; i < a.Count; i++) soy += a[i].stackCount;
+            for (int i = 0; i < b.Count; i++) old += b[i].stackCount;
+            if (soy == 0 && old == 0) return "empty.";
+            string s = "";
+            if (soy > 0) s += soy + " soy, " + ((AgeTicks - aged) / 60000f).ToString("0.#") + " days from aged";
+            if (old > 0) s += (s.Length > 0 ? "; " : "") + old + " aged soy, " + ((AgeTicks - aged2) / 60000f).ToString("0.#") + " days from two-year";
+            return s + ".";
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            yield return new Command_Action
+            {
+                defaultLabel = "Cellar book",
+                defaultDesc = "Everything the colony is keeping and ageing on this map: each cask and its clocks, and what is in store of soy, sake, tea, ice and the rest.",
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/AgedSoy", false) ?? BaseContent.BadTex,
+                action = delegate { Find.WindowStack.Add(new Dialog_CellarBook(Map)); }
+            };
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
