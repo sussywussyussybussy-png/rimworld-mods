@@ -5934,4 +5934,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE COOK IN THE BOOK (GuestBook.cs, FoundOwn): a cook who finds a new entry in the guest book about a plate of their own. -->
+  <ThoughtDef>
+    <defName>OS_FoundOwnName</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found my name in the guest book</label>
+        <description>There is a new page in the guest book, and under what they said is my name: cooked by me. I read it twice.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -60,6 +60,7 @@ namespace OpenSeas
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
         public List<string> famedNote = new List<string>();    // beside each: who cooked it, who ate it and the stars ("" on old ones)
         public List<string> scrawls = new List<string>();      // A PAGE TORN OUT (GuestBook.cs): what walkouts scrawled
+        public List<int> ownIds = new List<int>(), ownCounts = new List<int>();     // THE COOK IN THE BOOK: entries of their own each cook has found
         public string firstPage;                               // THE BOOK'S FIRST PAGE (GuestBook.cs): kept for good
         public List<string> guestBook = new List<string>();    // the guest book's entries, newest last (GuestBook.cs)
         public string bookLine;         // the best thing said today, and its stars and day, until the day is over
@@ -529,6 +530,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref lostCount, "lostDishCount");
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
             Scribe_Values.Look(ref firstPage, "firstPage");
+            Scribe_Collections.Look(ref ownIds, "ownIds", LookMode.Value);
+            Scribe_Collections.Look(ref ownCounts, "ownCounts", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (ownIds == null || ownCounts == null || ownIds.Count != ownCounts.Count)) { ownIds = new List<int>(); ownCounts = new List<int>(); }
             Scribe_Collections.Look(ref scrawls, "scrawls", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && scrawls == null) scrawls = new List<string>();
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);

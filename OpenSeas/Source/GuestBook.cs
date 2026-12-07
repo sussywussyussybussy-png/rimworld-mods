@@ -10,6 +10,11 @@
 // unsealed one, whatever its stars. A sealed entry counts as three toward the book's beauty, and when the book
 // is full it is the oldest unsealed entry that makes room, never a sealed one (unless every page is sealed).
 //
+// THE COOK IN THE BOOK (Heard with the cook's name; OwnEntries, FoundOwn; BarWorld.ownIds, ownCounts; in
+// Readers; the thought OS_FoundOwnName). An entry now ends with who cooked the plate. A colonist turning the
+// pages who finds an entry of their own that they have not seen before is pleased for two days, more than by
+// the book in general; each entry does it once, however many times it is read.
+//
 // A PAGE TORN OUT (BarWorld.scrawls; Scrawl, from the bar's Walkout; Scrawls, TearOut; in Beauty, the inspect
 // text, the Read window and a button on the book). One walkout in four, on a map with a guest book, scrawls
 // something in it on the way out (three such pages at most). Each scrawl takes four from the book's beauty,
@@ -48,6 +53,31 @@ namespace OpenSeas
             if (w == null) return new List<string>();
             if (w.guestBook == null) w.guestBook = new List<string>();
             return w.guestBook;
+        }
+
+        // THE COOK IN THE BOOK: how many entries name this colonist as the cook; and whether there is one they
+        // have not found before (which is then counted as found).
+        public static int OwnEntries(Pawn p)
+        {
+            if (p == null) return 0;
+            string mark = "(cooked by " + p.LabelShort + ")";
+            List<string> all = Entries();
+            int n = 0;
+            for (int i = 0; i < all.Count; i++) if (all[i] != null && all[i].Contains(mark)) n++;
+            return n;
+        }
+
+        public static bool FoundOwn(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            int own = OwnEntries(p);
+            if (w == null || own == 0) return false;
+            if (w.ownIds == null) { w.ownIds = new List<int>(); w.ownCounts = new List<int>(); }
+            int at = w.ownIds.IndexOf(p.thingIDNumber);
+            if (at < 0) { w.ownIds.Add(p.thingIDNumber); w.ownCounts.Add(own); return true; }
+            if (w.ownCounts[at] >= own) { w.ownCounts[at] = own; return false; }       // (the book drops old pages: keep in step)
+            w.ownCounts[at] = own;
+            return true;
         }
 
         // A PAGE TORN OUT
@@ -161,7 +191,9 @@ namespace OpenSeas
         }
 
         // A diner has said this of a plate. said: the words, as Diners.Voice gives them (in quotes, a space before).
-        public static void Heard(Map map, Pawn diner, ThingDef dish, float stars, string said)
+        public static void Heard(Map map, Pawn diner, ThingDef dish, float stars, string said) { Heard(map, diner, dish, stars, said, null); }
+
+        public static void Heard(Map map, Pawn diner, ThingDef dish, float stars, string said, string cook)
         {
             BarWorld w = BarWorld.Get;
             if (w == null || diner == null || dish == null || said.NullOrEmpty()) return;
@@ -174,7 +206,7 @@ namespace OpenSeas
             if (have && Signed(w.bookLine) == seal && stars <= w.bookStars) return;  // like for like: the better wins, the first on a tie
             w.bookDay = GenDate.DaysPassed;
             w.bookStars = stars;
-            w.bookLine = (seal ? Seal : "") + "Day " + (GenDate.DaysPassed + 1) + ", " + diner.LabelShort + (diner.Faction != null && !diner.Faction.IsPlayer ? " of " + diner.Faction.Name : "") + ", of the " + dish.label + ":" + said;
+            w.bookLine = (seal ? Seal : "") + "Day " + (GenDate.DaysPassed + 1) + ", " + diner.LabelShort + (diner.Faction != null && !diner.Faction.IsPlayer ? " of " + diner.Faction.Name : "") + ", of the " + dish.label + ":" + said + (cook.NullOrEmpty() ? "" : " (cooked by " + cook + ")");
         }
 
         // What will be written tonight, if nothing better is said.
@@ -213,7 +245,12 @@ namespace OpenSeas
                 bool cooks = p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking) != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 6;
                 ThoughtDef pleased = cooks ? DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ReadGuestBook") : null;
                 if (pleased != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(pleased);
-                MoteMaker.ThrowText(p.DrawPos, Map, "Reads the guest book", new Color(0.9f, 0.9f, 0.75f), 3f);
+bool own = false;
+                try { own = GuestBook.FoundOwn(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook in the book: " + e, 81223641); }
+                ThoughtDef proud = own ? DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_FoundOwnName") : null;
+                if (proud != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(proud);
+                MoteMaker.ThrowText(p.DrawPos, Map, own ? "Finds their name in the guest book" : "Reads the guest book", new Color(0.9f, 0.9f, 0.75f), 3f);
             }
         }
 

@@ -7122,7 +7122,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] compliments to the cook: " + e, 81223550); }
             string voiced = Diners.Voice(diner, stars, false, dear < 0f);
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
-            try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced); }
+            try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced, dining == null ? null : dining.cookName); }      // (THE COOK IN THE BOOK)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest book: " + e, 81223424); }
             try
             {
