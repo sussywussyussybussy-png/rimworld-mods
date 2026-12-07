@@ -682,8 +682,66 @@ namespace OpenSeas
         }
     }
 
+    // SEASON CALENDAR (Dialog_CatchBoard.calendar, DrawCalendar). The Read window has a second page, reached by a
+    // button at its top right: the four seasons side by side, each with the dish style in fashion then and every
+    // fish at its best in it, with the fish that are poor then in grey beneath. The season the map is in is
+    // marked. It is the same for every map and every year, so a year of menus can be planned from it.
     public class Dialog_CatchBoard : Window
     {
+        bool calendar;
+        static readonly string[] seasonNames = { "Spring", "Summer", "Autumn", "Winter" };
+        static readonly string[] seasonStyles = { "grilled", "raw", "fried", "stews and soups" };
+
+        void DrawCalendar(Rect view, int nowSeason)
+        {
+            float top = 44f, gap = 8f;
+            float w = (view.width - 3f * gap) / 4f;
+            List<ThingDef> kinds = FishTiers.AllFish;
+            float tallest = 0f;
+            for (int s = 0; s < 4; s++)
+            {
+                float x = view.x + s * (w + gap);
+                float y = top;
+                Text.Font = GameFont.Medium;
+                GUI.color = s == nowSeason ? new Color(1f, 0.9f, 0.5f) : Color.white;
+                Widgets.Label(new Rect(x, y, w, 32f), seasonNames[s] + (s == nowSeason ? " (now)" : ""));
+                GUI.color = Color.white;
+                y += 32f;
+                Text.Font = GameFont.Small;
+                string style = "In fashion: " + seasonStyles[s] + ".";
+                float sh = Text.CalcHeight(style, w);
+                Widgets.Label(new Rect(x, y, w, sh), style);
+                y += sh + 6f;
+                Widgets.DrawLineHorizontal(x, y, w);
+                y += 6f;
+                Widgets.Label(new Rect(x, y, w, 22f), "At their best:");
+                y += 22f;
+                for (int i = 0; i < kinds.Count; i++)
+                {
+                    if (kinds[i] == null || FishTiers.InSeason(kinds[i], s) <= 0) continue;
+                    string name = "  " + kinds[i].LabelCap;
+                    float h = Text.CalcHeight(name, w);
+                    Widgets.Label(new Rect(x, y, w, h), name);
+                    y += h;
+                }
+                y += 8f;
+                GUI.color = new Color(0.65f, 0.65f, 0.65f);
+                Widgets.Label(new Rect(x, y, w, 22f), "Poor:");
+                y += 22f;
+                for (int i = 0; i < kinds.Count; i++)
+                {
+                    if (kinds[i] == null || FishTiers.InSeason(kinds[i], s) >= 0) continue;
+                    string name = "  " + kinds[i].LabelCap;
+                    float h = Text.CalcHeight(name, w);
+                    Widgets.Label(new Rect(x, y, w, h), name);
+                    y += h;
+                }
+                GUI.color = Color.white;
+                if (y > tallest) tallest = y;
+            }
+            height = Mathf.Max(200f, tallest + 20f);
+        }
+
         Building_CatchBoard board;
         Vector2 scroll;
         float height = 600f;
@@ -699,7 +757,7 @@ namespace OpenSeas
             closeOnClickedOutside = true;
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(620f, 520f); } }
+        public override Vector2 InitialSize { get { return new Vector2(calendar ? 760f : 620f, 520f); } }
 
         public override void DoWindowContents(Rect inRect)
         {
@@ -714,6 +772,28 @@ namespace OpenSeas
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
             Rect view = new Rect(0f, 0f, body.width - 18f, height);
+            // SEASON CALENDAR: the page button, and the page
+            if (Widgets.ButtonText(new Rect(inRect.xMax - 190f, inRect.y, 150f, 28f), calendar ? "The board" : "Season calendar"))
+            {
+                calendar = !calendar; scroll = Vector2.zero;
+                windowRect.width = calendar ? 760f : 620f;
+                return;
+            }
+            if (calendar)
+            {
+                Widgets.BeginScrollView(body, ref scroll, view);
+                try
+                {
+                    Text.Font = GameFont.Medium;
+                    Widgets.Label(new Rect(0f, 0f, 300f, 34f), "The season calendar");
+                    Text.Font = GameFont.Small;
+                    DrawCalendar(view, BarProgress.SeasonIndex(board.Map));
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the season calendar: " + e, 81223608); }
+                GUI.color = Color.white; Text.Font = GameFont.Small;
+                Widgets.EndScrollView();
+                return;
+            }
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
