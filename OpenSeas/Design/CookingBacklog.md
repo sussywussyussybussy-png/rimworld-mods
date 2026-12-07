@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 360 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 361 (the top idea in the backlog at the bottom, "The screen's room").
+**Next: Part 6, round 361** (the top idea in the backlog at the bottom, "The screen's room"). The next leviathan round is round 370.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -46,23 +46,23 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 20. ~~**The horn handed on.**~~ Done in round 330.
 21. ~~**The trader's own tale.**~~ Done in round 340.
 22. ~~**Gathered off the sand.**~~ Done in round 350.
-23. **The call across the water.** A colonist who knows the call and is out of doors when a caravan of theirs is
-    away at sea hears it answered from far off: the travellers who also know the call get a small lift, once a
-    journey.
+23. ~~**The call across the water.**~~ Done in round 360.
 24. **Word sent ahead.** While a told faction's word of the kin stands, the catch board says so, and a colonist
     with the shell horn who blows it from the shore at dusk is heard: the whale that comes passes calm, as if
     the song had been answered.
 25. **The scraper's nose.** A colonist who has scraped the stained sand knows the smell: out of doors on a day
     a slick is on the water they say which way it lies, and the slick's line on the board gives its bearing
     from them.
+26. **The call at sea.** A colonist who knows the call, aboard a ship of the colony's when a Devil Whale passes
+    it at sea, may blow it from the deck: the whale passes that ship calm, once a voyage.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 360: the top idea in the backlog at the bottom** (it is "The screen's room"). Rounds 1 to
-359 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 361: the top idea in the backlog at the bottom** (it is "The screen's room"). Rounds 1 to
+360 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -4298,6 +4298,20 @@ Check:
   mentions it and that banquet's reviews carry the words and the half star.
 - After that banquet the slight is gone. A bar that never had a seat is not slighted.
 - Moving the seat by reinstalling it also counts as taking it away, if a bar tick falls while it is carried.
+
+### Round 360 (leviathan round), the call across the water
+
+Built:
+- `Leviathan.cs`: `calledAway` (saved), `CallAcross()` every 2500 ticks. At dusk a caller awake out of doors at
+  home and a caller away with a player caravan both get `OS_CallAcrossWater`; once a journey for each
+  traveller (cleared when they are back on the map); one traveller an evening; not while a whale is here.
+- `Cooking.xml`: `OS_CallAcrossWater` (+4 for three days).
+
+Check:
+- With two colonists who know the call (round 330), send one off in a caravan; at dusk with the other out of
+  doors the message comes and both have the thought. No second call until the traveller has come home.
+- `Pawn.GetCaravan()` and `Caravan.IsPlayerControlled` compile (`using RimWorld.Planet` was added if missing).
+- The idea said "away at sea": any caravan of the colony's counts, by land or water.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

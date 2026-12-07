@@ -6351,4 +6351,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE CALL ACROSS THE WATER (Leviathan.cs): the whale's call, blown at dusk and answered by one away with a caravan. -->
+  <ThoughtDef>
+    <defName>OS_CallAcrossWater</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the call was answered</label>
+        <description>The call went out over the water at dusk and came back from a long way off. They are well, then.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

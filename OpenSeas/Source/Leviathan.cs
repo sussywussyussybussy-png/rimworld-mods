@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE CALL ACROSS THE WATER (calledAway; CallAcross, from MapComponentTick every 2500 ticks; OS_CallAcrossWater).
+// At dusk (19h to 21h), if a colonist who knows the call is awake and out of doors on this map, and another
+// who knows it is away with one of the colony's caravans, the one at home blows the call out over the water
+// and it is answered from far off. Both get a small lift for three days, and a message says so. It happens
+// once a journey for each traveller: they are not called again until they have come home to this map. The
+// horn need not be in hand; it is the call that carries. Nothing happens while a whale is here.
+//
 // GATHERED OFF THE SAND (scrapeTicks, scraper; Scrape, from MapComponentTick beside Stain). On the day the slick
 // comes ashore, and only that day, the stained sand can be scraped by hand. There is no order for it: send a
 // colonist to stand on the stain (within a cell and a half of its middle; drafting them there is the easy
@@ -165,6 +172,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using LudeonTK;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -305,6 +313,42 @@ namespace OpenSeas
             if (th != null && learner.needs != null && learner.needs.mood != null) learner.needs.mood.thoughts.memories.TryGainMemory(th);
             MoteMaker.ThrowText(learner.DrawPos, map, "Learns the call", new Color(0.75f, 0.9f, 1f), 5f);
             Messages.Message(learner.LabelShort + " stood by while " + blower.LabelShort + " answered the Devil Whale, and has the call from them now. This shore has " + Voices + " voices: the whale that comes will call back sooner, and to each of them.", new LookTargets(learner), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE CALL ACROSS THE WATER: travellers already called this journey
+        public List<Pawn> calledAway = new List<Pawn>();
+        void CallAcross()
+        {
+            CallersTidy();
+            if (calledAway == null) calledAway = new List<Pawn>();
+            calledAway.RemoveAll(delegate(Pawn c) { return c == null || c.Dead || c.Destroyed || (c.Spawned && c.Map == map); });
+            if (active || callers.Count < 2) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour < 19 || hour > 21) return;
+            Pawn home = null;
+            for (int i = 0; i < callers.Count; i++)
+            {
+                Pawn c = callers[i];
+                if (c.Spawned && c.Map == map && c.Faction == Faction.OfPlayer && !c.Downed && c.Awake() && !c.Position.Roofed(map)) { home = c; break; }
+            }
+            if (home == null) return;
+            ThoughtDef far = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CallAcrossWater");
+            for (int i = 0; i < callers.Count; i++)
+            {
+                Pawn t = callers[i];
+                if (t == home || t.Spawned || t.Faction != Faction.OfPlayer || calledAway.Contains(t)) continue;
+                Caravan van = t.GetCaravan();
+                if (van == null || !van.IsPlayerControlled) continue;
+                calledAway.Add(t);
+                if (far != null)
+                {
+                    if (t.needs != null && t.needs.mood != null) t.needs.mood.thoughts.memories.TryGainMemory(far, home);
+                    if (home.needs != null && home.needs.mood != null) home.needs.mood.thoughts.memories.TryGainMemory(far, t);
+                }
+                MoteMaker.ThrowText(home.DrawPos, map, "Calls across the water", new Color(0.75f, 0.9f, 1f), 5f);
+                Messages.Message(home.LabelShort + " blew the whale's call out over the water at dusk, and " + t.LabelShort + ", away with " + van.Label + ", heard it and answered. Each knows the other is well.", new LookTargets(home), MessageTypeDefOf.PositiveEvent, false);
+                return;                     // one traveller an evening
+            }
         }
 
         // THE WHALE ANSWERS BACK: one call, close, from the whale that was answered for.
@@ -556,6 +600,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref calmPass, "calmPass");
             Scribe_References.Look(ref hornBlower, "hornBlower");
             Scribe_Collections.Look(ref callers, "callers", LookMode.Reference);
+            Scribe_Collections.Look(ref calledAway, "calledAway", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && calledAway == null) calledAway = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && callers == null) callers = new List<Pawn>();
             Scribe_Values.Look(ref calmCall, "calmCall");
             Scribe_Values.Look(ref songDue, "songDue");
@@ -617,6 +663,11 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] gathered off the sand: " + e, 81223685); }
                 try { Drift(); Stain(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick drifts: " + e, 81223667); }
+            }
+            if (tick % 2500 == 1337)
+            {
+                try { CallAcross(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the call across the water: " + e, 81223696); }
             }
             if (tick % 500 == 251 && taleFactions.Count > 0)
             {
