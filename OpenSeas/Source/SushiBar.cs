@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LIMITED ON THE SIGN (BarMap.DrawSigns and MapComponentOnGUI; LastBid in Finished). A signboard by a bar with a
+// limited run shows the limited dish small in its corner while any is left, and chalks under the price how
+// many are left ("3 left", then "last one", then "gone"). The last plate of the day draws a bid: if others
+// are seated and the one who gets it is at least wealthy and as rich as anyone at the counter, they pay
+// double for it, and the review says they outbid the room.
+//
 // SELL-OUT STREAK (soldStreak; in DeclareSoldOut and EarlyQueue). Selling out on three days running makes the
 // bar "the place you cannot get into". From the third day of a streak the queue at the door next morning is
 // five, not three, and the first of them is a magnate (BarWorld.magnateIds, as a magnate's friend is). A day
@@ -3857,6 +3863,24 @@ namespace OpenSeas
         }
 
         // ---- the limited run
+        // LIMITED ON THE SIGN: the last plate is bid for when there is a sign, company at the counter, and the
+        // one who has it is at least wealthy and as rich as anyone seated.
+        bool LastBid(Pawn diner, int purse)
+        {
+            if (purse < Diners.Wealthy || !BarProgress.SignNear(this)) return false;
+            int others = 0;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || p == diner) continue;
+                others++;
+                if (Diners.Purse(p) > purse) return false;
+            }
+            if (others == 0) return false;
+            MoteMaker.ThrowText(DrawPos, Map, "The last one: bid up to double", new Color(1f, 0.85f, 0.4f), 4f);
+            return true;
+        }
+
         public bool LimitOn { get { return limitDef != null && limitN >= 2; } }
 
         public int LimitLeft
@@ -5634,6 +5658,7 @@ namespace OpenSeas
                     limitSold++;
                     price *= 1.25f;
                     why += limitSold >= limitN ? ", the last of only " + limitN + " made today" : ", one of only " + limitN + " made today";
+                    if (limitSold >= limitN && LastBid(diner, purse)) { price *= 2f; why += ", and they outbid the room for it at double"; }
                     if (limitSold >= limitN && Hours) DeclareSoldOut("the " + limitDef.label + ", limited to " + limitN + " a day");
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the limited run: " + e, 81223460); }
@@ -7716,6 +7741,15 @@ namespace OpenSeas
                     Vector2 at = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
                     at.y = UI.screenHeight - at.y;
                     GenMapUI.DrawThingLabel(at, near.ChalkPrice + " silver", near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
+                    if (near.LimitOn)
+                    {
+                        // LIMITED ON THE SIGN
+                        under.z -= 0.3f;
+                        Vector2 at2 = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                        at2.y = UI.screenHeight - at2.y;
+                        int left = near.LimitLeft;
+                        GenMapUI.DrawThingLabel(at2, near.limitDef.label + ": " + (near.LimitGone || left <= 0 ? "gone" : left == 1 ? "last one" : left + " left"), left <= 1 ? new Color(1f, 0.6f, 0.4f) : new Color(0.92f, 0.92f, 0.88f));
+                    }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the chalked price: " + e, 81223572); }
@@ -7825,6 +7859,17 @@ namespace OpenSeas
                 }
                 Vector3 at = sign.DrawPos;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.13f), Quaternion.identity, new Vector3(0.38f, 1f, 0.38f)), m, 0);
+                // LIMITED ON THE SIGN: the limited dish, small in the corner, while any is left
+                if (shownBar != null && shownBar.LimitOn && !shownBar.LimitGone && shownBar.limitDef != shown && shownBar.limitDef.uiIcon != null)
+                {
+                    Material lm;
+                    if (!signMats.TryGetValue(shownBar.limitDef, out lm) || lm == null)
+                    {
+                        lm = MaterialPool.MatFrom(new MaterialRequest(shownBar.limitDef.uiIcon, ShaderDatabase.Transparent));
+                        signMats[shownBar.limitDef] = lm;
+                    }
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.2f, y + 0.01f, at.z + 0.3f), Quaternion.identity, new Vector3(0.2f, 1f, 0.2f)), lm, 0);
+                }
             }
         }
 
