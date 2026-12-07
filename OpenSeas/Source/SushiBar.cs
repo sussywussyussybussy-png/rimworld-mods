@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SCREEN'S ROOM (ScreenNear, DirtSeen, screenHid; in Finished, EndBanquet and the inspect string). Diners
+// now see the floor. With six or more pieces of filth in the bar's stock ring a plate loses half a star ("the
+// floor in sight of the counter was dirty"), unless the patron's painted screen (OS_PaintedScreen) stands
+// within six cells of the bar: then the kitchen is hidden, nothing is lost, and the bar counts the plates the
+// screen saved today (screenHid, saved with the day). A banquet party that dines with the screen standing
+// says so in the evening's letter. The inspector is not fooled: the inspection counts filth as before. Both
+// looks are cached (250 ticks) and not saved.
+//
 // EMPTY CHAIR (hadPatronSeat, chairSlight; ChairWatch in BarTick; in the banquet's letter and Finished). A bar
 // with a patron remembers whether a patron's seat stands by it. If the seat was there and is gone (taken
 // down, burnt, or moved out of reach), the patron hears of it: a message says so at once. Their next banquet
@@ -3295,6 +3303,37 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE SCREEN'S ROOM
+        public int screenHid, screenHidDay = -1;
+        int screenLook = -9999, dirtLook = -9999, dirtCount;
+        bool screenStands;
+        public bool ScreenNear()
+        {
+            if (!Spawned) return false;
+            int now = Find.TickManager.TicksGame;
+            if (now - screenLook < 250 && now >= screenLook) return screenStands;
+            screenLook = now; screenStands = false;
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PaintedScreen");
+            if (d == null) return false;
+            List<Thing> all = Map.listerThings.ThingsOfDef(d);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] != null && all[i].Spawned && all[i].Position.InHorDistOf(Position, 6f)) { screenStands = true; break; }
+            return screenStands;
+        }
+        public int DirtSeen()
+        {
+            if (!Spawned) return 0;
+            int now = Find.TickManager.TicksGame;
+            if (now - dirtLook < 250 && now >= dirtLook) return dirtCount;
+            dirtLook = now; dirtCount = 0;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (here[i] != null && here[i].def.category == ThingCategory.Filth) dirtCount++;
+            }
+            return dirtCount;
+        }
         void ChairWatch()
         {
             if (patronName.NullOrEmpty()) { hadPatronSeat = false; chairSlight = false; return; }
@@ -3743,6 +3782,8 @@ namespace OpenSeas
             Scribe_References.Look(ref patronPawn, "patronPawn");
             Scribe_Values.Look(ref hadPatronSeat, "hadPatronSeat");
             Scribe_Values.Look(ref chairSlight, "chairSlight");
+            Scribe_Values.Look(ref screenHid, "screenHid");
+            Scribe_Values.Look(ref screenHidDay, "screenHidDay", -1);
             Scribe_Values.Look(ref weddingStage, "weddingStage");
             Scribe_Values.Look(ref weddingDay, "weddingDay", -1);
             Scribe_Values.Look(ref weddingGuests, "weddingGuests");
@@ -7322,6 +7363,8 @@ namespace OpenSeas
             {
                 int fee = banquetPay;
                 string extras = "";
+                try { if (ScreenNear()) extras += DirtSeen() >= 6 ? " The party admired the painted screen, and saw nothing of what was behind it, which was as well." : " The party admired the painted screen, and said a room is better for not seeing its kitchen."; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the screen at the banquet: " + e, 81223698); }
                 if (banquetFish != null)
                 {
                     if (banquetFishPlates >= banquetPer) { fee += banquetPay / 2; extras += " The " + banquetFish.label + " was on the table as they had asked, and they paid for the pleasure."; }
@@ -8430,6 +8473,19 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting with the teacher's knife: " + e, 81223691); }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
+            try
+            {
+                if (DirtSeen() >= 6)            // THE SCREEN'S ROOM
+                {
+                    if (ScreenNear())
+                    {
+                        if (screenHidDay != GenDate.DaysPassed) { screenHidDay = GenDate.DaysPassed; screenHid = 0; }
+                        screenHid++;
+                    }
+                    else { stars -= 0.5f; why += ", the floor in sight of the counter being dirty"; }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the screen's room: " + e, 81223697); }
             if (feast && chairSlight && !patronName.NullOrEmpty()) { stars -= 0.5f; why += ", the patron's seat having been taken away"; }       // EMPTY CHAIR
             if (feast && diner != null && diner == patronPawn) { stars += 1f; why += ", being " + patronName + ", the patron, served first and in their own seat"; }       // THE PATRON SITS
             else if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
@@ -9218,6 +9274,8 @@ namespace OpenSeas
             }
             if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
             if (returnUntil >= 0) sb.AppendLine("Asked to return the master's visit: a dish its host cooked, set in the teacher's bar's ring, within " + (Mathf.Max(0, returnUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days.");
+            if (ScreenNear()) sb.AppendLine("The painted screen hides the kitchen" + (DirtSeen() >= 6 ? ": " + DirtSeen() + " pieces of filth behind it that the diners do not see" + (screenHidDay == GenDate.DaysPassed && screenHid > 0 ? " (" + screenHid + (screenHid == 1 ? " plate" : " plates") + " spared today)" : "") + ". The inspector will." : "."));
+            else if (DirtSeen() >= 6) sb.AppendLine("The floor is dirty where diners can see it (" + DirtSeen() + " pieces of filth in the ring): half a star off every plate until it is under six.");
             if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
             if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
             else
