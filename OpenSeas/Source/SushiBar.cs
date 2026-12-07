@@ -110,7 +110,7 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
-// CANCELLATION LIST (standIn, standInDay, standInCalled, standIns; in Bookings and the booking book's lines).
+// CANCELLATION LIST (cancelGuest, standInDay, standInCalled, standIns; in Bookings and the booking book's lines).
 // When the host's word at noon finds that a booked party has cancelled, the host offers the freed evening to
 // one of the bar's regulars who is out in the world (not on the map, alive, still known). A message says who
 // has taken it. From an hour before the booking hour that regular is brought to the map as regulars are
@@ -3397,7 +3397,7 @@ namespace OpenSeas
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
         // CANCELLATION LIST
-        public Pawn standIn;
+        public Pawn cancelGuest;
         public int standInDay = -1, standIns;
         public bool standInCalled;
         void OfferCancelled(int day)
@@ -3411,25 +3411,25 @@ namespace OpenSeas
                 if (r != null && !r.Dead && !r.Spawned && Find.WorldPawns.Contains(r)) free.Add(r);
             }
             if (free.Count == 0) return;
-            standIn = free.RandomElement(); standInDay = day; standInCalled = false;
-            Messages.Message(host.LabelShort + " has offered the cancelled evening at " + Label + " to " + standIn.LabelShort + ", a regular, who will come in the party's place.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            cancelGuest = free.RandomElement(); standInDay = day; standInCalled = false;
+            Messages.Message(host.LabelShort + " has offered the cancelled evening at " + Label + " to " + cancelGuest.LabelShort + ", a regular, who will come in the party's place.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
         void StandInComes(int day, int h)
         {
-            if (standIn == null) return;
-            if (standInDay != day || h >= closeHour || standIn.Dead) { standIn = null; return; }
-            if (standIn.Spawned) { standIn = null; return; }
+            if (cancelGuest == null) return;
+            if (standInDay != day || h >= closeHour || cancelGuest.Dead) { cancelGuest = null; return; }
+            if (cancelGuest.Spawned) { cancelGuest = null; return; }
             if (h < BookHour - 1 || !open) return;
             if (BarMap.Of(Map).GuestCount() == 0)
             {
-                if (!standInCalled) { standInCalled = true; Invite(standIn.Faction); }
+                if (!standInCalled) { standInCalled = true; Invite(cancelGuest.Faction); }
                 return;
             }
-            if (Regulars.Bring(this, standIn))
+            if (Regulars.Bring(this, cancelGuest))
             {
                 standIns++;
-                Messages.Message(standIn.LabelShort + " has come to " + Label + " for the evening a party cancelled.", new LookTargets(standIn), MessageTypeDefOf.PositiveEvent, false);
-                standIn = null;
+                Messages.Message(cancelGuest.LabelShort + " has come to " + Label + " for the evening a party cancelled.", new LookTargets(cancelGuest), MessageTypeDefOf.PositiveEvent, false);
+                cancelGuest = null;
             }
         }
         // STANDBY STOOL
@@ -4005,7 +4005,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
-            Scribe_References.Look(ref standIn, "standIn");
+            Scribe_References.Look(ref cancelGuest, "cancelGuest");
             Scribe_Values.Look(ref standInDay, "standInDay", -1);
             Scribe_Values.Look(ref standIns, "standIns");
             Scribe_Values.Look(ref standInCalled, "standInCalled");
@@ -7472,7 +7472,7 @@ namespace OpenSeas
                 lines.Add("The " + tableName + " party mean to come back " + (inDays == 0 ? "any day now" : "in about " + inDays + (inDays == 1 ? " day" : " days")) + ", for " + WishLabel(tableWish) + " (" + tableEvenings + (tableEvenings == 1 ? " evening" : " evenings") + " to their liking so far).");
             }
             if (households.Count > 0) lines.Add("Regular households: " + string.Join(", ", households.ToArray()) + "." + (sentCount > 0 ? " They have sent " + sentCount + (sentCount == 1 ? " party" : " parties") + " to the bar." : ""));
-            if (standIn != null && standInDay == GenLocalDate.DayOfYear(Map)) lines.Add("A party cancelled today: " + standIn.LabelShort + ", a regular, is coming in their place.");
+            if (cancelGuest != null && standInDay == GenLocalDate.DayOfYear(Map)) lines.Add("A party cancelled today: " + cancelGuest.LabelShort + ", a regular, is coming in their place.");
             if (standIns > 0) lines.Add("Cancelled evenings filled by regulars so far: " + standIns + ".");
             if (!sentName.NullOrEmpty() && bookings > 0 && bookName == sentName) lines.Add("Tonight's " + sentName + " party come on the word of the " + sentBy + " household.");
             if (n == 0) lines.Add("Nothing is booked.");

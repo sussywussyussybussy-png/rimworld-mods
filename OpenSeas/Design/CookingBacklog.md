@@ -4517,7 +4517,7 @@ Check:
 ### Part 6 round 374, cancellation list
 
 Built:
-- `SushiBar.cs`: `standIn` (saved by reference), `standInDay`, `standInCalled`, `standIns`. `OfferCancelled`
+- `SushiBar.cs`: `cancelGuest` (saved by reference), `standInDay`, `standInCalled`, `standIns`. `OfferCancelled`
   from the noon cancellation picks a regular who is out in the world; `StandInComes` in `Bookings` brings
   them from an hour before the booking hour with `Regulars.Bring`, calling visitors once if none are about.
   Two lines in the booking book.
