@@ -548,6 +548,8 @@ namespace OpenSeas
                     string shopping = shopBar == null ? null : shopBar.ShoppingLine();
                     if (shopping != null) lines.Add(shopping);
                 }
+                string trimmings = Building_SushiBar.TrimmingsLine(map);       // TRIMMINGS ON ORDER
+                if (trimmings != null) lines.Add(trimmings);
                 // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate
                 foreach (Building_SushiBar talkBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {

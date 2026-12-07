@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TRIMMINGS ON ORDER (TrimmingsLine, from the catch board under the shopping list). While any bar on the map has
+// standing orders on, the catch board adds up the fish trimmings the map's open bills will want: every bill
+// not suspended, at any work table, whose recipe takes trimmings (staff meals, fish stock, bar snacks and the
+// rest), counted for each time it is still to be done (a bill done "forever" or "until there are" counts
+// once). If the map has fewer trimmings than that, the line says how many are short; otherwise nothing is
+// shown. Trimmings come from cleaning fish.
+//
 // COURSE PACING (JobDriver_DineAtBar.courseAt; PaceTicks; pacedPlates, rushedPlates; in Finished; OS_BarClock,
 // BarProgress.BarClockNear). The diner's driver notes the tick of each course as it comes: the tasting plate,
 // the soup, a bar snack and the plate itself. A diner who has had three or more of these, any three of them
@@ -10987,6 +10994,44 @@ if (BarProgress.FishOfDay != null)
             }
             if (placed > 0) Messages.Message(placed + (placed == 1 ? " dish has" : " dishes have") + " been ordered for " + Label + (placed == 1 ? " at the " + where : "") + ".", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             else Messages.Message("No counter or stove on this map can make what they are waiting for.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // TRIMMINGS ON ORDER: the trimmings the map's open bills want, when the map has too few; null otherwise.
+        public static string TrimmingsLine(Map map)
+        {
+            if (map == null) return null;
+            bool ordering = false;
+            foreach (Building_SushiBar b in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (b != null && b.standing > 0) { ordering = true; break; }
+            if (!ordering) return null;
+            ThingDef scraps = DefDatabase<ThingDef>.GetNamedSilentFail(Cooking.ScrapsName);
+            if (scraps == null) return null;
+            int need = 0, bills = 0;
+            foreach (Building_WorkTable table in map.listerBuildings.AllBuildingsColonistOfClass<Building_WorkTable>())
+            {
+                if (table == null || table.billStack == null) continue;
+                for (int k = 0; k < table.billStack.Count; k++)
+                {
+                    Bill_Production bill = table.billStack[k] as Bill_Production;
+                    if (bill == null || bill.suspended || bill.recipe == null || bill.recipe.ingredients == null) continue;
+                    int times = bill.repeatMode == BillRepeatModeDefOf.RepeatCount ? bill.repeatCount : 1;
+                    if (times <= 0) continue;
+                    for (int i = 0; i < bill.recipe.ingredients.Count; i++)
+                    {
+                        IngredientCount ing = bill.recipe.ingredients[i];
+                        if (ing == null || ing.filter == null || !ing.filter.Allows(scraps)) continue;
+                        need += Mathf.Max(1, ing.CountRequiredOfFor(scraps, bill.recipe)) * times;
+                        bills++;
+                        break;
+                    }
+                }
+            }
+            if (need <= 0) return null;
+            int have = 0;
+            List<Thing> lying = map.listerThings.ThingsOfDef(scraps);
+            for (int i = 0; i < lying.Count; i++) have += lying[i].stackCount;
+            if (have >= need) return null;
+            return "Fish trimmings for the open bills (" + bills + (bills == 1 ? " bill" : " bills") + "): " + need + " wanted, " + have + " on the map, " + (need - have) + " SHORT. Clean more fish.";
         }
 
         // SHOPPING LIST: what fish the next standing order will need, against what the map has; null if nothing.
