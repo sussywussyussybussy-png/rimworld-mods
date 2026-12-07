@@ -5958,8 +5958,11 @@ namespace OpenSeas
             {
                 BarWorld scrollWorld = BarWorld.Get;
                 string scrollCook = dining == null ? null : dining.cookName;
+                // THE DINER SIGNS TOO (FameScroll.cs): the critic or a magnate who gives five stars signs beside the name
+                bool signs = stars >= 5f && (critic || purse == Diners.Magnate);
                 if (scrollWorld != null && !dishName.NullOrEmpty())
-                    scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : ""));
+                    if (scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : "") + (signs ? BarWorld.SignedMark + diner.LabelShort + (critic ? ", the critic" : ", a magnate") : "")) && signs)
+                        Messages.Message(diner.LabelShort + (critic ? ", the critic," : ", a magnate,") + " has signed the scroll of names beside \"" + dishName + "\". A signed name is worth two points of beauty.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             try

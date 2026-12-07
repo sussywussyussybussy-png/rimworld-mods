@@ -9,6 +9,11 @@
 // (BarWorld.famedNote, written by the bar when the name is first served), and the Read button shows it. A scroll
 // with ten names or more, within six cells of a bar, starts every diner there half a star up (BarProgress.ScrollNear).
 //
+// THE DINER SIGNS TOO (BarWorld.FameSigned, SignedMark; written by the bar in Finished). When the first plate of
+// a named dish is eaten by the critic or a magnate and they give it five stars, they sign the scroll beside
+// the name: the note ends "signed by X". A signed name is worth two points of beauty, not one. The inspect
+// pane counts the signatures, and a message says when one is made.
+//
 // LOST DISHES. Under the names served, the Read button lists in grey the named dishes that were never served: left
 // to rot, or eaten at home (BarWorld.lost, the last twelve). The inspect pane counts them.
 // C# 5.
@@ -42,7 +47,9 @@ namespace OpenSeas
                 if (names.Count == 0) sb.AppendLine("Nothing is written on it yet. A dish fine enough to have a name, served at a bar, will be the first.");
                 else
                 {
-                    sb.AppendLine("Names written: " + names.Count + " (beauty +" + Mathf.Min(30, names.Count) + ")");
+                    BarWorld sw = BarWorld.Get;
+                    int signed = sw == null ? 0 : sw.FameSigned();
+                    sb.AppendLine("Names written: " + names.Count + (signed > 0 ? ", " + signed + " signed by the critic or a magnate" : "") + " (beauty +" + (Mathf.Min(30, names.Count) + signed) + ")");
                     var last = new StringBuilder();
                     for (int i = names.Count - 1; i >= 0 && i >= names.Count - 3; i--)
                     {
@@ -105,7 +112,8 @@ namespace OpenSeas
             if (req.HasThing && req.Thing is Building_BottleShelf) return 2f * Building_BottleShelf.Shown();
             if (req.HasThing && req.Thing is Building_BarCertificate) return Building_BarCertificate.Shining(req.Thing) ? 6f : 0f;
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
-            return Mathf.Min(30, Building_FameScroll.Names().Count);
+            BarWorld sw = BarWorld.Get;
+            return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned());       // THE DINER SIGNS TOO
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }

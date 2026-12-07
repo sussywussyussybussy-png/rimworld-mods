@@ -115,12 +115,23 @@ namespace OpenSeas
         // WHO ATE IT (famedNote, FameNote, NoteOf; BarProgress.ScrollNear). Beside each name the scroll keeps who cooked
         // the dish, who ate it and the stars they gave, written when it is first served. And a diner seated within six
         // cells of a scroll with ten names or more starts half a star up: they can see what company they are in.
-        public void FameNote(string name, string note)
+        public bool FameNote(string name, string note)
         {
-            if (name.NullOrEmpty() || famed == null || famedNote == null) return;
+            if (name.NullOrEmpty() || famed == null || famedNote == null) return false;
             int at = famed.LastIndexOf(name);
-            if (at < 0 || at >= famedNote.Count || !famedNote[at].NullOrEmpty()) return;
+            if (at < 0 || at >= famedNote.Count || !famedNote[at].NullOrEmpty()) return false;
             famedNote[at] = note ?? "";
+            return true;
+        }
+
+        // THE DINER SIGNS TOO: how many names on the scroll carry a signature (the note says "signed by").
+        public const string SignedMark = ", signed by ";
+        public int FameSigned()
+        {
+            if (famedNote == null) return 0;
+            int n = 0;
+            for (int i = 0; i < famedNote.Count; i++) if (famedNote[i] != null && famedNote[i].Contains(SignedMark)) n++;
+            return n;
         }
 
         public string NoteOf(int at)
