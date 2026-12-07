@@ -3192,6 +3192,7 @@
         <filter>
           <thingDefs>
             <li>OS_SoySauce</li>
+            <li>OS_AgedSoy</li>
           </thingDefs>
         </filter>
       </fixedStorageSettings>
@@ -4282,4 +4283,25 @@
       <li>FueledStove</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- VINTAGE (SoyCask.cs: TurnVintage; SushiBar.cs, Finished): aged soy left a second season in the cask. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_VintageSoy</defName>
+    <label>two-year soy</label>
+    <description>Soy sauce that has stood two seasons in cedar: black, slow as syrup, and worth nine bottles of the ordinary kind. It keeps for ever and every trader will take it. Kept within reach of a sushi bar, a bottle is opened for the critic or a magnate, who will write of nothing else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/VintageSoy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <statBases>
+      <MarketValue>81</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

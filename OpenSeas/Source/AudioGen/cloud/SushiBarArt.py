@@ -1480,3 +1480,21 @@ def pickled_fish():
 
 
 pickled_fish()
+
+
+def vintage_soy():
+    # the aged soy bottle, darkened, with a gold seal on a red ribbon (made from AgedSoy.png)
+    from PIL import ImageEnhance
+    im = Image.open(OUT + 'AgedSoy.png').convert('RGBA')
+    r, g, b, a = im.split()
+    dark = ImageEnhance.Brightness(Image.merge('RGB', (r, g, b))).enhance(0.7)
+    out = Image.merge('RGBA', tuple(dark.split()) + (a,))
+    d = ImageDraw.Draw(out)
+    w, h = out.size
+    d.ellipse([w * 0.56, h * 0.50, w * 0.76, h * 0.70], fill=(222, 180, 60, 255), outline=(120, 84, 20, 255))
+    d.line([(w * 0.60, h * 0.68), (w * 0.56, h * 0.82)], fill=(190, 40, 34, 255), width=max(2, w // 40))
+    d.line([(w * 0.70, h * 0.68), (w * 0.74, h * 0.82)], fill=(190, 40, 34, 255), width=max(2, w // 40))
+    out.save(OUT + 'VintageSoy.png')
+
+
+vintage_soy()

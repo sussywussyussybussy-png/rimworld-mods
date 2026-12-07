@@ -4029,6 +4029,20 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cooked in front of you: " + e, 81223516); }
+            try
+            {
+                if (!feast && (Critic.Is(diner) || purse == Diners.Magnate))
+                {
+                    Thing vintage = InReach(Building_SoyCask.VintageName);
+                    if (vintage != null)
+                    {
+                        Thing bottle = vintage.stackCount > 1 ? vintage.SplitOff(1) : vintage;
+                        if (!bottle.Destroyed) bottle.Destroy(DestroyMode.Vanish);
+                        stars += 1.5f; why += ", and could speak of nothing but the two-year soy";
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] two-year soy at the bar: " + e, 81223523); }
             bool pickledPauper = !feast && purse == Diners.Pauper && def != null && def.defName == PickledName;
             if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
             if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }

@@ -5,6 +5,12 @@
 // topped up from the cask). Aged soy is worth three times a bottle, every trader takes it
 // (BarProgress.WillTrade_Post), and the sushi counter makes aged condiment sets of it, which go out with raw
 // dishes before the plain ones and are worth a whole star instead of half (Building_SushiBar.Side, Finished).
+//
+// VINTAGE (OS_VintageSoy, "two-year soy"; aged2, TurnVintage). The cask can also be told to take aged soy (its
+// storage settings allow it, but it is off to begin with, so freshly aged soy is still hauled away). Aged soy
+// lying in the cask is counted on its own clock, and after a second season it has become two-year soy: worth
+// nine times a bottle of the plain kind, taken by every trader. Kept in reach of a sushi bar, a bottle is opened
+// for the critic or a magnate (one each), who writes of nothing else: a star and a half (SushiBar.cs, Finished).
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -17,17 +23,21 @@ namespace OpenSeas
     public class Building_SoyCask : Building_Storage
     {
         public const int AgeTicks = 900000;         // fifteen days
-        public const string SoyName = "OS_SoySauce", AgedName = "OS_AgedSoy", AgedSetName = "OS_CondimentSetAged";
+        public const string SoyName = "OS_SoySauce", AgedName = "OS_AgedSoy", AgedSetName = "OS_CondimentSetAged", VintageName = "OS_VintageSoy";
 
+        int aged2;                                  // VINTAGE: ticks the aged soy now in the cask has lain there
         int aged;                                   // ticks the soy now in the cask has lain there
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref aged, "osAged");
+            Scribe_Values.Look(ref aged2, "osAged2");
         }
 
-        List<Thing> Soy()
+        List<Thing> Soy() { return Holding(SoyName); }
+
+        List<Thing> Holding(string name)
         {
             var found = new List<Thing>();
             if (!Spawned) return found;
@@ -35,14 +45,41 @@ namespace OpenSeas
             {
                 List<Thing> here = c.GetThingList(Map);
                 for (int i = 0; i < here.Count; i++)
-                    if (here[i] != null && here[i].def.defName == SoyName) found.Add(here[i]);
+                    if (here[i] != null && here[i].def.defName == name) found.Add(here[i]);
             }
             return found;
+        }
+
+        // VINTAGE: aged soy left in the cask a second season.
+        void TurnVintage()
+        {
+            List<Thing> old = Holding(AgedName);
+            if (old.Count == 0) { aged2 = 0; return; }
+            aged2 += 250;
+            if (aged2 < AgeTicks) return;
+            aged2 = 0;
+            ThingDef vintage = DefDatabase<ThingDef>.GetNamedSilentFail(VintageName);
+            if (vintage == null) return;
+            int bottles = 0;
+            Map map = Map;
+            for (int i = 0; i < old.Count; i++)
+            {
+                IntVec3 at = old[i].Position;
+                int n = old[i].stackCount;
+                old[i].Destroy(DestroyMode.Vanish);
+                Thing made = ThingMaker.MakeThing(vintage);
+                made.stackCount = Mathf.Min(n, vintage.stackLimit);
+                GenPlace.TryPlaceThing(made, at, map, ThingPlaceMode.Near);
+                bottles += made.stackCount;
+            }
+            Messages.Message("The aged soy in the cask has stood a second season: " + bottles + (bottles == 1 ? " bottle" : " bottles") + " of two-year soy are ready.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public override void TickRare()
         {
             base.TickRare();
+            try { TurnVintage(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the soy cask's vintage: " + e, 81223522); }
             try
             {
                 List<Thing> soy = Soy();
@@ -76,6 +113,8 @@ namespace OpenSeas
             string line;
             if (Soy().Count == 0) line = "Empty. Bottled soy sauce stored here ages into aged soy in " + (AgeTicks / 60000) + " days.";
             else line = "Ageing: " + (aged / 60000f).ToString("0.#") + " of " + (AgeTicks / 60000) + " days.";
+            if (Holding(AgedName).Count > 0) line += "\nAged soy standing a second season: " + (aged2 / 60000f).ToString("0.#") + " of " + (AgeTicks / 60000) + " days.";
+            else line += "\nAllow aged soy in its storage settings to age it a second season into two-year soy.";
             return b.NullOrEmpty() ? line : b + "\n" + line;
         }
     }
