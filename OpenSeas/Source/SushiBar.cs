@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RIVALRY BEHIND THE BAR (tallyDay, tallyHost, tallySecond, tallyA, tallyB; counted in Finished; TallySettle in
+// BarTick; the inspect pane; OS_AheadBehindBar, OS_BehindBehindBar, OS_TallyBetweenFriends). While host and
+// second host both serve, the plates each one served that day are counted. The day after, if six plates or
+// more were served between them and one is two or more ahead, the tally is settled: the one ahead is
+// pleased for a day (+3) and the one behind is not (-3). If the two like each other (each thinks 20 or
+// better of the other) neither minds: both get a small lift (+2) for a good day's work side by side. The
+// inspect pane shows the running tally while both are at their posts.
+//
 // PICK THE SECOND POST (postPick, postPicked; the "Second post" button; in SecondPost; DrawExtraSelectionOverlays).
 // The second host's post is two cells along the bar from the host's, which in some rooms is a wall. On a bar
 // with the "Second host" button there is now a "Second post" button too: click a cell to stand the second
@@ -1754,6 +1762,41 @@ namespace OpenSeas
         }
         // RUSH FATIGUE
         public int rushDay = -1, rushCount, rushTotal, wornDay = -1;
+        // RIVALRY BEHIND THE BAR
+        public int tallyDay = -1, tallyHost, tallySecond;
+        public Pawn tallyA, tallyB;
+        void TallyCount(bool bySecond)
+        {
+            int today = GenDate.DaysPassed;
+            if (tallyDay != today || tallyA != host || tallyB != apprentice)
+            {
+                TallySettle(true);
+                tallyDay = today; tallyHost = 0; tallySecond = 0; tallyA = host; tallyB = apprentice;
+            }
+            if (bySecond) tallySecond++; else tallyHost++;
+        }
+        void TallySettle(bool force)
+        {
+            if (tallyDay < 0 || (!force && tallyDay == GenDate.DaysPassed)) return;
+            Pawn a = tallyA, b = tallyB; int na = tallyHost, nb = tallySecond;
+            tallyDay = -1; tallyHost = 0; tallySecond = 0; tallyA = null; tallyB = null;
+            if (a == null || b == null || a.Dead || b.Dead || na + nb < 6 || Mathf.Abs(na - nb) < 2) return;
+            if (a.needs == null || a.needs.mood == null || b.needs == null || b.needs.mood == null) return;
+            bool friends = a.relations != null && b.relations != null && a.relations.OpinionOf(b) >= 20 && b.relations.OpinionOf(a) >= 20;
+            Pawn ahead = na > nb ? a : b, behind = na > nb ? b : a;
+            string count = Mathf.Max(na, nb) + " plates to " + Mathf.Min(na, nb);
+            if (friends)
+            {
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TallyBetweenFriends");
+                if (th != null) { a.needs.mood.thoughts.memories.TryGainMemory(th, b); b.needs.mood.thoughts.memories.TryGainMemory(th, a); }
+                if (Spawned) Messages.Message("Yesterday's tally at " + Label + ": " + ahead.LabelShort + " served " + count + " of " + behind.LabelShort + "'s. They are friends, and neither minds.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+                return;
+            }
+            ThoughtDef up = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AheadBehindBar"), down = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BehindBehindBar");
+            if (up != null) ahead.needs.mood.thoughts.memories.TryGainMemory(up, behind);
+            if (down != null) behind.needs.mood.thoughts.memories.TryGainMemory(down, ahead);
+            if (Spawned) Messages.Message("Yesterday's tally at " + Label + ": " + ahead.LabelShort + " served " + count + " of " + behind.LabelShort + "'s, and " + behind.LabelShort + " has not forgotten it.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
         public Pawn wornWho;
         public const int RushMost = 3;
         public bool WornNow { get { return wornDay == GenDate.DaysPassed && wornWho != null && host == wornWho; } }
@@ -3116,6 +3159,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldStayed, "toldStayed");
             Scribe_Values.Look(ref toldLeft, "toldLeft");
             Scribe_Values.Look(ref wornDay, "wornDay", -1);
+            Scribe_Values.Look(ref tallyDay, "tallyDay", -1);
+            Scribe_Values.Look(ref tallyHost, "tallyHost");
+            Scribe_Values.Look(ref tallySecond, "tallySecond");
+            Scribe_References.Look(ref tallyA, "tallyA");
+            Scribe_References.Look(ref tallyB, "tallyB");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
             Scribe_Values.Look(ref cleanBills, "cleanBills");
@@ -4733,6 +4781,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
             try { ReopenNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reopening night: " + e, 81223676); }
+            try { TallySettle(false); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] settling the tally: " + e, 81223679); }
             try { HotNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hot day, cold plates: " + e, 81223661); }
             try { Reserve(); }
@@ -8059,6 +8109,11 @@ namespace OpenSeas
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
             // TWO HOSTS: every other plate is the apprentice's
             bool bySecond = SecondAtPost && served % 2 == 1;
+            if (SecondAtPost && host != null)
+            {
+                try { TallyCount(bySecond); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the tally behind the bar: " + e, 81223678); }
+            }
             if (bySecond)
             {
                 why += ", served by " + apprentice.LabelShort;
@@ -8487,6 +8542,7 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+            if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
             if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
             else
             {

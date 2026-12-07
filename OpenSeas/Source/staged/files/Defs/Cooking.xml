@@ -6103,4 +6103,42 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- RIVALRY BEHIND THE BAR (SushiBar.cs): the day's tally of plates between host and second host. -->
+  <ThoughtDef>
+    <defName>OS_AheadBehindBar</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ahead behind the bar</label>
+        <description>I served more plates than the other one yesterday. Not that anyone was counting.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_BehindBehindBar</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>behind at the bar</label>
+        <description>They served more plates than I did yesterday, and I counted.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_TallyBetweenFriends</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a good day side by side</label>
+        <description>We kept a tally behind the bar yesterday, and it did not matter who won.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
