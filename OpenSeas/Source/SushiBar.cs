@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// QUEUE NUMBER (BarMap.MapComponentOnGUI; QueueWait; the inspect pane). Everyone queueing for a seat has
+// their place in the line drawn over their head as "#1", "#2" (not when zoomed far out). The bar's inspect
+// pane says how many are waiting and about how long the last of them will wait: one sitting (eating and
+// being served, taken as 750 ticks) for every full bar of people ahead of them, in minutes of game time.
+//
 // MENU TO READ (OS_MenuStand; BarProgress.MenuStandNear; in Finished). A menu stand is a small lectern with
 // the day's menu on it, set within reach of a bar (best by the waiting bench). With one there, a diner
 // whose taste the stock could not meet is not disappointed: they read the menu before sitting and chose
@@ -1335,6 +1340,15 @@ namespace OpenSeas
             if (!Spawned) return 0;
             for (int i = 0; i < SeatCount; i++) if (BarProgress.SeatAt(Map, SeatCell(i))) n++;
             return n;
+        }
+
+        // QUEUE NUMBER: about how many ticks the one at this place in the line (0 is first) has still to wait.
+        public int QueueWait(int place)
+        {
+            int free = 0;
+            for (int i = 0; i < seats.Count; i++) if (seats[i] == null) free++;
+            if (place < free) return 0;
+            return ((place - free) / Mathf.Max(1, SeatCount) + 1) * 750;
         }
 
         public int PatienceAt(IntVec3 seat)
@@ -4311,6 +4325,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
@@ -5594,6 +5609,27 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bars' names: " + e, 81223426); }
+            // QUEUE NUMBER: each queuer's place in the line, over their head
+            try
+            {
+                if ((int)Find.CameraDriver.CurrentZoom > (int)CameraZoomRange.Middle) return;
+                for (int i = 0; i < bars.Count; i++)
+                {
+                    Building_SushiBar bar = bars[i];
+                    if (bar == null || !bar.Spawned || bar.queue == null) continue;
+                    for (int q = 0; q < bar.queue.Count; q++)
+                    {
+                        Pawn p = bar.queue[q];
+                        if (p == null || !p.Spawned || p.Map != map || p.Position.Fogged(map)) continue;
+                        Vector3 over = p.DrawPos;
+                        over.z += 0.95f;
+                        Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
+                        screen.y = UI.screenHeight - screen.y;
+                        GenMapUI.DrawThingLabel(screen, "#" + (q + 1), new Color(1f, 0.93f, 0.7f));
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the queue's numbers: " + e, 81223517); }
         }
 
         // The dish of the house, painted on every signboard that stands by a bar which has one.
