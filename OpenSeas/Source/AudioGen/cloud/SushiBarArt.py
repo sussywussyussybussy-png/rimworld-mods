@@ -1588,3 +1588,19 @@ def pressed_cake():
 
 
 pressed_cake()
+
+
+def perfume():
+    # a small squat bottle of amber scent with a grey stopper
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([150, 220, 362, 440], radius=46, fill=(214, 226, 232, 255), outline=(52, 66, 78, 255), width=12)
+    d.rounded_rectangle([172, 300, 340, 420], radius=30, fill=(226, 170, 70, 255))
+    d.rectangle([222, 160, 290, 226], fill=(200, 212, 220, 255), outline=(52, 66, 78, 255), width=12)
+    d.ellipse([196, 80, 316, 176], fill=(150, 150, 146, 255), outline=(60, 60, 58, 255), width=12)
+    d.line([(190, 250), (190, 400)], fill=(255, 255, 255, 200), width=14)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Perfume.png')
+
+
+perfume()

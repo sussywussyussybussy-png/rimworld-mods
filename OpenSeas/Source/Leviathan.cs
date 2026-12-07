@@ -21,6 +21,7 @@
 // leaves, one time in two, a lump of ambergris floating in the open sea where it went by: six to twelve
 // shavings, each worth a good deal, and wanted at a sushi bar (SushiBar.cs: AMBERGRIS AT THE BAR). A message
 // points at it. It has to be fetched from the water by a swimmer or a boat.
+// Traders make an offer for it and perfume is made of it: see AmbergrisTrade.cs.
 //
 // THE RECORD (OceanWorld.whaleSeen, whaleRisen, whaleDriven, whalePilots; RecordLine, PilotLine). The world
 // keeps count of the Devil Whale: how often it has come, how often it rose to fight, how often it was driven

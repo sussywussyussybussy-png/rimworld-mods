@@ -4150,6 +4150,11 @@
     <thingCategories Inherit="False">
       <li>Manufactured</li>
     </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompAmbergris</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- MENU TO READ (BarProgress.MenuStandNear; SushiBar.cs, Finished): a diner whose taste is not in stock chooses from the menu and is not let down. -->
@@ -4468,4 +4473,81 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- AMBERGRIS TRADERS (AmbergrisTrade.cs): perfume made from ambergris at a crafting spot, and the mood of wearing it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Perfume</defName>
+    <label>ambergris perfume</label>
+    <description>A small bottle of scent fixed with ambergris from the Devil Whale. Somebody who puts it on has had some recreation and is in a better mood for six days. One bottle, one wearing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Perfume</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>1200</WorkToMake>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Put on the perfume</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_Perfume</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_Perfume_Make</defName>
+    <label>make ambergris perfume</label>
+    <description>Steep two lumps of ambergris and bottle the scent.</description>
+    <jobString>Making perfume.</jobString>
+    <workAmount>1200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Ambergris</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Ambergris</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Perfume>1</OS_Perfume>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_Perfumed</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wearing ambergris perfume</label>
+        <description>I smell of the sea and of something sweeter. People turn their heads.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
