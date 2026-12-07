@@ -4286,6 +4286,8 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("The bar's anniversary",
                     "It is " + years + (years == 1 ? " year" : " years") + " to the day since " + Label + " served its first plate.\n\nEvery regular has been asked for this evening, from " + PartyHour + "h. By custom the house charges half today, and every review of the day counts double for the bar's name, for good or ill. Stock the ring well.",
                     LetterDefOf.PositiveEvent, new LookTargets(this));
+                try { GuestBook.ReadOut(Map, Label); }       // THE BOOK'S FIRST PAGE (GuestBook.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] reading out the first page: " + e, 81223639); }
                 // ANNIVERSARY PLATE
                 if (AnnivDish != null) Messages.Message("By custom " + Label + " serves its first dish on its anniversary: " + AnnivDish.label + ". One served today at masterwork or better is written on the scroll of names.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 return;

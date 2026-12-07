@@ -5920,4 +5920,18 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- THE BOOK'S FIRST PAGE (GuestBook.cs, ReadOut): the first entry in the guest book, read out on the bar's anniversary. -->
+  <ThoughtDef>
+    <defName>OS_FirstPageRead</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the first page read</label>
+        <description>They read out the first thing anybody ever wrote in the guest book. We have come a long way since that plate.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
