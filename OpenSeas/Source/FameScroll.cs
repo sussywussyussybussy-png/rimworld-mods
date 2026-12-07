@@ -9,6 +9,11 @@
 // (BarWorld.famedNote, written by the bar when the name is first served), and the Read button shows it. A scroll
 // with ten names or more, within six cells of a bar, starts every diner there half a star up (BarProgress.ScrollNear).
 //
+// RIVALS ON THE SCROLL (BarWorld.beatenRivals, written by Rival when a feud is won). Every rival bar seen off is
+// written at the foot of the scroll with the score and the bar that did it. Each is worth three points of
+// beauty to the scroll, on top of the names. The Read button lists them and the inspect pane counts them.
+// Rivals seen off before this was kept are not on it.
+//
 // THE DINER SIGNS TOO (BarWorld.FameSigned, SignedMark; written by the bar in Finished). When the first plate of
 // a named dish is eaten by the critic or a magnate and they give it five stars, they sign the scroll beside
 // the name: the note ends "signed by X". A signed name is worth two points of beauty, not one. The inspect
@@ -64,6 +69,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
             BarWorld lw = BarWorld.Get;
             if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
+            if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count) + ")");
             return sb.ToString().TrimEndNewlines();
         }
 
@@ -97,6 +103,12 @@ namespace OpenSeas
                         for (int i = w.lost.Count - 1; i >= 0; i--)
                             text.AppendLine("<color=#8a8a8a>\"" + w.lost[i] + "\"" + (w.lostNote != null && i < w.lostNote.Count && !w.lostNote[i].NullOrEmpty() ? "  -  " + w.lostNote[i] : "") + "</color>");
                     }
+                    if (w != null && w.beatenRivals != null && w.beatenRivals.Count > 0)
+                    {
+                        text.AppendLine();
+                        text.AppendLine("At the foot, the rivals seen off:");
+                        for (int i = 0; i < w.beatenRivals.Count; i++) text.AppendLine("- " + w.beatenRivals[i] + ".");
+                    }
                     Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
                 }
             };
@@ -114,7 +126,8 @@ namespace OpenSeas
             if (req.HasThing && req.Thing is Building_SushiBar) return 5f * ((Building_SushiBar)req.Thing).milestoneTold;       // TEN THOUSAND PLATES
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
             BarWorld sw = BarWorld.Get;
-            return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned());       // THE DINER SIGNS TOO
+            return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned())       // THE DINER SIGNS TOO
+                + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count);                       // RIVALS ON THE SCROLL
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }

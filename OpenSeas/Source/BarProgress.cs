@@ -82,6 +82,7 @@ namespace OpenSeas
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
+        public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
         public int writtenOff;          // silver written off on regulars' tabs, in all
@@ -535,6 +536,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Values.Look(ref feudEndTick, "feudEndTick");
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
+            Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
             Scribe_Collections.Look(ref cashOnly, "cashOnly", LookMode.Reference);
             Scribe_Values.Look(ref writtenOff, "writtenOff");
@@ -1831,6 +1834,9 @@ namespace OpenSeas
                 w.feudOver = true;
                 w.feudEndTick = Find.TickManager.TicksGame;
                 w.rivalsBeaten++;
+                // RIVALS ON THE SCROLL (FameScroll.cs)
+                if (w.beatenRivals == null) w.beatenRivals = new List<string>();
+                w.beatenRivals.Add(w.rivalName + ", seen off " + w.feudWon + " to " + w.feudLost + " by " + bar.Label);
                 int gift = 400 + 50 * w.feudWon;
                 bar.FeudGift(gift);
                 Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar.", LetterDefOf.PositiveEvent, new LookTargets(bar));
