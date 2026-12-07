@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE REGULARS' CORNER (regularsCorner on the menu; CornerOn; in the seating loop of BarTick;
+// BarMap.PickRegular; JobDriver_DineAtBar.corner; in Finished). With "Keep the first seat for regulars"
+// ticked, and at least three seats, the bar's first seat is the regulars' corner (not during a banquet or a
+// wedding). No stranger is sat there, however long the queue. A regular who is queueing is taken out of the
+// queue and sat there at once; failing that, a regular among the visitors who has not eaten lately is sat
+// there without the usual wait for chance. A regular served in the corner tips a quarter more ("in the
+// regulars' corner"). The cost is a seat that stands empty when no regular is about. Off by default.
+//
 // THE SWAP ROTA (rota on the menu; RotaDay, RotaWants; in StandIn). A bar with an apprentice may keep a
 // rota. The week has five days (three weeks to a quadrum; the day of the year, modulo five), and each can be
 // ticked as the apprentice's day on the menu. On an apprentice's day, as soon as nobody is seated and both
@@ -1234,6 +1242,8 @@ namespace OpenSeas
         public Pawn rusher;                 // COOKED IN FRONT OF YOU: who last left to rush an order
         public int rushedAt = -99999;       // and when
         public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
+        public bool regularsCorner;         // THE REGULARS' CORNER: the first seat is kept for regulars
+        public bool CornerOn { get { return regularsCorner && SeatCount >= 3 && !BanquetOn && !WeddingNow; } }
         public int rota;                    // THE SWAP ROTA: bit d set means day d of the five-day week is the apprentice's
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
@@ -1437,6 +1447,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref gaveUntil, "gaveUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
             Scribe_Values.Look(ref rota, "rota");
+            Scribe_Values.Look(ref regularsCorner, "regularsCorner");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
@@ -2587,6 +2598,21 @@ namespace OpenSeas
             {
                 if (!SeatFree(i)) continue;
                 if (heldUntil > now && i == SeatCount - 1 && !BanquetOn) continue;     // held for a booking (that will not come)
+                if (i == 0 && CornerOn)
+                {
+                    // THE REGULARS' CORNER: a regular from the queue, or one who is about, and nobody else
+                    Pawn reg = null;
+                    for (int q = 0; q < queue.Count && reg == null; q++)
+                        if (Regulars.Is(queue[q])) { reg = queue[q]; queue.RemoveAt(q); queued.RemoveAt(q); }
+                    if (reg == null) reg = BarMap.Of(Map).PickRegular(this, SeatCell(i));
+                    if (reg != null && reg.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some))
+                    {
+                        Seat(reg, i);
+                        JobDriver_DineAtBar cornered = reg.jobs == null ? null : reg.jobs.curDriver as JobDriver_DineAtBar;
+                        if (cornered != null) cornered.corner = true;
+                    }
+                    continue;
+                }
                 // whoever has queued longest has the seat
                 if (queue.Count > 0)
                 {
@@ -4725,6 +4751,7 @@ namespace OpenSeas
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (dining != null && dining.wish > 0 && !feast)
             {
@@ -5102,6 +5129,7 @@ namespace OpenSeas
             }
             if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
             if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
+            if (CornerOn) sb.AppendLine("The first seat is the regulars' corner.");
             if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first three diners will be seated at once.");
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing: diners wait a quarter longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
@@ -5968,6 +5996,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             MenuHead(l, "Bookings and occasions");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
+            l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
@@ -6659,6 +6688,23 @@ namespace OpenSeas
         }
 
         // Somebody visiting who has not eaten at a bar lately and can walk to this seat.
+        // THE REGULARS' CORNER: a regular among the visitors who is not eating and has not eaten lately.
+        public Pawn PickRegular(Building_SushiBar bar, IntVec3 seat)
+        {
+            int now = Find.TickManager.TicksGame;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (!IsGuest(p) || !Regulars.Is(p) || p.jobs.curDriver is JobDriver_DineAtBar) continue;
+                int last;
+                if (dined.TryGetValue(p.thingIDNumber, out last) && now - last < Again) continue;
+                if (!p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) continue;
+                return p;
+            }
+            return null;
+        }
+
         public Pawn PickGuest(Building_SushiBar bar, IntVec3 seat)
         {
             int now = Find.TickManager.TicksGame;
@@ -6691,6 +6737,7 @@ namespace OpenSeas
         string dishName;
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
+        public bool corner;                 // THE REGULARS' CORNER: sat in the seat kept for regulars
         public bool booked;                 // they had a reservation
         public int wish;                    // what the booking asked for (a style, or Building_SushiBar.WishDay)
         public string wishName;             // and in whose name
@@ -6730,6 +6777,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref dishName, "dishName");
             Scribe_Defs.Look(ref pointed, "pointed");
             Scribe_Values.Look(ref booked, "booked");
+            Scribe_Values.Look(ref corner, "corner");
             Scribe_Values.Look(ref wish, "wish");
             Scribe_Values.Look(ref wishName, "wishName");
             Scribe_Values.Look(ref late, "late");
