@@ -6642,4 +6642,25 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- CARRIED BY HAND (Broth.cs): a doctor carries the broth to the sickbed. -->
+  <JobDef>
+    <defName>OS_CarryBroth</defName>
+    <driverClass>OpenSeas.JobDriver_CarryBroth</driverClass>
+    <reportString>carrying broth to TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_BroughtBroth</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>brought me broth</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
