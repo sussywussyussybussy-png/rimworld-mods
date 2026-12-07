@@ -10,6 +10,12 @@
 // unsealed one, whatever its stars. A sealed entry counts as three toward the book's beauty, and when the book
 // is full it is the oldest unsealed entry that makes room, never a sealed one (unless every page is sealed).
 //
+// THE BOOK'S FIRST PAGE (BarWorld.firstPage; FirstPage, ReadOut; set in Flush; the inspect text and the Read
+// window; called from the bar's Anniversary in SushiBar.cs; the thought OS_FirstPageRead). The very first entry
+// written in the book is kept apart and never falls off the end when the book is full. It heads the Read window
+// and the inspect text. On each anniversary of a bar on a map with a guest book it is read out: a message with
+// the words, and every colonist on that map has a small good mood for three days.
+//
 // READING THE BOOK (Building_GuestBook.TickRare; the thought OS_ReadGuestBook). A colonist who is within three
 // cells of a book with entries in it, awake and not drafted, may turn a few pages as they pass: once a day
 // each at most, one time in four each time the book looks. It is a little recreation, and for anyone who cooks
@@ -36,6 +42,27 @@ namespace OpenSeas
             if (w == null) return new List<string>();
             if (w.guestBook == null) w.guestBook = new List<string>();
             return w.guestBook;
+        }
+
+        // THE BOOK'S FIRST PAGE: the first entry there ever was (for a book begun before this, the oldest still in it).
+        public static string FirstPage()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            if (w.firstPage.NullOrEmpty() && w.guestBook != null && w.guestBook.Count > 0) w.firstPage = w.guestBook[0];
+            return w.firstPage.NullOrEmpty() ? null : w.firstPage;
+        }
+
+        // Read out on a bar's anniversary, where there is a book to read from.
+        public static void ReadOut(Map map, string barName)
+        {
+            string first = FirstPage();
+            if (first == null || !BookOn(map)) return;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_FirstPageRead");
+            List<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+                if (th != null && all[i] != null && all[i].needs != null && all[i].needs.mood != null) all[i].needs.mood.thoughts.memories.TryGainMemory(th);
+            Messages.Message("On the anniversary of " + barName + " the first page of the guest book is read out, as it is every year: " + first, MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string Seal = "[sealed] ";
@@ -67,6 +94,7 @@ namespace OpenSeas
             if (w == null || w.bookLine.NullOrEmpty() || w.bookDay == GenDate.DaysPassed) return;
             if (w.guestBook == null) w.guestBook = new List<string>();
             w.guestBook.Add(w.bookLine);
+            if (w.firstPage.NullOrEmpty()) w.firstPage = w.guestBook[0];        // THE BOOK'S FIRST PAGE
             while (w.guestBook.Count > Most)
             {
                 int oldest = 0;
@@ -147,6 +175,8 @@ namespace OpenSeas
                 {
                     int sealedPages = GuestBook.SignedCount();
                     sb.AppendLine("Entries: " + lines.Count + (sealedPages > 0 ? ", " + sealedPages + " under a critic's or a magnate's seal" : "") + " (beauty +" + GuestBook.Beauty() + ")");
+                    string firstPage = GuestBook.FirstPage();
+                    if (firstPage != null && lines.Count > 1) sb.AppendLine("First page: " + firstPage);
                     sb.AppendLine("Latest: " + lines[lines.Count - 1]);
                 }
                 string today = GuestBook.Today();
@@ -174,6 +204,8 @@ namespace OpenSeas
                     text.AppendLine("The guest book: the best thing said at the bar on each day.");
                     text.AppendLine();
                     if (lines.Count == 0) text.AppendLine("Nothing yet.");
+                    string firstPage = GuestBook.FirstPage();
+                    if (firstPage != null) { text.AppendLine("The first page, kept for good and read out on each anniversary:"); text.AppendLine(firstPage); text.AppendLine(); text.AppendLine("Since then, newest first:"); text.AppendLine(); }
                     for (int i = lines.Count - 1; i >= 0; i--) { text.AppendLine(lines[i]); text.AppendLine(); }
                     Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
                 }
