@@ -6032,4 +6032,31 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- FEEDING AS A SHOW (SushiBar.cs, FeedingShow): the diners seated when the tank is fed at its hour, and the child who throws the food in. -->
+  <ThoughtDef>
+    <defName>OS_WatchedFeeding</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the tank fed</label>
+        <description>The host fed the tank while I sat at the bar, and every fish in it came up at once.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_ThrewTheFood</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fed the fish myself</label>
+        <description>They let me throw the food into the tank. The big one took it right out of the water.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

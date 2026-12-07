@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FEEDING AS A SHOW (feedHour, showSaw; in FeedTanks, Finished, a button on the bar; OS_WatchedFeeding,
+// OS_ThrewTheFood). A button on a bar with a tank sets the feeding hour (or none, which is how it was: the tank
+// is fed as soon as the bar is open). With an hour set the host waits for it, so the tank is fed with diners
+// at the bar. Everyone seated then watches: a small good memory each, and each of them gives the half star
+// for the fish coming up to feed for certain, where the rest of the day's diners give it half the time. If
+// there is a child among those seated who is not of the colony, the host lets them throw the food in, which
+// the child remembers for longer. With nobody seated at the hour the tank is fed all the same, without a show.
+// A day the hour is missed (no host, no trimmings) is made up as soon as it can be, that same day.
+//
 // RESERVED IN THE TANK (spokenFor, pointBills, spoken, spokenBy; Reserve, called in BarTick; Spoken, asked by
 // SeasonBills.Allowed_Post; BarMap.DrawTankFish; SpokenTag.png). A fish a diner has pointed at is spoken for.
 // While that diner sits unserved, one stack of that fish in a tank by the bar (the smallest, so as little as
@@ -1799,6 +1808,8 @@ namespace OpenSeas
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
         public const int FeedScraps = 3, StarveDays = 3;
+        public int feedHour = -1;                           // FEEDING AS A SHOW: the hour the tank is fed at (-1: as soon as open)
+        List<int> showSaw = new List<int>();                // the diners who watched today's feeding (not saved)
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
         public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
 
@@ -2014,6 +2025,7 @@ namespace OpenSeas
             int today = GenDate.DaysPassed;
             if (tankFedDay < 0) { tankFedDay = today; return; }
             if (tankFedDay == today || !open || !Hours || !HostAvailable) return;
+            if (feedHour >= 0 && GenLocalDate.HourOfDay(Map) < feedHour) return;
             Thing scraps = InReach(Cooking.ScrapsName);
             if (scraps == null || scraps.stackCount < FeedScraps) return;
             bool was = TankStarved;
@@ -2021,7 +2033,38 @@ namespace OpenSeas
             if (!fed.Destroyed) fed.Destroy(DestroyMode.Vanish);
             tankFedDay = today;
             MoteMaker.ThrowText(DrawPos, Map, "Feeding time", new Color(0.75f, 0.95f, 1f), 3.5f);
+            try { FeedingShow(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the feeding show: " + e, 81223652); }
             if (was) Messages.Message("The tank by " + Label + " has been fed at last, and the fish in it are lively again.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // FEEDING AS A SHOW: those seated watch, and a visiting child throws the food in.
+        void FeedingShow()
+        {
+            showSaw.Clear();
+            if (feedHour < 0) return;
+            ThoughtDef watched = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedFeeding");
+            ThoughtDef threw = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ThrewTheFood");
+            Pawn child = null;
+            int n = 0;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.Dead) continue;
+                n++;
+                showSaw.Add(p.thingIDNumber);
+                if (child == null && p.Faction != Faction.OfPlayer && p.DevelopmentalStage == DevelopmentalStage.Child) child = p;
+            }
+            if (n == 0) return;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.Dead || p.needs == null || p.needs.mood == null) continue;
+                ThoughtDef t = p == child && threw != null ? threw : watched;
+                if (t != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            }
+            if (child != null) MoteMaker.ThrowText(child.DrawPos, Map, child.LabelShort + " throws the food in", new Color(0.75f, 0.95f, 1f), 3.5f);
+            Messages.Message("Feeding time at " + Label + ": " + n + (n == 1 ? " diner watches" : " diners watch") + " the fish come up" + (child != null ? ", and " + child.LabelShort + " is let to throw the food in." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public bool cookPointed = true;                     // a pointed-at fish with no dish of it is ordered from the kitchen
@@ -2474,6 +2517,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
+            Scribe_Values.Look(ref feedHour, "feedHour", -1);
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
             Scribe_Values.Look(ref cakeDay, "cakeDay", -1);
@@ -6984,6 +7028,7 @@ namespace OpenSeas
                 if (BarProgress.TankNear(this))
                 {
                     if (TankStarved) { stars -= 0.5f; why += ", by a tank of listless fish nobody has fed"; }
+                    else if (TankFed && showSaw.Contains(diner.thingIDNumber)) { stars += 0.5f; why += ", having watched the tank fed"; }
                     else if (TankFed && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with the fish in the tank up and feeding"; }
                 }
             }
@@ -7800,7 +7845,7 @@ if (BarProgress.FishOfDay != null)
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
-                    : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
+                    : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, " + (feedHour >= 0 ? "at " + feedHour + "h, as a show for those seated)." : "when the bar is open)."));
             if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
             for (int i = 0; i < spoken.Count && i < spokenBy.Count; i++)
                 if (spoken[i] != null && spokenBy[i] != null) sb.AppendLine("Spoken for in the tank: the " + spoken[i].def.label + ", for " + spokenBy[i].LabelShort + ".");
@@ -7902,6 +7947,27 @@ if (BarProgress.FishOfDay != null)
                     defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle.",
                     icon = familyIcon,
                     action = delegate { SetHouseBottle(); }
+                };
+            }
+            if (Spawned && BarProgress.TankNear(this))
+            {
+                // FEEDING AS A SHOW
+                yield return new Command_Action
+                {
+                    defaultLabel = feedHour >= 0 ? "Feeding hour: " + feedHour + "h" : "Feeding hour: none",
+                    defaultDesc = "Set the hour the host feeds the tank. With an hour set, the diners seated then watch the fish come up (a good memory, and half a star), and a visiting child is let to throw the food in. With none, the tank is fed as soon as the bar is open.",
+                    icon = hostIcon,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        opts.Add(new FloatMenuOption("None (as soon as the bar is open)", delegate { feedHour = -1; }));
+                        for (int h = openHour; h < closeHour; h++)
+                        {
+                            int hh = h;
+                            opts.Add(new FloatMenuOption(hh + "h", delegate { feedHour = hh; }));
+                        }
+                        Find.WindowStack.Add(new FloatMenu(opts));
+                    }
                 };
             }
             if (IllTalk && host != null && apologyHost == null)
