@@ -605,6 +605,16 @@ namespace OpenSeas
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
         public static bool PlaqueNear(Building_SushiBar bar) { return Near(bar, "OS_FoundingPlaque"); }
+        // THE IRON AT THE BAR (OS_OldIronTrophy): the mounted iron itself, if one stands by this bar.
+        public static Thing OldIronNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_OldIronTrophy");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) return all[i];
+            return null;
+        }
         // THE SHAMISEN: the quality of the best shamisen on a stand near this bar (-1 if there is none).
         public static int ShamisenRank(Building_SushiBar bar)
         {

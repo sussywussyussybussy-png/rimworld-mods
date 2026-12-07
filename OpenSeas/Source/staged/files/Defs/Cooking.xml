@@ -4807,7 +4807,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_OldIronTrophy</defName>
     <label>old iron</label>
-    <description>A whaling harpoon, bent and pitted, cut out of the back of the Devil Whale after it was killed. Somebody threw it long ago and did not live to throw another. Mounted on its stand it is a fine and grim thing to have in a room.</description>
+    <description>A whaling harpoon, bent and pitted, cut out of the back of the Devil Whale after it was killed. Somebody threw it long ago and did not live to throw another. Mounted on its stand it is a fine and grim thing to have in a room.\n\nMounted within six cells of a sushi bar it is a talking point: the whale's own flesh is half a star better eaten under it, and the host tells its story to the first diner of each day.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Leviathan/OldIronTrophy</texPath>

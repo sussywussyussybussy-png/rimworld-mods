@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE IRON AT THE BAR (ironDay; in Finished; BarProgress.OldIronNear; OS_OldIronTrophy, Carcass.cs). An old
+// iron, the harpoon cut out of the scarred Devil Whale, mounted within six cells of the bar is a talking
+// point. A plate of the whale's own flesh eaten there (the devil's cut, or anything cut from its sashimi) is
+// half a star better, and the host tells the iron's story to the first diner of each day: half a star more
+// for them, with the iron's engraving quoted in their review. The inspect pane says the iron is there.
+//
 // NUMBERED TICKETS (tickets on the menu; in QueueTidy; ticketCalled). With "Numbered tickets for the queue"
 // ticked and a waiting bench within six cells, only the first two in the line are kept at the bench. The
 // rest hold a ticket: they are not walked back when they drift off, so they go about their visit and the
@@ -1764,6 +1770,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
+            Scribe_Values.Look(ref ironDay, "ironDay", -1);
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
@@ -3593,6 +3600,7 @@ namespace OpenSeas
         // ---- the bar's own anniversary
         // THE ANNIVERSARY EVENING
         public bool plaqueMade;
+        public int ironDay = -1;                    // THE IRON AT THE BAR: the day its story was last told
         List<int> annivFed = new List<int>();       // regulars who have had their plate on the house this anniversary (not saved)
 
         void MakePlaque()
@@ -5475,6 +5483,25 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ambergris at the bar: " + e, 81223512); }
             try
             {
+                // THE IRON AT THE BAR
+                Thing iron = BarProgress.OldIronNear(this);
+                if (iron != null)
+                {
+                    bool whale = def.defName == "OS_Dish_Signature_Whale" || (fish != null && fish.defName == "OS_Sashimi_Whale");
+                    if (whale) { stars += 0.5f; why += ", the whale's own flesh eaten under the iron that was in it"; }
+                    if (ironDay != GenDate.DaysPassed && HostAvailable)
+                    {
+                        ironDay = GenDate.DaysPassed;
+                        stars += 0.5f;
+                        CompOldIron eng = iron.TryGetComp<CompOldIron>();
+                        why += ", told the story of the old iron by the host" + (eng != null ? " (it came " + eng.seen + (eng.seen == 1 ? " time" : " times") + " and was driven off " + eng.driven + " before it was killed)" : "");
+                        if (host != null && host.Spawned) MoteMaker.ThrowText(host.DrawPos, Map, "The story of the iron", new Color(0.8f, 0.85f, 0.9f), 4f);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the iron at the bar: " + e, 81223576); }
+            try
+            {
                 if (rusher != null && dining != null && !dining.cookName.NullOrEmpty() && Find.TickManager.TicksGame - rushedAt < 7500 && dining.cookName == rusher.LabelShort)
                 {
                     if (rusher.skills != null && rusher.skills.GetSkill(SkillDefOf.Cooking).Level >= 8)
@@ -6077,6 +6104,7 @@ namespace OpenSeas
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
+            if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
