@@ -5214,4 +5214,164 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- MORE FRIED AND STEWED DISHES (Diners.StyleOf): a second fried dish and a second stew, so every style has a pair. -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Karaage</defName>
+    <label>fried fish bites</label>
+    <description>Bite-sized pieces of fish, steeped in soy, dusted and fried twice until the outside crackles. Eaten hot, with the fingers.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Karaage</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Karaage</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
+    <label>make fried fish bites</label>
+    <description>Cut fish into bites, dust them and fry them twice. Any fish will do; finer and fresher fish make a better dish.</description>
+    <jobString>Frying fish bites.</jobString>
+    <workAmount>550</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Karaage>1</OS_Dish_Karaage>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Hotpot</defName>
+    <label>fish hotpot</label>
+    <description>A wide pot of fish stock kept at a simmer, with fish and vegetables put in a few at a time and eaten as they are done. A winter dish, and one to share.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Hotpot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Hotpot</defName>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
+    <label>make fish hotpot</label>
+    <description>Set a pot of fish stock to simmer and cook fish and vegetables in it. It needs the stock; like a stew made with stock, it comes out a step finer than the fish alone would make.</description>
+    <jobString>Making a hotpot.</jobString>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishStock</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+        <li>OS_FishStock</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Hotpot>1</OS_Dish_Hotpot>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

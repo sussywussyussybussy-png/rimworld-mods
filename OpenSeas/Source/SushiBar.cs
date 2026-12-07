@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MORE FRIED AND STEWED DISHES (OS_Dish_Karaage, OS_Dish_Hotpot; Diners.StyleOf). Fried fish bites are a second
+// fried dish, made as tempura is; the fish hotpot is a second stew, made with a pot of fish stock as the
+// stew with stock is. With them every style has at least two dishes, so a flight, a set of the season or a
+// diner wanting "something fried" or "a stew" has a choice.
+//
 // PAIRING (paired in Finished; pairings). A diner who takes a tasting flight at a bar that pours sake, and who
 // is poured sake with it, has the bottle poured as three small cups, one to each plate, instead of one. It
 // is the same one bottle. Nobody makes a scene over three small cups and no second bottle is bought that
@@ -8041,9 +8046,9 @@ namespace OpenSeas
             if (d == null || d.defName == null) return Any;
             string n = d.defName;
             if (n.StartsWith("OS_Dish_Signature") || n == "OS_Dish_Omakase") return Grand;
-            if (n == "OS_Dish_Tempura") return Fried;
+            if (n == "OS_Dish_Tempura" || n == "OS_Dish_Karaage") return Fried;
             if (n == "OS_Dish_GrilledFish" || n == "OS_Dish_GrilledFrame") return Grilled;
-            if (n == "OS_Dish_FishStew") return Stew;
+            if (n == "OS_Dish_FishStew" || n == "OS_Dish_Hotpot") return Stew;
             return Raw;
         }
 

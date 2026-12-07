@@ -1293,3 +1293,48 @@ def rice_porridge():
 
 
 rice_porridge()
+
+
+def karaage():
+    # a dark plate with a heap of golden fried bites, a wedge of citron and a leaf
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([56, 96, 456, 436], fill=(52, 58, 70, 255), outline=(22, 26, 34, 255), width=14)
+    d.ellipse([96, 132, 416, 400], fill=(70, 78, 92, 255))
+    d.polygon([(110, 300), (190, 240), (230, 330), (150, 370)], fill=(70, 150, 70, 255), outline=(30, 80, 30, 255))
+    rnd = random.Random(12)
+    for (x, y) in ((220, 230), (290, 215), (345, 260), (250, 290), (320, 320), (270, 250), (300, 275)):
+        r = rnd.randint(40, 52)
+        d.ellipse([x - r, y - r + 6, x + r, y + r - 6], fill=(206, 138, 50, 255), outline=(120, 70, 20, 255), width=6)
+        for k in range(5):
+            xx = x + rnd.randint(-r + 14, r - 14); yy = y + rnd.randint(-r + 18, r - 18)
+            d.ellipse([xx - 6, yy - 6, xx + 6, yy + 6], fill=(236, 180, 90, 255))
+    d.pieslice([330, 300, 430, 400], 200, 340, fill=(240, 220, 80, 255), outline=(150, 130, 30, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Karaage.png')
+
+
+karaage()
+
+
+def hotpot():
+    # an iron pot seen from above: brown broth, pieces of fish, greens, a square of tofu-white, two handles
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([20, 226, 80, 286], fill=(40, 40, 46, 255), outline=(16, 16, 20, 255), width=8)
+    d.rectangle([432, 226, 492, 286], fill=(40, 40, 46, 255), outline=(16, 16, 20, 255), width=8)
+    d.ellipse([60, 60, 452, 452], fill=(46, 46, 54, 255), outline=(16, 16, 20, 255), width=16)
+    d.ellipse([100, 100, 412, 412], fill=(176, 120, 60, 255), outline=(110, 70, 30, 255), width=8)
+    for (x, y, w, h) in ((150, 170, 90, 50), (270, 150, 90, 50), (300, 280, 100, 54), (160, 290, 90, 50)):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=16, fill=(244, 196, 180, 255), outline=(170, 100, 90, 255), width=6)
+        d.line([(x + 14, y + h // 2), (x + w - 14, y + h // 2)], fill=(250, 230, 220, 255), width=6)
+    d.rectangle([226, 222, 286, 282], fill=(248, 244, 232, 255), outline=(190, 180, 160, 255), width=6)
+    for (x, y) in ((130, 240), (360, 230), (250, 350), (220, 130)):
+        d.ellipse([x - 26, y - 16, x + 26, y + 16], fill=(70, 150, 70, 255), outline=(30, 90, 30, 255), width=5)
+    for (x, y) in ((200, 250), (320, 210), (290, 340)):
+        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(220, 170, 110, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Hotpot.png')
+
+
+hotpot()
