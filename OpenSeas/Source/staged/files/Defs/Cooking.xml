@@ -6265,4 +6265,27 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE CRATE (SushiBar.cs): an export order packed and waiting for its courier. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ExportCrate</defName>
+    <label>export crate</label>
+    <description>A slatted crate packed at a sushi bar with an order for a buyer abroad, tied with cord and marked with the house's name. The courier takes it when they reach the bar. If it burns or is carried off before then, the order is lost and the goods with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ExportCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Mass>8</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

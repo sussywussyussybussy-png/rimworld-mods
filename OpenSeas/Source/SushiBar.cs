@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CRATE (OS_ExportCrate; cratePacked, exportCrate; PackCrate, CrateOk, CrateLost, CrateBack; in ShipExport,
+// ShipExportNow, CourierCheck and Exports). "Send the order" now packs the order first. With the host at
+// their post, the goods are taken from the ring and a crate is set down at the host's cell; only then is the
+// courier sent for. The crate is a thing like any other: it can be hauled, it burns, and a raider can carry
+// it off. When the courier reaches the bar's ring the crate goes with them, wherever on the map it is, and
+// the silver is paid. If the crate has been destroyed or taken off the map before then, the order is lost:
+// no silver, the goods are gone, and the house loses a point of reputation. If the order lapses or the buyer
+// turns hostile while a packed crate stands, the crate is opened and the goods put back where it stood.
+// Without a courier the unseen runner takes the crate as before.
+//
 // CELLAR BOOK FROM THE BAR (UseNote, usedToday, usedWas, usedDay; UsedYesterday; the ledger's "Cellar book"
 // button; Dialog_CellarBook.Lines). Wherever the bar takes one of something out of its stock to use it (a
 // side, a drink, a bottle, a pot of stock: every place the bar splits one off a stack), it notes the kind,
@@ -2147,6 +2157,57 @@ namespace OpenSeas
         public int wantQuality, wantReward, wantUntil;
         public Pawn courier;                        // COURIER: who is on the way to collect the export order
         public int courierUntil;                    // and when the bar stops waiting for them
+        public bool cratePacked;                    // THE CRATE: the order that stands has been packed
+        public Thing exportCrate;
+        public const string CrateName = "OS_ExportCrate";
+        bool CrateOk { get { return exportCrate != null && !exportCrate.Destroyed && exportCrate.MapHeld == Map; } }
+        bool PackCrate()
+        {
+            ThingDef crateDef = DefDatabase<ThingDef>.GetNamedSilentFail(CrateName);
+            if (crateDef == null || exportDef == null || ExportReady() < exportCount) return false;
+            int left = exportCount;
+            List<Thing> all = new List<Thing>(Map.listerThings.ThingsOfDef(exportDef));
+            for (int i = 0; i < all.Count && left > 0; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                int take = Math.Min(left, t.stackCount);
+                Thing gone = take >= t.stackCount ? t : t.SplitOff(take);
+                if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
+                left -= take;
+            }
+            Thing crate = ThingMaker.MakeThing(crateDef);
+            GenPlace.TryPlaceThing(crate, InteractionCell, Map, ThingPlaceMode.Near);
+            exportCrate = crate; cratePacked = true;
+            Messages.Message((host == null ? "The host" : host.LabelShort) + " has packed " + exportCount + " " + exportDef.label + " into a crate at " + Label + ". Keep it safe until it is collected: a crate burnt or carried off is an order lost.", new LookTargets(crate), MessageTypeDefOf.NeutralEvent, false);
+            return true;
+        }
+        void CrateLost()
+        {
+            string what = exportDef == null ? "the order" : exportCount + " " + exportDef.label;
+            Faction buyer = exportFaction;
+            cratePacked = false; exportCrate = null; exportDef = null; exportFaction = null; courier = null;
+            reputation = Mathf.Max(0f, reputation - 1f);
+            Messages.Message("The crate of " + what + " packed at " + Label + (buyer == null ? "" : " for " + buyer.Name) + " is gone: burnt, broken or carried off. The order is lost, and the goods with it.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+        }
+        // the order has ended with the crate still standing: open it and put the goods back
+        void CrateBack()
+        {
+            if (!cratePacked) return;
+            bool ok = CrateOk;
+            IntVec3 at = ok ? exportCrate.PositionHeld : Position;
+            if (ok) exportCrate.Destroy(DestroyMode.Vanish);
+            cratePacked = false; exportCrate = null;
+            if (!ok || exportDef == null) return;
+            int left = exportCount;
+            while (left > 0)
+            {
+                Thing back = ThingMaker.MakeThing(exportDef);
+                back.stackCount = Mathf.Min(left, exportDef.stackLimit);
+                left -= back.stackCount;
+                GenPlace.TryPlaceThing(back, at, Map, ThingPlaceMode.Near);
+            }
+        }
         public ThingDef exportDef;                  // an export order, while one stands
         public Faction exportFaction;
         public int exportCount, exportPay, exportUntil, nextExport = -1;
@@ -3044,6 +3105,8 @@ namespace OpenSeas
             Scribe_Defs.Look(ref exportDef, "exportDef");
             Scribe_References.Look(ref courier, "courier");
             Scribe_Values.Look(ref courierUntil, "courierUntil");
+            Scribe_Values.Look(ref cratePacked, "cratePacked");
+            Scribe_References.Look(ref exportCrate, "exportCrate");
             Scribe_References.Look(ref exportFaction, "exportFaction");
             Scribe_Values.Look(ref exportCount, "exportCount");
             Scribe_Values.Look(ref exportPay, "exportPay");
@@ -6979,9 +7042,11 @@ namespace OpenSeas
             {
                 if (now > exportUntil || exportFaction == null || exportFaction.defeated || exportFaction.HostileTo(Faction.OfPlayer))
                 {
-                    Messages.Message("The order for " + exportCount + " " + exportDef.label + " from " + (exportFaction == null ? "abroad" : exportFaction.Name) + " was not sent from " + Label + " in time. It has lapsed.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The order for " + exportCount + " " + exportDef.label + " from " + (exportFaction == null ? "abroad" : exportFaction.Name) + " was not sent from " + Label + " in time. It has lapsed." + (cratePacked && CrateOk ? " The crate has been opened and the goods put back." : ""), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    CrateBack();            // THE CRATE
                     exportDef = null; exportFaction = null;
                 }
+                else if (cratePacked && !CrateOk) CrateLost();
                 return;
             }
             if (!open || reputation < 25f || now < nextExport) return;
@@ -7045,13 +7110,13 @@ namespace OpenSeas
             if (lost)
             {
                 courier = null;
-                if (ExportReady() >= exportCount) ShipExportNow(false);
+                if (cratePacked || ExportReady() >= exportCount) ShipExportNow(false);
                 return;
             }
             if (!courier.Position.InHorDistOf(Position, StockRadius)) return;
             Pawn who = courier;
             courier = null;
-            if (ExportReady() < exportCount)
+            if (!cratePacked && ExportReady() < exportCount)
             {
                 Messages.Message(who.LabelShort + " has come to " + Label + " for the order and found it short. Nothing was sent; the order stands until it lapses.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
                 return;
@@ -7062,7 +7127,17 @@ namespace OpenSeas
 
         void ShipExport()
         {
-            if (exportDef == null || ExportReady() < exportCount) return;
+            if (exportDef == null) return;
+            if (!cratePacked)
+            {
+                // THE CRATE: packed first, by the host
+                if (ExportReady() < exportCount) return;
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(CrateName) != null)
+                {
+                    if (!HostAvailable) { Messages.Message("The host must be at " + Label + " to pack the order into its crate.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+                    if (!PackCrate()) return;
+                }
+            }
             if (courier != null)
             {
                 Messages.Message(courier.LabelShort + " is already on the way to " + Label + " for the order.", new LookTargets(courier), MessageTypeDefOf.RejectInput, false);
@@ -7075,8 +7150,16 @@ namespace OpenSeas
 
         void ShipExportNow(bool byCourier)
         {
-            if (exportDef == null || ExportReady() < exportCount) return;
-            int left = exportCount;
+            if (exportDef == null) return;
+            bool crated = cratePacked;              // THE CRATE: the goods are in it already
+            if (crated)
+            {
+                if (!CrateOk) { CrateLost(); return; }
+                exportCrate.Destroy(DestroyMode.Vanish);
+                exportCrate = null; cratePacked = false;
+            }
+            else if (ExportReady() < exportCount) return;
+            int left = crated ? 0 : exportCount;
             List<Thing> all = new List<Thing>(Map.listerThings.ThingsOfDef(exportDef));
             for (int i = 0; i < all.Count && left > 0; i++)
             {
@@ -9164,7 +9247,7 @@ if (BarProgress.FishOfDay != null)
                 int ready = ExportReady();
                 var send = new Command_Action
                 {
-                    defaultLabel = "Send the order",
+                    defaultLabel = cratePacked ? "Send for the crate" : "Send the order",
                     defaultDesc = (exportFaction == null ? "A buyer" : exportFaction.Name) + " has ordered " + exportCount + " " + exportDef.label + " for " + exportPay + " silver. " + ready + " are within the bar's stock ring now. " + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days are left.",
                     icon = exportIcon,
                     action = delegate
@@ -9173,7 +9256,7 @@ if (BarProgress.FishOfDay != null)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] sending an export order: " + e, 81223437); }
                     }
                 };
-                if (ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + exportDef.label + " are within the bar's stock ring.");
+                if (!cratePacked && ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + exportDef.label + " are within the bar's stock ring.");
                 yield return send;
             }
             if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;

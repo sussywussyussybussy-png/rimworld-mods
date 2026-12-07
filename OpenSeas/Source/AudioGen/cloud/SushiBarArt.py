@@ -1731,3 +1731,27 @@ def pickling_crock():
 
 
 pickling_crock()
+
+
+def export_crate():
+    # THE CRATE: a slatted wooden crate from above and a little to the front, tied with cord, a red seal on top
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([70, 150, 450, 450], radius=14, fill=(0, 0, 0, 70))
+    d.rounded_rectangle([60, 250, 440, 430], radius=10, fill=(120, 84, 50, 255))    # the front
+    for k in range(4):
+        y = 262 + k * 42
+        d.rectangle([68, y, 432, y + 30], fill=(160, 116, 70, 255))
+    d.polygon([(60, 250), (100, 110), (400, 110), (440, 250)], fill=(176, 132, 82, 255))   # the lid
+    for k in range(5):
+        x0 = 112 + k * 60
+        d.line([(x0, 114), (x0 - 30 + k * 15, 248)], fill=(150, 108, 64, 255), width=5)
+    d.line([(250, 110), (250, 430)], fill=(232, 220, 190, 255), width=12)           # the cord
+    d.line([(80, 180), (420, 180)], fill=(232, 220, 190, 255), width=10)
+    d.ellipse([222, 152, 278, 208], fill=(178, 40, 36, 255))                         # the seal
+    d.ellipse([236, 166, 264, 194], fill=(214, 70, 60, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'ExportCrate.png')
+
+
+export_crate()
