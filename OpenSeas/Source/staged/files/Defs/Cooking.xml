@@ -4770,4 +4770,18 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- CLOSING DRINK (SushiBar.cs, ClosingDrink): host and apprentice, a bottle shared after a good evening. -->
+  <ThoughtDef>
+    <defName>OS_ClosingDrink</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a drink after closing</label>
+        <description>The stools were up and the counter was wiped, and we opened a bottle and went over the evening plate by plate. It was a good one.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

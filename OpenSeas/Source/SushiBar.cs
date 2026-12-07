@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CLOSING DRINK (fiveTick, drinkDay; ClosingDrink from ClosedUp; OS_ClosingDrink). When the bar has been
+// wiped down for the night after an evening that sold out or earned a five-star review, and host and
+// apprentice are both on the map, they share a bottle of sake from the stock ring: the bottle is used up,
+// each has a good memory of it for a day (it does not stack), and the apprentice learns some Social from the
+// talk. Once a night. No sake in reach, or no apprentice, and there is no drink.
+//
 // STAFF MEAL ON STANDING ORDER (StaffMealOrder, from StandingOrders). With the family meal on and the
 // standing orders slider above nothing, the morning's standing orders also see to the staff: if fewer than
 // two staff meals are within reach of the bar, enough to make two are billed at the nearest stove that can
@@ -1038,6 +1044,7 @@ namespace OpenSeas
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "A tasting plate, to be going on with", new Color(0.85f, 1f, 0.8f), 4f);
             return true;
         }
+        public int fiveTick = -999999, drinkDay = -1;       // CLOSING DRINK: when the last five-star review was; the opening the last drink was before
         public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
         public int hostPlateDay = -1;
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
@@ -1495,6 +1502,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rota, "rota");
             Scribe_Values.Look(ref regularsCorner, "regularsCorner");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
+            Scribe_Values.Look(ref fiveTick, "fiveTick", -999999);
+            Scribe_Values.Look(ref drinkDay, "drinkDay", -1);
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
             Scribe_Collections.Look(ref shiftRuns, "shiftRuns", LookMode.Value);
@@ -2102,6 +2111,31 @@ namespace OpenSeas
             Messages.Message(who.LabelShort + " is scrubbing down " + Label + " for the inspector.", new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // CLOSING DRINK: after a good evening the two of them open a bottle.
+        void ClosingDrink()
+        {
+            int forDay = NextOpening;
+            if (drinkDay == forDay || host == null || apprentice == null) return;
+            if (!host.Spawned || !apprentice.Spawned || host.Map != Map || apprentice.Map != Map || host.Downed || apprentice.Downed) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            bool sold = soldOutDay >= 0 && (soldOutDay == day || soldOutDay == (day + 59) % 60);
+            bool five = Find.TickManager.TicksGame - fiveTick < 50000;
+            if (!sold && !five) return;
+            Thing bottle = InReach("OS_Sake");
+            if (bottle == null) return;
+            drinkDay = forDay;
+            Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ClosingDrink");
+            if (th != null)
+            {
+                if (host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(th, apprentice);
+                if (apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(th, host);
+            }
+            if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 400f, false, false);
+            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " have opened a bottle at " + Label + " after " + (sold ? "selling out" : "a five-star evening") + ", and talked it over.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
+
         // The wiping down is done: the ring is clean, and tomorrow's first diners will notice.
         public void ClosedUp(Pawn by)
         {
@@ -2116,6 +2150,8 @@ namespace OpenSeas
             for (int i = 0; i < dirt.Count; i++) if (!dirt[i].Destroyed) dirt[i].Destroy(DestroyMode.Vanish);
             shineDay = NextOpening;
             shine = 3;
+            try { ClosingDrink(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
             if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
             try
             {
@@ -5006,6 +5042,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lock-in: " + e, 81223454); }
             try { if (fanTonight && !fansNightMade && stars >= 4.5f && Regulars.Welcome(this, diner, def)) fansNightMade = true; }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
+            if (stars >= 5f) fiveTick = Find.TickManager.TicksGame;      // CLOSING DRINK
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             try
