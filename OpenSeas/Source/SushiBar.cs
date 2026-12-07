@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WALK-IN LIST (heldLate, gaveUntil; GiveHeldSeat, the "Give the held seat away" order; in Bookings and
+// BookedNow). A seat is now held for an hour on one booked evening in four, not one in eight: half the time
+// the party never comes, as before, and half the time they are only late and arrive when the hour is up.
+// The bar cannot tell which. While the seat is held, an order on the bar gives it to the queue. If the party
+// never comes the gamble has paid: the seat earned for the hour and the deposit, if one is taken, is still
+// kept. If they were only late they find their seat gone: the booking is lost, with a one-star review that
+// counts double. A late party whose seat was kept is booked as usual when they arrive.
+//
 // THE SAME TABLE (tableName, tableWish, tableEvenings, tableDue, households; in Bookings and Finished;
 // a line in BookingLines). A party that booked by name and had what it asked for comes back: six to
 // fourteen days later, on a day the bar takes bookings, the day's booking is theirs again, under the same
@@ -1054,6 +1062,8 @@ namespace OpenSeas
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
+        public bool heldLate;                       // WALK-IN LIST: the party the seat is held for is only late
+        public int gaveUntil;                       // the held seat was given away; the hour is up then
         public int heldUntil;                       // a seat is held empty until then for a party that will not come
         public bool takeDeposit;                    // bookings pay a deposit, kept if they do not turn up
         public List<int> shiftIds = new List<int>();        // the host's day off: who has served here lately,
@@ -1360,6 +1370,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref households, "households", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
+            Scribe_Values.Look(ref heldLate, "heldLate");
+            Scribe_Values.Look(ref gaveUntil, "gaveUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
             Scribe_Collections.Look(ref shiftRuns, "shiftRuns", LookMode.Value);
@@ -3254,7 +3266,7 @@ namespace OpenSeas
         // ---- reservations
         public bool BookedNow
         {
-            get { return bookings > 0 && !BanquetOn && Spawned && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < closeHour; }
+            get { return bookings > 0 && !BanquetOn && Spawned && !(heldLate && (heldUntil > 0 || gaveUntil > 0)) && GenLocalDate.HourOfDay(Map) >= BookHour && GenLocalDate.HourOfDay(Map) < closeHour; }
         }
 
         // ---- the wedding party
@@ -3324,6 +3336,16 @@ namespace OpenSeas
                 reputation = Mathf.Max(0f, reputation - 8f);
                 Find.LetterStack.ReceiveLetter("The wedding was a failure", "At " + Label + ", " + tally + " It is what the guests will remember about the day.", LetterDefOf.NegativeEvent, new LookTargets(this));
             }
+        }
+
+        // WALK-IN LIST: the held seat is let go to the queue; what comes of it is settled when the hour is up.
+        public void GiveHeldSeat()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (heldUntil <= now) return;
+            gaveUntil = heldUntil;
+            heldUntil = 0;
+            Messages.Message("The seat held for a booking at " + Label + " has been given to the queue.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // BOOKING BOOK: everything the bar has been asked to do, a line or two each.
@@ -3473,6 +3495,29 @@ namespace OpenSeas
                 }
                 Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h, in the name of " + bookName + ". They have asked for " + WishLabel(bookWish) + ": have it in the stock and their tip is doubled. Keep the host free.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
+            if (gaveUntil > 0 && now >= gaveUntil)
+            {
+                gaveUntil = 0;
+                if (heldLate)
+                {
+                    heldLate = false;
+                    if (bookings > 0) bookings--;
+                    Review(1f, "The " + (bookName.NullOrEmpty() ? "booked" : bookName) + " party: 1 star. They were a little late and their seat had been given to somebody off the street. \"We booked.\"", 2);
+                    Messages.Message("The party that had booked at " + Label + " were only late, and found their seat given away. They have left, and said what they thought.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+                }
+                else
+                {
+                    int kept = takeDeposit ? 15 + Mathf.RoundToInt(reputation / 4f) : 0;
+                    if (kept > 0) Pay(kept);
+                    Messages.Message("The party that had booked at " + Label + " never came: giving their seat away was the right call." + (kept > 0 ? " Their deposit of " + kept + " silver is the bar's as well." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            if (heldUntil > 0 && now >= heldUntil && heldLate)
+            {
+                heldUntil = 0; heldLate = false;
+                Messages.Message("The party that had booked at " + Label + " have arrived, late. Their seat was kept for them.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                if (BarMap.Of(Map).GuestCount() == 0) Invite();
+            }
             if (heldUntil > 0 && now >= heldUntil)
             {
                 heldUntil = 0;
@@ -3484,12 +3529,21 @@ namespace OpenSeas
             if (BookedNow && !bookingsCalled)
             {
                 bookingsCalled = true;
-                if (Rand.Chance(0.125f))
+                float roll = Rand.Value;
+                heldLate = false;
+                if (roll < 0.125f)
                 {
                     // one of them will not come, and the bar does not know it yet
                     bookings--;
                     heldUntil = now + 2500;
                     if (bookings == 0) return;
+                }
+                else if (roll < 0.25f)
+                {
+                    // WALK-IN LIST: they are only late, and the bar does not know that either
+                    heldLate = true;
+                    heldUntil = now + 2500;
+                    return;
                 }
                 if (BarMap.Of(Map).GuestCount() == 0) Invite();
             }
@@ -5146,6 +5200,14 @@ namespace OpenSeas
                 action = delegate { Find.WindowStack.Add(new Dialog_BarMenu(this)); }
             };
             if (ledgerIcon == null) ledgerIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarLedger", false) ?? BaseContent.BadTex;
+            if (heldUntil > Find.TickManager.TicksGame)
+                yield return new Command_Action
+                {
+                    defaultLabel = "Give the held seat away",
+                    defaultDesc = "A seat is being held for a party that booked and has not come. Give it to whoever is first in the queue. If the party never comes, the seat has earned for the hour. If they are only late, they find it gone: the booking is lost and they leave a one-star review that counts double. There are " + queue.Count + " in the queue.",
+                    icon = ledgerIcon,
+                    action = delegate { GiveHeldSeat(); }
+                };
             yield return new Command_Action
             {
                 defaultLabel = "Booking book",
