@@ -6597,4 +6597,12 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- THE REAL WALK (SushiBar.cs): the host walks a regular to the door and back. -->
+  <JobDef>
+    <defName>OS_SeeOut</defName>
+    <driverClass>OpenSeas.JobDriver_SeeOut</driverClass>
+    <reportString>seeing a regular to the door.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

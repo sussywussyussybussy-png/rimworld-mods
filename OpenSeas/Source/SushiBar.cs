@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE REAL WALK (WalkOut, DoorCell, walksOut; JobDriver_SeeOut, OS_SeeOut; in Finished at SEEING THEM OUT).
+// When the host sees a regular to the door they now really go: a short job walks them to the nearest door
+// of the bar's room (or, for a bar out of doors or in a room with no door, to a cell five or six paces
+// off), where they stand a moment facing the way out, and back to their post. While they are gone they are
+// not at the post, so no plate is served unless a second host is at theirs: that is the cost of the
+// courtesy. A drafted host, or one who cannot reach the door, does not go, and the seeing-out is told as
+// before. The walk is never further than twelve cells. The bar counts the walks.
+//
 // NAME ON THE CORNER (cornerWho, cornerPlates, cornerTag, tagDay, tagVisits; CornerPlate in Finished,
 // CornerTagVisit in BarTick; drawn by BarMap beside the patron's seat). The bar counts the plates each
 // regular has had in the regulars' corner. The first to reach ten has their name put on a small brass tag
@@ -3457,6 +3465,52 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE REAL WALK
+        public int walksOut;
+        IntVec3 DoorCell()
+        {
+            IntVec3 from = InteractionCell;
+            IntVec3 best = IntVec3.Invalid; float bestDist = 12.1f * 12.1f;
+            Room room = from.GetRoom(Map);
+            if (room != null && !room.PsychologicallyOutdoors)
+            {
+                List<Thing> all = Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Building_Door door = all[i] as Building_Door;
+                    if (door == null || !door.Spawned) continue;
+                    float d = door.Position.DistanceToSquared(from);
+                    if (d >= bestDist) continue;
+                    bool ofRoom = false;
+                    for (int k = 0; k < 4 && !ofRoom; k++)
+                    {
+                        IntVec3 side = door.Position + GenAdj.CardinalDirections[k];
+                        if (side.InBounds(Map) && side.GetRoom(Map) == room) { ofRoom = true; best = side; }
+                    }
+                    if (ofRoom) bestDist = d; 
+                }
+                if (best.IsValid) return best;
+            }
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(from, 6.5f, false))
+            {
+                if (!c.InBounds(Map) || !c.Standable(Map) || c.DistanceToSquared(from) < 25) continue;
+                if (c.GetFirstPawn(Map) != null) continue;
+                return c;
+            }
+            return IntVec3.Invalid;
+        }
+        bool WalkOut(Pawn diner)
+        {
+            JobDef def = DefDatabase<JobDef>.GetNamedSilentFail("OS_SeeOut");
+            if (def == null || host == null || !host.Spawned || host.Drafted || host.Downed || host.jobs == null || host.Faction != Faction.OfPlayer) return false;
+            if (host.jobs.curDriver is JobDriver_SeeOut) return false;
+            IntVec3 door = DoorCell();
+            if (!door.IsValid || !host.CanReach(door, PathEndMode.OnCell, Danger.None)) return false;
+            Job job = JobMaker.MakeJob(def, this, door, InteractionCell);
+            if (!host.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return false;
+            walksOut++;
+            return true;
+        }
         // NAME ON THE CORNER
         public List<Pawn> cornerWho = new List<Pawn>();
         public List<int> cornerPlates = new List<int>();
@@ -4239,6 +4293,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref walksOut, "walksOut");
             Scribe_Collections.Look(ref cornerWho, "cornerWho", LookMode.Reference);
             Scribe_Collections.Look(ref cornerPlates, "cornerPlates", LookMode.Value);
             Scribe_References.Look(ref cornerTag, "cornerTag");
@@ -9856,6 +9911,8 @@ namespace OpenSeas
                     ThoughtDef saw = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_SawThemOut");
                     if (saw != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(saw, diner);
                     MoteMaker.ThrowText(host.DrawPos, Map, "Sees " + diner.LabelShort + " to the door", new Color(1f, 0.95f, 0.7f), 3.5f);
+                    try { WalkOut(diner); }         // THE REAL WALK
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the real walk: " + e, 81223727); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] seeing a regular out: " + e, 81223544); }
@@ -12856,6 +12913,24 @@ if (!DrawStars(bar, screen))
             };
             done.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return done;
+        }
+    }
+
+    // THE REAL WALK: the host walks a regular to the door (B), stands a moment, and walks back to the post (C).
+    public class JobDriver_SeeOut : JobDriver
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil bow = ToilMaker.MakeToil("OS_SeeOutBow");
+            bow.initAction = delegate { MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Come again", new Color(1f, 0.95f, 0.7f), 2.5f); };
+            bow.defaultCompleteMode = ToilCompleteMode.Delay;
+            bow.defaultDuration = 90;
+            yield return bow;
+            yield return Toils_Goto.GotoCell(TargetIndex.C, PathEndMode.OnCell);
         }
     }
 
