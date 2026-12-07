@@ -66,8 +66,9 @@ namespace OpenSeas
             {
                 IntVec3 at = old[i].Position;
                 int n = old[i].stackCount;
-                old[i].Destroy(DestroyMode.Vanish);
                 Thing made = ThingMaker.MakeThing(vintage);
+                HouseLabel.Carry(old[i], made);
+                old[i].Destroy(DestroyMode.Vanish);
                 made.stackCount = Mathf.Min(n, vintage.stackLimit);
                 GenPlace.TryPlaceThing(made, at, map, ThingPlaceMode.Near);
                 bottles += made.stackCount;
@@ -96,8 +97,9 @@ namespace OpenSeas
                     Thing old = soy[i];
                     IntVec3 at = old.Position;
                     int n = old.stackCount;
-                    old.Destroy(DestroyMode.Vanish);
                     Thing made = ThingMaker.MakeThing(agedDef);
+                    HouseLabel.Carry(old, made);
+                    old.Destroy(DestroyMode.Vanish);
                     made.stackCount = Mathf.Min(n, agedDef.stackLimit);
                     GenPlace.TryPlaceThing(made, at, map, ThingPlaceMode.Near);
                     bottles += made.stackCount;

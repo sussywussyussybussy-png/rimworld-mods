@@ -103,8 +103,9 @@ namespace OpenSeas
 
         public static void Patch(Harmony h, List<string> notes)
         {
-            try { notes.Add("specimens: " + Attach() + " kinds of fish come in grades"); }
-            catch (Exception e) { notes.Add("specimens: fish NOT graded: " + e.Message); }
+            // (the grades are attached to the fish in FishGradeSetup below, once the game's defs exist: this method
+            // runs from the mod's constructor, long before that, and must not wake FishTiers, which would then
+            // count no fish at all and keep that answer)
             try
             {
                 MethodInfo spawn = AccessTools.Method(typeof(Pawn), "SpawnSetup");
@@ -125,7 +126,7 @@ namespace OpenSeas
         }
 
         // Every fish gets the comp that holds its grade. Sashimi is cut from a great creature and has none.
-        static int Attach()
+        public static int Attach()
         {
             int n = 0;
             List<ThingDef> fish = FishTiers.AllFish;
@@ -570,6 +571,19 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref look, "osLook", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) FishGrade.Note(pawn, look);
+        }
+    }
+
+    // Run by the game when every def has been loaded: only then can the fish be counted and given their grades.
+    [StaticConstructorOnStartup]
+    public static class FishGradeSetup
+    {
+        static FishGradeSetup()
+        {
+            try { Log.Message("[Open Seas] specimens: " + FishGrade.Attach() + " kinds of fish come in grades."); }
+            catch (Exception e) { Log.Error("[Open Seas] specimens: fish NOT graded: " + e); }
+            try { HouseLabel.Attach(); }
+            catch (Exception e) { Log.Error("[Open Seas] house label: bottles NOT labelled: " + e); }
         }
     }
 }
