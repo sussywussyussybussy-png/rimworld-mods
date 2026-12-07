@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CORNER CUSHION (OS_CornerCushion; BarProgress.CushionNear, cushionSeconds; in Finished). A cushion kept
+// within the bar's six cells is the regulars' corner's: it cannot share the stool's cell, so it is told of,
+// not drawn on the seat. A regular sat in the corner (THE REGULARS' CORNER) with the cushion about is
+// comfortable. Their wait counts half in the review (on top of what being known does), which is as near as
+// the bar comes to "twice as patient": the cushion does not change how long they will sit before walking
+// out. And one time in five they stay for a second plate: another of the same dish is taken from the stock
+// if there is one, and paid for at the bar's price ("and stayed for a second plate, comfortable on the
+// corner's cushion"). The bar counts the second plates.
+//
 // ROTA ON THE DOOR (OS_RotaBoard; BarProgress.RotaBoardNear, Favours, favGuest, favDay, favCalled, favCame;
 // RotaDoor in BarTick; in Finished). A small board within the bar's six cells that shows who serves which day
 // of the five-day week. It does something only for a bar with a rota set. A regular favours whichever of the
@@ -3439,6 +3448,8 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // CORNER CUSHION
+        public int cushionSeconds;
         // ROTA ON THE DOOR
         public Pawn favGuest;
         public int favDay = -1, favCame;
@@ -4173,6 +4184,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref cushionSeconds, "cushionSeconds");
             Scribe_References.Look(ref favGuest, "favGuest");
             Scribe_Values.Look(ref favDay, "favDay", -1);
             Scribe_Values.Look(ref favCame, "favCame");
@@ -8599,6 +8611,13 @@ namespace OpenSeas
             if (known) waited /= 2;
             try
             {
+                // CORNER CUSHION
+                JobDriver_DineAtBar cushioned = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+                if (cushioned != null && cushioned.corner && BarProgress.CushionNear(this)) waited /= 2;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the corner cushion: " + e, 81223722); }
+            try
+            {
                 // THE APPRENTICE'S REGULARS
                 if (KnownToBoth(diner))
                 {
@@ -9454,6 +9473,27 @@ namespace OpenSeas
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
+            try
+            {
+                // CORNER CUSHION: a second plate now and then
+                if (dining != null && dining.corner && !feast && BarProgress.CushionNear(this) && Rand.Chance(0.2f))
+                {
+                    List<Thing> again = Stock();
+                    for (int si2 = 0; si2 < again.Count; si2++)
+                    {
+                        Thing more = again[si2];
+                        if (more == null || more.def != def) continue;
+                        UseNote(more);
+                        Thing second2 = more.stackCount > 1 ? more.SplitOff(1) : more;
+                        if (!second2.Destroyed) second2.Destroy(DestroyMode.Vanish);
+                        price += value * (1.1f + 0.9f * reputation / 100f);
+                        cushionSeconds++;
+                        why += ", and stayed for a second plate, comfortable on the corner's cushion";
+                        break;
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cushion's second plate: " + e, 81223723); }
             try { if (rota != 0 && apprentice != null && Regulars.Is(diner) && Favours(diner) && BarProgress.RotaBoardNear(this)) { tip = Mathf.Max(tip, 0.1f) * 1.1f; why += ", having seen on the board who was serving"; } }       // ROTA ON THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rota board at the tip: " + e, 81223720); }
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
@@ -10030,6 +10070,7 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (BarProgress.CushionNear(this)) sb.AppendLine(CornerOn ? "The corner has its cushion (" + cushionSeconds + (cushionSeconds == 1 ? " second plate" : " second plates") + " so far)." : "A cushion is kept for the regulars' corner, but the corner is not being kept (see the menu).");
             if (BarProgress.RotaBoardNear(this)) sb.AppendLine(rota == 0 || apprentice == null ? "The rota board is blank: set a rota on the menu." : "The rota is on the door (" + favCame + (favCame == 1 ? " regular" : " regulars") + " drawn by it)." + (favGuest != null ? " " + favGuest.LabelShort + " is on the way." : ""));
             if (stoolSaves > 0 || BarProgress.StandbyStoolNear(this)) sb.AppendLine(BarProgress.StandbyStoolNear(this) ? "A folding stool stands by for a late party (" + stoolSaves + (stoolSaves == 1 ? " booking" : " bookings") + " saved)." : "The folding stool is gone (" + stoolSaves + " saved).");
             if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));

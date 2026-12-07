@@ -1861,3 +1861,24 @@ def rota_board():
 
 
 rota_board()
+
+
+def corner_cushion():
+    # CORNER CUSHION: from above, a flat square indigo cushion with a stitched centre and a tassel at each corner
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([96, 106, 432, 442], radius=60, fill=(0, 0, 0, 60))
+    for (x, y) in [(96, 96), (416, 96), (96, 416), (416, 416)]:
+        d.ellipse([x - 26, y - 26, x + 26, y + 26], fill=(226, 190, 96, 255))       # the tassels
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(250, 226, 150, 255))
+    d.rounded_rectangle([86, 86, 426, 426], radius=64, fill=(36, 52, 110, 255))
+    d.rounded_rectangle([104, 104, 408, 408], radius=52, fill=(52, 74, 146, 255))
+    d.rounded_rectangle([150, 150, 362, 362], radius=30, outline=(96, 120, 190, 255), width=8)
+    d.line([(150, 150), (362, 362)], fill=(44, 62, 128, 255), width=6)
+    d.line([(362, 150), (150, 362)], fill=(44, 62, 128, 255), width=6)
+    d.ellipse([236, 236, 276, 276], fill=(226, 190, 96, 255))                       # the button
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'CornerCushion.png')
+
+
+corner_cushion()
