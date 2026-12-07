@@ -469,9 +469,27 @@ namespace OpenSeas
         // What the next fish made is to be, for fish cut from a creature that had a grade of its own; -1 for a roll.
         public static int nextGrade = -1, nextLook = -1;
 
+        // THE SLICK (Leviathan.cs): a fish newly made and first set down in today's slick is a grade finer.
+        bool fresh;
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (!fresh) return;
+            fresh = false;
+            try
+            {
+                if (respawningAfterLoad || grade >= FishGrade.Legendary || parent == null || !parent.Spawned) return;
+                if (!LeviathanSea.SlickAt(parent.Map, parent.Position)) return;
+                grade++;
+                look = FishGrade.RollLook(grade);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a fish out of the slick: " + e, 81223613); }
+        }
+
         public override void PostPostMake()
         {
             base.PostPostMake();
+            fresh = nextGrade < 0;
             if (nextGrade >= 0) { grade = nextGrade; look = nextLook >= 0 ? nextLook : FishGrade.RollLook(grade); return; }
             grade = FishGrade.RollGrade();
             look = FishGrade.RollLook(grade);
@@ -500,7 +518,7 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompFishGrade o = piece == null ? null : piece.TryGetComp<CompFishGrade>();
-            if (o != null) { o.grade = grade; o.look = look; }
+            if (o != null) { o.grade = grade; o.look = look; o.fresh = false; }
         }
 
         public override float GetStatFactor(StatDef stat)

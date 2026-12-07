@@ -56,6 +56,12 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE SLICK (slickDay, with scentAt; DrawSlick from MapComponentUpdate; SlickAt, read by CompFishGrade; Slick.png).
+// Perfume poured on the water shows. Until midnight of the day it was poured a pale sheen lies on the sea where
+// the bottle went in, eighteen cells across, turning slowly, whether or not the whale is still here. And the fish
+// know the smell too: a fish that is caught and first set down within nine cells of the pouring that day is a
+// grade finer than it was rolled (never past legendary), with a look to match.
+//
 // THE IRON REMEMBERS (ironKnown, ironAt, ironBest, ironLoop; set in Arrive, used in Passing and Watchers;
 // OS_WatchedWhaleKin). The old iron pulled out of the scarred whale hangs on somebody's wall, and its kin know
 // it. A Devil Whale that comes by in peace while an old iron is mounted on the map slows at the point of its
@@ -198,6 +204,7 @@ namespace OpenSeas
                 Messages.Message("Far out in the dark the Devil Whale is calling, a long way off and going away." + (dreamt > 0 ? " " + dreamt + (dreamt == 1 ? " sleeper dreams" : " sleepers dream") + " of it" + (ill > 0 ? " (" + ill + " uneasily)." : ".") : ""), MessageTypeDefOf.NeutralEvent, false);
         }
 
+        public int slickDay = -1;        // THE SLICK: the day (days passed) perfume was poured at scentAt
         public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
         public Vector3 scentAt;          // here
 
@@ -209,6 +216,7 @@ namespace OpenSeas
             IntVec3 cell = at.ToIntVec3();
             if (!cell.InBounds(map) || !Sea.IsSeaWater(cell, map)) return false;
             scentOn = true;
+            slickDay = GenDate.DaysPassed;
             scentAt = new Vector3(at.x, 0f, at.z);
             MoteMaker.ThrowText(by.DrawPos, by.Map, "Perfume on the water", new Color(1f, 0.9f, 0.6f), 5f);
             Messages.Message(by.LabelShort + " has poured a bottle of ambergris perfume on the sea. The Devil Whale knows the smell, and will give that water a wide berth for the rest of its pass.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
@@ -289,6 +297,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref head, "head");
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scentOn, "scentOn");
+            Scribe_Values.Look(ref slickDay, "slickDay", -1);
             Scribe_Values.Look(ref songDue, "songDue");
             Scribe_Values.Look(ref ironKnown, "ironKnown");
             Scribe_Values.Look(ref ironAt, "ironAt");
@@ -2168,9 +2177,32 @@ namespace OpenSeas
             if (Find.CurrentMap == map && Find.CameraDriver != null && Find.CameraDriver.shaker != null) Find.CameraDriver.shaker.DoShake(mag);
         }
 
+        // THE SLICK: is this cell within the slick poured today on this map?
+        public static bool SlickAt(Map map, IntVec3 c)
+        {
+            LeviathanSea s = map == null ? null : For(map);
+            if (s == null || s.slickDay != GenDate.DaysPassed) return false;
+            float dx = c.x + 0.5f - s.scentAt.x, dz = c.z + 0.5f - s.scentAt.z;
+            return dx * dx + dz * dz <= 81f;
+        }
+
+        static Material slickMat;
+        void DrawSlick()
+        {
+            if (slickDay != GenDate.DaysPassed) return;
+            if (slickMat == null) slickMat = MaterialPool.MatFrom("OpenSeas/Leviathan/Slick", ShaderDatabase.Transparent);
+            float t = Time.realtimeSinceStartup;
+            float size = 18f + 0.6f * Mathf.Sin(t * 0.4f);
+            Vector3 at = new Vector3(scentAt.x, AltitudeLayer.Filth.AltitudeFor(), scentAt.z);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(t * 2f, Vector3.up), new Vector3(size, 1f, size)), slickMat, 0);
+        }
+
         public override void MapComponentUpdate()
         {
-            if (!active || Find.CurrentMap != map) return;
+            if (Find.CurrentMap != map) return;
+            try { DrawSlick(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the slick: " + e, 81223612); }
+            if (!active) return;
             try { LeviathanDrawer.Draw(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the Devil Whale: " + e, 81223011); }
         }
