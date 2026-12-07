@@ -6417,4 +6417,42 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- STANDBY STOOL (SushiBar.cs): a folding stool near the bar that saves a late party's booking when their seat was given away. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_StandbyStool</defName>
+    <label>standby stool</label>
+    <description>A folding stool, kept folded against the wall within six cells of a sushi bar. When a seat held for a booking has been given away and the party turns out to have been only late, the host puts it out for them and the booking is saved, though each of the party thinks half a star less of the evening for it. Without it they leave, and say what they think.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/StandbyStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>20</WoodLog>
+      <Cloth>10</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <Mass>3</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

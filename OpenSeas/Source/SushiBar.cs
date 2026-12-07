@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STANDBY STOOL (OS_StandbyStool; BarProgress.StandbyStoolNear, stoolDay, stoolSaves; in Bookings and Finished).
+// A folding stool kept within the bar's six cells. When a held seat has been given away and the party turns
+// out to have been only late, the host puts the stool out for them instead of sending them off: the booking
+// stands (no one-star review, nothing struck off), visitors are called if none are about, and a message says
+// so. It costs something: each booked diner that evening has half a star less ("on a folding stool, their
+// seat having been given away"). The stool is not a seat of its own; the party sit as seats come free. The
+// bar counts the bookings the stool has saved.
+//
 // READING THE PARTY (PartyRead, ReadWord, readTold; ReadParty in BarTick; the held-seat order and the inspect
 // string). A seat held for a booked party that has not come is held for an hour, and nobody knows whether
 // they are late or not coming. A host with Social 10 or better, standing at the post, can tell once half the
@@ -3380,6 +3388,8 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // STANDBY STOOL
+        public int stoolDay = -1, stoolSaves;
         // READING THE PARTY
         public int readTold;        // the heldUntil of the hold the host has already read
         public bool PartyRead
@@ -3951,6 +3961,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref stoolDay, "stoolDay", -1);
+            Scribe_Values.Look(ref stoolSaves, "stoolSaves");
             Scribe_Values.Look(ref sentBy, "sentBy");
             Scribe_Values.Look(ref sentName, "sentName");
             Scribe_Values.Look(ref sentCount, "sentCount");
@@ -7504,6 +7516,17 @@ namespace OpenSeas
                 if (heldLate)
                 {
                     heldLate = false;
+                    bool stool = false;
+                    try { stool = bookings > 0 && host != null && BarProgress.StandbyStoolNear(this); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool: " + e, 81223711); }
+                    if (stool)
+                    {
+                        // STANDBY STOOL: the booking is saved
+                        stoolDay = GenDate.DaysPassed; stoolSaves++;
+                        Messages.Message("The " + (bookName.NullOrEmpty() ? "booked" : bookName) + " party were only late and found their seat at " + Label + " given away. " + host.LabelShort + " has put the folding stool out for them: the booking stands, though they will think the less of the evening for it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                        if (BarMap.Of(Map).GuestCount() == 0) Invite();
+                        return;
+                    }
                     if (bookings > 0) bookings--;
                     Review(1f, "The " + (bookName.NullOrEmpty() ? "booked" : bookName) + " party: 1 star. They were a little late and their seat had been given to somebody off the street. \"We booked.\"", 2);
                     Messages.Message("The party that had booked at " + Label + " were only late, and found their seat given away. They have left, and said what they thought.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
@@ -8869,6 +8892,13 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the screen's room: " + e, 81223697); }
+            try
+            {
+                // STANDBY STOOL
+                JobDriver_DineAtBar stoolDining = stoolDay == GenDate.DaysPassed && diner.jobs != null ? diner.jobs.curDriver as JobDriver_DineAtBar : null;
+                if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
             if (feast && chairSlight && !patronName.NullOrEmpty()) { stars -= 0.5f; why += ", the patron's seat having been taken away"; }       // EMPTY CHAIR
             if (feast && diner != null && diner == patronPawn) { stars += 1f; why += ", being " + patronName + ", the patron, served first and in their own seat"; }       // THE PATRON SITS
             else if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
@@ -9721,6 +9751,7 @@ if (BarProgress.FishOfDay != null)
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
+            if (stoolSaves > 0 || BarProgress.StandbyStoolNear(this)) sb.AppendLine(BarProgress.StandbyStoolNear(this) ? "A folding stool stands by for a late party (" + stoolSaves + (stoolSaves == 1 ? " booking" : " bookings") + " saved)." : "The folding stool is gone (" + stoolSaves + " saved).");
             if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");

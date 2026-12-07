@@ -1795,3 +1795,25 @@ def cake_stand():
 
 
 cake_stand()
+
+
+def standby_stool():
+    # STANDBY STOOL: a folding stool, folded flat and leaning: two crossed pairs of legs and a canvas seat rolled between
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([120, 400, 392, 460], fill=(0, 0, 0, 70))
+    d.line([(170, 110), (330, 430)], fill=(96, 62, 38, 255), width=30)              # the far legs
+    d.line([(342, 110), (182, 430)], fill=(96, 62, 38, 255), width=30)
+    d.line([(184, 110), (344, 430)], fill=(150, 104, 62, 255), width=22)            # the near legs
+    d.line([(328, 110), (168, 430)], fill=(150, 104, 62, 255), width=22)
+    d.ellipse([240, 254, 272, 286], fill=(70, 70, 76, 255))                         # the pivot
+    d.rounded_rectangle([150, 84, 362, 140], radius=18, fill=(122, 44, 40, 255))    # the canvas seat, slack
+    d.rounded_rectangle([160, 92, 352, 124], radius=12, fill=(168, 62, 54, 255))
+    d.line([(170, 132), (342, 132)], fill=(226, 190, 96, 255), width=5)
+    d.line([(160, 430), (204, 430)], fill=(70, 46, 30, 255), width=14)              # the feet
+    d.line([(308, 430), (352, 430)], fill=(70, 46, 30, 255), width=14)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'StandbyStool.png')
+
+
+standby_stool()
