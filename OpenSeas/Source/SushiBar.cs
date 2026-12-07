@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SHAVED ICE (shaveLeft; in Finished). On a day over 25 degrees outdoors, a bar with a block of cut ice
+// (OS_IceBlock) and berries in reach sends every diner off with a bowl of shaved ice and berries after the
+// plate. It is made at the counter there and then, with no bill: two berries a bowl, and a block does ten
+// bowls (shaveLeft counts what is left of the block on the board). It is half a star, three silver on the
+// bill, and half as much again on the tip. Not at a banquet. To stop it, forbid the ice or the berries.
+//
 // FRESHNESS ON THE PLATE (CompDish.age, CompDish.MadeOf; lastLive, the driver's liveCut; in Finished). A dish
 // remembers how many days landed its fish was when it was cooked (Dishes.Judge: the oldest of its main fish,
 // by how far it had gone towards rotting), and its inspect pane says so: "live mackerel", "mackerel landed
@@ -898,6 +904,7 @@ namespace OpenSeas
         public float jarSilver;                     // what is in it
         public string jarLine;                      // how the last one was split, for the ledger
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
+        public int shaveLeft;               // SHAVED ICE: bowls left in the block being shaved
         public bool lastLive;               // and whether it was cut from live fish (FRESHNESS ON THE PLATE)
         public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
@@ -1027,6 +1034,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
+            Scribe_Values.Look(ref shaveLeft, "shaveLeft");
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
             Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
             Scribe_Values.Look(ref fansNightMade, "fansNightMade");
@@ -3758,6 +3766,30 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ambergris at the bar: " + e, 81223512); }
+            bool shaved = false;
+            try
+            {
+                if (!feast && Map.mapTemperature.OutdoorTemp > 25f)
+                {
+                    Thing berries = InReach("RawBerries");
+                    Thing ice = shaveLeft > 0 ? null : InReach(IceCutting.BlockName);
+                    if (berries != null && berries.stackCount >= 2 && (shaveLeft > 0 || ice != null))
+                    {
+                        if (shaveLeft <= 0)
+                        {
+                            Thing block = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+                            if (!block.Destroyed) block.Destroy(DestroyMode.Vanish);
+                            shaveLeft = 10;
+                        }
+                        shaveLeft--;
+                        Thing two = berries.stackCount > 2 ? berries.SplitOff(2) : berries;
+                        if (!two.Destroyed) two.Destroy(DestroyMode.Vanish);
+                        shaved = true;
+                        stars += 0.5f; why += ", and shaved ice with berries after, on a hot day";
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (dining != null && dining.liveCut && fish != null)
             {
                 why += ", cut from live " + fish.label;
@@ -3824,6 +3856,7 @@ namespace OpenSeas
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
+            if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             try
@@ -3859,6 +3892,7 @@ namespace OpenSeas
             if (drank) tip *= 1.33f;
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            if (shaved) silver += 3;
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
             try { JarNote(price * tip * 0.1f, host == null ? null : host.LabelShort, dining == null ? null : dining.cookName); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tips jar: " + e, 81223449); }
