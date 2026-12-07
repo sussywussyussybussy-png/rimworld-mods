@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FOLLOWERS WITH ONE BAR (fiveOnce; in BarMap.Follow). A bar that is the only one on its map keeps a following
+// too, but it is harder won, there being nowhere else to go: a diner follows it on the second time they give it
+// five stars. The first time is only noted (the last sixty such diners are remembered). So followers' night, the
+// follower's toast and the bottle shelf's following all work with a single bar. With two or more bars the rule is
+// as before: one five-star review is enough.
+//
 // THE FOLLOWER'S SEAT (Eldest; toastDay, toastUntil; in Finished with followers' night; the ledger's house
 // section and the inspect text). The longest-standing of a bar's following is named on its ledger. On followers'
 // night, when that one has eaten, they stand and propose a toast to the house: for the next hour every diner
@@ -1413,6 +1419,7 @@ namespace OpenSeas
             }
         }
         int toastDay = -1, toastUntil;
+        public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // SISTER BARS
         Building_SushiBar sister;
@@ -2249,6 +2256,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref markupWas, "markupWas", -1f);
             Scribe_References.Look(ref sister, "sister");
             Scribe_Values.Look(ref toastDay, "toastDay", -1);
+            Scribe_Collections.Look(ref fiveOnce, "fiveOnce", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && fiveOnce == null) fiveOnce = new List<int>();
             Scribe_Values.Look(ref toastUntil, "toastUntil");
             Scribe_Values.Look(ref cutRun, "cutRun");
             Scribe_Values.Look(ref priceDay, "priceDay", -1);
@@ -9682,7 +9691,20 @@ if (!DrawStars(bar, screen))
 
         public bool Follow(Building_SushiBar bar, Pawn diner)
         {
-            if (bar == null || diner == null || bars.Count < 2) return false;
+            if (bar == null || diner == null) return false;
+            if (bars.Count < 2)
+            {
+                // FOLLOWERS WITH ONE BAR: the second five stars makes a follower of them
+                if (bar.fiveOnce == null) bar.fiveOnce = new List<int>();
+                if (bar.following != null && bar.following.Contains(diner)) return false;
+                if (!bar.fiveOnce.Contains(diner.thingIDNumber))
+                {
+                    bar.fiveOnce.Add(diner.thingIDNumber);
+                    while (bar.fiveOnce.Count > 60) bar.fiveOnce.RemoveAt(0);
+                    return false;
+                }
+                bar.fiveOnce.Remove(diner.thingIDNumber);
+            }
             for (int i = 0; i < bars.Count; i++)
             {
                 Building_SushiBar o = bars[i];
