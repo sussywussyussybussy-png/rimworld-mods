@@ -532,6 +532,8 @@ namespace OpenSeas
                 if (slick != null) lines.Add(slick);
                 string omen = whale == null ? null : whale.OmenLine();
                 if (omen != null) lines.Add(omen);
+                string kin = whale == null ? null : whale.KinLine();            // WORD SENT AHEAD
+                if (kin != null) lines.Add(kin);
                 string whaleRecord = LeviathanSea.RecordLine();
                 if (whaleRecord != null) lines.Add(whaleRecord);
                 string pilots = whale == null ? null : whale.PilotLine();

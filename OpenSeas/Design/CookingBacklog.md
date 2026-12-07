@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 370 is a LEVIATHAN round** (the top open idea in the leviathan list, "Word sent ahead"). After it, Part 6 goes on with round 371 from the top of the backlog at the bottom.
+**Next: Part 6, round 371** (the top idea in the backlog at the bottom, "Word from the household"). The next leviathan round is round 380.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -47,22 +47,22 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 21. ~~**The trader's own tale.**~~ Done in round 340.
 22. ~~**Gathered off the sand.**~~ Done in round 350.
 23. ~~**The call across the water.**~~ Done in round 360.
-24. **Word sent ahead.** While a told faction's word of the kin stands, the catch board says so, and a colonist
-    with the shell horn who blows it from the shore at dusk is heard: the whale that comes passes calm, as if
-    the song had been answered.
+24. ~~**Word sent ahead.**~~ Done in round 370.
 25. **The scraper's nose.** A colonist who has scraped the stained sand knows the smell: out of doors on a day
     a slick is on the water they say which way it lies, and the slick's line on the board gives its bearing
     from them.
 26. **The call at sea.** A colonist who knows the call, aboard a ship of the colony's when a Devil Whale passes
     it at sea, may blow it from the deck: the whale passes that ship calm, once a voyage.
+27. **The horn at the board.** The catch board gets a "Blow the horn" order while word of the kin stands: a chosen
+    colonist fetches a shell horn and blows it from the nearest shore cell at dusk, rather than whoever is about.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 370: the top idea in the backlog at the bottom** (it is "Word from the household"). Rounds 1 to
-369 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 371: the top idea in the backlog at the bottom** (it is "Word from the household"). Rounds 1 to
+370 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -4455,6 +4455,19 @@ Check:
   seat stays empty before 17h and the household's review says "at their own seat".
 - The brass plate is not drawn on the map; it is only told of in the inspect string.
 - The `name` captured in the float menu's loop is declared inside the loop, so each option has its own.
+
+### Round 370 (leviathan round), word sent ahead
+
+Built:
+- `Leviathan.cs`: `WordAhead()` every 2500 ticks: while `kinWord` stands and no whale is about, at dusk a
+  colonist out of doors with a shell horn to hand blows it; `songAnswered` is set, so the whale that comes
+  passes calm and calls back to the blower; the blower learns the call. `KinLine()` for the catch board.
+- `CatchBoard.cs`: the kin line, after the omen line.
+
+Check:
+- After a trader's tale sets the word (round 340), the catch board says so; at dusk with a horn about the
+  message comes and the board's line changes. The next whale is calm (`calmPass`) and calls back.
+- The idea said "from the shore": any colonist out of doors with a horn counts, as for answering the song.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

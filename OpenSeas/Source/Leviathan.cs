@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// WORD SENT AHEAD (WordAhead, from MapComponentTick every 2500 ticks beside CallAcross; KinLine on the catch
+// board). While a told faction's word of the kin stands (kinWord, THE TRADER'S OWN TALE) the catch board says
+// so. At dusk (19h to 21h) on such a day, a colonist awake out of doors with a shell horn to hand (carried,
+// or lying within fifteen cells, as for ANSWERING THE SONG) blows it out to sea, and is heard: the whale the
+// word brings passes calm, exactly as if the night song had been answered (songAnswered), and calls back to
+// the blower as it goes. The blower learns the call if they did not know it. Once blown the board says the
+// horn has been heard; nothing more is blown until that whale has come and gone.
+//
 // THE CALL ACROSS THE WATER (calledAway; CallAcross, from MapComponentTick every 2500 ticks; OS_CallAcrossWater).
 // At dusk (19h to 21h), if a colonist who knows the call is awake and out of doors on this map, and another
 // who knows it is away with one of the colony's caravans, the one at home blows the call out over the water
@@ -313,6 +321,42 @@ namespace OpenSeas
             if (th != null && learner.needs != null && learner.needs.mood != null) learner.needs.mood.thoughts.memories.TryGainMemory(th);
             MoteMaker.ThrowText(learner.DrawPos, map, "Learns the call", new Color(0.75f, 0.9f, 1f), 5f);
             Messages.Message(learner.LabelShort + " stood by while " + blower.LabelShort + " answered the Devil Whale, and has the call from them now. This shore has " + Voices + " voices: the whale that comes will call back sooner, and to each of them.", new LookTargets(learner), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // WORD SENT AHEAD
+        void WordAhead()
+        {
+            if (!kinWord || songAnswered || WhaleAbout) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour < 19 || hour > 21) return;
+            ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
+            if (hornDef == null) return;
+            List<Thing> horns = map.listerThings.ThingsOfDef(hornDef);
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p.Dead || p.Downed || !p.Awake() || p.InMentalState || p.Position.Roofed(map)) continue;
+                bool has = p.inventory != null && p.inventory.innerContainer != null && p.inventory.innerContainer.Contains(hornDef);
+                for (int k = 0; k < horns.Count && !has; k++)
+                    if (horns[k].Spawned && !horns[k].IsForbidden(p) && horns[k].Position.InHorDistOf(p.Position, 15f)) has = true;
+                if (!has) continue;
+                songAnswered = true;
+                hornBlower = p;
+                Play("OS_Leviathan_Horn");
+                MoteMaker.ThrowText(p.DrawPos, map, "Blows the shell horn out to sea", new Color(0.75f, 0.9f, 1f), 5f);
+                Messages.Message("The traders said the kin were near, and at dusk " + p.LabelShort + " blew the shell horn out to sea to say the shore knows it. The whale that word brings will pass calm.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                try { Teach(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] word sent ahead, the call learned: " + e, 81223708); }
+                return;
+            }
+        }
+        // for the catch board: the traders' word of the kin, while it stands
+        public string KinLine()
+        {
+            if (!kinWord || WhaleAbout) return null;
+            return songAnswered ? "The traders' word is that the kin are near. The shell horn has been blown from the shore: the whale that comes will pass calm."
+                                : "The traders' word is that the kin are near. A shell horn blown out of doors at dusk will be heard.";
         }
 
         // THE CALL ACROSS THE WATER: travellers already called this journey
@@ -668,6 +712,8 @@ namespace OpenSeas
             {
                 try { CallAcross(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the call across the water: " + e, 81223696); }
+                try { WordAhead(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] word sent ahead: " + e, 81223709); }
             }
             if (tick % 500 == 251 && taleFactions.Count > 0)
             {
