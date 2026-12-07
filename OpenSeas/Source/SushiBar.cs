@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MATCHA FOR THE CEREMONY ONLY (keepMatcha; on the menu; where a raw dish's side is chosen). A tick box under the
+// tea ceremony's on the bar's menu. With it ticked the matcha in the bar's reach is kept for the tea ceremony:
+// raw dishes are not dusted with it, and take whatever other side the bar has, as they would with none. For a
+// bar that has little. The bar's inspect text says when the matcha is being kept.
+//
 // CEREMONY FOR REGULARS (Regulars.TeaVisit, TeaGiven, TeaHonoured; in BeginCeremony and Finished). The tea
 // ceremony was for the critic and the magnate. With a jade tea set in reach, a regular's visits are counted as
 // the host turns to them, and on the fifth they are made tea as well (if there is tea or matcha to make it
@@ -1200,6 +1205,7 @@ namespace OpenSeas
         public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
         public bool holdFestival = true;
         public bool teaCeremony = true;
+        public bool keepMatcha;                     // MATCHA FOR THE CEREMONY ONLY: do not dust raw dishes with it
         public bool loyaltyCard = true;
         public int standing;                            // standing orders: keep this many of each dish that sold (0: off)
         public int standingDay = -1, lastDay = -1;      // the day they were last placed; the day lastDefs is the list of
@@ -2052,6 +2058,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref soldDay, "soldDay", -1);
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
+            Scribe_Values.Look(ref keepMatcha, "keepMatcha");
             Scribe_Values.Look(ref loyaltyCard, "loyaltyCard", true);
             Scribe_Values.Look(ref standing, "standing");
             Scribe_Values.Look(ref standingDay, "standingDay", -1);
@@ -2348,7 +2355,7 @@ namespace OpenSeas
                 // aged soy first (SoyCask.cs)
                 Thing fine = InReach(Building_SoyCask.AgedSetName);
                 if (fine != null) { said = "with wasabi and soy aged a season in the cask"; return fine; }
-                Thing dust = InReach(MatchaName);
+                Thing dust = keepMatcha ? null : InReach(MatchaName);      // MATCHA FOR THE CEREMONY ONLY
                 if (dust != null) { said = "with a dusting of matcha"; return dust; }
             }
             said = sideSaid[style];
@@ -6925,6 +6932,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
+            if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
@@ -7883,6 +7891,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
+            l.CheckboxLabeled("Keep the matcha for the tea ceremony", ref bar.keepMatcha, "Raw dishes are not dusted with matcha; what there is in the stock ring is kept for the host to whisk for great guests. For a bar that has little.");
             l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
             l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (rice porridge or a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
             MenuHead(l, "Regulars");
