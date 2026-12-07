@@ -108,18 +108,18 @@ namespace OpenSeas
             switch (fish.defName)
             {
                 case "Fish_Salmon": return T(0.35f, 1.0f, 4.8f, 3, 6, false, 0f, 3f, FishGrade.Harpoon, "It runs in shoals and fights the whole way in.");
-                case "Fish_Bass": return T(0.3f, 0.95f, 4.0f, 2, 4, false, 0f, 3f, FishGrade.Blade, "A wary fish that keeps to cover.");
-                case "Fish_Tilapia": return T(0.25f, 0.85f, 3.4f, 4, 8, false, 0f, 2f, FishGrade.Blast, "It shoals thickly and scatters at a shadow.");
-                case "Fish_Cod": return T(0.45f, 1.05f, 3.6f, 3, 6, false, 0f, 3f, FishGrade.Shot, "A heavy, slow fish of cold water.");
-                case "Fish_Bluefish": return T(0.35f, 1.0f, 5.2f, 3, 6, true, 0.15f, 5f, FishGrade.Shot, "Fast, and it bites.");
-                case "Fish_Guppy": return T(0.06f, 0.5f, 3.0f, 5, 9, false, 0f, 1f, FishGrade.Blast, "Tiny, bright, and never alone.");
-                case "Fish_Frostfish": return T(0.3f, 1.1f, 4.6f, 3, 6, false, 0f, 4f, FishGrade.Magic, "A long silver fish of freezing water. Its flesh bruises at a touch.");
-                case "Fish_Catfish": return T(0.5f, 1.15f, 3.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A bottom feeder with whiskers and a wide, flat head.");
-                case "Fish_Piranha": return T(0.2f, 0.8f, 4.6f, 4, 8, true, 0.85f, 7f, FishGrade.Blast, "Small, toothed, and many. Hurt one and the shoal turns.");
+                case "Fish_Bass": return T(0.3f, 0.95f, 4.0f, 2, 4, false, 0f, 3f, FishGrade.Harpoon, "A wary fish that keeps to cover.");
+                case "Fish_Tilapia": return T(0.25f, 0.85f, 3.4f, 4, 8, false, 0f, 2f, FishGrade.Harpoon, "It shoals thickly and scatters at a shadow.");
+                case "Fish_Cod": return T(0.45f, 1.05f, 3.6f, 3, 6, false, 0f, 3f, FishGrade.Harpoon, "A heavy, slow fish of cold water.");
+                case "Fish_Bluefish": return T(0.35f, 1.0f, 5.2f, 3, 6, true, 0.15f, 5f, FishGrade.Harpoon, "Fast, and it bites.");
+                case "Fish_Guppy": return T(0.06f, 0.5f, 3.0f, 5, 9, false, 0f, 1f, FishGrade.Blade, "Tiny, bright, and never alone: scooped up by hand, not speared.");
+                case "Fish_Frostfish": return T(0.3f, 1.1f, 4.6f, 3, 6, false, 0f, 4f, FishGrade.Harpoon, "A long silver fish of freezing water.");
+                case "Fish_Catfish": return T(0.5f, 1.15f, 3.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A bottom feeder with whiskers and a wide, flat head, taken by hand from its hole.");
+                case "Fish_Piranha": return T(0.2f, 0.8f, 4.6f, 4, 8, true, 0.85f, 7f, FishGrade.Harpoon, "Small, toothed, and many. Hurt one and the shoal turns.");
                 case "Fish_Dogfish": return T(0.8f, 1.4f, 5.0f, 1, 3, true, 0.5f, 10f, FishGrade.Harpoon, "A small shark. It will take a swimmer's leg if it is hungry or hurt.");
                 case "Fish_Marlin": return T(1.6f, 2.3f, 6.6f, 1, 2, true, 0.65f, 14f, FishGrade.Harpoon, "A great fish with a spear for a nose, among the fastest things in the sea. It turns on whatever hurts it.");
                 case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
-                case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Blade, "A flat fish that lies on the bottom, both eyes on one side.");
+                case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
             }
             // any other fish: from what it is worth and its name
@@ -127,9 +127,9 @@ namespace OpenSeas
             float value = 3f;
             try { value = fish.BaseMarketValue; } catch (Exception) { }
             float size = Mathf.Clamp(0.15f + value * 0.03f + (seed % 100) / 400f, 0.1f, 1.2f);
-            int method = seed % 5;
             string n = (fish.defName + " " + (fish.label ?? "")).ToLowerInvariant();
-            if (n.Contains("shark") || n.Contains("marlin") || n.Contains("sword") || n.Contains("tuna")) { size = Mathf.Max(size, 1.1f); method = FishGrade.Harpoon; }
+            if (n.Contains("shark") || n.Contains("marlin") || n.Contains("sword") || n.Contains("tuna")) size = Mathf.Max(size, 1.1f);
+            int method = FishGrade.MethodByName(n, size, false);     // by what it is (FishGrade.MethodByName): harpoon unless something says otherwise
             return T(size, Mathf.Clamp(0.6f + size * 1.0f, 0.5f, 2.4f), 3.2f + (seed % 30) / 10f, 2, 5, false, 0f, 2f + size * 5f, method, null);
         }
 

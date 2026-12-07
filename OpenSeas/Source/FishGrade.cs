@@ -74,7 +74,7 @@ namespace OpenSeas
             "hefty", "crooked", "mutant", "giant", "ember", "abyssal" };
         static readonly float[] values = { 1f, 1f, 1f, 1.3f, 1.8f, 2.6f, 4.5f };
         static readonly float[] gradeScale = { 1f, 1f, 1f, 1.05f, 1.12f, 1.25f, 1.5f };
-        static readonly string[] methodNames = { "harpoon", "blade (melee)", "shot (gun or bow)", "explosion", "magic" };
+        static readonly string[] methodNames = { "harpoon", "melee (hand or blade)", "shot (gun or bow)", "explosion", "magic" };
 
         public static int Clamp(int g) { return Mathf.Clamp(g, Ordinary, Legendary); }
         public static string GradeLabel(int g) { return gradeNames[Mathf.Clamp(g, 0, 6)]; }
@@ -393,16 +393,38 @@ namespace OpenSeas
             lock (methods) { if (methods.TryGetValue(race, out m)) return m; }
             string n = ((race.defName ?? "") + " " + (race.label ?? "")).ToLowerInvariant();
             float size = race.race == null ? 1f : race.race.baseBodySize;
-            int seed = FishArt.Seed(race.defName ?? "x");
-            if (Has(n, "jelly", "squid", "octopus", "kraken", "nautilus", "anemone", "siren", "spirit", "ghost")) m = Magic;
-            else if (Has(n, "crab", "lobster", "turtle", "shrimp", "urchin", "clam", "snail", "isopod")) m = Blade;
-            else if (Has(n, "seal", "sealion", "sea lion", "walrus", "penguin", "otter", "gull", "bird")) m = Shot;
-            else if (Has(n, "whale", "shark", "orca", "marlin", "tuna", "ray", "eel", "serpent", "narwhal", "beluga", "megalodon", "plesio", "dolphin")) m = Harpoon;
-            else if (size >= 2f) m = Harpoon;
-            else if (size <= 0.25f) m = seed % 2 == 0 ? Blast : Blade;
-            else m = new[] { Harpoon, Blade, Shot, Magic, Harpoon, Shot }[seed % 6];
+            bool shore = false;
+            try
+            {
+                foreach (SeaLifeEntry e in SeaLife.Entries) if (e.kind != null && e.kind.race == race && e.shore) { shore = true; break; }
+            }
+            catch (Exception) { }
+            m = MethodByName(n, size, shore);
             lock (methods) { methods[race] = m; }
             return m;
+        }
+
+        // The best way of taking a creature, from what it is. Nothing is left to chance; what fits none of the
+        // rules below is harpooned, as most things in the water are.
+        //   magic     what a point or an edge would spoil: poisonous fish (pierce the skin and the venom runs into
+        //             the flesh), jellies and anemones (nothing firm to strike; they burst), and creatures of the
+        //             spirit or the abyss
+        //   blast     the armoured: a shell or plating turns a harpoon and a blade, and a charge cracks it and
+        //             leaves the flesh inside whole
+        //   shot      what is taken on the shore or in the air: seals, walruses, penguins, otters, sea birds,
+        //             flying fish
+        //   melee     what is taken by hand or with a short blade: crabs and other shellfish, octopus and
+        //             cuttlefish, turtles, catfish (noodled), and fish too small to harpoon
+        //   harpoon   everything else: fish, sharks, rays, eels, whales, serpents
+        public static int MethodByName(string n, float size, bool shore)
+        {
+            n = (n ?? "").ToLowerInvariant();
+            if (Has(n, "toxfish", "poison", "venom", "puffer", "fugu", "lionfish", "stonefish", "jelly", "anemone", "man o", "man-o", "siren", "spirit", "ghost", "phantom", "spectral", "eldritch", "void", "abyssal")) return Magic;
+            if (Has(n, "armor", "armour", "plated", "ironclad", "placoderm", "dunkleosteus", "ammonite", "nautilus")) return Blast;
+            if (shore || Has(n, "seal", "walrus", "penguin", "otter", "gull", "pelican", "albatross", "cormorant", "puffin", "bird", "flying")) return Shot;
+            if (Has(n, "crab", "lobster", "crayfish", "shrimp", "prawn", "urchin", "clam", "oyster", "mussel", "scallop", "snail", "conch", "isopod", "octopus", "cuttlefish", "cucumber", "starfish", "turtle", "catfish")) return Blade;
+            if (size <= 0.1f) return Blade;
+            return Harpoon;
         }
 
         static bool Has(string n, params string[] words)

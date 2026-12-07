@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor's Greenland shark is drawn from above with its eyes on the sides of its head, and also two
+     white eyes on top of it. Open Seas carries a copy of its three pictures with the top pair painted out
+     (Textures/OpenSeas/Fixes/GreenlandShark) and points the shark at them. Nothing else about it changes. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="DP_GreenlandShark"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/PawnKindDef[defName="DP_GreenlandShark"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+      <value>
+        <texPath>OpenSeas/Fixes/GreenlandShark/GreenlandShark</texPath>
+      </value>
+    </match>
+  </Operation>
+</Patch>
