@@ -9946,12 +9946,12 @@ namespace OpenSeas
                     if (saw != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(saw, diner);
                     MoteMaker.ThrowText(host.DrawPos, Map, "Sees " + diner.LabelShort + " to the door", new Color(1f, 0.95f, 0.7f), 3.5f);
                     try { WalkOut(diner); }         // THE REAL WALK
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the real walk: " + e, 81223727); }
                     // A WORD AT THE DOOR
                     if (wordFaction == null && diner.Faction != null && diner.Faction != Faction.OfPlayer && !diner.Faction.HostileTo(Faction.OfPlayer) && Rand.Chance(1f / 6f))
                     {
                         wordFaction = diner.Faction; wordFrom = diner.LabelShort; wordDue = GenDate.DaysPassed + 1;
                     }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the real walk: " + e, 81223727); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] seeing a regular out: " + e, 81223544); }
