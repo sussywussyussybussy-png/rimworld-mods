@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SECOND PAIR OF HANDS (secondHands; in RushOrder, StandIn, the diner's wait and Finished). When the host
+// leaves to rush an order and the bar has an apprentice fit to serve, the two change places at once, as
+// they do when the host cannot serve (covering), and stay changed for as long as the host is at the forced
+// cooking job. The apprentice is slower: nobody is served before they have waited 300 ticks. Each plate
+// served this way teaches the apprentice twice what a host learns from one (120 Social, not 60). When the
+// cooking is done and nobody is sitting, the host takes the bar back, as after any covering.
+//
 // PAR LEVELS BY DISH (parDefs, parN, ParOf; lastCounts; on the menu). The standing orders slider is still
 // the switch and the number for every dish, but each dish on the menu now has its own number beside it,
 // with a minus and a plus: "auto" follows the slider, 0 means never order this dish, anything else is how
@@ -915,6 +922,7 @@ namespace OpenSeas
         public Pawn apprentice;             // the second pair of hands
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
+        public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
         public List<int> queued = new List<int>();          // when each joined
@@ -978,6 +986,7 @@ namespace OpenSeas
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_Values.Look(ref covering, "covering");
+            Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref lateShift, "lateShift");
             Scribe_Values.Look(ref lateOn, "lateOn");
             Scribe_Values.Look(ref reputation, "reputation");
@@ -4079,7 +4088,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
-            if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
+            if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, secondHands ? 120f : 60f, false, false);
             if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
             try { Graduate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an apprentice graduating: " + e, 81223440); }
@@ -4584,6 +4593,12 @@ namespace OpenSeas
             }
             job.playerForced = true;
             host.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            if (!covering && apprentice != null && Fit(apprentice, Map))
+            {
+                Pawn cook = host; host = apprentice; apprentice = cook; covering = true; secondHands = true;
+                Messages.Message(cook.LabelShort + " has left " + Label + " to cook the order. " + host.LabelShort + " serves in their place, more slowly, and learns the faster for it.", new LookTargets(cook), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
             Messages.Message(host.LabelShort + " has left " + Label + " to cook the order. Nobody is served until they are back.", new LookTargets(host), MessageTypeDefOf.NeutralEvent, false);
         }
 
@@ -4801,8 +4816,16 @@ namespace OpenSeas
         // The apprentice takes the bar when the host cannot, and gives it back when the host can and nobody is sitting.
         void StandIn()
         {
-            if (apprentice == null) { covering = false; return; }
-            if (host == null) { host = apprentice; apprentice = null; covering = false; return; }
+            if (apprentice == null) { covering = false; secondHands = false; return; }
+            if (host == null) { host = apprentice; apprentice = null; covering = false; secondHands = false; return; }
+            if (!covering) secondHands = false;
+            // SECOND PAIR OF HANDS: the host (now in the apprentice's place) is still at the stove
+            if (secondHands)
+            {
+                Job cooking = apprentice.Spawned ? apprentice.CurJob : null;
+                if (cooking != null && cooking.playerForced && cooking.def == JobDefOf.DoBill) return;
+                secondHands = false;
+            }
             bool hostFit = Fit(host, Map), otherFit = Fit(apprentice, Map);
             if (!covering && !hostFit && otherFit && open && Hours)
             {
@@ -5804,6 +5827,7 @@ namespace OpenSeas
                     return;
                 }
                 if (!bar.HostAtPost) return;
+                if (bar.secondHands && waited < 300) return;     // the apprentice alone is slower
                 // one who pointed at a fish gives the kitchen time to cook it
                 if (pointed != null && !ready && waited < bar.PatienceAt(pawn.Position) * 3 / 4)
                 {
