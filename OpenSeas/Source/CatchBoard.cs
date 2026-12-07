@@ -573,6 +573,13 @@ namespace OpenSeas
                 else if (bar.banquetStage == 2) lines.Add(bar.LabelCap + " has a banquet booked: " + bar.BanquetCourses(false) + ", " + bar.banquetPer + " plates of each.");
                 else if (bar.banquetStage == 3) lines.Add(bar.LabelCap + " is holding a banquet: " + bar.BanquetCourses(true) + ".");
                 if (bar.house != null) lines.Add(bar.LabelCap + "'s dish of the house is " + bar.house.label + " (streak " + bar.houseStreak + ").");
+                try
+                {
+                    // YESTERDAY'S SALES ON THE BOARD (SushiBar.cs)
+                    string soldLine = bar.FishSalesLine();
+                    if (soldLine != null) lines.Add(bar.LabelCap + " " + soldLine);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's sales on the board: " + e, 81223664); }
                 // the dishes in its ring, by style, and anyone seated who wants what is not there
                 List<Thing> stock = bar.Stock();
                 int[] byStyle = new int[6];

@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// YESTERDAY'S SALES ON THE BOARD (fishDay, fishNow, fishNowN, fishWas, fishWasN; SoldFish, in Finished;
+// FishSalesLine, read by the catch board). The bar counts the plates it sells by the fish they were made of,
+// today's and yesterday's. The catch board has a line for each bar with what it sold yesterday by fish, the
+// most sold first, and after each how much of that fish the colony has in store on the map now, so the board
+// reads as demand against stock. A bar that sold nothing yesterday has no such line.
+//
 // HOT DAY, COLD PLATES (HotDay, hotTold, hotFor; in Serve where a diner chooses for themselves, in Finished,
 // HotNotice in BarTick). Over 30 degrees outdoors nobody wants a stew, a hotpot or anything off the grill. A
 // diner whose taste is for those asks for something raw instead, and whoever chooses for themselves takes a
@@ -1806,6 +1812,52 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        // YESTERDAY'S SALES ON THE BOARD
+        public int fishDay = -1;
+        public List<ThingDef> fishNow = new List<ThingDef>(), fishWas = new List<ThingDef>();
+        public List<int> fishNowN = new List<int>(), fishWasN = new List<int>();
+        void FishDayTurn()
+        {
+            if (fishNow == null) fishNow = new List<ThingDef>();
+            if (fishWas == null) fishWas = new List<ThingDef>();
+            if (fishNowN == null) fishNowN = new List<int>();
+            if (fishWasN == null) fishWasN = new List<int>();
+            int today = GenDate.DaysPassed;
+            if (fishDay == today) return;
+            if (fishDay == today - 1) { fishWas = fishNow; fishWasN = fishNowN; }
+            else { fishWas = new List<ThingDef>(); fishWasN = new List<int>(); }
+            fishNow = new List<ThingDef>(); fishNowN = new List<int>();
+            fishDay = today;
+        }
+        void SoldFish(ThingDef fish)
+        {
+            if (fish == null) return;
+            FishDayTurn();
+            int at = fishNow.IndexOf(fish);
+            while (fishNowN.Count < fishNow.Count) fishNowN.Add(0);
+            if (at < 0) { fishNow.Add(fish); fishNowN.Add(1); } else fishNowN[at]++;
+        }
+        // "sold yesterday: 4 tuna (12 in store), 2 cod (none in store)"; null if it sold nothing.
+        public string FishSalesLine()
+        {
+            FishDayTurn();
+            if (fishWas.Count == 0 || !Spawned) return null;
+            var order = new List<int>();
+            for (int i = 0; i < fishWas.Count && i < fishWasN.Count; i++) if (fishWas[i] != null) order.Add(i);
+            if (order.Count == 0) return null;
+            order.Sort(delegate(int a, int b) { return fishWasN[b].CompareTo(fishWasN[a]); });
+            var sb = new StringBuilder();
+            for (int k = 0; k < order.Count && k < 8; k++)
+            {
+                ThingDef f = fishWas[order[k]];
+                int have = Map.resourceCounter.GetCount(f);
+                if (k > 0) sb.Append(", ");
+                sb.Append(fishWasN[order[k]] + " " + f.label + " (" + (have > 0 ? have + " in store" : "none in store") + ")");
+            }
+            if (order.Count > 8) sb.Append(", and " + (order.Count - 8) + " more kinds");
+            return "sold yesterday, by fish: " + sb + ".";
+        }
+
         // HOT DAY, COLD PLATES
         public bool HotDay { get { return Spawned && Map.mapTemperature.OutdoorTemp > 30f; } }
         int hotTold = -1;                                   // the day the heat was last announced (not saved)
@@ -2661,6 +2713,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref sidesOff, "sidesOff");
+            Scribe_Values.Look(ref fishDay, "fishDay", -1);
+            Scribe_Collections.Look(ref fishNow, "fishNow", LookMode.Def);
+            Scribe_Collections.Look(ref fishNowN, "fishNowN", LookMode.Value);
+            Scribe_Collections.Look(ref fishWas, "fishWas", LookMode.Def);
+            Scribe_Collections.Look(ref fishWasN, "fishWasN", LookMode.Value);
             Scribe_Values.Look(ref sideSeason, "sideSeason", -1);
             Scribe_Collections.Look(ref sideUsed, "sideUsed", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && sideUsed == null) sideUsed = new List<int>();
@@ -7329,6 +7386,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            try { SoldFish(fish); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's sales: " + e, 81223663); }
             if (diner != null && boatFor.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", the fish straight off the boat"; }
             if (dining != null && dining.liveCut && fish != null)
             {
