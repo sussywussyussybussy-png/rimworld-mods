@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SNACK AND A DRINK (snackDrinks, snackDrinkSilver; in BarSnack; the inspect string). Salt sells the bottle.
+// A waiting diner who helps themselves to bar snacks takes a drink with them at once if the bar is pouring
+// and has it in reach: sake first (if "pour sake" is on), else tea (if "pour tea" is on). One bottle or pot
+// is used and paid for there and then at the bar's usual drink price (twice its market value), on top of
+// the snack. A note over the diner says what it came to. It has nothing to do with the drink poured with
+// their plate later, which they may have as well. The bar counts the drinks sold this way and the silver.
+//
 // A WORD AT THE DOOR (wordFaction, wordFrom, wordDue, wordsKept; set in Finished at SEEING THEM OUT, WordAtDoor
 // in BarTick). A regular who has been seen to the door speaks of the bar where they go next. One time in six
 // (and only one such word at a time) their people hear of it: on the next day, an hour after the bar opens,
@@ -2780,6 +2787,7 @@ namespace OpenSeas
 
         // TASTING PLATE: two different sides, one of each used; false if the bar cannot make one up.
         public const string SnackName = "OS_BarSnacks";
+        public int snackDrinks, snackDrinkSilver;       // SNACK AND A DRINK
         public const int SnackPrice = 4;
 
         // BAR SNACKS: a waiting diner helps themselves. False if there are none in reach.
@@ -2792,7 +2800,25 @@ namespace OpenSeas
             Thing one = snacks.stackCount > 1 ? snacks.SplitOff(1) : snacks;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             Pay(SnackPrice);
-            if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Bar snacks +" + SnackPrice, new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            int drinkPaid = 0; string drinkWord = null;
+            try
+            {
+                // SNACK AND A DRINK
+                Thing drink = Sake();
+                drinkWord = "sake";
+                if (drink == null) { drink = Tea(); drinkWord = "tea"; }
+                if (drink != null)
+                {
+                    drinkPaid = Mathf.Max(1, Mathf.RoundToInt(drink.MarketValue * 2f));
+                    UseNote(drink);
+                    Thing poured = drink.stackCount > 1 ? drink.SplitOff(1) : drink;
+                    if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+                    Pay(drinkPaid);
+                    snackDrinks++; snackDrinkSilver += drinkPaid;
+                }
+            }
+            catch (Exception e) { drinkPaid = 0; Log.ErrorOnce("[Open Seas] snack and a drink: " + e, 81223729); }
+            if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, drinkPaid > 0 ? "Bar snacks and " + drinkWord + " +" + (SnackPrice + drinkPaid) : "Bar snacks +" + SnackPrice, new Color(0.95f, 0.9f, 0.7f), 3.5f);
             return true;
         }
 
@@ -4321,6 +4347,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref snackDrinks, "snackDrinks");
+            Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
             Scribe_References.Look(ref wordFaction, "wordFaction");
             Scribe_Values.Look(ref wordFrom, "wordFrom");
             Scribe_Values.Look(ref wordDue, "wordDue", -1);
@@ -10230,6 +10258,7 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
             if (BarProgress.CushionNear(this)) sb.AppendLine(CornerOn ? "The corner has its cushion (" + cushionSeconds + (cushionSeconds == 1 ? " second plate" : " second plates") + " so far)." : "A cushion is kept for the regulars' corner, but the corner is not being kept (see the menu).");
