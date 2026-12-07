@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// NIGHT OWLS (Diners.NightOwl; WakeOwls in LateShift; in Finished; ThoughtDef OS_NightOwlTip). One visitor in
+// four is a night owl, by the same fixed roll that gives them a purse. While a bar's late shift is on, night
+// owls among the visitors on the map do not sleep: every bar tick their rest is kept above half, and one who
+// has lain down gets up again, so the late bar has somebody to serve. A night owl served on the late shift
+// is named as one in the review, tips at least a tenth and half as much again, and puts a coin in the late
+// host's own hand: a small good mood for the host for a day.
+//
 // COURIER (courier, courierUntil; CallCourier, CourierCheck; ShipExport, ShipExportNow). "Send the order" no
 // longer makes the goods vanish on the spot. One of the buying faction's people comes in from the map's edge
 // as a visitor whose place to idle is the bar, so they walk to it; when they are within the bar's stock ring
@@ -2124,9 +2131,30 @@ namespace OpenSeas
             return found;
         }
 
+        // NIGHT OWLS: keep them up while the late shift is on.
+        void WakeOwls()
+        {
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                if (p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer)) continue;
+                if (p.IsPrisoner || p.HostFaction != null || p.InMentalState || p.jobs == null || p.GetLord() == null) continue;
+                if (!Diners.NightOwl(p)) continue;
+                if (p.needs != null && p.needs.rest != null && p.needs.rest.CurLevel < 0.55f) p.needs.rest.CurLevel = 0.55f;
+                if (!p.Awake() && p.CurJobDef == JobDefOf.LayDown) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
+
         void LateShift()
         {
             bool late = LateShiftNow && open;
+            if (late && lateOn)
+            {
+                try { WakeOwls(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the night owls: " + e, 81223529); }
+            }
             if (late && !lateOn)
             {
                 if (apprentice == null || covering || !Fit(apprentice, Map) || AnySeated) return;
@@ -4208,6 +4236,16 @@ namespace OpenSeas
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
+            if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
+            {
+                tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a night owl glad to find a light on";
+                try
+                {
+                    ThoughtDef coin = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_NightOwlTip");
+                    if (coin != null && host != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(coin);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a night owl's coin: " + e, 81223530); }
+            }
             if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
@@ -6333,6 +6371,9 @@ namespace OpenSeas
         static readonly string[] purseLabel = { "pauper", "ordinary means", "wealthy", "magnate" };
         static readonly float[] priceFactor = { 0.6f, 1f, 1.5f, 2.4f };
         static readonly float[] tipFactor = { 0.5f, 1f, 1.25f, 2f };
+
+        // NIGHT OWLS: one visitor in four.
+        public static bool NightOwl(Pawn p) { return p != null && Hash(p, 61) < 250; }
 
         static int Hash(Pawn p, int salt)
         {

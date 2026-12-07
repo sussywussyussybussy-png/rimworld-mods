@@ -4304,4 +4304,18 @@
       <li>Manufactured</li>
     </thingCategories>
   </ThingDef>
+
+  <!-- NIGHT OWLS (SushiBar.cs, Finished): the late host, tipped into their own hand by a night owl. -->
+  <ThoughtDef>
+    <defName>OS_NightOwlTip</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a coin from a night owl</label>
+        <description>Somebody who could not sleep found the bar still open, and pressed a coin into my hand on the way out. That one was for me.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
