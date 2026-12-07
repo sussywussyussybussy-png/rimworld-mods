@@ -1143,6 +1143,19 @@ namespace OpenSeas
             return true;
         }
 
+        // Made a regular outright (a followers' night does this for one of the following). False if they are one
+        // already or the book is full.
+        public static bool Welcome(Building_SushiBar bar, Pawn diner, ThingDef dish)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || diner == null || w.regulars.Contains(diner) || w.regulars.Count >= Most) return false;
+            w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
+            Keep(diner, true);
+            Messages.Message(diner.LabelShort + ", one of the following of " + (bar == null ? "the bar" : bar.Label) + ", was made much of on its followers' night and is a regular from now on (" + Diners.Describe(diner) + ")."
+                + (dish == null ? "" : " The " + dish.label + " is their usual."), bar == null ? LookTargets.Invalid : new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
         // One of those who came with this regular is won over too.
         public static void Befriend(Building_SushiBar bar, Pawn regular)
         {

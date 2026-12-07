@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FOLLOWERS' NIGHT (fansNightDay, fansNightTick, fansNightMade; FansNight; the gizmo, PickGuest, Finished). A bar
+// with ten or more in its following (so: on a map with two bars) can hold an evening for them, once a season,
+// from a button on the bar. Until the day is over its followers are picked for its seats before almost
+// anybody (sixty times as likely as a stranger), a follower's tip is doubled, and the first follower to give
+// four and a half stars or more is made a regular outright. The word under the bar's name says so.
+//
 // POACHING THE CROWD (crowdDay, lostLine, wonLine; PoachCrowd in BarTick). With two bars on a map, a bar whose
 // prices are a fifth or more below another's (the menu's price slider, as it stands that hour, happy hour
 // included) wins one of that bar's following each day it is open: the newest of them changes sides. Both bars
@@ -613,7 +619,7 @@ namespace OpenSeas
             try
             {
                 BarWorld w = BarWorld.Get;
-                word = BanquetOn ? "banquet" : WeddingNow ? "wedding" : FestivalNow ? "festival" : AnniversaryOn ? "anniversary"
+                word = BanquetOn ? "banquet" : WeddingNow ? "wedding" : FestivalNow ? "festival" : FansNight ? "followers' night" : AnniversaryOn ? "anniversary"
                     : (w != null && w.birthday != null && open) ? "birthday" : HappyNow ? "happy hour" : null;
             }
             catch (Exception) { }
@@ -705,6 +711,11 @@ namespace OpenSeas
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
+        public int fansNightDay = -1, fansNightTick = -1;   // followers' night: the day it is held, and when the last one was called
+        public bool fansNightMade;                          // one of them has been made a regular tonight
+        public const int FansNeeded = 10, FansEvery = 15 * 60000;
+        public bool FansNight { get { return fansNightDay >= 0 && fansNightDay == GenDate.DaysPassed; } }
+        static Texture2D fansIcon;
         public int crowdDay = -1;                           // poaching the crowd: the day this bar last won a follower by its prices
         public string lostLine, wonLine;                    // the last follower lost to, or won from, another bar, for the ledger
 
@@ -921,6 +932,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
+            Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
+            Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
+            Scribe_Values.Look(ref fansNightMade, "fansNightMade");
             Scribe_Values.Look(ref lostLine, "lostLine");
             Scribe_Values.Look(ref wonLine, "wonLine");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -3661,6 +3675,8 @@ namespace OpenSeas
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
+            if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
@@ -3827,6 +3843,8 @@ namespace OpenSeas
             if (critic) Critic.Verdict(this, diner, stars, q.GetLabel() + " " + def.label);
             try { if (regular && stars >= 4f) LockIn(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lock-in: " + e, 81223454); }
+            try { if (fanTonight && !fansNightMade && stars >= 4.5f && Regulars.Welcome(this, diner, def)) fansNightMade = true; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, 60f, false, false);
@@ -4196,6 +4214,27 @@ namespace OpenSeas
                 icon = nameIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_NameBar(this)); }
             };
+            if (following != null && following.Count >= FansNeeded)
+            {
+                if (fansIcon == null) fansIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/FollowersNight", false) ?? BaseContent.BadTex;
+                var fans = new Command_Action
+                {
+                    defaultLabel = "Followers' night",
+                    defaultDesc = "Hold an evening for the bar's own following (" + following.Count + " of them). Until the day is over they are seated before almost anybody, a follower's tip is doubled, and the first of them to give four and a half stars or more becomes a regular. Once a season.",
+                    icon = fansIcon,
+                    action = delegate
+                    {
+                        fansNightDay = GenDate.DaysPassed;
+                        fansNightTick = Find.TickManager.TicksGame;
+                        fansNightMade = false;
+                        Messages.Message("Tonight is followers' night at " + Label + ": word has gone to the " + following.Count + " who come here by choice.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                };
+                int since = fansNightTick < 0 ? FansEvery : Find.TickManager.TicksGame - fansNightTick;
+                if (FansNight) fans.Disable("It is tonight.");
+                else if (since < FansEvery) fans.Disable("Once a season: " + Mathf.CeilToInt((FansEvery - since) / 60000f) + " more days.");
+                yield return fans;
+            }
             List<int> unmet = Unmet();
             if (unmet.Count > 0)
             {
@@ -5315,7 +5354,7 @@ namespace OpenSeas
             if (able.Count == 0) return null;
             // the better the bar is known, the more often it is the rich who come to it
             float rep = bar.reputation;
-            return able.RandomElementByWeight(delegate(Pawn p) { return (1f + Diners.Purse(p) * rep / 40f) * (bar.following != null && bar.following.Contains(p) ? 4f : 1f); });
+            return able.RandomElementByWeight(delegate(Pawn p) { return (1f + Diners.Purse(p) * rep / 40f) * (bar.following != null && bar.following.Contains(p) ? (bar.FansNight ? 60f : 4f) : 1f); });
         }
     }
 

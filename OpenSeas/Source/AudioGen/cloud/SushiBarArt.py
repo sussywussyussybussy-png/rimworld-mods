@@ -1370,3 +1370,25 @@ def swim_fish():
 
 
 swim_fish()
+
+
+def followers_night():
+    # the button for a followers' night: three heads at the bar under a gold star
+    import math
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for cx, col in ((140, (196, 150, 120, 255)), (256, (224, 184, 150, 255)), (372, (170, 128, 100, 255))):
+        d.ellipse([cx - 62, 300, cx + 62, 420], fill=(70, 86, 120, 255), outline=(30, 38, 56, 255), width=8)
+        d.ellipse([cx - 46, 210, cx + 46, 302], fill=col, outline=(60, 38, 22, 255), width=8)
+    d.rounded_rectangle([40, 380, 472, 450], radius=18, fill=(120, 78, 44, 255), outline=(60, 38, 22, 255), width=8)
+    pts = []
+    for i in range(10):
+        r = 92 if i % 2 == 0 else 40
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append((256 + r * math.cos(a), 110 + r * math.sin(a)))
+    d.polygon(pts, fill=(250, 204, 70, 255), outline=(150, 104, 20, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'FollowersNight.png')
+
+
+followers_night()
