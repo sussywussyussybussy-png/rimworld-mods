@@ -1270,3 +1270,26 @@ def staff_outing():
 
 
 staff_outing()
+
+
+def rice_porridge():
+    # a dark lacquer bowl of pale porridge seen from above, a red pickle in the middle and a little green
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 70, 442, 442], fill=(60, 24, 20, 255), outline=(24, 10, 8, 255), width=14)
+    d.ellipse([104, 104, 408, 408], fill=(150, 40, 30, 255))
+    d.ellipse([122, 122, 390, 390], fill=(244, 238, 220, 255), outline=(206, 196, 170, 255), width=8)
+    rnd = random.Random(7)
+    for k in range(60):
+        x = rnd.randint(150, 362); y = rnd.randint(150, 362)
+        if (x - 256) ** 2 + (y - 256) ** 2 < 118 ** 2:
+            d.ellipse([x - 7, y - 4, x + 7, y + 4], fill=(232, 224, 200, 255))
+    d.ellipse([226, 226, 286, 286], fill=(200, 40, 60, 255), outline=(110, 14, 30, 255), width=6)
+    d.ellipse([240, 238, 258, 254], fill=(240, 120, 130, 255))
+    for (x, y) in ((190, 200), (320, 300), (300, 190)):
+        d.line([(x - 12, y - 6), (x + 12, y + 6)], fill=(70, 140, 60, 255), width=8)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'RicePorridge.png')
+
+
+rice_porridge()

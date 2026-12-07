@@ -5098,4 +5098,88 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- RICE PORRIDGE (Building_SushiBar.PorridgeName; Serve, FinishBreakfast): the proper breakfast, a star better than the staff meal. -->
+  <ThingDef ParentName="MealBase">
+    <defName>OS_RicePorridge</defName>
+    <label>rice porridge</label>
+    <description>Rice simmered soft in fish stock, with a pickle on top. Cheap, plain and hot. A sushi bar that sells breakfast serves it in place of the staff meal when there is a bowl in reach, and early customers think a whole star more of it. It keeps a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RicePorridge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>400</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>1</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeRicePorridge</defName>
+    <label>simmer rice porridge</label>
+    <description>Simmer rice in fish stock and top it with a pickle. Six rice, a pot of stock and a jar of pickles make four bowls.</description>
+    <jobString>Simmering rice porridge.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
+    <workAmount>400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawRice</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishStock</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Pickles</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawRice</li>
+        <li>OS_FishStock</li>
+        <li>OS_Pickles</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_RicePorridge>4</OS_RicePorridge>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

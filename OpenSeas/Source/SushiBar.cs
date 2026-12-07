@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RICE PORRIDGE (OS_RicePorridge, OS_MakeRicePorridge; PorridgeName; the top of Serve, FinishBreakfast;
+// lastPorridge, the driver's porridge). A proper breakfast: rice simmered in fish stock with a pickle on top,
+// made at a stove, four bowls from six rice, a pot of stock and a jar of pickles. It keeps a day. A bar that
+// sells breakfast hands over a bowl of porridge in place of the staff meal whenever there is one in reach
+// (the staff meal is still sold when there is none), and the diner thinks a whole star more of it.
+//
 // STAFF OUTING (the "Staff outing" button on the day off; Outing, OutingBack in BarTick; outDay, outBack;
 // BarWorld.outingFish, outingDay; BarProgress.StaffCaughtToday; OS_StaffOuting). On the bar's day off, before
 // two in the afternoon, a bar with a host and an apprentice both fit may send the two fishing together. It is
@@ -1090,6 +1096,8 @@ namespace OpenSeas
         public int icedTeas;                        // pots of tea poured over ice in summer
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
+        public const string PorridgeName = "OS_RicePorridge";
+        public bool lastPorridge;                   // RICE PORRIDGE: the breakfast Serve last handed over was porridge (not saved)
         public bool lastBreakfast;                  // what Serve last handed over was a breakfast (not saved)
         public const int BreakfastUntil = 9;
         public const int NorenGrace = 300;          // ticks of a diner's wait that a noren takes away
@@ -2255,6 +2263,7 @@ namespace OpenSeas
             string why = "";
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 8) stars += 0.5f;
+            if (def != null && def.defName == PorridgeName) { stars += 1f; why += ", a bowl of rice porridge"; }
             if (waited > 1200) { stars -= 1f; why += ", after a long wait"; }
             else if (waited > 600) { stars -= 0.5f; why += ", after a wait"; }
             float charged = value * markup;
@@ -4664,7 +4673,9 @@ namespace OpenSeas
             lastFan = null;
             if (BreakfastNow && diner != null && Diners.Purse(diner) <= Diners.Ordinary && !Critic.Is(diner) && !Rival.Is(diner))
             {
-                Thing meal = InReach("OS_StaffMeal");
+                Thing meal = InReach(PorridgeName);       // RICE PORRIDGE: the proper breakfast first
+                lastPorridge = meal != null;
+                if (meal == null) meal = InReach("OS_StaffMeal");
                 if (meal != null)
                 {
                     def = meal.def;
@@ -6725,7 +6736,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
-            l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
+            l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (rice porridge or a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
             MenuHead(l, "Regulars");
             l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
