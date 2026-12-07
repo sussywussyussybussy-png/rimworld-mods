@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CONFIRMED BOOKINGS (confirmDay, confirmed; in Bookings; a line in BookingLines). At noon on a day with a
+// booking, a host with Social 8 or more sends word to the party. One time in eight a party (one seat's
+// worth) cancels there and then, with a message, instead of leaving a seat held empty in the evening. What
+// is left is confirmed: that evening nobody fails to come and nobody is late, so no seat is held. A host
+// with less skill sends no word and the evening goes as before. A booking taken after noon is confirmed
+// at once.
+//
 // WALK-IN LIST (heldLate, gaveUntil; GiveHeldSeat, the "Give the held seat away" order; in Bookings and
 // BookedNow). A seat is now held for an hour on one booked evening in four, not one in eight: half the time
 // the party never comes, as before, and half the time they are only late and arrive when the hour is up.
@@ -1062,6 +1069,8 @@ namespace OpenSeas
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
+        public int confirmDay = -1;                 // CONFIRMED BOOKINGS: the day word was last sent (day of year)
+        public bool confirmed;                      // today's booking is confirmed
         public bool heldLate;                       // WALK-IN LIST: the party the seat is held for is only late
         public int gaveUntil;                       // the held seat was given away; the hour is up then
         public int heldUntil;                       // a seat is held empty until then for a party that will not come
@@ -1371,6 +1380,8 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref heldLate, "heldLate");
+            Scribe_Values.Look(ref confirmDay, "confirmDay", -1);
+            Scribe_Values.Look(ref confirmed, "confirmed");
             Scribe_Values.Look(ref gaveUntil, "gaveUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
@@ -3370,6 +3381,7 @@ namespace OpenSeas
             {
                 n++;
                 lines.Add("Tonight from " + BookHour + "h: " + bookings + (bookings == 1 ? " seat" : " seats") + " in the name of " + bookName + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "") + ".");
+                lines.Add(confirmed ? "    Confirmed by the host at noon: they will come, and on time." : confirmDay == day ? "    Not confirmed: the host has not the skill to send word (Social 8)." : "    Word is sent at noon by a host with Social 8.");
                 lines.Add(plates >= bookings ? "    There are plates for them." : "    There are not enough plates for them.");
             }
             if (weddingStage >= 1)
@@ -3484,6 +3496,7 @@ namespace OpenSeas
                 if (back && n == 0) n = 1;
                 if (n == 0) return;
                 bookings = n;
+                confirmed = false; confirmDay = -1;
                 bookName = bookNames.RandomElement();
                 bookWish = BarProgress.FishOfDay != null && Rand.Chance(0.3f) ? WishDay : Rand.RangeInclusive(Diners.Raw, Diners.Stew);
                 if (back)
@@ -3494,6 +3507,24 @@ namespace OpenSeas
                     Messages.Message("The " + tableName + " party " + (households.Contains(tableName) ? "(a regular household) " : "") + "are coming back to " + Label + ", and ask for the same as last time.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
                 Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h, in the name of " + bookName + ". They have asked for " + WishLabel(bookWish) + ": have it in the stock and their tip is doubled. Keep the host free.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            if (bookings > 0 && bookedDay == day && confirmDay != day && h >= 12 && h < BookHour)
+            {
+                confirmDay = day;
+                confirmed = false;
+                if (host != null && host.skills != null && host.skills.GetSkill(SkillDefOf.Social).Level >= 8)
+                {
+                    if (Rand.Chance(0.125f))
+                    {
+                        bookings--;
+                        Messages.Message(host.LabelShort + " sent word to the " + bookName + " party, and " + (bookings == 0 ? "they have cancelled" : "one of them has cancelled") + " for this evening at " + Label + ". Better to know now than to hold a seat empty.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    if (bookings > 0)
+                    {
+                        confirmed = true;
+                        Messages.Message(host.LabelShort + " has confirmed this evening's booking at " + Label + " with the " + bookName + " party: they will come, and on time.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
             }
             if (gaveUntil > 0 && now >= gaveUntil)
             {
@@ -3529,7 +3560,7 @@ namespace OpenSeas
             if (BookedNow && !bookingsCalled)
             {
                 bookingsCalled = true;
-                float roll = Rand.Value;
+                float roll = confirmed ? 1f : Rand.Value;
                 heldLate = false;
                 if (roll < 0.125f)
                 {
