@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE APPRENTICE'S REGULARS (KnownToBoth, bothKnown; in Finished and the host's line). The apprentice already
+// keeps a memory of their own of the regulars they serve while they stand in or take their days on the rota
+// (WHO SERVED YOU), so a regular's usual is put down whoever is on. What this adds is the regular's side of
+// it. A regular whom both the host and the present second know (three servings from each) is known to the
+// house: a message says so the first time, and from then every plate of theirs is a quarter star better
+// ("known to both behind the bar"), whichever of the two serves it. The second's own count of regulars known
+// now shows in the bar's text while they are the one serving. A new second starts from nothing, and the
+// regulars known to both with the old one are forgotten as such.
+//
 // THE HOST'S VERDICT (verdictDish, verdictDay, verdictUsed; set in HostPlate, read in Finished and the inspect
 // string). A host who ate a plate from the stock before service (THE HOST'S PLATE) knows that dish today and
 // can say what it is like. The first diner that day to be given the same kind of dish, with the host at the
@@ -3421,6 +3430,18 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE APPRENTICE'S REGULARS
+        public List<Pawn> bothKnown = new List<Pawn>();
+        public Pawn bothSecond;         // whose second the list was made with
+        public bool KnownToBoth(Pawn diner)
+        {
+            if (diner == null || host == null || hostServed == null || standServed == null) return false;
+            Pawn second = covering ? host : apprentice;
+            if (second == null || standIn != second) return false;
+            int a = hostServed.IndexOf(diner), b = standServed.IndexOf(diner);
+            if (a < 0 || b < 0 || a >= hostTimes.Count || b >= standTimes.Count) return false;
+            return hostTimes[a] >= KnowsAfter && standTimes[b] >= KnowsAfter;
+        }
         // THE HOST'S VERDICT
         public ThingDef verdictDish;
         public int verdictDay = -1;
@@ -4220,6 +4241,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextCat, "nextCat");
             Scribe_Collections.Look(ref hostServed, "hostServed", LookMode.Reference);
             Scribe_Collections.Look(ref standServed, "standServed", LookMode.Reference);
+            Scribe_Collections.Look(ref bothKnown, "bothKnown", LookMode.Reference);
+            Scribe_References.Look(ref bothSecond, "bothSecond");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && bothKnown == null) bothKnown = new List<Pawn>();
             Scribe_Collections.Look(ref standTimes, "standTimes", LookMode.Value);
             Scribe_Collections.Look(ref hostTimes, "hostTimes", LookMode.Value);
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
@@ -7377,6 +7401,8 @@ namespace OpenSeas
             PatterTidy();
             int known = 0;
             if (!covering) for (int i = 0; i < hostTimes.Count; i++) if (hostTimes[i] >= KnowsAfter) known++;
+            if (covering && standIn == host) for (int i = 0; i < standTimes.Count; i++) if (standTimes[i] >= KnowsAfter) known++;      // THE APPRENTICE'S REGULARS
+            if (bothKnown != null && bothKnown.Count > 0 && bothSecond == (covering ? host : apprentice)) parts.Add(bothKnown.Count + " known to both behind the bar");
             if (known > 0) parts.Add("knows " + known + (known == 1 ? " regular" : " regulars"));
             return parts.Count == 0 ? null : string.Join(", ", parts.ToArray());
         }
@@ -8508,6 +8534,23 @@ namespace OpenSeas
             try { known = Knows(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
             if (known) waited /= 2;
+            try
+            {
+                // THE APPRENTICE'S REGULARS
+                if (KnownToBoth(diner))
+                {
+                    Pawn second = covering ? host : apprentice;
+                    if (bothKnown == null) bothKnown = new List<Pawn>();
+                    if (bothSecond != second) { bothSecond = second; bothKnown.Clear(); }
+                    if (!bothKnown.Contains(diner))
+                    {
+                        bothKnown.Add(diner);
+                        Messages.Message(diner.LabelShort + " is known to both behind the bar at " + Label + " now: whoever is on, their usual is ready, and they think the better of the house for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    stars += 0.25f; why += ", known to both behind the bar";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's regulars: " + e, 81223718); }
             bool music = MusicNow;
             if (music) waited = waited * 3 / 4;
             bool hotSake = false;
