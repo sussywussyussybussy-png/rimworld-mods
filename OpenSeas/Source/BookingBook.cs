@@ -5,6 +5,8 @@
 // next five days, and the wedding couple's anniversary. Where it can, a line says whether the stock would
 // answer it now. It reads what the bar already holds; nothing is saved and nothing is changed by it. It is
 // read again every couple of seconds while it is open.
+// TURN A BOOKING DOWN: the exception to "nothing is changed". Under the lines, a button to refuse a booked
+// wedding before its day and one to refuse a named party before they are due, each confirmed first.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -52,6 +54,16 @@ namespace OpenSeas
             Text.Font = GameFont.Small;
             l.GapLine();
             for (int i = 0; i < lines.Count; i++) { if (lines[i].Length == 0) l.Gap(8f); else l.Label(lines[i]); }
+            try
+            {
+                // TURN A BOOKING DOWN
+                if (bar.CanRefuseWedding || bar.CanRefuseTable) l.GapLine();
+                if (bar.CanRefuseWedding && l.ButtonText("Turn the wedding down (reputation -1)"))
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("Send the bar's regrets to the wedding party? The bar's name falls by one. Failing the evening itself would cost a good deal more. This cannot be undone.", delegate { bar.RefuseWedding(); lines = null; }, false, null));
+                if (bar.CanRefuseTable && l.ButtonText("Turn the " + bar.tableName + " party down (reputation -0.5)"))
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("Write to the " + bar.tableName + " party that the bar cannot have them? They are forgotten, and the evenings they had here with them. This cannot be undone.", delegate { bar.RefuseTable(); lines = null; }, false, null));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] turning a booking down: " + e, 81223707); }
             height = Mathf.Max(200f, l.CurHeight + 20f);
             l.End();
             Widgets.EndScrollView();

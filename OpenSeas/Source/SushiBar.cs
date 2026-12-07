@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TURN A BOOKING DOWN (CanRefuseWedding, RefuseWedding, CanRefuseTable, RefuseTable; buttons in the booking
+// book, BookingBook.cs). A wedding that is booked can be refused politely any day before its own: the couple
+// go elsewhere, the bar's name falls by one (failing it on the night costs four or more), and the next
+// wedding is asked for in the usual time. A named party that means to come back (THE SAME TABLE) can be told
+// not to before the day they are due: they are forgotten, their evenings with them, for half a point of
+// reputation. Each asks to be confirmed. Neither can be undone.
+//
 // BOOKING ALERT (BookingShort; Alert_Booking in BookingAlert.cs). What today's booking still wants that the
 // bar's stock cannot answer, as lines for the alert on the right of the screen. A wedding booked for today:
 // fewer plates in stock than guests, or no legendary dish for the centrepiece. A banquet within a day: fewer
@@ -3350,6 +3357,24 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // TURN A BOOKING DOWN
+        public bool CanRefuseWedding { get { return Spawned && weddingStage == 1 && weddingDay != GenLocalDate.DayOfYear(Map); } }
+        public void RefuseWedding()
+        {
+            if (!CanRefuseWedding) return;
+            weddingStage = 0;
+            reputation = Mathf.Max(0f, reputation - 1f);
+            Messages.Message(Label + " has sent its regrets: the wedding party will be held somewhere else. The bar's name falls a little, as it would not have for long had the evening gone badly.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+        public bool CanRefuseTable { get { return Spawned && !tableName.NullOrEmpty() && tableDue >= 0 && GenDate.DaysPassed < tableDue; } }
+        public void RefuseTable()
+        {
+            if (!CanRefuseTable) return;
+            string who = tableName;
+            tableName = null; tableDue = -1; tableEvenings = 0;
+            reputation = Mathf.Max(0f, reputation - 0.5f);
+            Messages.Message(Label + " has written to the " + who + " party that it cannot have them this time. They will not ask again.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
         // BOOKING ALERT
         public List<string> BookingShort()
         {
