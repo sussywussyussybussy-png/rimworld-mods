@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LANTERN LIT (BarMap.DrawLateLanterns; in WakeOwls; the inspect pane). While a bar's late shift is on, every bar
+// lantern within its decor reach is drawn lit: a warm glow over it that breathes slowly (FestivalGlow.png, the
+// glow shader, amber). The lantern is how the night owls find the place. Without one by the bar only half of
+// them are kept up for the late shift (the same half every night, by a fixed roll on each visitor), and the
+// bar's pane says the late shift has no lantern to be found by.
+//
 // SAKE FIRST (in Finished, with the night owl's tip; owlBottles, owlTeas; the ledger). A night owl served on the
 // late shift asks for a bottle before any plate. With sake in reach they get one: it goes on the bill at
 // twice its price, is worth half a star, and the review says so. With none in reach they take tea if there
@@ -4939,6 +4945,7 @@ namespace OpenSeas
         // NIGHT OWLS: keep them up while the late shift is on.
         void WakeOwls()
         {
+            bool lantern = BarProgress.LanternNear(this);          // LANTERN LIT
             IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
@@ -4947,6 +4954,7 @@ namespace OpenSeas
                 if (p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer)) continue;
                 if (p.IsPrisoner || p.HostFaction != null || p.InMentalState || p.jobs == null || p.GetLord() == null) continue;
                 if (!Diners.NightOwl(p)) continue;
+                if (!lantern && (p.thingIDNumber & 1) == 0) continue;       // LANTERN LIT: no light to find it by
                 if (p.needs != null && p.needs.rest != null && p.needs.rest.CurLevel < 0.55f) p.needs.rest.CurLevel = 0.55f;
                 if (!p.Awake() && p.CurJobDef == JobDefOf.LayDown) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
             }
@@ -8939,6 +8947,7 @@ namespace OpenSeas
                 else if (!HerbsWatered) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
                 else if (Map.mapTemperature.OutdoorTemp < 0f) sb.AppendLine("It is freezing out, and the herbs are kept warm indoors: a sprig still goes on every plate.");
             }
+            if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
             if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
             if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
             else
@@ -10565,6 +10574,29 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static Material sealMat;
         static ThingDef certDef;
         static bool certLooked;
+        // LANTERN LIT: a warm glow over each lantern by a bar on its late shift
+        static Material lateGlowMat;
+        void DrawLateLanterns()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return;
+            List<Thing> lanterns = null;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !bar.Spawned || !bar.lateOn) continue;
+                if (lanterns == null) lanterns = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < lanterns.Count; i++)
+                {
+                    Thing t = lanterns[i];
+                    if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map) || !t.Position.InHorDistOf(bar.Position, BarProgress.DecorRadius)) continue;
+                    if (lateGlowMat == null) lateGlowMat = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, new Color(1f, 0.78f, 0.42f, 0.8f));
+                    float size = 2.6f + 0.25f * Mathf.Sin(Time.realtimeSinceStartup * 1.3f + t.thingIDNumber);
+                    Vector3 at = t.DrawPos; at.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size, 1f, size)), lateGlowMat, 0);
+                }
+            }
+        }
         void DrawTankFish()
         {
             List<ThingDef> tds = BarProgress.TankDefs();
@@ -10921,6 +10953,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
             try { DrawTrophies(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the trophy boards: " + e, 81223635); }
+            try { DrawLateLanterns(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the lit lanterns: " + e, 81223687); }
             try { DrawTankFish(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fish in the tanks: " + e, 81223510); }
             try { DrawShelves(); }
