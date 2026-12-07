@@ -6688,4 +6688,89 @@
       </li>
     </stages>
   </HediffDef>
+
+  <!-- MISO CROCK (MisoCrock.cs): a store for miso that ages ten tubs of it in ten days; and the aged miso. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_MisoCrock</defName>
+    <label>miso crock</label>
+    <description>A squat dark crock with a cedar lid, kept somewhere cool and left alone. Store tubs of miso in it: after ten days up to ten of them have become aged miso, set down beside it. Miso does not go off while it is in the crock. Taking all the miso out starts the count again.\n\nAged miso is worth more than twice the young, keeps twice as long, and at a sushi bar makes the soup course a star and a half.</description>
+    <thingClass>OpenSeas.Building_MisoCrock</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/MisoCrock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <costList>
+      <BlocksGranite>30</BlocksGranite>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>1000</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>OS_Miso</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>OS_Miso</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AgedMiso</defName>
+    <label>aged miso</label>
+    <description>Miso that has stood ten days in the crock and gone dark, deep and a little sweet. It is not made at a counter: only the crock makes it. Kept in a sushi bar's stock with fish stock, the soup course is a bowl of aged miso soup, a star and a half, taken before the young miso when both are there. It keeps a hundred and twenty days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/AgedMiso</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>120</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

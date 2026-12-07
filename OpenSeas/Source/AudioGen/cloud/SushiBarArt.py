@@ -1906,3 +1906,42 @@ def snack_bowl():
 
 
 snack_bowl()
+
+
+def miso_crock():
+    # MISO CROCK: from above and a little to the front, a squat near-black crock with a pale cedar lid and a rope round it
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([60, 340, 452, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([70, 200, 442, 450], radius=100, fill=(40, 32, 30, 255))
+    d.rounded_rectangle([86, 210, 426, 438], radius=90, fill=(62, 48, 42, 255))
+    d.line([(96, 300), (416, 300)], fill=(190, 160, 110, 255), width=12)            # the rope
+    d.line([(96, 314), (416, 314)], fill=(140, 112, 72, 255), width=5)
+    d.ellipse([66, 110, 446, 270], fill=(34, 26, 24, 255))                          # the rim
+    d.ellipse([88, 122, 424, 254], fill=(214, 178, 124, 255))                       # the cedar lid
+    for k in range(6):
+        x = 132 + k * 50
+        d.line([(x, 132), (x, 244)], fill=(184, 146, 96, 255), width=5)
+    d.rounded_rectangle([206, 172, 306, 204], radius=10, fill=(150, 108, 66, 255))  # the handle
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'MisoCrock.png')
+
+
+def aged_miso():
+    # AGED MISO: a small wooden tub of dark red-brown paste, a paper band round it
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([110, 350, 402, 450], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([120, 190, 392, 420], radius=40, fill=(150, 108, 66, 255))  # the tub
+    d.rectangle([120, 280, 392, 330], fill=(236, 226, 200, 255))                    # the paper band
+    d.line([(150, 305), (362, 305)], fill=(120, 40, 34, 255), width=8)
+    d.ellipse([112, 130, 400, 256], fill=(120, 82, 48, 255))                        # the rim
+    d.ellipse([130, 142, 382, 244], fill=(84, 40, 26, 255))                         # the paste, dark
+    d.ellipse([170, 160, 300, 212], fill=(110, 54, 32, 255))
+    d.arc([150, 150, 362, 236], 200, 260, fill=(150, 84, 50, 255), width=6)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'AgedMiso.png')
+
+
+miso_crock()
+aged_miso()
