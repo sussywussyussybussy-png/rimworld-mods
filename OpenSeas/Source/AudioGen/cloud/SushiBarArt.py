@@ -1945,3 +1945,27 @@ def aged_miso():
 
 miso_crock()
 aged_miso()
+
+
+def bar_clock():
+    # COURSE PACING: from above and a little to the front, a round clock face on a short dark post
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 400, 362, 470], fill=(0, 0, 0, 70))
+    d.rectangle([236, 300, 276, 440], fill=(70, 46, 30, 255))                       # the post
+    d.rectangle([196, 420, 316, 450], fill=(56, 36, 24, 255))                       # its foot
+    d.ellipse([110, 70, 402, 362], fill=(120, 80, 44, 255))                         # the wooden rim
+    d.ellipse([132, 92, 380, 340], fill=(240, 232, 210, 255))                       # the face
+    import math
+    for k in range(12):
+        a = k * math.pi / 6
+        r1, r2 = 104, (88 if k % 3 == 0 else 96)
+        d.line([(256 + r1 * math.sin(a), 216 - r1 * math.cos(a)), (256 + r2 * math.sin(a), 216 - r2 * math.cos(a))], fill=(40, 30, 24, 255), width=8 if k % 3 == 0 else 4)
+    d.line([(256, 216), (256, 140)], fill=(30, 24, 20, 255), width=10)               # the minute hand
+    d.line([(256, 216), (306, 246)], fill=(30, 24, 20, 255), width=12)               # the hour hand
+    d.ellipse([244, 204, 268, 228], fill=(180, 40, 34, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'BarClock.png')
+
+
+bar_clock()

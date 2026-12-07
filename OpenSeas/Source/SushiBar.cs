@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COURSE PACING (JobDriver_DineAtBar.courseAt; PaceTicks; pacedPlates, rushedPlates; in Finished; OS_BarClock,
+// BarProgress.BarClockNear). The diner's driver notes the tick of each course as it comes: the tasting plate,
+// the soup, a bar snack and the plate itself. A diner who has had three or more of these, any three of them
+// within PaceTicks (1500 ticks, a little over half an hour), was rushed: half a star off ("the courses rushed
+// one on another"). With a bar clock within six cells the host paces them instead: no diner is rushed, and
+// one who has had three or more courses thinks half a star the better of it ("the courses paced by the
+// clock"). Banquets are not counted. The inspect pane counts both.
+//
 // THE TASTING MENU (tastingMenu, menusSold, TastingMenuPrice, TakesMenu; JobDriver_DineAtBar.menu, menuAsked;
 // in BeginSoup and Finished). With "Offer the tasting menu" ticked, a wealthy diner, a magnate or the critic
 // who sits down while fish stock is in reach and the condiment set can make a tasting plate takes the tasting
@@ -2847,6 +2855,9 @@ namespace OpenSeas
             return true;
         }
 
+        // COURSE PACING
+        public const int PaceTicks = 1500;
+        public int pacedPlates, rushedPlates;
         // THE TASTING MENU
         public const int TastingMenuPrice = 60;
         public bool tastingMenu;
@@ -4391,6 +4402,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref readTold, "readTold");
             Scribe_Values.Look(ref tastingMenu, "tastingMenu");
             Scribe_Values.Look(ref menusSold, "menusSold");
+            Scribe_Values.Look(ref pacedPlates, "pacedPlates");
+            Scribe_Values.Look(ref rushedPlates, "rushedPlates");
             Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
@@ -9439,6 +9452,24 @@ namespace OpenSeas
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
+            try
+            {
+                // COURSE PACING
+                List<int> at = setDriver == null ? null : setDriver.courseAt;
+                if (!feast && at != null && at.Count >= 3)
+                {
+                    if (BarProgress.BarClockNear(this)) { stars += 0.5f; pacedPlates++; why += ", the courses paced by the clock"; }
+                    else
+                    {
+                        var c = new List<int>(at);
+                        c.Sort();
+                        bool rushed = false;
+                        for (int i = 0; i + 2 < c.Count; i++) if (c[i + 2] - c[i] < PaceTicks) rushed = true;
+                        if (rushed) { stars -= 0.5f; rushedPlates++; why += ", the courses rushed one on another"; }
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] course pacing: " + e, 81223737); }
             if (feast && chairSlight && !patronName.NullOrEmpty()) { stars -= 0.5f; why += ", the patron's seat having been taken away"; }       // EMPTY CHAIR
             if (feast && diner != null && diner == patronPawn) { stars += 1f; why += ", being " + patronName + ", the patron, served first and in their own seat"; }       // THE PATRON SITS
             else if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
@@ -10336,6 +10367,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
@@ -12785,6 +12817,7 @@ if (!DrawStars(bar, screen))
         public bool readScroll;             // READING THE SCROLL: they read it while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool menu;                   // THE TASTING MENU: they took it, and paid up front
+        public List<int> courseAt = new List<int>();     // COURSE PACING: the tick of each course
         bool menuAsked;
         public bool sawShow;                // THE COUNTER SHOW: they watched the host cook a rushed order
         public bool liveCut;                // their plate was cut from live fish
@@ -12845,6 +12878,8 @@ if (!DrawStars(bar, screen))
             Scribe_Values.Look(ref soupAsked, "soupAsked");
             Scribe_Values.Look(ref menu, "menu");
             Scribe_Values.Look(ref menuAsked, "menuAsked");
+            Scribe_Collections.Look(ref courseAt, "courseAt", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && courseAt == null) courseAt = new List<int>();
             Scribe_Values.Look(ref norenAsked, "norenAsked");
         }
 
@@ -12895,17 +12930,17 @@ if (!DrawStars(bar, screen))
                 if (!menuAsked)
                 {
                     menuAsked = true;               // THE TASTING MENU: asked once, as they sit
-                    try { menu = bar.TakesMenu(pawn); if (menu) tasted = true; }
+                    try { menu = bar.TakesMenu(pawn); if (menu) { tasted = true; courseAt.Add(Find.TickManager.TicksGame); } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting menu: " + e, 81223736); }
                 }
                 if (!snacked && waited % 60 == 30 && waited > bar.PatienceAt(pawn.Position) * 2 / 3)
                 {
-                    try { if (bar.BarSnack(pawn)) { snacked = true; waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    try { if (bar.BarSnack(pawn)) { snacked = true; courseAt.Add(Find.TickManager.TicksGame); waited -= bar.PatienceAt(pawn.Position) / 3; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] bar snacks: " + e, 81223545); }
                 }
                 if (!tasted && waited % 60 == 0 && waited > bar.PatienceAt(pawn.Position) / 2)
                 {
-                    try { if (bar.TastingPlate(pawn)) { tasted = true; bar.tastingSold++; waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    try { if (bar.TastingPlate(pawn)) { tasted = true; courseAt.Add(Find.TickManager.TicksGame); bar.tastingSold++; waited -= bar.PatienceAt(pawn.Position) / 3; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
                 if (!bar.HostAtPost) return;
@@ -12926,11 +12961,11 @@ if (!DrawStars(bar, screen))
                 if (!soupAsked)
                 {
                     soupAsked = true;
-                    try { soup = !ceremony && bar.BeginSoup(pawn, menu); if (soup) { waited = 0; miso = bar.lastSoupMiso; misoAged = bar.lastSoupAged; } }
+                    try { soup = !ceremony && bar.BeginSoup(pawn, menu); if (soup) { courseAt.Add(Find.TickManager.TicksGame); waited = 0; miso = bar.lastSoupMiso; misoAged = bar.lastSoupAged; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
