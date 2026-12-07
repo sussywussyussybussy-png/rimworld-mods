@@ -355,12 +355,11 @@ namespace OpenSeas
             {
                 Rect c = new Rect(cells.x + h * w + 0.5f, cells.y + 1f, w - 1f, cells.height - 2f);
                 bool open = h >= openHour && h < closeHour;
-                Color col = new Color(1f, 1f, 1f, 0.05f);
+                Color band = BarHours.Colours[BarHours.Band(h)];
+                Color col = new Color(band.r, band.g, band.b, 0.12f);      // shut: the trade it would have, faintly
                 if (open)
                 {
-                    col = Sea;
-                    if (h < Building_SushiBar.LunchUntil) col = new Color(0.62f, 0.90f, 0.78f);
-                    if (h >= Building_SushiBar.LateFrom) col = new Color(0.64f, 0.52f, 0.95f);
+                    col = BarHours.Colours[BarHours.Band(h)];       // THE HOURS AND WHO THEY BRING
                     if (bar != null && bar.happyLength > 0 && h >= bar.happyStart && h < bar.happyStart + bar.happyLength) col = Gold;
                 }
                 else if (bar != null && bar.lateShift && (h >= Mathf.Max(Building_SushiBar.LateFrom, closeHour) || h < Building_SushiBar.LateShiftEnd))
@@ -436,10 +435,11 @@ namespace OpenSeas
 
         protected override float Margin { get { return 0f; } }
 
-        public override Vector2 InitialSize { get { return new Vector2(560f, 372f); } }
+        public override Vector2 InitialSize { get { return new Vector2(600f, 560f); } }
 
         static readonly int[][] presets = { new[] { 6, 14 }, new[] { 10, 16 }, new[] { 10, 22 }, new[] { 16, 24 }, new[] { 6, 24 } };
         static readonly string[] presetNames = { "Breakfast and lunch", "Lunch", "All day", "Evenings", "Dawn to midnight" };
+        static readonly string[] bandKeys = { "dawn 75%", "lunch 85%", "afternoon", "evening 120%", "night 160%" };
 
         void Apply(int from, int to)
         {
@@ -465,10 +465,8 @@ namespace OpenSeas
             BarStyle.Hours(new Rect(c.x, y, c.width, 38f), bar, bar.openHour, bar.closeHour);
             y += 42f;
             float kx = c.x;
-            kx += BarStyle.Key(new Rect(kx, y, 200f, 20f), BarStyle.Sea, "open");
-            kx += BarStyle.Key(new Rect(kx, y, 200f, 20f), new Color(0.62f, 0.90f, 0.78f), "lunch: fuller, 85%");
-            kx += BarStyle.Key(new Rect(kx, y, 200f, 20f), new Color(0.64f, 0.52f, 0.95f), "late: quieter, 125%");
-            BarStyle.Key(new Rect(kx, y, 200f, 20f), BarStyle.Gold, "happy hour");
+            for (int b = 0; b < BarHours.Count; b++) kx += BarStyle.Key(new Rect(kx, y, 200f, 20f), BarHours.Colours[b], bandKeys[b]);
+            BarStyle.Key(new Rect(kx, y, 200f, 20f), BarStyle.Gold, "happy");
             y += 26f;
             IntRange range = new IntRange(bar.openHour, bar.closeHour);
             Widgets.IntRange(new Rect(c.x, y, c.width, 32f), 81223751, ref range, Building_SushiBar.EarliestOpen, 24, null, 4);
@@ -487,6 +485,18 @@ namespace OpenSeas
             Text.Font = GameFont.Tiny;
             GUI.color = BarStyle.Muted;
             Widgets.Label(new Rect(c.x, y, c.width, 40f), "At least four hours a day. Some evenings ask for the bar to be open late: bookings from " + Building_SushiBar.BookHour + "h, a banquet from " + Building_SushiBar.BanquetHour + "h. The day off, the rota and the late shift are on the menu.");
+            y += 40f;
+            // THE HOURS AND WHO THEY BRING: what each trade is like
+            int nowBand = BarHours.Now(bar);
+            for (int b = 0; b < BarHours.Count; b++)
+            {
+                float lh = Text.CalcHeight(BarHours.About[b], c.width - 16f);
+                Rect row = new Rect(c.x, y, c.width, lh + 4f);
+                BarStyle.Panel(row, BarHours.Colours[b]);
+                GUI.color = b == nowBand && bar.Hours ? BarStyle.Cream : BarStyle.Muted;
+                Widgets.Label(new Rect(c.x + 10f, y + 2f, c.width - 16f, lh), BarHours.About[b] + (b == nowBand && bar.Hours ? "  (now)" : ""));
+                y += lh + 7f;
+            }
             GUI.color = was;
             Text.Font = font;
         }

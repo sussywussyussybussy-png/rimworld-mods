@@ -4493,6 +4493,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE NIGHT TRADE (NightTrade.cs, After): the host, after serving a creep off the night road. -->
+  <ThoughtDef>
+    <defName>OS_CreepyDiner</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>served a creep</label>
+        <description>Somebody came in off the night road and watched me the whole time I worked, breathing like that. I can still feel it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- LINEAGE (SushiBar.cs, Finished): the teacher, when their pupil's bar earns five stars. -->
   <ThoughtDef>
     <defName>OS_PupilPraised</defName>

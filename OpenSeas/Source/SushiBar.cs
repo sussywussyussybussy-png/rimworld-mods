@@ -1730,7 +1730,7 @@
 // stay open from 22h (or from its closing hour, if that is later) until 2h. When the late shift begins, the
 // apprentice and the host change places if the apprentice is up and able, and change back when it is over and the
 // seats are empty; if the apprentice is asleep the day host carries on, so give the apprentice a night schedule.
-// The late crowd is thin (seats fill at half the pace, and most visitors are asleep), pays half as much again,
+// The late crowd is the night trade (NightTrade.cs): thin, harsh, paying 160%, with strangers off the night road,
 // and when it drinks sake it makes a scene one time in four instead of one in twelve.
 //
 // EXPORT ORDERS (exportDef, exportCount, exportPay, exportUntil, exportFaction, nextExport; Exports in BarTick, the
@@ -4921,6 +4921,7 @@ namespace OpenSeas
             int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
             if (MusicNow) p = p * (100 + MusicPct) / 100;
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
+            p = Mathf.RoundToInt(p * BarHours.Patience(BarHours.Now(this)));       // THE HOURS: the lunch rush has no time, the afternoon has plenty
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
             return p;
@@ -6577,6 +6578,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { NightTrade.Follow(); NightTrade.Tick(this); }       // THE HOURS AND WHO THEY BRING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] walk-ins and the night trade: " + e, 81223812); }
             try { NorenWatch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curtain: " + e, 81223574); }
             try { OutingBack(); }
@@ -7831,12 +7834,12 @@ namespace OpenSeas
         // ---- opening hours
         public float HourCrowd
         {
-            get { if (LateShiftNow) return 0.5f; int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 1.33f : h >= LateFrom ? 0.6f : 1f; }
+            get { return BarHours.Crowd(BarHours.Now(this)); }        // THE HOURS AND WHO THEY BRING (NightTrade.cs)
         }
 
         public float HourPrice
         {
-            get { if (LateShiftNow) return 1.5f; int h = GenLocalDate.HourOfDay(Map); return h < LunchUntil ? 0.85f : h >= LateFrom ? 1.25f : 1f; }
+            get { return BarHours.Price(BarHours.Now(this)); }
         }
 
         public bool BanquetHours { get { return openHour <= BanquetHour && closeHour >= BanquetHour + 2; } }
@@ -9049,7 +9052,7 @@ namespace OpenSeas
             if (pick == null && !BanquetOn)
             {
                 // REVIEWERS: the dish they wrote ahead for, the best plate of it
-                ThingDef asked = Reviewers.Wants(diner);
+                ThingDef asked = Reviewers.Wants(diner) ?? NightTrade.Wants(diner);       // and ON A WHIM (NightTrade.cs)
                 int bestQ = -1;
                 if (asked != null)
                     for (int i = 0; i < stock.Count; i++)
@@ -10036,9 +10039,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
+            try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hour, in a review: " + e, 81223814); }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
+            try { if (!rival) NightTrade.After(this, diner, stars, value); }       // THE NIGHT TRADE: tips, nerves, and what comes next
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] after a meal, the night trade: " + e, 81223813); }
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
             try
@@ -10743,6 +10750,8 @@ namespace OpenSeas
             return p.LabelShort + " has served " + n + (n == 1 ? " day" : " days") + " running" + (n == SmileDays ? ": one more and the smile wears thin." : ".");
         }
 
+        public void NightPay(int silver) { Pay(silver); }       // NightTrade.cs
+
         void Pay(int silver)
         {
             Sound("OS_Bar_Coins");
@@ -10880,7 +10889,8 @@ if (BarProgress.FishOfDay != null)
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
             if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");
-            if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: prices at 150%, a thin crowd");
+            if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: the night trade");
+            if (Spawned && open && Hours) sb.AppendLine("The trade now: " + BarHours.Names[BarHours.Now(this)] + " (prices " + Mathf.RoundToInt(HourPrice * 100f) + "%)" + (BarHours.Now(this) == BarHours.Night ? (NightTrade.Guarded(this) ? ", a guard at the door" : ", no guard at the door") : ""));
             if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + ExportWhat + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
             if (wantDef != null)
             {
@@ -14159,6 +14169,8 @@ if (!DrawStars(bar, screen))
         public static int Taste(Pawn p)
         {
             if (p == null) return Any;
+            int walkIn = NightTrade.TasteOf(p);       // WALK-INS (NightTrade.cs)
+            if (walkIn >= 0) return walkIn;
             int h = Hash(p, 1);
             return h < 250 ? Any : h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
         }
@@ -14169,6 +14181,8 @@ if (!DrawStars(bar, screen))
             if (p == null) return Ordinary;
             BarWorld goldWorld = BarWorld.Get;
             if (goldWorld != null && goldWorld.magnateIds != null && goldWorld.magnateIds.Contains(p.thingIDNumber)) return Magnate;
+            int walkIn = NightTrade.PurseOf(p);       // WALK-INS (NightTrade.cs)
+            if (walkIn >= 0) return walkIn;
             int h = Hash(p, 2);
             int purse = h < 220 ? Pauper : h < 780 ? Ordinary : h < 980 ? Wealthy : Magnate;
             if (purse < Wealthy && p.trader != null && p.trader.traderKind != null) purse = Wealthy;
