@@ -5974,4 +5974,21 @@
       <li>Sight</li>
     </requiredCapacities>
   </JoyGiverDef>
+
+  <!-- A PAINTED STAR (SushiBar.cs, StarCheck): a named bar has gained a star. -->
+  <SoundDef>
+    <defName>OS_Bar_StarChime</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/StarChime1</clipPath></li>
+        </grains>
+        <volumeRange><min>38</min><max>42</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

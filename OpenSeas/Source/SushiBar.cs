@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A PAINTED STAR (HalfStars, UnderWord, StarCheck in BarTick, starsShown; BarMap.DrawStars in MapComponentOnGUI;
+// StarGold.png, StarHalf.png; OS_Bar_StarChime). The stars under a named bar's name are small gold pictures now,
+// not asterisks, and they count in halves: a star for every twenty points of reputation, a half for every ten,
+// never fewer than one. A closed bar's stars are greyed. When a bar gains a whole star it has not held since
+// it was last counted, a chime sounds and a message says so; losing one is silent. If the pictures are missing
+// the old asterisks are drawn.
+//
 // A PAGE TORN OUT (GuestBook.cs: Scrawl, called from Walkout; TearOut costs this bar a point of reputation).
 //
 // THE COMPLAINT BOOK (complaints, complaintCauses, complaintDays; Complain, called in Finished for a review of
@@ -1337,6 +1344,33 @@ namespace OpenSeas
         public int talkUntil, talkDay = -1;     // when the talk dies down; the day of the year it last started
         public int illUntil;                    // bad word of mouth: until when seats fill slower
         public Faction illFaction;              // whose diner complained; one of theirs comped ends it
+        // A PAINTED STAR: the bar's stars counted in halves (2 to 10); tonight's word alone; and the chime.
+        public int HalfStars { get { return Mathf.Clamp(Mathf.RoundToInt(reputation / 10f), 2, 10); } }
+        int starsShown = -1;                    // whole stars at the last count (-1: not yet counted)
+
+        public string UnderWord()
+        {
+            try
+            {
+                BarWorld w = BarWorld.Get;
+                return BanquetOn ? "banquet" : WeddingNow ? "wedding" : FestivalNow ? "festival" : FansNight ? "followers' night" : AnniversaryOn ? "anniversary"
+                    : (w != null && w.birthday != null && open) ? "birthday" : HappyNow ? "happy hour" : null;
+            }
+            catch (Exception) { return null; }
+        }
+
+        void StarCheck()
+        {
+            int whole = HalfStars / 2;
+            if (starsShown < 0) { starsShown = whole; return; }
+            if (whole > starsShown && !barName.NullOrEmpty())
+            {
+                Sound("OS_Bar_StarChime");
+                Messages.Message(barName + " has a new star: " + whole + (whole == 1 ? " star" : " stars") + " under its name now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            starsShown = whole;
+        }
+
         // The small line under the bar's name: its stars, and tonight's occasion in a word.
         public string UnderName()
         {
@@ -2109,6 +2143,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rattledWhy, "rattledWhy");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
+            Scribe_Values.Look(ref starsShown, "starsShown", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_References.Look(ref apologyHost, "apologyHost");
@@ -3789,6 +3824,8 @@ namespace OpenSeas
                 JobDriver_DineAtBar d = p.Dead || !p.Spawned || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
                 if (d == null || d.Bar != this) seats[i] = null;
             }
+            try { StarCheck(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a new star: " + e, 81223644); }
             try { ApologyBack(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host back from the apology: " + e, 81223637); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
@@ -9187,6 +9224,37 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the signboards: " + e, 81223406); }
         }
 
+        // A PAINTED STAR: the stars as pictures under the name, the word of the evening under them. False if the
+        // pictures are not there, so the caller can fall back on the asterisks.
+        static Texture2D starTex, starHalfTex;
+        static bool starLooked;
+        bool DrawStars(Building_SushiBar bar, Vector2 screen)
+        {
+            if (!starLooked)
+            {
+                starLooked = true;
+                starTex = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StarGold", false);
+                starHalfTex = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StarHalf", false);
+            }
+            if (starTex == null || starHalfTex == null) return false;
+            int halves = bar.HalfStars;
+            int shown = (halves + 1) / 2;
+            const float size = 12f, gap = 1f;
+            float wide = shown * size + (shown - 1) * gap;
+            float x = screen.x - wide / 2f, y = screen.y + 9f;
+            Color was = GUI.color;
+            GUI.color = bar.open ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.9f);
+            for (int i = 0; i < shown; i++)
+            {
+                bool half = i == shown - 1 && halves % 2 == 1;
+                GUI.DrawTexture(new Rect(x + i * (size + gap), y, size, size), half ? starHalfTex : starTex);
+            }
+            GUI.color = was;
+            string word = bar.UnderWord();
+            if (word != null) GenMapUI.DrawThingLabel(screen + new Vector2(0f, 28f), word, bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
+            return true;
+        }
+
         // The name over the door of every named bar, when the camera is near enough to read it.
         public override void MapComponentOnGUI()
         {
@@ -9269,7 +9337,8 @@ if (BarProgress.FishOfDay != null)
                     Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
                     screen.y = UI.screenHeight - screen.y;
                     GenMapUI.DrawThingLabel(screen, bar.barName, bar.NameColour);
-                    GenMapUI.DrawThingLabel(screen + new Vector2(0f, 15f), bar.UnderName(), bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
+if (!DrawStars(bar, screen))
+                        GenMapUI.DrawThingLabel(screen + new Vector2(0f, 15f), bar.UnderName(), bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bars' names: " + e, 81223426); }

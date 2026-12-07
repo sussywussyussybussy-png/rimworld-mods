@@ -1628,3 +1628,32 @@ def trophy_board():
 
 
 trophy_board()
+
+
+def painted_star():
+    # A PAINTED STAR: a small gold star, whole and half (the right half left as a pale outline), for under a bar's name
+    import math
+    S = 256
+    def pts(cx, cy, r1, r2):
+        out = []
+        for i in range(10):
+            a = -math.pi / 2 + i * math.pi / 5
+            r = r1 if i % 2 == 0 else r2
+            out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        return out
+    for name, half in (('StarGold', False), ('StarHalf', True)):
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.polygon(pts(128, 134, 122, 52), fill=(60, 40, 8, 255))
+        d.polygon(pts(128, 134, 104, 42), fill=(250, 200, 70, 255))
+        d.polygon(pts(128, 128, 60, 24), fill=(255, 228, 130, 255))
+        if half:
+            px = im.load()
+            for y in range(S):
+                for x in range(128, S):
+                    r, g, b, a = px[x, y]
+                    if a > 0 and r > 200: px[x, y] = (96, 84, 60, 200)
+        im.resize((32, 32), Image.LANCZOS).save(OUT + name + '.png')
+
+
+painted_star()
