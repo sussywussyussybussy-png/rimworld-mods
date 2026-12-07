@@ -1392,3 +1392,25 @@ def followers_night():
 
 
 followers_night()
+
+
+def ambergris():
+    # a grey, waxy lump with a pale bloom and a few darker veins
+    S = 512
+    rnd = random.Random(140)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    pts = [(120, 300), (150, 200), (230, 140), (330, 150), (410, 220), (420, 320), (350, 390), (230, 400), (150, 370)]
+    d.polygon(pts, fill=(150, 148, 138, 255), outline=(70, 68, 62, 255))
+    d.line(pts + [pts[0]], fill=(70, 68, 62, 255), width=10)
+    d.polygon([(170, 250), (240, 180), (330, 190), (300, 250), (220, 280)], fill=(196, 194, 180, 255))
+    for i in range(7):
+        x, y = rnd.randint(170, 370), rnd.randint(200, 360)
+        d.line([(x, y), (x + rnd.randint(-50, 50), y + rnd.randint(-30, 30))], fill=(104, 100, 92, 255), width=6)
+    for i in range(12):
+        x, y = rnd.randint(170, 380), rnd.randint(190, 370)
+        d.ellipse([x, y, x + 10, y + 10], fill=(222, 216, 190, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Ambergris.png')
+
+
+ambergris()

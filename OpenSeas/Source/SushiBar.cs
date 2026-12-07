@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// AMBERGRIS AT THE BAR (OS_Ambergris in the stock ring; in Finished). Ambergris is left by the Devil Whale
+// (Leviathan.cs). With some in reach of the bar, the plate of a wealthy diner, a magnate or the critic is
+// finished with a shaving of it: one is used, and the review is a star better. Nobody else is given any.
+//
 // TANK FISH SWIM (BarMap.DrawTankFish). Every stack of fish kept in a fish tank or a show tank is drawn as one
 // small fish of that kind, in its own picture and its specimen's look, swimming a slow loop over the tank:
 // what is in a tank can be seen at a glance, and a legendary rainbow one can be seen from across the room.
@@ -3732,6 +3736,20 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fed tank in a review: " + e, 81223509); }
+            try
+            {
+                if (!feast && (purse >= Diners.Wealthy || Critic.Is(diner)))
+                {
+                    Thing amber = InReach("OS_Ambergris");
+                    if (amber != null)
+                    {
+                        Thing shaving = amber.stackCount > 1 ? amber.SplitOff(1) : amber;
+                        if (!shaving.Destroyed) shaving.Destroy(DestroyMode.Vanish);
+                        stars += 1f; why += ", finished with a shaving of ambergris";
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ambergris at the bar: " + e, 81223512); }
             int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
             if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary specimen"; }
             else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from a prize specimen"; }

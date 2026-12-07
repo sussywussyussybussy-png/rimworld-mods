@@ -4111,4 +4111,25 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- AMBERGRIS (Leviathan.cs: left floating by a Devil Whale that passed in peace; SushiBar.cs: a shaving on a fine guest's plate). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Ambergris</defName>
+    <label>ambergris</label>
+    <description>A grey, waxy lump from the gut of the Devil Whale, found floating where it has passed. It smells of the sea and of something sweeter, and is worth a great deal by the shaving. It does not go off. Kept within reach of a sushi bar, a shaving finishes the plate of a wealthy diner, a magnate or the critic, and is worth a star.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Ambergris</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

@@ -12,6 +12,11 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// AMBERGRIS (OS_Ambergris; LeaveAmbergris, from StartWake). A Devil Whale that passed without ever rising
+// leaves, one time in two, a lump of ambergris floating in the open sea where it went by: six to twelve
+// shavings, each worth a good deal, and wanted at a sushi bar (SushiBar.cs: AMBERGRIS AT THE BAR). A message
+// points at it. It has to be fetched from the water by a swimmer or a boat.
+//
 // THE RECORD (OceanWorld.whaleSeen, whaleRisen, whaleDriven, whalePilots; RecordLine, PilotLine). The world
 // keeps count of the Devil Whale: how often it has come, how often it rose to fight, how often it was driven
 // off wounded, and how many pilot fish were taken from its flank. The catch board shows the record, and,
@@ -432,8 +437,27 @@ namespace OpenSeas
             bool died = mode == Mode.Dying || (w != null && w.leviathanSlain);
             int days = died ? 3 : roseOnce ? 2 : 1;
             wakeUntil = Find.TickManager.TicksGame + days * 60000;
+            if (!died && !roseOnce)
+            {
+                try { LeaveAmbergris(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the Devil Whale's ambergris: " + e, 81223511); }
+            }
             Messages.Message((died ? "Where the Devil Whale died the sea is thick with shoals" : "Shoals have followed the Devil Whale in and stayed to feed on what it stirred up")
                 + ": for " + (days == 1 ? "a day" : days + " days") + ", fish caught in its wake are finer specimens.", MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void LeaveAmbergris()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            if (def == null || Under || !Rand.Chance(0.5f)) return;
+            IntVec3 cell;
+            if (!CellFinder.TryFindRandomCellNear(Bands.SeaCenterCell(map), map, 28, delegate(IntVec3 c) { return c.InBounds(map) && Bands.InSea(map, c) && Sea.IsSeaWater(c, map) && !c.Fogged(map); }, out cell)) return;
+            Thing lump = ThingMaker.MakeThing(def);
+            lump.stackCount = Rand.RangeInclusive(6, 12);
+            Thing placed;
+            if (!GenPlace.TryPlaceThing(lump, cell, map, ThingPlaceMode.Near, out placed)) return;
+            Messages.Message("The Devil Whale has gone by and left something floating where it passed: a grey, waxy lump of ambergris. It is worth a great deal, and a sushi bar's finest guests prize a shaving of it.",
+                new LookTargets(cell, map), MessageTypeDefOf.PositiveEvent, true);
         }
 
         void End()
