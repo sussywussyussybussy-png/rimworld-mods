@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CLOSED SIGN (BarMap.DrawClosed, closedMat; doorNotes, noteHour; in BarTick's day off and the inspect pane).
+// While a bar is shut (switched off, on its day off, or outside its hours) a small wooden "closed" board is
+// drawn on its counter. On the day off, each hour the bar would have been open somebody may find the door
+// shut and leave a note under it (the better the bar's name, the likelier; five at most). Each note is one
+// more diner seated at once the next day, on top of the three who always are. The inspect pane counts the
+// notes on the day, and they are cleared when the day after is over.
+//
 // THE APPRENTICE SWEEPS (in CloseUp, Scrubber and ClosedUp; sweeps). A bar with an apprentice leaves the
 // nightly closing up to them: the apprentice is asked first and the host goes to bed. Each night they do it
 // they learn a little Cooking and Social from the quiet of it, and the bar counts the nights (the inspect
@@ -1078,6 +1085,7 @@ namespace OpenSeas
         public const int BreakfastUntil = 9;
         public const int NorenGrace = 300;          // ticks of a diner's wait that a noren takes away
         public int restEvery;                       // a day off every so many days (0: never)
+        public int doorNotes, noteHour = -1;        // CLOSED SIGN: notes left on the day off, and the hour last looked at
         public int missDay = -1, missLeft;          // the day after one: the day, and how many are still to be seated at once
         public bool lockIn;                         // the door may be locked for a regular at closing
         public int lockDay = -1, lockIns;           // the last day it was, and how often in all
@@ -1656,6 +1664,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref breakfasts, "breakfasts");
             Scribe_Values.Look(ref missDay, "missDay", -1);
             Scribe_Values.Look(ref missLeft, "missLeft");
+            Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
             Scribe_Values.Look(ref sweeps, "sweeps");
             Scribe_Values.Look(ref shineDay, "shineDay", -1);
@@ -2914,7 +2923,22 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
-            if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
+            if (DayOffToday)
+            {
+                // CLOSED SIGN: notes under the door
+                int nh = GenLocalDate.HourOfDay(Map);
+                if (nh != noteHour)
+                {
+                    noteHour = nh;
+                    if (open && nh >= openHour && nh < closeHour && doorNotes < 5 && Rand.Chance(0.1f + reputation / 250f))
+                    {
+                        doorNotes++;
+                        MoteMaker.ThrowText(DrawPos, Map, "A note under the door", new Color(0.95f, 0.95f, 0.85f), 3.5f);
+                    }
+                }
+                missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3 + doorNotes;
+            }
+            else if (doorNotes > 0 && missDay != GenLocalDate.DayOfYear(Map)) doorNotes = 0;
             try { FeedTanks(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { WaterHerbs(); }
@@ -5698,7 +5722,7 @@ namespace OpenSeas
             if (host != null && Evenings(host) >= SmileDays - 1) sb.AppendLine(EveningsLine(host));
             if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
             if (CornerOn) sb.AppendLine("The first seat is the regulars' corner.");
-            if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first three diners will be seated at once.");
+            if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first " + (3 + doorNotes) + " diners will be seated at once" + (doorNotes > 0 ? " (" + doorNotes + (doorNotes == 1 ? " note" : " notes") + " left under the door)." : "."));
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
@@ -7080,6 +7104,30 @@ namespace OpenSeas
             }
         }
 
+        // CLOSED SIGN: a small board on the counter of a bar that is shut.
+        static Material closedMat;
+        static bool closedTried;
+        void DrawClosed()
+        {
+            if (!closedTried)
+            {
+                closedTried = true;
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/ClosedSign", false) != null) closedMat = MaterialPool.MatFrom("OpenSeas/Cooking/ClosedSign", ShaderDatabase.Transparent);
+            }
+            if (closedMat == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.011f;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map)) continue;
+                if (bar.open && bar.Hours) continue;
+                if (bar.AnySeated) continue;
+                Vector3 at = bar.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.05f), Quaternion.identity, new Vector3(0.6f, 1f, 0.6f)), closedMat, 0);
+            }
+        }
+
         void DrawDress()
         {
             if (dressMats == null)
@@ -7172,6 +7220,8 @@ namespace OpenSeas
             try { DrawCases(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the display cases: " + e, 81223560); }
             if (bars.Count == 0) return;
+            try { DrawClosed(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
             try { DrawDress(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bar's seasonal dress: " + e, 81223557); }
             try { DrawTickets(); }

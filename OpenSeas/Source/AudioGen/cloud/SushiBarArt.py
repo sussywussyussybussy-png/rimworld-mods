@@ -1228,3 +1228,23 @@ def shamisen():
 
 
 shamisen()
+
+
+def closed_sign():
+    # a small wooden board on a foot, with a dark brushed bar and two short strokes: "closed"
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(200, 430), (312, 430), (290, 380), (222, 380)], fill=(96, 62, 36, 255), outline=(44, 26, 14, 255))
+    d.rounded_rectangle([96, 130, 416, 390], radius=22, fill=(222, 190, 140, 255), outline=(70, 44, 24, 255), width=14)
+    for yy in (190, 250, 310):
+        d.line([(116, yy), (396, yy + 6)], fill=(204, 170, 120, 255), width=4)
+    d.line([(150, 210), (362, 210)], fill=(30, 22, 18, 255), width=26)
+    d.line([(256, 170), (256, 350)], fill=(30, 22, 18, 255), width=24)
+    d.line([(180, 280), (150, 340)], fill=(30, 22, 18, 255), width=20)
+    d.line([(332, 280), (362, 340)], fill=(30, 22, 18, 255), width=20)
+    d.ellipse([240, 96, 272, 128], fill=(150, 30, 30, 255), outline=(70, 10, 10, 255), width=4)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'ClosedSign.png')
+
+
+closed_sign()
