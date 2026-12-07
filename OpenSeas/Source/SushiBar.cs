@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MASTER'S VISIT (nextMaster; MasterVisit in BarTick). Once a season (every fifteen days or so) the teacher of
+// a graduate's bar comes by while it is open and its host is there, if the teacher is a colonist, awake and
+// on the map, and is given the best plate in stock. Nobody walks: the plate is used, a word floats over the
+// teacher, and a letter gives their honest verdict by the dish's quality (normal three stars, good three and
+// a half, excellent four, masterwork four and a half, legendary five). Four stars or more lifts the pupil's
+// reputation by three and the teacher's own bar's by two; less costs the pupil one, and the teacher says
+// what was wrong. With nothing in stock the visit waits a day.
+//
 // LINEAGE (BarWorld.graduateTeacher, graduateHouse; teacher, teacherHouse, lineageLeft; in OpenForGraduate,
 // Finished, the inspect pane and the ledger). When an apprentice is offered a bar of their own, the world
 // remembers who taught them and at which bar. The graduate's bar keeps both: its inspect pane and ledger say
@@ -1035,6 +1043,45 @@ namespace OpenSeas
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
         public bool twoHosts;               // TWO HOSTS: the apprentice serves beside the host at a long bar
+        public int nextMaster = -1;         // MASTER'S VISIT: when the teacher next comes by
+
+        void MasterVisit(int now)
+        {
+            if (teacher == null || teacher == host) return;
+            if (nextMaster < 0) { nextMaster = now + Rand.Range(10 * Day, 15 * Day); return; }
+            if (now < nextMaster || !open || !Hours || !HostAtPost || BanquetOn) return;
+            if (teacher.Dead || teacher.Faction != Faction.OfPlayer) return;
+            if (!teacher.Spawned || teacher.Map != Map || teacher.Downed || teacher.InMentalState || !teacher.Awake()) { nextMaster = now + Day / 4; return; }
+            List<Thing> stock = Stock();
+            Thing best = null; int bestQ = -1;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                CompDish cd = stock[i].TryGetComp<CompDish>();
+                int q = cd == null ? 2 : (int)cd.Quality;
+                if (q > bestQ) { bestQ = q; best = stock[i]; }
+            }
+            if (best == null) { nextMaster = now + Day; return; }
+            nextMaster = now + Rand.Range(14 * Day, 17 * Day);
+            string dish = best.LabelNoCount;
+            Thing plate = best.stackCount > 1 ? best.SplitOff(1) : best;
+            if (!plate.Destroyed) plate.Destroy(DestroyMode.Vanish);
+            float stars = Mathf.Clamp(3f + 0.5f * (bestQ - 2), 1f, 5f);
+            MoteMaker.ThrowText(teacher.DrawPos, Map, stars >= 4f ? "The master nods" : "The master says nothing", new Color(1f, 0.93f, 0.7f), 5f);
+            string name = host == null ? "the host" : host.LabelShort;
+            if (stars >= 4f)
+            {
+                reputation = Mathf.Min(100f, reputation + 3f);
+                foreach (Building_SushiBar other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (other != null && other != this && (other.host == teacher || (!teacherHouse.NullOrEmpty() && other.barName == teacherHouse))) other.reputation = Mathf.Min(100f, other.reputation + 2f);
+                Find.LetterStack.ReceiveLetter("The master's visit", teacher.LabelShort + " sat down at " + Label + " without a word, was given the " + dish + ", ate all of it, and gave it " + stars.ToString("0.#") + " stars.\n\n\"" + name + " no longer needs me,\" they said, loud enough for the room. Both houses are thought the better of for it.", LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            else
+            {
+                reputation = Mathf.Max(0f, reputation - 1f);
+                Find.LetterStack.ReceiveLetter("The master's visit", teacher.LabelShort + " sat down at " + Label + " without a word, was given the " + dish + ", and gave it " + stars.ToString("0.#") + " stars.\n\n\"" + (bestQ <= 1 ? "The knife was dull and so was the cook." : "The rice was right. The fish deserved better hands.") + "\" The room heard it. They will be back in a season; have a finer plate ready (excellent or better earns four stars).", LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+        }
+
         public Pawn teacher;                // LINEAGE: who taught this bar's first host
         public string teacherHouse;         // and at which bar, if it had a name
         public int lineageLeft;             // plates still served on the teacher's name
@@ -1118,6 +1165,7 @@ namespace OpenSeas
             Scribe_References.Look(ref teacher, "teacher");
             Scribe_Values.Look(ref teacherHouse, "teacherHouse");
             Scribe_Values.Look(ref lineageLeft, "lineageLeft");
+            Scribe_Values.Look(ref nextMaster, "nextMaster", -1);
             Scribe_Values.Look(ref rushedAt, "rushedAt", -99999);
             Scribe_Values.Look(ref lateShift, "lateShift");
             Scribe_Values.Look(ref lateOn, "lateOn");
@@ -2301,6 +2349,8 @@ namespace OpenSeas
             LastOrders();
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { MasterVisit(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the master's visit: " + e, 81223532); }
             try { Exports(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's export orders: " + e, 81223435); }
             try { StandingOrders(); }
@@ -4647,7 +4697,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
-            if (LineageLine() != null) sb.AppendLine(LineageLine());
+            if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
