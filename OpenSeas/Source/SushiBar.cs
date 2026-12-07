@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COURIER'S WORD (lastCourier, courierWord; set in CourierCheck and Finished; used where Exports makes an
+// order). The courier goes home and says how they were treated. One who collected the order at 20h or later,
+// or before 5h, was kept waiting past dark: the next order from their faction is a fifth smaller. One who then
+// sat down at the bar and gave four stars or more was fed well, which is what they remember instead: the next
+// order from their faction is a fifth bigger. The word is used once, on that faction's next order, and the
+// order's letter says which it was. A courier who neither waited past dark nor ate carries no word.
+//
 // THE CRATE (OS_ExportCrate; cratePacked, exportCrate; PackCrate, CrateOk, CrateLost, CrateBack; in ShipExport,
 // ShipExportNow, CourierCheck and Exports). "Send the order" now packs the order first. With the host at
 // their post, the goods are taken from the ring and a crate is set down at the host's cell; only then is the
@@ -2158,6 +2165,15 @@ namespace OpenSeas
         public Pawn courier;                        // COURIER: who is on the way to collect the export order
         public int courierUntil;                    // and when the bar stops waiting for them
         public bool cratePacked;                    // THE CRATE: the order that stands has been packed
+        public Pawn lastCourier;                    // COURIER'S WORD: the one who last collected an order here
+        public Dictionary<string, int> courierWord = new Dictionary<string, int>();     // by faction load id: 1 fed well, -1 kept past dark
+        List<string> courierWordKeys; List<int> courierWordVals;
+        void CourierSays(Pawn who, int word)
+        {
+            if (who == null || who.Faction == null) return;
+            if (courierWord == null) courierWord = new Dictionary<string, int>();
+            courierWord[who.Faction.GetUniqueLoadID()] = word;
+        }
         public Thing exportCrate;
         public const string CrateName = "OS_ExportCrate";
         bool CrateOk { get { return exportCrate != null && !exportCrate.Destroyed && exportCrate.MapHeld == Map; } }
@@ -3106,6 +3122,9 @@ namespace OpenSeas
             Scribe_References.Look(ref courier, "courier");
             Scribe_Values.Look(ref courierUntil, "courierUntil");
             Scribe_Values.Look(ref cratePacked, "cratePacked");
+            Scribe_References.Look(ref lastCourier, "lastCourier");
+            Scribe_Collections.Look(ref courierWord, "courierWord", LookMode.Value, LookMode.Value, ref courierWordKeys, ref courierWordVals);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && courierWord == null) courierWord = new Dictionary<string, int>();
             Scribe_References.Look(ref exportCrate, "exportCrate");
             Scribe_References.Look(ref exportFaction, "exportFaction");
             Scribe_Values.Look(ref exportCount, "exportCount");
@@ -7064,10 +7083,18 @@ namespace OpenSeas
             exportDef = goods.RandomElement();
             exportFaction = buyers.RandomElement();
             exportCount = Mathf.Min(exportDef.stackLimit, Rand.RangeInclusive(2, 6) * 5);
+            // COURIER'S WORD: what the last courier said at home
+            int word = 0;
+            string wordId = exportFaction.GetUniqueLoadID();
+            if (courierWord != null && courierWord.TryGetValue(wordId, out word))
+            {
+                courierWord.Remove(wordId);
+                exportCount = Mathf.Clamp(Mathf.RoundToInt(exportCount * (word > 0 ? 1.2f : 0.8f)), 5, exportDef.stackLimit);
+            }
             exportPay = Mathf.Max(20, Mathf.RoundToInt(exportCount * exportDef.BaseMarketValue * 1.6f / 5f) * 5);
             exportUntil = now + 8 * Day;
             Find.LetterStack.ReceiveLetter("An export order",
-                exportFaction.Name + " has had something from " + Label + "'s kitchen and wants more of it: " + exportCount + " " + exportDef.label + ", for " + exportPay + " silver, which is well over what a trader gives.\n\nPut that many within the bar's stock ring in the next eight days and use the bar's Send the order button. Their people will come to eat more often for it, and think better of the colony. An order not sent costs nothing.",
+                exportFaction.Name + " has had something from " + Label + "'s kitchen and wants more of it: " + exportCount + " " + exportDef.label + ", for " + exportPay + " silver, which is well over what a trader gives." + (word > 0 ? " Their last courier was fed well here and said so: the order is a fifth bigger for it." : word < 0 ? " Their last courier was kept waiting past dark and said so: the order is a fifth smaller for it." : "") + "\n\nPut that many within the bar's stock ring in the next eight days and use the bar's Send the order button. Their people will come to eat more often for it, and think better of the colony. An order not sent costs nothing.",
                 LetterDefOf.PositiveEvent, new LookTargets(this));
         }
 
@@ -7122,6 +7149,14 @@ namespace OpenSeas
                 return;
             }
             MoteMaker.ThrowText(who.DrawPos, Map, "Order collected", new Color(1f, 0.93f, 0.7f), 4f);
+            // COURIER'S WORD
+            lastCourier = who;
+            int courierHour = GenLocalDate.HourOfDay(Map);
+            if (courierHour >= 20 || courierHour < 5)
+            {
+                CourierSays(who, -1);
+                Messages.Message(who.LabelShort + " was kept waiting past dark for the order at " + Label + ", and will say so at home, unless a good plate changes their mind.", new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
+            }
             ShipExportNow(true);
         }
 
@@ -8109,6 +8144,12 @@ namespace OpenSeas
             if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
             if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";
             if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
+            if (diner != null && diner == lastCourier)
+            {
+                // COURIER'S WORD
+                lastCourier = null;
+                if (stars >= 4f) { CourierSays(diner, 1); why += ", and will tell the buyer how the courier was fed"; }
+            }
             try { SoldFish(fish); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's sales: " + e, 81223663); }
             if (diner != null && boatFor.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", the fish straight off the boat"; }
