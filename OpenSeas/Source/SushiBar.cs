@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOUSE BOTTLE (houseCups; SetHouseBottle, a gizmo; in Finished). A bar with a bottle shelf within six cells
+// can set one bottle of sake from its stock aside as the house's own: ten cups. A diner who gives five
+// stars is poured a cup from it, with the host's compliments, and tips a fifth more. When the ten cups are
+// gone the order comes back and another bottle can be set aside. The inspect pane counts the cups left.
+//
 // TEN THOUSAND PLATES (milestoneTold, MilestoneAt, Milestone in Finished; StatPart_FameScroll; Regulars.MostNow).
 // A bar keeps count of the plates it has served, and four numbers matter: 100, 500, 1000 and 5000. Passing
 // each brings a letter, five points of beauty on the bar itself for good, and room for one regular more in
@@ -1845,6 +1850,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ironDay, "ironDay", -1);
             Scribe_Values.Look(ref candleDay, "candleDay", -1);
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
+            Scribe_Values.Look(ref houseCups, "houseCups");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
@@ -4005,6 +4011,21 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- the house bottle
+        public int houseCups;                       // THE HOUSE BOTTLE: cups left in the bottle set aside (0: none)
+        public const int HouseCupsFull = 10;
+
+        void SetHouseBottle()
+        {
+            if (houseCups > 0) return;
+            Thing sake = InReach("OS_Sake");
+            if (sake == null) { Messages.Message("There is no sake in " + Label + "'s stock to set aside.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            Thing one = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            houseCups = HouseCupsFull;
+            Messages.Message("A bottle of sake has been set aside at " + Label + " as the house's own: " + HouseCupsFull + " cups, for those who give five stars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // ---- ten thousand plates
         public int milestoneTold;                   // TEN THOUSAND PLATES: how many of the four milestones have been marked
         public static readonly int[] MilestoneAt = { 100, 500, 1000, 5000 };
@@ -6014,6 +6035,15 @@ namespace OpenSeas
                 if (!drank && !tea) banquetDry++;
             }
             if (drank) tip *= 1.33f;
+            if (houseCups > 0 && stars >= 5f && !feast)
+            {
+                // THE HOUSE BOTTLE
+                houseCups--;
+                tip *= 1.2f;
+                why += houseCups == 0 ? ", and was poured the last cup of the house's own bottle" : ", and was poured a cup from the house's own bottle";
+                try { Sound("OS_Bar_Pour"); } catch (Exception) { }
+                if (houseCups == 0) Messages.Message("The house's own bottle at " + Label + " is finished. Another can be set aside.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
             {
                 // COURSES ON THE TICKET
                 int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
@@ -6434,6 +6464,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
+            if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
@@ -6529,6 +6560,16 @@ namespace OpenSeas
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (houseCups <= 0 && BarProgress.ShelfNear(this))
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "Set aside a house bottle",
+                    defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle.",
+                    icon = familyIcon,
+                    action = delegate { SetHouseBottle(); }
+                };
+            }
             if (CardReady)
             {
                 BarWorld cardWorld = BarWorld.Get;

@@ -843,6 +843,7 @@ namespace OpenSeas
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
+        public static bool ShelfNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName); }
         public static int ShelfBottlesNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName) ? Building_BottleShelf.Shown() : 0; }
         // READING THE SCROLL: a scroll with anything written on it, by this bar.
         public static bool ScrollToRead(Building_SushiBar bar)

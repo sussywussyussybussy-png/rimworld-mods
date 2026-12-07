@@ -54,6 +54,14 @@ namespace OpenSeas
                 sb.AppendLine(n >= Following ? "A bar within " + BarProgress.DecorRadius.ToString("0") + " cells fills its seats a tenth faster." : "With " + Following + " bottles, a bar within " + BarProgress.DecorRadius.ToString("0") + " cells fills its seats a tenth faster.");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the bottle shelf: " + e, 81223473); }
+            try
+            {
+                // THE HOUSE BOTTLE (SushiBar.cs): the bars in reach that keep one
+                foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (bar != null && bar.Spawned && bar.houseCups > 0 && bar.Position.InHorDistOf(Position, BarProgress.DecorRadius))
+                        sb.AppendLine("The house's own bottle of " + bar.Label + ": " + bar.houseCups + (bar.houseCups == 1 ? " cup" : " cups") + " left.");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the house bottle on the shelf: " + e, 81223597); }
             return sb.ToString().TrimEndNewlines();
         }
     }
