@@ -26,6 +26,10 @@
 // (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
 // good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
+// MISO-GLAZED FISH (OS_Dish_Make_GrilledFishMiso; CompDish.glazed; in Judge). At the sushi counter a fish can
+// be grilled brushed with a tub of miso, young or aged. It is grilled fish still, labelled "miso-glazed", and
+// one quality step finer than the same fish grilled plain, as stock makes a stew a step finer (the two do not
+// add: one step for whichever is in it). Glazed and plain do not stack together.
 // C# 5.
 //
 // RESERVED FOR THE BAR (CompDish.released; Cooking.WillEat_Post on FoodUtility.WillEat; a toggle on the dish). A
@@ -238,6 +242,7 @@ namespace OpenSeas
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
         public bool boat;               // CATCH OF THE HOUR (SushiBar.cs): its fish was landed within the hour of cooking, and was not from a tank
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
+        public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -252,11 +257,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref age, "osAge", -1f);
             Scribe_Values.Look(ref boat, "osBoat");
+            Scribe_Values.Look(ref glazed, "osGlazed");
         }
 
         // A named dish says so wherever it is labelled.
         public override string TransformLabel(string label)
         {
+            if (glazed) label = "miso-glazed " + label;       // MISO-GLAZED FISH
             return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
@@ -264,14 +271,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -693,7 +700,13 @@ namespace OpenSeas
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             // made with stock: one step finer than this fish could otherwise be
             for (int i = 0; i < ingredients.Count; i++)
-                if (ingredients[i] != null && ingredients[i].def.defName == Cooking.StockName) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
+            {
+                if (ingredients[i] == null) continue;
+                string dn = ingredients[i].def.defName;
+                bool miso = dn == Building_SushiBar.MisoName || dn == Building_SushiBar.AgedMisoName;      // MISO-GLAZED FISH
+                if (miso && dishComp != null) dishComp.glazed = true;
+                if (dn == Cooking.StockName || miso) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
+            }
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);
             if (dishComp != null && q >= (int)QualityCategory.Masterwork && dishComp.name.NullOrEmpty()) dishComp.name = Name();
         }

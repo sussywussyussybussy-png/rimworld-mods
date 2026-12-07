@@ -6787,4 +6787,61 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- MISO-GLAZED FISH (Cooking.cs): grilled fish brushed with miso at the counter, a step finer. -->
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_GrilledFishMiso</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
+    <label>grill fish with a miso glaze</label>
+    <description>Score a fish, brush it with miso and grill it until the glaze catches. The miso-glazed fish comes out a step finer than the same fish grilled plain. Young or aged miso will do.</description>
+    <jobString>Grilling miso-glazed fish.</jobString>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Miso</li>
+            <li>OS_AgedMiso</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+        <li>OS_Miso</li>
+        <li>OS_AgedMiso</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_GrilledFish>1</OS_Dish_GrilledFish>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
