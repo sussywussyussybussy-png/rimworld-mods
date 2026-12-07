@@ -5818,4 +5818,75 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- SHAVED ICE (Building_SushiBar.IceName; in Finished): a summer sweet for diners of plain tastes. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ShavedIce</defName>
+    <label>shaved ice</label>
+    <description>A cup of ice shaved fine, with citron squeezed over it. It melts away in a day in the warm and keeps in an ice box or the cold. In summer, kept within reach of a sushi bar, a cup is sold after the plate to diners of plain tastes, cheaply, and it cools a temper raised by a long wait.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ShavedIce</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>30</stackLimit>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>1</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_ShaveIce</defName>
+    <label>shave ice</label>
+    <description>Shave a block of ice fine and squeeze citron over it. One block and one citron make six cups.</description>
+    <jobString>Shaving ice.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_IceBlock</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_CitronFruit</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_IceBlock</li>
+        <li>OS_CitronFruit</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_ShavedIce>6</OS_ShavedIce>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

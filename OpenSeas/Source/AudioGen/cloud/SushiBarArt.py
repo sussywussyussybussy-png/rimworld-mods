@@ -1549,3 +1549,27 @@ def shell_horn():
 
 
 shell_horn()
+
+
+def shaved_ice():
+    # SHAVED ICE: a small blue-rimmed cup heaped with white ice, a yellow wash of citron over the top
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([130, 400, 382, 460], fill=(0, 0, 0, 50))
+    d.polygon([(140, 250), (372, 250), (330, 440), (182, 440)], fill=(226, 236, 244, 255), outline=(60, 90, 130, 255))
+    d.line([(140, 250), (372, 250), (330, 440), (182, 440), (140, 250)], fill=(60, 90, 130, 255), width=12)
+    d.line([(150, 290), (362, 290)], fill=(70, 120, 190, 255), width=14)
+    d.pieslice([120, 70, 392, 400], 180, 360, fill=(246, 250, 255, 255), outline=(150, 176, 204, 255), width=10)
+    d.ellipse([124, 218, 388, 282], fill=(246, 250, 255, 255), outline=(150, 176, 204, 255), width=8)
+    d.pieslice([170, 76, 342, 250], 190, 350, fill=(250, 226, 110, 255))
+    d.polygon([(190, 150), (210, 230), (236, 160)], fill=(250, 226, 110, 255))
+    d.polygon([(270, 150), (296, 240), (322, 156)], fill=(250, 226, 110, 255))
+    random.seed(272)
+    for _ in range(40):
+        x = random.randint(150, 362); y = random.randint(120, 250)
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 255, 255, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'ShavedIce.png')
+
+
+shaved_ice()

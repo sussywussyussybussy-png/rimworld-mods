@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SHAVED ICE (OS_ShavedIce, OS_ShaveIce; IceName; in Finished before the tip). A summer sweet: a block of ice
+// shaved fine at the counter with citron squeezed over it, six cups to a block. It melts in a day in the open
+// and keeps in an ice box. In summer, with a cup in the bar's reach, one is sold after the plate to a diner of
+// plain tastes (a pauper or an ordinary purse): cheap, at the bar's price for a thing of its worth. It cools a
+// temper too: a star lost to a long wait comes back, or the half lost to a wait. The review says so. Not at a
+// feast, and never for the rival's diner.
+//
 // HOT SAKE (HotSake; in Finished at the wait and at the pour). In winter, a bar with a lit campfire or a stove
 // that is burning or powered within its stock ring warms its sake. While it pours sake and has a bottle in
 // reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
@@ -4742,6 +4749,7 @@ namespace OpenSeas
         public const string TeaSetName = "OS_TeaSet";
         public const string MatchaName = "OS_Matcha";
         public const string SweetName = "OS_MatchaSweet";
+        public const string IceName = "OS_ShavedIce";
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
@@ -6571,6 +6579,21 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
+            try
+            {
+                // SHAVED ICE
+                Thing ice = !feast && !rival && purse <= Diners.Ordinary && BarProgress.SeasonIndex(Map) == 1 ? InReach(IceName) : null;
+                if (ice != null)
+                {
+                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f);
+                    Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+                    if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
+                    float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
+                    if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and a cup of shaved ice after, which cooled their temper over the wait"; }
+                    else why += ", and a cup of shaved ice after";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             try
             {
