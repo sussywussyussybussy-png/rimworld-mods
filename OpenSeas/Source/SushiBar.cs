@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PAR LEVELS BY DISH (parDefs, parN, ParOf; lastCounts; on the menu). The standing orders slider is still
+// the switch and the number for every dish, but each dish on the menu now has its own number beside it,
+// with a minus and a plus: "auto" follows the slider, 0 means never order this dish, anything else is how
+// many of it to keep. The bar also counts how many of each dish it sold on the last day it sold anything
+// (lastCounts, beside lastDefs), and the menu's "Match yesterday" button sets each dish's number to that.
+// StandingOrders and ShoppingLine both ask ParOf.
+//
 // SHOPPING LIST (ShoppingLine; shown by the catch board). With standing orders on, the bar works out what
 // tomorrow's order will ask the kitchen for (the dishes that sold, less what is in stock, as StandingOrders
 // does) and what fish those recipes take: a named fish where the recipe wants one kind, "any fish" where it
@@ -648,6 +655,34 @@ namespace OpenSeas
         public int standing;                            // standing orders: keep this many of each dish that sold (0: off)
         public int standingDay = -1, lastDay = -1;      // the day they were last placed; the day lastDefs is the list of
         public List<ThingDef> lastDefs = new List<ThingDef>();
+        public List<int> lastCounts = new List<int>();          // PAR LEVELS: how many of each of lastDefs sold that day
+        public List<ThingDef> parDefs = new List<ThingDef>();   // dishes with a number of their own to keep
+        public List<int> parN = new List<int>();                // and the number
+
+        // How many of this dish the standing orders keep: its own number, or the slider's.
+        public int ParOf(ThingDef dish)
+        {
+            int at = dish == null || parDefs == null ? -1 : parDefs.IndexOf(dish);
+            return at >= 0 && at < parN.Count ? parN[at] : standing;
+        }
+
+        // n < 0: back to following the slider.
+        public void SetPar(ThingDef dish, int n)
+        {
+            if (dish == null) return;
+            int at = parDefs.IndexOf(dish);
+            if (n < 0) { if (at >= 0) { parDefs.RemoveAt(at); if (at < parN.Count) parN.RemoveAt(at); } return; }
+            if (at >= 0 && at < parN.Count) parN[at] = n; else { parDefs.Add(dish); parN.Add(n); }
+        }
+
+        public bool HasPar(ThingDef dish) { return dish != null && parDefs != null && parDefs.Contains(dish); }
+
+        public void MatchYesterday()
+        {
+            if (lastDefs == null) return;
+            for (int i = 0; i < lastDefs.Count; i++)
+                if (lastDefs[i] != null) SetPar(lastDefs[i], Mathf.Clamp(i < lastCounts.Count ? lastCounts[i] : 1, 1, 12));
+        }
         public const int CeremonySocial = 10, CeremonyArt = 6;
         public int festivalDay = -1, festivalPlates, festivalStage, fireworks, nextFestivalCall;   // stage 0 none, 1 told, 2 on
         public float festivalStars;
@@ -1092,10 +1127,23 @@ namespace OpenSeas
             Scribe_Values.Look(ref standingDay, "standingDay", -1);
             Scribe_Values.Look(ref lastDay, "lastDay", -1);
             Scribe_Collections.Look(ref lastDefs, "lastDefs", LookMode.Def);
+            Scribe_Collections.Look(ref lastCounts, "lastCounts", LookMode.Value);
+            Scribe_Collections.Look(ref parDefs, "parDefs", LookMode.Def);
+            Scribe_Collections.Look(ref parN, "parN", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (lastDefs == null) lastDefs = new List<ThingDef>();
+                if (lastCounts == null) lastCounts = new List<int>();
+                if (parDefs == null) parDefs = new List<ThingDef>();
+                if (parN == null) parN = new List<int>();
+                // a dish whose def is gone takes its number with it, so the lists stay in step
+                for (int z = lastDefs.Count - 1; z >= 0; z--) if (lastDefs[z] == null && z < lastCounts.Count) lastCounts.RemoveAt(z);
+                for (int z = parDefs.Count - 1; z >= 0; z--) if (parDefs[z] == null) { parDefs.RemoveAt(z); if (z < parN.Count) parN.RemoveAt(z); }
+                while (parN.Count > parDefs.Count) parN.RemoveAt(parN.Count - 1);
+                while (parN.Count < parDefs.Count) parN.Add(1);
                 lastDefs.RemoveAll(delegate(ThingDef x) { return x == null; });
+                while (lastCounts.Count > lastDefs.Count) lastCounts.RemoveAt(lastCounts.Count - 1);
+                while (lastCounts.Count < lastDefs.Count) lastCounts.Add(1);
             }
             Scribe_Values.Look(ref festivalDay, "festivalDay", -1);
             Scribe_Values.Look(ref festivalPlates, "festivalPlates");
@@ -4103,8 +4151,14 @@ namespace OpenSeas
         {
             int soldOn = GenLocalDate.DayOfYear(Map);
             if (lastDefs == null) lastDefs = new List<ThingDef>();
-            if (soldOn != lastDay) { lastDay = soldOn; lastDefs.Clear(); }
-            if (def != null && !lastDefs.Contains(def)) lastDefs.Add(def);
+            if (lastCounts == null) lastCounts = new List<int>();
+            if (soldOn != lastDay) { lastDay = soldOn; lastDefs.Clear(); lastCounts.Clear(); }
+            if (def != null)
+            {
+                int sold = lastDefs.IndexOf(def);
+                if (sold < 0) { lastDefs.Add(def); lastCounts.Add(1); }
+                else if (sold < lastCounts.Count) lastCounts[sold]++;
+            }
             int at = soldDefs.IndexOf(def);
             while (soldCounts.Count < soldDefs.Count) soldCounts.Add(0);
             if (at < 0) { soldDefs.Add(def); soldCounts.Add(1); } else soldCounts[at]++;
@@ -4586,7 +4640,7 @@ namespace OpenSeas
                 if (dish == null || offMenu.Contains(dish)) continue;
                 int have = 0;
                 for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
-                int shortBy = standing - have;
+                int shortBy = ParOf(dish) - have;
                 if (shortBy <= 0) continue;
                 Building_WorkTable table;
                 RecipeDef recipe = RecipeMaking(dish, out table);
@@ -4641,7 +4695,7 @@ namespace OpenSeas
                 if (dish == null || offMenu.Contains(dish)) continue;
                 int have = 0;
                 for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
-                int shortBy = standing - have;
+                int shortBy = ParOf(dish) - have;
                 if (shortBy <= 0) continue;
                 Building_WorkTable table;
                 RecipeDef recipe = RecipeMaking(dish, out table);
@@ -4935,7 +4989,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1290f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1350f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -5043,13 +5097,28 @@ namespace OpenSeas
             if (seasonLine != null) l.Label(seasonLine + ".");
             l.Label("Each plate of the house dish served lifts its price by 2%, up to 50%. Opening without one halves the streak; naming another starts again.");
             l.Gap(8f);
-            l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach):");
+            l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach; on the right, how many the standing orders keep):");
+            if (l.ButtonText("Match yesterday: keep of each dish what it sold on the last day (" + (bar.lastDefs == null ? 0 : bar.lastDefs.Count) + " dishes sold)")) bar.MatchYesterday();
             for (int i = 0; i < dishes.Count; i++)
             {
                 ThingDef d = dishes[i];
                 bool was = !bar.offMenu.Contains(d), on = was;
                 int n; count.TryGetValue(d, out n);
-                l.CheckboxLabeled(d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n, ref on, d.description);
+                Rect row = l.GetRect(24f);
+                Rect tick = new Rect(row.x, row.y, row.width - 132f, 24f);
+                Widgets.CheckboxLabeled(tick, d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n, ref on);
+                TooltipHandler.TipRegion(tick, d.description);
+                // PAR LEVELS: this dish's own number for the standing orders
+                bool own = bar.HasPar(d);
+                int par = bar.ParOf(d);
+                if (Widgets.ButtonText(new Rect(row.xMax - 128f, row.y, 24f, 24f), "-")) bar.SetPar(d, own ? par - 1 : -1);
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Rect parRect = new Rect(row.xMax - 102f, row.y, 76f, 24f);
+                Widgets.Label(parRect, own ? "keep " + par : "auto");
+                Text.Anchor = TextAnchor.UpperLeft;
+                TooltipHandler.TipRegion(parRect, "How many of this dish the standing orders keep. Auto follows the slider (" + bar.standing + "). 0: never ordered. Only used while the standing orders slider is above nothing.");
+                if (Widgets.ButtonText(new Rect(row.xMax - 24f, row.y, 24f, 24f), "+")) bar.SetPar(d, own ? Mathf.Min(12, par + 1) : Mathf.Max(1, bar.standing));
+                l.Gap(2f);
                 if (on != was) { if (on) bar.offMenu.Remove(d); else bar.offMenu.Add(d); }
             }
             l.End();
