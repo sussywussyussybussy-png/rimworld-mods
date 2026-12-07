@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// REAL COINS IN THE JAR (realJar on the menu; TakeFromTill; in JarShare). The staff tips jar is on paper
+// unless "Pay the tips jar in real silver" is ticked. Then, when the jar is shared out at closing, the
+// silver is really taken from what lies by the bar (within four cells of where the takings are put down),
+// the ledger's takings for the day are lowered by it, and each share is carried off: put down at the foot
+// of that person's own bed, or where they stand if they have none. So the staff's bedrooms grow richer and
+// the bar's income is a tenth of the tips smaller. Each who shares is as glad as for a large share. If the
+// takings have already been hauled away there is less to take, and the shares shrink to what was found.
+//
 // COOK'S NAME ON THE REVIEW (in Finished, before the review is written; OS_Complimented). A five-star
 // review of a dish that has no name of its own, one time in three, ends "compliments to X", X being whoever
 // cooked the plate (the name the dish carries for the tips jar). If that cook is a colonist on the map they
@@ -1051,6 +1059,7 @@ namespace OpenSeas
             return true;
         }
         public int fiveTick = -999999, drinkDay = -1;       // CLOSING DRINK: when the last five-star review was; the opening the last drink was before
+        public bool realJar;                                // REAL COINS IN THE JAR: the tips jar is paid in silver from the takings
         public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
         public int hostPlateDay = -1;
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
@@ -1508,6 +1517,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rota, "rota");
             Scribe_Values.Look(ref regularsCorner, "regularsCorner");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
+            Scribe_Values.Look(ref realJar, "realJar");
             Scribe_Values.Look(ref fiveTick, "fiveTick", -999999);
             Scribe_Values.Look(ref drinkDay, "drinkDay", -1);
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
@@ -2344,6 +2354,31 @@ namespace OpenSeas
             }
         }
 
+        // REAL COINS IN THE JAR: silver lying by the bar is taken, up to so much; the ledger is lowered by what was.
+        int TakeFromTill(int want)
+        {
+            if (want <= 0) return 0;
+            int took = 0;
+            var found = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 4f, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (here[i] != null && here[i].def == ThingDefOf.Silver) found.Add(here[i]);
+            }
+            for (int i = 0; i < found.Count && took < want; i++)
+            {
+                Thing s = found[i];
+                int n = Mathf.Min(s.stackCount, want - took);
+                if (n >= s.stackCount) s.Destroy(DestroyMode.Vanish);
+                else { Thing part = s.SplitOff(n); if (!part.Destroyed) part.Destroy(DestroyMode.Vanish); }
+                took += n;
+            }
+            earned -= took;
+            if (dayTakings.Count > 0) dayTakings[dayTakings.Count - 1] -= took;
+            return took;
+        }
+
         // Shared out when the bar has shut and emptied: by plates, among those still here.
         void JarShare()
         {
@@ -2358,18 +2393,39 @@ namespace OpenSeas
             float jar = jarSilver;
             jarNames.Clear(); jarPlates.Clear(); jarSilver = 0f;
             if (jar < 1f || total <= 0) { if (jar >= 1f) jarLine = "nobody was here to share " + Mathf.RoundToInt(jar) + " silver"; return; }
+            bool coins = false;
+            if (realJar)
+            {
+                int took = 0;
+                try { took = TakeFromTill(Mathf.RoundToInt(jar)); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] real coins in the jar: " + e, 81223551); }
+                if (took <= 0) { jarLine = "the takings had gone, and there was nothing to put in the jar"; return; }
+                jar = took; coins = true;
+            }
             ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TipsJar");
             string line = "";
             for (int i = 0; i < here.Count; i++)
             {
                 float share = jar * plates[i] / total;
+                if (coins)
+                {
+                    int n = Mathf.FloorToInt(share);
+                    if (n > 0)
+                    {
+                        Building_Bed bed = here[i].ownership == null ? null : here[i].ownership.OwnedBed;
+                        IntVec3 at = bed != null && bed.Spawned && bed.Map == Map ? bed.Position : here[i].Position;
+                        Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
+                        s.stackCount = n;
+                        GenPlace.TryPlaceThing(s, at, Map, ThingPlaceMode.Near);
+                    }
+                }
                 line += (line.Length > 0 ? ", " : "") + here[i].LabelShort + " " + share.ToString("0.#") + " (" + plates[i] + (plates[i] == 1 ? " plate)" : " plates)");
                 if (glad == null || here[i].needs == null || here[i].needs.mood == null) continue;
                 Thought_Memory m = (Thought_Memory)ThoughtMaker.MakeThought(glad);
-                m.SetForcedStage(share >= 10f ? 1 : 0);
+                m.SetForcedStage(share >= 10f || coins ? 1 : 0);
                 here[i].needs.mood.thoughts.memories.TryGainMemory(m);
             }
-            jarLine = Mathf.RoundToInt(jar) + " silver: " + line;
+            jarLine = Mathf.RoundToInt(jar) + " silver" + (coins ? ", in coin from the takings" : "") + ": " + line;
             Messages.Message("The tips jar at " + Label + " was shared out: " + jarLine + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -6174,6 +6230,7 @@ namespace OpenSeas
             MenuHead(l, "Bookings and occasions");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
+            l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
