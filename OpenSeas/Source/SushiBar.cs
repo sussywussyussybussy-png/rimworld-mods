@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RUSH FATIGUE (rushDay, rushCount, rushTotal, wornDay, wornWho; counted in RushOrder; WornNow, in the diner's
+// wait; ended in Finished; the ledger and the bar's text). The bar counts the orders its host leaves to rush,
+// today's and all of them. The fourth in one day wears the host out: a message says so, and the next day the
+// first plate that host serves is slow (nobody is served by them before waiting 300 ticks, as with a raw
+// apprentice), and its review says the host was worn. After that one plate they are themselves again. It
+// follows the one who rushed: if somebody else is behind the bar next day, nothing is slow. The ledger's
+// house section gives today's count and the total.
+//
 // THE COUNTER SHOW (CounterShow, looked at afresh every sixty ticks; the driver's sawShow; in the diner's wait
 // and Finished). While the host who left to rush an order is working a bill within six cells of the bar, the
 // diners seated and not yet served watch them cook: their wait does not count at all for as long as it
@@ -1541,6 +1549,22 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // RUSH FATIGUE
+        public int rushDay = -1, rushCount, rushTotal, wornDay = -1;
+        public Pawn wornWho;
+        public const int RushMost = 3;
+        public bool WornNow { get { return wornDay == GenDate.DaysPassed && wornWho != null && host == wornWho; } }
+        void CountRush(Pawn who)
+        {
+            int today = GenDate.DaysPassed;
+            if (rushDay != today) { rushDay = today; rushCount = 0; }
+            rushCount++;
+            rushTotal++;
+            if (rushCount != RushMost + 1 || who == null) return;
+            wornDay = today + 1;
+            wornWho = who;
+            Messages.Message(who.LabelShort + " has left " + Label + " to rush an order " + rushCount + " times today, and is worn out by it: tomorrow their first plate will be slow.", new LookTargets(who), MessageTypeDefOf.NegativeEvent, false);
+        }
         // THE COUNTER SHOW
         bool counterShow;
         int counterShowAt = -9999;
@@ -2876,6 +2900,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
             Scribe_References.Look(ref standIn, "standIn");
+            Scribe_References.Look(ref wornWho, "wornWho");
+            Scribe_Values.Look(ref rushDay, "rushDay", -1);
+            Scribe_Values.Look(ref rushCount, "rushCount");
+            Scribe_Values.Look(ref rushTotal, "rushTotal");
+            Scribe_Values.Look(ref wornDay, "wornDay", -1);
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
             Scribe_Values.Look(ref cleanBills, "cleanBills");
@@ -7501,6 +7530,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (WornNow) { wornDay = -1; why += ", slowly, from a host worn out by yesterday's rushing"; }
             if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
             if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";
             if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
@@ -8309,6 +8339,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (WornNow) sb.AppendLine(wornWho.LabelShort + " is worn out by yesterday's rushing: the first plate will be slow.");
             if (JourneymanOn) sb.AppendLine(journeyman.LabelShort + " is a host in their own right (" + SoloPlates + " plates served alone).");
             else if (soloPlates > 0 && soloFor != null && (soloFor == apprentice || (covering && soloFor == host))) sb.AppendLine(soloFor.LabelShort + " has served " + soloPlates + " of " + SoloPlates + " plates alone.");
             if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far.");
@@ -8747,6 +8778,8 @@ if (BarProgress.FishOfDay != null)
             job.playerForced = true;
             host.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             rusher = host; rushedAt = Find.TickManager.TicksGame;
+            try { CountRush(host); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] rush fatigue: " + e, 81223670); }
             if (!covering && apprentice != null && Fit(apprentice, Map))
             {
                 Pawn cook = host; host = apprentice; apprentice = cook; covering = true; secondHands = true;
@@ -9531,6 +9564,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.LineageLine() != null) houseLines.Add(bar.LineageLine() + (bar.lineageLeft > 0 ? " The next " + bar.lineageLeft + " plates are served on that name." : ""));
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
+            if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
@@ -10675,6 +10709,7 @@ if (!DrawStars(bar, screen))
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
                 if (!bar.HostAtPost) return;
+                if (bar.WornNow && waited < 300) return;              // RUSH FATIGUE: yesterday's rushing tells on the first plate
                 if (bar.secondHands && !bar.JourneymanOn && waited < 300) return;     // the apprentice alone is slower (A HOST IN THEIR OWN RIGHT: not once they have made it)
                 // one who pointed at a fish gives the kitchen time to cook it
                 if (pointed != null && !ready && waited < bar.PatienceAt(pawn.Position) * 3 / 4)
