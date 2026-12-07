@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TAKE A NUMBER (LookRound, called in QueueTidy for those who hold a ticket; ticketLooked; in Finished). The
+// ones who hold a numbered ticket (NUMBERED TICKETS: past second in the line, with a bench) no longer drift
+// anywhere: they stay within twelve cells of the bar and have something to do there. Now and then one walks
+// over to a sight within those twelve cells, a fish tank, the scroll of names, the guest book or the trophy
+// board, with a note saying what they have gone to look at; and one who has strayed further is walked back
+// to the nearest such sight, or to the bar if there is none. A diner who looked round while they held a
+// number sits down in a better humour: a quarter star, said in the review. Their number is called as before.
+//
 // TOLD THE WAIT (toldStayed, toldLeft; ToldWait, where somebody joins the queue; the bar's text). When
 // somebody joins the queue and the wait for their place is over half an hour (QueueWait and 250 ticks for
 // each one ahead of them in the line, above 1250: in practice the fourth in the queue), a host who is there tells them so, and they decide at
@@ -1570,6 +1578,39 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // TAKE A NUMBER
+        List<int> ticketLooked = new List<int>();           // ticket holders who went to look at something (not saved)
+        static readonly string[] sightNames = { "OS_FishTank", BarProgress.ShowTankName, "OS_FameScroll", "OS_GuestBook", "OS_TrophyBoard" };
+        void LookRound(Pawn p)
+        {
+            if (p.CurJobDef == JobDefOf.Goto) return;
+            bool far = !p.Position.InHorDistOf(Position, 12f);
+            if (!far && !Rand.Chance(0.2f)) return;
+            Thing sight = null; float best = 0f;
+            for (int n = 0; n < sightNames.Length; n++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(sightNames[n]);
+                if (def == null) continue;
+                List<Thing> all = Map.listerThings.ThingsOfDef(def);
+                for (int k = 0; k < all.Count; k++)
+                {
+                    Thing t = all[k];
+                    if (t == null || !t.Spawned || !t.Position.InHorDistOf(Position, 12f) || t.Position.Fogged(Map)) continue;
+                    if (!far && t.Position.InHorDistOf(p.Position, 2.9f)) continue;       // they are looking at this one now
+                    float score = far ? -t.Position.DistanceToSquared(p.Position) : Rand.Value;
+                    if (sight == null || score > best) { sight = t; best = score; }
+                }
+            }
+            IntVec3 to;
+            Map map = Map;
+            IntVec3 about = sight != null ? sight.Position : SeatCell(1);
+            if (sight == null && !far) return;
+            if (!CellFinder.TryFindRandomCellNear(about, map, 2, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out to)) return;
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced, null, false, true);
+            if (sight == null) return;
+            MoteMaker.ThrowText(p.DrawPos, Map, "Number in hand: goes to look at the " + sight.LabelShort, new Color(0.85f, 0.95f, 1f), 3.5f);
+            if (!ticketLooked.Contains(p.thingIDNumber)) { if (ticketLooked.Count > 40) ticketLooked.RemoveRange(0, 20); ticketLooked.Add(p.thingIDNumber); }
+        }
         // TOLD THE WAIT: how many stayed and how many went, all told
         public int toldStayed, toldLeft;
         // Called for the one who has just joined at the back. False if they have gone again.
@@ -5006,7 +5047,12 @@ namespace OpenSeas
                     MoteMaker.ThrowText(p.DrawPos, Map, "Gave up queueing", new Color(1f, 0.5f, 0.4f), 3.5f);
                     continue;
                 }
-                if (ticketed) continue;                 // they keep their place and wander
+                if (ticketed)
+                {
+                    try { LookRound(p); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] take a number: " + e, 81223675); }
+                    continue;                           // they keep their place and wander
+                }
                 try { if (ReadMenu(p, i, menuStand)) continue; }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the menu: " + e, 81223671); }
                 if (tickets && bench != null && !ticketCalled.Contains(p.thingIDNumber))
@@ -7643,6 +7689,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (diner != null && ticketLooked.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", having looked round the place with a number in hand"; }
             if (diner != null && specialFor.Remove(diner.thingIDNumber) && !feast) why += ", the special chalked on the menu stand";
             if (WornNow) { wornDay = -1; why += ", slowly, from a host worn out by yesterday's rushing"; }
             if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
