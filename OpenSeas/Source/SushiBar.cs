@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// REOPENING NIGHT (reopenDay, reopenTold, oldPlace; set in MoveHouseFrom; ReopenNow; ReopenNotice in BarTick;
+// in the seating chance and Finished). The first evening after the house has moved (that day from 17h; the
+// next day if it moved after closing time) the regulars come to see the new room. A message says so when
+// the evening begins, the seats fill half as fast again until closing, and every regular who eats there that
+// evening says a line about the old place in their review and gives a quarter star for the occasion.
+//
 // TAKE A NUMBER (LookRound, called in QueueTidy for those who hold a ticket; ticketLooked; in Finished). The
 // ones who hold a numbered ticket (NUMBERED TICKETS: past second in the line, with a bench) no longer drift
 // anywhere: they stay within twelve cells of the bar and have something to do there. Now and then one walks
@@ -1578,6 +1584,18 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // REOPENING NIGHT
+        public int reopenDay = -1;
+        public bool reopenTold;
+        public string oldPlace;
+        public bool ReopenNow { get { return Spawned && reopenDay == GenDate.DaysPassed && GenLocalDate.HourOfDay(Map) >= 17; } }
+        static readonly string[] oldPlaceLines = { "and says the old room had the better draught", "and misses the corner seat at the old place", "and says the new room is the better of the two", "and says it still smells of the old place, which is as it should be", "and found the way here without being told", "and asked whether the old counter came too" };
+        void ReopenNotice()
+        {
+            if (reopenTold || !ReopenNow || !open || !Hours) return;
+            reopenTold = true;
+            Messages.Message("Reopening night at " + Label + ": the regulars are coming to see the new room" + (oldPlace.NullOrEmpty() ? "" : " and to talk about " + oldPlace) + ". Seats fill faster until closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // TAKE A NUMBER
         List<int> ticketLooked = new List<int>();           // ticket holders who went to look at something (not saved)
         static readonly string[] sightNames = { "OS_FishTank", BarProgress.ShowTankName, "OS_FameScroll", "OS_GuestBook", "OS_TrophyBoard" };
@@ -3041,6 +3059,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref rushDay, "rushDay", -1);
             Scribe_Values.Look(ref rushCount, "rushCount");
             Scribe_Values.Look(ref rushTotal, "rushTotal");
+            Scribe_Values.Look(ref reopenDay, "reopenDay", -1);
+            Scribe_Values.Look(ref reopenTold, "reopenTold");
+            Scribe_Values.Look(ref oldPlace, "oldPlace");
             Scribe_Values.Look(ref toldStayed, "toldStayed");
             Scribe_Values.Look(ref toldLeft, "toldLeft");
             Scribe_Values.Look(ref wornDay, "wornDay", -1);
@@ -3284,6 +3305,7 @@ namespace OpenSeas
                 return;
             }
             string was = old.Label;
+            bool late = old.Map != null && GenLocalDate.HourOfDay(old.Map) >= old.closeHour;
             System.Reflection.FieldInfo[] fields = typeof(Building_SushiBar).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly);
             for (int i = 0; i < fields.Length; i++)
             {
@@ -3292,6 +3314,7 @@ namespace OpenSeas
                 if (f.Name == "seats" || f.Name == "queue" || f.Name == "queued" || f.Name == "queueTea") continue;
                 f.SetValue(this, f.GetValue(old));
             }
+            reopenDay = GenDate.DaysPassed + (late ? 1 : 0); reopenTold = false; oldPlace = "the old place";        // REOPENING NIGHT
             // the old bar still points at the same lists, which is harmless: it is taken down now and never ticks again
             old.Destroy(DestroyMode.Deconstruct);
             Messages.Message("The house has moved: " + Label + " carries on where " + was + " left off, with its name, its host, its reputation and its book.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
@@ -4642,6 +4665,8 @@ namespace OpenSeas
             }
             try { TidyOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
+            try { ReopenNotice(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reopening night: " + e, 81223676); }
             try { HotNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hot day, cold plates: " + e, 81223661); }
             try { Reserve(); }
@@ -4813,7 +4838,7 @@ namespace OpenSeas
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
+            float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd * (ReopenNow ? 1.5f : 1f);
             if (HappyNow) chance *= 1.5f;
             if (SecondAtPost) chance *= 1.5f;        // TWO HOSTS
             if (IllTalk) chance *= 0.6f;
@@ -7689,6 +7714,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (regular && !feast && ReopenNow) { stars += 0.25f; why += ", come to see the new room, " + oldPlaceLines[Mathf.Abs(diner.thingIDNumber) % oldPlaceLines.Length]; }
             if (diner != null && ticketLooked.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", having looked round the place with a number in hand"; }
             if (diner != null && specialFor.Remove(diner.thingIDNumber) && !feast) why += ", the special chalked on the menu stand";
             if (WornNow) { wornDay = -1; why += ", slowly, from a host worn out by yesterday's rushing"; }
@@ -8395,6 +8421,7 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+            if (reopenDay == GenDate.DaysPassed) sb.AppendLine(ReopenNow ? "Reopening night: the regulars are here to see the new room." : "Reopening night is this evening, from 17h.");
             if (toldStayed + toldLeft > 0) sb.AppendLine("Told the wait at the door: " + toldStayed + " stayed, " + toldLeft + " went without hard feelings.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
