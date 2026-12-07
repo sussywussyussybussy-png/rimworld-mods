@@ -46,6 +46,8 @@ namespace OpenSeas
     {
         public int plates;
         public ThingDef fishOfDay;
+        public ThingDef outingFish;         // STAFF OUTING: what the staff caught on the day off, to be tomorrow's fish of the day
+        public int outingDay = -1;          // the day (as fishDay counts) whose fish of the day is the staff's own catch
         public int fishDay = -1;
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
@@ -285,6 +287,13 @@ namespace OpenSeas
                 if (fish.Count == 0) { fishOfDay = null; return; }
                 // more often a common fish than a rare one: it should be something a day's fishing can find
                 fishOfDay = fish.RandomElementByWeight(delegate(ThingDef d) { int t = FishTiers.Of(d); return t <= FishTiers.Common ? 3f : t == FishTiers.Fine ? 2f : 1f; });
+                if (outingFish != null)
+                {
+                    // STAFF OUTING: the staff's own catch is the fish of the day, and tips better still
+                    fishOfDay = outingFish; outingFish = null; outingDay = day;
+                    Messages.Message("The fish of the day is " + fishOfDay.label + ", which the bar's own staff caught on their day off. Diners tip double and a quarter for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
                 Messages.Message("The fish of the day is " + fishOfDay.label + ". Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] picking the fish of the day: " + e, 81223380); }
@@ -296,6 +305,8 @@ namespace OpenSeas
         {
             Scribe_Values.Look(ref plates, "plates");
             Scribe_Defs.Look(ref fishOfDay, "fishOfDay");
+            Scribe_Defs.Look(ref outingFish, "outingFish");
+            Scribe_Values.Look(ref outingDay, "outingDay", -1);
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
@@ -420,6 +431,7 @@ namespace OpenSeas
 
         public static ThingDef FishOfDay { get { BarWorld w = BarWorld.Get; return w == null ? null : w.fishOfDay; } }
         public static bool IsFishOfDay(ThingDef fish) { return fish != null && fish == FishOfDay; }
+        public static bool StaffCaughtToday { get { BarWorld w = BarWorld.Get; return w != null && w.outingDay >= 0 && w.outingDay == w.fishDay; } }
 
         // What is in season where this map is: grilled fish in spring, raw in summer, fried in the fall, stew in winter.
         // The season is read by its name, so that a season this was not written for is simply no season.

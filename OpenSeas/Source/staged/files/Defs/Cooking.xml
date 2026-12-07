@@ -5084,4 +5084,18 @@
     <reportString>setting out the counter of the sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- STAFF OUTING (Building_SushiBar.Outing): the host and the apprentice went fishing together on the day off. -->
+  <ThoughtDef>
+    <defName>OS_StaffOuting</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a day at the water</label>
+        <description>No customers, no knives. We took rods down to the water on the day off, and talked about nothing.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

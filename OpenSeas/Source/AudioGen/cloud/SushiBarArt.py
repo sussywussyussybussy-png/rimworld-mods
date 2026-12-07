@@ -1248,3 +1248,25 @@ def closed_sign():
 
 
 closed_sign()
+
+
+def staff_outing():
+    # the button: two crossed fishing rods over a strip of water, a float on each line
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([40, 340, 472, 470], radius=30, fill=(70, 130, 180, 255), outline=(26, 50, 80, 255), width=10)
+    for x in (90, 210, 330):
+        d.arc([x, 380, x + 90, 430], 200, 340, fill=(190, 220, 240, 255), width=8)
+    d.line([(90, 330), (400, 60)], fill=(60, 38, 20, 255), width=22)
+    d.line([(90, 330), (400, 60)], fill=(170, 120, 66, 255), width=12)
+    d.line([(422, 330), (112, 60)], fill=(60, 38, 20, 255), width=22)
+    d.line([(422, 330), (112, 60)], fill=(170, 120, 66, 255), width=12)
+    d.line([(400, 60), (430, 372)], fill=(240, 240, 240, 255), width=4)
+    d.line([(112, 60), (82, 372)], fill=(240, 240, 240, 255), width=4)
+    for x in (430, 82):
+        d.ellipse([x - 18, 354, x + 18, 390], fill=(220, 50, 40, 255), outline=(90, 16, 12, 255), width=5)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'StaffOuting.png')
+
+
+staff_outing()

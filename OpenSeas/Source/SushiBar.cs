@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STAFF OUTING (the "Staff outing" button on the day off; Outing, OutingBack in BarTick; outDay, outBack;
+// BarWorld.outingFish, outingDay; BarProgress.StaffCaughtToday; OS_StaffOuting). On the bar's day off, before
+// two in the afternoon, a bar with a host and an apprentice both fit may send the two fishing together. It is
+// not acted out: they are not walked to the water. Both have some recreation at once and a good memory of the
+// day. Four hours later the catch is set down at the bar: one kind of fish (a common kind more often than a
+// rare one), four of them and one more for every five levels of Animals the two have between them. That
+// fish is the next day's fish of the day for every bar, and because the staff caught it themselves a dish
+// made of it tips double and a quarter instead of double. Once a day off.
+//
 // CLOSED SIGN (BarMap.DrawClosed, closedMat; doorNotes, noteHour; in BarTick's day off and the inspect pane).
 // While a bar is shut (switched off, on its day off, or outside its hours) a small wooden "closed" board is
 // drawn on its counter. On the day off, each hour the bar would have been open somebody may find the door
@@ -1665,6 +1674,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref missDay, "missDay", -1);
             Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref doorNotes, "doorNotes");
+            Scribe_Values.Look(ref outDay, "outDay", -1);
+            Scribe_Values.Look(ref outBack, "outBack", -1);
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
             Scribe_Values.Look(ref sweeps, "sweeps");
             Scribe_Values.Look(ref shineDay, "shineDay", -1);
@@ -2304,6 +2315,49 @@ namespace OpenSeas
         // The day the next opening falls on: today if the bar has yet to open, tomorrow if it already has.
         int NextOpening { get { return Find.TickManager.TicksGame / Day + (GenLocalDate.HourOfDay(Map) < openHour ? 0 : 1); } }
 
+        // STAFF OUTING
+        public int outDay = -1, outBack = -1;
+        static Texture2D outingIcon;
+
+        bool OutingReady { get { return Spawned && DayOffToday && outDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(Map) < 14 && host != null && apprentice != null && host != apprentice && Fit(host, Map) && Fit(apprentice, Map); } }
+
+        void Outing()
+        {
+            if (!OutingReady) return;
+            outDay = GenDate.DaysPassed;
+            outBack = Find.TickManager.TicksGame + 10000;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_StaffOuting");
+            Pawn[] two = new Pawn[] { host, apprentice };
+            for (int i = 0; i < two.Length; i++)
+            {
+                Pawn p = two[i];
+                if (p.needs == null) continue;
+                if (p.needs.joy != null) p.needs.joy.CurLevel = Mathf.Min(1f, p.needs.joy.CurLevel + 0.4f);
+                if (th != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th, two[1 - i]);
+            }
+            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " of " + Label + " are taking rods to the water on their day off. What they catch will be at the bar in four hours.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void OutingBack()
+        {
+            if (outBack < 0 || Find.TickManager.TicksGame < outBack || !Spawned) return;
+            outBack = -1;
+            var kinds = new List<ThingDef>();
+            foreach (ThingDef d in FishTiers.AllFish) if (!FishTiers.IsSashimi(d)) kinds.Add(d);
+            if (kinds.Count == 0) return;
+            ThingDef fish = kinds.RandomElementByWeight(delegate(ThingDef d) { int t = FishTiers.Of(d); return t <= FishTiers.Common ? 3f : t == FishTiers.Fine ? 2f : 1f; });
+            int skill = 0;
+            if (host != null && host.skills != null) skill += host.skills.GetSkill(SkillDefOf.Animals).Level;
+            if (apprentice != null && apprentice.skills != null) skill += apprentice.skills.GetSkill(SkillDefOf.Animals).Level;
+            int n = 4 + skill / 5;
+            Thing catchOf = ThingMaker.MakeThing(fish);
+            catchOf.stackCount = Mathf.Clamp(n, 1, Mathf.Max(1, fish.stackLimit));
+            GenPlace.TryPlaceThing(catchOf, InteractionCell, Map, ThingPlaceMode.Near);
+            BarWorld w = BarWorld.Get;
+            if (w != null) w.outingFish = fish;
+            Messages.Message("The staff of " + Label + " are back from the water with " + catchOf.stackCount + " " + fish.label + ". It will be tomorrow's fish of the day, and a dish made of it will tip better than usual.", new LookTargets(catchOf), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // OPENING UP
         public bool setOut = true;
         public int setOutDay = -1, setAskDay = -1;
@@ -2923,6 +2977,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { OutingBack(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the staff outing: " + e, 81223567); }
             if (DayOffToday)
             {
                 // CLOSED SIGN: notes under the door
@@ -5254,7 +5310,7 @@ namespace OpenSeas
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
             tip *= Diners.TipFactor(purse);
-            if (ofDay) tip *= 2f;
+            if (ofDay) tip *= BarProgress.StaffCaughtToday ? 2.25f : 2f;       // STAFF OUTING
             if (regular) tip *= 1.5f;
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
@@ -5821,6 +5877,17 @@ namespace OpenSeas
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (OutingReady)
+            {
+                if (outingIcon == null) outingIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffOuting", false) ?? BaseContent.BadTex;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Staff outing",
+                    defaultDesc = "It is the bar's day off. Send the host and the apprentice fishing together: recreation and a good memory for both now, and in four hours their catch is set down at the bar. That fish is tomorrow's fish of the day, and a dish made of it tips double and a quarter. They are not walked to the water; it is taken as done.",
+                    icon = outingIcon,
+                    action = delegate { Outing(); }
+                };
+            }
             if (inspectionWarned && CloseDef != null)
             {
                 if (scrubIcon == null) scrubIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/ScrubDown", false) ?? BaseContent.BadTex;
