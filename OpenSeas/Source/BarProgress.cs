@@ -62,6 +62,8 @@ namespace OpenSeas
         public float bookStars;
         public int bookDay = -1;
         public Pawn graduate;           // an apprentice who has been offered a bar of their own, until one is built
+        public Pawn coupleA, coupleB;   // THE COUPLE: the pair whose wedding went well
+        public int coupleDay = -1, coupleWed = -1, coupleCalled = -1;   // day of the year of the wedding; the day it was held and the day they were last sent for, by days passed
         public Pawn graduateTeacher;    // LINEAGE: who taught the graduate, and at which bar
         public string graduateHouse;
         public float graduateRep;       // the reputation that bar will start with
@@ -314,6 +316,11 @@ namespace OpenSeas
             Scribe_References.Look(ref graduate, "graduate");
             Scribe_Values.Look(ref graduateRep, "graduateRep");
             Scribe_References.Look(ref graduateTeacher, "graduateTeacher");
+            Scribe_References.Look(ref coupleA, "coupleA");
+            Scribe_References.Look(ref coupleB, "coupleB");
+            Scribe_Values.Look(ref coupleDay, "coupleDay", -1);
+            Scribe_Values.Look(ref coupleWed, "coupleWed", -1);
+            Scribe_Values.Look(ref coupleCalled, "coupleCalled", -1);
             Scribe_Values.Look(ref graduateHouse, "graduateHouse");
             Scribe_Collections.Look(ref graduated, "graduated", LookMode.Reference);
             Scribe_Values.Look(ref bookLine, "bookLine");
@@ -1171,6 +1178,42 @@ namespace OpenSeas
             Messages.Message(diner.LabelShort + ", one of the following of " + (bar == null ? "the bar" : bar.Label) + ", was made much of on its followers' night and is a regular from now on (" + Diners.Describe(diner) + ")."
                 + (dish == null ? "" : " The " + dish.label + " is their usual."), bar == null ? LookTargets.Invalid : new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
             return true;
+        }
+
+        // THE COUPLE: two of the guests still at the bar after a wedding that went well are taken for the pair
+        // and written into the regulars' book together (if there is room for both). False if no pair was found.
+        public static bool Couple(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned || w.regulars.Count + 2 > Most) return false;
+            Pawn a = null, b = null;
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            for (int k = 0; k < all.Count && b == null; k++)
+            {
+                Pawn p = all[k];
+                if (p == null || !BarMap.IsGuest(p) || !p.RaceProps.Humanlike || p.Downed || w.regulars.Contains(p)) continue;
+                if (a == null) a = p;
+                else if (p.Faction == a.Faction) b = p;
+            }
+            if (a == null || b == null) return false;
+            int now = Find.TickManager.TicksGame;
+            w.regulars.Add(a); w.regularSeen.Add(now); w.regularUsual.Add(""); w.regularTab.Add(0);
+            w.regulars.Add(b); w.regularSeen.Add(now); w.regularUsual.Add(""); w.regularTab.Add(0);
+            Keep(a, true); Keep(b, true);
+            w.coupleA = a; w.coupleB = b;
+            w.coupleDay = GenLocalDate.DayOfYear(bar.Map);
+            w.coupleWed = GenDate.DaysPassed;
+            w.coupleCalled = GenDate.DaysPassed;
+            return true;
+        }
+
+        // The other half of the couple, if this is one of them and both are still in the book.
+        public static Pawn OtherHalf(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.coupleA == null || w.coupleB == null) return null;
+            if (!w.regulars.Contains(w.coupleA) || !w.regulars.Contains(w.coupleB)) return null;
+            return p == w.coupleA ? w.coupleB : p == w.coupleB ? w.coupleA : null;
         }
 
         // One of those who came with this regular is won over too.

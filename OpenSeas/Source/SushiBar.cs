@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COUPLE COME BACK (BarWorld.coupleA, coupleB, coupleDay, coupleWed, coupleCalled; Regulars.Couple and
+// OtherHalf; CoupleVisit in BarTick; lines in Wedding and Finished). When a wedding is a success, two of the
+// guests still at the bar (of one faction) are taken for the pair and become regulars together; the letter
+// names them. A plate served to one of them while the other is on the map is worth half a star ("here with
+// their other half"). On the day of the year they were married, from the next year on, a bar that is open
+// sends for visitors of their people at the party hour and the two walk in with them; that day both leave
+// double the tip ("on their wedding anniversary"). If either is lost from the regulars' book the pair is
+// over. Not built from the idea: seats side by side and a shared set menu; they sit and order like anyone.
+//
 // THE CAKE (OS_Dish_PressedCake, OS_Dish_Make_PressedCake; CakeName, cakeSlices, cakeDay; in Stock and
 // Finished). A tiered cake of pressed sushi, a long piece of work at the counter (Cooking 8, three times the
 // fish of a platter). It is never on the menu: the bar's stock passes over it and nobody orders it. It is
@@ -2427,6 +2436,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's anniversary: " + e, 81223472); }
             try { Wedding(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding party: " + e, 81223442); }
+            try { CoupleVisit(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple's anniversary: " + e, 81223537); }
             try { Bookings(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's bookings: " + e, 81223401); }
             int season = BarProgress.SeasonStyle(Map);
@@ -3276,6 +3287,13 @@ namespace OpenSeas
             {
                 int fee = WeddingFee;
                 Pay(fee);
+                try
+                {
+                    BarWorld cw = BarWorld.Get;
+                    if (cw != null && Regulars.OtherHalf(cw.coupleA) == null && Regulars.Couple(this))
+                        tally += " The couple, " + cw.coupleA.LabelShort + " and " + cw.coupleB.LabelShort + ", say they will be back: the bar has two new regulars, and they will come on their anniversary.";
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple: " + e, 81223536); }
                 reputation = Mathf.Min(100f, reputation + 8f);
                 Find.LetterStack.ReceiveLetter("The wedding was a success", "At " + Label + ", " + tally + " The families have paid " + fee + " silver over the price of the plates, and half the county was there to see it.", LetterDefOf.PositiveEvent, new LookTargets(this));
             }
@@ -3286,6 +3304,28 @@ namespace OpenSeas
                 reputation = Mathf.Max(0f, reputation - 8f);
                 Find.LetterStack.ReceiveLetter("The wedding was a failure", "At " + Label + ", " + tally + " It is what the guests will remember about the day.", LetterDefOf.NegativeEvent, new LookTargets(this));
             }
+        }
+
+        // THE COUPLE COME BACK: on the day of the year they were married, the pair are sent for.
+        void CoupleVisit()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.coupleA == null || w.coupleB == null) return;
+            if (Regulars.OtherHalf(w.coupleA) == null) { w.coupleA = null; w.coupleB = null; return; }
+            int today = GenDate.DaysPassed;
+            if (today == w.coupleWed || GenLocalDate.DayOfYear(Map) != w.coupleDay) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (!open || host == null || BanquetOn || WeddingNow || h < PartyHour || h >= closeHour - 1) return;
+            Pawn a = w.coupleA, b = w.coupleB;
+            if (a.Spawned && b.Spawned) return;
+            if (w.coupleCalled != today)
+            {
+                w.coupleCalled = today;
+                Invite(a.Faction);
+                Find.LetterStack.ReceiveLetter("The couple's anniversary", a.LabelShort + " and " + b.LabelShort + " were married at " + Label + " on this day, and are coming back for it this evening. Each leaves double the tip today.", LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            if (!a.Spawned && !a.Dead && Find.WorldPawns.Contains(a)) Regulars.Bring(this, a);
+            if (!b.Spawned && !b.Dead && Find.WorldPawns.Contains(b)) Regulars.Bring(this, b);
         }
 
         void Bookings(int now)
@@ -4035,6 +4075,18 @@ namespace OpenSeas
             }
             bool theUsual = regular && !feast && Regulars.Usual(diner) == def;
             if (theUsual) { stars += 0.5f; why += known ? ", and given their usual before they asked" : ", and given their usual"; }
+            bool coupleDay = false;
+            try
+            {
+                Pawn half = Regulars.OtherHalf(diner);
+                if (half != null)
+                {
+                    if (half.Spawned && half.Map == Map) { stars += 0.5f; why += ", here with their other half"; }
+                    BarWorld cw = BarWorld.Get;
+                    coupleDay = cw != null && GenLocalDate.DayOfYear(Map) == cw.coupleDay && GenDate.DaysPassed != cw.coupleWed;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple's plate: " + e, 81223538); }
             bool birthdayGuest = false;
             try
             {
@@ -4393,6 +4445,7 @@ namespace OpenSeas
             if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
+            if (coupleDay) { tip = Mathf.Max(tip, 0.1f) * 2f; why += ", on their wedding anniversary"; }
             try
             {
                 BarWorld firstWorld = BarWorld.Get;
