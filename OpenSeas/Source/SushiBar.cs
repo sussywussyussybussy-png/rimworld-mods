@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// POACHING THE CROWD (crowdDay, lostLine, wonLine; PoachCrowd in BarTick). With two bars on a map, a bar whose
+// prices are a fifth or more below another's (the menu's price slider, as it stands that hour, happy hour
+// included) wins one of that bar's following each day it is open: the newest of them changes sides. Both bars
+// are told, and each ledger keeps a line under THE HOUSE: who left and why, who came over and from where.
+//
 // STARS UNDER THE NAME (UnderName; drawn with the name in BarMap). Under a named bar's label is a second, small
 // line: its standing as one to five stars (a star for every twenty points of reputation, never fewer than one),
 // and one word for what tonight is, if it is anything: banquet, wedding, festival, anniversary, birthday, or
@@ -700,6 +705,33 @@ namespace OpenSeas
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
+        public int crowdDay = -1;                           // poaching the crowd: the day this bar last won a follower by its prices
+        public string lostLine, wonLine;                    // the last follower lost to, or won from, another bar, for the ledger
+
+        void PoachCrowd()
+        {
+            if (!Spawned || !open || !Hours || BanquetOn) return;
+            int day = GenDate.DaysPassed;
+            if (crowdDay == day) return;
+            List<Building_SushiBar> all = BarMap.Of(Map).bars;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_SushiBar o = all[i];
+                if (o == null || o == this || !o.Spawned || o.following == null || o.following.Count == 0) continue;
+                if (PriceNow > o.PriceNow * 0.8f + 0.0001f) continue;
+                Pawn won = o.following[o.following.Count - 1];
+                o.following.RemoveAt(o.following.Count - 1);
+                crowdDay = day;
+                if (won == null) return;
+                if (following == null) following = new List<Pawn>();
+                if (!following.Contains(won)) following.Add(won);
+                string cheaper = Mathf.RoundToInt((1f - PriceNow / Mathf.Max(0.01f, o.PriceNow)) * 100f) + "% cheaper";
+                o.lostLine = "Day " + (day + 1) + ": " + won.LabelShort + " left its following for " + Label + ", where a plate is " + cheaper + ".";
+                wonLine = "Day " + (day + 1) + ": " + won.LabelShort + " came over from " + o.Label + "'s following, for prices " + cheaper + ".";
+                Messages.Message(won.LabelShort + " has left the following of " + o.Label + " for " + Label + ", where a plate is " + cheaper + ". It will go on, one a day, while the prices stand a fifth apart.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
         public bool showName = true;            // the name is drawn over the bar on the map
         public bool takeBookings = true;
         public int bookings, bookedDay = -1;
@@ -888,6 +920,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
+            Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
+            Scribe_Values.Look(ref lostLine, "lostLine");
+            Scribe_Values.Look(ref wonLine, "wonLine");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (following == null) following = new List<Pawn>();
@@ -1800,6 +1835,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
             if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
+            try { PoachCrowd(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] poaching the crowd: " + e, 81223505); }
             try { EarlyQueue(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue for tomorrow: " + e, 81223459); }
             try { CloseUp(); }
@@ -4828,6 +4865,8 @@ namespace OpenSeas
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
+            if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
+            if (!bar.lostLine.NullOrEmpty()) houseLines.Add("Lost to another bar. " + bar.lostLine);
             Section(l, "The house", houseLines);
 
             var staffLines = new List<string>();
@@ -4914,7 +4953,7 @@ namespace OpenSeas
         const int Again = 45000;            // a diner does not come back sooner than this
         Dictionary<int, int> dined = new Dictionary<int, int>();
 
-        List<Building_SushiBar> bars = new List<Building_SushiBar>();
+        public List<Building_SushiBar> bars = new List<Building_SushiBar>();
         static readonly string[] ticketNames = { "Any", "Raw", "Fried", "Grilled", "Stew", "Grand" };
         static Material[] ticketMat;
         static Material barBack, barGood, barMid, barBad;
