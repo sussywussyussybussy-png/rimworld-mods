@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TOAST TO THE REGULAR (fiveRegular, toasted; set in Finished, read in ClosingDrink and Finished). When the plate
+// that earned the evening's five stars was a regular's, the closing drink is raised to them by name and the
+// message says so. From then on that regular is greeted as known at this bar whoever is behind it: their wait
+// is halved as it is for one the host knows, and the first time it happens the review says so ("greeted by
+// name, after the toast").
+//
 // THE GOOD BOTTLE (ClosingDrink; OS_AgedSake from the sake rack, MisoCrock.cs; OS_ClosingDrinkAged). The closing
 // drink takes a bottle of aged sake from the stock ring before a plain one. Over aged sake the memory is the
 // larger one (+10 for two days, not +6 for one), the apprentice learns half as much Social again, and the
@@ -4153,6 +4159,10 @@ namespace OpenSeas
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_References.Look(ref staffCook, "staffCook");
+            Scribe_References.Look(ref fiveRegular, "fiveRegular");
+            Scribe_Collections.Look(ref toasted, "toasted", LookMode.Reference);
+            Scribe_Collections.Look(ref toastGreeted, "toastGreeted", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (toasted == null) toasted = new List<Pawn>(); if (toastGreeted == null) toastGreeted = new List<Pawn>(); toasted.RemoveAll(delegate(Pawn x) { return x == null; }); toastGreeted.RemoveAll(delegate(Pawn x) { return x == null; }); }
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref twoHosts, "twoHosts");
@@ -5431,6 +5441,10 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // TOAST TO THE REGULAR
+        public Pawn fiveRegular;
+        public List<Pawn> toasted = new List<Pawn>();
+        public List<Pawn> toastGreeted = new List<Pawn>();
         void ClosingDrink()
         {
             int forDay = NextOpening;
@@ -5455,7 +5469,16 @@ namespace OpenSeas
                 if (apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(th, host);
             }
             if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, good ? 600f : 400f, false, false);
-            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " have opened " + (good ? "the good bottle, a year-old sake," : "a bottle") + " at " + Label + " after " + (sold ? "selling out" : "a five-star evening") + ", and talked it over.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            string toast = "";
+            if (five && fiveRegular != null && !fiveRegular.Dead && !fiveRegular.Destroyed)
+            {
+                // TOAST TO THE REGULAR
+                if (toasted == null) toasted = new List<Pawn>();
+                if (!toasted.Contains(fiveRegular)) toasted.Add(fiveRegular);
+                toast = " They raised it to " + fiveRegular.LabelShort + ", whose plate was the five-star one: whoever is behind the bar, " + fiveRegular.LabelShort + " will be greeted by name.";
+            }
+            fiveRegular = null;
+            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " have opened " + (good ? "the good bottle, a year-old sake," : "a bottle") + " at " + Label + " after " + (sold ? "selling out" : "a five-star evening") + ", and talked it over." + toast, new LookTargets(this), toast.Length > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.SilentInput, false);
         }
 
         // The wiping down is done: the ring is clean, and tomorrow's first diners will notice.
@@ -8927,6 +8950,17 @@ namespace OpenSeas
             bool known = false;
             try { known = Knows(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
+            try
+            {
+                // TOAST TO THE REGULAR: known to the house, whoever is hosting
+                if (!known && toasted != null && toasted.Contains(diner))
+                {
+                    known = true;
+                    if (toastGreeted == null) toastGreeted = new List<Pawn>();
+                    if (!toastGreeted.Contains(diner)) { toastGreeted.Add(diner); why += ", greeted by name, after the toast"; }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the toast to the regular: " + e, 81223740); }
             if (known) waited /= 2;
             try
             {
@@ -10115,6 +10149,7 @@ namespace OpenSeas
             try { if (fanTonight && !fansNightMade && stars >= 4.5f && Regulars.Welcome(this, diner, def)) fansNightMade = true; }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
             if (stars >= 5f) fiveTick = Find.TickManager.TicksGame;      // CLOSING DRINK
+            if (stars >= 5f && !feast) fiveRegular = regular ? diner : null;      // TOAST TO THE REGULAR
             try
             {
                 BarWorld kw = BarWorld.Get;
