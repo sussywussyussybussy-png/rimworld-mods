@@ -26,6 +26,11 @@
 // it takes away those that are finished, and when nothing is left on the "to cook" list it takes away the rest, so
 // the kitchen is not left cooking for a need that has been met. Pressing again while its bills stand adds nothing.
 // C# 5.
+//
+// WATERS ON THE BOARD (in Lines). The full reading says, under the dive list and under the fish at their best
+// this season, where each of them swims: the same line the alert's letter uses (FishTiers.Where), this map's
+// waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
+// from the board alone.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -243,6 +248,14 @@ namespace OpenSeas
                 if (dive.Count == 0 && cook.Count == 0) lines.Add("Nothing is wanted that the stores and the bars' stock lack.");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dive list: " + e, 81223408); }
+            try
+            {
+                // WATERS ON THE BOARD: where each fish to dive for swims
+                List<ThingDef> wantedFish = DiveFish(map);
+                for (int i = 0; i < wantedFish.Count && i < 4; i++)
+                    if (wantedFish[i] != null) lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + ".");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
@@ -265,6 +278,14 @@ namespace OpenSeas
                         if (s > 0) best.Add(kinds[i].label); else if (s < 0) poor.Add(kinds[i].label);
                     }
                     if (best.Count > 0) lines.Add("At their best this season (a dish of them is a step finer): " + Some(best) + ".");
+                    // WATERS ON THE BOARD: where the season's best swim (the first five)
+                    int told = 0;
+                    for (int i = 0; i < kinds.Count && told < 5; i++)
+                    {
+                        if (FishTiers.InSeason(kinds[i], idx) <= 0) continue;
+                        lines.Add("  " + kinds[i].LabelCap + " " + FishTiers.Where(kinds[i], map) + ".");
+                        told++;
+                    }
                     if (poor.Count > 0) lines.Add("Poor this season (a step worse): " + Some(poor) + ".");
                 }
             }
