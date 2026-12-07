@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TOAST (Toast, from the round in Finished; OS_BarToast, OS_ToastedWith). When a regular stands the bar a
+// round from their own bottle and the host is at their post, the host raises a cup with them: a small good
+// mood for the host for a day, every diner seated thinks a little better of the host (a social memory), a
+// note over the host, and the review of whoever poured says the host drank with them.
+//
 // THE HOUSE BOTTLE (houseCups; SetHouseBottle, a gizmo; in Finished). A bar with a bottle shelf within six cells
 // can set one bottle of sake from its stock aside as the house's own: ten cups. A diner who gives five
 // stars is poured a cup from it, with the host's compliments, and tips a fifth more. When the ten cups are
@@ -4011,6 +4016,25 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- the toast
+        // THE TOAST: the host joins a round if they are at their post. True if they did.
+        bool Toast(Pawn pourer)
+        {
+            if (!HostAvailable || !HostAtPost || host == null || !host.Spawned) return false;
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarToast");
+            ThoughtDef with = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ToastedWith");
+            if (glad != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
+            if (with != null)
+                for (int i = 0; i < seats.Count; i++)
+                {
+                    Pawn d = seats[i];
+                    if (d == null || d == host || !d.Spawned || d.needs == null || d.needs.mood == null) continue;
+                    d.needs.mood.thoughts.memories.TryGainMemory(with, host);
+                }
+            MoteMaker.ThrowText(host.DrawPos, Map, "A toast!", new Color(1f, 0.9f, 0.6f), 4f);
+            return true;
+        }
+
         // ---- the house bottle
         public int houseCups;                       // THE HOUSE BOTTLE: cups left in the bottle set aside (0: none)
         public const int HouseCupsFull = 10;
@@ -5697,6 +5721,8 @@ namespace OpenSeas
                             roundsPoured++;
                             Regulars.KeepBottle(diner, false);
                             why += ", and poured a round for the bar from it (the bottle is finished)";
+                            try { if (Toast(diner)) why += ", the host raising a cup with them"; }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the toast: " + e, 81223598); }
                             Sound("OS_Bar_Bell");
                             Messages.Message(diner.LabelShort + " has stood " + Label + " a round from their own bottle: " + poured + (poured == 1 ? " diner has" : " diners have") + " a cup in hand and will think the better of the evening. The bottle is finished.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                         }

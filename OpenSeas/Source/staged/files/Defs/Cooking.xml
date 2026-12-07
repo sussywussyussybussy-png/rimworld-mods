@@ -5530,4 +5530,31 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE TOAST (Building_SushiBar.Toast): the host drank with the bar when a regular stood it a round. -->
+  <ThoughtDef>
+    <defName>OS_BarToast</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a toast at the bar</label>
+        <description>A regular stood the whole counter a round and would not hear of my not having one. It is a good job, some nights.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_ToastedWith</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>raised a cup together</label>
+        <baseOpinionOffset>3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
