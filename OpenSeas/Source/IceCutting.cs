@@ -6,6 +6,12 @@
 // anything does there, and while there is a block anywhere in a box everything else in that box goes off at a
 // quarter of the open pace instead of half (BarProgress.KeepIce, BarProgress.Iced). The ice box is told to take
 // blocks when the game starts (BarSetup).
+//
+// THE ICE HOUSE (IceCutting.InIceHouse, KeepIceHouse, IceHouseLine). Nothing is built or marked: a block of ice
+// lying under a roof, on stone (rock, smoothed or rough, flagstones or stone tiles), indoors and not in an ice
+// box, is in an ice house, and melts at a fifth of the pace. Every 250 ticks four fifths of what the warmth put
+// on it is taken off again, as the ice box does. Selected, such a block says so and how many days it has left
+// at the room's temperature now. A cellar dug into rock and filled in winter lasts the summer.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +28,55 @@ namespace OpenSeas
         public const int Blocks = 15;
         public const int Work = 1900;
         public const float Reach = 40f;
+
+        public const float HouseFactor = 0.2f;
+
+        static bool Stone(TerrainDef t)
+        {
+            if (t == null) return false;
+            if (t.smoothedTerrain != null) return true;         // rough rock
+            string n = t.defName ?? "";
+            return n.EndsWith("_Smooth") || n.StartsWith("Flagstone") || (n.StartsWith("Tile") && n != "TileGold" && n != "TileSilver");
+        }
+
+        public static bool InIceHouse(Thing block)
+        {
+            if (block == null || !block.Spawned || block.def.defName != BlockName) return false;
+            Map map = block.Map; IntVec3 c = block.Position;
+            if (!c.Roofed(map) || !Stone(c.GetTerrain(map))) return false;
+            Room room = c.GetRoom(map);
+            if (room == null || room.PsychologicallyOutdoors) return false;
+            Building under = c.GetFirstBuilding(map);
+            return under == null || under.def.defName != "OS_IceBox";
+        }
+
+        public static void KeepIceHouse(Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BlockName);
+            if (def == null) return;
+            List<Thing> blocks = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                Thing b = blocks[i];
+                if (!InIceHouse(b)) continue;
+                float rate = GenTemperature.RotRateAtTemperature(b.Position.GetTemperature(map));
+                if (rate <= 0f) continue;
+                CompRottable rot = b.TryGetComp<CompRottable>();
+                if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - HouseFactor));
+            }
+        }
+
+        // What a block in an ice house says when selected; null for any other thing.
+        public static string IceHouseLine(Thing block)
+        {
+            if (!InIceHouse(block)) return null;
+            CompRottable rot = block.TryGetComp<CompRottable>();
+            if (rot == null || rot.PropsRot == null) return null;
+            float rate = GenTemperature.RotRateAtTemperature(block.Position.GetTemperature(block.Map));
+            if (rate <= 0f) return "In an ice house: it is cold enough here that it does not melt at all.";
+            float days = (rot.PropsRot.TicksToRotStart - rot.RotProgress) / (rate * HouseFactor) / 60000f;
+            return "In an ice house (roofed, on stone): melts at a fifth of the pace. About " + days.ToString("0.#") + " days left as warm as it is now.";
+        }
 
         public static bool Freezing(Map map) { return map != null && map.mapTemperature.OutdoorTemp < 0f; }
 

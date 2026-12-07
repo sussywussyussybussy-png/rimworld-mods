@@ -401,6 +401,7 @@ namespace OpenSeas
                     line = where == "OS_FishTank" || where == BarProgress.ShowTankName ? "Live: swimming in the tank. It does not age here." : "Live: just out of the tank. A dish of nothing but live fish is a step better.";
                 else if (where == "OS_IceBox")
                     line = t.def.defName == IceCutting.BlockName ? "In the ice box: melts at half the pace here." : BarProgress.Iced(under) ? "On cut ice: keeps four times as long here, while the ice lasts." : "On ice: keeps twice as long here. With a block of cut ice in the box it would be four times.";
+                if (line == null) line = IceCutting.IceHouseLine(t);
                 string season = SeasonOf(t);
                 if (season != null) line = line == null ? season : line + "\n" + season;
                 if (line == null) return;

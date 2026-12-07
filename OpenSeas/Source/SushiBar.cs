@@ -5465,6 +5465,7 @@ namespace OpenSeas
             {
                 BarProgress.KeepTanks(map);
                 BarProgress.KeepIce(map);
+                IceCutting.KeepIceHouse(map);
                 FindPlates();
                 bars.Clear();
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
