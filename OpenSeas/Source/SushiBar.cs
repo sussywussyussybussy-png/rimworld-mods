@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CHALKED PRICE (ChalkPrice, HappyCheap; SignDraw; BarMap.MapComponentOnGUI). A signboard within six cells of
+// a bar that has a dish of the house shows, chalked under the picture, what a plate of that dish costs at
+// this hour: its worth, by the bar's name, the menu's price (or the happy-hour price) and the hour of the
+// day, at normal quality, before anything the diner themselves adds. It is drawn as a small number when the
+// camera is close. During a happy hour that is cheaper than the menu's price the number is drawn in yellow
+// and the sign draws a little more custom (5% on top of what it draws already).
+//
 // SEASON'S CHANGE (seenStyle, seasonDay, seasonTreated; SeasonChange in BarTick; in Finished). When the season
 // turns and a new style comes into favour, each bar says so once (the style, and whether its set menu is now
 // the set of the season). On that first day, the first regular to take the set of the season has it on the
@@ -3742,7 +3749,18 @@ namespace OpenSeas
 
         public float SignDraw
         {
-            get { return house != null && BarProgress.SignNear(this) ? 1.15f + 0.02f * houseStreak : 1f; }
+            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) : 1f; }
+        }
+
+        // CHALKED PRICE
+        public bool HappyCheap { get { return HappyNow && happyMarkup < markup; } }
+        public int ChalkPrice
+        {
+            get
+            {
+                if (house == null || !Spawned) return 0;
+                return Mathf.Max(1, Mathf.RoundToInt(house.BaseMarketValue * (1.1f + 0.9f * reputation / 100f) * PriceNow * HourPrice));
+            }
         }
 
         // ---- opening hours
@@ -7461,6 +7479,33 @@ namespace OpenSeas
         public override void MapComponentOnGUI()
         {
             if (Find.CurrentMap != map || bars.Count == 0) return;
+            // CHALKED PRICE: today's price of the dish of the house, under each signboard
+            try
+            {
+                ThingDef signDef = (int)Find.CameraDriver.CurrentZoom <= (int)CameraZoomRange.Close ? DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign") : null;
+                List<Thing> signs = signDef == null ? null : map.listerThings.ThingsOfDef(signDef);
+                for (int s = 0; signs != null && s < signs.Count; s++)
+                {
+                    Thing sign = signs[s];
+                    if (sign == null || !sign.Spawned || sign.Position.Fogged(map)) continue;
+                    Building_SushiBar near = null;
+                    float nearest = 9999f;
+                    for (int b = 0; b < bars.Count; b++)
+                    {
+                        Building_SushiBar bar = bars[b];
+                        if (bar == null || !bar.Spawned || bar.house == null) continue;
+                        float dist = sign.Position.DistanceTo(bar.Position);
+                        if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; near = bar; }
+                    }
+                    if (near == null || !near.open) continue;
+                    Vector3 under = sign.DrawPos;
+                    under.z -= 0.45f;
+                    Vector2 at = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                    at.y = UI.screenHeight - at.y;
+                    GenMapUI.DrawThingLabel(at, near.ChalkPrice + " silver", near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the chalked price: " + e, 81223572); }
             try
             {
                 if ((int)Find.CameraDriver.CurrentZoom > (int)CameraZoomRange.Middle) return;
