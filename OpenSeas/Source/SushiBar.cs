@@ -7160,6 +7160,13 @@ namespace OpenSeas
                         CompOldIron eng = iron.TryGetComp<CompOldIron>();
                         why += ", told the story of the old iron by the host" + (eng != null ? " (it came " + eng.seen + (eng.seen == 1 ? " time" : " times") + " and was driven off " + eng.driven + " before it was killed)" : "");
                         if (host != null && host.Spawned) MoteMaker.ThrowText(host.DrawPos, Map, "The story of the iron", new Color(0.8f, 0.85f, 0.9f), 4f);
+                        // THE COUNTED CIRCLE TOLD (Leviathan.cs)
+                        if (eng != null && !eng.countedBy.NullOrEmpty())
+                        {
+                            why += ", and of its kin that circle offshore, as " + eng.countedBy + " counted";
+                            if (diner.Faction != null && diner.Faction != Faction.OfPlayer && AmbergrisOffers.Tell(Map, diner.Faction))
+                                Messages.Message(diner.LabelShort + " has heard at " + Label + " of the whales that circle off the iron's shore, and will carry it home: traders of " + diner.Faction.Name + " will ask after the ambergris sooner, and pay a little more.", new LookTargets(iron), MessageTypeDefOf.PositiveEvent, false);
+                        }
                     }
                 }
             }

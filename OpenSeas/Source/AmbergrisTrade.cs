@@ -24,6 +24,25 @@ namespace OpenSeas
         public int offerUntil = -1;         // the offer stands until this tick; -1 for none
         public int nextOffer;               // no new offer before this tick
         public string offerFrom = "";       // the trader's name, for the order and the messages
+        // THE COUNTED CIRCLE TOLD (Leviathan.cs): the factions whose people have been told of the counted circle,
+        // by their load ids; whether the offer that stands is from one of them; and the faction of the trader last found
+        public List<string> toldFactions = new List<string>();
+        public bool offerTold;
+        Faction traderFaction;
+        const float ToldOver = 1.1f;
+        const int ToldSooner = 7 * Day;
+
+        // A visitor of this faction has been told. True the first time for that faction.
+        public static bool Tell(Map map, Faction f)
+        {
+            AmbergrisOffers o = For(map);
+            if (o == null || f == null || f == Faction.OfPlayer) return false;
+            if (o.toldFactions == null) o.toldFactions = new List<string>();
+            string id = f.GetUniqueLoadID();
+            if (o.toldFactions.Contains(id)) return false;
+            o.toldFactions.Add(id);
+            return true;
+        }
 
         public AmbergrisOffers(Map map) : base(map) { }
 
@@ -33,6 +52,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref offerUntil, "osAmberUntil", -1);
             Scribe_Values.Look(ref nextOffer, "osAmberNext");
             Scribe_Values.Look(ref offerFrom, "osAmberFrom", "");
+            Scribe_Values.Look(ref offerTold, "osAmberTold");
+            Scribe_Collections.Look(ref toldFactions, "osAmberToldFactions", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && toldFactions == null) toldFactions = new List<string>();
         }
 
         public static AmbergrisOffers For(Map map) { return map == null ? null : map.GetComponent<AmbergrisOffers>(); }
@@ -56,18 +78,20 @@ namespace OpenSeas
             List<Thing> lumps = Lumps();
             float sum = 0f;
             for (int i = 0; i < lumps.Count; i++) sum += lumps[i].MarketValue * lumps[i].stackCount;
-            return Mathf.RoundToInt(sum * Over);
+            return Mathf.RoundToInt(sum * Over * (offerTold ? ToldOver : 1f));
         }
 
         // The name of a trader who is here now: one on foot first, then a ship in orbit. Null if there is none.
         string TraderHere()
         {
+            traderFaction = null;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 Pawn p = all[i];
                 if (p == null || p.trader == null || p.trader.traderKind == null || p.Downed || p.Faction == null) continue;
                 if (p.Faction == Faction.OfPlayer || p.HostileTo(Faction.OfPlayer)) continue;
+                traderFaction = p.Faction;
                 return p.LabelShort + " of " + p.Faction.Name;
             }
             if (map.passingShipManager != null)
@@ -95,18 +119,22 @@ namespace OpenSeas
                 else if (TraderHere() == null) { offerUntil = -1; Messages.Message(offerFrom + " has gone, and the offer for the ambergris with them.", MessageTypeDefOf.NeutralEvent, false); }
                 return;
             }
-            if (now < nextOffer) return;
+            if (now < nextOffer - ToldSooner) return;
             List<Thing> lumps = Lumps();
             if (lumps.Count == 0) return;
             string who = TraderHere();
             if (who == null) return;
+            bool told = traderFaction != null && toldFactions != null && toldFactions.Contains(traderFaction.GetUniqueLoadID());
+            if (now < nextOffer && !told) return;
+            offerTold = told;
             offerFrom = who;
             offerUntil = now + Day;
             nextOffer = now + 15 * Day;
             int n = 0;
             for (int i = 0; i < lumps.Count; i++) n += lumps[i].stackCount;
             Find.LetterStack.ReceiveLetter("An offer for the ambergris",
-                who + " has seen the ambergris in the colony and wants it: " + Price() + " silver for all " + n + (n == 1 ? " lump" : " lumps") + ", which is two and a half times what it would fetch anywhere else."
+                who + " has seen the ambergris in the colony and wants it: " + Price() + " silver for all " + n + (n == 1 ? " lump" : " lumps") + ", which is " + (told ? "two and three quarter" : "two and a half") + " times what it would fetch anywhere else."
+                + (told ? "\n\nTheir people were told at your bar of the kin that circle off the iron's shore, and they came asking after the whale; they have put a tenth on the price for the telling." : "")
                 + "\n\nThe offer stands for a day, or until they leave. Select the ambergris and use \"Sell all the ambergris\" to take it. Forbidden stacks are kept back. Nobody will make an offer like it again for fifteen days.",
                 LetterDefOf.PositiveEvent, new LookTargets(lumps[0]));
         }

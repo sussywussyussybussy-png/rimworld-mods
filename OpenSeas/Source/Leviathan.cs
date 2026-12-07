@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE COUNTED CIRCLE TOLD (AmbergrisOffers.toldFactions, Tell, offerTold, in AmbergrisTrade.cs; told in the
+// bar's Finished, where the host tells the story of the old iron). Once somebody has counted the kin's circle
+// (THE CIRCLE COUNTED), the host's story of the iron at the bar has that in it too. A diner of another
+// faction who hears it carries it home: that faction is remembered on the map. A trader on foot of a faction
+// that has been told asks after the whale's ambergris sooner (eight days after the last offer, not fifteen)
+// and pays a tenth more for it (two and three quarter times its price). Trade ships hear nothing of it.
+//
 // THE WHALE ANSWERS BACK (hornBlower, calmCall; set in Answer and Arrive, CallBack from Passing; OS_HeardWhaleCall,
 // OS_WhaleAnsweredBack). The Devil Whale that comes after the song was answered passes more gently, and a little
 // way into its passing, while it is at the surface, it calls once: the song, close this time. Every colonist out
