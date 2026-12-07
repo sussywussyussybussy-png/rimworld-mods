@@ -1956,6 +1956,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_RadishRoot</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>radish root</label>
     <description>A long white radish. A counter or stove grates it into garnish for fried dishes.</description>
     <graphicData>
@@ -1976,6 +1979,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Garnish_Radish</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>grated radish</label>
     <description>A small heap of grated white radish in a dish. Kept within reach of a sushi bar, one goes out with every fried dish, and the dish is thought the better for it.</description>
     <graphicData>
@@ -2069,6 +2075,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_CitronFruit</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>citron</label>
     <description>A small sour citrus fruit. A counter or stove cuts it into wedges for grilled dishes.</description>
     <graphicData>
@@ -2089,6 +2098,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Garnish_Citron</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>cut citron</label>
     <description>Wedges of sour citron on a dish. Kept within reach of a sushi bar, one goes out with every grilled dish, and the dish is thought the better for it.</description>
     <graphicData>
@@ -2182,6 +2194,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_ScallionStalks</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>scallions</label>
     <description>A bunch of green onions. A counter or stove chops them into garnish for stews.</description>
     <graphicData>
@@ -2202,6 +2217,9 @@
 
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Garnish_Scallion</defName>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Picked" />
+    </comps>
     <label>chopped scallion</label>
     <description>Fresh green scallion, chopped fine, in a dish. Kept within reach of a sushi bar, one goes out with every stew, and the dish is thought the better for it.</description>
     <graphicData>

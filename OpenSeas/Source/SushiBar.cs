@@ -3779,10 +3779,11 @@ namespace OpenSeas
                 if (set != null)
                 {
                     sides = set.MarketValue * 2f;
+                    bool pickedToday = Picked.Fresh(set);          // PICKED THIS MORNING (Picked.cs)
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : 0.5f;
-                    why += ", " + sideWords;
+                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : 0.5f;
+                    why += ", " + sideWords + (pickedToday ? ", picked this morning" : "");
                 }
                 else if (setCondiments)
                 {
