@@ -1567,3 +1567,24 @@ def painted_screen():
 
 
 painted_screen()
+
+
+def pressed_cake():
+    # three tiers of pressed sushi on a board: white rice bands, a different fish on each (red, orange, silver), roe on top
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([60, 400, 452, 480], fill=(96, 62, 36, 255), outline=(44, 26, 14, 255), width=10)
+    tiers = [(90, 300, 422, 430, (190, 44, 40, 255)), (140, 200, 372, 320, (236, 130, 60, 255)), (190, 110, 322, 215, (186, 196, 206, 255))]
+    for (x0, y0, x1, y1, fish) in tiers:
+        d.rectangle([x0, y0 + 26, x1, y1], fill=(246, 244, 232, 255), outline=(120, 116, 100, 255), width=6)
+        d.rectangle([x0, y0, x1, y0 + 30], fill=fish, outline=(60, 30, 26, 255), width=6)
+        for x in range(x0 + 30, x1 - 10, 44):
+            d.line([(x, y0 + 4), (x - 12, y0 + 26)], fill=(255, 255, 255, 150), width=5)
+    for (x, y) in ((232, 92), (256, 84), (280, 92), (256, 102)):
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(240, 110, 40, 255), outline=(150, 50, 20, 255), width=3)
+    d.polygon([(322, 110), (366, 70), (350, 124)], fill=(70, 150, 70, 255), outline=(28, 70, 30, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PressedCake.png')
+
+
+pressed_cake()

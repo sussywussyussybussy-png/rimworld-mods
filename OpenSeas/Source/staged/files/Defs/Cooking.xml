@@ -4395,4 +4395,77 @@
     <pathCost>50</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+
+  <!-- THE CAKE (SushiBar.cs: CakeName; Stock, Finished): cut at a wedding or a regular's birthday, never ordered. -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_PressedCake</defName>
+    <label>pressed sushi cake</label>
+    <description>Three tiers of pressed sushi, each of a different cut of fish, built up like a cake and dressed with roe and leaves. Nobody orders it. Kept within reach of a sushi bar, it is cut at a wedding, or when a regular is served on their birthday: four slices, a star each for the four who get one.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/PressedCake</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Nutrition>2.0</Nutrition>
+      <WorkToMake>1500</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_PressedCake</defName>
+    <label>make a pressed sushi cake</label>
+    <description>Press three tiers of sushi into a cake for an occasion. Any fish will do; finer and fresher fish make a better cake. It takes a great deal of fish and a practised cook.</description>
+    <jobString>Building a sushi cake.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>2.25</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_PressedCake>1</OS_Dish_PressedCake>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

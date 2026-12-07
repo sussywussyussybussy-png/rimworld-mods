@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CAKE (OS_Dish_PressedCake, OS_Dish_Make_PressedCake; CakeName, cakeSlices, cakeDay; in Stock and
+// Finished). A tiered cake of pressed sushi, a long piece of work at the counter (Cooking 8, three times the
+// fish of a platter). It is never on the menu: the bar's stock passes over it and nobody orders it. It is
+// cut for an occasion: at a wedding (once that day), or when a regular is served on their birthday. One
+// cake in reach is used and makes four slices; the diner being served and the next three each get one after
+// their plate, worth a star ("and a slice of the cake"). The first cut is announced. It is a dish like any
+// other otherwise: it has a quality and can be eaten at home.
+//
 // PATRON'S GIFT (PatronGift, from EndBanquet; OS_PaintedScreen). After the patron's third perfect evening
 // they send a present for the bar: a painted folding screen, which cannot be built, arrives boxed by the
 // bar and is installed where the player likes (it is beautiful and worth a good deal). After the sixth they
@@ -902,6 +910,8 @@ namespace OpenSeas
         public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
 
         public const string PickledName = "OS_Dish_Pickled";
+        public const string CakeName = "OS_Dish_PressedCake";
+        public int cakeSlices, cakeDay = -1;        // THE CAKE: slices left of the one that is cut; the day a wedding's was cut
         static readonly string[] tastingSides = { "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", "OS_CondimentSet" };
 
         // TASTING PLATE: two different sides, one of each used; false if the bar cannot make one up.
@@ -1302,6 +1312,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
+            Scribe_Values.Look(ref cakeSlices, "cakeSlices");
+            Scribe_Values.Look(ref cakeDay, "cakeDay", -1);
             Scribe_Values.Look(ref shaveLeft, "shaveLeft");
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
             Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
@@ -1614,7 +1626,7 @@ namespace OpenSeas
                 for (int i = 0; i < here.Count; i++)
                 {
                     Thing t = here[i];
-                    if (t != null && Dishes.IsDish(t.def) && t.def != gone && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
+                    if (t != null && Dishes.IsDish(t.def) && t.def.defName != CakeName && t.def != gone && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
                 }
             }
             return list;
@@ -4041,6 +4053,24 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday plate: " + e, 81223411); }
             try { if (!birthdayGuest) BirthdayGift(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a birthday gift: " + e, 81223471); }
+            try
+            {
+                int cakeToday = GenDate.DaysPassed;
+                if (cakeSlices <= 0 && (birthdayGuest || (WeddingNow && cakeDay != cakeToday)))
+                {
+                    Thing cake = InReach(CakeName);
+                    if (cake != null)
+                    {
+                        Thing cut = cake.stackCount > 1 ? cake.SplitOff(1) : cake;
+                        if (!cut.Destroyed) cut.Destroy(DestroyMode.Vanish);
+                        cakeSlices = 4;
+                        if (WeddingNow) cakeDay = cakeToday;
+                        Messages.Message("The cake is cut at " + Label + (birthdayGuest ? " for " + diner.LabelShort + "'s birthday" : " for the wedding") + ": four slices, one each for the next four served.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+                if (cakeSlices > 0) { cakeSlices--; stars += 1f; why += ", and a slice of the cake"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cake: " + e, 81223535); }
             try { Served(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223403); }
             // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
