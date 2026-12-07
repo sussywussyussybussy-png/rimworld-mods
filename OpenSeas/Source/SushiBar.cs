@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SORT THE CARDS (Dialog_BarLedger.cardSort, CardsTable, CardRow; Regulars.Cards(sort, today) in BarProgress.cs).
+// Clicking a heading of the regulars' table sorts by that column: names and usuals by the alphabet, most stamps,
+// biggest tab, kept bottles first, or the next birthday counted on from today. The heading sorted by is marked,
+// and clicking it again goes back to the usual order. The choice lasts until the game is closed; nothing is saved.
+//
 // SETTLING UP DAY (Regulars.SettlingDay, SettleNotice, in BarProgress.cs; in Finished at the tip and with the
 // tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
 // fifth more.
@@ -8309,12 +8314,14 @@ namespace OpenSeas
         static readonly string[] cardHeads = new string[] { "Regular", "Usual", "Stamps", "Tab", "Bottle", "Birthday" };
         static readonly float[] cardWidths = new float[] { 0.20f, 0.30f, 0.12f, 0.15f, 0.09f, 0.14f };
 
+        static int cardSort = -1;           // SORT THE CARDS: the column sorted by, or -1
+
         void CardsTable(Listing_Standard l)
         {
-            List<string[]> rows = Regulars.Cards();
+            List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map));
             if (rows.Count == 0) return;
             l.GapLine();
-            l.Label("The regulars' cards (a birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + "):");
+            l.Label("The regulars' cards (a birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + "; click a heading to sort):");
             CardRow(l.GetRect(22f), cardHeads, true, false);
             for (int i = 0; i < rows.Count; i++) CardRow(l.GetRect(22f), rows[i], false, i % 2 == 1);
             l.GapLine();
@@ -8334,7 +8341,14 @@ namespace OpenSeas
             {
                 float wide = (row.width - 8f) * cardWidths[c];
                 Rect cell = new Rect(x, row.y, wide - 4f, row.height);
-                Widgets.Label(cell, cells[c].Truncate(cell.width));
+                if (heading)
+                {
+                    Widgets.DrawHighlightIfMouseover(cell);
+                    Widgets.Label(cell, (cells[c] + (cardSort == c ? " *" : "")).Truncate(cell.width));
+                    TooltipHandler.TipRegion(cell, cardSort == c ? "Sorted by this column. Click to go back to the usual order (biggest tab first)." : "Click to sort by this column.");
+                    if (Widgets.ButtonInvisible(cell)) cardSort = cardSort == c ? -1 : c;
+                }
+                else Widgets.Label(cell, cells[c].Truncate(cell.width));
                 if (!heading && Mouse.IsOver(cell)) TooltipHandler.TipRegion(cell, cardHeads[c] + ": " + cells[c]);
                 x += wide;
             }

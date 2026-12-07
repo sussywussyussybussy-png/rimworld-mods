@@ -1625,7 +1625,11 @@ namespace OpenSeas
         // The cards on the ledger: one row for each regular, read and never changed. Each row is the name,
         // the usual, the stamps on the card, the tab, the kept bottle and the birthday, as words ready to
         // be drawn in the ledger's table. Whoever owes most comes first, then whoever has most stamps.
-        public static List<string[]> Cards()
+        // SORT THE CARDS: the ledger may ask for another order, by the column clicked (0 name, 1 usual, 2 most
+        // stamps, 3 biggest tab, 4 kept bottles first, 5 next birthday counted on from today); -1 is the order above.
+        public static List<string[]> Cards() { return Cards(-1, 0); }
+
+        public static List<string[]> Cards(int sort, int today)
         {
             var rows = new List<string[]>();
             BarWorld w = BarWorld.Get;
@@ -1634,6 +1638,21 @@ namespace OpenSeas
             for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null) who.Add(w.regulars[i]);
             who.Sort(delegate(Pawn a, Pawn b)
             {
+                int by = 0;
+                if (sort == 0) by = string.Compare(a.LabelShortCap, b.LabelShortCap, StringComparison.OrdinalIgnoreCase);
+                else if (sort == 1)
+                {
+                    ThingDef ua = Usual(a), ub = Usual(b);
+                    by = string.Compare(ua == null ? "~" : ua.label, ub == null ? "~" : ub.label, StringComparison.OrdinalIgnoreCase);
+                }
+                else if (sort == 2) by = StampsOn(b).CompareTo(StampsOn(a));
+                else if (sort == 4) by = (HasBottle(b) ? 1 : 0).CompareTo(HasBottle(a) ? 1 : 0);
+                else if (sort == 5)
+                {
+                    int da = ((BirthdayOf(a) - today) % 60 + 60) % 60, db = ((BirthdayOf(b) - today) % 60 + 60) % 60;
+                    by = da.CompareTo(db);
+                }
+                if (by != 0) return by;
                 int byTab = Tab(b).CompareTo(Tab(a));
                 if (byTab != 0) return byTab;
                 return StampsOn(b).CompareTo(StampsOn(a));
