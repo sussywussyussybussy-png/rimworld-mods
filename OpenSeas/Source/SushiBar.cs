@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FIRST CHILD (BarWorld.coupleChildMet; ChildYears, childBill; in Finished). Two years (120 days) after
+// their wedding the bar's couple have a child, and bring it. The child is not a pawn: it is told of on the
+// plate of the first of the pair (BarWorld.coupleA) whenever both halves are on the map. It eats a half
+// portion, which is half the dish's value on the bill. It is never served drink. And it judges nothing but
+// the sweets: with a matcha sweet in reach it has one (the sweet is used) and the plate is half a star
+// better; with none, a quarter star worse. The first time, a letter says the couple have brought their
+// child. A new couple starts again with no child.
+//
 // SEATS FOR TWO (PairFor, PairSeat, pairsSeated; in the queue's seating and in Finished). When the one at the
 // head of the queue is half of the bar's couple (Regulars.OtherHalf) and the other half is on the map as a
 // guest and not yet eating, the two are seated together or not yet: the free seat is theirs only if a seat
@@ -3335,6 +3343,9 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE FIRST CHILD
+        public const int ChildYears = 120;      // days after the wedding
+        float childBill;                        // the half portion, waiting for the price to be worked out
         // SEATS FOR TWO
         public int pairsSeated;
         Pawn PairFor(Pawn p)
@@ -8297,6 +8308,26 @@ namespace OpenSeas
                 if (half != null)
                 {
                     if (half.Spawned && half.Map == Map) { stars += 0.5f; why += ", here with their other half"; }
+                    // THE FIRST CHILD
+                    BarWorld kw = BarWorld.Get;
+                    if (kw != null && diner == kw.coupleA && half.Spawned && half.Map == Map && kw.coupleWed >= 0 && GenDate.DaysPassed - kw.coupleWed >= ChildYears)
+                    {
+                        childBill = value * 0.5f;
+                        Thing treat = InReach(SweetName);
+                        if (treat != null)
+                        {
+                            UseNote(treat);
+                            Thing oneTreat = treat.stackCount > 1 ? treat.SplitOff(1) : treat;
+                            if (!oneTreat.Destroyed) oneTreat.Destroy(DestroyMode.Vanish);
+                            stars += 0.5f; why += ", their child having a half portion and a sweet, and approving of the sweet";
+                        }
+                        else { stars -= 0.25f; why += ", their child having a half portion and finding nothing sweet to follow it"; }
+                        if (!kw.coupleChildMet)
+                        {
+                            kw.coupleChildMet = true;
+                            Find.LetterStack.ReceiveLetter("The couple's child", diner.LabelShort + " and " + half.LabelShort + ", who were married at " + Label + ", have brought their child to the bar for the first time. From now on, when the two of them come together the child comes too: it eats a half portion (paid for), is not served drink, and judges nothing but the sweets. Keep matcha sweets in reach.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                        }
+                    }
                     int mySeat = seats.IndexOf(diner), theirSeat = seats.IndexOf(half);       // SEATS FOR TWO
                     if (mySeat >= 0 && theirSeat >= 0 && Mathf.Abs(mySeat - theirSeat) == 1) { stars += 0.25f; why += ", side by side"; }
                     BarWorld cw = BarWorld.Get;
@@ -8776,6 +8807,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate at the wedding: " + e, 81223443); }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
+            if (childBill > 0f) { price += childBill * (1.1f + 0.9f * reputation / 100f); childBill = 0f; }      // THE FIRST CHILD
             try { PatronPostPlate(fish, diner, purse, feast, ref price); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's letters at the plate: " + e, 81223699); }
             try

@@ -73,6 +73,7 @@ namespace OpenSeas
         public List<Pawn> lifers = new List<Pawn>();    // KITTEN FOR A REGULAR: regulars for life, never lost to a bad review
         public bool coupleFireworks;    // FIREWORKS FOR A WEDDING: theirs ended under fireworks, and they remember
         public Pawn coupleA, coupleB;   // THE COUPLE: the pair whose wedding went well
+        public bool coupleChildMet;     // THE FIRST CHILD: the couple's child has been to the bar
         public int coupleDay = -1, coupleWed = -1, coupleCalled = -1;   // day of the year of the wedding; the day it was held and the day they were last sent for, by days passed
         public Pawn graduateTeacher;    // LINEAGE: who taught the graduate, and at which bar
         public string graduateHouse;
@@ -555,6 +556,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref coupleDay, "coupleDay", -1);
             Scribe_Values.Look(ref coupleWed, "coupleWed", -1);
             Scribe_Values.Look(ref coupleCalled, "coupleCalled", -1);
+            Scribe_Values.Look(ref coupleChildMet, "coupleChildMet");
             Scribe_Values.Look(ref graduateHouse, "graduateHouse");
             Scribe_Collections.Look(ref graduated, "graduated", LookMode.Reference);
             Scribe_Values.Look(ref bookLine, "bookLine");
@@ -2049,6 +2051,7 @@ namespace OpenSeas
             w.regulars.Add(b); w.regularSeen.Add(now); w.regularUsual.Add(""); w.regularTab.Add(0);
             Keep(a, true); Keep(b, true);
             w.coupleA = a; w.coupleB = b;
+            w.coupleChildMet = false;
             w.coupleDay = GenLocalDate.DayOfYear(bar.Map);
             w.coupleWed = GenDate.DaysPassed;
             w.coupleCalled = GenDate.DaysPassed;
