@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BOOKING ALERT (BookingShort; Alert_Booking in BookingAlert.cs). What today's booking still wants that the
+// bar's stock cannot answer, as lines for the alert on the right of the screen. A wedding booked for today:
+// fewer plates in stock than guests, or no legendary dish for the centrepiece. A banquet within a day: fewer
+// plates of a course's style than the party is owed (a course of "anything" counts every plate), or none of
+// the fish the magnate asked for. A regular's birthday booked at this bar: no pressed cake in reach. The
+// list is empty when nothing is booked or nothing is short.
+//
 // THE FIRST CHILD (BarWorld.coupleChildMet; ChildYears, childBill; in Finished). Two years (120 days) after
 // their wedding the bar's couple have a child, and bring it. The child is not a pawn: it is told of on the
 // plate of the first of the pair (BarWorld.coupleA) whenever both halves are on the map. It eats a half
@@ -3343,6 +3350,53 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // BOOKING ALERT
+        public List<string> BookingShort()
+        {
+            List<string> miss = new List<string>();
+            if (!Spawned) return miss;
+            int day = GenLocalDate.DayOfYear(Map), now = Find.TickManager.TicksGame;
+            bool wed = weddingStage == 1 && weddingDay == day;
+            bool feastSoon = banquetStage == 2 && banquetAt - now < Day;
+            BarWorld w = BarWorld.Get;
+            bool birth = w != null && w.birthday != null && w.birthdayBar == this;
+            if (!wed && !feastSoon && !birth) return miss;
+            List<Thing> stock = Stock();
+            int plates = 0, legendary = 0, ofFish = 0;
+            int[] byStyle = new int[8];
+            for (int i = 0; i < stock.Count; i++)
+            {
+                Thing t = stock[i];
+                if (t == null) continue;
+                plates += t.stackCount;
+                QualityCategory q;
+                if (t.TryGetQuality(out q) && q == QualityCategory.Legendary) legendary += t.stackCount;
+                int st = Diners.StyleOf(t.def);
+                if (st >= 0 && st < byStyle.Length) byStyle[st] += t.stackCount;
+                if (banquetFish != null)
+                {
+                    CompIngredients ing = t.TryGetComp<CompIngredients>();
+                    if (ing != null && ing.ingredients != null && ing.ingredients.Contains(banquetFish)) ofFish += t.stackCount;
+                }
+            }
+            if (wed)
+            {
+                if (plates < weddingGuests) miss.Add("The wedding tonight at " + Label + ": " + plates + " plates in stock for " + weddingGuests + " guests");
+                if (legendary == 0) miss.Add("The wedding tonight at " + Label + ": no legendary dish for the centrepiece");
+            }
+            if (feastSoon)
+            {
+                for (int i = 0; i < banquetStyles.Count; i++)
+                {
+                    int st = banquetStyles[i];
+                    int have = st == Diners.Any || st < 0 || st >= byStyle.Length ? plates : byStyle[st];
+                    if (have < banquetPer) miss.Add("The banquet at " + Label + ": " + have + " of " + banquetPer + " plates for the course of " + Diners.TasteLabel(st));
+                }
+                if (banquetFish != null && ofFish == 0) miss.Add("The banquet at " + Label + ": nothing made of " + banquetFish.label + ", which the magnate asked for");
+            }
+            if (birth && InReach(CakeName) == null) miss.Add(w.birthday.LabelShort + "'s birthday at " + Label + ": no pressed cake in reach to cut");
+            return miss;
+        }
         // THE FIRST CHILD
         public const int ChildYears = 120;      // days after the wedding
         float childBill;                        // the half portion, waiting for the price to be worked out
