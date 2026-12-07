@@ -6485,7 +6485,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <effectWorking>Smith</effectWorking>
-    <soundWorking>Recipe_Woodcutting</soundWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
     <workAmount>500</workAmount>
     <ingredients>
       <li>

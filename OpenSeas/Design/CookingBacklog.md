@@ -4539,8 +4539,8 @@ Built:
 - Art: `reminder_card()`, `Textures/OpenSeas/Cooking/ReminderCard.png` (made blind).
 
 Check:
-- The recipe shows at the crafting spot (`effectWorking` Smith and `soundWorking` Recipe_Woodcutting exist in
-  your version; change them if the def errors on load).
+- The recipe shows at the crafting spot (`effectWorking` Smith and `soundWorking` Recipe_Smith are the
+  smithy's; change them if the def errors on load).
 - With a Social under 8 host, a booking and cards in the ring: at noon the cards are used and the booking is
   confirmed (or cancels then). The cards must be one stack of at least as many as the bookings.
 - Made from wood only; the idea also said paper, which the game has not.
