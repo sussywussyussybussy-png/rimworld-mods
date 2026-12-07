@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SEATS FOR TWO (PairFor, PairSeat, pairsSeated; in the queue's seating and in Finished). When the one at the
+// head of the queue is half of the bar's couple (Regulars.OtherHalf) and the other half is on the map as a
+// guest and not yet eating, the two are seated together or not yet: the free seat is theirs only if a seat
+// next to it is free as well (not the regulars' corner, not a seat held for a booking), and then both sit at
+// once, the other half leaving the queue if they were in it. If there is no pair of seats the couple wait
+// and the seat goes to the first in the queue who is not one of them. Seated side by side, each plate has a
+// quarter star more ("side by side"), on top of what being here together already gives. They still order a
+// plate each: the idea's shared order was not built.
+//
 // LEFTOVER SLICES (LeftoverSlices, beside CloseUp in BarTick; OS_LeftoverSlice). Slices of a cut cake that
 // have not been handed out when the bar's hours are over and its seats are empty go to the staff: the host
 // first, then the apprentice, one each while slices last (so a single slice goes to the host alone). Each
@@ -3326,6 +3335,28 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // SEATS FOR TWO
+        public int pairsSeated;
+        Pawn PairFor(Pawn p)
+        {
+            Pawn half = Regulars.OtherHalf(p);
+            if (half == null || !half.Spawned || half.Map != Map || half.Downed || half.Dead || !BarMap.IsGuest(half)) return null;
+            if (seats.Contains(half) || (half.jobs != null && half.jobs.curDriver is JobDriver_DineAtBar)) return null;
+            return half;
+        }
+        int PairSeat(int i, Pawn half, int now)
+        {
+            for (int k = 0; k < 2; k++)
+            {
+                int j = k == 0 ? i + 1 : i - 1;
+                if (j < 0 || j >= SeatCount || !SeatFree(j)) continue;
+                if (j == 0 && CornerOn) continue;
+                if (heldUntil > now && j == SeatCount - 1 && !BanquetOn) continue;
+                if (!half.CanReach(SeatCell(j), PathEndMode.OnCell, Danger.Some)) continue;
+                return j;
+            }
+            return -1;
+        }
         // LEFTOVER SLICES
         void LeftoverSlices()
         {
@@ -3901,6 +3932,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadPatronSeat, "hadPatronSeat");
             Scribe_Values.Look(ref chairSlight, "chairSlight");
             Scribe_Values.Look(ref screenHid, "screenHid");
+            Scribe_Values.Look(ref pairsSeated, "pairsSeated");
             Scribe_Values.Look(ref cakeShownDay, "cakeShownDay", -1);
             Scribe_Values.Look(ref nextPatronLetter, "nextPatronLetter");
             Scribe_Values.Look(ref patronFishUntil, "patronFishUntil");
@@ -5690,11 +5722,43 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
                     }
                     Pawn first = queue[at];
+                    // SEATS FOR TWO
+                    Pawn pairHalf = null; int pairAt = -1; bool pairWaits = false;
+                    try
+                    {
+                        pairHalf = PairFor(first);
+                        if (pairHalf != null)
+                        {
+                            pairAt = PairSeat(i, pairHalf, now);
+                            if (pairAt < 0)
+                            {
+                                pairHalf = null;
+                                int other = -1;
+                                for (int q = 0; q < queue.Count && other < 0; q++) if (Regulars.OtherHalf(queue[q]) == null) other = q;
+                                if (other < 0) pairWaits = true;
+                                else { at = other; first = queue[at]; }
+                            }
+                        }
+                    }
+                    catch (Exception e) { pairHalf = null; pairAt = -1; Log.ErrorOnce("[Open Seas] seats for two: " + e, 81223704); }
+                    if (pairWaits) { full = false; continue; }
                     queue.RemoveAt(at); queued.RemoveAt(at);
                     if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some))
                     {
                         if (earlyIds.Remove(first.thingIDNumber)) earlySeated++;
                         Seat(first, i);
+                        if (pairHalf != null && pairAt >= 0)
+                        {
+                            try
+                            {
+                                int hq = queue.IndexOf(pairHalf);
+                                if (hq >= 0) { queue.RemoveAt(hq); queued.RemoveAt(hq); }
+                                Seat(pairHalf, pairAt);
+                                pairsSeated++;
+                                Messages.Message(first.LabelShort + " and " + pairHalf.LabelShort + " waited for two seats together at " + Label + ", and have sat down side by side.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+                            }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] seating the other half: " + e, 81223705); }
+                        }
                         try { GoldSeated(first, now); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223490); }
                         continue;
@@ -8233,6 +8297,8 @@ namespace OpenSeas
                 if (half != null)
                 {
                     if (half.Spawned && half.Map == Map) { stars += 0.5f; why += ", here with their other half"; }
+                    int mySeat = seats.IndexOf(diner), theirSeat = seats.IndexOf(half);       // SEATS FOR TWO
+                    if (mySeat >= 0 && theirSeat >= 0 && Mathf.Abs(mySeat - theirSeat) == 1) { stars += 0.25f; why += ", side by side"; }
                     BarWorld cw = BarWorld.Get;
                     coupleDay = cw != null && GenLocalDate.DayOfYear(Map) == cw.coupleDay && GenDate.DaysPassed != cw.coupleWed;
                 }
