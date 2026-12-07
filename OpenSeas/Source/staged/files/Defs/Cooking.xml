@@ -5571,4 +5571,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE IRON REMEMBERS (Leviathan.cs, Watchers): watched a Devil Whale circle off a shore where an old iron hangs. -->
+  <ThoughtDef>
+    <defName>OS_WatchedWhaleKin</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the Devil Whale circle</label>
+        <description>It did not go straight by. It slowed off our shore and turned one long circle, as if it were looking for something we have on the wall. Then it went on. I will not forget that.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

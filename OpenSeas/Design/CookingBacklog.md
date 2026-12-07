@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 250 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 251 (the top idea in the backlog at the bottom, "The inspector eats"). The next leviathan round is round 250. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 251** (the top idea in the backlog at the bottom, "The inspector eats"). The next leviathan round is round 260. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -36,21 +36,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 9. ~~**The iron at the bar.**~~ Done in round 220.
 10. ~~**Ambergris on the water.**~~ Done in round 230.
 11. ~~**The song at night.**~~ Done in round 240.
-12. **The iron remembers.** While an old iron is mounted on the map, the scarred whale's kin know it: the next
-    Devil Whale to pass circles a little longer off that shore, and those who come out to watch it get a
-    stronger memory.
+12. ~~**The iron remembers.**~~ Done in round 250.
 13. **The slick.** Perfume poured on the water shows: a pale slick is drawn on the sea where it lies for the
     rest of the pass, and fish caught within it that day are a step finer.
 14. **Answering the song.** A colonist awake and out of doors when the song comes may answer it on a horn or a
     shell (a new small item): the next Devil Whale to pass is a little slower to anger at that shore.
+15. **The circle counted.** A colonist who watches the whale circle off the iron's shore twice says so: on the
+    second such passing the old iron gains a line in its inspect text and a little beauty, once.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 250: the top idea in the backlog at the bottom** (it is "The inspector eats"). Rounds 1 to
-249 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 251: the top idea in the backlog at the bottom** (it is "The inspector eats"). Rounds 1 to
+250 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3353,6 +3353,20 @@ While the colony is ahead in a feud (more of the rival's people seen off than ba
 ### Part 6 round 249, loyal to the house
 
 A cook paid a bonus to stay a second time becomes loyal to the house: a letter says so, they get a 60 day pride (`OS_LoyalToTheHouse`, +3), and no further bonus is ever needed for them. When the rival next tries the best cook and that cook is loyal, the offer is sent back unopened with a message, the pride is renewed, and the rival asks nobody here again for the rest of that feud. Code: `BarWorld.bonusOnce`, `loyalCooks`, `loyalTold`; `Rival.PayBonus` and `Rival.Poach` in `BarProgress.cs`; the thought in `Cooking.xml`. Check: pay one cook two bonuses over two offers, the letter and thought come on the second; lose another feud point, the refusal message shows once and no offer stands in the ledger; a new rival may try once again; save and load in between.
+
+### Round 250 (leviathan round), the iron remembers
+
+Built: `ironKnown`, `ironAt`, `ironBest`, `ironLoop`, `ironTurn` (saved), set in `Arrive` when an
+`OS_OldIronTrophy` is mounted on the map and the whale is not the scarred one; one slow circle to seaward in
+`Passing` at the nearest point of its course to the iron (Leviathan.cs); thought `OS_WatchedWhaleKin` (+8, five
+days) given by `Watchers` in place of `OS_WatchedWhale` on such a pass. Check:
+- With an old iron mounted, bring a whale by (dev: the leviathan arrival). At its nearest point to the iron it
+  slows and turns one full circle (about 860 ticks, radius guessed at 8 to 9 cells), with a message, then goes
+  on and leaves. Watch that the circle stays in the sea and does not carry it over land or off the map edge;
+  the turn rate 0.42 degrees a tick and the speed are guesses.
+- Watchers under open sky get "watched the Devil Whale circle" +8 in place of the +5.
+- No iron, an iron still minified, the scarred whale, or a pass under the sea: no circle, the old thought.
+- Boats in the path during the circle still provoke it as before. Save and load mid-circle.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

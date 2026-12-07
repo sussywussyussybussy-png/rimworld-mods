@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE IRON REMEMBERS (ironKnown, ironAt, ironBest, ironLoop; set in Arrive, used in Passing and Watchers;
+// OS_WatchedWhaleKin). The old iron pulled out of the scarred whale hangs on somebody's wall, and its kin know
+// it. A Devil Whale that comes by in peace while an old iron is mounted on the map slows at the point of its
+// course nearest the iron and swims one slow full circle there, turning to seaward, before it goes on. Those
+// who watch that passing take a stronger memory from it (+8 for five days in place of +5 for three). The
+// scarred whale itself does not do this, and neither does one passing under the sea.
+//
 // THE SONG AT NIGHT (songDue; set in StartWake, Song from the map's tick; OS_Leviathan_Song, OS_WhaleDreamGood,
 // OS_WhaleDreamBad). A Devil Whale that passed in peace is heard again, far off, in the small hours of the
 // next night (between one and four): a long distant call, and a message if this map is being looked at.
@@ -154,6 +161,11 @@ namespace OpenSeas
         public int modeTick;
         public Vector3 head;
         public float heading;            // radians
+        public bool ironKnown;           // THE IRON REMEMBERS: an old iron was mounted here when this one came
+        public Vector3 ironAt;           // where it hangs
+        float ironBest = 99999f;         // the nearest the head has come to it this pass
+        public int ironLoop;             // ticks left of the slow circle (0: not begun or done; -1: done)
+        float ironTurn = 1f;             // which way it circles
         public bool songDue;             // THE SONG AT NIGHT: a peaceful passing not yet sung for
         int songAfter;                   // and not before six hours after it left (not saved)
 
@@ -278,6 +290,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scentOn, "scentOn");
             Scribe_Values.Look(ref songDue, "songDue");
+            Scribe_Values.Look(ref ironKnown, "ironKnown");
+            Scribe_Values.Look(ref ironAt, "ironAt");
+            Scribe_Values.Look(ref ironBest, "ironBest", 99999f);
+            Scribe_Values.Look(ref ironLoop, "ironLoop");
+            Scribe_Values.Look(ref ironTurn, "ironTurn", 1f);
             Scribe_Values.Look(ref scentAt, "scentAt");
             Scribe_Values.Look(ref speed, "speed");
             Scribe_Values.Look(ref goal, "goal");
@@ -397,6 +414,17 @@ namespace OpenSeas
             if (w != null) w.whaleSeen++;
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
+            ironKnown = false; ironLoop = 0; ironBest = 99999f;
+            try
+            {
+                ThingDef ironDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_OldIronTrophy");
+                if (!scarredRun && ironDef != null)
+                {
+                    List<Thing> irons = map.listerThings.ThingsOfDef(ironDef);
+                    if (irons.Count > 0) { ironKnown = true; ironAt = irons[0].DrawPos; }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the iron remembers: " + e, 81223602); }
             MakeParts();
             Log.Message("[Open Seas] the Devil Whale arrives on map " + map.uniqueID + ": head at (" + Mathf.RoundToInt(head.x) + ", " + Mathf.RoundToInt(head.z)
                 + "), crossing through (" + Mathf.RoundToInt(c.x) + ", " + Mathf.RoundToInt(c.y) + "), parts " + (headPawn == null ? "MISSING" : (1 + segs.Count).ToString()) + ".");
@@ -593,7 +621,8 @@ namespace OpenSeas
 
         void Watchers()
         {
-            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedWhale");
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ironKnown ? "OS_WatchedWhaleKin" : "OS_WatchedWhale");
+            if (th == null) th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedWhale");
             bool first = watchDay != GenDate.DaysPassed && watched.Count == 0;
             int n = 0;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
@@ -921,8 +950,33 @@ namespace OpenSeas
                             bend = (cross >= 0f ? -1f : 1f) * 0.9f * (1f - far / 22f);
                         }
                     }
-                    Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x) + weave + bend, 0.6f);
-                    speed = Mathf.MoveTowards(speed, 0.065f, 0.002f);
+                    if (ironKnown && ironLoop == 0 && !Under)
+                    {
+                        // THE IRON REMEMBERS: at the nearest point of its course, begin one slow circle to seaward
+                        Vector3 toIron = ironAt - head; toIron.y = 0f;
+                        float far = toIron.magnitude;
+                        if (far < ironBest) ironBest = far;
+                        else if (far > ironBest + 2f)
+                        {
+                            Vector3 g = goal - head;
+                            float cross = g.x * toIron.z - g.z * toIron.x;
+                            ironTurn = cross >= 0f ? -1f : 1f;
+                            ironLoop = 860;
+                            Messages.Message("The Devil Whale has slowed off the shore where the old iron hangs. It is turning a slow circle there, as if it knew what was taken out of its kin.", new TargetInfo(head.ToIntVec3(), map), MessageTypeDefOf.NeutralEvent, false);
+                        }
+                    }
+                    if (ironLoop > 0)
+                    {
+                        ironLoop--;
+                        if (ironLoop == 0) ironLoop = -1;
+                        Steer(heading + ironTurn * 1f, 0.42f);
+                        speed = Mathf.MoveTowards(speed, 0.055f, 0.002f);
+                    }
+                    else
+                    {
+                        Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x) + weave + bend, 0.6f);
+                        speed = Mathf.MoveTowards(speed, 0.065f, 0.002f);
+                    }
                     surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
                     if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
                     if (modeTick % 30 == 7 && mode == Mode.Passing)
