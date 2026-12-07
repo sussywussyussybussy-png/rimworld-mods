@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TASTING PLATE TALLY (tastingSold, tastingStayed; counted in the diner's wait and in Finished; the ledger).
+// The ledger counts the tasting plates sold to diners kept waiting, and how many of those diners were still
+// there to be served and pay. The difference walked out anyway. One line: "Tasting plates sold: 14, and 11
+// of those diners stayed to be served (79%); 84 silver from the plates." So what the plates are worth as
+// patience can be read. A diner eating their tasting plate now is counted as sold and not yet as stayed.
+//
 // PICKLES ON THE SIDE (in Finished, where the dish of pickles goes out; pauperPickles; the ledger). Most of this
 // idea was already PICKLES (below): pickled radish and scallion, a side for any dish, which keeps. What is new
 // is the pauper. To somebody with a thin purse a dish of pickles is not a stand-in for the right garnish, it is
@@ -2298,6 +2304,7 @@ namespace OpenSeas
             if (all <= 0) return null;
             return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
         }
+        public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
         public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
 
@@ -3033,6 +3040,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref icedTeas, "icedTeas");
             Scribe_Values.Look(ref icedSakes, "icedSakes");
             Scribe_Values.Look(ref pauperPickles, "pauperPickles");
+            Scribe_Values.Look(ref tastingSold, "tastingSold");
+            Scribe_Values.Look(ref tastingStayed, "tastingStayed");
             Scribe_Collections.Look(ref garnishAll, "garnishAll", LookMode.Value);
             Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
@@ -8189,7 +8198,7 @@ namespace OpenSeas
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
             if (shaved) silver += 3;
-            if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; }
+            if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; tastingStayed++; }
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
             // TWO HOSTS: every other plate is the apprentice's
             bool bySecond = SecondAtPost && served % 2 == 1;
@@ -10032,6 +10041,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
+            if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (bar.tastingStayed * 6) + " silver from the plates.");
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
@@ -11173,7 +11183,7 @@ if (!DrawStars(bar, screen))
                 }
                 if (!tasted && waited % 60 == 0 && waited > bar.PatienceAt(pawn.Position) / 2)
                 {
-                    try { if (bar.TastingPlate(pawn)) { tasted = true; waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    try { if (bar.TastingPlate(pawn)) { tasted = true; bar.tastingSold++; waited -= bar.PatienceAt(pawn.Position) / 3; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
                 if (!bar.HostAtPost) return;
