@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WATCHING THE FIREWORKS (WatchFireworks, at the first burst in Festival; OS_WatchedFireworks). When fireworks go
+// up over the bar, after a festival or a wedding, everybody out of doors within thirty cells who is awake and on
+// their feet sees them: colonists, guests, traders, anyone not hostile. Each takes a small good memory (+3 for
+// two days), once for each display. The colony's own people who are not on a forced job, at the bar, or
+// closing up stop where they are for a few seconds and turn to look, then go back to what they were doing.
+//
 // FIREWORKS FOR A WEDDING (whiteWorks; in Wedding and Festival; BarMap.Burst with a kind; FireworkWhite.png;
 // BarWorld.coupleFireworks). A wedding that was a success and whose plates averaged four and a half stars ends
 // the way a good festival does: ten bursts over the bar at closing, but in white and gold. The letter says so.
@@ -4067,6 +4073,37 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- watching the fireworks
+        void WatchFireworks()
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedFireworks");
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            var stop = new List<Pawn>();
+            int saw = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || !p.RaceProps.Humanlike || p.Dead || p.Downed || !p.Awake() || p.InMentalState) continue;
+                if (p.Faction == null || p.HostileTo(Faction.OfPlayer) || p.Position.Roofed(Map)) continue;
+                if (!p.Position.InHorDistOf(Position, 30f)) continue;
+                saw++;
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                if (p.Faction != Faction.OfPlayer || p.Drafted || p.jobs == null) continue;
+                Job cur = p.CurJob;
+                if (cur != null && (cur.playerForced || cur.def == CloseDef || p.jobs.curDriver is JobDriver_DineAtBar)) continue;
+                stop.Add(p);
+            }
+            for (int i = 0; i < stop.Count; i++)
+            {
+                Pawn p = stop[i];
+                Job look = JobMaker.MakeJob(JobDefOf.Wait, Position);
+                look.expiryInterval = 300;
+                p.jobs.StartJob(look, JobCondition.InterruptForced, null, true);
+                if (p.rotationTracker != null) p.rotationTracker.FaceCell(Position);
+            }
+            if (saw > 0) Messages.Message(saw + (saw == 1 ? " person has" : " people have") + " stopped out of doors to watch the fireworks over " + Label + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // ---- mop and bucket
         // MOP AND BUCKET: while the bar is open, one piece of filth in the ring goes every two hours.
         void Mop(int now)
@@ -4476,6 +4513,11 @@ namespace OpenSeas
             if (fireworks > 0 && Spawned)
             {
                 fireworks--;
+                if (fireworks == 9)
+                {
+                    try { WatchFireworks(); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] watching the fireworks: " + e, 81223614); }
+                }
                 try
                 {
                     Vector3 at = DrawPos + new Vector3(Rand.Range(-4f, 4f), 0f, Rand.Range(1f, 6f));

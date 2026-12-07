@@ -5615,4 +5615,18 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- WATCHING THE FIREWORKS (SushiBar.cs, WatchFireworks): out of doors near the bar when the fireworks went up. -->
+  <ThoughtDef>
+    <defName>OS_WatchedFireworks</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the fireworks</label>
+        <description>They went up over the bar one after another, and everybody in the yard stopped and looked up at the same time. It was good to stand there with the others.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
