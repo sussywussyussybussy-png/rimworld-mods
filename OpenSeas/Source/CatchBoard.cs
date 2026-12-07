@@ -565,6 +565,13 @@ namespace OpenSeas
                 if (off != null) lines.Add(off);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cooks' score: " + e, 81223466); }
+            try
+            {
+                // LOW STOCK MARKS (CellarBook.cs)
+                string shortOf = Dialog_CellarBook.ShortLine(map);
+                if (shortOf != null) lines.Add(shortOf);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] low stock marks on the board: " + e, 81223684); }
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
             {
                 if (bar == null || !bar.Spawned) continue;

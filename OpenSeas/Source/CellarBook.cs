@@ -4,6 +4,13 @@
 // condiment sets, pickled fish, cut ice (with how many blocks lie in an ice house) and ambergris. It is read
 // again every couple of seconds while it is open. Things carried by pawns are not counted.
 // It also opens from a bar's ledger, and ends with what each bar used yesterday (CELLAR BOOK FROM THE BAR, SushiBar.cs).
+//
+// LOW STOCK MARKS (BarWorld.cellarMarks; Mark, SetMark, ShortLine; the marks at the foot of the window; the
+// catch board). At the foot of the cellar book each kept thing has a mark: a number set with the - and +
+// buttons beside it (steps of five, nothing below nought; nought is no mark). When the map has fewer of the
+// thing in store than its mark, its line under "In store" is drawn red with the mark beside it, and the catch
+// board says "The cellar is short of ..." with every such thing and how many there are against how many are
+// wanted. The marks are the colony's, the same on every map, and are saved.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -22,6 +29,38 @@ namespace OpenSeas
 
         static readonly string[] kept = { Building_SoyCask.SoyName, Building_SoyCask.AgedName, Building_SoyCask.VintageName, "OS_Sake", "OS_TeaLeaves", "OS_TeaPot", "OS_Matcha",
             "OS_CondimentSet", Building_SoyCask.AgedSetName, "OS_Dish_Pickled", "OS_Miso", "OS_FishStock", IceCutting.BlockName, "OS_Ambergris" };
+
+        // LOW STOCK MARKS
+        public static int Mark(string defName)
+        {
+            BarWorld w = BarWorld.Get;
+            int n;
+            if (w == null || w.cellarMarks == null || !w.cellarMarks.TryGetValue(defName, out n)) return 0;
+            return n;
+        }
+        public static void SetMark(string defName, int n)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            if (w.cellarMarks == null) w.cellarMarks = new Dictionary<string, int>();
+            if (n <= 0) w.cellarMarks.Remove(defName); else w.cellarMarks[defName] = n;
+        }
+        // What this map's cellar is short of, for the catch board; null if nothing.
+        public static string ShortLine(Map map)
+        {
+            if (map == null) return null;
+            string s = "";
+            for (int i = 0; i < kept.Length; i++)
+            {
+                int mark = Mark(kept[i]);
+                if (mark <= 0) continue;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(kept[i]);
+                if (def == null) continue;
+                int n = Count(map, def);
+                if (n < mark) s += (s.Length > 0 ? ", " : "") + def.label + " (" + n + " of " + mark + ")";
+            }
+            return s.Length == 0 ? null : "The cellar is short of " + s + ".";
+        }
 
         // CELLAR BOOK FROM THE BAR (SushiBar.cs): is this one of the kept things?
         public static bool Keeps(string defName)
@@ -67,7 +106,8 @@ namespace OpenSeas
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(kept[i]);
                 if (def == null) continue;
                 int n = Count(map, def);
-                string line = "  " + def.LabelCap + ": " + n;
+                int lowMark = Mark(kept[i]);                    // LOW STOCK MARKS: a line that begins with ! is drawn red
+                string line = (lowMark > 0 && n < lowMark ? "!" : "") + "  " + def.LabelCap + ": " + n + (lowMark > 0 ? " (mark " + lowMark + ")" : "");
                 if (n > 0) line += "  (" + (n * def.BaseMarketValue).ToString("0") + " silver)";
                 if (kept[i] == IceCutting.BlockName && n > 0)
                 {
@@ -118,7 +158,25 @@ namespace OpenSeas
             l.Label("The cellar book");
             Text.Font = GameFont.Small;
             l.GapLine();
-            for (int i = 0; i < lines.Count; i++) { if (lines[i].Length == 0) l.Gap(8f); else l.Label(lines[i]); }
+            for (int i = 0; i < lines.Count; i++)
+            {
+                if (lines[i].Length == 0) l.Gap(8f);
+                else if (lines[i][0] == '!') { Color was = GUI.color; GUI.color = new Color(1f, 0.45f, 0.4f); l.Label(lines[i].Substring(1)); GUI.color = was; }
+                else l.Label(lines[i]);
+            }
+            // LOW STOCK MARKS: a mark for each kept thing
+            l.Gap(8f);
+            l.Label("Marks (below its mark a thing is shown in red, and the catch board says so):");
+            for (int i = 0; i < kept.Length; i++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(kept[i]);
+                if (def == null) continue;
+                Rect row = l.GetRect(26f);
+                int mark = Mark(kept[i]);
+                Widgets.Label(new Rect(row.x + 12f, row.y + 2f, row.width - 150f, 24f), def.LabelCap + ": " + (mark <= 0 ? "no mark" : mark.ToString()));
+                if (Widgets.ButtonText(new Rect(row.xMax - 130f, row.y, 60f, 24f), "- 5")) { SetMark(kept[i], Mathf.Max(0, mark - 5)); lines = null; }
+                if (Widgets.ButtonText(new Rect(row.xMax - 64f, row.y, 60f, 24f), "+ 5")) { SetMark(kept[i], mark + 5); lines = null; }
+            }
             height = Mathf.Max(200f, l.CurHeight + 20f);
             l.End();
             Widgets.EndScrollView();
