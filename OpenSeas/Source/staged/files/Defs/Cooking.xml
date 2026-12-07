@@ -5062,4 +5062,18 @@
     <reportString>sitting late at the sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- HANGOVER BREAKFAST (Building_SushiBar.HangoverBreakfast): a stew the morning after a lock-in. -->
+  <ThoughtDef>
+    <defName>OS_HangoverStew</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stew the morning after</label>
+        <description>A hot stew was waiting by the bar this morning, after the night I had. Somebody thought of me.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HANGOVER BREAKFAST (hangPawn, hangDay; set in LockIn; HangoverBreakfast in BarTick; HasStew; OS_HangoverStew).
+// The morning after a lock-in the host wants a stew. From six the next morning, once they are up and on the
+// bar's map, the first stew in the bar's stock ring (fish stew or any dish of the stew style) is theirs: it is
+// used up, the quarter of rest the late night cost them comes back at once, they are fed by it, and they
+// remember it kindly for a day. With no stew by the bar they stay tired, and the wish lapses at midnight. So
+// that the player can keep one by, the bar says so when the door is locked ("no stew in reach for the
+// morning") and its inspect pane carries the reminder until the stew is eaten or the day is over.
+//
 // THE LOCK-IN, SHOWN (lockGuest, lockSeat, lockUntil; StageLockIn in BarTick; JobDriver_LockInSit,
 // OS_LockInSit). The lock-in used to be a message and nothing to see. Now, when the door is locked for a
 // regular, the two of them stay: as soon as the regular has got up from their plate they are sent back to
@@ -1213,6 +1221,45 @@ namespace OpenSeas
             }
         }
 
+        // HANGOVER BREAKFAST
+        public Pawn hangPawn;
+        public int hangDay = -1;
+
+        Thing StewInStock()
+        {
+            List<Thing> stock = Stock();
+            for (int i = 0; i < stock.Count; i++) if (Diners.StyleOf(stock[i].def) == Diners.Stew) return stock[i];
+            return null;
+        }
+
+        bool HasStew() { return StewInStock() != null; }
+
+        void HangoverBreakfast()
+        {
+            if (hangPawn == null) return;
+            int today = GenDate.DaysPassed;
+            if (!Spawned || today > hangDay || hangPawn.Dead || hangPawn.Destroyed) { hangPawn = null; return; }
+            if (today < hangDay || GenLocalDate.HourOfDay(Map) < 6) return;
+            Pawn p = hangPawn;
+            if (!p.Spawned || p.Map != Map || !p.Awake() || p.Downed || p.Drafted || p.InMentalState) return;
+            Thing stew = StewInStock();
+            if (stew == null) return;
+            string what = stew.LabelNoCount;
+            float nutrition = stew.def.GetStatValueAbstract(StatDefOf.Nutrition);
+            Thing eaten = stew.stackCount > 1 ? stew.SplitOff(1) : stew;
+            if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
+            hangPawn = null;
+            if (p.needs != null)
+            {
+                if (p.needs.rest != null) p.needs.rest.CurLevel = Mathf.Min(1f, p.needs.rest.CurLevel + 0.25f);
+                if (p.needs.food != null) p.needs.food.CurLevel += nutrition;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_HangoverStew");
+                if (th != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+            }
+            MoteMaker.ThrowText(p.DrawPos, Map, "Stew. Thank the sea", new Color(1f, 0.95f, 0.7f), 3.5f);
+            Messages.Message(p.LabelShort + " had " + what + " from the stock of " + Label + " the morning after the lock-in, and is themselves again.", new LookTargets(p), MessageTypeDefOf.SilentInput, false);
+        }
+
         void HostPlate()
         {
             if (!hostPlate || !Spawned || host == null) return;
@@ -1600,6 +1647,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref shine, "shine");
             Scribe_Values.Look(ref lockDay, "lockDay", -1);
             Scribe_Values.Look(ref lockIns, "lockIns");
+            Scribe_References.Look(ref hangPawn, "hangPawn");
+            Scribe_Values.Look(ref hangDay, "hangDay", -1);
             Scribe_Values.Look(ref musicTips, "musicTips");
             Scribe_Collections.Look(ref jarNames, "jarNames", LookMode.Value);
             Scribe_Collections.Look(ref jarPlates, "jarPlates", LookMode.Value);
@@ -2362,6 +2411,8 @@ namespace OpenSeas
             if (sake == null) return;
             lockDay = day;
             lockIns++;
+            hangPawn = host; hangDay = GenDate.DaysPassed + 1;       // HANGOVER BREAKFAST
+            if (!HasStew()) Messages.Message(host.LabelShort + " will want a fish stew in the morning, and there is none in reach of " + Label + ".", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
             lockGuest = regular; lockSeat = regular.Position; lockUntil = Find.TickManager.TicksGame + 2500 + 300; lockStaged = false;      // THE LOCK-IN, SHOWN
             int bottles = Math.Min(2, sake.stackCount);
             if (bottles >= sake.stackCount) sake.Destroy(DestroyMode.Vanish); else sake.stackCount -= bottles;
@@ -2805,6 +2856,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { WaterHerbs(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
+            try { HangoverBreakfast(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hangover breakfast: " + e, 81223564); }
             try { HostPlate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's plate: " + e, 81223543); }
             try { CoinLuck(); }
@@ -5656,6 +5709,7 @@ namespace OpenSeas
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (hangPawn != null) sb.AppendLine(hangPawn.LabelShort + " wants a stew the morning after the lock-in: " + (HasStew() ? "there is one in reach." : "none in reach."));
             if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
