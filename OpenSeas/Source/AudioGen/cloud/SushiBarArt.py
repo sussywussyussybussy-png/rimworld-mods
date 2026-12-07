@@ -1817,3 +1817,24 @@ def standby_stool():
 
 
 standby_stool()
+
+
+def reminder_card():
+    # REMINDER CARDS: three thin wooden cards fanned, the top one with a burnt mark and a ruled line
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(96, 210), (330, 130), (392, 310), (158, 390)], fill=(0, 0, 0, 60))
+    d.polygon([(80, 190), (314, 110), (376, 290), (142, 370)], fill=(150, 108, 66, 255))
+    d.polygon([(110, 170), (352, 130), (384, 318), (142, 358)], fill=(176, 132, 82, 255))
+    d.rounded_rectangle([130, 150, 380, 340], radius=10, fill=(206, 166, 110, 255))
+    d.rounded_rectangle([130, 150, 380, 340], radius=10, outline=(120, 82, 48, 255), width=6)
+    d.ellipse([160, 180, 230, 250], outline=(70, 40, 26, 255), width=10)             # the burnt mark
+    d.line([(180, 215), (210, 215)], fill=(70, 40, 26, 255), width=8)
+    d.line([(250, 200), (352, 200)], fill=(110, 72, 44, 255), width=7)
+    d.line([(250, 232), (332, 232)], fill=(110, 72, 44, 255), width=7)
+    d.line([(160, 296), (352, 296)], fill=(110, 72, 44, 255), width=5)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'ReminderCard.png')
+
+
+reminder_card()

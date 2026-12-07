@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// REMINDER CARDS (OS_ReminderCard, OS_MakeReminderCards; CardName, cardsSent; in Bookings at noon). Printed
+// cards, cut from wood at a crafting spot, six from five logs. A host with Social 8 confirms the evening's
+// bookings at noon by sending word, as before, and uses no cards. A host with less could not: now, with a
+// stack of cards in the bar's reach holding one for each booking, they send the cards instead (the cards are
+// used, one a booking), and the bookings are confirmed just the same: a party that would have cancelled says
+// so at noon, and one confirmed comes on time. With too few cards nothing is sent and none are used. The bar
+// counts the cards it has sent.
+//
 // CANCELLATION LIST (cancelGuest, standInDay, standInCalled, standIns; in Bookings and the booking book's lines).
 // When the host's word at noon finds that a booked party has cancelled, the host offers the freed evening to
 // one of the bar's regulars who is out in the world (not on the map, alive, still known). A message says who
@@ -3396,6 +3404,22 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // REMINDER CARDS
+        public const string CardName = "OS_ReminderCard";
+        public int cardsSent;
+        bool SendCards()
+        {
+            if (bookings <= 0) return false;
+            Thing cards = InReach(CardName);
+            if (cards == null || cards.stackCount < bookings) return false;
+            int n = bookings;
+            UseNote(cards);
+            Thing used = cards.stackCount > n ? cards.SplitOff(n) : cards;
+            if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
+            cardsSent += n;
+            Messages.Message(host.LabelShort + " has sent " + (n == 1 ? "a reminder card" : n + " reminder cards") + " for this evening's booking at " + Label + ".", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            return true;
+        }
         // CANCELLATION LIST
         public Pawn cancelGuest;
         public int standInDay = -1, standIns;
@@ -4005,6 +4029,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref cardsSent, "cardsSent");
             Scribe_References.Look(ref cancelGuest, "cancelGuest");
             Scribe_Values.Look(ref standInDay, "standInDay", -1);
             Scribe_Values.Look(ref standIns, "standIns");
@@ -7474,6 +7499,11 @@ namespace OpenSeas
             if (households.Count > 0) lines.Add("Regular households: " + string.Join(", ", households.ToArray()) + "." + (sentCount > 0 ? " They have sent " + sentCount + (sentCount == 1 ? " party" : " parties") + " to the bar." : ""));
             if (cancelGuest != null && standInDay == GenLocalDate.DayOfYear(Map)) lines.Add("A party cancelled today: " + cancelGuest.LabelShort + ", a regular, is coming in their place.");
             if (standIns > 0) lines.Add("Cancelled evenings filled by regulars so far: " + standIns + ".");
+            if (takeBookings && host != null && host.skills != null && host.skills.GetSkill(SkillDefOf.Social).Level < 8)
+            {
+                Thing cardStack = InReach(CardName);
+                lines.Add(cardStack != null ? "Reminder cards in reach: " + cardStack.stackCount + ". The host confirms bookings by card at noon, one a booking." : "The host cannot confirm bookings (Social under 8) and there are no reminder cards in reach.");
+            }
             if (!sentName.NullOrEmpty() && bookings > 0 && bookName == sentName) lines.Add("Tonight's " + sentName + " party come on the word of the " + sentBy + " household.");
             if (n == 0) lines.Add("Nothing is booked.");
             return lines;
@@ -7546,7 +7576,10 @@ namespace OpenSeas
             {
                 confirmDay = day;
                 confirmed = false;
-                if (host != null && host.skills != null && host.skills.GetSkill(SkillDefOf.Social).Level >= 8)
+                bool byCard = false;        // REMINDER CARDS
+                try { byCard = host != null && host.skills != null && host.skills.GetSkill(SkillDefOf.Social).Level < 8 && SendCards(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] reminder cards: " + e, 81223715); }
+                if (host != null && host.skills != null && (byCard || host.skills.GetSkill(SkillDefOf.Social).Level >= 8))
                 {
                     if (Rand.Chance(0.125f))
                     {

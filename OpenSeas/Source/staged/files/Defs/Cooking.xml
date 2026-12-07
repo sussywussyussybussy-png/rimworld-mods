@@ -6455,4 +6455,58 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- REMINDER CARDS (SushiBar.cs): cards that let a host of any Social skill confirm the evening's bookings at noon. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ReminderCard</defName>
+    <label>reminder card</label>
+    <description>A thin wooden card with the bar's name burnt into it and a space for the hour. Kept within reach of a sushi bar that takes bookings, one is sent at noon to each party booked for the evening when the host has not the gift of doing it by word (Social under 8). A party sent a card comes, and on time, or says at noon that it will not.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ReminderCard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.02</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeReminderCards</defName>
+    <label>make reminder cards</label>
+    <description>Split wood thin and burn the bar's name into each piece. Five logs make six cards.</description>
+    <jobString>Making reminder cards.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Woodcutting</soundWorking>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_ReminderCard>6</OS_ReminderCard>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
