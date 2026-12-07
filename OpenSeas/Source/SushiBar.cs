@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CATCH OF THE HOUR (CompDish.boat, set in Dishes.Judge; boatFor, filled in Serve and read in Finished). A
+// dish whose main fish had been landed less than an hour when it was cooked, and was not live fish from a
+// tank, is "straight off the boat": the dish says so where it says what it is made of, a stack keeps the
+// word only while every plate on it has it, and at the bar the plate is worth a quarter star, said in the
+// review. The hour is read off how far the fish had gone towards rotting, so fish frozen the moment it was
+// landed counts as well however long it lay in the freezer.
+//
 // YESTERDAY'S FISH (heldBack, StaleDays; where Serve has settled on a plate; a line in the ledger and the bar's
 // text). The critic and a magnate are not handed a dish whose fish was three days landed or more when it was
 // cooked (CompDish.age) while a dish of the same fish cooked fresher stands in the stock ring: the freshest
@@ -1827,6 +1834,7 @@ namespace OpenSeas
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
         public const int FeedScraps = 3, StarveDays = 3;
+        List<int> boatFor = new List<int>();                // CATCH OF THE HOUR: diners whose plate is straight off the boat (not saved)
         public int heldBack;                                // YESTERDAY'S FISH: plates kept from the critic or a magnate
         public const float StaleDays = 3f;
         public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
@@ -6675,6 +6683,7 @@ namespace OpenSeas
             lastCook = cd == null ? null : cd.madeBy;
             lastGrade = cd == null ? FishGrade.Ordinary : cd.grade;
             lastLive = cd != null && cd.live;
+            if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -7210,6 +7219,7 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
+            if (diner != null && boatFor.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", the fish straight off the boat"; }
             if (dining != null && dining.liveCut && fish != null)
             {
                 why += ", cut from live " + fish.label;

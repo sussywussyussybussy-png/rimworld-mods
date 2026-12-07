@@ -236,6 +236,7 @@ namespace OpenSeas
         public string cook;             // who made a named dish, by their short name; null on the rest
         public bool released;           // RESERVED FOR THE BAR: a named dish the colony may eat at home after all
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
+        public bool boat;               // CATCH OF THE HOUR (SushiBar.cs): its fish was landed within the hour of cooking, and was not from a tank
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
@@ -250,6 +251,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref released, "osReleased");
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref age, "osAge", -1f);
+            Scribe_Values.Look(ref boat, "osBoat");
         }
 
         // A named dish says so wherever it is labelled.
@@ -269,7 +271,7 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.released = released; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -279,6 +281,7 @@ namespace OpenSeas
             CompDish o = otherStack == null ? null : otherStack.TryGetComp<CompDish>();
             if (o == null) return;
             if (!o.live) live = false;
+            if (!o.boat) boat = false;
             if (age >= 0f && (o.age < 0f || o.age > age)) age = o.age;
         }
 
@@ -287,6 +290,7 @@ namespace OpenSeas
         {
             if (fish == null) return null;
             if (live) return "live " + fish.label;
+            if (boat) return fish.label + " straight off the boat";
             if (age < 0f) return fish.label;
             int days = Mathf.FloorToInt(age);
             if (days <= 0) return fish.label + " landed that day";
@@ -673,6 +677,7 @@ namespace OpenSeas
                     if (rot != null && rot.RotProgress / 60000f > oldest) oldest = rot.RotProgress / 60000f;
                 }
                 dishComp.age = oldest;
+                dishComp.boat = !allLive && oldest < 1f / 24f;        // CATCH OF THE HOUR
             }
             int tier = Mathf.RoundToInt(tierSum / weight);
             float fresh = freshSum / weight;
