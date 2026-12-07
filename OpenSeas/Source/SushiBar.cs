@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SAME TABLE (tableName, tableWish, tableEvenings, tableDue, households; in Bookings and Finished;
+// a line in BookingLines). A party that booked by name and had what it asked for comes back: six to
+// fourteen days later, on a day the bar takes bookings, the day's booking is theirs again, under the same
+// name and with the same wish (a message says so). Each evening their wish is met counts; a wish not met
+// ends it, and so does the bar not taking their booking within fifteen days of the day they meant to come.
+// After three such evenings the name is written down as a regular household (a message; reputation +2).
+// A household goes on coming back the same way, and its plate leaves half as much again in tips whether
+// or not the wish was met that night; only the bar failing to take their booking loses them.
+//
 // BOOKING BOOK (BookingLines; the "Booking book" button): see BookingBook.cs.
 //
 // THE COUPLE COME BACK (BarWorld.coupleA, coupleB, coupleDay, coupleWed, coupleCalled; Regulars.Couple and
@@ -1053,6 +1062,9 @@ namespace OpenSeas
         public const int SmileDays = 5;                     // more days running than this and the smile wears thin
         public string bookName;                     // whose booking it is, and what they asked for (0: nothing)
         public int bookWish;
+        public string tableName;                    // THE SAME TABLE: the party that will come back, what they ask for,
+        public int tableWish, tableEvenings, tableDue = -1;     // how many evenings it was met, and the day (days passed) they come again
+        public List<string> households = new List<string>();    // names that count as regular households
         public const int WishDay = 6;
         static readonly string[] bookNames = { "Okuda", "Vance", "Maro", "Sellick", "Itsuki", "Corbray", "Teng", "Halloran", "Mizuno", "Arkwright", "Sato", "Delacroix", "Brandt", "Oyelaran", "Kessler", "Nakamura" };
 
@@ -1341,6 +1353,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookings, "bookings");
             Scribe_Values.Look(ref bookedDay, "bookedDay", -1);
             Scribe_Values.Look(ref bookName, "bookName");
+            Scribe_Values.Look(ref tableName, "tableName");
+            Scribe_Values.Look(ref tableWish, "tableWish");
+            Scribe_Values.Look(ref tableEvenings, "tableEvenings");
+            Scribe_Values.Look(ref tableDue, "tableDue", -1);
+            Scribe_Collections.Look(ref households, "households", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
@@ -3388,6 +3406,13 @@ namespace OpenSeas
                 }
             }
             if (exportDef != null) { n++; lines.Add("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver, " + (Mathf.Max(0, exportUntil - now) / (float)Day).ToString("0.#") + " days left."); }
+            if (!tableName.NullOrEmpty() && tableDue >= 0)
+            {
+                n++;
+                int inDays = Mathf.Max(0, tableDue - GenDate.DaysPassed);
+                lines.Add("The " + tableName + " party mean to come back " + (inDays == 0 ? "any day now" : "in about " + inDays + (inDays == 1 ? " day" : " days")) + ", for " + WishLabel(tableWish) + " (" + tableEvenings + (tableEvenings == 1 ? " evening" : " evenings") + " to their liking so far).");
+            }
+            if (households.Count > 0) lines.Add("Regular households: " + string.Join(", ", households.ToArray()) + ".");
             if (n == 0) lines.Add("Nothing is booked.");
             return lines;
         }
@@ -3427,15 +3452,25 @@ namespace OpenSeas
             if (day != bookedDay && h >= openHour - 2 && h < BookHour)
             {
                 bookedDay = day;
+                if (!tableName.NullOrEmpty() && tableDue >= 0 && GenDate.DaysPassed > tableDue + 15) { tableName = null; tableDue = -1; tableEvenings = 0; }
                 bookingsCalled = false;
                 if (!takeBookings || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 if (weddingStage >= 1 && weddingDay == day) return;
                 if (openHour > BookHour || closeHour < BookHour + 2) return;
                 int n = DayOffToday ? 0 : Rand.Chance((0.25f + reputation / 200f) * (takeDeposit ? 0.5f : 1f)) ? (reputation >= 60f && Rand.Chance(0.4f) ? 2 : 1) : 0;
+                bool back = !DayOffToday && !tableName.NullOrEmpty() && tableDue >= 0 && GenDate.DaysPassed >= tableDue;
+                if (back && n == 0) n = 1;
                 if (n == 0) return;
                 bookings = n;
                 bookName = bookNames.RandomElement();
                 bookWish = BarProgress.FishOfDay != null && Rand.Chance(0.3f) ? WishDay : Rand.RangeInclusive(Diners.Raw, Diners.Stew);
+                if (back)
+                {
+                    bookName = tableName;
+                    bookWish = tableWish == WishDay && BarProgress.FishOfDay == null ? Diners.Raw : tableWish;
+                    tableDue = -1;
+                    Messages.Message("The " + tableName + " party " + (households.Contains(tableName) ? "(a regular household) " : "") + "are coming back to " + Label + ", and ask for the same as last time.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
                 Messages.Message((n == 1 ? "A seat is" : "Two seats are") + " booked at " + Label + " for this evening, from " + BookHour + "h, in the name of " + bookName + ". They have asked for " + WishLabel(bookWish) + ": have it in the stock and their tip is doubled. Keep the host free.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
             if (heldUntil > 0 && now >= heldUntil)
@@ -4555,6 +4590,33 @@ namespace OpenSeas
                 string party = dining.wishName.NullOrEmpty() ? "they" : "the " + dining.wishName + " party";
                 if (granted) { tip = Mathf.Max(tip, 0.1f) * 2f; why += ", and " + party + " had " + WishLabel(dining.wish) + ", as asked when booking"; }
                 else why += ", though " + party + " had asked for " + WishLabel(dining.wish) + " when booking";
+                try
+                {
+                    string tn = dining.wishName;
+                    if (!tn.NullOrEmpty())
+                    {
+                        bool house = households.Contains(tn);
+                        if (house) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a household that always books here"; }
+                        if (granted || house)
+                        {
+                            if (tableName != tn) { tableName = tn; tableEvenings = 0; }
+                            if (tableDue < 0 || GenDate.DaysPassed >= tableDue)
+                            {
+                                if (granted) tableEvenings++;
+                                tableWish = dining.wish;
+                                tableDue = GenDate.DaysPassed + Rand.RangeInclusive(6, 14);
+                            }
+                            if (!house && tableEvenings >= 3)
+                            {
+                                households.Add(tn);
+                                reputation = Mathf.Min(100f, reputation + 2f);
+                                Messages.Message("The " + tn + " party have had what they asked for at " + Label + " three evenings running: they are a regular household now, and tip like regulars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                            }
+                        }
+                        else if (tableName == tn) { tableName = null; tableDue = -1; tableEvenings = 0; }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the same table: " + e, 81223542); }
             }
             if (dining != null && dining.late && Hours) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", squeezed in before closing"; }
             if (feast)
