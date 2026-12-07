@@ -28,6 +28,11 @@ namespace OpenSeas
     public class CompOldIron : ThingComp
     {
         public int seen, risen, driven;
+        // THE CIRCLE COUNTED (Leviathan.cs): colonists who have watched the kin circle off this iron's shore, the
+        // one who saw it twice and said so, and the circles there have been.
+        public List<int> circleIds = new List<int>();
+        public string countedBy;
+        public int circles;
 
         public override void PostExposeData()
         {
@@ -35,6 +40,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref seen, "osIronSeen");
             Scribe_Values.Look(ref risen, "osIronRisen");
             Scribe_Values.Look(ref driven, "osIronDriven");
+            Scribe_Collections.Look(ref circleIds, "osIronCircleIds", LookMode.Value);
+            Scribe_Values.Look(ref countedBy, "osIronCountedBy");
+            Scribe_Values.Look(ref circles, "osIronCircles");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && circleIds == null) circleIds = new List<int>();
         }
 
         public string Engraving
@@ -42,7 +51,18 @@ namespace OpenSeas
             get { return "Engraved: it came " + seen + (seen == 1 ? " time" : " times") + ", rose " + risen + ", and was driven off " + driven + " before it was killed."; }
         }
 
-        public override string CompInspectStringExtra() { return Engraving; }
+        public string CircleLine
+        {
+            get { return countedBy.NullOrEmpty() ? null : "Its kin circle offshore when they pass: " + countedBy + " counted it twice and said so (" + circles + (circles == 1 ? " circle" : " circles") + " seen)."; }
+        }
+
+        public override string CompInspectStringExtra() { return CircleLine == null ? Engraving : Engraving + "\n" + CircleLine; }
+
+        // a little beauty, once it has been said aloud
+        public override float GetStatOffset(StatDef stat)
+        {
+            return stat == StatDefOf.Beauty && !countedBy.NullOrEmpty() ? 15f : 0f;
+        }
 
         public override string GetDescriptionPart() { return Engraving; }
     }

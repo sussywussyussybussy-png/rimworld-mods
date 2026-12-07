@@ -56,6 +56,12 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE CIRCLE COUNTED (CircleDone, called in Passing where the slow circle ends; CompOldIron.circleIds, countedBy,
+// circles, CircleLine, in Carcass.cs). When a whale has finished its circle off the iron's shore, every colonist
+// who watched this passing is noted on the iron. One who had already watched a circle before says so aloud: a
+// message and a mote, and from then on the iron's inspect text carries a line with their name and it is a little
+// more beautiful (+15), once. Later circles only raise the count in that line.
+//
 // ANSWERING THE SONG (songAnswered, calmPass; Answer from Song, read in Arrive and InPath; OS_ShellHorn,
 // OS_Leviathan_Horn, OS_AnsweredSong). When the song comes in the night, a colonist who is awake, on their feet
 // and out of doors with a shell horn within fifteen cells (or carried) takes it up and answers: one long note
@@ -667,6 +673,32 @@ namespace OpenSeas
             }
         }
 
+        // THE CIRCLE COUNTED: the circle off the iron's shore is done; those who watched it are noted on the iron.
+        void CircleDone()
+        {
+            ThingDef ironDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_OldIronTrophy");
+            if (ironDef == null) return;
+            List<Thing> irons = map.listerThings.ThingsOfDef(ironDef);
+            if (irons.Count == 0) return;
+            CompOldIron comp = irons[0].TryGetComp<CompOldIron>();
+            if (comp == null) return;
+            if (comp.circleIds == null) comp.circleIds = new List<int>();
+            comp.circles++;
+            Pawn teller = null;
+            List<Pawn> cols = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p == null || !watched.Contains(p.thingIDNumber)) continue;
+                if (comp.circleIds.Contains(p.thingIDNumber)) { if (teller == null) teller = p; }
+                else comp.circleIds.Add(p.thingIDNumber);
+            }
+            if (teller == null || !comp.countedBy.NullOrEmpty()) return;
+            comp.countedBy = teller.LabelShortCap;
+            MoteMaker.ThrowText(teller.DrawPos, map, "It did that last time", new Color(0.75f, 0.9f, 1f), 4f);
+            Messages.Message(teller.LabelShort + " has now twice watched a Devil Whale turn a slow circle off the shore where the old iron hangs, and says so: it is no accident. The iron is looked at differently after that (a line in its inspect text, and a little more beauty).", new LookTargets(irons[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void Watchers()
         {
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ironKnown ? "OS_WatchedWhaleKin" : "OS_WatchedWhale");
@@ -1016,7 +1048,12 @@ namespace OpenSeas
                     if (ironLoop > 0)
                     {
                         ironLoop--;
-                        if (ironLoop == 0) ironLoop = -1;
+                        if (ironLoop == 0)
+                        {
+                            ironLoop = -1;
+                            try { CircleDone(); }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the circle counted: " + e, 81223633); }
+                        }
                         Steer(heading + ironTurn * 1f, 0.42f);
                         speed = Mathf.MoveTowards(speed, 0.055f, 0.002f);
                     }
