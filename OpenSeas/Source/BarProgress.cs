@@ -1188,6 +1188,18 @@ namespace OpenSeas
                 Fill(box.building.defaultStorageSettings, cold);
             }
             catch (Exception e) { Log.Error("[Open Seas] setting up the ice box: " + e); }
+            try
+            {
+                // THE CROCK (PicklingCrock.cs) takes any fish
+                ThingDef crock = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PicklingCrock.CrockName);
+                if (crock != null && crock.building != null)
+                {
+                    var brine = new List<ThingDef>(FishTiers.AllFish);
+                    Fill(crock.building.fixedStorageSettings, brine);
+                    Fill(crock.building.defaultStorageSettings, brine);
+                }
+            }
+            catch (Exception e) { Log.Error("[Open Seas] setting up the pickling crock: " + e); }
         }
 
         static void Fill(StorageSettings s, List<ThingDef> things)

@@ -1708,3 +1708,26 @@ def tank_bubble():
 
 
 tank_bubble()
+
+
+def pickling_crock():
+    # THE CROCK: from above and a little to the front, a brown stoneware crock with a wooden lid and a stone on it
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 330, 442, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([86, 170, 426, 450], radius=90, fill=(110, 72, 48, 255))
+    d.rounded_rectangle([100, 180, 412, 440], radius=80, fill=(146, 98, 62, 255))
+    d.rectangle([100, 250, 412, 292], fill=(98, 62, 44, 255))                      # a dark glaze band
+    d.line([(120, 330), (392, 330)], fill=(128, 84, 54, 255), width=6)
+    d.ellipse([78, 96, 434, 250], fill=(92, 60, 42, 255))                           # the rim
+    d.ellipse([98, 108, 414, 236], fill=(176, 136, 88, 255))                        # the lid
+    for k in range(5):
+        x = 150 + k * 54
+        d.line([(x, 118), (x, 226)], fill=(150, 112, 70, 255), width=5)
+    d.ellipse([196, 128, 316, 212], fill=(104, 104, 110, 255))                      # the stone
+    d.ellipse([212, 136, 290, 186], fill=(140, 140, 146, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PicklingCrock.png')
+
+
+pickling_crock()

@@ -6141,4 +6141,62 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE CROCK (Source/PicklingCrock.cs): a store for fish that pickles it in five days, twelve at a time. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PicklingCrock</defName>
+    <label>pickling crock</label>
+    <description>A big stoneware crock with a wooden lid and a stone to weigh it down. Store fish in it and leave it: after five days up to twelve of the fish have become pickled fish, set down beside it, with no cook's work at all. Fish does not go off while it is in the brine. Taking all the fish out starts the count again.\n\nPickled fish keeps thirty days, and at a sushi bar the poor ask for it before anything else.</description>
+    <thingClass>OpenSeas.Building_PicklingCrock</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/PicklingCrock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <costList>
+      <BlocksGranite>40</BlocksGranite>
+      <WoodLog>10</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>1000</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>OS_Dish_Pickled</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>OS_Dish_Pickled</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>
