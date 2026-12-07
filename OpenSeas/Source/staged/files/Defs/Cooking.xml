@@ -6018,4 +6018,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- WHO GOT IT (SushiBar.cs, WhoGotIt): the diner who pointed at a fish, and the one who was served it first. -->
+  <ThoughtDef>
+    <defName>OS_TookMyFish</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fish that was pointed at</label>
+        <baseOpinionOffset>-5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

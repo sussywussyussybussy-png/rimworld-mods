@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WHO GOT IT (gotFrom, gotBy; WhoGotIt, called in Finished where the pointed-at fish is weighed; OS_TookMyFish).
+// A diner points at a fish in the tank and waits. If somebody else is served the last dish of that fish first,
+// the bar notes who. When the one who pointed is then given something else, their review names the diner who
+// got it, and each thinks a little less of the other for a day. Nothing is noted while another dish of that
+// fish is still in the stock. Not kept across a save.
+//
 // TIDY ORDERS (orderBills, orderAdded, orderOurs; noted in CookToOrder; TidyOrders in BarTick). "Cook to order"
 // puts plates on a counter's bills. The bar now remembers which bills it touched and by how much. Once nobody
 // is sitting unserved any more (served, or gone), what the bar added and nobody has made yet is taken back off
@@ -1460,6 +1466,35 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife on the ticket: " + e, 81223647); }
                 return cookAtWork;
             }
+        }
+
+        // WHO GOT IT (not saved): who pointed, and who was served their fish first
+        List<Pawn> gotFrom = new List<Pawn>(), gotBy = new List<Pawn>();
+
+        // This diner has just eaten a dish of this fish. Was somebody else waiting for it? And did somebody take theirs?
+        string WhoGotIt(Pawn diner, ThingDef fish, ThingDef pointedAt)
+        {
+            if (gotFrom.Count > 12) { gotFrom.RemoveRange(0, 6); gotBy.RemoveRange(0, 6); }
+            if (fish != null && DishOf(fish) == null)
+                for (int i = 0; i < seats.Count; i++)
+                {
+                    Pawn p = seats[i];
+                    if (p == null || p == diner || p.jobs == null || gotFrom.Contains(p)) continue;
+                    JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                    if (d != null && d.Unserved && d.pointed == fish) { gotFrom.Add(p); gotBy.Add(diner); }
+                }
+            int at = gotFrom.IndexOf(diner);
+            if (at < 0) return null;
+            Pawn took = gotBy[at];
+            gotFrom.RemoveAt(at); gotBy.RemoveAt(at);
+            if (took == null || took.Dead || pointedAt == null || fish == pointedAt) return null;
+            ThoughtDef sour = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TookMyFish");
+            if (sour != null)
+            {
+                if (diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(sour, took);
+                if (took.needs != null && took.needs.mood != null) took.needs.mood.thoughts.memories.TryGainMemory(sour, diner);
+            }
+            return took.LabelShort;
         }
 
         // TIDY ORDERS (none of this is saved)
@@ -6572,6 +6607,12 @@ namespace OpenSeas
             try { SoldOut(def, ofDay ? fish : null); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] selling out: " + e, 81223407); }
             ThingDef pointedAt = PointedAt(diner);
+            try
+            {
+                string tookIt = feast ? null : WhoGotIt(diner, fish, pointedAt);
+                if (tookIt != null) why += ", the " + pointedAt.label + " they pointed at having gone to " + tookIt + " first";
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] who got the fish: " + e, 81223650); }
             if (pointedAt != null && fish == pointedAt && !feast) { stars += 1f; why += ", cut from the very fish they pointed at"; }
             else if (pointedAt != null && !feast)
             {
