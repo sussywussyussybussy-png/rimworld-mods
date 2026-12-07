@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A WORD AT THE DOOR (wordFaction, wordFrom, wordDue, wordsKept; set in Finished at SEEING THEM OUT, WordAtDoor
+// in BarTick). A regular who has been seen to the door speaks of the bar where they go next. One time in six
+// (and only one such word at a time) their people hear of it: on the next day, an hour after the bar opens,
+// a party of that faction is called to the map as the bar's invitations call them, and a message says on
+// whose word they came. If the faction has turned hostile, or the bar is shut that day, the word comes to
+// nothing. The bar counts the parties that came this way.
+//
 // THE REAL WALK (WalkOut, DoorCell, walksOut; JobDriver_SeeOut, OS_SeeOut; in Finished at SEEING THEM OUT).
 // When the host sees a regular to the door they now really go: a short job walks them to the nearest door
 // of the bar's room (or, for a bar out of doors or in a room with no door, to a cell five or six paces
@@ -3465,6 +3472,27 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // A WORD AT THE DOOR
+        public Faction wordFaction;
+        public string wordFrom;
+        public int wordDue = -1, wordsKept;
+        void WordAtDoor(int now)
+        {
+            if (wordFaction == null || wordDue < 0 || !Spawned) return;
+            int day = GenDate.DaysPassed;
+            if (day < wordDue) return;
+            if (day > wordDue || wordFaction.defeated || wordFaction.HostileTo(Faction.OfPlayer)) { wordFaction = null; wordDue = -1; return; }
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < openHour + 1) return;
+            if (h >= closeHour - 2 || !open || BanquetOn || WeddingNow) { wordFaction = null; wordDue = -1; return; }
+            Faction f = wordFaction; string who = wordFrom;
+            wordFaction = null; wordDue = -1;
+            if (Invite(f))
+            {
+                wordsKept++;
+                Messages.Message("A party of " + f.Name + " has come to " + Label + " on the word of " + (who.NullOrEmpty() ? "a regular" : who) + ", who was seen to the door here and spoke of it at home.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
         // THE REAL WALK
         public int walksOut;
         IntVec3 DoorCell()
@@ -4293,6 +4321,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_References.Look(ref wordFaction, "wordFaction");
+            Scribe_Values.Look(ref wordFrom, "wordFrom");
+            Scribe_Values.Look(ref wordDue, "wordDue", -1);
+            Scribe_Values.Look(ref wordsKept, "wordsKept");
             Scribe_Values.Look(ref walksOut, "walksOut");
             Scribe_Collections.Look(ref cornerWho, "cornerWho", LookMode.Reference);
             Scribe_Collections.Look(ref cornerPlates, "cornerPlates", LookMode.Value);
@@ -6120,6 +6152,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { WordAtDoor(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a word at the door: " + e, 81223728); }
             try { CornerTagVisit(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the name on the corner: " + e, 81223724); }
             try { RotaDoor(); }
@@ -9912,6 +9946,11 @@ namespace OpenSeas
                     if (saw != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(saw, diner);
                     MoteMaker.ThrowText(host.DrawPos, Map, "Sees " + diner.LabelShort + " to the door", new Color(1f, 0.95f, 0.7f), 3.5f);
                     try { WalkOut(diner); }         // THE REAL WALK
+                    // A WORD AT THE DOOR
+                    if (wordFaction == null && diner.Faction != null && diner.Faction != Faction.OfPlayer && !diner.Faction.HostileTo(Faction.OfPlayer) && Rand.Chance(1f / 6f))
+                    {
+                        wordFaction = diner.Faction; wordFrom = diner.LabelShort; wordDue = GenDate.DaysPassed + 1;
+                    }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the real walk: " + e, 81223727); }
                 }
             }
@@ -10191,6 +10230,7 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
             if (BarProgress.CushionNear(this)) sb.AppendLine(CornerOn ? "The corner has its cushion (" + cushionSeconds + (cushionSeconds == 1 ? " second plate" : " second plates") + " so far)." : "A cushion is kept for the regulars' corner, but the corner is not being kept (see the menu).");
             if (BarProgress.RotaBoardNear(this)) sb.AppendLine(rota == 0 || apprentice == null ? "The rota board is blank: set a rota on the menu." : "The rota is on the door (" + favCame + (favCame == 1 ? " regular" : " regulars") + " drawn by it)." + (favGuest != null ? " " + favGuest.LabelShort + " is on the way." : ""));
