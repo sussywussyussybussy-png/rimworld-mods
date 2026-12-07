@@ -110,6 +110,8 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A PAGE TORN OUT (GuestBook.cs: Scrawl, called from Walkout; TearOut costs this bar a point of reputation).
+//
 // THE COMPLAINT BOOK (complaints, complaintCauses, complaintDays; Complain, called in Finished for a review of
 // one star; ComplaintLines, a section of the ledger). Every one-star review that was honestly given (not a
 // rival's plant, not at a banquet) is written down with the day, who gave it, the dish, and what was wrong,
@@ -7226,6 +7228,8 @@ namespace OpenSeas
         {
             if (diner == null) return;
             walkouts++;
+            try { GuestBook.Scrawl(Map, diner); }       // A PAGE TORN OUT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a scrawl in the guest book: " + e, 81223640); }
             if (BanquetOn) { banquetStars += empty ? 2f : 1f; banquetPlates++; }
             int weight = Critic.Is(diner) ? Critic.Weight : Rival.Is(diner) ? Rival.Weight : 1;
             if (Rival.Is(diner)) Rival.Done();

@@ -10,6 +10,12 @@
 // unsealed one, whatever its stars. A sealed entry counts as three toward the book's beauty, and when the book
 // is full it is the oldest unsealed entry that makes room, never a sealed one (unless every page is sealed).
 //
+// A PAGE TORN OUT (BarWorld.scrawls; Scrawl, from the bar's Walkout; Scrawls, TearOut; in Beauty, the inspect
+// text, the Read window and a button on the book). One walkout in four, on a map with a guest book, scrawls
+// something in it on the way out (three such pages at most). Each scrawl takes four from the book's beauty,
+// down to nothing. The book's button has a page torn out: it needs a bar on the map whose host has Social 8,
+// who does it quietly, and it costs that bar a point of reputation, since a torn page is noticed.
+//
 // THE BOOK'S FIRST PAGE (BarWorld.firstPage; FirstPage, ReadOut; set in Flush; the inspect text and the Read
 // window; called from the bar's Anniversary in SushiBar.cs; the thought OS_FirstPageRead). The very first entry
 // written in the book is kept apart and never falls off the end when the book is full. It heads the Read window
@@ -42,6 +48,56 @@ namespace OpenSeas
             if (w == null) return new List<string>();
             if (w.guestBook == null) w.guestBook = new List<string>();
             return w.guestBook;
+        }
+
+        // A PAGE TORN OUT
+        public const int MostScrawls = 3, ScrawlBeauty = 4, TearSkill = 8;
+        static readonly string[] scrawlWords = { "Waited an age. Left hungry.", "Do not bother.", "I have eaten better off a jetty.", "The seat was the best part.", "Never again." };
+
+        public static List<string> Scrawls()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return new List<string>();
+            if (w.scrawls == null) w.scrawls = new List<string>();
+            return w.scrawls;
+        }
+
+        public static void Scrawl(Map map, Pawn diner)
+        {
+            if (diner == null || !BookOn(map) || !Rand.Chance(0.25f)) return;
+            List<string> all = Scrawls();
+            if (all.Count >= MostScrawls) return;
+            all.Add("Day " + (GenDate.DaysPassed + 1) + ", " + diner.LabelShort + ", scrawled across the page: \"" + scrawlWords[Rand.Range(0, scrawlWords.Length)] + "\"");
+            Messages.Message(diner.LabelShort + " scrawled in the guest book on the way out. It spoils the book (beauty -" + ScrawlBeauty + ") until a host with Social " + TearSkill + " has the page torn out.", MessageTypeDefOf.NegativeEvent, false);
+        }
+
+        // The bar whose host could do it, or null.
+        static Building_SushiBar Tearer(Map map)
+        {
+            if (map == null) return null;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                Pawn h = bar.host;
+                if (h == null || h.Dead || h.skills == null) continue;
+                SkillRecord sk = h.skills.GetSkill(SkillDefOf.Social);
+                if (sk != null && !sk.TotallyDisabled && sk.Level >= TearSkill) return bar;
+            }
+            return null;
+        }
+
+        public static void TearOut(Map map)
+        {
+            List<string> all = Scrawls();
+            if (all.Count == 0) return;
+            Building_SushiBar bar = Tearer(map);
+            if (bar == null)
+            {
+                Messages.Message("No bar on this map has a host with Social " + TearSkill + " to have the page torn out quietly.", MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            all.RemoveAt(0);
+            bar.reputation = Mathf.Max(0f, bar.reputation - 1f);
+            Messages.Message(bar.host.LabelShort + " has had the scrawled page torn out of the guest book. A torn page is noticed: " + bar.Label + " loses a point of reputation." + (all.Count > 0 ? " " + all.Count + " more to go." : ""), new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // THE BOOK'S FIRST PAGE: the first entry there ever was (for a book begun before this, the oldest still in it).
@@ -77,7 +133,7 @@ namespace OpenSeas
             return n;
         }
 
-        public static int Beauty() { return Mathf.Min(10, (Entries().Count + 2 * SignedCount()) / 10); }
+        public static int Beauty() { return Mathf.Max(0, Mathf.Min(10, (Entries().Count + 2 * SignedCount()) / 10) - ScrawlBeauty * Scrawls().Count); }
 
         static bool BookOn(Map map)
         {
@@ -179,6 +235,8 @@ namespace OpenSeas
                     if (firstPage != null && lines.Count > 1) sb.AppendLine("First page: " + firstPage);
                     sb.AppendLine("Latest: " + lines[lines.Count - 1]);
                 }
+                int scrawled = GuestBook.Scrawls().Count;
+                if (scrawled > 0) sb.AppendLine("Scrawled pages: " + scrawled + " (beauty -" + GuestBook.ScrawlBeauty + " each until torn out).");
                 string today = GuestBook.Today();
                 if (today != null) sb.AppendLine("Today's best so far: " + today);
             }
@@ -204,12 +262,25 @@ namespace OpenSeas
                     text.AppendLine("The guest book: the best thing said at the bar on each day.");
                     text.AppendLine();
                     if (lines.Count == 0) text.AppendLine("Nothing yet.");
+                    List<string> scrawled = GuestBook.Scrawls();
+                    for (int i = 0; i < scrawled.Count; i++) { text.AppendLine(scrawled[i]); text.AppendLine(); }
                     string firstPage = GuestBook.FirstPage();
                     if (firstPage != null) { text.AppendLine("The first page, kept for good and read out on each anniversary:"); text.AppendLine(firstPage); text.AppendLine(); text.AppendLine("Since then, newest first:"); text.AppendLine(); }
                     for (int i = lines.Count - 1; i >= 0; i--) { text.AppendLine(lines[i]); text.AppendLine(); }
                     Find.WindowStack.Add(new Dialog_MessageBox(text.ToString().TrimEndNewlines()));
                 }
             };
+            if (GuestBook.Scrawls().Count > 0)
+            {
+                // A PAGE TORN OUT
+                yield return new Command_Action
+                {
+                    defaultLabel = "Have a page torn out",
+                    defaultDesc = "A walkout scrawled in the book. A host with Social " + GuestBook.TearSkill + " at a bar on this map can have the page torn out quietly; it costs that bar a point of reputation.",
+                    icon = readIcon,
+                    action = delegate { GuestBook.TearOut(Map); }
+                };
+            }
         }
     }
 }
