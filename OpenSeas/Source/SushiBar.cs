@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SPECIMEN OF THE DAY (specimenDay; SpecimenOfDay; in Finished with the fish of the day and where the silver is
+// reckoned; the inspect text). When a raw fish of the day's kind lies in reach of the bar as a prize or legendary
+// specimen, the bar's inspect text says so. The first diner that day to have a dish of the fish of the day is
+// served from that very specimen: one of it is used up, they pay double, the review says what they were shown,
+// and they tell the town (reputation +1, and the next party comes within half a day). Once a day.
+//
 // THE TROPHY BOARD (TrophyBoard.cs; BarProgress.TrophyNear; in Finished before the tip, the inspect text, and
 // BarMap.DrawTrophies). See there: a mounted legendary fish within six cells adds a tenth of a point of
 // reputation for every plate of four stars or better, and is drawn on its board in the colours of its look.
@@ -1440,6 +1446,7 @@ namespace OpenSeas
         public List<int> goldSeatIds = new List<int>();          // THE GOLD CARD'S SEAT: whose, where, and the name on the plate
         public List<IntVec3> goldSeats = new List<IntVec3>();
         public List<string> goldSeatNames = new List<string>();
+        int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
         Pawn goldFriend;                            // A FRIEND'S FIRST ORDER: the friend brought, and what they will have
         ThingDef goldFriendDish;
         public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
@@ -2084,6 +2091,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_References.Look(ref goldFriend, "goldFriend");
+            Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_Defs.Look(ref goldFriendDish, "goldFriendDish");
             Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
             Scribe_Collections.Look(ref goldSeats, "goldSeats", LookMode.Value);
@@ -2480,6 +2488,23 @@ namespace OpenSeas
             }
             said = sideSaid[style];
             return InReach(sideDef[style]);
+        }
+
+        // SPECIMEN OF THE DAY: a raw fish of the day's kind, prize or legendary, lying in reach; or null.
+        Thing SpecimenOfDay()
+        {
+            ThingDef day = BarProgress.FishOfDay;
+            if (!Spawned || day == null) return null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(day);
+            Thing best = null; int bestGrade = FishGrade.Prize - 1;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                CompFishGrade c = t.TryGetComp<CompFishGrade>();
+                if (c != null && c.grade > bestGrade) { best = t; bestGrade = c.grade; }
+            }
+            return best;
         }
 
         Thing InReach(string defName)
@@ -6184,6 +6209,25 @@ namespace OpenSeas
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
             if (ofDay) { stars += 0.5f; why += ", made of the fish of the day"; }
+            bool specimenPlate = false;
+            try
+            {
+                Thing specimen = ofDay && !feast && specimenDay != GenDate.DaysPassed ? SpecimenOfDay() : null;
+                if (specimen != null)
+                {
+                    CompFishGrade sc = specimen.TryGetComp<CompFishGrade>();
+                    string words = sc == null ? "prize" : FishGrade.Words(sc.grade, sc.look);
+                    specimenDay = GenDate.DaysPassed;
+                    specimenPlate = true;
+                    Thing oneFish = specimen.stackCount > 1 ? specimen.SplitOff(1) : specimen;
+                    if (!oneFish.Destroyed) oneFish.Destroy(DestroyMode.Vanish);
+                    reputation = Mathf.Min(100f, reputation + 1f);
+                    nextDiners = Math.Min(nextDiners, Find.TickManager.TicksGame + 30000);
+                    why += ", cut from the specimen of the day (" + words + "), which they were shown first and paid double for";
+                    Messages.Message(diner.LabelShort + " had the specimen of the day at " + Label + ": " + fish.label + " (" + words + "). They paid double and will tell the town (reputation +1).", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the specimen of the day: " + e, 81223636); }
             try { SoldOut(def, ofDay ? fish : null); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] selling out: " + e, 81223407); }
             ThingDef pointedAt = PointedAt(diner);
@@ -6824,6 +6868,7 @@ namespace OpenSeas
             if (tea) tip *= 1.15f;
             if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
+            if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
             if (shaved) silver += 3;
             if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; }
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
@@ -7256,7 +7301,18 @@ namespace OpenSeas
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
-            if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);
+if (BarProgress.FishOfDay != null)
+            {
+                string specimenNote = "";
+                if (specimenDay == GenDate.DaysPassed) specimenNote = " (the specimen of the day has been served)";
+                else
+                {
+                    Thing shown = SpecimenOfDay();
+                    CompFishGrade shownGrade = shown == null ? null : shown.TryGetComp<CompFishGrade>();
+                    if (shownGrade != null) specimenNote = " (specimen of the day in store: " + FishGrade.Words(shownGrade.grade, shownGrade.look) + "; the first to have it pays double)";
+                }
+                sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label + specimenNote);
+            }
             string seasonLine = Spawned ? BarProgress.SeasonLine(Map) : null;
             if (seasonLine != null) sb.AppendLine(seasonLine);
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
