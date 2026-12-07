@@ -4662,4 +4662,43 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- BONE BROTH FOR THE SICK (Broth.cs): a patient in bed given a pot of fish stock kept near the bed. -->
+  <HediffDef>
+    <defName>OS_WarmBroth</defName>
+    <label>warm broth</label>
+    <description>A pot of clear fish stock from the kitchen, drunk hot in bed. For a day this person fights off illness a little faster, and feels looked after.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.82, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.08</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_WarmBrothThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_WarmBroth</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>warm broth in bed</label>
+        <description>Somebody brought me a pot of stock from the kitchen. It is only fish bones and time, and it is the best thing I have had all week.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
