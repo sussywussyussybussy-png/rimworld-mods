@@ -4,7 +4,9 @@
 using System; using System.Drawing; using System.Drawing.Imaging; using OpenSeas;
 static class M {
   static void Main(string[] a) {
-    string[] names = { "Fish_Salmon","Fish_Bass","Fish_Tilapia","Fish_Cod","Fish_Bluefish","Fish_Guppy","Fish_Frostfish","Fish_Catfish","Fish_Piranha","Fish_Dogfish","Fish_Marlin","Fish_Tuna","Fish_Flounder","Fish_Toxfish","Mod_Eel","Mod_Snapper","Mod_Mackerel" };
+    string[] names = { "Fish_Salmon","Fish_Bass","Fish_Tilapia","Fish_Cod","Fish_Bluefish","Fish_Guppy","Fish_Frostfish","Fish_Catfish","Fish_Piranha","Fish_Dogfish","Fish_Marlin","Fish_Tuna","Fish_Flounder","Fish_Toxfish",
+      "VCEF_RawAnchovy","VCEF_RawAngelfish","VCEF_RawAnglerfish","VCEF_RawClownfish","VCEF_RawEel","VCEF_RawGoldfish","VCEF_RawHaddock","VCEF_RawHalibut","VCEF_RawHerring",
+      "VCEF_RawKoi","VCEF_RawLobster","VCEF_RawMackerel","VCEF_RawMinnow","VCEF_RawPerch","VCEF_RawPufferfish","VCEF_RawSprat","VCEF_RawSwordfish","VCEF_RawTrout" };
     int S = 160, cols = 6, rows = (names.Length + 1) / 2;
     using (var bmp = new Bitmap(cols * S, rows * S)) {
       using (var g = Graphics.FromImage(bmp)) g.Clear(Color.FromArgb(38, 74, 96));
@@ -28,7 +30,8 @@ static class M {
       int made = 0;
       foreach (string name in names) {
         FishSpec s = FishArt.Known(name); if (s == null) continue;
-        int P = name == "Fish_Marlin" || name == "Fish_Tuna" ? 224 : name == "Fish_Guppy" ? 96 : 160;
+        int P = name == "Fish_Marlin" || name == "Fish_Tuna" || name == "VCEF_RawSwordfish" || name == "VCEF_RawHalibut" ? 224
+          : name == "Fish_Guppy" || name == "VCEF_RawAnchovy" || name == "VCEF_RawSprat" || name == "VCEF_RawMinnow" || name == "VCEF_RawClownfish" || name == "VCEF_RawGoldfish" ? 96 : 160;
         for (int v = 0; v < 3; v++) {
           FishSprite sp = FishArt.Render(s, v, P);
           using (var b = new Bitmap(P, P, PixelFormat.Format32bppArgb)) {

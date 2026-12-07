@@ -121,6 +121,25 @@ namespace OpenSeas
                 case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
+                // Vanilla Fishing Expanded's eighteen
+                case "VCEF_RawAnchovy": return T(0.05f, 0.45f, 3.6f, 6, 12, false, 0f, 1f, FishGrade.Blade, "A sliver of silver in a shoal of thousands; netted by the hand, never speared.");
+                case "VCEF_RawAngelfish": return T(0.12f, 0.7f, 2.8f, 2, 4, false, 0f, 1f, FishGrade.Blade, "Tall, slow and striped, it hangs among the weed like a painted sail.");
+                case "VCEF_RawAnglerfish": return T(0.45f, 1.1f, 2.0f, 1, 1, true, 0.35f, 8f, FishGrade.Harpoon, "It lies still with its lure swaying and swallows whatever comes to look.");
+                case "VCEF_RawClownfish": return T(0.06f, 0.5f, 2.8f, 2, 4, false, 0.1f, 1f, FishGrade.Blade, "It keeps to its own patch of reef and nips at anything that comes too close.");
+                case "VCEF_RawEel": return T(0.35f, 1.2f, 3.2f, 1, 2, true, 0.3f, 5f, FishGrade.Blade, "Long, slick and stronger than it looks; it is grabbed behind the head, not stabbed.");
+                case "VCEF_RawGoldfish": return T(0.06f, 0.5f, 2.6f, 3, 6, false, 0f, 1f, FishGrade.Blade, "A bright little fish gone wild; it is scooped up, not hunted.");
+                case "VCEF_RawHaddock": return T(0.4f, 1.0f, 3.6f, 3, 6, false, 0f, 3f, FishGrade.Harpoon, "A cold-water fish with a dark thumbprint on each flank.");
+                case "VCEF_RawHalibut": return T(1.2f, 1.9f, 2.6f, 1, 1, false, 0.25f, 8f, FishGrade.Harpoon, "A huge flatfish of the deep, as wide as a door, that fights like a dragged anchor.");
+                case "VCEF_RawHerring": return T(0.15f, 0.7f, 4.4f, 6, 12, false, 0f, 1f, FishGrade.Harpoon, "The sea's bread: endless shoals of it, silver and quick.");
+                case "VCEF_RawKoi": return T(0.4f, 1.05f, 2.8f, 2, 5, false, 0f, 2f, FishGrade.Blade, "A big, calm carp, white with red. People have paid fortunes for the right one.");
+                case "VCEF_RawLobster": return T(0.3f, 0.9f, 1.8f, 1, 2, false, 0.4f, 6f, FishGrade.Blade, "It walks the bottom in armour and pinches hard; it is caught by hand, from behind.");
+                case "VCEF_RawMackerel": return T(0.25f, 0.85f, 5.4f, 4, 8, false, 0f, 2f, FishGrade.Harpoon, "Striped, fast and restless; a shoal turns all at once.");
+                case "VCEF_RawMinnow": return T(0.04f, 0.4f, 3.4f, 6, 12, false, 0f, 1f, FishGrade.Blade, "The smallest fish in the shallows, and the most of them.");
+                case "VCEF_RawPerch": return T(0.2f, 0.8f, 3.4f, 3, 6, true, 0.1f, 3f, FishGrade.Harpoon, "Barred, spiny and greedy; it bites at anything smaller than itself.");
+                case "VCEF_RawPufferfish": return T(0.18f, 0.75f, 2.2f, 1, 3, false, 0.25f, 3f, FishGrade.Magic, "It swells into a ball of spines when frightened, and its liver can kill. Cut wrongly, it poisons the flesh.");
+                case "VCEF_RawSprat": return T(0.05f, 0.45f, 3.8f, 6, 12, false, 0f, 1f, FishGrade.Blade, "A tiny silver fish that moves in clouds.");
+                case "VCEF_RawSwordfish": return T(1.5f, 2.2f, 6.8f, 1, 1, true, 0.7f, 15f, FishGrade.Harpoon, "It slashes with a flat sword of a bill and has sunk boats that came too close.");
+                case "VCEF_RawTrout": return T(0.3f, 0.95f, 4.4f, 2, 4, false, 0f, 3f, FishGrade.Harpoon, "Speckled and wary, it holds in cold, running water.");
             }
             // any other fish: from what it is worth and its name
             int seed = FishArt.Seed(fish.defName);
@@ -216,7 +235,8 @@ namespace OpenSeas
                     if (tool == null) continue;
                     if (i == 0) tool.power = t.bite;
                     else tool.power = Mathf.Max(1f, t.bite * 0.6f);
-                    if (fish.defName == "Fish_Marlin" && i == 1) { tool.label = "bill"; tool.power = 13f; tool.chanceFactor = 1f; }
+                    if ((fish.defName == "Fish_Marlin" || fish.defName == "VCEF_RawSwordfish") && i == 1) { tool.label = "bill"; tool.power = 13f; tool.chanceFactor = 1f; }
+                    if (fish.defName == "VCEF_RawLobster") tool.label = i == 0 ? "claw" : "pincer";
                     r.tools.Add(tool);
                 }
             }

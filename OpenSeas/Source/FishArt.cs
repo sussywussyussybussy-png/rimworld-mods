@@ -62,6 +62,7 @@ namespace OpenSeas
         public float spines = 0f;       // a toxfish's
         public float eye = 0.045f;
         public float jaw = 0f;          // an underslung lower jaw
+        public float claws = 0f;        // a lobster's: two pincers held out ahead of it
 
         // seen from above
         public float topW = 0.11f;      // half its width
@@ -170,7 +171,7 @@ namespace OpenSeas
             public float uT, uN, tip, scale = 1f;
             public Frame(FishSpec s)
             {
-                float total = s.bodyLen + s.tailLen + s.bill;
+                float total = s.bodyLen + s.tailLen + s.bill + s.claws;
                 float left = -total / 2f;
                 tip = left; uT = left + s.tailLen; uN = uT + s.bodyLen;
                 float reach = Math.Max(total / 2f, s.height + s.dh + 0.05f);
@@ -358,6 +359,21 @@ namespace OpenSeas
                 return new Hit { part = RBody, r = r, g = g, b = b };
             }
 
+            // a lobster's pincer, held out ahead of it
+            if (s.claws > 0f)
+            {
+                float L = s.claws;
+                float ax = f.uN - s.bodyLen * 0.12f, ay = cy - s.height * 0.3f;
+                float cu = f.uN + L * 0.55f, cv = cy - s.height * 0.55f;
+                float ex = (u - cu) / (L * 0.45f), ey = (v - cv) / (L * 0.2f);
+                if (ex * ex + ey * ey < 1f)
+                {
+                    if (ex > 0.2f && Math.Abs(ey) < 0.12f) return new Hit();
+                    return Mix(RBody, s.side, s.accent, Smooth((ey + 1f) / 2f), 0.95f);
+                }
+                if (SegDist(u, v, ax, ay, cu - L * 0.35f, cv) < 0.018f) return Make(RPec, s.fin, 0.9f);
+            }
+
             // the bill
             if (s.bill > 0f && u >= f.uN - 0.02f && u < f.uN + s.bill)
             {
@@ -514,6 +530,21 @@ namespace OpenSeas
                 return new Hit { part = RBody, r = r, g = g, b = b };
             }
 
+            // a lobster's pincers, one each side
+            if (s.claws > 0f)
+            {
+                float L = s.claws;
+                float hu = f.uN - s.bodyLen * 0.15f, hw = Width(s, f.T(hu)) * 0.8f;
+                float cu = f.uN + L * 0.5f, cv = hw + L * 0.3f;
+                float ex = (u - cu) / (L * 0.45f), ey = (av - cv) / (L * 0.22f);
+                if (ex * ex + ey * ey < 1f)
+                {
+                    if (ex > 0.25f && Math.Abs(ey) < 0.12f) return new Hit();
+                    return Mix(RBody, s.back, s.accent, Smooth(1f - Math.Abs(ey)), 0.95f);
+                }
+                if (SegDist(u, av, hu, hw, cu - L * 0.35f, cv) < 0.02f) return Make(RPec, s.fin, 0.9f);
+            }
+
             // the bill
             if (s.bill > 0f && u >= f.uN - 0.02f && u < f.uN + s.bill)
             {
@@ -668,6 +699,96 @@ namespace OpenSeas
                     s.back = C(72, 104, 40); s.side = C(140, 170, 56); s.belly = C(226, 220, 130); s.fin = C(120, 70, 150); s.accent = C(120, 52, 150);
                     s.pattern = FishSpec.Mottle; s.patternAmt = 0.65f; s.bodyLen = 0.96f; s.height = 0.3f; s.peak = 0.56f; s.blunt = 0.5f; s.ped = 0.22f; s.tail = FishSpec.Round; s.tailLen = 0.22f; s.tailH = 0.2f;
                     s.dorsal = FishSpec.Spiky; s.d0 = 0.2f; s.d1 = 0.72f; s.dh = 0.14f; s.a0 = 0.18f; s.a1 = 0.42f; s.ah = 0.07f; s.spines = 0.26f; s.eye = 0.056f; s.topW = 0.16f; s.jaw = 0.2f;
+                    return s;
+                // ---- Vanilla Fishing Expanded's eighteen
+                case "VCEF_RawAnchovy":
+                    s.back = C(52, 92, 112); s.side = C(176, 190, 196); s.belly = C(236, 240, 240); s.fin = C(120, 140, 150); s.accent = C(200, 214, 220);
+                    s.pattern = FishSpec.Stripe; s.patternAmt = 0.6f; s.bodyLen = 1.3f; s.height = 0.12f; s.peak = 0.6f; s.tail = FishSpec.Forked; s.tailLen = 0.26f; s.tailH = 0.18f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.42f; s.d1 = 0.58f; s.dh = 0.08f; s.ah = 0.05f; s.jaw = 0.3f; s.eye = 0.05f; s.topW = 0.07f; s.pec = 0.1f;
+                    return s;
+                case "VCEF_RawAngelfish":
+                    s.back = C(176, 172, 150); s.side = C(222, 220, 206); s.belly = C(240, 238, 228); s.fin = C(196, 190, 170); s.accent = C(36, 34, 40);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.85f; s.bodyLen = 0.78f; s.height = 0.38f; s.peak = 0.55f; s.blunt = 0.55f; s.tail = FishSpec.Fan; s.tailLen = 0.34f; s.tailH = 0.3f;
+                    s.dorsal = FishSpec.Sail; s.d0 = 0.05f; s.d1 = 0.62f; s.dh = 0.42f; s.a0 = 0.05f; s.a1 = 0.6f; s.ah = 0.36f; s.pec = 0.1f; s.pelvic = 0.22f; s.eye = 0.05f; s.topW = 0.08f; s.ped = 0.25f;
+                    return s;
+                case "VCEF_RawAnglerfish":
+                    s.back = C(58, 46, 40); s.side = C(96, 78, 64); s.belly = C(140, 118, 96); s.fin = C(70, 56, 48); s.accent = C(40, 30, 26);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.6f; s.bodyLen = 1.02f; s.height = 0.3f; s.peak = 0.78f; s.blunt = 0.4f; s.ped = 0.3f; s.tail = FishSpec.Round; s.tailLen = 0.2f; s.tailH = 0.16f;
+                    s.dorsal = FishSpec.Low; s.d0 = 0.2f; s.d1 = 0.4f; s.dh = 0.07f; s.ah = 0.06f; s.jaw = 1f; s.teeth = 0.045f; s.barbels = 0.22f; s.eye = 0.03f; s.topW = 0.17f; s.headW = 1.6f; s.sag = 0.15f;
+                    return s;
+                case "VCEF_RawClownfish":
+                    s.back = C(222, 104, 30); s.side = C(240, 130, 40); s.belly = C(246, 160, 70); s.fin = C(236, 120, 40); s.accent = C(248, 248, 244);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 1f; s.bodyLen = 0.86f; s.height = 0.26f; s.peak = 0.58f; s.blunt = 0.55f; s.tail = FishSpec.Round; s.tailLen = 0.26f; s.tailH = 0.22f;
+                    s.dorsal = FishSpec.Spiky; s.d0 = 0.2f; s.d1 = 0.7f; s.dh = 0.13f; s.ah = 0.1f; s.pec = 0.13f; s.eye = 0.055f; s.topW = 0.1f;
+                    return s;
+                case "VCEF_RawEel":
+                    s.back = C(70, 72, 44); s.side = C(120, 116, 70); s.belly = C(206, 196, 140); s.fin = C(90, 88, 56); s.accent = C(50, 52, 34);
+                    s.bodyLen = 1.62f; s.height = 0.085f; s.peak = 0.65f; s.ped = 0.5f; s.tail = FishSpec.Eel; s.tailLen = 0.14f; s.tailH = 0.08f;
+                    s.dorsal = FishSpec.Low; s.d0 = 0.02f; s.d1 = 0.8f; s.dh = 0.05f; s.a0 = 0.02f; s.a1 = 0.6f; s.ah = 0.04f; s.pelvic = 0f; s.pec = 0.07f; s.eye = 0.032f; s.topW = 0.06f; s.jaw = 0.3f;
+                    return s;
+                case "VCEF_RawGoldfish":
+                    s.back = C(214, 110, 26); s.side = C(240, 150, 40); s.belly = C(248, 200, 110); s.fin = C(244, 160, 70); s.accent = C(250, 210, 140);
+                    s.bodyLen = 0.84f; s.height = 0.27f; s.peak = 0.6f; s.blunt = 0.55f; s.tail = FishSpec.Fan; s.tailLen = 0.56f; s.tailH = 0.4f;
+                    s.d0 = 0.3f; s.d1 = 0.7f; s.dh = 0.15f; s.ah = 0.08f; s.pec = 0.13f; s.pelvic = 0.08f; s.eye = 0.06f; s.topW = 0.11f;
+                    return s;
+                case "VCEF_RawHaddock":
+                    s.back = C(84, 82, 92); s.side = C(156, 156, 164); s.belly = C(230, 230, 232); s.fin = C(96, 94, 104); s.accent = C(30, 30, 36);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.25f; s.bodyLen = 1.22f; s.height = 0.22f; s.peak = 0.66f; s.blunt = 0.66f; s.tail = FishSpec.Square; s.tailLen = 0.22f; s.tailH = 0.2f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.3f; s.d1 = 0.72f; s.dh = 0.13f; s.d2 = 0.08f; s.a0 = 0.12f; s.a1 = 0.48f; s.ah = 0.07f; s.chin = 0.04f; s.topW = 0.11f; s.sag = 0.18f;
+                    return s;
+                case "VCEF_RawHalibut":
+                    s.back = C(82, 80, 58); s.side = C(118, 112, 80); s.belly = C(160, 150, 110); s.fin = C(96, 92, 66); s.accent = C(56, 54, 40);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.5f; s.flat = true; s.bodyLen = 1.18f; s.topW = 0.3f; s.tail = FishSpec.Crescent; s.tailLen = 0.24f; s.tailH = 0.24f; s.eye = 0.03f; s.height = 0.3f; s.dh = 0f; s.ah = 0f;
+                    return s;
+                case "VCEF_RawHerring":
+                    s.back = C(48, 96, 104); s.side = C(170, 190, 196); s.belly = C(236, 240, 242); s.fin = C(110, 134, 142); s.accent = C(140, 170, 180);
+                    s.bodyLen = 1.24f; s.height = 0.16f; s.peak = 0.56f; s.tail = FishSpec.Forked; s.tailLen = 0.3f; s.tailH = 0.22f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.42f; s.d1 = 0.6f; s.dh = 0.1f; s.ah = 0.05f; s.jaw = 0.35f; s.eye = 0.048f; s.topW = 0.08f; s.pec = 0.11f; s.sag = 0.14f;
+                    return s;
+                case "VCEF_RawKoi":
+                    s.back = C(236, 232, 222); s.side = C(244, 240, 232); s.belly = C(248, 246, 240); s.fin = C(236, 228, 214); s.accent = C(214, 70, 30);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.95f; s.bodyLen = 1.24f; s.height = 0.21f; s.peak = 0.62f; s.blunt = 0.6f; s.tail = FishSpec.Forked; s.tailLen = 0.3f; s.tailH = 0.26f;
+                    s.dorsal = FishSpec.Low; s.d0 = 0.3f; s.d1 = 0.7f; s.dh = 0.09f; s.ah = 0.07f; s.pec = 0.17f; s.pelvic = 0.08f; s.barbels = 0.07f; s.eye = 0.04f; s.topW = 0.12f;
+                    return s;
+                case "VCEF_RawLobster":
+                    s.back = C(70, 40, 36); s.side = C(126, 56, 40); s.belly = C(196, 120, 80); s.fin = C(150, 70, 46); s.accent = C(186, 64, 40);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.45f; s.bodyLen = 1.0f; s.height = 0.14f; s.peak = 0.75f; s.blunt = 0.9f; s.ped = 0.55f; s.tail = FishSpec.Fan; s.tailLen = 0.24f; s.tailH = 0.2f;
+                    s.dorsal = FishSpec.Tri; s.dh = 0f; s.ah = 0f; s.pec = 0f; s.pelvic = 0f; s.barbels = 0.55f; s.claws = 0.42f; s.eye = 0.03f; s.topW = 0.09f;
+                    return s;
+                case "VCEF_RawMackerel":
+                    s.back = C(40, 92, 96); s.side = C(150, 176, 180); s.belly = C(236, 238, 232); s.fin = C(70, 96, 104); s.accent = C(16, 40, 50);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.75f; s.bodyLen = 1.2f; s.height = 0.18f; s.peak = 0.6f; s.blunt = 0.8f; s.ped = 0.08f; s.tail = FishSpec.Crescent; s.tailLen = 0.26f; s.tailH = 0.3f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.5f; s.d1 = 0.66f; s.dh = 0.11f; s.d2 = 0.07f; s.a0 = 0.26f; s.a1 = 0.38f; s.ah = 0.06f; s.pec = 0.14f; s.topW = 0.1f;
+                    return s;
+                case "VCEF_RawMinnow":
+                    s.back = C(96, 100, 64); s.side = C(170, 168, 120); s.belly = C(226, 220, 184); s.fin = C(140, 132, 96); s.accent = C(50, 52, 40);
+                    s.pattern = FishSpec.Stripe; s.patternAmt = 0.8f; s.bodyLen = 1.0f; s.height = 0.16f; s.peak = 0.6f; s.tail = FishSpec.Forked; s.tailLen = 0.28f; s.tailH = 0.2f;
+                    s.d0 = 0.38f; s.d1 = 0.58f; s.dh = 0.11f; s.ah = 0.07f; s.pec = 0.11f; s.eye = 0.058f; s.topW = 0.08f;
+                    return s;
+                case "VCEF_RawPerch":
+                    s.back = C(70, 90, 40); s.side = C(176, 180, 80); s.belly = C(230, 226, 180); s.fin = C(220, 100, 50); s.accent = C(40, 56, 30);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.8f; s.bodyLen = 1.08f; s.height = 0.25f; s.peak = 0.6f; s.blunt = 0.65f; s.tail = FishSpec.Forked; s.tailLen = 0.26f; s.tailH = 0.24f;
+                    s.dorsal = FishSpec.Spiky; s.d0 = 0.42f; s.d1 = 0.74f; s.dh = 0.15f; s.d2 = 0.1f; s.ah = 0.09f; s.pec = 0.14f; s.pelvic = 0.1f; s.eye = 0.05f; s.topW = 0.11f;
+                    return s;
+                case "VCEF_RawPufferfish":
+                    s.back = C(120, 110, 70); s.side = C(196, 186, 130); s.belly = C(240, 236, 214); s.fin = C(170, 150, 90); s.accent = C(60, 50, 30);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.85f; s.bodyLen = 0.92f; s.height = 0.34f; s.peak = 0.55f; s.blunt = 0.45f; s.ped = 0.2f; s.tail = FishSpec.Round; s.tailLen = 0.22f; s.tailH = 0.18f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.16f; s.d1 = 0.3f; s.dh = 0.1f; s.a0 = 0.16f; s.a1 = 0.3f; s.ah = 0.09f; s.spines = 0.18f; s.pec = 0.11f; s.pelvic = 0f; s.eye = 0.06f; s.topW = 0.18f;
+                    return s;
+                case "VCEF_RawSprat":
+                    s.back = C(70, 110, 120); s.side = C(196, 206, 210); s.belly = C(240, 242, 244); s.fin = C(150, 166, 172); s.accent = C(120, 150, 160);
+                    s.bodyLen = 1.12f; s.height = 0.15f; s.peak = 0.55f; s.tail = FishSpec.Forked; s.tailLen = 0.28f; s.tailH = 0.2f;
+                    s.d0 = 0.44f; s.d1 = 0.58f; s.dh = 0.09f; s.ah = 0.05f; s.pec = 0.1f; s.eye = 0.055f; s.topW = 0.07f; s.sag = 0.2f;
+                    return s;
+                case "VCEF_RawSwordfish":
+                    s.back = C(56, 50, 70); s.side = C(120, 118, 136); s.belly = C(214, 212, 216); s.fin = C(60, 54, 74); s.accent = C(90, 86, 110);
+                    s.bodyLen = 1.12f; s.height = 0.19f; s.peak = 0.68f; s.blunt = 0.82f; s.ped = 0.08f; s.tail = FishSpec.Crescent; s.tailLen = 0.26f; s.tailH = 0.38f;
+                    s.dorsal = FishSpec.Tri; s.d0 = 0.66f; s.d1 = 0.86f; s.dh = 0.24f; s.a0 = 0.2f; s.a1 = 0.32f; s.ah = 0.1f; s.pec = 0.22f; s.pelvic = 0f; s.bill = 0.52f; s.topW = 0.09f; s.eye = 0.04f; s.sag = 0.04f;
+                    return s;
+                case "VCEF_RawTrout":
+                    s.back = C(70, 84, 56); s.side = C(176, 160, 130); s.belly = C(232, 222, 200); s.fin = C(120, 112, 88); s.accent = C(36, 36, 30);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.8f; s.bodyLen = 1.22f; s.height = 0.2f; s.peak = 0.58f; s.tail = FishSpec.Square; s.tailLen = 0.26f; s.tailH = 0.22f;
+                    s.d0 = 0.42f; s.d1 = 0.62f; s.dh = 0.11f; s.d2 = 0.05f; s.jaw = 0.25f; s.topW = 0.1f;
                     return s;
             }
             return null;

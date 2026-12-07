@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VANILLA EXPANDED, AS ONE KITCHEN (the rest is in Source/Integration.cs).
+     Brewing Expanded's casks, barrels, drums and stills age what is in them into quality, the way its ambrandy
+     distillery does: the "normal" time is the time each took before, and longer in the cask makes it finer, up to
+     five times as long for legendary. The whiskey cask also ferments rice into sake, aged the same way, and sake is
+     shelved with Brewing Expanded's spirits. (The drinks are given their quality in Integration.cs.) -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Vanilla Brewing Expanded</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- the aged spirits have a quality -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="VBE_Whiskey"]/comps</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Whiskey"]/comps</xpath>
+            <value><li><compClass>CompQuality</compClass></li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Whiskey"]</xpath>
+            <value><comps><li><compClass>CompQuality</compClass></li></comps></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="VBE_DoubleWhiskey"]/comps</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_DoubleWhiskey"]/comps</xpath>
+            <value><li><compClass>CompQuality</compClass></li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_DoubleWhiskey"]</xpath>
+            <value><comps><li><compClass>CompQuality</compClass></li></comps></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="VBE_Tequila"]/comps</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Tequila"]/comps</xpath>
+            <value><li><compClass>CompQuality</compClass></li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Tequila"]</xpath>
+            <value><comps><li><compClass>CompQuality</compClass></li></comps></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="VBE_Vodka"]/comps</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Vodka"]/comps</xpath>
+            <value><li><compClass>CompQuality</compClass></li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Vodka"]</xpath>
+            <value><comps><li><compClass>CompQuality</compClass></li></comps></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="VBE_Gin"]/comps</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Gin"]/comps</xpath>
+            <value><li><compClass>CompQuality</compClass></li></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="VBE_Gin"]</xpath>
+            <value><comps><li><compClass>CompQuality</compClass></li></comps></value>
+          </nomatch>
+        </li>
+        <!-- whiskey: 12 days for normal -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_WhiskeyMashToWhiskey"]/ticks</xpath>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_WhiskeyMashToWhiskey"]</xpath>
+          <value>
+            <ticksQuality><li>240000</li><li>480000</li><li>720000</li><li>1200000</li><li>1800000</li><li>2700000</li><li>3600000</li></ticksQuality>
+            <stopAtQuality>true</stopAtQuality>
+            <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+          </value>
+        </li>
+        <!-- double whiskey: 12 days for normal -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_WhiskeyToDoubleWhiskey"]/ticks</xpath>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_WhiskeyToDoubleWhiskey"]</xpath>
+          <value>
+            <ticksQuality><li>240000</li><li>480000</li><li>720000</li><li>1200000</li><li>1800000</li><li>2700000</li><li>3600000</li></ticksQuality>
+            <stopAtQuality>true</stopAtQuality>
+            <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+          </value>
+        </li>
+        <!-- tequila: 10 days for normal -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_TequilaMustToTequila"]/ticks</xpath>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_TequilaMustToTequila"]</xpath>
+          <value>
+            <ticksQuality><li>200000</li><li>400000</li><li>600000</li><li>1000000</li><li>1500000</li><li>2250000</li><li>3000000</li></ticksQuality>
+            <stopAtQuality>true</stopAtQuality>
+            <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+          </value>
+        </li>
+        <!-- vodka: 5 days for normal -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_VodkaMashToVodka"]/ticks</xpath>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_VodkaMashToVodka"]</xpath>
+          <value>
+            <ticksQuality><li>100000</li><li>200000</li><li>300000</li><li>500000</li><li>750000</li><li>1125000</li><li>1500000</li></ticksQuality>
+            <stopAtQuality>true</stopAtQuality>
+            <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+          </value>
+        </li>
+        <!-- gin: 15 days for normal -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_GinMushToGin"]/ticks</xpath>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PipeSystem.ProcessDef[defName="VBE_GinMushToGin"]</xpath>
+          <value>
+            <ticksQuality><li>300000</li><li>600000</li><li>900000</li><li>1500000</li><li>2250000</li><li>3375000</li><li>4500000</li></ticksQuality>
+            <stopAtQuality>true</stopAtQuality>
+            <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+          </value>
+        </li>
+        <!-- sake, fermented and aged in the whiskey cask: 8 days for normal -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs</xpath>
+          <value>
+            <PipeSystem.ProcessDef>
+              <defName>OS_RiceToSake</defName>
+              <label>Ferment rice into sake</label>
+              <description>Turn 50 rice into 25 bottles of sake. The longer it is left in the cask, the finer it is.</description>
+              <spawnOnInteractionCell>true</spawnOnInteractionCell>
+              <autoExtract>false</autoExtract>
+              <priorityInBillList>2</priorityInBillList>
+              <ingredients>
+                <li>
+                  <thing>RawRice</thing>
+                  <countNeeded>50</countNeeded>
+                </li>
+              </ingredients>
+              <ticksQuality><li>160000</li><li>320000</li><li>480000</li><li>800000</li><li>1200000</li><li>1800000</li><li>2400000</li></ticksQuality>
+              <stopAtQuality>true</stopAtQuality>
+              <allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
+              <results>
+                <li>
+                  <thing>OS_Sake</thing>
+                  <count>25</count>
+                </li>
+              </results>
+              <temperatureRuinable>true</temperatureRuinable>
+              <minSafeTemperature>5</minSafeTemperature>
+              <maxSafeTemperature>25</maxSafeTemperature>
+              <rareTicksToDestroy>10</rareTicksToDestroy>
+              <destroyIngredientsOnStart>true</destroyIngredientsOnStart>
+            </PipeSystem.ProcessDef>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="VBE_WhiskeyCask"]/comps/li[@Class="PipeSystem.CompProperties_AdvancedResourceProcessor"]/processes</xpath>
+          <value>
+            <li>OS_RiceToSake</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="OS_Sake"]</xpath>
+          <value>
+            <thingCategories>
+              <li>VBE_DrinksSimpleSpirits</li>
+            </thingCategories>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

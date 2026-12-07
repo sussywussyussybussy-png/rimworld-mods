@@ -1374,6 +1374,9 @@
       </outcomeDoers>
     </ingestible>
     <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
       <li Class="CompProperties_Drug">
         <chemical>Alcohol</chemical>
         <addictiveness>0.010</addictiveness>

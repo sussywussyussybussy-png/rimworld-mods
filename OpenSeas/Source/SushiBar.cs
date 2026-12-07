@@ -4329,6 +4329,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref seasonStyle, "seasonStyle", -1);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             Scribe_Values.Look(ref pourSake, "pourSake", true);
+            Scribe_Collections.Look(ref offDrinks, "offDrinks", LookMode.Value);
+            Scribe_Collections.Look(ref drinksPoured, "drinksPoured", LookMode.Value);
+            Scribe_Values.Look(ref readyHostUntil, "readyHostUntil", -1);
+            Scribe_Values.Look(ref readyStaffUntil, "readyStaffUntil", -1);
+            Scribe_Values.Look(ref readyStaffCount, "readyStaffCount");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (offDrinks == null) offDrinks = new List<int>(); if (drinksPoured == null) drinksPoured = new List<int>(); }
             Scribe_Values.Look(ref setCondiments, "setCondiments", true);
             Scribe_Values.Look(ref pourTea, "pourTea", true);
             Scribe_Values.Look(ref soupCourse, "soupCourse");
@@ -4948,9 +4954,30 @@ namespace OpenSeas
         }
 
         // The first bottle of sake in reach, if the bar pours it.
-        public Thing Sake() { return pourSake ? InReach("OS_Sake") : null; }
+        public Thing Sake() { return pourSake && !DrinkOff(BarDrinks.Sake) ? InReach("OS_Sake") : null; }
 
-        public Thing Tea() { return pourTea ? InReach("OS_TeaPot") : null; }
+        // the bar's own pot, or Brewing Expanded's tea (Integration.cs)
+        public Thing Tea()
+        {
+            if (!pourTea) return null;
+            Thing pot = InReach("OS_TeaPot");
+            for (int i = 0; pot == null && i < VEIntegration.TeaFallbacks.Length; i++) pot = InReach(VEIntegration.TeaFallbacks[i]);
+            return pot;
+        }
+
+        // THE BAR POURS EVERYTHING (Integration.cs): the kinds of drink the menu has struck off, and how many of each
+        // have been poured (by BarDrinks kind).
+        public List<int> offDrinks = new List<int>();
+        public List<int> drinksPoured = new List<int>();
+        public bool DrinkOff(int kind) { return offDrinks != null && offDrinks.Contains(kind); }
+        public void Poured(int kind)
+        {
+            if (kind < 0) return;
+            if (drinksPoured == null) drinksPoured = new List<int>();
+            while (drinksPoured.Count <= kind) drinksPoured.Add(0);
+            drinksPoured[kind]++;
+        }
+        public int PouredOf(int kind) { return drinksPoured == null || kind < 0 || kind >= drinksPoured.Count ? 0 : drinksPoured[kind]; }
 
         // The first set of wasabi and soy in reach, if the bar sets them out.
         public Thing Condiments() { return setCondiments ? InReach("OS_CondimentSet") : null; }
@@ -4972,7 +4999,14 @@ namespace OpenSeas
                 if (dust != null) { said = "with a dusting of matcha"; return dust; }
             }
             said = sideSaid[style];
-            return InReach(sideDef[style]);
+            Thing side = InReach(sideDef[style]);
+            if (side == null && style == 1)
+            {
+                // VE Sushi's wasabi paste or soy sauce, when there is no set (Integration.cs)
+                for (int i = 0; side == null && i < VEIntegration.SideFallbacks.Length; i++) side = InReach(VEIntegration.SideFallbacks[i]);
+                if (side != null) said = side.def.defName.Contains("Wasabi") ? "with wasabi paste" : "with soy sauce";
+            }
+            return side;
         }
 
         // SPECIMEN OF THE DAY: a raw fish of the day's kind, prize or legendary, lying in reach; or null.
@@ -9622,7 +9656,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a second dish after tea: " + e, 81223420); }
                 }
             }
-            bool tea = pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || Sake() == null || Rand.Chance(0.5f));
+            bool tea = pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || (Sake() == null && BarDrinks.Pick(this, diner, Diners.StyleOf(def), purse) == null) || Rand.Chance(0.5f));
             if (ownBottle)
             {
                 ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
@@ -9663,6 +9697,8 @@ namespace OpenSeas
             else if (tea)
             {
                 drink = pot.MarketValue * 2f;
+                stars += BarDrinks.QualityStars(pot);          // DRINKS HAVE QUALITY
+                Poured(BarDrinks.Tea);
                 UseNote(pot);
                 Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
                 if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
@@ -9689,14 +9725,47 @@ namespace OpenSeas
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
             {
-                Thing bottle = Sake();
+                // THE BAR POURS EVERYTHING (Integration.cs): the drink this diner would like best of what is in reach
+                int dishStyle = Diners.StyleOf(def);
+                Thing bottle = null;
+                try { bottle = BarDrinks.Pick(this, diner, dishStyle, purse); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] picking a drink: " + e, 81223801); }
+                if (bottle == null) bottle = Sake();
+                bool isSake = bottle != null && bottle.def.defName == "OS_Sake";
+                if (bottle != null && !isSake)
+                {
+                    int kind = BarDrinks.Kind(bottle.def);
+                    drank = true;
+                    drink = bottle.MarketValue * 2f;
+                    float qStars = BarDrinks.QualityStars(bottle);
+                    ThingDef drinkDef = bottle.def;
+                    UseNote(bottle);
+                    Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
+                    if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                    why += ", " + BarDrinks.Said(one);
+                    stars += qStars;
+                    if (qStars >= 0.85f) why += ", a pour to remember";
+                    else if (qStars < 0f) why += ", which was not good";
+                    if (BarDrinks.Pairs(dishStyle, kind)) { stars += 0.25f; why += ", which suited the plate"; }
+                    if (BarDrinks.Taste(diner, kind) >= 1f) { stars += 0.25f; why += " (their favourite)"; }
+                    Poured(kind);
+                    try { BarDrinks.Enjoy(diner, drinkDef); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] enjoying a drink: " + e, 81223802); }
+                    if (BarDrinks.Alcoholic(kind) && Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
+                    bottle = null;
+                }
                 if (bottle != null)
                 {
                     drank = true;
                     drink = bottle.MarketValue * 2f;
+                    float sakeStars = BarDrinks.QualityStars(bottle);
                     UseNote(bottle);
                     Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
                     if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                    Poured(BarDrinks.Sake);
+                    stars += sakeStars;                 // DRINKS HAVE QUALITY: a cask-aged sake is a better pour
+                    if (sakeStars >= 0.85f) why += ", the sake long in the cask";
+                    if (BarDrinks.Pairs(dishStyle, BarDrinks.Sake) && !(setDriver != null && setDriver.flight)) stars += 0.25f;
                     paired = setDriver != null && setDriver.flight && !feast;
                     if (paired)
                     {
@@ -10852,6 +10921,14 @@ if (BarProgress.FishOfDay != null)
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
+            try
+            {
+                // THE BAR POURS EVERYTHING
+                var poured = new List<string>();
+                for (int k = 0; k < BarDrinks.Count; k++) if (PouredOf(k) > 0) poured.Add(PouredOf(k) + " " + BarDrinks.Plural[k]);
+                if (poured.Count > 0) sb.AppendLine("Poured: " + string.Join(", ", poured.ToArray()));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drinks poured, inspect: " + e, 81223803); }
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
             {
                 BarWorld bw = BarWorld.Get;
@@ -12136,7 +12213,22 @@ if (BarProgress.FishOfDay != null)
                 bar.happyMarkup = Mathf.Round(l.Slider(bar.happyMarkup, 0.5f, 1f) * 20f) / 20f;
             }
             MenuHead(l, "Drinks and sides");
-            l.CheckboxLabeled("Pour sake with the plate (one bottle a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. One in twelve makes a scene, which costs half a star.");
+            l.CheckboxLabeled("Pour drinks with the plate (one a diner, from the stock ring)", ref bar.pourSake, "Charged at twice its worth; a diner with a drink tips a third more. Each diner is poured what they like best of what is in reach: their taste, the drink's quality, how it goes with the plate and their purse all count. A fine pour lifts the review, a poor one drags it down; a drink that suits the plate, or their favourite, adds a quarter star. One in twelve who drinks alcohol makes a scene, which costs half a star. Children, teetotallers and those whose creed forbids it are not poured alcohol.");
+            try
+            {
+                // THE BAR POURS EVERYTHING: strike a kind off the drinks list
+                if (bar.pourSake)
+                    for (int k = 0; k < BarDrinks.Count; k++)
+                    {
+                        if (!BarDrinks.Present(k)) continue;
+                        bool on = !bar.DrinkOff(k);
+                        bool was = on;
+                        int n = bar.PouredOf(k);
+                        l.CheckboxLabeled("      " + BarDrinks.Plural[k].CapitalizeFirst() + (n > 0 ? "  (" + n + " poured)" : ""), ref on, "Pour " + BarDrinks.Plural[k] + " when it is the diner's best choice.");
+                        if (on != was) { if (on) bar.offDrinks.Remove(k); else if (!bar.offDrinks.Contains(k)) bar.offDrinks.Add(k); }
+                    }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drinks list: " + e, 81223804); }
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
             l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
@@ -12509,6 +12601,20 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             Section(l, "The staff", staffLines);
             try { ReviewersTable(l); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the reviewers in the ledger: " + e, 81223754); }
+            try
+            {
+                // THE BAR POURS EVERYTHING
+                var drinkLines = new List<string>();
+                int total = 0;
+                for (int k = 0; k < BarDrinks.Count; k++) total += bar.PouredOf(k);
+                for (int k = 0; k < BarDrinks.Count; k++)
+                {
+                    int n = bar.PouredOf(k);
+                    if (n > 0) drinkLines.Add(BarDrinks.Plural[k].CapitalizeFirst() + ": " + n + " poured (" + Mathf.RoundToInt(100f * n / Mathf.Max(1, total)) + "%)" + (bar.DrinkOff(k) ? ", struck off the list now" : ""));
+                }
+                if (drinkLines.Count > 0) Section(l, "The drinks", drinkLines);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drinks in the ledger: " + e, 81223805); }
 
             var rivalLines = new List<string>();
             if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
@@ -14080,6 +14186,9 @@ if (!DrawStars(bar, screen))
             if (n == "OS_Dish_Tempura" || n == "OS_Dish_Karaage") return Fried;
             if (n == "OS_Dish_GrilledFish" || n == "OS_Dish_GrilledFrame") return Grilled;
             if (n == "OS_Dish_FishStew" || n == "OS_Dish_Hotpot") return Stew;
+            // VE SUSHI'S TRAYS (Integration.cs)
+            if (n == "VCE_Sushi_Gourmet") return Grand;
+            if (n == "VCE_DeepFriedSushi") return Fried;
             return Raw;
         }
 
