@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WHO SERVED YOU (standIn, standServed, standTimes; StandTidy; in Knows, Served and Finished). A review of a
+// plate served while the apprentice stands in says so and names them. And the regulars keep the two faces
+// apart: the one standing in has a memory of their own, beside the host's, of the regulars they have served.
+// After three servings they know a regular as the host would (the usual put down before they ask: the wait
+// counts half and the tip is a quarter more), whether or not the host knows that regular too. The host's own
+// memory still waits untouched while they are away. A different stand-in starts from nothing.
+//
 // A HOST IN THEIR OWN RIGHT (soloFor, soloPlates, journeyman; SoloPlate, in Finished where the server learns;
 // JourneymanOn; in the diner's wait, SecondWanted's bonus in Finished, the bar's text). The bar counts the
 // plates its apprentice serves alone, while covering for the host. At 200 a letter says they are a host in
@@ -2408,6 +2415,20 @@ namespace OpenSeas
         public bool certGiven;                      // the inspector has left the framed certificate
         float nextMurmur, nextShamisen;         // real time, not saved
         public int lastOrdersDay = -1;
+        // WHO SERVED YOU: the one who stands in, the regulars they have served, and how often
+        public Pawn standIn;
+        public List<Pawn> standServed = new List<Pawn>();
+        public List<int> standTimes = new List<int>();
+        void StandTidy()
+        {
+            if (standServed == null) standServed = new List<Pawn>();
+            if (standTimes == null) standTimes = new List<int>();
+            if (standIn != host) { standIn = host; standServed.Clear(); standTimes.Clear(); }      // called only while covering: the host field is the stand-in
+            while (standTimes.Count < standServed.Count) standTimes.Add(0);
+            while (standTimes.Count > standServed.Count) standTimes.RemoveAt(standTimes.Count - 1);
+            for (int i = standServed.Count - 1; i >= 0; i--)
+                if (standServed[i] == null || !Regulars.Is(standServed[i])) { standServed.RemoveAt(i); standTimes.RemoveAt(i); }
+        }
         public Pawn patterHost;                             // whose memory the two lists below are
         public List<Pawn> hostServed = new List<Pawn>();    // regulars this host has served
         public List<int> hostTimes = new List<int>();       // and how often
@@ -2827,6 +2848,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref bookWish, "bookWish");
             Scribe_Values.Look(ref bookingsCalled, "bookingsCalled");
             Scribe_References.Look(ref patterHost, "patterHost");
+            Scribe_References.Look(ref standIn, "standIn");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
             Scribe_Values.Look(ref cleanBills, "cleanBills");
@@ -2889,6 +2911,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref catDay, "catDay", -1);
             Scribe_Values.Look(ref nextCat, "nextCat");
             Scribe_Collections.Look(ref hostServed, "hostServed", LookMode.Reference);
+            Scribe_Collections.Look(ref standServed, "standServed", LookMode.Reference);
+            Scribe_Collections.Look(ref standTimes, "standTimes", LookMode.Value);
             Scribe_Collections.Look(ref hostTimes, "hostTimes", LookMode.Value);
             Scribe_Collections.Look(ref queue, "queue", LookMode.Reference);
             Scribe_Collections.Look(ref queued, "queued", LookMode.Value);
@@ -5074,7 +5098,14 @@ namespace OpenSeas
         // Has this host served this regular often enough to know them?
         public bool Knows(Pawn diner)
         {
-            if (host == null || diner == null || covering) return false;
+            if (host == null || diner == null) return false;
+            if (covering)
+            {
+                // WHO SERVED YOU: the stand-in's own memory
+                StandTidy();
+                int seen = standServed.IndexOf(diner);
+                return seen >= 0 && standTimes[seen] >= KnowsAfter;
+            }
             PatterTidy();
             int at = hostServed.IndexOf(diner);
             return at >= 0 && hostTimes[at] >= KnowsAfter;
@@ -5082,7 +5113,17 @@ namespace OpenSeas
 
         void Served(Pawn diner)
         {
-            if (host == null || diner == null || covering || !Regulars.Is(diner)) return;
+            if (host == null || diner == null || !Regulars.Is(diner)) return;
+            if (covering)
+            {
+                StandTidy();
+                int seen = standServed.IndexOf(diner);
+                if (seen < 0) { standServed.Add(diner); standTimes.Add(1); return; }
+                standTimes[seen]++;
+                if (standTimes[seen] == KnowsAfter)
+                    Messages.Message(host.LabelShort + ", standing in at " + Label + ", knows " + diner.LabelShort + " by now too, and will have their usual ready before they ask.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             PatterTidy();
             int at = hostServed.IndexOf(diner);
             if (at < 0) { hostServed.Add(diner); hostTimes.Add(1); return; }
@@ -7433,6 +7474,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";
             if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
             try { SoldFish(fish); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's sales: " + e, 81223663); }
