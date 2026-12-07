@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COURIER (courier, courierUntil; CallCourier, CourierCheck; ShipExport, ShipExportNow). "Send the order" no
+// longer makes the goods vanish on the spot. One of the buying faction's people comes in from the map's edge
+// as a visitor whose place to idle is the bar, so they walk to it; when they are within the bar's stock ring
+// the order is handed over (the goods go, the silver is paid, as before) and they stay a while as any visitor
+// does, which means they may sit down for a plate before they leave. If they die, leave or have not reached
+// the bar in a day, or no courier could be found at all, the order goes the old way, by a runner nobody sees.
+// The goods must still be in the ring when the courier arrives; if they are not, nothing is sent and the
+// order stands until it lapses.
+//
 // TASTING PLATE (TastingPlate; the driver's tasted; in the diner's wait and Finished). A seated diner who has
 // waited more than half their patience is sold a small plate of two sides to be going on with, once, if the
 // bar sets condiments out, its host is about, and two different sides are in reach (grated radish, cut
@@ -791,6 +800,8 @@ namespace OpenSeas
         // the special request, if one is standing
         public ThingDef wantDef;
         public int wantQuality, wantReward, wantUntil;
+        public Pawn courier;                        // COURIER: who is on the way to collect the export order
+        public int courierUntil;                    // and when the bar stops waiting for them
         public ThingDef exportDef;                  // an export order, while one stands
         public Faction exportFaction;
         public int exportCount, exportPay, exportUntil, nextExport = -1;
@@ -1096,6 +1107,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref wantQuality, "wantQuality");
             Scribe_Values.Look(ref wantReward, "wantReward");
             Scribe_Defs.Look(ref exportDef, "exportDef");
+            Scribe_References.Look(ref courier, "courier");
+            Scribe_Values.Look(ref courierUntil, "courierUntil");
             Scribe_References.Look(ref exportFaction, "exportFaction");
             Scribe_Values.Look(ref exportCount, "exportCount");
             Scribe_Values.Look(ref exportPay, "exportPay");
@@ -3375,6 +3388,8 @@ namespace OpenSeas
         // ---- export orders
         void Exports(int now)
         {
+            try { CourierCheck(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the export courier: " + e, 81223526); courier = null; }
             if (nextExport < 0) nextExport = now + Rand.Range(6 * Day, 12 * Day);
             if (exportDef != null)
             {
@@ -3418,7 +3433,63 @@ namespace OpenSeas
             return n;
         }
 
+        // COURIER: one of the buyer's people, walking in to fetch the order. False if none could be sent.
+        bool CallCourier()
+        {
+            Faction f = exportFaction;
+            if (f == null || f.defeated || f.HostileTo(Faction.OfPlayer) || f.def == null || !f.def.humanlikeFaction) return false;
+            PawnKindDef kind = f.RandomPawnKind();
+            if (kind == null) return false;
+            IntVec3 edge;
+            if (!RCellFinder.TryFindRandomPawnEntryCell(out edge, Map, CellFinder.EdgeRoadChance_Neutral)) return false;
+            if (!Map.reachability.CanReach(edge, InteractionCell, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors))) return false;
+            Pawn p = PawnGenerator.GeneratePawn(kind, f);
+            if (p == null) return false;
+            GenSpawn.Spawn(p, edge, Map);
+            LordMaker.MakeNewLord(f, new LordJob_VisitColony(f, InteractionCell), Map, new List<Pawn> { p });
+            courier = p;
+            courierUntil = Find.TickManager.TicksGame + Day;
+            Messages.Message(p.LabelShort + " of " + f.Name + " has come for the order of " + exportCount + " " + exportDef.label + " and is walking to " + Label + ". Keep the goods in the bar's ring until they get there.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            return true;
+        }
+
+        void CourierCheck(int now)
+        {
+            if (courier == null) return;
+            bool lost = courier.Dead || !courier.Spawned || courier.Map != Map || courier.Downed || now > courierUntil;
+            if (exportDef == null) { courier = null; return; }
+            if (lost)
+            {
+                courier = null;
+                if (ExportReady() >= exportCount) ShipExportNow(false);
+                return;
+            }
+            if (!courier.Position.InHorDistOf(Position, StockRadius)) return;
+            Pawn who = courier;
+            courier = null;
+            if (ExportReady() < exportCount)
+            {
+                Messages.Message(who.LabelShort + " has come to " + Label + " for the order and found it short. Nothing was sent; the order stands until it lapses.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+                return;
+            }
+            MoteMaker.ThrowText(who.DrawPos, Map, "Order collected", new Color(1f, 0.93f, 0.7f), 4f);
+            ShipExportNow(true);
+        }
+
         void ShipExport()
+        {
+            if (exportDef == null || ExportReady() < exportCount) return;
+            if (courier != null)
+            {
+                Messages.Message(courier.LabelShort + " is already on the way to " + Label + " for the order.", new LookTargets(courier), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            try { if (CallCourier()) return; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] calling the export courier: " + e, 81223527); courier = null; }
+            ShipExportNow(false);
+        }
+
+        void ShipExportNow(bool byCourier)
         {
             if (exportDef == null || ExportReady() < exportCount) return;
             int left = exportCount;
@@ -3442,7 +3513,7 @@ namespace OpenSeas
             {
                 try { buyer.TryAffectGoodwillWith(Faction.OfPlayer, 8, false, false); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] goodwill for an export order: " + e, 81223436); }
-                coming = Invite(buyer);
+                if (!byCourier) coming = Invite(buyer);
             }
             Messages.Message(what + " sent from " + Label + (buyer == null ? "" : " to " + buyer.Name) + " for " + exportPay + " silver." + (coming ? " Some of their people have come to eat where it was made." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
