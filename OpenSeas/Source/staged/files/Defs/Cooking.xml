@@ -4826,4 +4826,41 @@
     <pathCost>0</pathCost>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- PULL THE IRON (Carcass.cs: CompOldIron, LeviathanCarcass.PullIron): a harpoon cut from the scarred Devil Whale's carcass.
+       It cannot be built (no designation category): it comes boxed and is installed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_OldIronTrophy</defName>
+    <label>old iron</label>
+    <description>A whaling harpoon, bent and pitted, cut out of the back of the Devil Whale after it was killed. Somebody threw it long ago and did not live to throw another. Mounted on its stand it is a fine and grim thing to have in a room.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Leviathan/OldIronTrophy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>70</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>950</MarketValue>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompOldIron</compClass>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

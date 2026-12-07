@@ -19,6 +19,34 @@ using Verse.AI;
 
 namespace OpenSeas
 {
+    // PULL THE IRON (CompOldIron on OS_OldIronTrophy; LeviathanCarcass.PullIron, from Spill). The scarred Devil
+    // Whale carries the harpoons that once drove it off (LeviathanDrawer: OLD IRON). When its carcass is carved
+    // or broken open, one of them is cut out with the rest: an old iron, boxed, to be installed as a trophy. It
+    // is beautiful and worth a good deal, and it is engraved: the inspect pane and the description give how
+    // many times the whale came, rose and was driven off before it died (OceanWorld's record at that moment).
+    // An unscarred whale has no iron in it.
+    public class CompOldIron : ThingComp
+    {
+        public int seen, risen, driven;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref seen, "osIronSeen");
+            Scribe_Values.Look(ref risen, "osIronRisen");
+            Scribe_Values.Look(ref driven, "osIronDriven");
+        }
+
+        public string Engraving
+        {
+            get { return "Engraved: it came " + seen + (seen == 1 ? " time" : " times") + ", rose " + risen + ", and was driven off " + driven + " before it was killed."; }
+        }
+
+        public override string CompInspectStringExtra() { return Engraving; }
+
+        public override string GetDescriptionPart() { return Engraving; }
+    }
+
     public class LeviathanCarcass : Building
     {
         public float heading;               // radians: the way its head points
@@ -106,6 +134,21 @@ namespace OpenSeas
                 LetterDefOf.PositiveEvent, first != null ? new LookTargets(first) : new LookTargets(at, map));
         }
 
+        // PULL THE IRON: the scarred whale's carcass gives up one of its harpoons, engraved with its record.
+        void PullIron(Map map, IntVec3 at)
+        {
+            if (Kind != "Whale" || !scarred) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_OldIronTrophy");
+            if (def == null) return;
+            Thing iron = ThingMaker.MakeThing(def);
+            CompOldIron c = iron.TryGetComp<CompOldIron>();
+            OceanWorld w = OceanWorld.Get;
+            if (c != null && w != null) { c.seen = w.whaleSeen; c.risen = w.whaleRisen; c.driven = w.whaleDriven; }
+            Thing boxed = def.Minifiable ? (Thing)MinifyUtility.MakeMinified(iron) : iron;
+            GenPlace.TryPlaceThing(boxed, at, map, ThingPlaceMode.Near);
+            Messages.Message("An old harpoon has been cut out of the Devil Whale's back: somebody else's iron, from a fight it won. It will hang well on a wall.", new LookTargets(at, map), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         Thing Spill(Map map, IntVec3 at)
         {
             Thing first = null;
@@ -115,6 +158,8 @@ namespace OpenSeas
                 if (first == null) first = t;
             }
             lootDefs.Clear(); lootCounts.Clear();
+            try { PullIron(map, at); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] pulling the iron: " + e, 81223554); }
             Carcass.Spec sp = Carcass.SpecOf(Kind);
             if (sp != null)
             {

@@ -1659,3 +1659,26 @@ def cat_bowl():
 
 
 cat_bowl()
+
+
+def old_iron_trophy():
+    # a bent, rusted harpoon lying across a low wooden stand (2x1, drawn 1024x512, saved 256x128)
+    im = Image.new('RGBA', (1024, 512), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for x in (260, 760):
+        d.polygon([(x - 50, 430), (x + 50, 430), (x + 24, 300), (x - 24, 300)], fill=(110, 74, 44, 255), outline=(48, 30, 16, 255))
+        d.rectangle([x - 70, 420, x + 70, 450], fill=(86, 56, 32, 255), outline=(48, 30, 16, 255), width=8)
+    pts = [(90, 300), (360, 270), (640, 286), (880, 250)]
+    d.line(pts, fill=(40, 30, 26, 255), width=34, joint='curve')
+    d.line(pts, fill=(124, 92, 70, 255), width=20, joint='curve')
+    rnd = random.Random(190)
+    for k in range(26):
+        x = rnd.randint(110, 860); y = 300 - int((x - 90) * 0.06) + rnd.randint(-8, 8)
+        d.ellipse([x - 7, y - 5, x + 7, y + 5], fill=(160, 84, 40, 255))
+    d.polygon([(880, 250), (850, 190), (990, 236), (872, 300)], fill=(96, 86, 84, 255), outline=(34, 28, 26, 255))
+    d.polygon([(880, 250), (836, 214), (858, 250)], fill=(96, 86, 84, 255), outline=(34, 28, 26, 255))
+    d.ellipse([60, 278, 110, 328], outline=(40, 30, 26, 255), width=12)
+    im.resize((256, 128), Image.LANCZOS).save(OUT + '../Leviathan/OldIronTrophy.png')
+
+
+old_iron_trophy()

@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 190 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 191 (the top idea in the backlog at the bottom, "Good-luck coin"). The next leviathan round is round 190. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 191** (the top idea in the backlog at the bottom, "Good-luck coin"). The next leviathan round is round 200. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -30,20 +30,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 3. ~~**The omen on the board.**~~ Done in round 150.
 4. ~~**Ambergris traders.**~~ Done in round 170.
 5. ~~**Whale watchers.**~~ Done in round 180.
-6. **Pull the iron.** A harpoon can be cut out of the dead whale's carcass as a trophy: an old iron for the
-   wall, with the count of times it rose engraved, beautiful and worth a good deal.
+6. ~~**Pull the iron.**~~ Done in round 190.
 7. **Scent of the whale.** Somebody wearing ambergris perfume is not attacked first by the Devil Whale's
    pilot fish and calms a risen whale a little sooner when aboard the boat that faces it.
 8. **The watchers' tale.** Visitors who watched the whale pass carry the story home: their faction thinks a
    little better of the colony, and the next caravan from them asks after it.
+9. **The iron at the bar.** An old iron mounted within sight of a sushi bar is a talking point: diners of the
+   whale's sashimi there give half a star more, and the host tells the story to the first diner each day.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 190: the top idea in the backlog at the bottom** (it is "Good-luck coin"). Rounds 1 to
-189 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 191: the top idea in the backlog at the bottom** (it is "Good-luck coin"). Rounds 1 to
+190 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -2841,6 +2842,18 @@ on a review of two stars or less.
 Check locally: after twenty days of bowl-filling the kitten message shows and the pane counts one; a
 gold-card regular's next good plate gives the letter, the count drops, goodwill moves; a later two-star
 plate does not lose that regular; a third kitten does not come while two wait.
+
+### Round 190 (leviathan round), pull the iron
+
+In `Carcass.cs`: `CompOldIron` (seen, risen, driven; saved; an "Engraved: ..." line in the inspect pane and
+the description) and `LeviathanCarcass.PullIron`, called from `Spill`: a scarred Devil Whale's carcass, when
+carved or broken open, also gives one `OS_OldIronTrophy` (in Cooking.xml: a 2x1 minifiable building, beauty
+70, market value 950, cannot be built), boxed, with the world's record of the whale copied onto it, and a
+message. Art `Textures/OpenSeas/Leviathan/OldIronTrophy.png` (drawn by `old_iron_trophy()` in SushiBarArt.py).
+
+Check locally: kill the scarred Devil Whale and carve its carcass: a boxed "old iron" lies with the rest
+and the message shows; installed it is 2x1 with the engraving line and numbers that match the record on the
+catch board; an unscarred whale's carcass gives none; breaking the carcass open gives it too.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
