@@ -5487,4 +5487,47 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE SONG AT NIGHT (Leviathan.cs: Song): the Devil Whale heard far off on the night after it passed in peace. -->
+  <SoundDef>
+    <defName>OS_Leviathan_Song</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Song1</clipPath></li>
+        </grains>
+        <volumeRange><min>36</min><max>42</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_WhaleDreamGood</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the whale</label>
+        <description>I heard it in my sleep, a long way off, and dreamt I was going with it. I woke rested.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_WhaleDreamBad</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the whale</label>
+        <description>I heard it in my sleep and dreamt it had turned round. I did not sleep well after.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

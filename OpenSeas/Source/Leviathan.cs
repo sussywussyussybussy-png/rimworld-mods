@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE SONG AT NIGHT (songDue; set in StartWake, Song from the map's tick; OS_Leviathan_Song, OS_WhaleDreamGood,
+// OS_WhaleDreamBad). A Devil Whale that passed in peace is heard again, far off, in the small hours of the
+// next night (between one and four): a long distant call, and a message if this map is being looked at.
+// Every colonist asleep under a roof on that map dreams of it. Most take a good dream away (a small good
+// mood for a day); the nervous, the volatile and the faint of heart take a bad one. Those awake, or
+// sleeping in the open, only hear it. It is heard once for each peaceful passing.
+//
 // AMBERGRIS ON THE WATER (scentOn, scentAt; PourScent, from CompUseEffect_Perfume; in Passing and InPath). A
 // bottle of perfume used by someone standing in the sea, or on a deck afloat on it, while the Devil Whale is
 // passing in peace is not worn: it is poured on the water where they are. For the rest of that pass the
@@ -147,6 +154,38 @@ namespace OpenSeas
         public int modeTick;
         public Vector3 head;
         public float heading;            // radians
+        public bool songDue;             // THE SONG AT NIGHT: a peaceful passing not yet sung for
+        int songAfter;                   // and not before six hours after it left (not saved)
+
+        // THE SONG AT NIGHT: in the small hours, the far call and the sleepers' dreams.
+        void Song()
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 1 || h >= 4) return;
+            songDue = false;
+            Play("OS_Leviathan_Song");
+            ThoughtDef good = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WhaleDreamGood");
+            ThoughtDef bad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WhaleDreamBad");
+            TraitDef nerves = DefDatabase<TraitDef>.GetNamedSilentFail("Nerves");
+            TraitDef wimp = DefDatabase<TraitDef>.GetNamedSilentFail("Wimp");
+            int dreamt = 0, ill = 0;
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p.Dead || p.Awake() || !p.Position.Roofed(map) || p.needs == null || p.needs.mood == null) continue;
+                bool uneasy = false;
+                if (p.story != null && p.story.traits != null)
+                    uneasy = (nerves != null && p.story.traits.DegreeOfTrait(nerves) < 0) || (wimp != null && p.story.traits.HasTrait(wimp));
+                ThoughtDef th = uneasy ? bad : good;
+                if (th == null) continue;
+                p.needs.mood.thoughts.memories.TryGainMemory(th);
+                dreamt++; if (uneasy) ill++;
+            }
+            if (Find.CurrentMap == map)
+                Messages.Message("Far out in the dark the Devil Whale is calling, a long way off and going away." + (dreamt > 0 ? " " + dreamt + (dreamt == 1 ? " sleeper dreams" : " sleepers dream") + " of it" + (ill > 0 ? " (" + ill + " uneasily)." : ".") : ""), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
         public Vector3 scentAt;          // here
 
@@ -238,6 +277,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref head, "head");
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scentOn, "scentOn");
+            Scribe_Values.Look(ref songDue, "songDue");
             Scribe_Values.Look(ref scentAt, "scentAt");
             Scribe_Values.Look(ref speed, "speed");
             Scribe_Values.Look(ref goal, "goal");
@@ -279,6 +319,11 @@ namespace OpenSeas
         {
             int tick = Find.TickManager.TicksGame;
             if (!partsChecked) { partsChecked = true; ClearStrayParts(); if (active) MakeParts(); }
+            if (songDue && !active && tick % 500 == 123 && tick >= songAfter)
+            {
+                try { Song(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the song at night: " + e, 81223595); }
+            }
             if (tick % 500 == 251 && taleFactions.Count > 0)
             {
                 try { AskAfter(); }
@@ -599,6 +644,7 @@ namespace OpenSeas
             wakeUntil = Find.TickManager.TicksGame + days * 60000;
             if (!died && !roseOnce)
             {
+                if (!Under) { songDue = true; songAfter = Find.TickManager.TicksGame + 15000; }         // THE SONG AT NIGHT
                 try { LeaveAmbergris(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the Devil Whale's ambergris: " + e, 81223511); }
             }
