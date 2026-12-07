@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A FRIEND'S FIRST ORDER (goldFriend, goldFriendDish; set in GoldSeated, read where the order is picked;
+// FriendOrdered, called from Regulars where a regular is made). The friend of means a gold-card regular brings
+// orders whatever that regular's usual is, if it is in stock, with a mote saying so. If that plate is worth
+// five stars they are a regular at once, without the toss of a coin others need. One friend at a time a bar.
+//
 // THE GOLD CARD'S SEAT (goldSeatIds, goldSeats, goldSeatNames; GoldSeat in Finished before the tip;
 // BarMap.DrawBrassPlates and the name in MapComponentOnGUI; BrassPlate.png). The seat a gold-card regular first
 // eats at once they hold the card is theirs at this bar from then on, with a message. Eating there again their
@@ -1431,6 +1436,8 @@ namespace OpenSeas
         public List<int> goldSeatIds = new List<int>();          // THE GOLD CARD'S SEAT: whose, where, and the name on the plate
         public List<IntVec3> goldSeats = new List<IntVec3>();
         public List<string> goldSeatNames = new List<string>();
+        Pawn goldFriend;                            // A FRIEND'S FIRST ORDER: the friend brought, and what they will have
+        ThingDef goldFriendDish;
         public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
         public int tabLimit = 200;                  // the most a regular may owe
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
@@ -2072,6 +2079,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rattledWhy, "rattledWhy");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
+            Scribe_References.Look(ref goldFriend, "goldFriend");
+            Scribe_Defs.Look(ref goldFriendDish, "goldFriendDish");
             Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
             Scribe_Collections.Look(ref goldSeats, "goldSeats", LookMode.Value);
             Scribe_Collections.Look(ref goldSeatNames, "goldSeatNames", LookMode.Value);
@@ -3930,12 +3939,23 @@ namespace OpenSeas
             return false;
         }
 
+        // A FRIEND'S FIRST ORDER: this diner is the friend a gold-card regular brought and has just eaten what
+        // they were told to have. True the once; the friend is forgotten either way.
+        public bool FriendOrdered(Pawn diner, ThingDef dish)
+        {
+            if (diner == null || diner != goldFriend) return false;
+            bool same = dish != null && dish == goldFriendDish;
+            goldFriend = null; goldFriendDish = null;
+            return same;
+        }
+
         void GoldSeated(Pawn diner, int now)
         {
             if (BanquetOn || !Regulars.Gold(diner)) return;
             Pawn friend = Regulars.GoldGuest(diner);
             if (friend == null) return;
             if (!queue.Contains(friend)) { queue.Insert(0, friend); queued.Insert(0, now); }
+            goldFriend = friend; goldFriendDish = Regulars.Usual(diner);        // A FRIEND'S FIRST ORDER
             MoteMaker.ThrowText(friend.DrawPos, Map, "Brought by " + diner.LabelShort, new Color(1f, 0.88f, 0.4f), 3.5f);
             Messages.Message(diner.LabelShort + ", who holds a gold card at " + Label + ", has brought " + friend.LabelShort + " along: a friend of means, who will dine as a magnate does and has the next seat.", new LookTargets(friend), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -5925,6 +5945,12 @@ namespace OpenSeas
             }
             if (pick == null && !BanquetOn && TalkDish != null && !Regulars.Is(diner))
                 for (int i = 0; i < stock.Count; i++) if (stock[i].def == talkDef) { pick = stock[i]; break; }
+            if (pick == null && !BanquetOn && diner != null && diner == goldFriend && goldFriendDish != null)
+            {
+                // A FRIEND'S FIRST ORDER: whatever the regular who brought them always has
+                for (int i = 0; i < stock.Count; i++) if (stock[i].def == goldFriendDish) { pick = stock[i]; break; }
+                if (pick != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "\"I'll have what they have\"", new Color(1f, 0.88f, 0.4f), 3.5f);
+            }
             if (pick == null && !BanquetOn)
             {
                 ThingDef usual = Regulars.Usual(diner);
