@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SIDES SWITCHBOARD (sidesOff, sideUsed, sideSeason; Side, SideUse, SideNames; on the menu under "Cook a
+// pointed-at fish to order"). Six things the bar hands out without being asked each use something up: shaved
+// ice with berries, a shaving of ambergris, the drink poured for a fish they did not get, tea over ice, the
+// two-year soy for the critic and magnates, and sake over ice. The menu has a tick for each, all on to begin
+// with, and beside each how many times it has been handed out this season (the count starts again when the
+// season turns). With one unticked the bar keeps that stock back and the diner goes without: no star for it,
+// and for the fish they did not get, the half star off that the drink would have saved.
+//
 // ICE FOR THE DRINKS (icedSakes, iceCups; SakeOverIce, in Finished where the sake is poured; a line in the
 // ledger). On a day over 25 degrees outdoors, a bar with a block of cut ice in reach pours its sake over ice,
 // unless it is warming it at a fire: the review says so and is a quarter star better. One block does for
@@ -1790,11 +1798,28 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        // SIDES SWITCHBOARD: which extras are held back (a bit each), how often each went out this season, and the season counted
+        public int sidesOff, sideSeason = -1;
+        public List<int> sideUsed = new List<int>();
+        public const int SideShaved = 0, SideAmber = 1, SideSorry = 2, SideIcedTea = 3, SideSoy = 4, SideSakeIce = 5, SideCount = 6;
+        public static readonly string[] SideNames = { "Shaved ice with berries after, on hot days (a block of ice to ten bowls, two berries a bowl)", "A shaving of ambergris on the plates of the wealthy, magnates and the critic (one lump each)", "A drink on the house for a diner who did not get the fish they pointed at (a bottle of sake)", "Tea poured over ice in summer (one pot in four takes a block)", "The two-year soy for the critic and magnates (a bottle each)", "Sake over ice on hot days (a block to twenty cups)" };
+        public bool Side(int i) { return (sidesOff & (1 << i)) == 0; }
+        void SideSeasonCheck()
+        {
+            if (sideUsed == null) sideUsed = new List<int>();
+            while (sideUsed.Count < SideCount) sideUsed.Add(0);
+            int season = GenDate.DaysPassed / 15;
+            if (season == sideSeason) return;
+            sideSeason = season;
+            for (int k = 0; k < sideUsed.Count; k++) sideUsed[k] = 0;
+        }
+        void SideUse(int i) { SideSeasonCheck(); sideUsed[i]++; }
+        public int SideUsed(int i) { SideSeasonCheck(); return sideUsed[i]; }
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
 
         bool SakeOverIce()
         {
-            if (!Spawned || Map.mapTemperature.OutdoorTemp <= 25f) return false;
+            if (!Spawned || !Side(SideSakeIce) || Map.mapTemperature.OutdoorTemp <= 25f) return false;
             if (iceCups <= 0)
             {
                 Thing ice = InReach(IceCutting.BlockName);
@@ -1805,6 +1830,7 @@ namespace OpenSeas
             }
             iceCups--;
             icedSakes++;
+            SideUse(SideSakeIce);
             return true;
         }
         public bool breakfast;                      // staff meals sold as breakfast before 9h
@@ -2613,6 +2639,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
+            Scribe_Values.Look(ref sidesOff, "sidesOff");
+            Scribe_Values.Look(ref sideSeason, "sideSeason", -1);
+            Scribe_Collections.Look(ref sideUsed, "sideUsed", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && sideUsed == null) sideUsed = new List<int>();
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref feedHour, "feedHour", -1);
             Scribe_Values.Look(ref fedRun, "fedRun");
@@ -6858,11 +6888,12 @@ namespace OpenSeas
             if (pointedAt != null && fish == pointedAt && !feast) { stars += 1f; why += ", cut from the very fish they pointed at"; }
             else if (pointedAt != null && !feast)
             {
-                Thing sorry = host != null ? Sake() : null;
+                Thing sorry = host != null && Side(SideSorry) ? Sake() : null;
                 if (sorry != null)
                 {
                     Thing poured = sorry.stackCount > 1 ? sorry.SplitOff(1) : sorry;
                     if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+                    SideUse(SideSorry);
                     why += ", not the " + pointedAt.label + " they pointed at, though " + host.LabelShort + " poured them a drink on the house for it";
                 }
                 else { stars -= 0.5f; why += ", and not the " + pointedAt.label + " they pointed at"; }
@@ -7088,11 +7119,12 @@ namespace OpenSeas
                 bool iced = false;
                 try
                 {
-                    Thing ice = BarProgress.SeasonIndex(Map) == 1 ? InReach(IceCutting.BlockName) : null;
+                    Thing ice = BarProgress.SeasonIndex(Map) == 1 && Side(SideIcedTea) ? InReach(IceCutting.BlockName) : null;
                     if (ice != null)
                     {
                         iced = true;
                         icedTeas++;
+                        SideUse(SideIcedTea);
                         drank = true;                    // they tip as for sake
                         if (Rand.Chance(0.25f))
                         {
@@ -7168,9 +7200,10 @@ namespace OpenSeas
             {
                 if (!feast && (purse >= Diners.Wealthy || Critic.Is(diner)))
                 {
-                    Thing amber = InReach("OS_Ambergris");
+                    Thing amber = Side(SideAmber) ? InReach("OS_Ambergris") : null;
                     if (amber != null)
                     {
+                        SideUse(SideAmber);
                         Thing shaving = amber.stackCount > 1 ? amber.SplitOff(1) : amber;
                         if (!shaving.Destroyed) shaving.Destroy(DestroyMode.Vanish);
                         stars += 1f; why += ", finished with a shaving of ambergris";
@@ -7220,9 +7253,10 @@ namespace OpenSeas
             {
                 if (!feast && (Critic.Is(diner) || purse == Diners.Magnate))
                 {
-                    Thing vintage = InReach(Building_SoyCask.VintageName);
+                    Thing vintage = Side(SideSoy) ? InReach(Building_SoyCask.VintageName) : null;
                     if (vintage != null)
                     {
+                        SideUse(SideSoy);
                         Thing bottle = vintage.stackCount > 1 ? vintage.SplitOff(1) : vintage;
                         if (!bottle.Destroyed) bottle.Destroy(DestroyMode.Vanish);
                         stars += 1.5f; why += ", and could speak of nothing but the two-year soy";
@@ -7238,7 +7272,7 @@ namespace OpenSeas
             bool shaved = false;
             try
             {
-                if (!feast && Map.mapTemperature.OutdoorTemp > 25f)
+                if (!feast && Side(SideShaved) && Map.mapTemperature.OutdoorTemp > 25f)
                 {
                     Thing berries = InReach("RawBerries");
                     Thing ice = shaveLeft > 0 ? null : InReach(IceCutting.BlockName);
@@ -7254,6 +7288,7 @@ namespace OpenSeas
                         Thing two = berries.stackCount > 2 ? berries.SplitOff(2) : berries;
                         if (!two.Destroyed) two.Destroy(DestroyMode.Vanish);
                         shaved = true;
+                        SideUse(SideShaved);
                         stars += 0.5f; why += ", and shaved ice with berries after, on a hot day";
                     }
                 }
@@ -9072,6 +9107,18 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             MenuHead(l, "The kitchen");
             l.CheckboxLabeled("Cook a pointed-at fish to order", ref bar.cookPointed, "When a diner points at a fish in the tank and there is no dish of it, the bar puts one plate of it on the nearest counter's bills, at the top, to be made of that fish only. A cook still has to make it before the diner's patience runs out.");
+            try
+            {
+                // SIDES SWITCHBOARD
+                l.Label("Handed out unasked (and how often this season):", -1f, (TipSignal?)new TipSignal("Each of these uses something up from the stock ring. Untick one and the bar keeps that stock back: the diner goes without it, and without the star it would have earned."));
+                for (int side = 0; side < Building_SushiBar.SideCount; side++)
+                {
+                    bool on = bar.Side(side), was = on;
+                    l.CheckboxLabeled("   " + Building_SushiBar.SideNames[side] + ": " + bar.SideUsed(side), ref on);
+                    if (on != was) bar.sidesOff ^= 1 << side;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sides switchboard: " + e, 81223660); }
             l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
             bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
             MenuHead(l, "The dishes");
