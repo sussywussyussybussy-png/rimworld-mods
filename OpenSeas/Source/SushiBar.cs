@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SWAP ROTA (rota on the menu; RotaDay, RotaWants; in StandIn). A bar with an apprentice may keep a
+// rota. The week has five days (three weeks to a quadrum; the day of the year, modulo five), and each can be
+// ticked as the apprentice's day on the menu. On an apprentice's day, as soon as nobody is seated and both
+// are fit to serve, the two change places (the same swap as when the apprentice stands in, so the host's
+// days running stop counting and the apprentice's start: neither need tire of smiling). On the host's days
+// they change back. If whoever's day it is cannot serve, the other still covers as before. With no day
+// ticked there is no rota. The menu shows today's place in the week.
+//
 // THE HOST'S PLATE (hostPlate on the menu, hostPlateDay; HostPlate in BarTick; OS_HostPlate). With "The
 // host eats before service" ticked on the menu, once a day while the bar is open and the host is at it, a
 // host who is not already fed by the house eats one plate from the bar's own stock: the plainest plate there
@@ -1226,6 +1234,7 @@ namespace OpenSeas
         public Pawn rusher;                 // COOKED IN FRONT OF YOU: who last left to rush an order
         public int rushedAt = -99999;       // and when
         public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
+        public int rota;                    // THE SWAP ROTA: bit d set means day d of the five-day week is the apprentice's
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
         public List<int> queued = new List<int>();          // when each joined
@@ -1427,6 +1436,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref confirmed, "confirmed");
             Scribe_Values.Look(ref gaveUntil, "gaveUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
+            Scribe_Values.Look(ref rota, "rota");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
@@ -5690,6 +5700,9 @@ namespace OpenSeas
         }
 
         // The apprentice takes the bar when the host cannot, and gives it back when the host can and nobody is sitting.
+        public int RotaDay { get { return Spawned ? GenLocalDate.DayOfYear(Map) % 5 : 0; } }
+        public bool RotaWants { get { return rota != 0 && apprentice != null && (rota & (1 << RotaDay)) != 0; } }
+
         void StandIn()
         {
             if (apprentice == null) { covering = false; secondHands = false; return; }
@@ -5708,9 +5721,15 @@ namespace OpenSeas
                 Pawn was = host; host = apprentice; apprentice = was; covering = true;
                 Messages.Message(host.LabelShort + " has taken over " + Label + " while " + apprentice.LabelShort + " cannot serve.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
-            else if (covering && otherFit && !AnySeated)
+            else if (covering && otherFit && !AnySeated && (!RotaWants || !hostFit))
             {
                 Pawn was = host; host = apprentice; apprentice = was; covering = false;
+            }
+            else if (!covering && RotaWants && hostFit && otherFit && !AnySeated)
+            {
+                // THE SWAP ROTA: it is the apprentice's day
+                Pawn was = host; host = apprentice; apprentice = was; covering = true;
+                Messages.Message("By the rota, " + host.LabelShort + " serves at " + Label + " today and " + apprentice.LabelShort + " has the day away from the counter.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
             }
         }
 
@@ -5906,6 +5925,16 @@ namespace OpenSeas
                 bar.restEvery = rest < 3 ? 0 : rest;
             }
             bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
+            if (bar.apprentice != null || bar.rota != 0)
+            {
+                l.Label("Rota: the apprentice's days of the five-day week (today is day " + (bar.RotaDay + 1) + ")", -1f, (TipSignal?)new TipSignal("On a ticked day the apprentice serves and the host has the day away from the counter; they change places when nobody is seated. A host or apprentice who serves no more than five days running never tires of smiling. With no day ticked there is no rota."));
+                for (int d = 0; d < 5; d++)
+                {
+                    bool on = (bar.rota & (1 << d)) != 0, was = on;
+                    l.CheckboxLabeled("    Day " + (d + 1) + (d == bar.RotaDay ? " (today)" : ""), ref on, null);
+                    if (on != was) bar.rota = on ? bar.rota | (1 << d) : bar.rota & ~(1 << d);
+                }
+            }
             if (bar.happyStart < bar.openHour) bar.happyStart = bar.openHour;
             if (bar.happyStart > bar.closeHour - 1) bar.happyStart = bar.closeHour - 1;
             MenuHead(l, "Prices");
