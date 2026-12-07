@@ -1432,3 +1432,19 @@ def mop_bucket():
 
 
 mop_bucket()
+
+
+def firework_white():
+    # FIREWORKS FOR A WEDDING: the gold burst with its colour taken out and lifted toward white
+    src = Image.open(OUT + 'FireworkGold.png').convert('RGBA')
+    px = src.load()
+    for y in range(src.size[1]):
+        for x in range(src.size[0]):
+            r, g, b, a = px[x, y]
+            v = max(r, g, b)
+            v = int(v + (255 - v) * 0.5)
+            px[x, y] = (v, v, min(255, v + 6), a)
+    src.save(OUT + 'FireworkWhite.png')
+
+
+firework_white()

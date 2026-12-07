@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FIREWORKS FOR A WEDDING (whiteWorks; in Wedding and Festival; BarMap.Burst with a kind; FireworkWhite.png;
+// BarWorld.coupleFireworks). A wedding that was a success and whose plates averaged four and a half stars ends
+// the way a good festival does: ten bursts over the bar at closing, but in white and gold. The letter says so.
+// If the couple became the bar's regulars that night they remember it: on their anniversary visits the tip is
+// two and a half times in place of double, and the review says they still talk about the fireworks.
+//
 // LAST OF THE SEASON (in Finished before the tip; BarProgress.SeasonEnding, Regulars.SetUsual). In the last three
 // days of a season, a dish of a fish that is at its best now and about to go out is a farewell plate: half a
 // star more (to five at most), and the review says so. A regular who gets one takes it as their usual from then
@@ -1751,6 +1757,7 @@ namespace OpenSeas
         public int banquetStage, banquetUntil, banquetAt, banquetPer, banquetPay, banquetPlates, nextBanquet;
         public int weddingStage, weddingDay = -1, weddingGuests, weddingServed, nextWedding = -1;   // stage 1: booked; 2: tonight
         public float weddingStars;
+        public bool whiteWorks;                     // FIREWORKS FOR A WEDDING: the bursts still to go up are white and gold
         public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
         public int patronEvenings;                  // how many perfect evenings they have had here
@@ -2038,6 +2045,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref festivalPlates, "festivalPlates");
             Scribe_Values.Look(ref festivalStage, "festivalStage");
             Scribe_Values.Look(ref fireworks, "fireworks");
+            Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref festivalStars, "festivalStars");
             Scribe_Values.Look(ref houseToday, "houseToday");
             Scribe_Values.Look(ref dayFishToday, "dayFishToday");
@@ -4474,7 +4482,8 @@ namespace OpenSeas
                     if (at.ToIntVec3().InBounds(Map))
                     {
                         FleckMaker.ThrowLightningGlow(at, Map, Rand.Range(2.5f, 4.5f));
-                        BarMap.Of(Map).Burst(at);
+                        if (whiteWorks) BarMap.Of(Map).Burst(at, fireworks % 2 == 0 ? 3 : 1);
+                        else BarMap.Of(Map).Burst(at);
                         Sound("OS_Bar_Firework");
                     }
                 }
@@ -4504,7 +4513,7 @@ namespace OpenSeas
             float avg = festivalPlates > 0 ? festivalStars / festivalPlates : 0f;
             if (festivalPlates >= 4 && avg >= 4.5f)
             {
-                fireworks = 10;
+                fireworks = 10; whiteWorks = false;
                 reputation = Mathf.Min(100f, reputation + 4f);
                 Sound("OS_Bar_Gong");
                 Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. Somebody has brought fireworks, and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
@@ -4733,14 +4742,30 @@ namespace OpenSeas
             {
                 int fee = WeddingFee;
                 Pay(fee);
+                bool newCouple = false;
                 try
                 {
                     BarWorld cw = BarWorld.Get;
                     if (cw != null && Regulars.OtherHalf(cw.coupleA) == null && Regulars.Couple(this))
+                    {
+                        newCouple = true; cw.coupleFireworks = false;
                         tally += " The couple, " + cw.coupleA.LabelShort + " and " + cw.coupleB.LabelShort + ", say they will be back: the bar has two new regulars, and they will come on their anniversary.";
+                    }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple: " + e, 81223536); }
                 reputation = Mathf.Min(100f, reputation + 8f);
+                if (mean >= 4.5f)
+                {
+                    // FIREWORKS FOR A WEDDING
+                    fireworks = 10; whiteWorks = true;
+                    tally += " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
+                    try
+                    {
+                        BarWorld fw = BarWorld.Get;
+                        if (fw != null && newCouple) { fw.coupleFireworks = true; tally += " The couple will not forget them."; }
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] fireworks for a wedding: " + e, 81223611); }
+                }
                 Find.LetterStack.ReceiveLetter("The wedding was a success", "At " + Label + ", " + tally + " The families have paid " + fee + " silver over the price of the plates, and half the county was there to see it.", LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else if (weddingServed * 2 >= weddingGuests)
@@ -6192,7 +6217,13 @@ namespace OpenSeas
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
-            if (coupleDay) { tip = Mathf.Max(tip, 0.1f) * 2f; why += ", on their wedding anniversary"; }
+            if (coupleDay)
+            {
+                BarWorld cfw = BarWorld.Get;
+                bool lit = cfw != null && cfw.coupleFireworks;         // FIREWORKS FOR A WEDDING
+                tip = Mathf.Max(tip, 0.1f) * (lit ? 2.5f : 2f);
+                why += lit ? ", on their wedding anniversary (they still talk about the fireworks)" : ", on their wedding anniversary";
+            }
             try
             {
                 BarWorld firstWorld = BarWorld.Get;
@@ -8031,9 +8062,12 @@ namespace OpenSeas
         readonly List<int> burstKind = new List<int>();
         int burstNext;
 
-        public void Burst(Vector3 at)
+        public void Burst(Vector3 at) { Burst(at, burstNext++ % 3); }
+
+        // FIREWORKS FOR A WEDDING: a burst of a chosen colour (0 red, 1 gold, 2 blue, 3 white)
+        public void Burst(Vector3 at, int kind)
         {
-            burstAt.Add(at); burstBorn.Add(Time.realtimeSinceStartup); burstKind.Add(burstNext++ % 3);
+            burstAt.Add(at); burstBorn.Add(Time.realtimeSinceStartup); burstKind.Add(Mathf.Clamp(kind, 0, 3));
             while (burstAt.Count > 24) { burstAt.RemoveAt(0); burstBorn.RemoveAt(0); burstKind.RemoveAt(0); }
         }
 
@@ -8045,7 +8079,8 @@ namespace OpenSeas
                 {
                     MaterialPool.MatFrom("OpenSeas/Cooking/FireworkRed", ShaderDatabase.MoteGlow),
                     MaterialPool.MatFrom("OpenSeas/Cooking/FireworkGold", ShaderDatabase.MoteGlow),
-                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkBlue", ShaderDatabase.MoteGlow)
+                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkBlue", ShaderDatabase.MoteGlow),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/FireworkWhite", ShaderDatabase.MoteGlow)
                 };
             float now = Time.realtimeSinceStartup;
             float y = AltitudeLayer.MetaOverlays.AltitudeFor();

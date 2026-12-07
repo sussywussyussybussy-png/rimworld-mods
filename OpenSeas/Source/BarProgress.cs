@@ -65,6 +65,7 @@ namespace OpenSeas
         public int bookDay = -1;
         public Pawn graduate;           // an apprentice who has been offered a bar of their own, until one is built
         public List<Pawn> lifers = new List<Pawn>();    // KITTEN FOR A REGULAR: regulars for life, never lost to a bad review
+        public bool coupleFireworks;    // FIREWORKS FOR A WEDDING: theirs ended under fireworks, and they remember
         public Pawn coupleA, coupleB;   // THE COUPLE: the pair whose wedding went well
         public int coupleDay = -1, coupleWed = -1, coupleCalled = -1;   // day of the year of the wedding; the day it was held and the day they were last sent for, by days passed
         public Pawn graduateTeacher;    // LINEAGE: who taught the graduate, and at which bar
@@ -517,6 +518,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lifers, "lifers", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (lifers == null) lifers = new List<Pawn>(); lifers.RemoveAll(delegate(Pawn lp) { return lp == null; }); }
             Scribe_References.Look(ref coupleA, "coupleA");
+            Scribe_Values.Look(ref coupleFireworks, "coupleFireworks");
             Scribe_References.Look(ref coupleB, "coupleB");
             Scribe_Values.Look(ref coupleDay, "coupleDay", -1);
             Scribe_Values.Look(ref coupleWed, "coupleWed", -1);
