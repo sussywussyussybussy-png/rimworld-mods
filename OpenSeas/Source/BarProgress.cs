@@ -82,6 +82,8 @@ namespace OpenSeas
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
+        public List<string> seasonBills = new List<string>();   // SEASON FILTER ON BILLS (SeasonBills.cs): load ids of ticked bills
+        public HashSet<Bill> seasonKnown, seasonOn;             // looked up this session (not saved)
         public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
         public List<int> loyalCooks = new List<int>();  // cooks paid two: they turn offers down by themselves
         public bool loyalTold;                          // the rival has been laughed at once this feud
@@ -544,6 +546,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Values.Look(ref feudEndTick, "feudEndTick");
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
+            Scribe_Collections.Look(ref seasonBills, "seasonBills", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && seasonBills == null) seasonBills = new List<string>();
             Scribe_Collections.Look(ref bonusOnce, "bonusOnce", LookMode.Value);
             Scribe_Collections.Look(ref loyalCooks, "loyalCooks", LookMode.Value);
             Scribe_Values.Look(ref loyalTold, "loyalTold");

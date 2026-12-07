@@ -422,6 +422,8 @@ namespace OpenSeas
                 else notes.Add("cooking: FoodUtility.WillEat was not found, so named dishes are not kept from the colony's own meals");
             }
             catch (Exception e) { Log.Error("[Open Seas] reserving named dishes: " + e); }
+            try { SeasonBills.Patch(h, notes); }         // SEASON FILTER ON BILLS (SeasonBills.cs)
+            catch (Exception e) { Log.Error("[Open Seas] the season box on bills: " + e); }
         }
 
         // RESERVED FOR THE BAR: the colony's own do not choose a reserved named dish for a meal.
