@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TIDY ORDERS (orderBills, orderAdded, orderOurs; noted in CookToOrder; TidyOrders in BarTick). "Cook to order"
+// puts plates on a counter's bills. The bar now remembers which bills it touched and by how much. Once nobody
+// is sitting unserved any more (served, or gone), what the bar added and nobody has made yet is taken back off
+// each bill, and a bill the bar created itself that is left asking for nothing is removed from the counter. A
+// bill the player made is only ever reduced by what the bar added to it, never removed. Not kept across a save.
+//
 // THE KNIFE ON THE TICKET (CookAtWork, looked at afresh every sixty ticks; in JobDriver_DineAtBar where the wait
 // is counted; BarMap.DrawTickets; Ticket_Knife.png). While a colonist is working a bill for a dish at a bench
 // within the bar's ring, the kitchen can be seen to be at it: every unserved diner's ticket carries a small
@@ -1454,6 +1460,40 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife on the ticket: " + e, 81223647); }
                 return cookAtWork;
             }
+        }
+
+        // TIDY ORDERS (none of this is saved)
+        List<Bill_Production> orderBills = new List<Bill_Production>();
+        List<int> orderAdded = new List<int>();
+        List<bool> orderOurs = new List<bool>();
+
+        void NoteOrder(Bill_Production bill, bool ours)
+        {
+            int at = orderBills.IndexOf(bill);
+            if (at < 0) { orderBills.Add(bill); orderAdded.Add(1); orderOurs.Add(ours); }
+            else orderAdded[at]++;
+        }
+
+        void TidyOrders()
+        {
+            if (orderBills.Count == 0) return;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                JobDriver_DineAtBar d = p == null || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d != null && d.Unserved) return;        // somebody is still waiting for it
+            }
+            int taken = 0, removed = 0;
+            for (int i = 0; i < orderBills.Count; i++)
+            {
+                Bill_Production b = orderBills[i];
+                if (b == null || b.DeletedOrDereferenced || b.billStack == null || b.repeatMode != BillRepeatModeDefOf.RepeatCount) continue;
+                int back = Math.Min(orderAdded[i], b.repeatCount);
+                if (back > 0) { b.repeatCount -= back; taken += back; }
+                if (orderOurs[i] && b.repeatCount <= 0) { b.billStack.Delete(b); removed++; }
+            }
+            orderBills.Clear(); orderAdded.Clear(); orderOurs.Clear();
+            if (taken > 0 || removed > 0) Messages.Message(Label + ": " + (taken > 0 ? taken + (taken == 1 ? " plate" : " plates") + " ordered and never made " + (taken == 1 ? "has" : "have") + " been taken off the bills" : "the finished orders have been cleared") + (removed > 0 ? ", and " + removed + (removed == 1 ? " empty bill" : " empty bills") + " removed from the counter." : "."), new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
 
         // SISTER BARS
@@ -3976,6 +4016,8 @@ namespace OpenSeas
                 JobDriver_DineAtBar d = p.Dead || !p.Spawned || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
                 if (d == null || d.Bar != this) seats[i] = null;
             }
+            try { TidyOrders(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
             try { PriceWar(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a price war: " + e, 81223645); }
             try { StarCheck(); }
@@ -8154,6 +8196,7 @@ if (BarProgress.FishOfDay != null)
                         Bill_Production b = table.billStack[k] as Bill_Production;
                         if (b != null && b.recipe == recipe && b.repeatMode == BillRepeatModeDefOf.RepeatCount && !b.suspended) { bill = b; break; }
                     }
+                    bool oursNew = bill == null;
                     if (bill != null) bill.repeatCount++;
                     else
                     {
@@ -8163,6 +8206,7 @@ if (BarProgress.FishOfDay != null)
                         bill.repeatCount = 1;
                         table.billStack.AddBill(bill);
                     }
+                    NoteOrder(bill, oursNew);       // TIDY ORDERS
                     int at = table.billStack.IndexOf(bill);
                     if (at > 0) table.billStack.Reorder(bill, -at);
                     placed++;
