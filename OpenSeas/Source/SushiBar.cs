@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PATRON'S LETTERS (nextPatronLetter, patronFish, patronFishUntil, patronFishN, patronFriendUntil; PatronPost
+// in BarTick; in Finished). A bar with a patron hears from them between banquets, every four to seven days,
+// never while a banquet is offered or on. The letter is one of three. They ask after a fish the bar sold
+// yesterday or today: if five plates of it go out in the next three days word gets back and the bar's name
+// rises by one and a half. They send a friend: the first wealthy diner or better in the next four days is
+// that friend, by name, pays half as much again and is announced. Or, with the critic due within three days
+// (and the bar well enough known to be visited), they warn of it and say in how many days. A bar that loses
+// its patron loses all three.
+//
 // THE SCREEN'S ROOM (ScreenNear, DirtSeen, screenHid; in Finished, EndBanquet and the inspect string). Diners
 // now see the floor. With six or more pieces of filth in the bar's stock ring a plate loses half a star ("the
 // floor in sight of the counter was dirty"), unless the patron's painted screen (OS_PaintedScreen) stands
@@ -3303,6 +3312,68 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // PATRON'S LETTERS
+        public int nextPatronLetter, patronFishUntil, patronFishN, patronFriendUntil;
+        public ThingDef patronFish;
+        void PatronPost(int now)
+        {
+            if (patronName.NullOrEmpty()) { nextPatronLetter = 0; patronFish = null; patronFishN = 0; patronFriendUntil = 0; return; }
+            if (patronFish != null && now > patronFishUntil) { patronFish = null; patronFishN = 0; }
+            if (nextPatronLetter == 0) { nextPatronLetter = now + Rand.Range(4 * Day, 7 * Day); return; }
+            if (now < nextPatronLetter || banquetStage != 0 || !open) return;
+            nextPatronLetter = now + Rand.Range(4 * Day, 7 * Day);
+            BarWorld w = BarWorld.Get;
+            bool criticSoon = w != null && w.critic == null && reputation >= 60f && w.nextCritic > now && w.nextCritic - now < 3 * Day;
+            FishDayTurn();
+            List<ThingDef> sold = new List<ThingDef>();
+            for (int i = 0; i < fishWas.Count; i++) if (fishWas[i] != null && !sold.Contains(fishWas[i])) sold.Add(fishWas[i]);
+            for (int i = 0; i < fishNow.Count; i++) if (fishNow[i] != null && !sold.Contains(fishNow[i])) sold.Add(fishNow[i]);
+            int kind = criticSoon && Rand.Chance(0.6f) ? 2 : (sold.Count > 0 && patronFish == null && Rand.Bool ? 0 : 1);
+            if (kind == 2)
+            {
+                float days = (w.nextCritic - now) / (float)Day;
+                Find.LetterStack.ReceiveLetter("A word from " + patronName, patronName + ", the patron of " + Label + ", writes in haste. They have it from a friend that the critic means to be in these parts " + (days < 1f ? "within the day" : "in about " + days.ToString("0.#") + " days") + ", and will want a seat. \"See that the counter is as it was on my evenings,\" they write, \"and I shall not have to explain myself.\"", LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+            else if (kind == 0)
+            {
+                patronFish = sold.RandomElement();
+                patronFishUntil = now + 3 * Day;
+                patronFishN = 0;
+                Find.LetterStack.ReceiveLetter("A word from " + patronName, patronName + ", the patron of " + Label + ", writes to ask after the " + patronFish.label + ". They hear it has been on the counter and want to know whether it is as good as is said.\n\nIf five plates of it go out in the next three days, word of it will get back to them, and the bar's name will rise a little.", LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+            else
+            {
+                patronFriendUntil = now + 4 * Day;
+                Find.LetterStack.ReceiveLetter("A word from " + patronName, patronName + ", the patron of " + Label + ", writes that a friend of theirs is travelling this way and has been told where to eat. The first diner of means to sit at the bar in the next four days will be that friend, and will pay as a friend of the house's patron should.", LetterDefOf.NeutralEvent, new LookTargets(this));
+            }
+        }
+        // from Finished: the dish asked after, and the friend sent
+        void PatronPostPlate(ThingDef fish, Pawn diner, int purse, bool feast, ref float price)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (patronName.NullOrEmpty()) return;
+            if (patronFish != null && fish == patronFish && now <= patronFishUntil)
+            {
+                patronFishN++;
+                if (patronFishN >= 5)
+                {
+                    reputation = Mathf.Min(100f, reputation + 1.5f);
+                    Messages.Message("Five plates of " + patronFish.label + " have gone out at " + Label + ", and word of it has got back to " + patronName + ". The bar's name rises.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    patronFish = null; patronFishN = 0;
+                }
+            }
+            if (!feast && patronFriendUntil > 0 && diner != null && purse >= Diners.Wealthy && !Critic.Is(diner))
+            {
+                if (now <= patronFriendUntil)
+                {
+                    string friend = patronFirst.RandomElement() + " " + patronLast.RandomElement();
+                    if (friend == patronName) friend = "A cousin of " + patronName;
+                    price *= 1.5f;
+                    Messages.Message(friend + ", the friend " + patronName + " wrote of, has dined at " + Label + " (" + diner.LabelShort + "), and paid half as much again for the plate.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                }
+                patronFriendUntil = 0;
+            }
+        }
         // THE SCREEN'S ROOM
         public int screenHid, screenHidDay = -1;
         int screenLook = -9999, dirtLook = -9999, dirtCount;
@@ -3783,6 +3854,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadPatronSeat, "hadPatronSeat");
             Scribe_Values.Look(ref chairSlight, "chairSlight");
             Scribe_Values.Look(ref screenHid, "screenHid");
+            Scribe_Values.Look(ref nextPatronLetter, "nextPatronLetter");
+            Scribe_Values.Look(ref patronFishUntil, "patronFishUntil");
+            Scribe_Values.Look(ref patronFishN, "patronFishN");
+            Scribe_Values.Look(ref patronFriendUntil, "patronFriendUntil");
+            Scribe_Defs.Look(ref patronFish, "patronFish");
             Scribe_Values.Look(ref screenHidDay, "screenHidDay", -1);
             Scribe_Values.Look(ref weddingStage, "weddingStage");
             Scribe_Values.Look(ref weddingDay, "weddingDay", -1);
@@ -5439,6 +5515,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { PatronPost(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's letters: " + e, 81223700); }
             try { MasterVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the master's visit: " + e, 81223532); }
             try { Exports(now); }
@@ -8574,6 +8652,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate at the wedding: " + e, 81223443); }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
+            try { PatronPostPlate(fish, diner, purse, feast, ref price); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's letters at the plate: " + e, 81223699); }
             try
             {
                 // ANNIVERSARY PLATE
@@ -9274,6 +9354,8 @@ namespace OpenSeas
             }
             if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
             if (returnUntil >= 0) sb.AppendLine("Asked to return the master's visit: a dish its host cooked, set in the teacher's bar's ring, within " + (Mathf.Max(0, returnUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days.");
+            if (patronFish != null && !patronName.NullOrEmpty() && Find.TickManager.TicksGame <= patronFishUntil) sb.AppendLine(patronName + " asked after the " + patronFish.label + ": " + patronFishN + " of 5 plates, " + ((patronFishUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left.");
+            if (patronFriendUntil > Find.TickManager.TicksGame && !patronName.NullOrEmpty()) sb.AppendLine("A friend of " + patronName + " is expected: the next diner of means.");
             if (ScreenNear()) sb.AppendLine("The painted screen hides the kitchen" + (DirtSeen() >= 6 ? ": " + DirtSeen() + " pieces of filth behind it that the diners do not see" + (screenHidDay == GenDate.DaysPassed && screenHid > 0 ? " (" + screenHid + (screenHid == 1 ? " plate" : " plates") + " spared today)" : "") + ". The inspector will." : "."));
             else if (DirtSeen() >= 6) sb.AppendLine("The floor is dirty where diners can see it (" + DirtSeen() + " pieces of filth in the ring): half a star off every plate until it is under six.");
             if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
