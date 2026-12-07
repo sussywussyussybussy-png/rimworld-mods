@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HOUSEHOLD'S SEAT (houseSeat, HouseSeatKept; the "Named seat" button in the booking book; in the seating
+// loop, Finished and the inspect string). One regular household may be given the bar's last seat as their
+// own, with a small brass plate. On an evening that household has booked, nobody else is sat in that seat
+// from opening until their hour (after it the booking's own rules hold the seat or give it away), and each
+// of the household who dines tips a quarter more ("at their own seat, their name on a brass plate"). On other
+// evenings the seat is anyone's. The plate can be moved to another household or taken off at any time, and
+// comes off by itself if the household stops being one the bar knows.
+//
 // TURN A BOOKING DOWN (CanRefuseWedding, RefuseWedding, CanRefuseTable, RefuseTable; buttons in the booking
 // book, BookingBook.cs). A wedding that is booked can be refused politely any day before its own: the couple
 // go elsewhere, the bar's name falls by one (failing it on the night costs four or more), and the next
@@ -3357,6 +3365,17 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // HOUSEHOLD'S SEAT
+        public string houseSeat;
+        public bool HouseSeatKept
+        {
+            get
+            {
+                if (houseSeat.NullOrEmpty() || !Spawned) return false;
+                if (!households.Contains(houseSeat)) { houseSeat = null; return false; }
+                return bookings > 0 && bookedDay == GenLocalDate.DayOfYear(Map) && bookName == houseSeat && GenLocalDate.HourOfDay(Map) < BookHour;
+            }
+        }
         // TURN A BOOKING DOWN
         public bool CanRefuseWedding { get { return Spawned && weddingStage == 1 && weddingDay != GenLocalDate.DayOfYear(Map); } }
         public void RefuseWedding()
@@ -3893,6 +3912,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref households, "households", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
+            Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref heldLate, "heldLate");
             Scribe_Values.Look(ref confirmDay, "confirmDay", -1);
             Scribe_Values.Look(ref confirmed, "confirmed");
@@ -5786,6 +5806,7 @@ namespace OpenSeas
             {
                 if (!SeatFree(i)) continue;
                 if (heldUntil > now && i == SeatCount - 1 && !BanquetOn) continue;     // held for a booking (that will not come)
+                if (i == SeatCount - 1 && !BanquetOn && !WeddingNow && HouseSeatKept) continue;     // HOUSEHOLD'S SEAT
                 if (i == 0 && CornerOn)
                 {
                     // THE REGULARS' CORNER: a regular from the queue, or one who is about, and nobody else
@@ -9091,6 +9112,7 @@ namespace OpenSeas
                     {
                         bool house = households.Contains(tn);
                         if (house) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a household that always books here"; }
+                        if (house && houseSeat == tn) { tip *= 1.25f; why += ", at their own seat, their name on a brass plate"; }       // HOUSEHOLD'S SEAT
                         if (granted || house)
                         {
                             if (tableName != tn) { tableName = tn; tableEvenings = 0; }
@@ -9648,6 +9670,7 @@ if (BarProgress.FishOfDay != null)
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
+            if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
             if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");

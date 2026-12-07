@@ -5,6 +5,7 @@
 // next five days, and the wedding couple's anniversary. Where it can, a line says whether the stock would
 // answer it now. It reads what the bar already holds; nothing is saved and nothing is changed by it. It is
 // read again every couple of seconds while it is open.
+// HOUSEHOLD'S SEAT: a button to give one regular household the bar's last seat as their own (a float menu).
 // TURN A BOOKING DOWN: the exception to "nothing is changed". Under the lines, a button to refuse a booked
 // wedding before its day and one to refuse a named party before they are due, each confirmed first.
 using System;
@@ -56,6 +57,22 @@ namespace OpenSeas
             for (int i = 0; i < lines.Count; i++) { if (lines[i].Length == 0) l.Gap(8f); else l.Label(lines[i]); }
             try
             {
+                // HOUSEHOLD'S SEAT
+                if (bar.households != null && bar.households.Count > 0)
+                {
+                    l.GapLine();
+                    if (l.ButtonText("Named seat: " + (bar.houseSeat.NullOrEmpty() ? "nobody's" : "the " + bar.houseSeat + " household's")))
+                    {
+                        List<FloatMenuOption> opts = new List<FloatMenuOption>();
+                        opts.Add(new FloatMenuOption("Nobody (take the plate off)", delegate { bar.houseSeat = null; }));
+                        for (int i = 0; i < bar.households.Count; i++)
+                        {
+                            string name = bar.households[i];
+                            opts.Add(new FloatMenuOption("The " + name + " household", delegate { bar.houseSeat = name; }));
+                        }
+                        Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                }
                 // TURN A BOOKING DOWN
                 if (bar.CanRefuseWedding || bar.CanRefuseTable) l.GapLine();
                 if (bar.CanRefuseWedding && l.ButtonText("Turn the wedding down (reputation -1)"))
