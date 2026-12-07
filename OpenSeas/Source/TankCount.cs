@@ -73,3 +73,37 @@ namespace OpenSeas
         }
     }
 }
+
+namespace OpenSeas
+{
+    // CHALKED SPECIALS (CompMenuStand on OS_MenuStand; the pick is in Building_SushiBar.Serve). The menu stand
+    // has the day's specials chalked on it: selected, it gives the fish of the day and, for each bar it stands
+    // by, that bar's dish of the house, each with whether there is a plate of it in the bar's stock.
+    public class CompMenuStand : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            try
+            {
+                if (parent == null || !parent.Spawned) return null;
+                var lines = new List<string>();
+                ThingDef day = BarProgress.FishOfDay;
+                foreach (Building_SushiBar bar in parent.Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    if (bar == null || !bar.Spawned || !bar.Position.InHorDistOf(parent.Position, BarProgress.DecorRadius)) continue;
+                    if (day != null) lines.Add("Chalked for " + bar.Label + ": the " + day.label + ", fish of the day (" + (bar.DishOf(day) != null ? "a plate is ready" : "none ready") + ")");
+                    if (bar.house != null)
+                    {
+                        bool have = false;
+                        List<Thing> stock = bar.Stock();
+                        for (int i = 0; i < stock.Count && !have; i++) have = stock[i].def == bar.house;
+                        lines.Add((day != null ? "and " : "Chalked for " + bar.Label + ": ") + bar.house.label + ", the dish of the house (" + (have ? "a plate is ready" : "none ready") + ")");
+                    }
+                }
+                if (lines.Count == 0) return day != null ? "Chalked: the " + day.label + ", fish of the day. No bar is near enough to read it from." : null;
+                return string.Join("\n", lines.ToArray());
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] chalked specials: " + e, 81223672); return null; }
+        }
+    }
+}

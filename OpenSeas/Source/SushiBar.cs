@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CHALKED SPECIALS (CompMenuStand, in TankCount.cs; Special, in Serve where a diner chooses for themselves;
+// specialFor; in Finished). The menu stand shows the fish of the day and the dish of the house when it is
+// selected. And a diner at a bar with a stand, choosing for themselves, takes one of those two two times in
+// three when there is a plate of it in the stock: a dish of the fish of the day first, else the dish of the
+// house. The review says they took the special chalked on the stand. A pauper still takes the cheapest.
+//
 // READING THE MENU (menuGoing, menuRead; ReadMenu, called for each queuer in QueueTidy; BarProgress.MenuStand).
 // With a menu stand by the bar, somebody waiting in the queue now and then walks over to it. When they get
 // there a note says what they have picked (a dish in the stock of the style they like, or whatever is there),
@@ -1556,6 +1562,21 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // CHALKED SPECIALS: a plate of the fish of the day, else of the dish of the house, among these; null if neither
+        List<int> specialFor = new List<int>();             // diners who took the chalked special (not saved)
+        Thing Special(List<Thing> among)
+        {
+            ThingDef day = BarProgress.FishOfDay;
+            if (day != null)
+                for (int i = 0; i < among.Count; i++)
+                {
+                    CompDish cd = among[i].TryGetComp<CompDish>();
+                    if (cd != null && cd.fish == day) return among[i];
+                }
+            if (house != null)
+                for (int i = 0; i < among.Count; i++) if (among[i].def == house) return among[i];
+            return null;
+        }
         // READING THE MENU (not saved): queuers on their way to the stand, and those who have been
         List<int> menuGoing = new List<int>(), menuRead = new List<int>();
         // True if this queuer has just been sent to the stand (so the tidy leaves them be). May reorder the queue.
@@ -6987,7 +7008,14 @@ namespace OpenSeas
                         if (pick == null || (purse == Diners.Pauper ? v < best : v > best)) { best = v; pick = from[i]; }
                     }
                 }
-                else pick = from.RandomElement();
+                else
+                {
+                    Thing special = null;
+                    try { if (BarProgress.MenuStandNear(this) && Rand.Chance(2f / 3f)) special = Special(from); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] chalked specials at the bar: " + e, 81223673); }
+                    if (special != null) { pick = special; if (diner != null) { if (specialFor.Count > 40) specialFor.RemoveRange(0, 20); specialFor.Add(diner.thingIDNumber); } }
+                    else pick = from.RandomElement();
+                }
             }
             if (pick == null) return false;
             try
@@ -7580,6 +7608,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (diner != null && specialFor.Remove(diner.thingIDNumber) && !feast) why += ", the special chalked on the menu stand";
             if (WornNow) { wornDay = -1; why += ", slowly, from a host worn out by yesterday's rushing"; }
             if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
             if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";

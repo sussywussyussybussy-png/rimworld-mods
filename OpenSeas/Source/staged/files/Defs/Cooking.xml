@@ -4202,6 +4202,12 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
+    <comps>
+      <!-- CHALKED SPECIALS (TankCount.cs) -->
+      <li>
+        <compClass>OpenSeas.CompMenuStand</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- HERB SHELF (BarProgress.HerbShelfNear; SushiBar.cs: WaterHerbs, HerbsFresh): a sprig on every plate while the herbs are watered. -->
