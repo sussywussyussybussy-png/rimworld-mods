@@ -1899,6 +1899,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using LudeonTK;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -5046,7 +5047,152 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+        }
+
+        // ---- DEV ACTIONS (Debug actions menu > Open Seas > "Sushi bar: ..."): skip the waiting, to see the bar work.
+        // They act on the selected sushi bar, or the first one on the map. Nothing here is saved but what the bar
+        // itself would save.
+        public static bool devAllHours;
+
+        static Building_SushiBar DevBar()
+        {
+            Building_SushiBar b = Find.Selector.SingleSelectedThing as Building_SushiBar;
+            if (b != null) return b;
+            Map map = Find.CurrentMap;
+            if (map != null)
+                foreach (Building_SushiBar x in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>()) return x;
+            Messages.Message("There is no sushi bar on this map.", MessageTypeDefOf.RejectInput, false);
+            return null;
+        }
+
+        static void DevHost(Building_SushiBar b)
+        {
+            if (b.host != null) return;
+            foreach (Pawn p in b.Map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && b.apprentice != p) { b.host = p; Messages.Message(p.LabelShort + " is the host now.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: get it running (host, open, all hours, set out)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevRunning()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            DevHost(b);
+            b.open = true;
+            devAllHours = true;
+            b.setOutDay = GenDate.DaysPassed;
+            if (b.reputation < 5f) b.reputation = 5f;
+            b.nextDiners = 0;
+            Messages.Message(b.Label + " is open around the clock (until the game is restarted), set out, with " + (b.host == null ? "NO host" : b.host.LabelShort + " as host") + ".", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: normal opening hours again", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevHoursOff() { devAllHours = false; Messages.Message("The bars keep their own hours again.", MessageTypeDefOf.NeutralEvent, false); }
+
+        [DebugAction("Open Seas", "Sushi bar: stock the ring (16 dishes, mixed qualities)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevStock()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            var defs = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!Dishes.IsDish(d)) continue;
+                CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
+                if (props != null && props.signature) continue;
+                defs.Add(d);
+            }
+            if (defs.Count == 0) return;
+            for (int i = 0; i < 16; i++)
+            {
+                Thing t = ThingMaker.MakeThing(defs.RandomElement());
+                CompQuality cq = t.TryGetComp<CompQuality>();
+                if (cq != null) cq.SetQuality((QualityCategory)Rand.RangeInclusive(2, 6), ArtGenerationContext.Colony);
+                CompDish cd = t.TryGetComp<CompDish>();
+                if (cd != null) { cd.grade = Rand.RangeInclusive(FishGrade.Common, FishGrade.Legendary); cd.age = 0f; }
+                GenPlace.TryPlaceThing(t, b.Position, b.Map, ThingPlaceMode.Near);
+            }
+            Messages.Message("Sixteen dishes are set down by " + b.Label + ".", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: visitors arrive now", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevVisitors()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            bool came = b.Invite();
+            Messages.Message(came ? "Visitors are on their way to " + b.Label + "." : "No visitors could be sent (no faction to send them, or no way in).", new LookTargets(b), came ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.RejectInput, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: seat visitors now (every free seat)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevSeat()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            int n = 0;
+            for (int i = 0; i < b.SeatCount; i++)
+            {
+                if (!b.SeatFree(i)) continue;
+                Pawn guest = BarMap.Of(b.Map).PickGuest(b, b.SeatCell(i));
+                if (guest == null) break;
+                b.Seat(guest, i);
+                n++;
+            }
+            Messages.Message(n > 0 ? n + " visitors are going to sit down at " + b.Label + "." : "Nobody to seat: use \"visitors arrive now\" first, and wait for them to come onto the map.", new LookTargets(b), n > 0 ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.RejectInput, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: reputation +25", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevRep()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            b.reputation = Mathf.Min(100f, b.reputation + 25f);
+            Messages.Message(b.Label + ": reputation " + b.reputation.ToString("0") + ".", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: a dish request now", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevRequest()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            DevHost(b);
+            b.open = true;
+            if (b.reputation < 15f) b.reputation = 15f;
+            b.nextRequest = 0;
+            Messages.Message("A request comes for " + b.Label + " within a few seconds.", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: the critic comes now", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevCritic()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            if (b.reputation < 60f) b.reputation = 60f;
+            w.nextCritic = 1;
+            if (BarMap.Of(b.Map).GuestCount() == 0) b.Invite();
+            Messages.Message("The critic is picked from the visitors as soon as the bar is open, stocked and has visitors about.", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sushi bar: +25 plates served (unlocks recipes)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevPlates()
+        {
+            Building_SushiBar b = DevBar(); if (b == null) return;
+            for (int i = 0; i < 25; i++) BarProgress.Served(b);
+            BarWorld w = BarWorld.Get;
+            Messages.Message("Plates served, all bars: " + (w == null ? 0 : w.plates) + ".", new LookTargets(b), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        [DebugAction("Open Seas", "Sea specialty at the mouse (random dish and meat quality)", false, false, false, false, false, 0, false, actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        static void DevSpecialty()
+        {
+            Map map = Find.CurrentMap;
+            IntVec3 c = UI.MouseCell();
+            if (map == null || !c.InBounds(map)) return;
+            var defs = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading) if (Specialties.Is(d)) defs.Add(d);
+            if (defs.Count == 0) return;
+            Thing t = ThingMaker.MakeThing(defs.RandomElement());
+            CompQuality cq = t.TryGetComp<CompQuality>();
+            if (cq != null) cq.SetQuality((QualityCategory)Rand.RangeInclusive(0, 6), ArtGenerationContext.Colony);
+            CompDish cd = t.TryGetComp<CompDish>();
+            if (cd != null) cd.grade = Rand.RangeInclusive(FishGrade.Common, FishGrade.Legendary);
+            GenPlace.TryPlaceThing(t, c, map, ThingPlaceMode.Near);
         }
 
         // ---- the late shift
