@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LAST PLATES (LastPlates, beside LeftoverSlices in BarTick; lastPlatesDay, lastPlatesEaten;
+// OS_LastPlates). The backlog called this "family meal", but the bar has a family meal already, before
+// service. This is the other end of the night. Once after closing, with the seats empty, the bar looks over
+// its stock for plates that will have gone off before it next opens (their time to rot where they lie is
+// less than the hours until opening). If there are any, the staff who are about (the host, then the
+// apprentice) sit down to them together: each eats one such plate (the soonest to spoil first), is fed by
+// it, and has a small lift for a day; a message says how many were saved from the bin. Plates beyond the
+// staff are left where they are. Nothing happens if nothing would spoil.
+//
 // REMINDER CARDS (OS_ReminderCard, OS_MakeReminderCards; CardName, cardsSent; in Bookings at noon). Printed
 // cards, cut from wood at a crafting spot, six from five logs. A host with Social 8 confirms the evening's
 // bookings at noon by sending word, as before, and uses no cards. A host with less could not: now, with a
@@ -3404,6 +3413,51 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE LAST PLATES
+        public int lastPlatesDay = -1, lastPlatesEaten;
+        void LastPlates()
+        {
+            if (!Spawned || Hours || AnySeated || host == null) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < closeHour && hour >= 4) return;
+            int forDay = NextOpening;
+            if (lastPlatesDay == forDay) return;
+            lastPlatesDay = forDay;
+            int hoursLeft = hour < openHour ? openHour - hour : 24 - hour + openHour;
+            int ticksLeft = hoursLeft * 2500;
+            List<Thing> stock = Stock();
+            List<Thing> going = new List<Thing>();
+            for (int i = 0; i < stock.Count; i++)
+            {
+                Thing t = stock[i];
+                CompRottable rot = t == null ? null : t.TryGetComp<CompRottable>();
+                if (rot == null || rot.Stage != RotStage.Fresh) continue;
+                if (rot.TicksUntilRotAtCurrentTemp < ticksLeft) going.Add(t);
+            }
+            if (going.Count == 0) return;
+            going.Sort(delegate(Thing a, Thing b) { return a.TryGetComp<CompRottable>().TicksUntilRotAtCurrentTemp.CompareTo(b.TryGetComp<CompRottable>().TicksUntilRotAtCurrentTemp); });
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LastPlates");
+            Pawn[] staff = new Pawn[] { host, apprentice };
+            string who = null; int eaten = 0;
+            for (int i = 0; i < staff.Length && going.Count > 0; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed || !p.Awake()) continue;
+                if (i == 1 && p == host) continue;
+                Thing plate = going[0];
+                UseNote(plate);
+                Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+                if (one == plate) going.RemoveAt(0);
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel = Mathf.Min(p.needs.food.MaxLevel, p.needs.food.CurLevel + 0.5f);
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
+                eaten++;
+            }
+            if (eaten == 0) return;
+            lastPlatesEaten += eaten;
+            Messages.Message(who + (eaten == 1 ? " ate" : " sat down together to") + " the last " + (eaten == 1 ? "plate" : "plates") + " at " + Label + " after closing: " + eaten + (eaten == 1 ? " that" : " that") + " would not have kept until opening.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
         // REMINDER CARDS
         public const string CardName = "OS_ReminderCard";
         public int cardsSent;
@@ -4029,6 +4083,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref lastPlatesDay, "lastPlatesDay", -1);
+            Scribe_Values.Look(ref lastPlatesEaten, "lastPlatesEaten");
             Scribe_Values.Look(ref cardsSent, "cardsSent");
             Scribe_References.Look(ref cancelGuest, "cancelGuest");
             Scribe_Values.Look(ref standInDay, "standInDay", -1);
@@ -5789,6 +5845,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] poaching the crowd: " + e, 81223505); }
             try { EarlyQueue(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue for tomorrow: " + e, 81223459); }
+            try { LastPlates(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last plates: " + e, 81223716); }
             try { LeftoverSlices(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover slices: " + e, 81223703); }
             try { CloseUp(); }

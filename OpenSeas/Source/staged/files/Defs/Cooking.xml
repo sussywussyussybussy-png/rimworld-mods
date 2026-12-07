@@ -6509,4 +6509,18 @@
       <li>CraftingSpot</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE LAST PLATES (SushiBar.cs): plates that would not keep until opening, eaten by the staff after closing. -->
+  <ThoughtDef>
+    <defName>OS_LastPlates</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate the last plates</label>
+        <description>What would not keep until morning we ate ourselves, after the door was shut. Better than the bin, and better than most suppers.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
