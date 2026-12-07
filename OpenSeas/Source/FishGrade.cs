@@ -567,6 +567,25 @@ namespace OpenSeas
                 + (fattened ? " Fattened in the tank." : "");
         }
 
+        // RESCUE THE CATCH (ColdChain.cs): a live fish out of its tank can be sent back with one click.
+        static Texture2D rescueIcon;
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+            bool show = false;
+            try { show = Alert_ColdChain.OutOfWater(parent); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] rescue the catch: " + e, 81223655); }
+            if (!show) yield break;
+            if (rescueIcon == null) rescueIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/FishTank", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Back in the tank",
+                defaultDesc = "Send the nearest colonist who can haul to carry this live fish to the nearest tank with room, or to an ice box if no tank has any. A live fish out of the water stops being live within the hour.",
+                icon = rescueIcon,
+                action = delegate { Alert_ColdChain.Rescue(parent); }
+            };
+        }
+
         // Lying on the ground, the repainted picture goes over the plain one.
         public override void PostPrintOnto(SectionLayer layer)
         {

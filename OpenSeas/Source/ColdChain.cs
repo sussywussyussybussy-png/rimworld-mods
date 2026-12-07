@@ -5,11 +5,18 @@
 //   - a live fish is lying out of its tank and half its hour is gone (FishTiers.LiveRot): it should go back
 //     in, or be cooked now.
 // Clicking the alert jumps to each. The maps are looked over once every 250 ticks, not every frame.
+//
+// RESCUE THE CATCH (OutOfWater, Rescue; the button is CompFishGrade's, in FishGrade.cs). A live fish of the
+// colony's lying out of a tank has a button, "Back in the tank". It looks for the nearest fish tank, show tank
+// or ice box of the colony's whose storage takes the fish and which has an empty cell, tanks before ice boxes,
+// and sends the nearest colonist who is free to haul and can reach both to carry it there at once, as an
+// order given by hand. If there is no room anywhere, or nobody to send, it says which.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -77,6 +84,68 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        // RESCUE THE CATCH: a live fish, set down, and not in a tank or an ice box.
+        public static bool OutOfWater(Thing t)
+        {
+            if (t == null || !t.Spawned || !FishTiers.Live(t)) return false;
+            Building under = t.Position.GetFirstBuilding(t.Map);
+            string where = under == null ? null : under.def.defName;
+            return where != "OS_FishTank" && where != BarProgress.ShowTankName && where != "OS_IceBox";
+        }
+
+        public static void Rescue(Thing t)
+        {
+            if (!OutOfWater(t)) return;
+            Map map = t.Map;
+            string[] names = { "OS_FishTank", BarProgress.ShowTankName, "OS_IceBox" };
+            IntVec3 to = IntVec3.Invalid; float toDist = 0f; bool toTank = false; Thing into = null;
+            for (int n = 0; n < names.Length; n++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(names[n]);
+                if (def == null) continue;
+                if (n == 2 && toTank) break;                // a tank was found: no need of the ice
+                List<Thing> all = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Building_Storage b = all[i] as Building_Storage;
+                    if (b == null || !b.Spawned || b.Faction != Faction.OfPlayer || b.GetStoreSettings() == null || !b.GetStoreSettings().AllowedToAccept(t)) continue;
+                    foreach (IntVec3 c in b.OccupiedRect())
+                    {
+                        if (c.GetFirstItem(map) != null) continue;
+                        float d = c.DistanceToSquared(t.Position);
+                        if (to.IsValid && d >= toDist) continue;
+                        to = c; toDist = d; into = b; if (n < 2) toTank = true;
+                    }
+                }
+            }
+            if (!to.IsValid)
+            {
+                Messages.Message("No tank or ice box that takes " + t.LabelShort + " has an empty place. Cook it now, or make room.", new LookTargets(t), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Pawn who = null; float whoDist = 0f;
+            List<Pawn> cols = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p == null || p.Downed || p.Drafted || p.InMentalState || p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling)) continue;
+                if (t.IsForbidden(p) || !p.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some) || !p.CanReach(to, PathEndMode.Touch, Danger.Some)) continue;
+                float d = p.Position.DistanceToSquared(t.Position);
+                if (who != null && d >= whoDist) continue;
+                who = p; whoDist = d;
+            }
+            if (who == null)
+            {
+                Messages.Message("Nobody is free to carry " + t.LabelShort + " to the " + into.LabelShort + " (nobody who hauls can reach both, or the fish is forbidden).", new LookTargets(t), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Job j = HaulAIUtility.HaulToCellStorageJob(who, t, to, false);
+            if (j == null) return;
+            j.playerForced = true;
+            who.jobs.TryTakeOrderedJob(j, JobTag.Misc, false);
+            Messages.Message(who.LabelShort + " is carrying " + t.LabelShort + " to the " + into.LabelShort + ".", new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
         }
 
         public override AlertReport GetReport()
