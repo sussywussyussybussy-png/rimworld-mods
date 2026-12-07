@@ -2532,6 +2532,7 @@ namespace OpenSeas
                 if (c.Dead || c.Destroyed || !c.Spawned)
                 {
                     // gone without eating
+                    if (Reviewers.Unfed(bar, c)) return null;       // REVIEWERS: one of the papers' people
                     w.critic = null;
                     bar.reputation = Mathf.Max(0f, bar.reputation - 3f);
                     Messages.Message("The critic has gone away unfed. It will be said that the bar could not find them a seat.", new LookTargets(bar), MessageTypeDefOf.NegativeEvent, false);
@@ -2559,6 +2560,12 @@ namespace OpenSeas
             if (w == null) return;
             w.critic = null;
             string name = critic.LabelShort;
+            bool reviewerPlaque;
+            if (Reviewers.Verdict(bar, critic, stars, dish, out reviewerPlaque))      // REVIEWERS: their own letter
+            {
+                if (reviewerPlaque) Plaque(bar, w);
+                return;
+            }
             if (dish == null)
             {
                 Find.LetterStack.ReceiveLetter("The critic's review", name + " sat at " + bar.Label + " and was not fed. The review is short, and will be read widely.", LetterDefOf.NegativeEvent, new LookTargets(bar));
@@ -2586,6 +2593,28 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("The critic's review", name + " gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + ". A fair review, and no plaque.", LetterDefOf.NeutralEvent, new LookTargets(bar));
             else
                 Find.LetterStack.ReceiveLetter("The critic's review", name + " gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + ", and enjoyed writing about it more than eating it.", LetterDefOf.NegativeEvent, new LookTargets(bar));
+        }
+
+        // How many ordinary reviews this diner's is worth (a reviewer's by their paper).
+        public static int WeightOf(Pawn p)
+        {
+            int r = Reviewers.Weight(p);
+            return r > 0 ? r : Weight;
+        }
+
+        static void Plaque(Building_SushiBar bar, BarWorld w)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CriticPlaque");
+            if (def == null || bar == null || !bar.Spawned) return;
+            try
+            {
+                Thing plaque = ThingMaker.MakeThing(def);
+                Thing drop = plaque.def.Minifiable ? (Thing)plaque.MakeMinified() : plaque;
+                GenPlace.TryPlaceThing(drop, bar.InteractionCell, bar.Map, ThingPlaceMode.Near);
+                w.plaques++;
+                Messages.Message("A plaque has been left at " + bar.Label + ". Stand it near a bar: diners pay a tenth more for each one in reach, up to three.", new LookTargets(drop), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's plaque: " + e, 81223749); }
         }
 
         public static int PlaquesNear(Building_SushiBar bar)

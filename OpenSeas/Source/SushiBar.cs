@@ -2461,6 +2461,7 @@ namespace OpenSeas
         public int setsSold;
         public int openHour = 10, closeHour = 22;   // each bar keeps its own hours (set on the menu)
         public const int LunchUntil = 12, LateFrom = 22;
+        public const int EarliestOpen = 4;          // THE HOURS: the night's tidying-up runs before 4h
         public const int BanquetHour = 18;
         public const int BookHour = 17;
         public const int Patience = 2000;           // ticks a seated diner waits to be served
@@ -9011,6 +9012,20 @@ namespace OpenSeas
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null && !BanquetOn)
+            {
+                // REVIEWERS: the dish they wrote ahead for, the best plate of it
+                ThingDef asked = Reviewers.Wants(diner);
+                int bestQ = -1;
+                if (asked != null)
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        if (stock[i].def != asked) continue;
+                        QualityCategory rq;
+                        int rank = stock[i].TryGetQuality(out rq) ? (int)rq : 2;
+                        if (rank > bestQ) { bestQ = rank; pick = stock[i]; }
+                    }
+            }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
             if (pick == null && !BanquetOn) pick = EnvyPick(diner, stock);
             if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
@@ -9950,6 +9965,8 @@ namespace OpenSeas
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
+            try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
@@ -10418,7 +10435,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] compliments to the cook: " + e, 81223550); }
             string voiced = Diners.Voice(diner, stars, false, dear < 0f);
-            Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
+            Review(stars, diner.LabelShort + (critic ? " (" + Reviewers.Byline(diner) + ")" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.WeightOf(diner) : rival ? Rival.Weight : 1);
             try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced, dining == null ? null : dining.cookName); }      // (THE COOK IN THE BOOK)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest book: " + e, 81223424); }
             try
@@ -10538,7 +10555,7 @@ namespace OpenSeas
             try { GuestBook.Scrawl(Map, diner); }       // A PAGE TORN OUT
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a scrawl in the guest book: " + e, 81223640); }
             if (BanquetOn) { banquetStars += empty ? 2f : 1f; banquetPlates++; }
-            int weight = Critic.Is(diner) ? Critic.Weight : Rival.Is(diner) ? Rival.Weight : 1;
+            int weight = Critic.Is(diner) ? Critic.WeightOf(diner) : Rival.Is(diner) ? Rival.Weight : 1;
             if (Rival.Is(diner)) Rival.Done();
             if (empty) Review(2f, diner.LabelShort + ": 2 stars. There was nothing left." + Diners.Voice(diner, 2f, false, false), weight);
             else Review(1f, diner.LabelShort + ": 1 star. Nobody served them." + Diners.Voice(diner, 1f, true, false), weight);
@@ -11127,6 +11144,13 @@ if (BarProgress.FishOfDay != null)
                 defaultDesc = "Choose which dishes this bar offers and what it charges. A dish taken off the menu is left in the stock. Dear plates earn more and are reviewed worse; cheap ones the other way.",
                 icon = menuIcon,
                 action = delegate { Find.WindowStack.Add(new Dialog_BarMenu(this)); }
+            };
+            yield return new Command_Action
+            {
+                defaultLabel = "Hours: " + openHour + "h-" + closeHour + "h",
+                defaultDesc = "Choose when the bar opens and shuts. Opening before 12h brings the lunch crowd (fuller, 85% prices); staying open past 22h brings the late crowd (quieter, 125% prices).",
+                icon = BarStyle.ClockIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_BarHours(this)); }
             };
             if (ledgerIcon == null) ledgerIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarLedger", false) ?? BaseContent.BadTex;
             if (heldUntil > Find.TickManager.TicksGame)
@@ -11997,13 +12021,13 @@ if (BarProgress.FishOfDay != null)
     public class Dialog_BarMenu : Window
     {
         // A heading in the menu: a little space, then the words in grey-blue capitals.
-        static void MenuHead(Listing_Standard l, string heading)
+        static void MenuHead(Listing_Standard l, string heading) { BarStyle.Head(l, heading); }
+
+        protected override float Margin { get { return 0f; } }
+
+        public static Color Accent(Building_SushiBar bar)
         {
-            l.Gap(8f);
-            Color was = GUI.color;
-            GUI.color = new Color(0.62f, 0.78f, 0.9f);
-            l.Label(heading.ToUpper());
-            GUI.color = was;
+            return bar != null && bar.HouseColourNow > 0 ? Building_SushiBar.HouseColours[bar.HouseColourNow] : BarStyle.DefaultAccent;
         }
 
         Building_SushiBar bar;
@@ -12021,7 +12045,7 @@ if (BarProgress.FishOfDay != null)
             closeOnClickedOutside = true;
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(520f, 640f); } }
+        public override Vector2 InitialSize { get { return new Vector2(600f, 720f); } }
 
         public override void DoWindowContents(Rect inRect)
         {
@@ -12043,17 +12067,29 @@ if (BarProgress.FishOfDay != null)
                     }
                 }
             }
+            inRect = BarStyle.Frame(inRect, "The menu", bar.Label + "  -  " + (bar.open ? "open " + bar.openHour + "h to " + bar.closeHour + "h" : "closed") + ", prices at " + Mathf.RoundToInt(bar.markup * 100f) + "%", Accent(bar));
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1600f + dishes.Count * 26f);
+            if (menuHeight <= 0f) menuHeight = 1600f + dishes.Count * 26f;
+            Rect view = new Rect(0f, 0f, body.width - 18f, menuHeight);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
+            l.maxOneColumn = true;
             l.Begin(view);
-            Text.Font = GameFont.Medium;
-            l.Label("The menu");
             Text.Font = GameFont.Small;
             MenuHead(l, "Hours");
             if (bar.host != null) l.Label("Host: " + bar.EveningsLine(bar.host), -1f, (TipSignal?)new TipSignal("A host can smile through five days running. From the sixth, every review of their service is half a star worse until they have one day without serving a plate: shut the bar for a day, or let the apprentice cover."));
             l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
+            BarStyle.Hours(l.GetRect(38f), bar, bar.openHour, bar.closeHour);
+            l.Gap(4f);
+            {
+                IntRange hours = new IntRange(bar.openHour, bar.closeHour);
+                Widgets.IntRange(l.GetRect(32f), 81223752, ref hours, Building_SushiBar.EarliestOpen, 24, null, 4);
+                if (hours.min != bar.openHour || hours.max != bar.closeHour)
+                {
+                    bar.openHour = Mathf.Clamp(hours.min, Building_SushiBar.EarliestOpen, 20);
+                    bar.closeHour = Mathf.Clamp(hours.max, bar.openHour + 4, 24);
+                }
+            }
             try
             {
                 // TANK CAPACITY (TankCount.cs)
@@ -12069,14 +12105,12 @@ if (BarProgress.FishOfDay != null)
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tank capacity on the menu: " + e, 81223657); }
-            bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
             {
                 int to = bar.DaysToDayOff;
                 l.Label("Day off: " + (bar.restEvery < 3 ? "none" : "every " + bar.restEvery + " days" + (to == 0 ? " (today)" : to == 1 ? " (tomorrow)" : to > 1 ? " (in " + to + " days)" : "")), -1f, (TipSignal?)new TipSignal("On its day off the bar is shut all day and the host rests, which also breaks a run of days that has tired them of smiling. The day after, the first three diners are seated at once. A banquet, wedding or festival opens the bar regardless."));
                 int rest = Mathf.RoundToInt(l.Slider(bar.restEvery < 3 ? 2f : bar.restEvery, 2f, 7f));
                 bar.restEvery = rest < 3 ? 0 : rest;
             }
-            bar.closeHour = Mathf.Clamp(Mathf.RoundToInt(l.Slider(bar.closeHour, 10f, 24f)), bar.openHour + 4, 24);
             if (bar.apprentice != null || bar.rota != 0)
             {
                 l.Label("Rota: the apprentice's days of the five-day week (today is day " + (bar.RotaDay + 1) + ")", -1f, (TipSignal?)new TipSignal("On a ticked day the apprentice serves and the host has the day away from the counter; they change places when nobody is seated. A host or apprentice who serves no more than five days running never tires of smiling. With no day ticked there is no rota."));
@@ -12220,8 +12254,14 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 bool was = !bar.offMenu.Contains(d), on = was;
                 int n; count.TryGetValue(d, out n);
                 Rect row = l.GetRect(24f);
-                Rect tick = new Rect(row.x, row.y, row.width - 132f, 24f);
-                Widgets.CheckboxLabeled(tick, d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n + SellThrough.Line(bar, d), ref on);
+                BarStyle.Stripe(row, i);
+                int taste = Diners.StyleOf(d);
+                BarStyle.Line(new Rect(row.x + 2f, row.y + 7f, 10f, 10f), BarStyle.TasteColour(taste));
+                Rect tick = new Rect(row.x + 18f, row.y, row.width - 150f, 24f);
+                Color rowWas = GUI.color;
+                GUI.color = !on ? new Color(0.55f, 0.55f, 0.58f) : n > 0 ? BarStyle.Cream : BarStyle.Muted;
+                Widgets.CheckboxLabeled(tick, d.LabelCap + "  (" + Diners.TasteLabel(taste) + ")  x" + n + SellThrough.Line(bar, d), ref on);
+                GUI.color = rowWas;
                 TooltipHandler.TipRegion(tick, d.description + "\n\nMade and sold: plates of this dish made in the colony's kitchens and sold at this bar over the last three days. \"Over\" means far more is made than sells.");
                 // PAR LEVELS: this dish's own number for the standing orders
                 bool own = bar.HasPar(d);
@@ -12236,9 +12276,12 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 l.Gap(2f);
                 if (on != was) { if (on) bar.offMenu.Remove(d); else bar.offMenu.Add(d); }
             }
+            menuHeight = Mathf.Max(400f, l.CurHeight + 20f);
             l.End();
             Widgets.EndScrollView();
         }
+
+        float menuHeight;
     }
 
     // The bar's book, to be read.
@@ -12257,19 +12300,114 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             closeOnClickedOutside = true;
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(620f, 680f); } }
+        public override Vector2 InitialSize { get { return new Vector2(680f, 740f); } }
 
         // A heading in grey and the lines under it; nothing at all if there are no lines (the rival's
         // heading is still shown for its button alone).
         static void Section(Listing_Standard l, string heading, List<string> lines)
         {
             if (lines.Count == 0 && heading != "The rival") return;
+            BarStyle.Head(l, heading);
             Color was = GUI.color;
-            GUI.color = new Color(0.62f, 0.78f, 0.9f);
-            l.Label(heading.ToUpper());
-            GUI.color = was;
+            GUI.color = BarStyle.Cream;
             for (int i = 0; i < lines.Count; i++) l.Label("  " + lines[i]);
+            GUI.color = was;
             l.Gap(6f);
+        }
+
+        protected override float Margin { get { return 0f; } }
+
+        static Color RepColour(float rep) { return rep < 20f ? BarStyle.Bad : rep < 50f ? BarStyle.Warn : BarStyle.Good; }
+
+        // THE LEDGER'S FACE: five figures in a row, then the reputation as a gauge
+        void Summary(Listing_Standard l)
+        {
+            Rect top = l.GetRect(62f);
+            float gap = 8f, w = (top.width - gap * 4f) / 5f;
+            float avg = bar.reviews > 0 ? bar.starSum / bar.reviews : 0f;
+            BarStyle.Chip(new Rect(top.x, top.y, w, top.height), bar.reputation.ToString("0"), "reputation", RepColour(bar.reputation));
+            Rect starChip = new Rect(top.x + (w + gap), top.y, w, top.height);
+            BarStyle.Panel(starChip, new Color(0f, 0f, 0f, 0f));
+            BarStyle.Stars(new Rect(starChip.x + 8f, starChip.y + 8f, starChip.width - 16f, 22f), avg);
+            TextAnchor anchor = Text.Anchor;
+            GameFont font = Text.Font;
+            Color was = GUI.color;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Text.Font = GameFont.Tiny;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(starChip.x, starChip.y + 34f, starChip.width, 24f), bar.reviews > 0 ? avg.ToString("0.0") + " over " + bar.reviews + " reviews" : "no reviews yet");
+            GUI.color = was;
+            Text.Anchor = anchor;
+            Text.Font = font;
+            BarStyle.Chip(new Rect(top.x + 2f * (w + gap), top.y, w, top.height), bar.served.ToString(), "plates served", BarStyle.Cream);
+            BarStyle.Chip(new Rect(top.x + 3f * (w + gap), top.y, w, top.height), bar.earned.ToString(), "silver taken", BarStyle.Gold);
+            BarStyle.Chip(new Rect(top.x + 4f * (w + gap), top.y, w, top.height), bar.walkouts.ToString(), "walked out", bar.walkouts > 0 ? BarStyle.Bad : BarStyle.Good);
+            l.Gap(6f);
+            BarStyle.Gauge(l.GetRect(20f), bar.reputation / 100f, RepColour(bar.reputation), "Reputation " + bar.reputation.ToString("0") + " of 100: " + Building_SushiBar.Standing(bar.reputation));
+            l.Gap(6f);
+        }
+
+        // REVIEWERS: who writes, for whom, and what they last made of a bar
+        void ReviewersTable(Listing_Standard l)
+        {
+            List<Reviewer> all = Reviewers.All;
+            if (all.Count == 0) return;
+            BarStyle.Head(l, "The reviewers");
+            for (int i = 0; i < all.Count; i++)
+            {
+                Reviewer r = all[i];
+                Reviewers.Preset s = Reviewers.PresetOf(r);
+                Rect card = l.GetRect(46f);
+                Color stripe = r.state == 2 ? BarStyle.Good : r.state == 1 ? BarStyle.Warn : new Color(BarStyle.Sea.r, BarStyle.Sea.g, BarStyle.Sea.b, 0.5f);
+                BarStyle.Panel(card, stripe);
+                GameFont font = Text.Font;
+                Color was = GUI.color;
+                Text.Font = GameFont.Small;
+                GUI.color = BarStyle.Gold;
+                Widgets.Label(new Rect(card.x + 10f, card.y + 3f, card.width - 130f, 22f), (r.pawn == null ? "(nobody)" : r.pawn.LabelShort) + ", " + s.title);
+                Text.Font = GameFont.Tiny;
+                GUI.color = BarStyle.Muted;
+                Widgets.Label(new Rect(card.x + 10f, card.y + 24f, card.width - 130f, 20f), s.paper + "  -  counts as " + s.weight + "  -  " + Reviewers.Status(r) + (r.state != 0 && r.wants != null ? ", wants the " + r.wants.label : ""));
+                if (r.lastStars >= 0f)
+                {
+                    BarStyle.Stars(new Rect(card.xMax - 112f, card.y + 6f, 100f, 18f), r.lastStars);
+                    Widgets.Label(new Rect(card.xMax - 112f, card.y + 26f, 106f, 18f), (r.lastBar ?? "") + ", " + r.lastStars.ToString("0.#"));
+                }
+                else
+                {
+                    Widgets.Label(new Rect(card.xMax - 112f, card.y + 14f, 106f, 18f), "not yet reviewed");
+                }
+                TooltipHandler.TipRegion(card, s.about + (r.pawn != null && r.pawn.Faction != null ? "\n\nOf " + r.pawn.Faction.Name + "." : "") + (r.visits > 0 ? "\n\nVisits so far: " + r.visits + "." : ""));
+                GUI.color = was;
+                Text.Font = font;
+                l.Gap(4f);
+            }
+        }
+
+        void ReviewCard(Listing_Standard l, string line, int i)
+        {
+            string who, rest;
+            float stars;
+            if (!BarStyle.SplitReview(line, out who, out stars, out rest)) { Color w0 = GUI.color; GUI.color = BarStyle.Cream; l.Label("  " + line); GUI.color = w0; return; }
+            GameFont font = Text.Font;
+            Text.Font = GameFont.Small;
+            float textW = l.ColumnWidth - 130f;
+            float h = Mathf.Max(44f, Text.CalcHeight(rest, textW) + 26f);
+            Rect card = l.GetRect(h);
+            BarStyle.Panel(card, stars >= 4f ? BarStyle.Good : stars >= 3f ? BarStyle.Warn : BarStyle.Bad);
+            BarStyle.Stars(new Rect(card.x + 10f, card.y + 8f, 100f, 18f), stars);
+            Color was = GUI.color;
+            Text.Font = GameFont.Tiny;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(card.x + 10f, card.y + 26f, 110f, 18f), stars.ToString("0.#") + " stars");
+            Text.Font = GameFont.Small;
+            GUI.color = BarStyle.Gold;
+            Widgets.Label(new Rect(card.x + 120f, card.y + 3f, textW, 22f), who);
+            GUI.color = BarStyle.Cream;
+            Widgets.Label(new Rect(card.x + 120f, card.y + 23f, textW, h - 24f), rest);
+            GUI.color = was;
+            Text.Font = font;
+            l.Gap(4f);
         }
 
         // The regulars' cards, as a table: a line of headings, then a row for each regular.
@@ -12282,18 +12420,22 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         {
             List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map));
             if (rows.Count == 0) return;
-            l.GapLine();
-            l.Label("The regulars' cards (a birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + "; click a heading to sort):");
+            BarStyle.Head(l, "The regulars' cards");
+            Color was = GUI.color;
+            GUI.color = BarStyle.Muted;
+            Text.Font = GameFont.Tiny;
+            l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort.");
+            Text.Font = GameFont.Small;
+            GUI.color = was;
             CardRow(l.GetRect(22f), cardHeads, true, false);
             for (int i = 0; i < rows.Count; i++) CardRow(l.GetRect(22f), rows[i], false, i % 2 == 1);
-            l.GapLine();
         }
 
         void CardRow(Rect row, string[] cells, bool heading, bool shaded)
         {
-            if (shaded) Widgets.DrawLightHighlight(row);
+            BarStyle.Stripe(row, shaded ? 1 : 0);
             Color was = GUI.color;
-            if (heading) GUI.color = new Color(0.75f, 0.75f, 0.75f);
+            GUI.color = heading ? BarStyle.Gold : BarStyle.Cream;
             TextAnchor anchorWas = Text.Anchor;
             Text.Anchor = TextAnchor.MiddleLeft;
             bool wrapWas = Text.WordWrap;
@@ -12322,17 +12464,17 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         public override void DoWindowContents(Rect inRect)
         {
             if (bar == null || bar.Destroyed) { Close(); return; }
+            inRect = BarStyle.Frame(inRect, "The ledger", bar.Label + "  -  " + Building_SushiBar.Standing(bar.reputation), Dialog_BarMenu.Accent(bar));
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
             Rect view = new Rect(0f, 0f, body.width - 18f, height);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
+            l.maxOneColumn = true;
             l.Begin(view);
-            Text.Font = GameFont.Medium;
-            l.Label("The ledger of " + bar.Label);
             Text.Font = GameFont.Small;
-            if (bar.Map != null && l.ButtonText("Cellar book")) Find.WindowStack.Add(new Dialog_CellarBook(bar.Map));        // CELLAR BOOK FROM THE BAR
-            l.Label("Reputation " + bar.reputation.ToString("0") + " (" + Building_SushiBar.Standing(bar.reputation) + "). " + bar.served + " plates served, " + bar.walkouts + " diners walked out, " + bar.earned + " silver taken in all." + (bar.reviews > 0 ? " " + (bar.starSum / bar.reviews).ToString("0.0") + " stars over " + bar.reviews + " reviews." : ""));
-            l.GapLine();
+            try { Summary(l); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ledger's summary: " + e, 81223753); }
+            if (bar.Map != null && l.ButtonText("Open the cellar book")) Find.WindowStack.Add(new Dialog_CellarBook(bar.Map));        // CELLAR BOOK FROM THE BAR
 
             // The house, the staff, the rival and the regulars, each under its own heading; a heading with
             // nothing under it is not shown.
@@ -12365,6 +12507,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             string praise = bar.PraiseLine();
             if (praise != null) staffLines.Add("Cooks named in five-star reviews: " + praise + "." + (bar.fanOf != null ? " An admirer of " + bar.fanOf + " is expected." : ""));
             Section(l, "The staff", staffLines);
+            try { ReviewersTable(l); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the reviewers in the ledger: " + e, 81223754); }
 
             var rivalLines = new List<string>();
             if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
@@ -12404,51 +12548,65 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             try { CardsTable(l); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] The ledger could not draw the regulars' cards: " + e, 81223489); }
             Color headWas = GUI.color;
-            GUI.color = new Color(0.62f, 0.78f, 0.9f);
-            l.Label("TAKINGS");
-            GUI.color = headWas;
-            l.Label("Day by day (today last):");
-            if (bar.dayTakings.Count == 0) l.Label("  Nothing yet.");
+            BarStyle.Head(l, "Takings, day by day (today on the right)");
+            if (bar.dayTakings.Count == 0) { GUI.color = BarStyle.Muted; l.Label("  Nothing yet."); GUI.color = headWas; }
             else
             {
-                string line = "  ";
                 int best = 0;
-                for (int i = 0; i < bar.dayTakings.Count; i++) { line += (i > 0 ? "   " : "") + bar.dayTakings[i]; if (bar.dayTakings[i] > best) best = bar.dayTakings[i]; }
-                l.Label(line);
+                for (int i = 0; i < bar.dayTakings.Count; i++) if (bar.dayTakings[i] > best) best = bar.dayTakings[i];
+                BarStyle.Columns(l.GetRect(96f), bar.dayTakings);
+                GUI.color = BarStyle.Gold;
                 l.Label("  Best day of these: " + best + " silver.");
+                GUI.color = headWas;
             }
-            l.GapLine();
 
-            l.Label("Sold, most first:");
-            if (bar.soldDefs.Count == 0) l.Label("  Nothing yet.");
+            BarStyle.Head(l, "Sold, most first");
+            if (bar.soldDefs.Count == 0) { GUI.color = BarStyle.Muted; l.Label("  Nothing yet."); GUI.color = headWas; }
             else
             {
                 var order = new List<int>();
                 for (int i = 0; i < bar.soldDefs.Count && i < bar.soldCounts.Count; i++) order.Add(i);
                 order.Sort(delegate(int a, int b) { return bar.soldCounts[b].CompareTo(bar.soldCounts[a]); });
+                int most = order.Count > 0 ? Mathf.Max(1, bar.soldCounts[order[0]]) : 1;
                 for (int k = 0; k < order.Count; k++)
                 {
                     ThingDef d = bar.soldDefs[order[k]];
-                    if (d != null) l.Label("  " + bar.soldCounts[order[k]] + " x " + d.label + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")");
+                    if (d == null) continue;
+                    int taste = Diners.StyleOf(d);
+                    Rect row = l.GetRect(22f);
+                    BarStyle.Stripe(row, k);
+                    BarStyle.Line(new Rect(row.x + 4f, row.y + 6f, 10f, 10f), BarStyle.TasteColour(taste));
+                    GUI.color = BarStyle.Cream;
+                    Widgets.Label(new Rect(row.x + 20f, row.y + 1f, row.width * 0.55f - 20f, 22f), (d.LabelCap + "  (" + Diners.TasteLabel(taste) + ")").Truncate(row.width * 0.55f - 20f));
+                    GUI.color = headWas;
+                    BarStyle.Gauge(new Rect(row.x + row.width * 0.55f, row.y + 3f, row.width * 0.45f - 4f, 16f), bar.soldCounts[order[k]] / (float)most, BarStyle.TasteColour(taste), bar.soldCounts[order[k]] + " sold");
                 }
             }
-            l.GapLine();
 
-            l.Label("What diners came wanting, and how often the bar had none of it:");
+            BarStyle.Head(l, "What diners came wanting");
             bool any = false;
+            int row2 = 0;
             for (int t = 0; t < bar.tasteAsked.Count && t < 6; t++)
             {
                 if (bar.tasteAsked[t] == 0) continue;
                 any = true;
                 int unmet = t < bar.tasteUnmet.Count ? bar.tasteUnmet[t] : 0;
-                l.Label("  " + Diners.TasteLabel(t) + ": " + bar.tasteAsked[t] + " diners" + (t == Diners.Any ? "" : ", " + unmet + " went without" + (unmet * 3 > bar.tasteAsked[t] ? "  <- stock more of this" : "")));
+                int asked = bar.tasteAsked[t];
+                bool short_ = t != Diners.Any && unmet * 3 > asked;
+                Rect row = l.GetRect(22f);
+                BarStyle.Stripe(row, row2++);
+                BarStyle.Line(new Rect(row.x + 4f, row.y + 6f, 10f, 10f), BarStyle.TasteColour(t));
+                GUI.color = short_ ? BarStyle.Warn : BarStyle.Cream;
+                Widgets.Label(new Rect(row.x + 20f, row.y + 1f, row.width * 0.4f - 20f, 22f), Diners.TasteLabel(t).CapitalizeFirst() + (short_ ? ": stock more" : ""));
+                GUI.color = headWas;
+                if (t == Diners.Any) BarStyle.Gauge(new Rect(row.x + row.width * 0.4f, row.y + 3f, row.width * 0.6f - 4f, 16f), 1f, BarStyle.TasteColour(t), asked + " diners, happy with anything");
+                else BarStyle.Gauge(new Rect(row.x + row.width * 0.4f, row.y + 3f, row.width * 0.6f - 4f, 16f), (asked - unmet) / (float)asked, short_ ? BarStyle.Warn : BarStyle.Good, asked + " diners, " + unmet + " went without");
             }
-            if (!any) l.Label("  Nobody yet.");
-            l.GapLine();
+            if (!any) { GUI.color = BarStyle.Muted; l.Label("  Nobody yet."); GUI.color = headWas; }
 
-            l.Label("The last reviews, newest first:");
-            if (bar.lastReviews.Count == 0) l.Label("  None yet.");
-            for (int i = bar.lastReviews.Count - 1; i >= 0; i--) l.Label("  " + bar.lastReviews[i]);
+            BarStyle.Head(l, "The last reviews, newest first");
+            if (bar.lastReviews.Count == 0) { GUI.color = BarStyle.Muted; l.Label("  None yet."); GUI.color = headWas; }
+            for (int i = bar.lastReviews.Count - 1; i >= 0; i--) ReviewCard(l, bar.lastReviews[i], i);
             height = Mathf.Max(400f, l.CurHeight + 20f);
             l.End();
             Widgets.EndScrollView();

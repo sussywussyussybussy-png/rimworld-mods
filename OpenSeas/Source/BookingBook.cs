@@ -33,7 +33,72 @@ namespace OpenSeas
             closeOnClickedOutside = true;
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(600f, 480f); } }
+        public override Vector2 InitialSize { get { return new Vector2(640f, 560f); } }
+
+        protected override float Margin { get { return 0f; } }
+
+        // What kind of entry a line begins, by its words: its stripe colour.
+        static Color Kind(string head)
+        {
+            string h = head.ToLowerInvariant();
+            if (h.StartsWith("a reviewer")) return new Color(0.78f, 0.62f, 0.98f);
+            if (h.Contains("wedding")) return new Color(0.98f, 0.62f, 0.78f);
+            if (h.Contains("banquet")) return BarStyle.Gold;
+            if (h.Contains("festival")) return BarStyle.Bad;
+            if (h.Contains("birthday") || h.Contains("anniversary")) return BarStyle.Warn;
+            if (h.StartsWith("in the stock")) return BarStyle.Sea;
+            return BarStyle.Good;
+        }
+
+        static bool Worry(string line)
+        {
+            string s = line.ToLowerInvariant();
+            return s.Contains("not enough") || s.Contains("none in the stock") || s.Contains("no legendary") || s.Contains("not confirmed") || s.Contains(": none") || s.Contains("not yet");
+        }
+
+        // Each line that does not start with spaces begins an entry; the indented lines under it go in its card.
+        void Entries(Listing_Standard l)
+        {
+            int i = 0;
+            Color was = GUI.color;
+            GameFont font = Text.Font;
+            while (i < lines.Count)
+            {
+                if (lines[i].Length == 0) { i++; continue; }
+                string head = lines[i];
+                var subs = new List<string>();
+                int k = i + 1;
+                while (k < lines.Count && lines[k].StartsWith("    ")) { subs.Add(lines[k].Trim()); k++; }
+                float w = l.ColumnWidth - 24f;
+                Text.Font = GameFont.Small;
+                float h = 8f + Text.CalcHeight(head, w);
+                Text.Font = GameFont.Tiny;
+                for (int s = 0; s < subs.Count; s++) h += Text.CalcHeight(subs[s], w - 10f) + 2f;
+                h += 6f;
+                Rect card = l.GetRect(h);
+                BarStyle.Panel(card, Kind(head));
+                float y = card.y + 4f;
+                Text.Font = GameFont.Small;
+                GUI.color = head.ToUpperInvariant().StartsWith("THE ") && head.Contains(", now") ? BarStyle.Gold : BarStyle.Cream;
+                float hh = Text.CalcHeight(head, w);
+                Widgets.Label(new Rect(card.x + 12f, y, w, hh), head);
+                y += hh;
+                Text.Font = GameFont.Tiny;
+                for (int s = 0; s < subs.Count; s++)
+                {
+                    float sh = Text.CalcHeight(subs[s], w - 10f);
+                    GUI.color = Worry(subs[s]) ? BarStyle.Warn : BarStyle.Muted;
+                    Widgets.Label(new Rect(card.x + 22f, y + 2f, w - 10f, sh), subs[s]);
+                    y += sh + 2f;
+                }
+                GUI.color = was;
+                Text.Font = font;
+                l.Gap(6f);
+                i = k;
+            }
+            GUI.color = was;
+            Text.Font = font;
+        }
 
         public override void DoWindowContents(Rect inRect)
         {
@@ -44,17 +109,23 @@ namespace OpenSeas
                 readAt = now;
                 try { lines = bar.BookingLines(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] writing up the booking book: " + e, 81223541); lines = new List<string>(); }
+                try
+                {
+                    // REVIEWERS: who has written ahead, under the stock line
+                    List<string> coming = Reviewers.ComingLines(bar);
+                    if (coming.Count > 0) { coming.Add(""); lines.InsertRange(Mathf.Min(2, lines.Count), coming); }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the reviewers in the booking book: " + e, 81223755); }
             }
+            inRect = BarStyle.Frame(inRect, "The booking book", bar.Label + "  -  tonight and the days to come", Dialog_BarMenu.Accent(bar));
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
             Rect view = new Rect(0f, 0f, body.width - 18f, height);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
+            l.maxOneColumn = true;
             l.Begin(view);
-            Text.Font = GameFont.Medium;
-            l.Label("The booking book of " + bar.Label);
             Text.Font = GameFont.Small;
-            l.GapLine();
-            for (int i = 0; i < lines.Count; i++) { if (lines[i].Length == 0) l.Gap(8f); else l.Label(lines[i]); }
+            Entries(l);
             try
             {
                 // HOUSEHOLD'S SEAT
