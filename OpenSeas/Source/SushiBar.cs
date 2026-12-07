@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TWO HOSTS (twoHosts; the "Second host" button on a bar of five seats with an apprentice; SecondPost,
+// SecondAtPost; in CallHost, BarTick's seating, JobDriver_TendBar and Finished). Switched on, the apprentice
+// is called to the bar whenever the host is, to a post two cells along from the host's, and tends it as the
+// host does. While both are at their posts the seats fill half as fast again, every other plate is put down
+// to the apprentice in the tips jar (not the host), and the apprentice learns from those plates as a host
+// does. Both are away from other work for as long as there are diners. Not on the late shift, and not while
+// the apprentice is covering for the host.
+//
 // MOVE THE HOUSE (the "Move the house here" button; MoveHouseFrom). A bar that has not served a plate yet,
 // on a map with a bar that has, can take that bar's place: its name, host and apprentice, reputation,
 // reviews, ledger, menu and every other thing the old bar remembered. Everything the old bar kept is handed
@@ -946,6 +954,7 @@ namespace OpenSeas
         public Pawn apprentice;             // the second pair of hands
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
+        public bool twoHosts;               // TWO HOSTS: the apprentice serves beside the host at a long bar
         public Pawn rusher;                 // COOKED IN FRONT OF YOU: who last left to rush an order
         public int rushedAt = -99999;       // and when
         public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
@@ -1013,6 +1022,7 @@ namespace OpenSeas
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
+            Scribe_Values.Look(ref twoHosts, "twoHosts");
             Scribe_References.Look(ref rusher, "rusher");
             Scribe_Values.Look(ref rushedAt, "rushedAt", -99999);
             Scribe_Values.Look(ref lateShift, "lateShift");
@@ -2062,8 +2072,47 @@ namespace OpenSeas
             }
         }
 
+        // TWO HOSTS: is the apprentice to serve beside the host just now?
+        public bool SecondWanted
+        {
+            get { return twoHosts && SeatCount >= 5 && apprentice != null && !covering && !lateOn && !secondHands && Fit(apprentice, Map); }
+        }
+
+        // Two cells along the bar from the host's post, on whichever side can be stood on.
+        public IntVec3 SecondPost
+        {
+            get
+            {
+                IntVec3 at = InteractionCell, along = Rotation.RighthandCell;
+                for (int k = 0; k < 2; k++)
+                {
+                    IntVec3 c = at + along * (k == 0 ? 2 : -2);
+                    if (c.InBounds(Map) && c.Standable(Map)) return c;
+                }
+                return at;
+            }
+        }
+
+        public bool SecondAtPost
+        {
+            get { return SecondWanted && apprentice.CurJobDef == TendDef && apprentice.Position.InHorDistOf(SecondPost, 1.9f); }
+        }
+
+        void CallSecond()
+        {
+            if (!SecondWanted || TendDef == null) return;
+            if (apprentice.CurJobDef == TendDef) return;
+            if (apprentice.CurJob != null && apprentice.CurJob.playerForced) return;
+            IntVec3 post = SecondPost;
+            if (!apprentice.CanReach(post, PathEndMode.OnCell, Danger.Some)) return;
+            Job j = JobMaker.MakeJob(TendDef, this, post);
+            apprentice.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
         void CallHost()
         {
+            try { CallSecond(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] calling the second host: " + e, 81223518); }
             if (!HostAvailable || TendDef == null) return;
             if (host.CurJobDef == TendDef) return;
             if (host.CurJob != null && host.CurJob.playerForced) return;
@@ -2191,6 +2240,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd;
             if (HappyNow) chance *= 1.5f;
+            if (SecondAtPost) chance *= 1.5f;        // TWO HOSTS
             if (IllTalk) chance *= 0.6f;
             chance *= SignDraw;
             chance *= LuckyDraw;
@@ -4045,7 +4095,14 @@ namespace OpenSeas
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (shaved) silver += 3;
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
-            try { JarNote(price * tip * 0.1f, host == null ? null : host.LabelShort, dining == null ? null : dining.cookName); }
+            // TWO HOSTS: every other plate is the apprentice's
+            bool bySecond = SecondAtPost && served % 2 == 1;
+            if (bySecond)
+            {
+                why += ", served by " + apprentice.LabelShort;
+                if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 60f, false, false);
+            }
+            try { JarNote(price * tip * 0.1f, bySecond ? apprentice.LabelShort : host == null ? null : host.LabelShort, dining == null ? null : dining.cookName); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tips jar: " + e, 81223449); }
             if (loyaltyCard && regular && !feast)
             {
@@ -4477,6 +4534,15 @@ namespace OpenSeas
                 isActive = () => open,
                 toggleAction = delegate { open = !open; }
             };
+            if (SeatCount >= 5 && apprentice != null)
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "Second host",
+                    defaultDesc = "The apprentice serves beside the host, at a post two cells along the bar. With both there the seats fill half as fast again, and every other plate counts as the apprentice's in the tips jar. Both are kept from other work while there are diners. Not on the late shift.",
+                    icon = hostIcon ?? BaseContent.BadTex,
+                    isActive = delegate { return twoHosts; },
+                    toggleAction = delegate { twoHosts = !twoHosts; }
+                };
             List<Building_SushiBar> olderBars = OlderBars();
             if (olderBars.Count > 0)
                 yield return new Command_Action
@@ -6030,7 +6096,7 @@ namespace OpenSeas
             tend.tickAction = delegate
             {
                 Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
-                if (bar == null || !bar.open || bar.host != pawn) { EndJobWith(JobCondition.Succeeded); return; }
+                if (bar == null || !bar.open || (bar.host != pawn && !(bar.apprentice == pawn && bar.SecondWanted))) { EndJobWith(JobCondition.Succeeded); return; }
                 pawn.rotationTracker.FaceTarget(job.targetA);
                 if (bar.AnySeated) idle = 0;
                 else if (++idle > 240) EndJobWith(JobCondition.Succeeded);
