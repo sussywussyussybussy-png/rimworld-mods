@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOST'S VERDICT (verdictDish, verdictDay, verdictUsed; set in HostPlate, read in Finished and the inspect
+// string). A host who ate a plate from the stock before service (THE HOST'S PLATE) knows that dish today and
+// can say what it is like. The first diner that day to be given the same kind of dish, with the host at the
+// post, hears it described and thinks half a star more of the plate ("the host having eaten one that morning
+// and said what it was like"). Once a day, for the one diner. The inspect string says which dish the host
+// can speak for until it has been said.
+//
 // THE LAST PLATES (LastPlates, beside LeftoverSlices in BarTick; lastPlatesDay, lastPlatesEaten;
 // OS_LastPlates). The backlog called this "family meal", but the bar has a family meal already, before
 // service. This is the other end of the night. Once after closing, with the seats empty, the bar looks over
@@ -2911,6 +2918,7 @@ namespace OpenSeas
             }
             if (plate == null) return;                      // nothing to eat yet: try again later in the day
             hostPlateDay = today;
+            verdictDish = plate.def; verdictDay = today; verdictUsed = false;       // THE HOST'S VERDICT
             string what = plate.LabelNoCount;
             UseNote(plate);
             Thing eaten = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
@@ -3413,6 +3421,10 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // THE HOST'S VERDICT
+        public ThingDef verdictDish;
+        public int verdictDay = -1;
+        public bool verdictUsed;
         // THE LAST PLATES
         public int lastPlatesDay = -1, lastPlatesEaten;
         void LastPlates()
@@ -4083,6 +4095,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Defs.Look(ref verdictDish, "verdictDish");
+            Scribe_Values.Look(ref verdictDay, "verdictDay", -1);
+            Scribe_Values.Look(ref verdictUsed, "verdictUsed");
             Scribe_Values.Look(ref lastPlatesDay, "lastPlatesDay", -1);
             Scribe_Values.Look(ref lastPlatesEaten, "lastPlatesEaten");
             Scribe_Values.Look(ref cardsSent, "cardsSent");
@@ -9039,6 +9054,16 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the screen's room: " + e, 81223697); }
             try
             {
+                // THE HOST'S VERDICT
+                if (!verdictUsed && verdictDish != null && def == verdictDish && verdictDay == GenDate.DaysPassed && !feast && HostAtPost)
+                {
+                    verdictUsed = true;
+                    stars += 0.5f; why += ", the host having eaten one that morning and said what it was like";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's verdict: " + e, 81223717); }
+            try
+            {
                 // STANDBY STOOL
                 JobDriver_DineAtBar stoolDining = stoolDay == GenDate.DaysPassed && diner.jobs != null ? diner.jobs.curDriver as JobDriver_DineAtBar : null;
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
@@ -9896,6 +9921,7 @@ if (BarProgress.FishOfDay != null)
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
+            if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
             if (stoolSaves > 0 || BarProgress.StandbyStoolNear(this)) sb.AppendLine(BarProgress.StandbyStoolNear(this) ? "A folding stool stands by for a late party (" + stoolSaves + (stoolSaves == 1 ? " booking" : " bookings") + " saved)." : "The folding stool is gone (" + stoolSaves + " saved).");
             if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
