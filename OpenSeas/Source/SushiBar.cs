@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CAKE STAND (OS_CakeStand; BarProgress.CakeStandNear, CakeShown, cakeShownDay; CakeStandWatch in BarTick; in
+// Finished). A glass stand built within the bar's six cells. The cake is not carried to it: while a pressed
+// cake is in the bar's reach and the stand is near, the cake is "shown". On the morning of a booked wedding,
+// once the bar is open and before the party's hour, a shown cake draws people in: visitors are called once
+// (as the bar's invitations call them) and a message says why. Until the cake is cut that day, every plate
+// that is not the wedding party's gets a quarter star for having the cake to look at. Once it is cut, or on
+// any other day, the stand does nothing but look well.
+//
 // PATRON'S LETTERS (nextPatronLetter, patronFish, patronFishUntil, patronFishN, patronFriendUntil; PatronPost
 // in BarTick; in Finished). A bar with a patron hears from them between banquets, every four to seven days,
 // never while a banquet is offered or on. The letter is one of three. They ask after a fish the bar sold
@@ -3312,6 +3320,19 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // CAKE STAND
+        public int cakeShownDay = -1;
+        public bool CakeShown { get { return Spawned && BarProgress.CakeStandNear(this) && InReach(CakeName) != null; } }
+        void CakeStandWatch()
+        {
+            if (!Spawned || !open || weddingStage != 1) return;
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (day != weddingDay || cakeShownDay == day || h < openHour || h >= BookHour) return;
+            if (!CakeShown) return;
+            cakeShownDay = day;
+            bool came = Invite();
+            Messages.Message("The wedding cake is out on its stand at " + Label + " for anyone to see" + (came ? ", and people have come in off the road to look at it and stay for a plate." : ". Nobody is passing just now, but those who eat here today will have it to look at."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // PATRON'S LETTERS
         public int nextPatronLetter, patronFishUntil, patronFishN, patronFriendUntil;
         public ThingDef patronFish;
@@ -3854,6 +3875,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadPatronSeat, "hadPatronSeat");
             Scribe_Values.Look(ref chairSlight, "chairSlight");
             Scribe_Values.Look(ref screenHid, "screenHid");
+            Scribe_Values.Look(ref cakeShownDay, "cakeShownDay", -1);
             Scribe_Values.Look(ref nextPatronLetter, "nextPatronLetter");
             Scribe_Values.Look(ref patronFishUntil, "patronFishUntil");
             Scribe_Values.Look(ref patronFishN, "patronFishN");
@@ -5414,6 +5436,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
             try { ReopenNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reopening night: " + e, 81223676); }
+            try { CakeStandWatch(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cake stand: " + e, 81223701); }
             try { ChairWatch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty chair: " + e, 81223695); }
             try { TallySettle(false); }
@@ -8553,6 +8577,12 @@ namespace OpenSeas
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
             try
             {
+                // CAKE STAND
+                if (!WeddingNow && cakeShownDay == GenLocalDate.DayOfYear(Map) && cakeDay != GenDate.DaysPassed && CakeShown) { stars += 0.25f; why += ", with the wedding cake on its stand to look at"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cake on its stand: " + e, 81223702); }
+            try
+            {
                 if (DirtSeen() >= 6)            // THE SCREEN'S ROOM
                 {
                     if (ScreenNear())
@@ -9354,6 +9384,7 @@ namespace OpenSeas
             }
             if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
             if (returnUntil >= 0) sb.AppendLine("Asked to return the master's visit: a dish its host cooked, set in the teacher's bar's ring, within " + (Mathf.Max(0, returnUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days.");
+            if (BarProgress.CakeStandNear(this)) sb.AppendLine(InReach(CakeName) != null ? "A pressed cake is on the stand" + (weddingStage >= 1 ? ", for the wedding." : ".") : "The cake stand is empty.");
             if (patronFish != null && !patronName.NullOrEmpty() && Find.TickManager.TicksGame <= patronFishUntil) sb.AppendLine(patronName + " asked after the " + patronFish.label + ": " + patronFishN + " of 5 plates, " + ((patronFishUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left.");
             if (patronFriendUntil > Find.TickManager.TicksGame && !patronName.NullOrEmpty()) sb.AppendLine("A friend of " + patronName + " is expected: the next diner of means.");
             if (ScreenNear()) sb.AppendLine("The painted screen hides the kitchen" + (DirtSeen() >= 6 ? ": " + DirtSeen() + " pieces of filth behind it that the diners do not see" + (screenHidDay == GenDate.DaysPassed && screenHid > 0 ? " (" + screenHid + (screenHid == 1 ? " plate" : " plates") + " spared today)" : "") + ". The inspector will." : "."));

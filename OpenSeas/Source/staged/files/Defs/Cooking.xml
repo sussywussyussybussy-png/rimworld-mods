@@ -6365,4 +6365,42 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- CAKE STAND (SushiBar.cs): a glass stand near the bar that shows the pressed cake off on a wedding day. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CakeStand</defName>
+    <label>cake stand</label>
+    <description>A footed glass stand under a glass dome, for a pressed cake to be seen before it is cut. Built within six cells of a sushi bar it shows off whatever pressed cake the bar has in reach (the cake stays where it is stored). On the morning of a wedding a cake on show brings people in off the road, and until it is cut everyone who eats at the bar thinks a little better of their plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CakeStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>false</castEdgeShadows>
+    <costList>
+      <Steel>20</Steel>
+      <Silver>30</Silver>
+    </costList>
+    <statBases>
+      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>40</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

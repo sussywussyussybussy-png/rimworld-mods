@@ -1773,3 +1773,25 @@ def teachers_knife():
 
 
 teachers_knife()
+
+
+def cake_stand():
+    # CAKE STAND: from above and a little to the front, a footed glass stand under a glass dome, empty
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([110, 380, 402, 470], fill=(0, 0, 0, 70))
+    d.ellipse([176, 392, 336, 446], fill=(150, 170, 180, 255))                      # the foot
+    d.rectangle([236, 320, 276, 420], fill=(170, 190, 200, 255))                    # the stem
+    d.ellipse([70, 270, 442, 380], fill=(120, 140, 152, 255))                       # the plate's edge
+    d.ellipse([84, 276, 428, 366], fill=(214, 228, 234, 255))                       # the plate
+    d.pieslice([100, 70, 412, 560], 180, 360, fill=(200, 226, 236, 110))            # the dome
+    d.arc([100, 70, 412, 560], 180, 360, fill=(236, 246, 250, 230), width=8)
+    d.arc([140, 110, 372, 520], 200, 250, fill=(255, 255, 255, 200), width=10)      # a shine
+    d.ellipse([100, 290, 412, 344], outline=(236, 246, 250, 230), width=6)
+    d.ellipse([232, 46, 280, 94], fill=(226, 190, 96, 255))                         # the knob
+    d.ellipse([242, 54, 262, 72], fill=(250, 226, 150, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'CakeStand.png')
+
+
+cake_stand()
