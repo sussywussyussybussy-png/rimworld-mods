@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ON THE HOUSE (tastingFree, the "Tasting plates on the house" button; tastingGiven; in Finished; the ledger).
+// Switched on, a regular or the critic who was given a tasting plate while they waited is not charged the
+// six silver for it. They say so in the review ("after a tasting plate on the house") and think a quarter
+// star the better of the place. The two sides that went on the plate are still used up, which is the cost.
+// Everyone else pays for theirs as before. The ledger counts the plates given.
+//
 // TASTING PLATE TALLY (tastingSold, tastingStayed; counted in the diner's wait and in Finished; the ledger).
 // The ledger counts the tasting plates sold to diners kept waiting, and how many of those diners were still
 // there to be served and pay. The difference walked out anyway. One line: "Tasting plates sold: 14, and 11
@@ -2304,6 +2310,8 @@ namespace OpenSeas
             if (all <= 0) return null;
             return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
         }
+        public bool tastingFree;                    // ON THE HOUSE
+        public int tastingGiven;
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
         public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
@@ -3041,6 +3049,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref icedSakes, "icedSakes");
             Scribe_Values.Look(ref pauperPickles, "pauperPickles");
             Scribe_Values.Look(ref tastingSold, "tastingSold");
+            Scribe_Values.Look(ref tastingFree, "tastingFree");
+            Scribe_Values.Look(ref tastingGiven, "tastingGiven");
             Scribe_Values.Look(ref tastingStayed, "tastingStayed");
             Scribe_Collections.Look(ref garnishAll, "garnishAll", LookMode.Value);
             Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
@@ -8198,7 +8208,12 @@ namespace OpenSeas
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
             if (shaved) silver += 3;
-            if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; tastingStayed++; }
+            if (dining != null && dining.tasted)
+            {
+                tastingStayed++;
+                if (tastingFree && (regular || Critic.Is(diner))) { stars += 0.25f; tastingGiven++; why += ", after a tasting plate on the house"; }       // ON THE HOUSE
+                else { silver += 6; why += ", after a tasting plate while they waited"; }
+            }
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
             // TWO HOSTS: every other plate is the apprentice's
             bool bySecond = SecondAtPost && served % 2 == 1;
@@ -8897,6 +8912,15 @@ if (BarProgress.FishOfDay != null)
                 isActive = () => open,
                 toggleAction = delegate { open = !open; }
             };
+            if (setCondiments)
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "Tasting plates on the house",
+                    defaultDesc = "A regular or the critic who is given a tasting plate while they wait is not charged for it. They say so in the review and think a quarter star the better of the place. The sides on the plate are still used up. Everyone else pays six silver as before.",
+                    icon = hostIcon ?? BaseContent.BadTex,
+                    isActive = delegate { return tastingFree; },
+                    toggleAction = delegate { tastingFree = !tastingFree; }
+                };
             if (SeatCount >= 5 && apprentice != null)
                 yield return new Command_Toggle
                 {
@@ -10041,7 +10065,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
-            if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (bar.tastingStayed * 6) + " silver from the plates.");
+            if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
