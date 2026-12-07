@@ -10,6 +10,13 @@
 // unsealed one, whatever its stars. A sealed entry counts as three toward the book's beauty, and when the book
 // is full it is the oldest unsealed entry that makes room, never a sealed one (unless every page is sealed).
 //
+// A READING CORNER (OS_ReadGuestBookSit, a JoyGiverDef and JobDef in Cooking.xml that use the game's own
+// sit-facing-a-building classes, as its chess table does; ChairBy, visitorDay, in Readers). With a chair or stool
+// in a cell next to the book, reading it is a recreation colonists choose for themselves: they sit facing it for
+// about an hour (meditative joy). One sitting there always turns the pages, so the reading thoughts above come
+// without the one-in-four chance. And while there is a chair by the book, once a day a visitor passing within
+// three cells stops and writes a line of their own, which goes in as an entry.
+//
 // THE COOK IN THE BOOK (Heard with the cook's name; OwnEntries, FoundOwn; BarWorld.ownIds, ownCounts; in
 // Readers; the thought OS_FoundOwnName). An entry now ends with who cooked the plate. A colonist turning the
 // pages who finds an entry of their own that they have not seen before is pleased for two days, more than by
@@ -230,16 +237,52 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the guest book in passing: " + e, 81223504); }
         }
 
+        // A READING CORNER: is there something to sit on in a cell next to the book?
+        bool ChairBy()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 c = Position + GenAdj.CardinalDirections[i];
+                if (!c.InBounds(Map)) continue;
+                Building b = c.GetEdifice(Map);
+                if (b != null && b.def.building != null && b.def.building.isSittable) return true;
+            }
+            return false;
+        }
+
+        int visitorDay = -1;
+        static readonly string[] visitorWords = { "Passing through. I will come this way again.", "A good house. May it stand.", "Read every page while I waited. Now I am hungry.", "From far off, and glad I stopped." };
+
+        void VisitorLine()
+        {
+            if (visitorDay == GenDate.DaysPassed || !ChairBy()) return;
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || !BarMap.IsGuest(p) || p.Downed || !p.Position.InHorDistOf(Position, 3f) || !Rand.Chance(0.2f)) continue;
+                visitorDay = GenDate.DaysPassed;
+                List<string> lines = GuestBook.Entries();
+                lines.Add("Day " + (GenDate.DaysPassed + 1) + ", " + p.LabelShort + (p.Faction != null ? " of " + p.Faction.Name : "") + ", who sat a while with the book: \"" + visitorWords[Rand.Range(0, visitorWords.Length)] + "\"");
+                MoteMaker.ThrowText(p.DrawPos, Map, "Writes in the guest book", new Color(0.9f, 0.9f, 0.75f), 3f);
+                return;
+            }
+        }
+
         void Readers()
         {
-            if (!Spawned || Faction != Faction.OfPlayer || GuestBook.Entries().Count == 0) return;
+            if (!Spawned || Faction != Faction.OfPlayer) return;
+            try { VisitorLine(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a visitor's line in the guest book: " + e, 81223643); }
+            if (GuestBook.Entries().Count == 0) return;
             if (readersDay != GenDate.DaysPassed) { readersDay = GenDate.DaysPassed; readers.Clear(); }
             List<Pawn> all = Map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 Pawn p = all[i];
                 if (p == null || p.Dead || p.Downed || p.Drafted || !p.Awake() || readers.Contains(p.thingIDNumber)) continue;
-                if (!p.Position.InHorDistOf(Position, 3f) || !Rand.Chance(0.25f)) continue;
+                bool sitting = p.CurJobDef != null && p.CurJobDef.defName == "OS_ReadGuestBookSit" && p.CurJob != null && p.CurJob.targetA.Thing == this;      // A READING CORNER
+                if (!p.Position.InHorDistOf(Position, 3f) || (!sitting && !Rand.Chance(0.25f))) continue;
                 readers.Add(p.thingIDNumber);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.08f, JoyKindDefOf.Meditative);
                 bool cooks = p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking) != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 6;

@@ -5948,4 +5948,30 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- A READING CORNER (GuestBook.cs): with a chair next to the guest book, reading it is a recreation. Uses the game's own
+       classes, as the chess table does. -->
+  <JobDef>
+    <defName>OS_ReadGuestBookSit</defName>
+    <driverClass>JobDriver_SitFacingBuilding</driverClass>
+    <reportString>reading the guest book.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Meditative</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_ReadGuestBookSit</defName>
+    <giverClass>JoyGiver_InteractBuildingSitAdjacent</giverClass>
+    <baseChance>1.5</baseChance>
+    <thingDefs>
+      <li>OS_GuestBook</li>
+    </thingDefs>
+    <jobDef>OS_ReadGuestBookSit</jobDef>
+    <joyKind>Meditative</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
 </Defs>
