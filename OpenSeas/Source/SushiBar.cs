@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ASKED FOR BY NAME (exportHouse; houseSent; ExportFits, ExportHouseNote; where Exports makes an order; in
+// ExportReady, PackCrate, ShipExportNow, CrateBack). When an export order goes out with bottles that carry a
+// house's label (HouseLabel.cs), the buyer's faction remembers the house. Their next order, if it is for
+// something that is bottled under a label (soy, aged soy or sake) and a bar of that name still stands on the
+// map, asks for that house's bottles only and pays a fifth more for them. Only bottles with that label count
+// toward the order and only they are packed. The order's letter, the bar's pane and the board say whose
+// bottles are wanted. Goods put back from an opened crate keep the house's name on them.
+//
 // COURIER'S WORD (lastCourier, courierWord; set in CourierCheck and Finished; used where Exports makes an
 // order). The courier goes home and says how they were treated. One who collected the order at 20h or later,
 // or before 5h, was kept waiting past dark: the next order from their faction is a fifth smaller. One who then
@@ -2166,6 +2174,23 @@ namespace OpenSeas
         public int courierUntil;                    // and when the bar stops waiting for them
         public bool cratePacked;                    // THE CRATE: the order that stands has been packed
         public Pawn lastCourier;                    // COURIER'S WORD: the one who last collected an order here
+        public string exportHouse;                  // ASKED FOR BY NAME: the house whose bottles the standing order wants, or null
+        public Dictionary<string, string> houseSent = new Dictionary<string, string>();     // by faction load id: the house last sent them
+        List<string> houseSentKeys, houseSentVals;
+        bool ExportFits(Thing t)
+        {
+            if (exportHouse.NullOrEmpty()) return true;
+            CompHouseLabel c = t == null ? null : t.TryGetComp<CompHouseLabel>();
+            return c != null && c.house == exportHouse;
+        }
+        void ExportHouseNote(Thing t)
+        {
+            CompHouseLabel c = t == null ? null : t.TryGetComp<CompHouseLabel>();
+            if (c == null || c.house.NullOrEmpty() || exportFaction == null) return;
+            if (houseSent == null) houseSent = new Dictionary<string, string>();
+            houseSent[exportFaction.GetUniqueLoadID()] = c.house;
+        }
+        string ExportWhat { get { return exportDef == null ? "" : exportHouse.NullOrEmpty() ? exportDef.label : exportHouse + " " + exportDef.label; } }
         public Dictionary<string, int> courierWord = new Dictionary<string, int>();     // by faction load id: 1 fed well, -1 kept past dark
         List<string> courierWordKeys; List<int> courierWordVals;
         void CourierSays(Pawn who, int word)
@@ -2187,7 +2212,9 @@ namespace OpenSeas
             {
                 Thing t = all[i];
                 if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                if (!ExportFits(t)) continue;           // ASKED FOR BY NAME
                 int take = Math.Min(left, t.stackCount);
+                ExportHouseNote(t);
                 Thing gone = take >= t.stackCount ? t : t.SplitOff(take);
                 if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
                 left -= take;
@@ -2219,6 +2246,7 @@ namespace OpenSeas
             while (left > 0)
             {
                 Thing back = ThingMaker.MakeThing(exportDef);
+                if (!exportHouse.NullOrEmpty()) { CompHouseLabel backLabel = back.TryGetComp<CompHouseLabel>(); if (backLabel != null) backLabel.house = exportHouse; }      // ASKED FOR BY NAME
                 back.stackCount = Mathf.Min(left, exportDef.stackLimit);
                 left -= back.stackCount;
                 GenPlace.TryPlaceThing(back, at, Map, ThingPlaceMode.Near);
@@ -3123,6 +3151,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref courierUntil, "courierUntil");
             Scribe_Values.Look(ref cratePacked, "cratePacked");
             Scribe_References.Look(ref lastCourier, "lastCourier");
+            Scribe_Values.Look(ref exportHouse, "exportHouse");
+            Scribe_Collections.Look(ref houseSent, "houseSent", LookMode.Value, LookMode.Value, ref houseSentKeys, ref houseSentVals);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && houseSent == null) houseSent = new Dictionary<string, string>();
             Scribe_Collections.Look(ref courierWord, "courierWord", LookMode.Value, LookMode.Value, ref courierWordKeys, ref courierWordVals);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && courierWord == null) courierWord = new Dictionary<string, int>();
             Scribe_References.Look(ref exportCrate, "exportCrate");
@@ -6707,7 +6738,7 @@ namespace OpenSeas
                     }
                 }
             }
-            if (exportDef != null) { n++; lines.Add("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver, " + (Mathf.Max(0, exportUntil - now) / (float)Day).ToString("0.#") + " days left."); }
+            if (exportDef != null) { n++; lines.Add("Export order: " + exportCount + " " + ExportWhat + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver, " + (Mathf.Max(0, exportUntil - now) / (float)Day).ToString("0.#") + " days left."); }
             if (!tableName.NullOrEmpty() && tableDue >= 0)
             {
                 n++;
@@ -7092,9 +7123,19 @@ namespace OpenSeas
                 exportCount = Mathf.Clamp(Mathf.RoundToInt(exportCount * (word > 0 ? 1.2f : 0.8f)), 5, exportDef.stackLimit);
             }
             exportPay = Mathf.Max(20, Mathf.RoundToInt(exportCount * exportDef.BaseMarketValue * 1.6f / 5f) * 5);
+            // ASKED FOR BY NAME
+            exportHouse = null;
+            string sentHouse;
+            if (houseSent != null && houseSent.TryGetValue(wordId, out sentHouse) && !sentHouse.NullOrEmpty() && exportDef.defName != "OS_Pickles")
+            {
+                bool stands = false;
+                foreach (Building_SushiBar b in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (b != null && b.Spawned && b.barName == sentHouse) stands = true;
+                if (stands) { exportHouse = sentHouse; exportPay = Mathf.RoundToInt(exportPay * 1.2f / 5f) * 5; }
+            }
             exportUntil = now + 8 * Day;
             Find.LetterStack.ReceiveLetter("An export order",
-                exportFaction.Name + " has had something from " + Label + "'s kitchen and wants more of it: " + exportCount + " " + exportDef.label + ", for " + exportPay + " silver, which is well over what a trader gives." + (word > 0 ? " Their last courier was fed well here and said so: the order is a fifth bigger for it." : word < 0 ? " Their last courier was kept waiting past dark and said so: the order is a fifth smaller for it." : "") + "\n\nPut that many within the bar's stock ring in the next eight days and use the bar's Send the order button. Their people will come to eat more often for it, and think better of the colony. An order not sent costs nothing.",
+                exportFaction.Name + " has had something from " + Label + "'s kitchen and wants more of it: " + exportCount + " " + ExportWhat + (exportHouse.NullOrEmpty() ? "" : " (bottles under that name only, and a fifth more paid for them)") + ", for " + exportPay + " silver, which is well over what a trader gives." + (word > 0 ? " Their last courier was fed well here and said so: the order is a fifth bigger for it." : word < 0 ? " Their last courier was kept waiting past dark and said so: the order is a fifth smaller for it." : "") + "\n\nPut that many within the bar's stock ring in the next eight days and use the bar's Send the order button. Their people will come to eat more often for it, and think better of the colony. An order not sent costs nothing.",
                 LetterDefOf.PositiveEvent, new LookTargets(this));
         }
 
@@ -7105,7 +7146,7 @@ namespace OpenSeas
             int n = 0;
             List<Thing> all = Map.listerThings.ThingsOfDef(exportDef);
             for (int i = 0; i < all.Count; i++)
-                if (all[i] != null && all[i].Spawned && !all[i].IsForbidden(Faction.OfPlayer) && all[i].Position.InHorDistOf(Position, StockRadius)) n += all[i].stackCount;
+                if (all[i] != null && all[i].Spawned && !all[i].IsForbidden(Faction.OfPlayer) && all[i].Position.InHorDistOf(Position, StockRadius) && ExportFits(all[i])) n += all[i].stackCount;
             return n;
         }
 
@@ -7200,7 +7241,9 @@ namespace OpenSeas
             {
                 Thing t = all[i];
                 if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                if (!ExportFits(t)) continue;           // ASKED FOR BY NAME
                 int take = Math.Min(left, t.stackCount);
+                ExportHouseNote(t);
                 Thing gone = take >= t.stackCount ? t : t.SplitOff(take);
                 if (!gone.Destroyed) gone.Destroy(DestroyMode.Vanish);
                 left -= take;
@@ -8926,7 +8969,7 @@ if (BarProgress.FishOfDay != null)
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
             if (!patronName.NullOrEmpty()) sb.AppendLine("Patron: " + patronName + " (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + ")");
             if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: prices at 150%, a thin crowd");
-            if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
+            if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + ExportWhat + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
             if (wantDef != null)
             {
                 int left = wantUntil - Find.TickManager.TicksGame;
@@ -9297,7 +9340,7 @@ if (BarProgress.FishOfDay != null)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] sending an export order: " + e, 81223437); }
                     }
                 };
-                if (!cratePacked && ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + exportDef.label + " are within the bar's stock ring.");
+                if (!cratePacked && ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + ExportWhat + " are within the bar's stock ring.");
                 yield return send;
             }
             if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;
