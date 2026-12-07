@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// READING THE MENU (menuGoing, menuRead; ReadMenu, called for each queuer in QueueTidy; BarProgress.MenuStand).
+// With a menu stand by the bar, somebody waiting in the queue now and then walks over to it. When they get
+// there a note says what they have picked (a dish in the stock of the style they like, or whatever is there),
+// and having chosen they are moved to the front of the queue, behind anybody who read before them: the host
+// seats first those who know what they want. Each queuer goes once. One who wanders off before reaching
+// the stand has simply not read it. Nothing is saved.
+//
 // RUSH FATIGUE (rushDay, rushCount, rushTotal, wornDay, wornWho; counted in RushOrder; WornNow, in the diner's
 // wait; ended in Finished; the ledger and the bar's text). The bar counts the orders its host leaves to rush,
 // today's and all of them. The fourth in one day wears the host out: a message says so, and the next day the
@@ -1549,6 +1556,45 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // READING THE MENU (not saved): queuers on their way to the stand, and those who have been
+        List<int> menuGoing = new List<int>(), menuRead = new List<int>();
+        // True if this queuer has just been sent to the stand (so the tidy leaves them be). May reorder the queue.
+        bool ReadMenu(Pawn p, int at, Thing stand)
+        {
+            int id = p.thingIDNumber;
+            if (stand == null || menuRead.Contains(id)) return false;
+            if (menuRead.Count > 60) menuRead.RemoveRange(0, 30);
+            if (menuGoing.Contains(id))
+            {
+                if (p.CurJobDef == JobDefOf.Goto) return true;
+                menuGoing.Remove(id);
+                menuRead.Add(id);
+                if (!p.Position.InHorDistOf(stand.Position, 2.9f)) return false;         // drifted off: has not read it
+                int taste = Diners.Taste(p);
+                List<Thing> stock = Stock();
+                Thing picked = null;
+                for (int k = 0; k < stock.Count; k++)
+                    if (Diners.StyleOf(stock[k].def) == taste) { picked = stock[k]; break; }
+                if (picked == null && stock.Count > 0) picked = stock[Rand.Range(0, stock.Count)];
+                MoteMaker.ThrowText(p.DrawPos, Map, picked != null ? "Reads the menu: the " + picked.def.label : "Reads the menu", new Color(0.9f, 0.9f, 0.75f), 3.5f);
+                int front = 0;
+                while (front < at && queue[front] != null && menuRead.Contains(queue[front].thingIDNumber)) front++;
+                if (front < at)
+                {
+                    int since = queued[at];
+                    queue.RemoveAt(at); queued.RemoveAt(at);
+                    queue.Insert(front, p); queued.Insert(front, since);
+                }
+                return false;
+            }
+            if (p.CurJobDef == JobDefOf.Goto || !Rand.Chance(0.25f)) return false;
+            IntVec3 to;
+            Map map = Map;
+            if (!CellFinder.TryFindRandomCellNear(stand.Position, map, 1, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out to)) return false;
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced, null, false, true);
+            menuGoing.Add(id);
+            return true;
+        }
         // RUSH FATIGUE
         public int rushDay = -1, rushCount, rushTotal, wornDay = -1;
         public Pawn wornWho;
@@ -4864,6 +4910,8 @@ namespace OpenSeas
         {
             while (queued.Count < queue.Count) queued.Add(now);
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
+            Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU
+            if (queue.Count == 0 && menuGoing.Count > 0) menuGoing.Clear();
             if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
             if (queue.Count == 0 && ticketCalled.Count > 0) ticketCalled.Clear();
             for (int i = queue.Count - 1; i >= 0; i--)
@@ -4903,6 +4951,8 @@ namespace OpenSeas
                     continue;
                 }
                 if (ticketed) continue;                 // they keep their place and wander
+                try { if (ReadMenu(p, i, menuStand)) continue; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the menu: " + e, 81223671); }
                 if (tickets && bench != null && !ticketCalled.Contains(p.thingIDNumber))
                 {
                     ticketCalled.Add(p.thingIDNumber);
