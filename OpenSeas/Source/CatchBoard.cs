@@ -27,6 +27,11 @@
 // the kitchen is not left cooking for a need that has been met. Pressing again while its bills stand adds nothing.
 // C# 5.
 //
+// COOK ALERT (cookAlert, cookSeen; CookAlert from TickRare). A second tick box on the board. While it is on, a
+// letter is sent when a new line comes onto the "to cook" list: a request no plate answers, a dish of the
+// house with none in stock, a banquet course that is short. The letter gives the line as the board shows it
+// (the bar and the dish or style). A line that stays is not told twice, and only the first ticked board writes.
+//
 // WATERS ON THE BOARD (in Lines). The full reading says, under the dive list and under the fish at their best
 // this season, where each of them swims: the same line the alert's letter uses (FishTiers.Where), this map's
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
@@ -44,6 +49,8 @@ namespace OpenSeas
     {
         static Texture2D readIcon;
         public bool alert;                                      // send a letter when a new fish is wanted
+        public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
+        List<string> cookSeen = new List<string>();             // that list's lines (less their numbers) at the last look
         List<string> alertSeen = new List<string>();            // the defNames on the dive list at the last look
         List<Bill> prepBills = new List<Bill>();                // the bills the prep list wrote and has not yet taken away
         static Texture2D prepIcon;
@@ -52,6 +59,8 @@ namespace OpenSeas
         {
             base.ExposeData();
             Scribe_Values.Look(ref alert, "osBoardAlert", false);
+            Scribe_Values.Look(ref cookAlert, "osBoardCookAlert", false);
+            Scribe_Collections.Look(ref cookSeen, "osBoardCookSeen", LookMode.Value);
             Scribe_Collections.Look(ref alertSeen, "osBoardAlertSeen", LookMode.Value);
             Scribe_Collections.Look(ref prepBills, "osBoardPrepBills", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -183,6 +192,8 @@ namespace OpenSeas
             base.TickRare();
             try { if (Spawned) TidyPrep(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the prep list: " + e, 81223463); }
+            try { if (cookAlert && Spawned && Faction == Faction.OfPlayer) CookAlert(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's cook alert: " + e, 81223579); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
             try
             {
@@ -215,6 +226,39 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To dive for: " + fresh[0].label : "To dive for: " + fresh.Count + " fish", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board alert: " + e, 81223461); }
+        }
+
+        // COOK ALERT: a letter for each line new to the "to cook" list. A banquet course that is short is known by
+        // its style and bar, not by how many are owed, so it is told once and not again as the number falls.
+        void CookAlert()
+        {
+            if (cookSeen == null) cookSeen = new List<string>();
+            List<string> dive, cook;
+            Wanted(Map, out dive, out cook);
+            var keys = new List<string>();
+            var fresh = new List<string>();
+            for (int i = 0; i < cook.Count; i++)
+            {
+                string line = cook[i];
+                if (line.NullOrEmpty()) continue;
+                string key = line;
+                int of = line.IndexOf(" more of ");
+                if (of > 0 && char.IsDigit(line[0])) key = line.Substring(of + 9);
+                keys.Add(key);
+                if (!cookSeen.Contains(key)) fresh.Add(line);
+            }
+            cookSeen = keys;
+            if (fresh.Count == 0) return;
+            foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+            {
+                if (other == this) break;
+                if (other != null && other.Spawned && other.cookAlert) return;
+            }
+            var sb = new StringBuilder();
+            sb.Append("The catch board has something to cook that no bar's stock answers:\n");
+            for (int i = 0; i < fresh.Count; i++) sb.Append("\n- " + fresh[i].CapitalizeFirst() + ".");
+            sb.Append("\n\nThe board's Prep list writes the bills for these. Untick the board's cook alert to stop these letters.");
+            Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
         }
 
         // How many of this fish lie on the map (unforbidden or not: it is what the colony has), and how many are live.
@@ -476,6 +520,14 @@ namespace OpenSeas
                 icon = readIcon,
                 isActive = () => alert,
                 toggleAction = delegate { alert = !alert; if (!alert && alertSeen != null) alertSeen.Clear(); }
+            };
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Cook alert",
+                defaultDesc = "When a line comes onto the board's \"to cook\" list (a request no plate answers, a dish of the house that has run out, a banquet course that is short), a letter names the bar and the dish or style. A line already on the list is not told twice.",
+                icon = prepIcon,
+                isActive = () => cookAlert,
+                toggleAction = delegate { cookAlert = !cookAlert; if (!cookAlert && cookSeen != null) cookSeen.Clear(); }
             };
         }
     }
