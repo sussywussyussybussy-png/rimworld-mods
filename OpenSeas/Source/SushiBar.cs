@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SETTLING UP DAY (Regulars.SettlingDay, SettleNotice, in BarProgress.cs; in Finished at the tip and with the
+// tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
+// fifth more.
+//
 // TABS THAT CARRY (carryTabs, on the menu under the tab limit; Regulars.Carried, SetCarried, Interest in
 // BarProgress.cs; in Finished with the tab). With the box ticked a regular settles only what is past half the
 // limit at each visit, so a tab really runs, and a tenth is added to a running tab each season. The fifth more
@@ -6609,6 +6613,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
+            if (slateDay) tip *= 1.2f;
             try
             {
                 // MATCHA SWEETS
@@ -6783,13 +6789,14 @@ namespace OpenSeas
                 if (owed > 0)
                 {
                     int due = owed;
-                    if (carryTabs) due = Mathf.Max(0, owed - Mathf.Clamp(tabLimit, 50, 500) / 2);       // TABS THAT CARRY
+                    if (carryTabs && !slateDay) due = Mathf.Max(0, owed - Mathf.Clamp(tabLimit, 50, 500) / 2);       // TABS THAT CARRY
                     if (due > 0)
                     {
                         settled = Mathf.RoundToInt(due * (stars >= 4f ? 1.2f : 1f));
                         Regulars.AddTab(diner, -due);
                         Pay(settled);
                     }
+                    if (slateDay) why += ", their slate cleared for settling up day";
                     if (carryTabs && due < owed) why += ", with " + (owed - due) + " silver left running on their tab";
                 }
                 int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));

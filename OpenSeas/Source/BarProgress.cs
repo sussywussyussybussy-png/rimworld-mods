@@ -94,6 +94,7 @@ namespace OpenSeas
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
+        public int settleTold = -1;                                // SETTLING UP DAY: the day it was last announced
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
@@ -465,6 +466,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival cooks: " + e, 81223465); }
                 try { Regulars.BadDebts(now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bad debts: " + e, 81223488); }
+                try { Regulars.SettleNotice(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] settling up day: " + e, 81223628); }
                 try { Regulars.Interest(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] interest on the tabs: " + e, 81223627); }
             }
@@ -598,6 +601,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref poachedBack, "poachedBack");
             Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
             Scribe_Values.Look(ref interestDay, "interestDay");
+            Scribe_Values.Look(ref settleTold, "settleTold", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
@@ -1240,6 +1244,28 @@ namespace OpenSeas
                 if (dAt < 0) { w.debtIds.Add(r.thingIDNumber); w.debtAmts.Add(gone); } else w.debtAmts[dAt] += gone;
                 Messages.Message(r.LabelShort + " has not been in for a season, and their tab of " + gone + " silver has been written off. No hard feelings: but they pay in advance from now on.", MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // SETTLING UP DAY (BarWorld.settleTold; SettlingDay, SettleNotice; in Arrive below and in the bar's Finished).
+        // The last day of each quadrum is the day slates are cleared. Every regular with a tab comes that day with
+        // any party of their own people, whatever their usual gap. One who eats that day settles the whole of the
+        // tab, carrying or not, and tips a fifth more for the clean slate. A message says so in the morning if
+        // anything is owed.
+        public static bool SettlingDay(Map map)
+        {
+            return map != null && GenLocalDate.DayOfQuadrum(map) == 14;
+        }
+
+        public static void SettleNotice()
+        {
+            BarWorld w = BarWorld.Get;
+            Map map = Find.AnyPlayerHomeMap;
+            if (w == null || map == null || !SettlingDay(map)) return;
+            int day = GenDate.DaysPassed;
+            if (w.settleTold == day) return;
+            w.settleTold = day;
+            int owed = TabTotal();
+            if (owed > 0) Messages.Message("It is settling up day, the last of the quadrum: regulars with a tab will come in with any of their people who visit, and clear their slates (" + owed + " silver owed in all).", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // TABS THAT CARRY (BarWorld.carryIds, interestDay; Carried, SetCarried, Interest; carryTabs on the bar's menu,
@@ -1893,7 +1919,7 @@ namespace OpenSeas
                 Pawn r = w.regulars[i];
                 int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
                 if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
-                if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r))) continue;       // (THE REMINDER brings them at once)
+                if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r) && !(w.regularTab[i] > 0 && SettlingDay(map)))) continue;       // (THE REMINDER brings them at once)
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
                 IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
