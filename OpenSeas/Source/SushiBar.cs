@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SHOPPING LIST (ShoppingLine; shown by the catch board). With standing orders on, the bar works out what
+// tomorrow's order will ask the kitchen for (the dishes that sold, less what is in stock, as StandingOrders
+// does) and what fish those recipes take: a named fish where the recipe wants one kind, "any fish" where it
+// takes whatever there is. The catch board lists each beside how many are in store on the map, and says
+// which are short, so the divers know what to bring up before five.
+//
 // SHAVED ICE (shaveLeft; in Finished). On a day over 25 degrees outdoors, a bar with a block of cut ice
 // (OS_IceBlock) and berries in reach sends every diner off with a bowl of shaved ice and berries after the
 // plate. It is made at the counter there and then, with no bill: two berries a bowl, and a block does ten
@@ -4564,6 +4570,60 @@ namespace OpenSeas
             }
             if (placed > 0) Messages.Message(placed + (placed == 1 ? " dish has" : " dishes have") + " been ordered for " + Label + (placed == 1 ? " at the " + where : "") + ".", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             else Messages.Message("No counter or stove on this map can make what they are waiting for.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // SHOPPING LIST: what fish the next standing order will need, against what the map has; null if nothing.
+        public string ShoppingLine()
+        {
+            if (!Spawned || standing <= 0 || !open || lastDefs == null || lastDefs.Count == 0) return null;
+            List<Thing> stock = Stock();
+            List<ThingDef> allFish = FishTiers.AllFish;
+            Dictionary<ThingDef, int> need = new Dictionary<ThingDef, int>();
+            int any = 0;
+            for (int i = 0; i < lastDefs.Count; i++)
+            {
+                ThingDef dish = lastDefs[i];
+                if (dish == null || offMenu.Contains(dish)) continue;
+                int have = 0;
+                for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
+                int shortBy = standing - have;
+                if (shortBy <= 0) continue;
+                Building_WorkTable table;
+                RecipeDef recipe = RecipeMaking(dish, out table);
+                if (recipe == null || recipe.ingredients == null) continue;
+                for (int k = 0; k < recipe.ingredients.Count; k++)
+                {
+                    IngredientCount ing = recipe.ingredients[k];
+                    if (ing == null || ing.filter == null) continue;
+                    ThingDef first = null; int kinds = 0;
+                    for (int f = 0; f < allFish.Count; f++)
+                        if (ing.filter.Allows(allFish[f])) { if (first == null) first = allFish[f]; kinds++; }
+                    if (first == null) continue;
+                    int count = Mathf.Max(1, ing.CountRequiredOfFor(first, recipe)) * shortBy;
+                    if (kinds == 1) { int was; need.TryGetValue(first, out was); need[first] = was + count; }
+                    else any += count;
+                }
+            }
+            if (any == 0 && need.Count == 0) return null;
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            bool lacking = false;
+            foreach (KeyValuePair<ThingDef, int> kv in need)
+            {
+                int live;
+                int inStore = CatchBoard.Count(Map, kv.Key, out live);
+                if (sb.Length > 0) sb.Append(", ");
+                sb.Append(kv.Value + " " + kv.Key.label + " (" + inStore + " in store" + (inStore < kv.Value ? ", SHORT" : "") + ")");
+                if (inStore < kv.Value) lacking = true;
+            }
+            if (any > 0)
+            {
+                int total = 0, live;
+                for (int f = 0; f < allFish.Count; f++) total += CatchBoard.Count(Map, allFish[f], out live);
+                if (sb.Length > 0) sb.Append(", ");
+                sb.Append(any + " of any fish (" + total + " in store" + (total < any ? ", SHORT" : "") + ")");
+                if (total < any) lacking = true;
+            }
+            return "Shopping for " + Label + "'s standing orders: " + sb + (lacking ? ". Bring up what is short before five." : ". All in store.");
         }
 
         // ---- standing orders

@@ -298,6 +298,12 @@ namespace OpenSeas
                 if (pilots != null) lines.Add(pilots);
                 string swimming = FishSwim.SwimmingLine(map);
                 if (swimming != null) lines.Add(swimming);
+                // the shopping list: what each bar's standing orders will need tomorrow
+                foreach (Building_SushiBar shopBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    string shopping = shopBar == null ? null : shopBar.ShoppingLine();
+                    if (shopping != null) lines.Add(shopping);
+                }
                 // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate
                 foreach (Building_SushiBar talkBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
