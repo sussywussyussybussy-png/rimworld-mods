@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MISO (OS_Miso, OS_MakeMiso; MisoName, lastSoupMiso, in BeginSoup; JobDriver_DineAtBar.miso; in Finished).
+// Miso paste is made at a stove from raw plant food and salt, a long job (four tubs at a time; it keeps
+// sixty days). With a soup course on and miso in the stock ring as well as fish stock, the cup of clear
+// stock becomes a bowl of miso soup: one tub is used with the pot, and the course is worth a whole star,
+// not half. When it is cold out (under 5 degrees) the diner is warmed by it and tips a fifth more. Without
+// miso the soup course is as it was. (The idea had it fermented in a crock over days; here it is a recipe.)
+//
 // BAR SNACKS (OS_BarSnacks, OS_MakeBarSnacks; SnackName, SnackPrice, BarSnack; JobDriver_DineAtBar.snacked).
 // Fish frames grilled crisp, made four portions at a time from fish trimmings at a stove or the counter and
 // kept in the bar's stock ring. A seated diner who has waited two thirds of their patience and still has no
@@ -2732,14 +2739,25 @@ namespace OpenSeas
         }
 
         // The soup course: a pot of stock from the ring becomes a cup in front of this diner. False if there is none.
+        public const string MisoName = "OS_Miso";
+        public bool lastSoupMiso;                   // MISO: the soup just begun was made with miso (read at once by the driver; not saved)
+
         public bool BeginSoup(Pawn diner)
         {
+            lastSoupMiso = false;
             if (!soupCourse || diner == null || BanquetOn || WeddingNow) return false;
             Thing pot = InReach(Cooking.StockName);
             if (pot == null) return false;
             Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-            MoteMaker.ThrowText(diner.DrawPos, Map, "A cup of clear stock", new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            Thing tub = InReach(MisoName);
+            if (tub != null)
+            {
+                Thing paste = tub.stackCount > 1 ? tub.SplitOff(1) : tub;
+                if (!paste.Destroyed) paste.Destroy(DestroyMode.Vanish);
+                lastSoupMiso = true;
+            }
+            MoteMaker.ThrowText(diner.DrawPos, Map, lastSoupMiso ? "A bowl of miso soup" : "A cup of clear stock", new Color(0.95f, 0.9f, 0.7f), 3.5f);
             return true;
         }
 
@@ -4477,7 +4495,14 @@ namespace OpenSeas
             try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
             bool hadCeremony = setDriver != null && setDriver.ceremony;
-            if (setDriver != null && setDriver.soup) { stars += 0.5f; why += ", after a cup of clear stock"; }
+            bool misoWarm = false;
+            if (setDriver != null && setDriver.soup && setDriver.miso)
+            {
+                stars += 1f;
+                misoWarm = Map != null && Map.mapTemperature.OutdoorTemp < 5f;
+                why += misoWarm ? ", after a bowl of miso soup, which was welcome in this cold" : ", after a bowl of miso soup";
+            }
+            else if (setDriver != null && setDriver.soup) { stars += 0.5f; why += ", after a cup of clear stock"; }
             if (setDriver != null && !setDriver.roundFrom.NullOrEmpty()) { stars += 0.5f; why += ", after a cup poured by " + setDriver.roundFrom; }
             if (hadCeremony)
             {
@@ -4762,6 +4787,7 @@ namespace OpenSeas
             if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
+            if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
             if (coupleDay) { tip = Mathf.Max(tip, 0.1f) * 2f; why += ", on their wedding anniversary"; }
             try
             {
@@ -6795,6 +6821,7 @@ namespace OpenSeas
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
         public bool matcha;                 // their ceremony was whisked from matcha
+        public bool miso;                   // MISO: and it was miso soup
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
         bool norenAsked;
@@ -6826,6 +6853,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ceremony, "ceremony");
             Scribe_Values.Look(ref ceremonyAsked, "ceremonyAsked");
             Scribe_Values.Look(ref soup, "soup");
+            Scribe_Values.Look(ref miso, "miso");
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref liveCut, "liveCut");
@@ -6891,7 +6919,7 @@ namespace OpenSeas
                 if (!soupAsked)
                 {
                     soupAsked = true;
-                    try { soup = !ceremony && bar.BeginSoup(pawn); if (soup) waited = 0; }
+                    try { soup = !ceremony && bar.BeginSoup(pawn); if (soup) { waited = 0; miso = bar.lastSoupMiso; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;

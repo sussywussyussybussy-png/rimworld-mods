@@ -20,7 +20,7 @@ namespace OpenSeas
         int readAt = -9999;
 
         static readonly string[] kept = { Building_SoyCask.SoyName, Building_SoyCask.AgedName, Building_SoyCask.VintageName, "OS_Sake", "OS_TeaLeaves", "OS_TeaPot", "OS_Matcha",
-            "OS_CondimentSet", Building_SoyCask.AgedSetName, "OS_Dish_Pickled", IceCutting.BlockName, "OS_Ambergris" };
+            "OS_CondimentSet", Building_SoyCask.AgedSetName, "OS_Dish_Pickled", "OS_Miso", "OS_FishStock", IceCutting.BlockName, "OS_Ambergris" };
 
         public Dialog_CellarBook(Map map)
         {

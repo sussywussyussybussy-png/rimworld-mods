@@ -4701,4 +4701,73 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- MISO (SushiBar.cs: MisoName, BeginSoup): with fish stock it turns the soup course into miso soup, a whole star. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Miso</defName>
+    <label>miso</label>
+    <description>A tub of salty brown paste made from beans or whatever grows, mashed, salted and left to turn. Kept in a sushi bar's stock with fish stock, the soup course becomes a bowl of miso soup: one tub and one pot a diner, a whole star, and a better tip when it is cold out. It keeps sixty days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Miso</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>60</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeMiso</defName>
+    <label>make miso</label>
+    <description>Mash raw plant food with salt and work it into paste. One helping of plant food makes four tubs.</description>
+    <jobString>Making miso.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>1600</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>1.0</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Miso>4</OS_Miso>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

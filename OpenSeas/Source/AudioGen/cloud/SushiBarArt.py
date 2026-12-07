@@ -1624,3 +1624,23 @@ def bar_snacks():
 
 
 bar_snacks()
+
+
+def miso():
+    # a round wooden tub of brown paste with a paddle in it
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([110, 220, 402, 440], fill=(196, 150, 96, 255), outline=(70, 44, 22, 255), width=12)
+    for x in (184, 256, 328):
+        d.line([(x, 226), (x, 434)], fill=(120, 84, 46, 255), width=6)
+    d.rectangle([104, 270, 408, 296], fill=(70, 60, 54, 255))
+    d.rectangle([104, 380, 408, 406], fill=(70, 60, 54, 255))
+    d.ellipse([110, 170, 402, 270], fill=(140, 82, 40, 255), outline=(70, 44, 22, 255), width=12)
+    d.ellipse([160, 190, 300, 240], fill=(164, 100, 52, 255))
+    d.line([(300, 220), (400, 90)], fill=(70, 44, 22, 255), width=34)
+    d.line([(300, 220), (400, 90)], fill=(226, 196, 140, 255), width=20)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Miso.png')
+
+
+miso()
