@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE HORN HANDED ON (callers; Teach, from Answer; in CallBack and Arrive; OS_LearnedCall). A colonist the whale
+// has answered back knows the call. The next time such a one answers the song on the horn, somebody standing
+// within six cells of them, awake and out of doors, learns it from them: a child first, else whoever has been
+// with the colony the shortest time. The learner is pleased for five days, and the shore now has two voices
+// (or three: one is taught each time). When a whale that was answered for calls back, every colonist on the
+// map who knows the call takes it as meant for them, not only the one who blew; and with two voices or more
+// on the shore the whale calls sooner in its passing (after 300 ticks of calm, not 500).
+//
 // THE SLICK DRIFTS (slickAt, slickDir, stainAt, stainDay; SlickPos, Drift and Stain from MapComponentTick; in
 // DrawSlick, SlickAt and SlickLine; OS_StainedSand). The slick does not sit still. When the perfume is poured
 // the wind of that day is given a heading, and every few seconds the sheen moves a little along it: some
@@ -237,8 +245,50 @@ namespace OpenSeas
                 ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AnsweredSong");
                 if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
                 Messages.Message(p.LabelShort + " was out under the sky when the Devil Whale called, and answered it on the shell horn. The next one to pass this shore will be a little slower to anger.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                try { Teach(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn handed on: " + e, 81223677); }
                 return;
             }
+        }
+
+        // THE HORN HANDED ON: those the whale has answered, and those they taught
+        public List<Pawn> callers = new List<Pawn>();
+        void CallersTidy()
+        {
+            if (callers == null) callers = new List<Pawn>();
+            callers.RemoveAll(delegate(Pawn c) { return c == null || c.Dead || c.Destroyed; });
+        }
+        public int Voices
+        {
+            get
+            {
+                CallersTidy();
+                int n = 0;
+                for (int i = 0; i < callers.Count; i++) if (callers[i].Spawned && callers[i].Map == map && callers[i].Faction == Faction.OfPlayer) n++;
+                return n;
+            }
+        }
+        void Teach(Pawn blower)
+        {
+            CallersTidy();
+            if (blower == null || !callers.Contains(blower)) return;
+            Pawn learner = null; bool learnerChild = false; float learnerTime = 0f;
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p == blower || p.Dead || p.Downed || !p.Awake() || callers.Contains(p)) continue;
+                if (p.Position.Roofed(map) || !p.Position.InHorDistOf(blower.Position, 6f)) continue;
+                bool child = p.DevelopmentalStage == DevelopmentalStage.Child;
+                float time = p.records == null ? 0f : p.records.GetValue(RecordDefOf.TimeAsColonistOrColonyAnimal);
+                if (learner == null || (child && !learnerChild) || (child == learnerChild && time < learnerTime)) { learner = p; learnerChild = child; learnerTime = time; }
+            }
+            if (learner == null) return;
+            callers.Add(learner);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LearnedCall");
+            if (th != null && learner.needs != null && learner.needs.mood != null) learner.needs.mood.thoughts.memories.TryGainMemory(th);
+            MoteMaker.ThrowText(learner.DrawPos, map, "Learns the call", new Color(0.75f, 0.9f, 1f), 5f);
+            Messages.Message(learner.LabelShort + " stood by while " + blower.LabelShort + " answered the Devil Whale, and has the call from them now. This shore has " + Voices + " voices: the whale that comes will call back sooner, and to each of them.", new LookTargets(learner), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE WHALE ANSWERS BACK: one call, close, from the whale that was answered for.
@@ -264,6 +314,16 @@ namespace OpenSeas
             {
                 if (mine != null) b.needs.mood.thoughts.memories.TryGainMemory(mine);
                 MoteMaker.ThrowText(b.DrawPos, map, "It answered", new Color(0.75f, 0.9f, 1f), 5f);
+                // THE HORN HANDED ON: it is remembered, and the others who know the call take it as theirs too
+                CallersTidy();
+                if (!callers.Contains(b)) callers.Add(b);
+                for (int i = 0; i < callers.Count; i++)
+                {
+                    Pawn c = callers[i];
+                    if (c == b || !c.Spawned || c.Map != map || c.needs == null || c.needs.mood == null) continue;
+                    if (mine != null) c.needs.mood.thoughts.memories.TryGainMemory(mine);
+                    MoteMaker.ThrowText(c.DrawPos, map, "It answered", new Color(0.75f, 0.9f, 1f), 5f);
+                }
             }
             Messages.Message("The Devil Whale calls once as it passes, close in: the song, as it was heard in the night." + (told ? " " + b.LabelShort + ", who answered it on the horn, knows who that was for." : "") + (n > 0 ? " " + n + (n == 1 ? " colonist" : " colonists") + " out of doors heard it." : ""), told ? new LookTargets(b) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
         }
@@ -441,6 +501,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref songAnswered, "songAnswered");
             Scribe_Values.Look(ref calmPass, "calmPass");
             Scribe_References.Look(ref hornBlower, "hornBlower");
+            Scribe_Collections.Look(ref callers, "callers", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && callers == null) callers = new List<Pawn>();
             Scribe_Values.Look(ref calmCall, "calmCall");
             Scribe_Values.Look(ref songDue, "songDue");
             Scribe_Values.Look(ref ironKnown, "ironKnown");
@@ -573,7 +635,7 @@ namespace OpenSeas
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
-            calmCall = calmPass ? 500 : 0;                                      // THE WHALE ANSWERS BACK
+            calmCall = calmPass ? (Voices >= 2 ? 300 : 500) : 0;                // THE WHALE ANSWERS BACK (THE HORN HANDED ON: sooner for two voices)
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
             {

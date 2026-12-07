@@ -4,8 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 330 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 331 (the top idea in the backlog at the bottom, "Branch, not move"). Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
-Part 6 resumes. Its steps, in this order:
+**Next: Part 6, round 331** (the top idea in the backlog at the bottom, "Branch, not move"). The next leviathan round is round 340.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -44,20 +43,22 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 17. ~~**The whale answers back.**~~ Done in round 300.
 18. ~~**The counted circle told.**~~ Done in round 310.
 19. ~~**The slick drifts.**~~ Done in round 320.
-20. **The horn handed on.** A colonist the whale has answered back can teach the call: a child or a newcomer who
-    stands by while they blow the horn at dusk learns it, and the sea remembers two voices from that shore.
+20. ~~**The horn handed on.**~~ Done in round 330.
 21. **The trader's own tale.** A trader of a faction that has been told of the circle brings word back: now and then
     their letter says where the kin were last seen, and the next whale to pass comes a day or two sooner.
 22. **Gathered off the sand.** Sand the slick stained can be scraped by hand on the day it came ashore: a slow job that
     yields one small lump of ambergris, and takes the stain with it.
+23. **The call across the water.** A colonist who knows the call and is out of doors when a caravan of theirs is
+    away at sea hears it answered from far off: the travellers who also know the call get a small lift, once a
+    journey.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 330: the top idea in the backlog at the bottom** (it is "Branch, not move"). Rounds 1 to
-329 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 331: the top idea in the backlog at the bottom** (it is "Branch, not move"). Rounds 1 to
+330 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3853,6 +3854,23 @@ Check: with numbered tickets on, a bench, and a queue of three or more, the thir
 
 Built: `reopenDay`, `reopenTold`, `oldPlace` on the bar (saved), set in `MoveHouseFrom` (the same day, or the next if the move was after closing); `ReopenNow` (that day from 17h); `ReopenNotice` in `BarTick` (one message); the seating chance is half as much again while it lasts; in `Finished` a regular gets a quarter star and one of six lines about the old place, the same line for the same regular. The bar's text says when it is. ErrorOnce id 81223676.
 Check: move the house in the morning: the bar's text says "Reopening night is this evening"; at 17h the message comes, seats fill faster, and regulars' reviews end with "come to see the new room, and ...". Next day all is as usual. Moved after closing, it is the following evening. The move copies every field of the old bar onto the new one first, so the three new fields are set after the copy: see that the day is not overwritten by the old bar's.
+
+### Round 330 (leviathan round), the horn handed on
+
+Built:
+- `Leviathan.cs`: `callers` (saved list of colonists who know the call), `Voices`, `Teach(blower)` called from
+  `Answer()`. A colonist the whale has answered back, on answering the song again, teaches one awake colonist
+  out of doors within six cells: a child first, else the newest arrival. In `CallBack()` the blower joins
+  `callers` and every other caller on the map gets `OS_WhaleAnsweredBack` too. In `Arrive`, two voices or more
+  make the calm whale call after 300 ticks, not 500.
+- `Cooking.xml`: `OS_LearnedCall` (+5 for 5 days).
+
+Check:
+- Answer a song, let the answered whale pass and call back; then answer the next song with a child standing
+  near: the child learns the call (mote, message, thought).
+- With two who know the call on the map, the next calm whale calls back sooner and both get the thought.
+- Save and load keeps the list; a dead caller drops off it without error.
+- `Pawn.DevelopmentalStage` and `RecordDefOf.TimeAsColonistOrColonyAnimal` compile on your version.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

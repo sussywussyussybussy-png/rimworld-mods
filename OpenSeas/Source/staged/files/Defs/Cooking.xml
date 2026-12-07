@@ -6089,4 +6089,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE HORN HANDED ON (Leviathan.cs): taught the whale's call by one it has answered. -->
+  <ThoughtDef>
+    <defName>OS_LearnedCall</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>was taught the call</label>
+        <description>I stood by while the horn was blown, and now I have the call myself. If it comes, it will answer me too.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
