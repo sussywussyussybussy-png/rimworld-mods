@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// AN APOLOGY IN PERSON (apologyHost, apologyUntil; Apologise, a button while bad talk lasts; ApologyBack in
+// BarTick; the inspect text). While a one-star review is being repeated in town, the host can be sent to say
+// sorry in person. The talk ends at once. For half a day (30,000 ticks) the bar has no host: an apprentice
+// covers if there is one, as on a day off. Then the host is back behind the counter, and the apprentice steps
+// down again. The host is not walked off the map; they are simply not the bar's host for that time.
+//
 // SPECIMEN OF THE DAY (specimenDay; SpecimenOfDay; in Finished with the fish of the day and where the silver is
 // reckoned; the inspect text). When a raw fish of the day's kind lies in reach of the bar as a prize or legendary
 // specimen, the bar's inspect text says so. The first diner that day to have a dish of the fish of the day is
@@ -1446,6 +1452,8 @@ namespace OpenSeas
         public List<int> goldSeatIds = new List<int>();          // THE GOLD CARD'S SEAT: whose, where, and the name on the plate
         public List<IntVec3> goldSeats = new List<IntVec3>();
         public List<string> goldSeatNames = new List<string>();
+        Pawn apologyHost;                           // AN APOLOGY IN PERSON: the host who has gone to town, and until when
+        int apologyUntil;
         int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
         Pawn goldFriend;                            // A FRIEND'S FIRST ORDER: the friend brought, and what they will have
         ThingDef goldFriendDish;
@@ -2092,6 +2100,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_References.Look(ref goldFriend, "goldFriend");
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
+            Scribe_References.Look(ref apologyHost, "apologyHost");
+            Scribe_Values.Look(ref apologyUntil, "apologyUntil");
             Scribe_Defs.Look(ref goldFriendDish, "goldFriendDish");
             Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
             Scribe_Collections.Look(ref goldSeats, "goldSeats", LookMode.Value);
@@ -2505,6 +2515,33 @@ namespace OpenSeas
                 if (c != null && c.grade > bestGrade) { best = t; bestGrade = c.grade; }
             }
             return best;
+        }
+
+        // AN APOLOGY IN PERSON: the host goes to town; and, half a day on, is back.
+        void Apologise()
+        {
+            if (!IllTalk || host == null || apologyHost != null) return;
+            Pawn gone = host;
+            string town = illFaction != null ? illFaction.Name : "town";
+            illUntil = 0; illFaction = null;
+            apologyHost = gone; apologyUntil = Find.TickManager.TicksGame + 30000;
+            host = null;
+            Messages.Message(gone.LabelShort + " has gone to say sorry in person to " + town + " for the plate that was complained of. The bad talk has stopped. " + Label + " has no host for half a day" + (apprentice != null ? ": " + apprentice.LabelShort + " covers." : "."), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        void ApologyBack(int now)
+        {
+            if (apologyHost == null || now < apologyUntil) return;
+            Pawn back = apologyHost;
+            apologyHost = null; apologyUntil = 0;
+            if (back.Dead || back.Destroyed || back.Faction != Faction.OfPlayer) return;
+            if (host != null && host != back)
+            {
+                if (apprentice == null) apprentice = host;        // whoever covered steps down again
+                covering = false;
+            }
+            host = back;
+            Messages.Message(back.LabelShort + " is back behind the counter at " + Label + ", the apology made.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         Thing InReach(string defName)
@@ -3692,6 +3729,8 @@ namespace OpenSeas
                 JobDriver_DineAtBar d = p.Dead || !p.Spawned || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
                 if (d == null || d.Bar != this) seats[i] = null;
             }
+            try { ApologyBack(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host back from the apology: " + e, 81223637); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             try { LateShift(); }
@@ -7323,6 +7362,7 @@ if (BarProgress.FishOfDay != null)
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
+            if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
@@ -7418,6 +7458,17 @@ if (BarProgress.FishOfDay != null)
                     defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle.",
                     icon = familyIcon,
                     action = delegate { SetHouseBottle(); }
+                };
+            }
+            if (IllTalk && host != null && apologyHost == null)
+            {
+                // AN APOLOGY IN PERSON
+                yield return new Command_Action
+                {
+                    defaultLabel = "Send the host to apologise",
+                    defaultDesc = host.LabelShort + " goes to say sorry in person for the plate that is being talked of. The bad talk ends at once, but the bar has no host for half a day (an apprentice covers if there is one).",
+                    icon = familyIcon,
+                    action = delegate { Apologise(); }
                 };
             }
             if (Rival.PoachBackReady(this))
