@@ -515,6 +515,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                     try { HouseLabel.Mark(t, cook == null ? null : cook.MapHeld); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the house label: " + e, 81223528); }
+                    try { if (cook != null && t.def.defName == "OS_StaffMeal") Building_SushiBar.StaffCooked(cook); }       // SECOND HELPING
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a second helping, the cook: " + e, 81223738); }
                     try { Picked.Carry(t, ingredients); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] picked this morning: " + e, 81223519); }
                 }

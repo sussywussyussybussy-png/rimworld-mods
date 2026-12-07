@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SECOND HELPING (staffCook; StaffCooked, from the cooking postfix in Cooking.cs; in FamilyMeal). The bars on a
+// map remember who last cooked a staff meal there. At the family meal, when there are three or more staff meals
+// in the stock ring, that cook (if they are not the host or the apprentice, and are free, fit and the colony's)
+// is called to sit down and eat with them. When the cook eats with the host the two have the family meal's
+// memory of each other, and so with the apprentice; and the message says who cooked it.
+//
 // TRIMMINGS ON ORDER (TrimmingsLine, from the catch board under the shopping list). While any bar on the map has
 // standing orders on, the catch board adds up the fish trimmings the map's open bills will want: every bill
 // not suspended, at any work table, whose recipe takes trimmings (staff meals, fish stock, bar snacks and the
@@ -4141,6 +4147,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref open, "open", true);
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
+            Scribe_References.Look(ref staffCook, "staffCook");
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref twoHosts, "twoHosts");
@@ -5973,6 +5980,16 @@ namespace OpenSeas
             teaPending = true;
         }
 
+        // SECOND HELPING: who last cooked a staff meal on this bar's map
+        public Pawn staffCook;
+        public static void StaffCooked(Pawn cook)
+        {
+            Map m = cook == null ? null : cook.MapHeld;
+            if (m == null) return;
+            foreach (Building_SushiBar b in m.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (b != null) b.staffCook = cook;
+        }
+
         void FamilyMeal()
         {
             if (!familyMeal || !open || !Spawned) return;
@@ -6003,8 +6020,39 @@ namespace OpenSeas
                 return;
             }
             MoteMaker.ThrowText(first.DrawPos, Map, "Family meal", new Color(1f, 0.9f, 0.6f), 3.5f);
-            if (sat < 2) return;
             ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_FamilyMeal");
+            try
+            {
+                // SECOND HELPING: three meals or more, and the cook who made them is called to the table
+                int meals = 0;
+                List<Thing> left = InReachAll("OS_StaffMeal");
+                for (int i = 0; i < left.Count; i++) meals += left[i].stackCount;
+                Pawn c = staffCook;
+                if (meals >= 3 && c != null && c != host && c != apprentice && !c.Dead && c.Spawned && c.Map == Map && Fit(c, Map) && c.Faction == Faction.OfPlayer && (c.CurJob == null || !c.CurJob.playerForced))
+                {
+                    Thing meal = null;
+                    for (int i = 0; i < left.Count; i++)
+                        if (!left[i].IsForbidden(c) && c.CanReserveAndReach(left[i], PathEndMode.Touch, Danger.Some, 10, 1)) { meal = left[i]; break; }
+                    if (meal != null)
+                    {
+                        Job j = JobMaker.MakeJob(JobDefOf.Ingest, meal);
+                        j.count = 1;
+                        if (c.jobs.TryTakeOrderedJob(j, JobTag.Misc))
+                        {
+                            Messages.Message(c.LabelShort + " cooked the staff meals at " + Label + ", and there is plenty: they are called to sit down to the family meal as well.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                            for (int k = 0; k < 2 && glad != null; k++)
+                            {
+                                Pawn p = k == 0 ? host : apprentice;
+                                if (p == null || p.CurJobDef != JobDefOf.Ingest) continue;
+                                if (p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(glad, c);
+                                if (c.needs != null && c.needs.mood != null) c.needs.mood.thoughts.memories.TryGainMemory(glad, p);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a second helping: " + e, 81223739); }
+            if (sat < 2) return;
             if (glad == null) return;
             if (host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad, apprentice);
             if (apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(glad, host);
