@@ -73,6 +73,8 @@ namespace OpenSeas
             if (!__result || __0 == null) return;
             try
             {
+                // RESERVED IN THE TANK: a fish a waiting diner pointed at goes into no bill but the one ordered for it
+                if (Building_SushiBar.Spoken(__0, __instance)) { __result = false; return; }
                 if (!On(__instance)) return;
                 if (FishTiers.BestSeason(__0.def) < 0) return;         // not a fish, or a legendary one
                 Map map = __instance.Map;

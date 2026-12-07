@@ -1675,3 +1675,19 @@ def ticket_knife():
 
 
 ticket_knife()
+
+
+def spoken_tag():
+    # RESERVED IN THE TANK: a small paper tag on a loop of string, a red tick on it
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.arc([40, 20, 120, 110], 150, 400, fill=(120, 90, 60, 255), width=8)
+    d.polygon([(70, 96), (120, 60), (226, 110), (226, 206), (70, 206)], fill=(70, 52, 30, 255))
+    d.polygon([(82, 102), (122, 74), (214, 118), (214, 194), (82, 194)], fill=(244, 232, 200, 255))
+    d.ellipse([98, 100, 122, 124], fill=(70, 52, 30, 255))
+    d.line([(112, 152), (140, 180), (196, 124)], fill=(196, 44, 36, 255), width=16, joint='curve')
+    im.resize((64, 64), Image.LANCZOS).save(OUT + 'SpokenTag.png')
+
+
+spoken_tag()

@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RESERVED IN THE TANK (spokenFor, pointBills, spoken, spokenBy; Reserve, called in BarTick; Spoken, asked by
+// SeasonBills.Allowed_Post; BarMap.DrawTankFish; SpokenTag.png). A fish a diner has pointed at is spoken for.
+// While that diner sits unserved, one stack of that fish in a tank by the bar (the smallest, so as little as
+// may be is held back) is kept out of every bill but the one the bar itself ordered for a pointed-at fish:
+// where the game asks a bill whether a thing may go into it, the answer for that stack is no. It is let go the
+// next time the bar looks after the diner has been served or has left, and at once if the bar is closed for a
+// banquet or taken down. In the tank a small paper tag swims along over the fish that is spoken for, and the
+// bar's own text says which fish is kept for whom. Nothing of this is saved: the bar works it out again.
+//
 // WHO GOT IT (gotFrom, gotBy; WhoGotIt, called in Finished where the pointed-at fish is weighed; OS_TookMyFish).
 // A diner points at a fish in the tank and waits. If somebody else is served the last dish of that fish first,
 // the bar notes who. When the one who pointed is then given something else, their review names the diner who
@@ -1468,6 +1477,69 @@ namespace OpenSeas
             }
         }
 
+        // RESERVED IN THE TANK (not saved): the stacks spoken for on every map, by the bar that keeps them; the
+        // bills the bars ordered for pointed-at fish, which may still take them; and this bar's own
+        static Dictionary<int, Building_SushiBar> spokenFor = new Dictionary<int, Building_SushiBar>();
+        static HashSet<Bill> pointBills = new HashSet<Bill>();
+        List<Thing> spoken = new List<Thing>();
+        List<Pawn> spokenBy = new List<Pawn>();
+
+        // Is this thing a fish some waiting diner pointed at, so that this bill must leave it be?
+        public static bool Spoken(Thing t, Bill bill)
+        {
+            if (t == null || spokenFor.Count == 0) return false;
+            Building_SushiBar bar;
+            if (!spokenFor.TryGetValue(t.thingIDNumber, out bar)) return false;
+            if (bar == null || !bar.Spawned || bar.Map != t.MapHeld) { spokenFor.Remove(t.thingIDNumber); return false; }
+            return bill == null || !pointBills.Contains(bill);
+        }
+
+        void Reserve()
+        {
+            for (int i = 0; i < spoken.Count; i++)
+                if (spoken[i] != null) spokenFor.Remove(spoken[i].thingIDNumber);
+            List<Pawn> before = spokenBy;
+            spoken = new List<Thing>();
+            spokenBy = new List<Pawn>();
+            if (pointBills.Count > 60) pointBills.RemoveWhere(delegate(Bill b) { return b == null || b.deleted; });
+            if (!Spawned || BanquetOn) return;
+            List<Thing> tanks = null;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.jobs == null) continue;
+                JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || !d.Unserved || d.pointed == null) continue;
+                if (tanks == null)
+                {
+                    tanks = new List<Thing>();
+                    List<ThingDef> tds = BarProgress.TankDefs();
+                    for (int k = 0; k < tds.Count; k++) tanks.AddRange(Map.listerThings.ThingsOfDef(tds[k]));
+                }
+                Thing best = null;
+                for (int k = 0; k < tanks.Count; k++)
+                {
+                    Thing tank = tanks[k];
+                    if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                    foreach (IntVec3 c in tank.OccupiedRect())
+                    {
+                        List<Thing> here = c.GetThingList(Map);
+                        for (int j = 0; j < here.Count; j++)
+                        {
+                            Thing t = here[j];
+                            if (t == null || t.def != d.pointed || spokenFor.ContainsKey(t.thingIDNumber)) continue;
+                            if (best == null || t.stackCount < best.stackCount) best = t;
+                        }
+                    }
+                }
+                if (best == null) continue;
+                spokenFor[best.thingIDNumber] = this;
+                spoken.Add(best);
+                spokenBy.Add(p);
+                if (!before.Contains(p)) MoteMaker.ThrowText(best.DrawPos, Map, "Spoken for", new Color(0.8f, 0.95f, 1f), 3.5f);
+            }
+        }
+
         // WHO GOT IT (not saved): who pointed, and who was served their fish first
         List<Pawn> gotFrom = new List<Pawn>(), gotBy = new List<Pawn>();
 
@@ -1982,6 +2054,7 @@ namespace OpenSeas
                     if (allFish[k] != null && allFish[k] != fish) bill.ingredientFilter.SetAllow(allFish[k], false);
                 bill.ingredientFilter.SetAllow(fish, true);
                 table.billStack.AddBill(bill);
+                pointBills.Add(bill);
                 int at = table.billStack.IndexOf(bill);
                 if (at > 0) table.billStack.Reorder(bill, -at);
                 MoteMaker.ThrowText(p.DrawPos, Map, "Ordered: the " + fish.label, new Color(0.8f, 0.95f, 1f), 3.5f);
@@ -4053,6 +4126,8 @@ namespace OpenSeas
             }
             try { TidyOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
+            try { Reserve(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reserving a pointed-at fish: " + e, 81223651); }
             try { PriceWar(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a price war: " + e, 81223645); }
             try { StarCheck(); }
@@ -7727,6 +7802,8 @@ if (BarProgress.FishOfDay != null)
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
             if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
+            for (int i = 0; i < spoken.Count && i < spokenBy.Count; i++)
+                if (spoken[i] != null && spokenBy[i] != null) sb.AppendLine("Spoken for in the tank: the " + spoken[i].def.label + ", for " + spokenBy[i].LabelShort + ".");
             if (cutRun >= 2) sb.AppendLine("Prices cut " + cutRun + " days running. If another bar here does the same for three days, the town will call it a price war.");
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
@@ -9196,12 +9273,19 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                             Vector3 at = new Vector3(mid.x + Mathf.Cos(a) * rx, y + shown * 0.001f, mid.z + Mathf.Sin(a * 1.3f) * rz);
                             bool left = Mathf.Sin(a) > 0f;          // heading the way it is going
                             Graphics.DrawMesh(left ? MeshPool.plane10Flip : MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(0.5f, 1f, 0.5f)), m, 0);
+                            if (Building_SushiBar.Spoken(t, null))
+                            {
+                                if (!tagLooked) { tagLooked = true; if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/SpokenTag", false) != null) tagMat = MaterialPool.MatFrom("OpenSeas/Cooking/SpokenTag", ShaderDatabase.Transparent); }
+                                if (tagMat != null) Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.12f, at.y + 0.0005f, at.z + 0.2f), Quaternion.identity, new Vector3(0.3f, 1f, 0.3f)), tagMat, 0);
+                            }
                             shown++;
                         }
                     }
                 }
             }
         }
+        static Material tagMat;         // RESERVED IN THE TANK: the paper tag over a fish that is spoken for
+        static bool tagLooked;
 
         // SEASONAL DRESS FOR THE BAR
         static readonly string[] dressNames = { "Spring", "Summer", "Fall", "Winter" };
