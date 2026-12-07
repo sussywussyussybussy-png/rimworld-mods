@@ -9,12 +9,10 @@
 // then what is odd about it, then its kind (Name_Post, on the game's own label for a pawn's kind). A fish in a
 // stack is "tuna (rare, gilded)".
 //
-// THE RARE ONES LOOK DIFFERENT. Above common, a creature is one of a few variants of its kind, and the variant is
-// painted onto its own picture, so it keeps its shape whatever mod it is from:
-//   uncommon    glossy, vivid, scarred, or hefty (a quarter bigger)
-//   rare        gilded (gold), sapphire (blue-silver), crooked (its spine bent), or mutant (lumpy, green-blotched)
-//   epic        giant (far bigger), ember (red-gold, glowing spots), or abyssal (near black indigo, lit spots)
-//   legendary   albino, rainbow, or black
+// COUNTERPARTS, ON TOP OF RARITY (Counterparts.cs). Many creatures also have a counterpart: something odd about
+// them (spined, bloated, electric, ironclad, phantom, crowned and many more: 34 in all), each with its own stats and
+// behaviour, and the rarer the creature the likelier and stranger. It is painted onto the creature's own picture,
+// so it keeps its shape whatever mod it is from, and it is in the name after the rarity.
 // Rarer is also bigger (Scale_Post), tougher, meatier and worth more (the stages of the hediff OS_FishGrade).
 // The picture is copied once per variant and repainted (Repaint), which can only be done on the main thread; a
 // creature is drawn plain until its picture is ready, a frame or two later.
@@ -61,8 +59,10 @@ namespace OpenSeas
         public const int Trash = 0, Poor = 1, Ordinary = 2, Good = 3, Excellent = 4, Prize = 5, Legendary = 6;
         public const int Common = 2, Uncommon = 3, Rare = 4, Epic = 5;
         public const int Plain = 0, Scarred = 1, Sickly = 2, Nicked = 3, Dull = 4, Glossy = 5, Vivid = 6, Gilded = 7, Sapphire = 8, Pale = 9, Rainbow = 10, Blackened = 11,
-            Hefty = 12, Crooked = 13, Mutant = 14, Giant = 15, Ember = 16, Abyssal = 17;
-        public const int Looks = 18;
+            Hefty = 12, Crooked = 13, Mutant = 14, Giant = 15, Ember = 16, Abyssal = 17,
+            Runt = 18, Spotted = 19, Swift = 20, Striped = 21, Spined = 22, Bloated = 23, Electric = 24, Serrated = 25, Hardy = 26, Luminous = 27,
+            Ironclad = 28, Frenzied = 29, Ancient = 30, Colossal = 31, Phantom = 32, Stormborn = 33, Crowned = 34;
+        public const int Looks = 35;      // the counterparts themselves, what they do and who has them: Counterparts.cs
         public const string HediffName = "OS_FishGrade";
 
         // the ways of taking a creature
@@ -70,15 +70,13 @@ namespace OpenSeas
         public const int Methods = 5;
 
         static readonly string[] gradeNames = { "common", "common", "common", "uncommon", "rare", "epic", "legendary" };
-        static readonly string[] lookNames = { "", "scarred", "sickly", "nicked", "dull", "glossy", "vivid", "gilded", "sapphire", "albino", "rainbow", "black",
-            "hefty", "crooked", "mutant", "giant", "ember", "abyssal" };
         static readonly float[] values = { 1f, 1f, 1f, 1.3f, 1.8f, 2.6f, 4.5f };
         static readonly float[] gradeScale = { 1f, 1f, 1f, 1.05f, 1.12f, 1.25f, 1.5f };
         static readonly string[] methodNames = { "harpoon", "melee (hand or blade)", "shot (gun or bow)", "explosion", "magic" };
 
         public static int Clamp(int g) { return Mathf.Clamp(g, Ordinary, Legendary); }
         public static string GradeLabel(int g) { return gradeNames[Mathf.Clamp(g, 0, 6)]; }
-        public static string LookLabel(int look) { return look <= 0 || look >= Looks ? "" : lookNames[look]; }
+        public static string LookLabel(int look) { Counterpart c = Counterparts.Get(look); return c == null ? "" : c.name; }
         public static float ValueFactor(int g) { return values[Mathf.Clamp(g, 0, 6)]; }
         public static string MethodLabel(int m) { return m < 0 || m >= Methods ? "any means" : methodNames[m]; }
 
@@ -98,11 +96,8 @@ namespace OpenSeas
 
         public static float ScaleOf(int grade, int look)
         {
-            float s = gradeScale[Mathf.Clamp(grade, 0, 6)];
-            if (look == Hefty) s *= 1.25f;
-            else if (look == Giant) s *= 1.4f;
-            else if (look == Mutant) s *= 1.1f;
-            return s;
+            Counterpart c = Counterparts.Get(look);
+            return gradeScale[Mathf.Clamp(grade, 0, 6)] * (c == null ? 1f : c.scale);
         }
 
         public static int RollGrade()
@@ -139,27 +134,11 @@ namespace OpenSeas
             return Common;
         }
 
-        public static int RollLook(int grade)
-        {
-            float r = Rand.Value;
-            switch (grade)
-            {
-                case Uncommon: return r < 0.3f ? Glossy : r < 0.55f ? Vivid : r < 0.75f ? Scarred : Hefty;
-                case Rare: return r < 0.28f ? Gilded : r < 0.56f ? Sapphire : r < 0.8f ? Crooked : Mutant;
-                case Epic: return r < 0.4f ? Giant : r < 0.7f ? Ember : Abyssal;
-                case Legendary: return r < 0.4f ? Pale : r < 0.75f ? Rainbow : Blackened;
-            }
-            return Plain;
-        }
+        // A counterpart, or none (COUNTERPARTS, Counterparts.cs): on top of the rarity, not instead of it.
+        public static int RollLook(int grade) { return Counterparts.Roll(grade); }
 
-        // A variant left from the older version on something that is now common: it is plain.
-        public static int FitLook(int grade, int look)
-        {
-            if (look < 0 || look >= Looks) return Plain;
-            if (grade <= Common) return Plain;
-            if (look == Sickly || look == Nicked || look == Dull) return Plain;
-            return look;
-        }
+        // A counterpart above what this rarity can have (left from an older version) is dropped.
+        public static int FitLook(int grade, int look) { return Counterparts.Fit(grade, look); }
 
         // ---- startup
 
@@ -480,13 +459,20 @@ namespace OpenSeas
             try
             {
                 if (__1 <= 0f || __instance == null) return;
-                bool known;
-                lock (gate) { known = shown.ContainsKey(__instance.thingIDNumber); }
-                if (!known) return;
+                // what a creature with a counterpart does to what it bites (Counterparts.cs)
+                Pawn by = __0.Instigator as Pawn;
+                if (by != null && by != __instance)
+                {
+                    Shown a = Known(by);
+                    if (a != null && a.look > Plain) Counterparts.OnHit(by, a.look, __instance, __0);
+                }
+                Shown s = Known(__instance);
+                if (s == null) return;
                 Hediff_FishGrade h = Of(__instance);
                 if (h == null) return;
                 int m = Classify(__0);
                 if (m >= 0) h.taken[m] += __1;
+                if (s.look > Plain) Counterparts.OnHurt(__instance, s.look, __0);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] counting how a creature was hurt: " + e, 81223711); }
         }
@@ -501,6 +487,7 @@ namespace OpenSeas
                 if (!known) return;
                 Hediff_FishGrade h = Of(__instance);
                 if (h != null) h.killedBy = Classify(__0.Value);
+                if (h != null && h.look > Plain) Counterparts.OnDeath(__instance, h.look);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] how a creature was killed: " + e, 81223712); }
         }
@@ -562,7 +549,9 @@ namespace OpenSeas
             Hediff_FishGrade h = Of(p);
             if (h == null) return null;
             int g = h.Grade, q = FleshGrade(p), m = MethodOf(p);
-            string s = "Rarity: " + Words(g, h.look);
+            string s = "Rarity: " + GradeLabel(g);
+            string cp = Counterparts.Summary(h.look);
+            if (cp != null) s += "\nCounterpart: " + cp;
             if (p is FishPawn || p.RaceProps.meatDef != null)
                 s += "\nFlesh quality: " + GradeLabel(q) + (q < g ? " (spoiled by a messy kill)" : g >= Legendary ? " (always)" : "")
                     + "\nBest taken by: " + MethodLabel(m);
@@ -703,6 +692,13 @@ namespace OpenSeas
                 Shown s;
                 if (shown.TryGetValue(p.thingIDNumber, out s) && s.pawn == p) shown.Remove(p.thingIDNumber);
             }
+        }
+
+        // The counterpart of a creature on a map (Plain if none, or not a sea creature). Safe from any thread.
+        public static int CounterpartOf(Pawn p)
+        {
+            Shown s = p == null ? null : Known(p);
+            return s == null ? Plain : s.look;
         }
 
         static Shown Known(Pawn p)
@@ -859,11 +855,22 @@ namespace OpenSeas
             }
             if (look == Ember) Blotches(px, w, h, rng, 12, new Color(1f, 0.88f, 0.35f), 0.85f, 0.4f);
             if (look == Abyssal) Blotches(px, w, h, rng, 14, new Color(0.35f, 1f, 0.92f), 0.9f, 0.3f);
+            if (look == Spotted) Blotches(px, w, h, rng, 18, new Color(0.14f, 0.15f, 0.18f), 0.55f, 0.45f);
+            if (look == Spined) Blotches(px, w, h, rng, 22, new Color(0.12f, 0.1f, 0.1f), 0.8f, 0.22f);
+            if (look == Serrated) Slashes(px, w, h, rng, 2);
+            if (look == Frenzied) Slashes(px, w, h, rng, 3);
+            if (look == Electric) Blotches(px, w, h, rng, 10, new Color(0.75f, 0.95f, 1f), 0.9f, 0.32f);
+            if (look == Luminous) Blotches(px, w, h, rng, 10, new Color(0.85f, 1f, 0.55f), 0.9f, 0.4f);
+            if (look == Ancient) Blotches(px, w, h, rng, 14, new Color(0.84f, 0.82f, 0.74f), 0.85f, 0.5f);
+            if (look == Phantom) Blotches(px, w, h, rng, 8, new Color(0.45f, 0.55f, 0.66f), 0.45f, 0.9f);
+            if (look == Stormborn) Blotches(px, w, h, rng, 14, new Color(0.5f, 0.95f, 1f), 0.95f, 0.3f);
+            if (look == Crowned) Blotches(px, w, h, rng, 10, new Color(1f, 0.82f, 0.3f), 0.85f, 0.5f);
+            if (look == Hardy) Blotches(px, w, h, rng, 6, new Color(0.4f, 0.6f, 0.35f), 0.4f, 0.8f);
             if (look == Crooked || look == Mutant) px = Warp(px, w, h, look, rng);
             copy.SetPixels32(px);
             copy.wrapMode = TextureWrapMode.Clamp;
             copy.filterMode = src.filterMode;
-            copy.name = name + "_" + lookNames[look];
+            copy.name = name + "_" + LookLabel(look);
             copy.Apply(true, false);
             return copy;
         }
@@ -935,6 +942,23 @@ namespace OpenSeas
                     Color bow = Color.HSVToRGB(hue, 0.72f, Mathf.Clamp01(0.3f + l * 0.95f));
                     return Color.Lerp(c, bow, 0.68f);
                 }
+                case Runt: return Sat(c, 0.9f) * 1.05f;
+                case Spotted: return Sat(c, 1.05f);
+                case Swift: return Color.Lerp(Sat(c, 1.1f), new Color(0.7f, 0.82f, 0.95f) * (0.4f + l), 0.3f);
+                case Striped: return Mathf.Repeat(u * 7f, 1f) < 0.35f ? Sat(c, 1.1f) * 0.55f : Sat(c, 1.1f);
+                case Spined: return Sat(c, 0.9f);
+                case Bloated: return Color.Lerp(c, new Color(0.92f, 0.82f, 0.7f) * (0.4f + l), 0.3f) * 1.05f;
+                case Electric: return Color.Lerp(c, new Color(0.3f, 0.5f, 1f) * (0.35f + l), 0.35f);
+                case Serrated: return Color.Lerp(Sat(c, 1.2f) * 0.9f, new Color(0.6f, 0.2f, 0.18f), 0.15f);
+                case Hardy: return Color.Lerp(c, new Color(0.45f, 0.62f, 0.38f) * (0.4f + l), 0.2f);
+                case Luminous: return Color.Lerp(c * 1.15f, new Color(0.8f, 1f, 0.7f), 0.2f);
+                case Ironclad: return Color.Lerp(c, new Color(0.55f, 0.58f, 0.62f) * (0.3f + l), 0.7f) + new Color(0.15f, 0.15f, 0.17f) * Mathf.Clamp01((l - 0.55f) * 2.5f);
+                case Frenzied: return Color.Lerp(c, new Color(0.75f, 0.2f, 0.18f) * (0.4f + l), 0.4f);
+                case Ancient: return Sat(c, 0.35f) * 0.9f;
+                case Colossal: return Sat(c, 1.1f) * 0.92f;
+                case Phantom: return Color.Lerp(Sat(c, 0.15f), new Color(0.75f, 0.88f, 0.95f), 0.6f);
+                case Stormborn: return Color.Lerp(c, new Color(0.15f, 0.2f, 0.42f) * (0.4f + l), 0.65f);
+                case Crowned: return Color.Lerp(c, new Color(0.5f, 0.25f, 0.65f) * (0.35f + l), 0.5f);
                 case Blackened:
                 {
                     Color dark = c * 0.2f;
@@ -1104,7 +1128,9 @@ namespace OpenSeas
 
         public override float GetStatFactor(StatDef stat)
         {
-            return stat == StatDefOf.MarketValue ? FishGrade.ValueFactor(grade) : 1f;
+            if (stat != StatDefOf.MarketValue) return 1f;
+            Counterpart c = Counterparts.Get(look);
+            return FishGrade.ValueFactor(grade) * (c == null ? 1f : c.value);
         }
 
         // The quality, and under it the way of taking the creature that keeps it.
@@ -1168,6 +1194,9 @@ namespace OpenSeas
         public bool seen;               // (not saved) it has been here for one sweep already
 
         public int Grade { get { return FishGrade.Clamp((int)(Severity * 10f + 0.001f)); } }
+
+        // its rarity's stage, with what its counterpart does merged in (Counterparts.Stage)
+        public override HediffStage CurStage { get { return Counterparts.Stage(base.CurStage, Grade, look); } }
 
         public override string LabelInBrackets
         {

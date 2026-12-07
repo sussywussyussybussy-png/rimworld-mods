@@ -90,11 +90,10 @@ static class H {
       g.SmoothingMode = SmoothingMode.AntiAlias;
       // the eyes, one at each tip
       foreach (int side in new[] { -1, 1 }) {
-        float c = side * (Span - 3);
-        float ex = cx + c, ey = tipY + Mid(c);
-        using (var d = new SolidBrush(line)) g.FillEllipse(d, ex - 6.5f, ey - 6.5f, 13f, 13f);
-        using (var lt = new SolidBrush(Color.FromArgb(255, 222, 224, 226))) g.FillEllipse(lt, ex - 4.3f, ey - 4.3f, 8.6f, 8.6f);
-        using (var d = new SolidBrush(line)) g.FillEllipse(d, ex - 2.6f - side * 0.6f, ey - 3.2f, 5.2f, 5.2f);
+        // on the outer end of the hammer, looking sideways: seen from above, a dark bead on the edge
+        float ex = cx + side * (Span + HalfT(Span) * 0.8f - 1.5f), ey = tipY + Mid(Span);
+        using (var d = new SolidBrush(line)) g.FillEllipse(d, ex - 5f, ey - 6f, 10f, 12f);
+        using (var lt = new SolidBrush(Color.FromArgb(255, 205, 210, 214))) g.FillEllipse(lt, ex + side * 1.2f - 1.6f, ey - 3.4f, 3.2f, 3.2f);
       }
       // the nostril grooves along the front edge
       using (var p3 = new Pen(Color.FromArgb(170, line), 2.2f)) {

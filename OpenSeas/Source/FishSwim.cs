@@ -93,6 +93,8 @@ namespace OpenSeas
             {
                 try { Ranks(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] rarity and Isekai ranks: " + e, 81223715); }
+                try { Counterparts.Tick(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] counterparts: " + e, 81223734); }
             }
         }
 
