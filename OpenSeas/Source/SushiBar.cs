@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// NAMED HERBS (HerbName; in Finished, where the sprig from the herb shelf goes on the plate). The sprig is no
+// longer just a sprig: it is shiso with raw fish and with the grand dishes, mitsuba with stews and hotpot,
+// and sansho leaf with grilled and fried dishes, and the review names it ("with a sprig of shiso from the
+// shelf"). A diner whose own taste is the style of the plate in front of them knows the herb belongs there
+// and gives the quarter star twice ("the right herb for it").
+//
 // WILTED: see Picked.cs. Where the side is set out in Finished, a garnish over three days from the field earns
 // a quarter star, not a half ("gone limp").
 //
@@ -2242,6 +2248,11 @@ namespace OpenSeas
         }
         void SideUse(int i) { SideSeasonCheck(); sideUsed[i]++; }
         public int SideUsed(int i) { SideSeasonCheck(); return sideUsed[i]; }
+        // NAMED HERBS: which herb goes with a dish of this style
+        public static string HerbName(int style)
+        {
+            return style == Diners.Stew ? "mitsuba" : style == Diners.Grilled || style == Diners.Fried ? "sansho leaf" : "shiso";
+        }
         // KITCHEN GARDEN TALLY: by season (spring, summer, fall, winter)
         public List<int> garnishAll = new List<int> { 0, 0, 0, 0 }, garnishPicked = new List<int> { 0, 0, 0, 0 };
         static readonly string[] seasonWords = { "spring", "summer", "fall", "winter" };
@@ -7851,7 +7862,14 @@ namespace OpenSeas
             if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
             if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
-            if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }
+            if (HerbsFresh)
+            {
+                // NAMED HERBS
+                int herbStyle = Diners.StyleOf(def);
+                bool herbFits = diner != null && herbStyle != Diners.Any && Diners.Taste(diner) == herbStyle;
+                stars += herbFits ? 0.5f : 0.25f;
+                why += ", with a sprig of " + HerbName(herbStyle) + " from the shelf" + (herbFits ? ", the right herb for it" : "");
+            }
             bool shaved = false;
             try
             {
