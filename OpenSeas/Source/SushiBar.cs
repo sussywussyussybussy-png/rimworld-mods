@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A HOST IN THEIR OWN RIGHT (soloFor, soloPlates, journeyman; SoloPlate, in Finished where the server learns;
+// JourneymanOn; in the diner's wait, SecondWanted's bonus in Finished, the bar's text). The bar counts the
+// plates its apprentice serves alone, while covering for the host. At 200 a letter says they are a host in
+// their own right, and from then on, for as long as they are this bar's second: covering for a host who has
+// gone to rush an order they are no longer slow (no 300 tick wait); and at a long bar with "Second host"
+// switched on (which the letter switches on if the bar has five seats) every review written while both are
+// called to their posts is a quarter star better for two hosts behind the bar. This is not the graduation to
+// a bar of their own (GRADUATION, which goes by Social and takes them away): it keeps them here. The count
+// is the apprentice's own and starts again with a new apprentice.
+//
 // ORDERS MESSAGE BY DISH (orderLines, orderLinesDay; filled in StandingOrders; in its message and in the tip
 // of the menu's "Standing orders" line). The morning's standing orders are remembered dish by dish: how many
 // plates of each were ordered and at which table. The message names them (the first three, then "and n
@@ -1818,6 +1828,27 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        // A HOST IN THEIR OWN RIGHT: whose plates are counted, how many they have served alone, and who has made it
+        public Pawn soloFor, journeyman;
+        public int soloPlates;
+        public const int SoloPlates = 200;
+        // Is the bar's second (apprentice, or the one covering as host) a host in their own right?
+        public bool JourneymanOn { get { return journeyman != null && (covering ? host == journeyman : apprentice == journeyman); } }
+        void SoloPlate()
+        {
+            if (!covering || host == null) return;
+            if (soloFor != host) { soloFor = host; soloPlates = 0; }
+            soloPlates++;
+            if (soloPlates < SoloPlates || journeyman == host) return;
+            journeyman = host;
+            bool longBar = SeatCount >= 5;
+            if (longBar) twoHosts = true;
+            Find.LetterStack.ReceiveLetter("A host in their own right",
+                host.LabelShort + " has served " + SoloPlates + " plates alone at " + Label + ", standing in for the host, and nobody calls them the apprentice any more."
+                + "\n\nStanding in while the host cooks an order, they are as quick as the host. " + (longBar ? "And this bar is long enough for two: \"Second host\" has been switched on, and reviews written with both behind the bar are a quarter star better." : "At a long bar of five seats, with \"Second host\" switched on, reviews written with both behind the bar would be a quarter star better.")
+                + "\n\nThey stay at this bar. A bar of their own is another matter, and goes by what they have learned.",
+                LetterDefOf.PositiveEvent, new LookTargets(host));
+        }
         public List<string> orderLines = new List<string>();    // ORDERS MESSAGE BY DISH: this morning's orders, a line a dish
         public int orderLinesDay = -1;
         public DayLog soldLog = new DayLog();               // SELL-THROUGH (SellThrough.cs): plates sold, by dish and day
@@ -2532,6 +2563,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref twoHosts, "twoHosts");
+            Scribe_References.Look(ref soloFor, "soloFor");
+            Scribe_References.Look(ref journeyman, "journeyman");
+            Scribe_Values.Look(ref soloPlates, "soloPlates");
             Scribe_References.Look(ref rusher, "rusher");
             Scribe_References.Look(ref teacher, "teacher");
             Scribe_Values.Look(ref teacherHouse, "teacherHouse");
@@ -7399,6 +7433,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
             try { SoldFish(fish); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's sales: " + e, 81223663); }
             if (diner != null && boatFor.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", the fish straight off the boat"; }
@@ -7893,6 +7928,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] seeing a regular out: " + e, 81223544); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, secondHands ? 120f : 60f, false, false);
+            try { SoloPlate(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a host in their own right: " + e, 81223668); }
             if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
             try { Graduate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an apprentice graduating: " + e, 81223440); }
@@ -8202,6 +8239,8 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (JourneymanOn) sb.AppendLine(journeyman.LabelShort + " is a host in their own right (" + SoloPlates + " plates served alone).");
+            else if (soloPlates > 0 && soloFor != null && (soloFor == apprentice || (covering && soloFor == host))) sb.AppendLine(soloFor.LabelShort + " has served " + soloPlates + " of " + SoloPlates + " plates alone.");
             if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far.");
             if (hangPawn != null) sb.AppendLine(hangPawn.LabelShort + " wants a stew the morning after the lock-in: " + (HasStew() ? "there is one in reach." : "none in reach."));
             if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
@@ -10559,7 +10598,7 @@ if (!DrawStars(bar, screen))
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
                 if (!bar.HostAtPost) return;
-                if (bar.secondHands && waited < 300) return;     // the apprentice alone is slower
+                if (bar.secondHands && !bar.JourneymanOn && waited < 300) return;     // the apprentice alone is slower (A HOST IN THEIR OWN RIGHT: not once they have made it)
                 // one who pointed at a fish gives the kitchen time to cook it
                 if (pointed != null && !ready && waited < bar.PatienceAt(pawn.Position) * 3 / 4)
                 {
