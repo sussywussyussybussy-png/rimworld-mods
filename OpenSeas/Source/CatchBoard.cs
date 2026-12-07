@@ -35,6 +35,12 @@
 // fifty-six cells), with the wanted fish named over their head and in the message. They are not sent under:
 // which floor to dive to, and whether they can breathe there, is still asked by the Dive button (Diving.cs).
 //
+// DIVE ORDER FROM THE LIST (ShortSwimming, MarkShort; a button on the board). Beside the dive slip, "Send for
+// what is short": every swimming fish on this map (FishSwim.cs) that is of a kind on the "to dive for" list,
+// can be seen and is not yet marked, is marked for hunting, so the hunters shoot it or scoop it alive as they
+// would any fish marked by hand. The button is greyed while none of the wanted kinds is swimming here, and
+// its text says how many would be marked.
+//
 // PREP AT DAWN (dawnPrep, dawnDay; in TickRare; LoosePlates, in PrepList). A tick box beside Prep list: the board
 // presses it by itself each morning at five, quietly when there is nothing to do. And the prep list, pressed
 // by hand or at dawn, now counts plates that are cooked but not yet carried into a bar's stock ring (on the
@@ -296,6 +302,39 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To dive for: " + fresh[0].label : "To dive for: " + fresh.Count + " fish", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board alert: " + e, 81223461); }
+        }
+
+        // DIVE ORDER FROM THE LIST: the swimming fish here of the kinds that are short, not yet marked.
+        List<Pawn> ShortSwimming()
+        {
+            var found = new List<Pawn>();
+            if (!Spawned) return found;
+            List<ThingDef> fish = DiveFish(Map);
+            if (fish.Count == 0) return found;
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.fish == null || !fish.Contains(f.fish) || f.Position.Fogged(Map)) continue;
+                if (f.Faction != null) continue;
+                if (Map.designationManager.DesignationOn(f, DesignationDefOf.Hunt) != null) continue;
+                found.Add(f);
+            }
+            return found;
+        }
+
+        void MarkShort()
+        {
+            List<Pawn> found = ShortSwimming();
+            if (found.Count == 0) { Messages.Message("None of the fish that are short is swimming here now.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            var kinds = new List<string>();
+            for (int i = 0; i < found.Count; i++)
+            {
+                Map.designationManager.AddDesignation(new Designation(found[i], DesignationDefOf.Hunt));
+                string name = ((FishPawn)found[i]).fish.label;
+                if (!kinds.Contains(name)) kinds.Add(name);
+            }
+            Messages.Message(found.Count + (found.Count == 1 ? " swimming fish is" : " swimming fish are") + " marked for the hunters: " + string.Join(", ", kinds.ToArray()) + ".", new LookTargets(found[0]), MessageTypeDefOf.TaskCompletion, false);
         }
 
         // DIVE SLIP: choose a colonist; they are sent to the nearest sea water they can reach, with the list.
@@ -675,6 +714,18 @@ namespace OpenSeas
             };
             if (slipFish == null || slipFish.Count == 0) slip.Disable("Nothing is on the \"to dive for\" list.");
             yield return slip;
+            int shortHere = 0;
+            try { shortHere = ShortSwimming().Count; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] dive order from the list: " + e, 81223662); }
+            Command_Action sendFor = new Command_Action
+            {
+                defaultLabel = "Send for what is short",
+                defaultDesc = "Mark for hunting every swimming fish on this map that is of a kind on the \"to dive for\" list. The hunters shoot them, or scoop them alive from close by." + (shortHere > 0 ? "\n\n" + shortHere + " would be marked now." : ""),
+                icon = readIcon,
+                action = delegate { MarkShort(); }
+            };
+            if (shortHere == 0) sendFor.Disable(slipFish == null || slipFish.Count == 0 ? "Nothing is on the \"to dive for\" list." : "None of the fish that are short is swimming here now.");
+            yield return sendFor;
             yield return new Command_Toggle
             {
                 defaultLabel = "Prep at dawn",
