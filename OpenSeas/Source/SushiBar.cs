@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TASTING PLATE (TastingPlate; the driver's tasted; in the diner's wait and Finished). A seated diner who has
+// waited more than half their patience is sold a small plate of two sides to be going on with, once, if the
+// bar sets condiments out, its host is about, and two different sides are in reach (grated radish, cut
+// citron, scallion, a condiment set): one of each is used, a third of their patience is given back, and six
+// silver goes on their bill when they pay ("after a tasting plate while they waited"). If they walk out
+// after all, the sides are lost and nothing is paid.
+//
 // PICKLED FISH (OS_Dish_Pickled, OS_Dish_Make_Pickled; PickledName; in Serve and Finished). Any fish, salted
 // and pickled: a cheap plate (10 silver) that keeps thirty days where other dishes keep three, so a bar can
 // hold a crock of it against a bad week. A pauper orders it by choice when there is one (before the cheapest
@@ -850,6 +857,27 @@ namespace OpenSeas
         public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
 
         public const string PickledName = "OS_Dish_Pickled";
+        static readonly string[] tastingSides = { "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", "OS_CondimentSet" };
+
+        // TASTING PLATE: two different sides, one of each used; false if the bar cannot make one up.
+        public bool TastingPlate(Pawn diner)
+        {
+            if (!setCondiments || !HostAvailable || BanquetOn) return false;
+            Thing a = null, b = null;
+            for (int i = 0; i < tastingSides.Length && b == null; i++)
+            {
+                Thing t = InReach(tastingSides[i]);
+                if (t == null) continue;
+                if (a == null) a = t; else b = t;
+            }
+            if (b == null) return false;
+            Thing one = a.stackCount > 1 ? a.SplitOff(1) : a;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Thing two = b.stackCount > 1 ? b.SplitOff(1) : b;
+            if (!two.Destroyed) two.Destroy(DestroyMode.Vanish);
+            if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "A tasting plate, to be going on with", new Color(0.85f, 1f, 0.8f), 4f);
+            return true;
+        }
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
         public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this); } }
 
@@ -4132,6 +4160,7 @@ namespace OpenSeas
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (shaved) silver += 3;
+            if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; }
             if (music && tip > 0f) { silver += 2; musicTips += 2; }
             // TWO HOSTS: every other plate is the apprentice's
             bool bySecond = SecondAtPost && served % 2 == 1;
@@ -5998,6 +6027,7 @@ namespace OpenSeas
         public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
+        public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
@@ -6036,6 +6066,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref liveCut, "liveCut");
+            Scribe_Values.Look(ref tasted, "tasted");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
@@ -6068,6 +6099,11 @@ namespace OpenSeas
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
                     return;
+                }
+                if (!tasted && waited % 60 == 0 && waited > bar.PatienceAt(pawn.Position) / 2)
+                {
+                    try { if (bar.TastingPlate(pawn)) { tasted = true; waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
                 if (!bar.HostAtPost) return;
                 if (bar.secondHands && waited < 300) return;     // the apprentice alone is slower
