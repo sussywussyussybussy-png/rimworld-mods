@@ -4574,4 +4574,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- SEEING THEM OUT (SushiBar.cs, Finished): the host, after a five-star plate for a regular they know. -->
+  <ThoughtDef>
+    <defName>OS_SawThemOut</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>saw a regular to the door</label>
+        <description>They said it was the best they had eaten here. I walked them to the door and they said they would be back sooner than usual.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

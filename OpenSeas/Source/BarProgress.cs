@@ -1180,6 +1180,15 @@ namespace OpenSeas
             return true;
         }
 
+        // SEEING THEM OUT: this regular will come back sooner by so many ticks.
+        public static void Sooner(Pawn p, int ticks)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            int at = w.regulars.IndexOf(p);
+            if (at >= 0 && at < w.regularSeen.Count) w.regularSeen[at] -= ticks;
+        }
+
         // THE COUPLE: two of the guests still at the bar after a wedding that went well are taken for the pair
         // and written into the regulars' book together (if there is room for both). False if no pair was found.
         public static bool Couple(Building_SushiBar bar)

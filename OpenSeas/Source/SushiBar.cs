@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SEEING THEM OUT (in Finished, after the review; Regulars.Sooner; OS_SawThemOut). When a plate earns five
+// stars and the host knows the diner (a regular they have served three times), the host sees them to the
+// door: a line over the host, a good memory for the host for a day (it stacks up to three), and the regular
+// comes back a day sooner than they otherwise would. The host does not really leave the counter for it.
+//
 // THE REGULARS' CORNER (regularsCorner on the menu; CornerOn; in the seating loop of BarTick;
 // BarMap.PickRegular; JobDriver_DineAtBar.corner; in Finished). With "Keep the first seat for regulars"
 // ticked, and at least three seats, the bar's first seat is the regulars' corner (not during a banquet or a
@@ -4937,6 +4942,17 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
+            try
+            {
+                if (known && stars >= 5f && host != null && Regulars.Is(diner))
+                {
+                    Regulars.Sooner(diner, 60000);
+                    ThoughtDef saw = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_SawThemOut");
+                    if (saw != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(saw, diner);
+                    MoteMaker.ThrowText(host.DrawPos, Map, "Sees " + diner.LabelShort + " to the door", new Color(1f, 0.95f, 0.7f), 3.5f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] seeing a regular out: " + e, 81223544); }
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, secondHands ? 120f : 60f, false, false);
             if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
             try { Graduate(); }
