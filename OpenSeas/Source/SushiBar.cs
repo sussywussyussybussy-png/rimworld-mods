@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE HOST'S PLATE (hostPlate on the menu, hostPlateDay; HostPlate in BarTick; OS_HostPlate). With "The
+// host eats before service" ticked on the menu, once a day while the bar is open and the host is at it, a
+// host who is not already fed by the house eats one plate from the bar's own stock: the plainest plate there
+// (lowest quality), never the pressed cake. They are then fed by the house as if by a staff meal (STAFF
+// PERKS: a third faster at serving), and remember the plate: a small good mood for a day, more for a plate
+// of good quality or better, most for a masterwork or a legendary one. It costs the bar that plate. Off by
+// default. A staff meal eaten first does the same and costs no plate.
+//
 // CONFIRMED BOOKINGS (confirmDay, confirmed; in Bookings; a line in BookingLines). At noon on a day with a
 // booking, a host with Social 8 or more sends word to the party. One time in eight a party (one seat's
 // worth) cancels there and then, with a message, instead of leaving a seat held empty in the evening. What
@@ -968,6 +976,8 @@ namespace OpenSeas
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "A tasting plate, to be going on with", new Color(0.85f, 1f, 0.8f), 4f);
             return true;
         }
+        public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
+        public int hostPlateDay = -1;
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
         public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this); } }
 
@@ -979,6 +989,39 @@ namespace OpenSeas
             bool drooped = herbDay >= 0 && today - herbDay > 1;
             herbDay = today;
             MoteMaker.ThrowText(DrawPos, Map, drooped ? "Herbs watered at last" : "Herbs watered", new Color(0.7f, 1f, 0.7f), 3.5f);
+        }
+
+        void HostPlate()
+        {
+            if (!hostPlate || !Spawned || host == null) return;
+            int today = GenDate.DaysPassed;
+            if (hostPlateDay == today || !open || !Hours || !HostAvailable) return;
+            if (HostFed) { hostPlateDay = today; return; }
+            List<Thing> stock = Stock();
+            Thing plate = null;
+            int worst = 99;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                QualityCategory q;
+                int rank = stock[i].TryGetQuality(out q) ? (int)q : 2;
+                if (rank < worst) { worst = rank; plate = stock[i]; }
+            }
+            if (plate == null) return;                      // nothing to eat yet: try again later in the day
+            hostPlateDay = today;
+            string what = plate.LabelNoCount;
+            Thing eaten = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
+            HediffDef fed = DefDatabase<HediffDef>.GetNamedSilentFail("OS_FedByTheHouse");
+            if (fed != null && host.health != null) host.health.AddHediff(fed);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_HostPlate");
+            if (th != null && host.needs != null && host.needs.mood != null)
+            {
+                Thought_Memory m = (Thought_Memory)ThoughtMaker.MakeThought(th);
+                m.SetForcedStage(worst >= (int)QualityCategory.Masterwork ? 2 : worst >= (int)QualityCategory.Good ? 1 : 0);
+                host.needs.mood.thoughts.memories.TryGainMemory(m);
+            }
+            MoteMaker.ThrowText(DrawPos, Map, host.LabelShort + " eats before service", new Color(1f, 0.95f, 0.7f), 3.5f);
+            Messages.Message(host.LabelShort + " has eaten a plate from the stock of " + Label + " before service (" + what + "), and is fed by the house.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
 
         void FeedTanks()
@@ -1384,6 +1427,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref confirmed, "confirmed");
             Scribe_Values.Look(ref gaveUntil, "gaveUntil");
             Scribe_Values.Look(ref takeDeposit, "takeDeposit");
+            Scribe_Values.Look(ref hostPlate, "hostPlate");
+            Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
             Scribe_Collections.Look(ref shiftIds, "shiftIds", LookMode.Value);
             Scribe_Collections.Look(ref shiftRuns, "shiftRuns", LookMode.Value);
             Scribe_Collections.Look(ref shiftDays, "shiftDays", LookMode.Value);
@@ -2412,6 +2457,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { WaterHerbs(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
+            try { HostPlate(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's plate: " + e, 81223543); }
             try { PointOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ordering a pointed-at fish: " + e, 81223507); }
             try { PoachCrowd(); }
@@ -5892,6 +5939,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             MenuHead(l, "Bookings and occasions");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
+            l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");

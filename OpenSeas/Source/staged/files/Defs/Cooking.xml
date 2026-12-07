@@ -4550,4 +4550,28 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE HOST'S PLATE (SushiBar.cs, HostPlate): the host ate from the bar's own stock before service. Stage by the plate's quality. -->
+  <ThoughtDef>
+    <defName>OS_HostPlate</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate before service</label>
+        <description>A plate of our own before the doors opened. Nothing special, but I am not serving on an empty stomach.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate well before service</label>
+        <description>A good plate of our own before the doors opened. I know what I am selling today.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate the best of the house before service</label>
+        <description>The plainest thing we had in was a masterpiece. I ate it standing up, and I will be telling people about it all day.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
