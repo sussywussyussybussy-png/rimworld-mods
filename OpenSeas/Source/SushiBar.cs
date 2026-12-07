@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SISTER BARS (sister, kept on both; SetSister, Sister; a button on the menu; in PoachCrowd, where a queuer gives
+// up, and the inspect text). Two bars on one map can be declared sisters from either one's menu. Sisters do not
+// win each other's followers by price. One who would give up queueing at a full bar is sent over to the sister
+// instead, if she is open with room in her own queue, and no reputation is lost for it. A bar has one sister;
+// declaring another, or ending it from either side, frees both. (The guest book was always one book for the
+// whole colony, so there is nothing to share there.)
+//
 // A PRICE WAR (markupWas, cutRun, priceDay; PriceWar in BarTick; the inspect text). Each bar notes once a day
 // whether its markup is lower than it was the day before, and for how many days running that has been so.
 // When two bars on one map have each cut their prices three days running, the town decides the colony's bars
@@ -1390,6 +1397,28 @@ namespace OpenSeas
             return closedWhy;
         }
 
+        // SISTER BARS
+        Building_SushiBar sister;
+        public Building_SushiBar Sister
+        {
+            get
+            {
+                if (sister != null && (sister.Destroyed || !sister.Spawned || sister.Map != Map || sister.sister != this)) sister = null;
+                return sister;
+            }
+        }
+
+        public void SetSister(Building_SushiBar other)
+        {
+            if (sister != null && sister.sister == this) sister.sister = null;
+            sister = null;
+            if (other == null || other == this) return;
+            if (other.sister != null && other.sister.sister == other) other.sister.sister = null;
+            other.sister = this;
+            sister = other;
+            Messages.Message(Label + " and " + other.Label + " are sister bars now: they leave each other's followers be, and a full queue at one is sent over to the other.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // A PRICE WAR
         float markupWas = -1f;
         public int cutRun;
@@ -1844,6 +1873,7 @@ namespace OpenSeas
             {
                 Building_SushiBar o = all[i];
                 if (o == null || o == this || !o.Spawned || o.following == null || o.following.Count == 0) continue;
+                if (o == Sister) continue;          // SISTER BARS
                 if (PriceNow > o.PriceNow * 0.8f + 0.0001f) continue;
                 Pawn won = o.following[o.following.Count - 1];
                 o.following.RemoveAt(o.following.Count - 1);
@@ -2200,6 +2230,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_Values.Look(ref starsShown, "starsShown", -1);
             Scribe_Values.Look(ref markupWas, "markupWas", -1f);
+            Scribe_References.Look(ref sister, "sister");
             Scribe_Values.Look(ref cutRun, "cutRun");
             Scribe_Values.Look(ref priceDay, "priceDay", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
@@ -4266,6 +4297,13 @@ namespace OpenSeas
                 if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1))
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
+                    Building_SushiBar over = Sister;        // SISTER BARS
+                    if (over != null && over.open && over.Hours && !over.BanquetOn && over.queue.Count < QueueMost && !over.queue.Contains(p))
+                    {
+                        over.queue.Add(p); over.queued.Add(now);
+                        MoteMaker.ThrowText(p.DrawPos, Map, "Sent over to " + over.Label, new Color(0.75f, 0.95f, 0.7f), 3.5f);
+                        continue;
+                    }
                     reputation = Mathf.Max(0f, reputation - 0.5f);
                     MoteMaker.ThrowText(p.DrawPos, Map, "Gave up queueing", new Color(1f, 0.5f, 0.4f), 3.5f);
                     continue;
@@ -7528,6 +7566,7 @@ if (BarProgress.FishOfDay != null)
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
+            if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
             if (cutRun >= 2) sb.AppendLine("Prices cut " + cutRun + " days running. If another bar here does the same for three days, the town will call it a price war.");
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
@@ -8543,6 +8582,20 @@ if (BarProgress.FishOfDay != null)
                 l.Label("The most a regular may owe: " + bar.tabLimit + " silver" + (bar.tabLimit >= 300 ? " (generous: regulars with a tab come back sooner)" : ""), -1f, (TipSignal?)new TipSignal("A plate dearer than the room left on a regular's tab goes on the tab up to this limit, and the rest is paid on the spot. At 300 or more the limit is a draw in itself: regulars who may run a tab come back a sixth sooner. A tab is at risk until it is settled, and one left a season is written off."));
                 bar.tabLimit = Mathf.RoundToInt(l.Slider(Mathf.Clamp(bar.tabLimit, 50, 500), 50f, 500f) / 10f) * 10;
                 l.CheckboxLabeled("Let tabs carry", ref bar.carryTabs, "A regular settles only what they owe past half the limit (" + (bar.tabLimit / 2) + " silver) at each visit, and the rest runs on. A tenth is added to a running tab each season. More is owed and more comes in, in time: but a tab left a season is still written off, and it will be a bigger one.");
+            }
+if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (click to change)" : "Declare a sister bar"))
+            {
+                // SISTER BARS
+                var sisters = new List<FloatMenuOption>();
+                foreach (Building_SushiBar candidate in bar.Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    if (candidate == null || candidate == bar || !candidate.Spawned) continue;
+                    Building_SushiBar pick = candidate;
+                    sisters.Add(new FloatMenuOption(pick.Label, delegate { bar.SetSister(pick); }));
+                }
+                if (bar.Sister != null) sisters.Add(new FloatMenuOption("End the sisterhood", delegate { bar.SetSister(null); }));
+                if (sisters.Count == 0) sisters.Add(new FloatMenuOption("There is no other bar on this map", null));
+                Find.WindowStack.Add(new FloatMenu(sisters));
             }
             l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             MenuHead(l, "Bookings and occasions");
