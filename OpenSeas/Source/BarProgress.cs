@@ -88,6 +88,7 @@ namespace OpenSeas
         public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
         public List<int> loyalCooks = new List<int>();  // cooks paid two: they turn offers down by themselves
         public bool loyalTold;                          // the rival has been laughed at once this feud
+        public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
@@ -567,6 +568,8 @@ namespace OpenSeas
                 if (bonusOnce == null) bonusOnce = new List<int>();
                 if (loyalCooks == null) loyalCooks = new List<int>();
             }
+            Scribe_Collections.Look(ref namedSets, "namedSets", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");

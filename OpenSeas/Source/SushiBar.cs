@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// QUALITY ON THE TEA SET (CompQuality on OS_TeaSet; SetQuality, SetTitle; in Finished with the ceremony;
+// BarWorld.namedSets, FameScroll.cs). The jade set is carved with a quality, like an art piece, from the carver's
+// Crafting. An excellent set or better adds a further half star to the ceremony, two stars in all. A legendary
+// set has a name of its own (always the same for that set): the review uses it, and the first time a ceremony
+// is made with it the name is written on the fame scroll with the bar and the host. A set carved before this
+// round counts as normal.
+//
 // SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
 // FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
 // year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
@@ -4091,6 +4098,24 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- quality on the tea set
+        // The set's quality as a number (normal for one with none), or -1 for no set.
+        static int SetQuality(Thing set)
+        {
+            if (set == null) return -1;
+            QualityCategory q;
+            return set.TryGetQuality(out q) ? (int)q : (int)QualityCategory.Normal;
+        }
+
+        static readonly string[] setFirst = { "Green", "Still", "Morning", "Quiet", "Thin", "Winter", "Last", "River", "Moon", "Patient" };
+        static readonly string[] setSecond = { "Hour", "Water", "Leaf", "Rain", "Mist", "Guest", "Shore", "Lantern", "Snow", "Tide" };
+        // A legendary set's own name: the same every time for the same set.
+        static string SetTitle(Thing set)
+        {
+            int n = set == null ? 0 : Mathf.Abs(set.thingIDNumber);
+            return "the " + setFirst[n % setFirst.Length] + " " + setSecond[(n / setFirst.Length) % setSecond.Length];
+        }
+
         // ---- the festival stall
         // FESTIVAL STALL: one plate of the festival's dish goes over the stall's counter.
         void Stall()
@@ -5968,11 +5993,36 @@ namespace OpenSeas
             if (hadCeremony)
             {
                 bool jadeSet = false;
+                int setQuality = -1; string setTitle = null;
+                try
+                {
+                    // QUALITY ON THE TEA SET
+                    Thing teaSet = InReach(TeaSetName);
+                    setQuality = SetQuality(teaSet);
+                    if (setQuality >= (int)QualityCategory.Legendary)
+                    {
+                        setTitle = SetTitle(teaSet);
+                        BarWorld sw = BarWorld.Get;
+                        if (sw != null)
+                        {
+                            if (sw.namedSets == null) sw.namedSets = new List<string>();
+                            bool setKnown = false;
+                            for (int si = 0; si < sw.namedSets.Count; si++) if (sw.namedSets[si].StartsWith(setTitle + ",")) setKnown = true;
+                            if (!setKnown)
+                            {
+                                sw.namedSets.Add(setTitle + ", a legendary jade tea set, first poured from at " + Label + (host != null ? " by " + host.LabelShort : ""));
+                                Messages.Message("The legendary jade tea set at " + Label + " has a name now: " + setTitle + ". It is written on the fame scroll.", new LookTargets(teaSet), MessageTypeDefOf.PositiveEvent, false);
+                            }
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] quality on the tea set: " + e, 81223617); }
+                if (setQuality >= (int)QualityCategory.Excellent) stars += 0.5f;
                 try { jadeSet = InReach(TeaSetName) != null; }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea set: " + e, 81223485); }
                 bool whisked = setDriver.matcha;
                 stars += (jadeSet ? 1.5f : 1f) + (whisked ? 0.5f : 0f);
-                why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (jadeSet ? " in the jade set" : "");
+                why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (setTitle != null ? " in " + setTitle : jadeSet ? (setQuality >= (int)QualityCategory.Excellent ? " in a jade set of rare workmanship" : " in the jade set") : "");
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
                 if (Rand.Chance(1f / 3f))
                 {
@@ -6856,7 +6906,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
-            if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine("Jade tea set in reach: the tea ceremony is worth a star and a half.");
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))

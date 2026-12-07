@@ -3807,7 +3807,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_TeaSet</defName>
     <label>jade tea set</label>
-    <description>A pot and cups cut from jade, thin enough for the tea to show through. It is not used up. Kept within reach of a sushi bar whose host makes the tea ceremony, the ceremony is worth a star and a half instead of one, and the host learns something of art from each one made with it.</description>
+    <description>A pot and cups cut from jade, thin enough for the tea to show through. It is not used up. Kept within reach of a sushi bar whose host makes the tea ceremony, the ceremony is worth a star and a half instead of one, and the host learns something of art from each one made with it. The set is carved with a quality: an excellent one or better is worth a further half star, and a legendary set has a name of its own, written on the fame scroll the first time tea is made in it.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/TeaSet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -3823,6 +3823,11 @@
     <thingCategories Inherit="False">
       <li>Manufactured</li>
     </thingCategories>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <RecipeDef>
