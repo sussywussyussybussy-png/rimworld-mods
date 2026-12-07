@@ -62,6 +62,8 @@ namespace OpenSeas
         public float bookStars;
         public int bookDay = -1;
         public Pawn graduate;           // an apprentice who has been offered a bar of their own, until one is built
+        public Pawn graduateTeacher;    // LINEAGE: who taught the graduate, and at which bar
+        public string graduateHouse;
         public float graduateRep;       // the reputation that bar will start with
         public List<Pawn> graduated = new List<Pawn>();        // those who have been offered one already
         public List<string> shownFish = new List<string>();    // rare kinds of fish a crowd has already come to see in a show tank
@@ -311,6 +313,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
             Scribe_References.Look(ref graduate, "graduate");
             Scribe_Values.Look(ref graduateRep, "graduateRep");
+            Scribe_References.Look(ref graduateTeacher, "graduateTeacher");
+            Scribe_Values.Look(ref graduateHouse, "graduateHouse");
             Scribe_Collections.Look(ref graduated, "graduated", LookMode.Reference);
             Scribe_Values.Look(ref bookLine, "bookLine");
             Scribe_Values.Look(ref bookStars, "bookStars");

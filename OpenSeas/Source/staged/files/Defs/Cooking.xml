@@ -4318,4 +4318,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- LINEAGE (SushiBar.cs, Finished): the teacher, when their pupil's bar earns five stars. -->
+  <ThoughtDef>
+    <defName>OS_PupilPraised</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>my pupil was praised</label>
+        <description>Somebody gave five stars to the one I taught. I said nothing, and went back to work, and was pleased all day.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LINEAGE (BarWorld.graduateTeacher, graduateHouse; teacher, teacherHouse, lineageLeft; in OpenForGraduate,
+// Finished, the inspect pane and the ledger). When an apprentice is offered a bar of their own, the world
+// remembers who taught them and at which bar. The graduate's bar keeps both: its inspect pane and ledger say
+// "of the house of ..." . Its first ten plates are each a quarter star better, on the teacher's name. And
+// every five-star review the pupil's bar earns gives the teacher, if they are still with the colony, a good
+// mood for a day (OS_PupilPraised).
+//
 // NIGHT OWLS (Diners.NightOwl; WakeOwls in LateShift; in Finished; ThoughtDef OS_NightOwlTip). One visitor in
 // four is a night owl, by the same fixed roll that gives them a purse. While a bar's late shift is on, night
 // owls among the visitors on the map do not sleep: every bar tick their rest is kept above half, and one who
@@ -1028,6 +1035,17 @@ namespace OpenSeas
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
         public bool twoHosts;               // TWO HOSTS: the apprentice serves beside the host at a long bar
+        public Pawn teacher;                // LINEAGE: who taught this bar's first host
+        public string teacherHouse;         // and at which bar, if it had a name
+        public int lineageLeft;             // plates still served on the teacher's name
+
+        public string LineageLine()
+        {
+            if (teacher == null && teacherHouse.NullOrEmpty()) return null;
+            string who = teacher == null ? "" : teacher.LabelShort;
+            return "Of the house of " + (teacherHouse.NullOrEmpty() ? who : teacherHouse + (who.Length > 0 ? " (" + who + ")" : "")) + ".";
+        }
+
         public Pawn rusher;                 // COOKED IN FRONT OF YOU: who last left to rush an order
         public int rushedAt = -99999;       // and when
         public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
@@ -1097,6 +1115,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref twoHosts, "twoHosts");
             Scribe_References.Look(ref rusher, "rusher");
+            Scribe_References.Look(ref teacher, "teacher");
+            Scribe_Values.Look(ref teacherHouse, "teacherHouse");
+            Scribe_Values.Look(ref lineageLeft, "lineageLeft");
             Scribe_Values.Look(ref rushedAt, "rushedAt", -99999);
             Scribe_Values.Look(ref lateShift, "lateShift");
             Scribe_Values.Look(ref lateOn, "lateOn");
@@ -1374,6 +1395,8 @@ namespace OpenSeas
             if (w.graduate != null || w.graduated.Contains(apprentice)) return;
             w.graduated.Add(apprentice);
             w.graduate = apprentice;
+            w.graduateTeacher = host;
+            w.graduateHouse = barName.NullOrEmpty() ? null : barName;
             w.graduateRep = Mathf.Round(reputation * 0.5f);
             Find.LetterStack.ReceiveLetter("An apprentice is ready",
                 apprentice.LabelShort + " has learned what " + Label + " has to teach (Social " + GraduateAt + "), and " + (host == null ? "the host" : host.LabelShort) + " says they are ready for a bar of their own.\n\nBuild another sushi bar, of either length. When it is finished it opens with " + apprentice.LabelShort + " as its host and a reputation of " + w.graduateRep.ToString("0") + ", half of this one's, and " + Label + " will want a new apprentice. There is no hurry: the offer stands until a bar is built.",
@@ -1396,6 +1419,8 @@ namespace OpenSeas
             }
             host = g;
             reputation = Mathf.Clamp(w.graduateRep, 0f, 100f);
+            teacher = w.graduateTeacher; teacherHouse = w.graduateHouse; lineageLeft = teacher == null ? 0 : 10;
+            w.graduateTeacher = null; w.graduateHouse = null;
             w.graduate = null;
             Find.LetterStack.ReceiveLetter(g.LabelShort + "'s own bar", g.LabelShort + " has a bar of their own. It opens with a reputation of " + reputation.ToString("0") + ", because people know who taught them. Give it a name and a stock of its own.", LetterDefOf.PositiveEvent, new LookTargets(this));
         }
@@ -4144,6 +4169,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] two-year soy at the bar: " + e, 81223523); }
             bool pickledPauper = !feast && purse == Diners.Pauper && def != null && def.defName == PickledName;
             if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
+            if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
             if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }
             bool shaved = false;
             try
@@ -4473,6 +4499,15 @@ namespace OpenSeas
         {
             reviews++;
             starSum += stars;
+            try
+            {
+                if (stars >= 5f && teacher != null && !teacher.Dead && teacher != host && teacher.Faction == Faction.OfPlayer && teacher.needs != null && teacher.needs.mood != null)
+                {
+                    ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PupilPraised");
+                    if (proud != null) teacher.needs.mood.thoughts.memories.TryGainMemory(proud);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a teacher's pride: " + e, 81223531); }
             if (AnniversaryOn) weight *= 2;
             if (stars >= 5f && Time.realtimeSinceStartup >= nextShamisen)
             {
@@ -4612,6 +4647,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            if (LineageLine() != null) sb.AppendLine(LineageLine());
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
@@ -5609,6 +5645,7 @@ namespace OpenSeas
             // The house, the staff, the rival and the regulars, each under its own heading; a heading with
             // nothing under it is not shown.
             var houseLines = new List<string>();
+            if (bar.LineageLine() != null) houseLines.Add(bar.LineageLine() + (bar.lineageLeft > 0 ? " The next " + bar.lineageLeft + " plates are served on that name." : ""));
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
