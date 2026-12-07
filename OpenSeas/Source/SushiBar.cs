@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// READING THE PARTY (PartyRead, ReadWord, readTold; ReadParty in BarTick; the held-seat order and the inspect
+// string). A seat held for a booked party that has not come is held for an hour, and nobody knows whether
+// they are late or not coming. A host with Social 10 or better, standing at the post, can tell once half the
+// hour has gone: a message says which it is, and from then the "Give the held seat away" order and the
+// inspect string say it too ("they are only late" or "they are not coming"). The read is always right. A
+// lesser host, or one away from the post, learns nothing until the hour is up, as before.
+//
 // WORD FROM THE HOUSEHOLD (sentBy, sentName, sentCount; in Bookings, Finished and the booking book's lines). A
 // bar with a regular household is recommended by it. When a day's booking is a new name (not a party coming
 // back, not a household), one time in four it comes on a household's word: a message says who sent them.
@@ -3373,6 +3380,25 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // READING THE PARTY
+        public int readTold;        // the heldUntil of the hold the host has already read
+        public bool PartyRead
+        {
+            get
+            {
+                int now = Find.TickManager.TicksGame;
+                if (heldUntil <= now || heldUntil - now > 1250) return false;
+                if (host == null || host.skills == null || !HostAtPost) return readTold == heldUntil;
+                return readTold == heldUntil || host.skills.GetSkill(SkillDefOf.Social).Level >= 10;
+            }
+        }
+        public string ReadWord { get { return heldLate ? "they are only late, and will come" : "they are not coming"; } }
+        void ReadParty()
+        {
+            if (heldUntil <= 0 || readTold == heldUntil || !PartyRead) return;
+            readTold = heldUntil;
+            Messages.Message(host.LabelShort + " has read the " + (bookName.NullOrEmpty() ? "booked" : bookName) + " party's lateness at " + Label + ": " + ReadWord + "." + (heldLate ? " Keep the seat." : " The seat can be given away."), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
         // WORD FROM THE HOUSEHOLD
         public string sentBy, sentName;
         public int sentCount;
@@ -3924,6 +3950,7 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
+            Scribe_Values.Look(ref readTold, "readTold");
             Scribe_Values.Look(ref sentBy, "sentBy");
             Scribe_Values.Look(ref sentName, "sentName");
             Scribe_Values.Look(ref sentCount, "sentCount");
@@ -5723,6 +5750,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { ReadParty(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the party: " + e, 81223710); }
             try { PatronPost(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's letters: " + e, 81223700); }
             try { MasterVisit(now); }
@@ -9691,7 +9720,7 @@ if (BarProgress.FishOfDay != null)
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
-            if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
+            if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
             else if (weddingStage == 2) sb.AppendLine("THE WEDDING: " + weddingServed + "/" + weddingGuests + " fed, centrepiece " + (weddingCake ? "served" : "not yet") + ".");
@@ -10022,7 +10051,7 @@ if (BarProgress.FishOfDay != null)
                 yield return new Command_Action
                 {
                     defaultLabel = "Give the held seat away",
-                    defaultDesc = "A seat is being held for a party that booked and has not come. Give it to whoever is first in the queue. If the party never comes, the seat has earned for the hour. If they are only late, they find it gone: the booking is lost and they leave a one-star review that counts double. There are " + queue.Count + " in the queue.",
+                    defaultDesc = (PartyRead ? "THE HOST'S READ: " + ReadWord + ".\n\n" : "") + "A seat is being held for a party that booked and has not come. Give it to whoever is first in the queue. If the party never comes, the seat has earned for the hour. If they are only late, they find it gone: the booking is lost and they leave a one-star review that counts double. There are " + queue.Count + " in the queue.",
                     icon = ledgerIcon,
                     action = delegate { GiveHeldSeat(); }
                 };
