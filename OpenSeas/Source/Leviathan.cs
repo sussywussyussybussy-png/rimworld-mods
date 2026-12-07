@@ -56,6 +56,15 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE HORN AT THE BOARD (hornChosen; HornOrder, from MapComponentTick every 250 ticks; CanChooseHorn, ChooseHorn;
+// the catch board's "Blow the horn" order). While word of the kin stands and nobody has yet blown the horn
+// (WORD SENT AHEAD), the catch board can name the colonist who is to do it. From then on nobody else blows it
+// at dusk by chance. When dusk comes (19h to 21h) the chosen colonist, if awake and free, goes and takes a shell
+// horn into their pack (the nearest one they can reach), then walks to the nearest shore cell (open ground
+// beside sea water, unroofed), and there blows it, with everything WORD SENT AHEAD gives: the whale the word
+// brings passes calm and calls back to them. If they cannot do it in time it waits for the next dusk. The
+// order is dropped when the word lapses, the horn is blown, or the chosen one dies or leaves the colony.
+//
 // THE CALL AT SEA (deckCalm, deckUsed; DeckCall, from InPath; OS_CalledFromDeck). A ship of the colony's with
 // somebody aboard who knows the call (callers, THE HORN HANDED ON) is not simply run down. The first time the
 // passing whale finds that ship right in its way, the one who knows the call blows it from the deck: the horn
@@ -381,6 +390,7 @@ namespace OpenSeas
         void WordAhead()
         {
             if (!kinWord || songAnswered || WhaleAbout) return;
+            if (HornChosenValid) return;                    // THE HORN AT THE BOARD: the chosen one blows it, nobody else
             int hour = GenLocalDate.HourOfDay(map);
             if (hour < 19 || hour > 21) return;
             ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
@@ -409,8 +419,84 @@ namespace OpenSeas
         public string KinLine()
         {
             if (!kinWord || WhaleAbout) return null;
+            if (!songAnswered && HornChosenValid) return "The traders' word is that the kin are near. " + hornChosen.LabelShort + " is to blow the shell horn from the shore at dusk.";       // THE HORN AT THE BOARD
             return songAnswered ? "The traders' word is that the kin are near. The shell horn has been blown from the shore: the whale that comes will pass calm."
                                 : "The traders' word is that the kin are near. A shell horn blown out of doors at dusk will be heard.";
+        }
+
+        // THE HORN AT THE BOARD
+        public Pawn hornChosen;
+        public bool CanChooseHorn { get { return kinWord && !songAnswered && !WhaleAbout; } }
+        public void ChooseHorn(Pawn p)
+        {
+            if (p == null || !CanChooseHorn) return;
+            hornChosen = p;
+            Messages.Message(p.LabelShort + " is to blow the shell horn out to sea at dusk, from the shore.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+        bool HornChosenValid
+        {
+            get { return hornChosen != null && !hornChosen.Dead && !hornChosen.Destroyed && hornChosen.Faction == Faction.OfPlayer; }
+        }
+        IntVec3 ShoreNear(IntVec3 from)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(from, 50f, true))
+            {
+                if (!c.InBounds(map) || !c.Standable(map) || Sea.IsSeaWater(c, map) || c.Roofed(map)) continue;
+                for (int k = 0; k < 4; k++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[k];
+                    if (n.InBounds(map) && Sea.IsSeaWater(n, map)) return c;
+                }
+            }
+            return IntVec3.Invalid;
+        }
+        void HornOrder()
+        {
+            if (hornChosen == null) return;
+            if (!CanChooseHorn || !HornChosenValid) { hornChosen = null; return; }
+            Pawn p = hornChosen;
+            if (!p.Spawned || p.Map != map) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour < 19 || hour > 21) return;
+            if (p.Downed || !p.Awake() || p.InMentalState || p.Drafted) return;
+            ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
+            if (hornDef == null) return;
+            bool carried = p.inventory != null && p.inventory.innerContainer != null && p.inventory.innerContainer.Contains(hornDef);
+            if (!carried)
+            {
+                if (p.CurJobDef == JobDefOf.TakeInventory) return;
+                Thing horn = null; float best = float.MaxValue;
+                List<Thing> horns = map.listerThings.ThingsOfDef(hornDef);
+                for (int i = 0; i < horns.Count; i++)
+                {
+                    Thing h = horns[i];
+                    if (h == null || !h.Spawned || h.IsForbidden(p) || !p.CanReserveAndReach(h, PathEndMode.Touch, Danger.Some)) continue;
+                    float d = h.Position.DistanceToSquared(p.Position);
+                    if (d < best) { best = d; horn = h; }
+                }
+                if (horn == null) return;
+                Job take = JobMaker.MakeJob(JobDefOf.TakeInventory, horn);
+                take.count = 1;
+                p.jobs.TryTakeOrderedJob(take, JobTag.Misc);
+                return;
+            }
+            IntVec3 shore = ShoreNear(p.Position);
+            if (!shore.IsValid) return;
+            if (!p.Position.InHorDistOf(shore, 2.5f))
+            {
+                if (p.CurJobDef == JobDefOf.Goto) return;
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, shore);
+                p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+                return;
+            }
+            hornChosen = null;
+            songAnswered = true;
+            hornBlower = p;
+            Play("OS_Leviathan_Horn");
+            MoteMaker.ThrowText(p.DrawPos, map, "Blows the shell horn from the shore", new Color(0.75f, 0.9f, 1f), 5f);
+            Messages.Message("As the board ordered, " + p.LabelShort + " took a shell horn down to the shore at dusk and blew it out to sea. The whale the traders' word brings will pass calm.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            try { Teach(p); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn at the board, the call learned: " + e, 81223744); }
         }
 
         // THE CALL AT SEA
@@ -729,6 +815,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref callers, "callers", LookMode.Reference);
             Scribe_Collections.Look(ref calledAway, "calledAway", LookMode.Reference);
             Scribe_Collections.Look(ref deckCalm, "deckCalm", LookMode.Reference);
+            Scribe_References.Look(ref hornChosen, "hornChosen");
             Scribe_Collections.Look(ref deckUsed, "deckUsed", LookMode.Reference);
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
@@ -796,6 +883,11 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] gathered off the sand: " + e, 81223685); }
                 try { Drift(); Stain(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick drifts: " + e, 81223667); }
+            }
+            if (tick % 250 == 113 && hornChosen != null)
+            {
+                try { HornOrder(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn at the board: " + e, 81223745); }
             }
             if (tick % 2500 == 1337)
             {

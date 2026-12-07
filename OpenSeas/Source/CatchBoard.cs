@@ -723,6 +723,29 @@ namespace OpenSeas
             }
             catch (Exception) { cookOff.Disable("Not now."); }
             yield return cookOff;
+            // THE HORN AT THE BOARD (Leviathan.cs): name who is to blow the horn while the traders' word of the kin stands
+            LeviathanSea hornSea = null;
+            try { hornSea = LeviathanSea.For(Map); } catch (Exception) { }
+            if (hornSea != null && hornSea.CanChooseHorn)
+            {
+                LeviathanSea hs = hornSea;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Blow the horn",
+                    defaultDesc = "The traders say the kin are near. Choose who is to take a shell horn down to the shore at dusk and blow it out to sea, so the whale that comes passes calm. Nobody else will blow it by chance once someone is chosen." + (hs.hornChosen != null ? "\n\nChosen now: " + hs.hornChosen.LabelShort + "." : ""),
+                    icon = readIcon,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                        {
+                            Pawn who = p;
+                            opts.Add(new FloatMenuOption(who.LabelShort, delegate { hs.ChooseHorn(who); }));
+                        }
+                        if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                };
+            }
             List<ThingDef> slipFish = null;
             try { slipFish = DiveFish(Map); } catch (Exception) { }
             Command_Action slip = new Command_Action
