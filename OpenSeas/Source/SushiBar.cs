@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// YESTERDAY'S FISH (heldBack, StaleDays; where Serve has settled on a plate; a line in the ledger and the bar's
+// text). The critic and a magnate are not handed a dish whose fish was three days landed or more when it was
+// cooked (CompDish.age) while a dish of the same fish cooked fresher stands in the stock ring: the freshest
+// such dish goes out instead, of the same kind of dish if there is one, and the old plate stays for somebody
+// who minds less. The bar counts the plates held back, in the ledger under the regulars and in its own text.
+// Flights and sets are not looked at, and neither is a dish from before freshness was kept (age below 0).
+//
 // THE TANK AT FEEDING TIME (feedRush, set in FeedTanks; in BarMap.DrawTankFish; TankBubble.png). For five
 // seconds of game time after a bar feeds its tank, the fish drawn in every tank by that bar leave their rounds
 // and crowd into the corner the food went in at (the far right), jostling a little, and a few bubbles rise
@@ -1820,6 +1827,8 @@ namespace OpenSeas
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
         public const int FeedScraps = 3, StarveDays = 3;
+        public int heldBack;                                // YESTERDAY'S FISH: plates kept from the critic or a magnate
+        public const float StaleDays = 3f;
         public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
         public const int RushTicks = 300;
         public int fedRun;                                  // FAT FISH: days running the tank has been fed
@@ -2443,6 +2452,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref restEvery, "restEvery");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Values.Look(ref flightsSold, "flightsSold");
+            Scribe_Values.Look(ref heldBack, "heldBack");
             Scribe_Collections.Look(ref praiseNames, "praiseNames", LookMode.Value);
             Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
             Scribe_Collections.Look(ref monthNames, "monthNames", LookMode.Value);
@@ -6633,6 +6643,30 @@ namespace OpenSeas
                 else pick = from.RandomElement();
             }
             if (pick == null) return false;
+            try
+            {
+                // YESTERDAY'S FISH
+                CompDish old = pick.TryGetComp<CompDish>();
+                if (old != null && old.fish != null && old.age >= StaleDays && diner != null && !BanquetOn && (Critic.Is(diner) || Diners.Purse(diner) == Diners.Magnate))
+                {
+                    Thing fresher = null;
+                    float freshAge = old.age;
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        CompDish o = stock[i] == pick ? null : stock[i].TryGetComp<CompDish>();
+                        if (o == null || o.fish != old.fish || o.age < 0f || o.age >= StaleDays) continue;
+                        bool sameKind = stock[i].def == pick.def, bestSame = fresher != null && fresher.def == pick.def;
+                        if (fresher == null || (sameKind && !bestSame) || (sameKind == bestSame && o.age < freshAge)) { fresher = stock[i]; freshAge = o.age; }
+                    }
+                    if (fresher != null)
+                    {
+                        pick = fresher;
+                        heldBack++;
+                        MoteMaker.ThrowText(DrawPos, Map, "The fresher plate for " + diner.LabelShort, new Color(0.8f, 0.95f, 1f), 3.5f);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] yesterday's fish: " + e, 81223654); }
             CompDish cd = pick.TryGetComp<CompDish>();
             def = pick.def;
             quality = cd == null ? 2 : (int)cd.Quality;
@@ -7950,6 +7984,7 @@ if (BarProgress.FishOfDay != null)
             if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
+            if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
             {
@@ -9180,6 +9215,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
+            if (bar.heldBack > 0) regularLines.Add("Plates of old fish held back from the critic and magnates, a fresher one sent instead: " + bar.heldBack + ".");
             Section(l, "The regulars", regularLines);
             List<string> complaintLines = bar.ComplaintLines();
             if (complaintLines.Count > 0) Section(l, "The complaint book", complaintLines);
