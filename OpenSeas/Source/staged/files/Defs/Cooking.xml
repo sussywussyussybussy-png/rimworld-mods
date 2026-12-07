@@ -5432,4 +5432,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- COOK OF THE MONTH (Building_SushiBar.MonthRoll): the cook with the most five-star mentions last quadrum. -->
+  <ThoughtDef>
+    <defName>OS_CookOfTheMonth</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cook of the month</label>
+        <description>My name is chalked on the sign outside the bar. More people asked who made their plate than asked after anybody else.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

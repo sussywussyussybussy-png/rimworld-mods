@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COOK OF THE MONTH (monthNames, monthFives, monthOf, cookOfMonth; MonthRoll from BarTick and Praise; the sign's
+// chalk in BarMap.MapComponentOnGUI; OS_CookOfTheMonth). The bar counts each cook's five-star mentions by
+// quadrum. When the quadrum turns, the cook with the most (at least one) is the cook of the month for the
+// next one: a message, a good mood that lasts the quadrum if they are on the map, their name chalked under
+// the price on the bar's signboard, and a line in the ledger. A quadrum with no mentions leaves nobody.
+//
 // THE COOK COMES OUT (CookBow from Finished, BowTaken; JobDriver_TakeBow, OS_TakeBow; OS_MetTheCook). When an
 // admirer has eaten, or a five-star review sends its compliments to the cook, and that cook is on the map,
 // awake, not drafted, doing nothing that matters (idle, wandering or at leisure) and within twenty-five cells,
@@ -1190,6 +1196,10 @@ namespace OpenSeas
         public int flightsSold;
         public int pairings;                        // PAIRING: flights poured with sake, a cup to a plate
         public bool lastFlight;                     // what Serve last handed over was a flight (not saved)
+        public List<string> monthNames = new List<string>();    // COOK OF THE MONTH: this quadrum's mentions, by cook
+        public List<int> monthFives = new List<int>();
+        public int monthOf = -1, cookOfMonthFives;              // the quadrum being counted (days passed / 15)
+        public string cookOfMonth;                              // last quadrum's winner, or null
         public List<string> praiseNames = new List<string>();   // cooks named in five-star reviews
         public List<int> praiseFives = new List<int>();         // and how many such reviews each has
         public string fanOf;                        // an admirer is coming for anything by this cook
@@ -1771,6 +1781,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref flightsSold, "flightsSold");
             Scribe_Collections.Look(ref praiseNames, "praiseNames", LookMode.Value);
             Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
+            Scribe_Collections.Look(ref monthNames, "monthNames", LookMode.Value);
+            Scribe_Collections.Look(ref monthFives, "monthFives", LookMode.Value);
+            Scribe_Values.Look(ref monthOf, "monthOf", -1);
+            Scribe_Values.Look(ref cookOfMonth, "cookOfMonth");
+            Scribe_Values.Look(ref cookOfMonthFives, "cookOfMonthFives");
             Scribe_Values.Look(ref fanOf, "fanOf");
             Scribe_Values.Look(ref fanUntil, "fanUntil");
             Scribe_Values.Look(ref firstDoy, "firstDoy", -1);
@@ -2932,6 +2947,16 @@ namespace OpenSeas
         void Praise(string cook)
         {
             if (cook.NullOrEmpty()) return;
+            try
+            {
+                // COOK OF THE MONTH
+                MonthRoll();
+                int m = monthNames.IndexOf(cook);
+                if (m < 0) { monthNames.Add(cook); monthFives.Add(0); m = monthNames.Count - 1; }
+                while (monthFives.Count < monthNames.Count) monthFives.Add(0);
+                monthFives[m]++;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook of the month's count: " + e, 81223583); }
             int at = praiseNames.IndexOf(cook);
             if (at < 0) { praiseNames.Add(cook); praiseFives.Add(0); at = praiseNames.Count - 1; }
             while (praiseFives.Count < praiseNames.Count) praiseFives.Add(0);
@@ -2942,6 +2967,30 @@ namespace OpenSeas
             Messages.Message(cook + " has now been named in " + praiseFives[at] + " five-star reviews at " + Label + ". Somebody will come asking for anything by them: keep a plate of theirs in the stock.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // COOK OF THE MONTH: when the quadrum has turned, name the cook with the most mentions in the one gone by.
+        void MonthRoll()
+        {
+            if (monthNames == null) monthNames = new List<string>();
+            if (monthFives == null) monthFives = new List<int>();
+            int now = GenDate.DaysPassed / 15;
+            if (monthOf < 0) { monthOf = now; return; }
+            if (now == monthOf) return;
+            bool next = now == monthOf + 1;
+            monthOf = now;
+            string best = null; int most = 0;
+            for (int i = 0; i < monthNames.Count && i < monthFives.Count; i++)
+                if (monthFives[i] > most) { most = monthFives[i]; best = monthNames[i]; }
+            monthNames.Clear(); monthFives.Clear();
+            cookOfMonth = next ? best : null;
+            cookOfMonthFives = cookOfMonth == null ? 0 : most;
+            if (cookOfMonth == null || !Spawned) return;
+            Pawn cook = null;
+            foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == cookOfMonth) { cook = c; break; }
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookOfTheMonth");
+            if (cook != null && th != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(th);
+            Messages.Message(cookOfMonth + " is " + Label + "'s cook of the month, named in " + most + (most == 1 ? " five-star review" : " five-star reviews") + " last quadrum. Their name is chalked on the sign.", cook != null ? new LookTargets(cook) : new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // For the ledger: the cooks the reviews have named.
         public string PraiseLine()
         {
@@ -2949,6 +2998,7 @@ namespace OpenSeas
             var sb = new StringBuilder();
             for (int i = 0; i < praiseNames.Count && i < praiseFives.Count; i++)
                 sb.Append((i == 0 ? "" : ", ") + praiseNames[i] + " " + praiseFives[i]);
+            if (!cookOfMonth.NullOrEmpty()) sb.Append(". Cook of the month: " + cookOfMonth + " (" + cookOfMonthFives + " last quadrum)");
             return sb.ToString();
         }
 
@@ -3276,6 +3326,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
             try { StageLockIn(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] staging the lock-in: " + e, 81223563); }
+            try { if (this.IsHashIntervalTick(2500)) MonthRoll(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook of the month: " + e, 81223584); }
             try { SeasonChange(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's change: " + e, 81223571); }
             try { DinnerBell(); }
@@ -7813,6 +7865,14 @@ namespace OpenSeas
                         at2.y = UI.screenHeight - at2.y;
                         int left = near.LimitLeft;
                         GenMapUI.DrawThingLabel(at2, near.limitDef.label + ": " + (near.LimitGone || left <= 0 ? "gone" : left == 1 ? "last one" : left + " left"), left <= 1 ? new Color(1f, 0.6f, 0.4f) : new Color(0.92f, 0.92f, 0.88f));
+                    }
+                    if (!near.cookOfMonth.NullOrEmpty())
+                    {
+                        // COOK OF THE MONTH
+                        under.z -= 0.3f;
+                        Vector2 at3 = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                        at3.y = UI.screenHeight - at3.y;
+                        GenMapUI.DrawThingLabel(at3, "Cook of the month: " + near.cookOfMonth, new Color(1f, 0.95f, 0.7f));
                     }
                 }
             }
