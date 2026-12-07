@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE POINTED-AT FISH, COOKED TO ORDER (cookPointed on the menu; PointOrders in BarTick). A diner who points at
+// a fish in the tank and finds no dish of it in stock no longer waits on luck. With the tick on (it is, by
+// default) the bar puts a bill of its own on the nearest counter or stove that can make a dish of the style
+// they like (raw, if they have no preference): one plate, at the top of the list, and allowed to use that
+// fish only among all the fish there are. One order a diner. A cook still has to make it in time; the order
+// stays on the list if they do not, and can be deleted like any bill.
+//
 // FOLLOWERS' NIGHT (fansNightDay, fansNightTick, fansNightMade; FansNight; the gizmo, PickGuest, Finished). A bar
 // with ten or more in its following (so: on a map with two bars) can hold an evening for them, once a season,
 // from a button on the bar. Until the day is over its followers are picked for its seats before almost
@@ -711,6 +718,43 @@ namespace OpenSeas
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
+        public bool cookPointed = true;                     // a pointed-at fish with no dish of it is ordered from the kitchen
+        List<int> pointOrdered = new List<int>();           // diners whose pointed-at fish has been ordered already (not saved)
+
+        void PointOrders()
+        {
+            if (!cookPointed || !Spawned || !open || BanquetOn) return;
+            if (pointOrdered.Count > 40) pointOrdered.RemoveRange(0, 20);
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.jobs == null || pointOrdered.Contains(p.thingIDNumber)) continue;
+                JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || !d.Unserved) continue;
+                ThingDef fish = PointedAt(p);
+                if (fish == null || DishOf(fish) != null) continue;
+                pointOrdered.Add(p.thingIDNumber);
+                int taste = Diners.Taste(p);
+                Building_WorkTable table;
+                RecipeDef recipe = RecipeFor(taste == Diners.Any ? Diners.Raw : taste, out table);
+                if (recipe == null || table == null) recipe = RecipeFor(Diners.Raw, out table);
+                if (recipe == null || table == null || table.billStack == null) continue;
+                Bill_Production bill = recipe.MakeNewBill() as Bill_Production;
+                if (bill == null) continue;
+                bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+                bill.repeatCount = 1;
+                List<ThingDef> allFish = FishTiers.AllFish;
+                for (int k = 0; k < allFish.Count; k++)
+                    if (allFish[k] != null && allFish[k] != fish) bill.ingredientFilter.SetAllow(allFish[k], false);
+                bill.ingredientFilter.SetAllow(fish, true);
+                table.billStack.AddBill(bill);
+                int at = table.billStack.IndexOf(bill);
+                if (at > 0) table.billStack.Reorder(bill, -at);
+                MoteMaker.ThrowText(p.DrawPos, Map, "Ordered: the " + fish.label, new Color(0.8f, 0.95f, 1f), 3.5f);
+                Messages.Message(p.LabelShort + " pointed at the " + fish.label + " at " + Label + " and there is no dish of it: one " + recipe.ProducedThingDef.label + " of it has been ordered at the " + table.LabelShort + ".", new LookTargets(table), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
         public int fansNightDay = -1, fansNightTick = -1;   // followers' night: the day it is held, and when the last one was called
         public bool fansNightMade;                          // one of them has been made a regular tonight
         public const int FansNeeded = 10, FansEvery = 15 * 60000;
@@ -932,6 +976,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
+            Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
             Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
             Scribe_Values.Look(ref fansNightMade, "fansNightMade");
@@ -1849,6 +1894,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
             if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
+            try { PointOrders(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ordering a pointed-at fish: " + e, 81223507); }
             try { PoachCrowd(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] poaching the crowd: " + e, 81223505); }
             try { EarlyQueue(now); }
@@ -4694,7 +4741,7 @@ namespace OpenSeas
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1260f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1290f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -4750,6 +4797,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             MenuHead(l, "The kitchen");
+            l.CheckboxLabeled("Cook a pointed-at fish to order", ref bar.cookPointed, "When a diner points at a fish in the tank and there is no dish of it, the bar puts one plate of it on the nearest counter's bills, at the top, to be made of that fish only. A cook still has to make it before the diner's patience runs out.");
             l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
             bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
             MenuHead(l, "The dishes");
