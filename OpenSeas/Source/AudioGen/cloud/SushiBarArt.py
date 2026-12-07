@@ -1414,3 +1414,24 @@ def ambergris():
 
 
 ambergris()
+
+
+def menu_stand():
+    # a small wooden lectern seen from the front, a sheet of paper with brushed lines on its slope
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 420, 362, 470], fill=(0, 0, 0, 60))
+    d.rectangle([236, 250, 276, 440], fill=(120, 78, 44, 255), outline=(52, 32, 18, 255), width=8)
+    d.rectangle([180, 430, 332, 456], fill=(104, 66, 38, 255), outline=(52, 32, 18, 255), width=8)
+    d.polygon([(120, 110), (392, 110), (420, 280), (92, 280)], fill=(150, 100, 58, 255), outline=(52, 32, 18, 255))
+    d.line([(120, 110), (392, 110), (420, 280), (92, 280), (120, 110)], fill=(52, 32, 18, 255), width=10)
+    d.polygon([(150, 130), (362, 130), (382, 260), (130, 260)], fill=(240, 232, 208, 255))
+    for i in range(5):
+        y = 150 + i * 22
+        d.line([(160 - i * 3, y), (330 + i * 3 - (i % 2) * 60, y)], fill=(40, 36, 34, 255), width=7)
+    d.ellipse([340, 228, 366, 254], fill=(190, 40, 34, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'MenuStand.png')
+
+
+menu_stand()

@@ -563,6 +563,7 @@ namespace OpenSeas
             }
             return null;
         }
+        public static bool MenuStandNear(Building_SushiBar bar) { return Near(bar, "OS_MenuStand"); }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }

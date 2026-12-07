@@ -4132,4 +4132,33 @@
       <li>Manufactured</li>
     </thingCategories>
   </ThingDef>
+
+  <!-- MENU TO READ (BarProgress.MenuStandNear; SushiBar.cs, Finished): a diner whose taste is not in stock chooses from the menu and is not let down. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_MenuStand</defName>
+    <label>menu stand</label>
+    <description>A small lectern with the day's menu written out on it, for people to read before they sit. With one within reach of a sushi bar, a diner who came wanting a kind of dish the bar does not have chooses from what there is and is not let down by it: the review loses nothing. Best set by the waiting bench.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/MenuStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

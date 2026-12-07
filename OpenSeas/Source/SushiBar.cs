@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MENU TO READ (OS_MenuStand; BarProgress.MenuStandNear; in Finished). A menu stand is a small lectern with
+// the day's menu on it, set within reach of a bar (best by the waiting bench). With one there, a diner
+// whose taste the stock could not meet is not disappointed: they read the menu before sitting and chose
+// from what there was ("having read the menu and chosen from it"), so the half star is not lost. The sale
+// is still counted as a taste the bar could not meet, so the ledger and cook-to-order know what to make.
+//
 // COOKED IN FRONT OF YOU (rusher, rushedAt; in RushOrder and Finished). The bar remembers who left to rush
 // an order and when. The first plate served within three hours of that which was cooked by that same person
 // (CompDish.madeBy, kept on the diner's job as cookName) is the one the order was rushed for: if their
@@ -3602,6 +3608,7 @@ namespace OpenSeas
             {
                 if (Diners.StyleOf(def) == taste) { stars += 0.5f; why += ", just what they wanted"; }
                 else if (SignOfDay && BarProgress.IsFishOfDay(fish)) { stars += 0.5f; why += ", having come for the fish on the sign"; }
+                else if (BarProgress.MenuStandNear(this)) { why += ", having read the menu and chosen from it (they had hoped for " + Diners.TasteLabel(taste) + ")"; }
                 else { stars -= 0.5f; why += ", though they wanted " + Diners.TasteLabel(taste); }
             }
             bool ofDay = BarProgress.IsFishOfDay(fish);
