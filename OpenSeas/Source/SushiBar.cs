@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WORD FROM THE HOUSEHOLD (sentBy, sentName, sentCount; in Bookings, Finished and the booking book's lines). A
+// bar with a regular household is recommended by it. When a day's booking is a new name (not a party coming
+// back, not a household), one time in four it comes on a household's word: a message says who sent them.
+// That party treats its first evening kindly: each of them who dines tips half as much again ("sent by the
+// ... household, and minded to be pleased"), whether or not they got what they asked for. If they did get it
+// they are remembered as any party is, and may become a household in their turn. The bar counts how many
+// parties have come this way (sentCount).
+//
 // HOUSEHOLD'S SEAT (houseSeat, HouseSeatKept; the "Named seat" button in the booking book; in the seating
 // loop, Finished and the inspect string). One regular household may be given the bar's last seat as their
 // own, with a small brass plate. On an evening that household has booked, nobody else is sat in that seat
@@ -3365,6 +3373,9 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // WORD FROM THE HOUSEHOLD
+        public string sentBy, sentName;
+        public int sentCount;
         // HOUSEHOLD'S SEAT
         public string houseSeat;
         public bool HouseSeatKept
@@ -3913,6 +3924,9 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && households == null) households = new List<string>();
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
+            Scribe_Values.Look(ref sentBy, "sentBy");
+            Scribe_Values.Look(ref sentName, "sentName");
+            Scribe_Values.Look(ref sentCount, "sentCount");
             Scribe_Values.Look(ref heldLate, "heldLate");
             Scribe_Values.Look(ref confirmDay, "confirmDay", -1);
             Scribe_Values.Look(ref confirmed, "confirmed");
@@ -7368,7 +7382,8 @@ namespace OpenSeas
                 int inDays = Mathf.Max(0, tableDue - GenDate.DaysPassed);
                 lines.Add("The " + tableName + " party mean to come back " + (inDays == 0 ? "any day now" : "in about " + inDays + (inDays == 1 ? " day" : " days")) + ", for " + WishLabel(tableWish) + " (" + tableEvenings + (tableEvenings == 1 ? " evening" : " evenings") + " to their liking so far).");
             }
-            if (households.Count > 0) lines.Add("Regular households: " + string.Join(", ", households.ToArray()) + ".");
+            if (households.Count > 0) lines.Add("Regular households: " + string.Join(", ", households.ToArray()) + "." + (sentCount > 0 ? " They have sent " + sentCount + (sentCount == 1 ? " party" : " parties") + " to the bar." : ""));
+            if (!sentName.NullOrEmpty() && bookings > 0 && bookName == sentName) lines.Add("Tonight's " + sentName + " party come on the word of the " + sentBy + " household.");
             if (n == 0) lines.Add("Nothing is booked.");
             return lines;
         }
@@ -7420,6 +7435,12 @@ namespace OpenSeas
                 bookings = n;
                 confirmed = false; confirmDay = -1;
                 bookName = bookNames.RandomElement();
+                sentBy = null; sentName = null;         // WORD FROM THE HOUSEHOLD
+                if (!back && households.Count > 0 && !households.Contains(bookName) && bookName != tableName && Rand.Chance(0.25f))
+                {
+                    sentBy = households.RandomElement(); sentName = bookName; sentCount++;
+                    Messages.Message("The " + bookName + " party, who have booked at " + Label + " this evening, say the " + sentBy + " household sent them. They are minded to be pleased.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
                 bookWish = BarProgress.FishOfDay != null && Rand.Chance(0.3f) ? WishDay : Rand.RangeInclusive(Diners.Raw, Diners.Stew);
                 if (back)
                 {
@@ -9112,6 +9133,7 @@ namespace OpenSeas
                     {
                         bool house = households.Contains(tn);
                         if (house) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a household that always books here"; }
+                        if (!sentName.NullOrEmpty() && tn == sentName && !sentBy.NullOrEmpty()) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", sent by the " + sentBy + " household, and minded to be pleased"; }     // WORD FROM THE HOUSEHOLD
                         if (house && houseSeat == tn) { tip *= 1.25f; why += ", at their own seat, their name on a brass plate"; }       // HOUSEHOLD'S SEAT
                         if (granted || house)
                         {
