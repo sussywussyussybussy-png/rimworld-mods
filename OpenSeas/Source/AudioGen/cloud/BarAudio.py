@@ -259,7 +259,34 @@ def hand_bell(name):
     ring(buf, 0.22, parts, 4.5, 0.9)
     save(name, buf)
 
+# ---- more tunes for the house musician: a slow one, a bright one, and one for festival nights only.
+
+def tune(name, secs, notes):
+    n = int(secs * RATE); b = [0.0] * n
+    for k, (at, f, length, g) in enumerate(notes): pluck(b, at, f, length, g, k + 21)
+    save(name, b)
+
+def more_tunes():
+    A, Bb, D, E, F = 220.0, 233.1, 293.7, 329.6, 349.2
+    # slow: long notes climbing and settling, with the low string under the last
+    tune('Shamisen2', 4.0, [(0.00, A, 1.0, 1.0), (0.60, D, 0.9, 0.9), (1.20, E, 0.9, 0.9), (1.80, F, 0.7, 1.0),
+                            (2.15, E, 1.0, 0.9), (2.75, D, 1.2, 1.0), (2.78, A / 2, 1.2, 0.5)])
+    # bright: quick, an octave up, with the repeated notes a plectrum likes
+    tune('Shamisen3', 3.4, [(0.00, A * 2, 0.3, 1.0), (0.14, A * 2, 0.3, 0.8), (0.28, Bb * 2, 0.3, 0.9), (0.42, A * 2, 0.4, 1.0),
+                            (0.64, F, 0.3, 0.9), (0.78, E, 0.3, 0.9), (0.92, F, 0.3, 0.9), (1.06, A * 2, 0.5, 1.0),
+                            (1.34, D * 2, 0.3, 1.0), (1.48, D * 2, 0.3, 0.8), (1.62, A * 2, 0.4, 0.9), (1.90, F, 0.3, 0.9),
+                            (2.04, E, 0.4, 0.9), (2.26, D, 1.1, 1.0), (2.28, D * 2, 1.0, 0.5)])
+    # festival: a dance, in the brighter scale (D, E, F sharp, A, B), struck in pairs
+    Fs, B = 370.0, 493.9
+    tune('ShamisenFestival1', 3.8, [(0.00, D, 0.3, 1.0), (0.00, A * 2, 0.3, 0.6), (0.20, D, 0.2, 0.7), (0.30, Fs, 0.3, 1.0),
+                                    (0.50, A * 2, 0.3, 1.0), (0.70, A * 2, 0.2, 0.7), (0.80, B, 0.3, 1.0), (1.00, A * 2, 0.4, 1.0),
+                                    (1.30, Fs, 0.3, 0.9), (1.50, E, 0.3, 0.9), (1.60, Fs, 0.2, 0.7), (1.80, A * 2, 0.3, 1.0),
+                                    (2.00, B, 0.3, 1.0), (2.20, D * 2, 0.4, 1.0), (2.50, B, 0.2, 0.8), (2.60, A * 2, 0.3, 0.9),
+                                    (2.80, D * 2, 0.9, 1.0), (2.82, D, 0.9, 0.6)])
+
 if __name__ == '__main__':
+    more_tunes()
+
     hand_bell('HandBell1')
 
     simmer('Simmer1', 51)

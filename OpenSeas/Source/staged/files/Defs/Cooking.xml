@@ -2583,10 +2583,13 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen3</clipPath></li>
         </grains>
         <volumeRange><min>40</min><max>46</max></volumeRange>
         <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
         <distRange><min>8</min><max>40</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
       </li>
     </subSounds>
   </SoundDef>
@@ -5034,4 +5037,21 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- MORE TUNES (BarAudio.py: more_tunes; Building_SushiBar.Tune): the dance the musician plays on festival nights only. -->
+  <SoundDef>
+    <defName>OS_Bar_ShamisenFestival</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/ShamisenFestival1</clipPath></li>
+        </grains>
+        <volumeRange><min>42</min><max>48</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>45</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

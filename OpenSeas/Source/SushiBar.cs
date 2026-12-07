@@ -2410,13 +2410,16 @@ namespace OpenSeas
         }
 
         // The phrase again, every few seconds of real time, for as long as they are playing.
+        bool festTune;
         void Tune()
         {
             if (!MusicNow) return;
             float real = Time.realtimeSinceStartup;
             if (real < nextTune) return;
-            nextTune = real + 4.2f;
-            Sound("OS_Bar_Shamisen");
+            nextTune = real + 4.6f;
+            // MORE TUNES: one of three phrases, never the same twice running; on a festival night the dance, turn about with them
+            festTune = FestivalNow && !festTune;
+            Sound(festTune ? "OS_Bar_ShamisenFestival" : "OS_Bar_Shamisen");
         }
 
         void PickMusician()
