@@ -110,6 +110,8 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BOOKING BOOK (BookingLines; the "Booking book" button): see BookingBook.cs.
+//
 // THE COUPLE COME BACK (BarWorld.coupleA, coupleB, coupleDay, coupleWed, coupleCalled; Regulars.Couple and
 // OtherHalf; CoupleVisit in BarTick; lines in Wedding and Finished). When a wedding is a success, two of the
 // guests still at the bar (of one faction) are taken for the pair and become regulars together; the letter
@@ -3306,6 +3308,90 @@ namespace OpenSeas
             }
         }
 
+        // BOOKING BOOK: everything the bar has been asked to do, a line or two each.
+        public List<string> BookingLines()
+        {
+            List<string> lines = new List<string>();
+            int now = Find.TickManager.TicksGame;
+            int day = GenLocalDate.DayOfYear(Map);
+            List<Thing> stock = Stock();
+            int plates = 0, legendary = 0;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                plates += stock[i].stackCount;
+                QualityCategory q;
+                if (stock[i].TryGetQuality(out q) && q == QualityCategory.Legendary) legendary += stock[i].stackCount;
+            }
+            bool cake = InReach(CakeName) != null;
+            lines.Add("In the stock now: " + plates + (plates == 1 ? " plate" : " plates") + ", " + legendary + " legendary" + (cake ? ", and a pressed cake" : "") + ".");
+            lines.Add("");
+            int n = 0;
+            if (bookings > 0 && bookedDay == day)
+            {
+                n++;
+                lines.Add("Tonight from " + BookHour + "h: " + bookings + (bookings == 1 ? " seat" : " seats") + " in the name of " + bookName + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "") + ".");
+                lines.Add(plates >= bookings ? "    There are plates for them." : "    There are not enough plates for them.");
+            }
+            if (weddingStage >= 1)
+            {
+                n++;
+                int inDays = (weddingDay - day + 60) % 60;
+                if (weddingStage == 2) lines.Add("THE WEDDING, now: " + weddingServed + " of " + weddingGuests + " fed, the centrepiece " + (weddingCake ? "served" : "not yet") + ".");
+                else lines.Add("A wedding " + (inDays == 0 ? "this evening" : inDays == 1 ? "tomorrow evening" : "in " + inDays + " days") + ", from " + BookHour + "h: " + weddingGuests + " guests and one legendary dish for the centrepiece.");
+                int need = weddingGuests - weddingServed;
+                lines.Add("    Plates: " + plates + " of the " + need + " still needed. Centrepiece: " + (weddingCake ? "served" : legendary > 0 ? "a legendary dish is in the stock" : "no legendary dish in the stock") + ". Cake: " + (cake ? "one is in reach" : "none") + ".");
+            }
+            if (banquetStage >= 1)
+            {
+                n++;
+                if (banquetStage == 1) lines.Add("A banquet is asked for (accept or decline): " + BanquetCourses(false) + ", " + banquetPer + " plates of each, for " + banquetPay + " silver.");
+                else if (banquetStage == 2) lines.Add("A banquet in " + (Mathf.Max(0, banquetAt - now) / (float)Day).ToString("0.#") + " days: " + BanquetCourses(false) + ", " + banquetPer + " plates of each, for " + banquetPay + " silver.");
+                else lines.Add("THE BANQUET, now: " + BanquetCourses(true) + ".");
+                if (banquetFish != null) lines.Add("    The magnate asks for " + banquetFish.label + ", " + banquetPer + " plates of it.");
+                if (banquetDrinks) lines.Add("    A drink is wanted with every plate.");
+            }
+            if (festivalStage >= 1) { n++; lines.Add(festivalStage == 2 ? "THE FESTIVAL, now: " + festivalPlates + " plates served." : "The festival is this evening."); }
+            else
+            {
+                for (int d = 1; d <= 5; d++)
+                    if (FestivalDate((day + d) % 60)) { n++; lines.Add("The festival is in " + d + (d == 1 ? " day." : " days.")); }
+            }
+            BarWorld w = BarWorld.Get;
+            if (w != null)
+            {
+                if (w.birthday != null && w.birthdayBar == this)
+                {
+                    n++;
+                    ThingDef usual = Regulars.Usual(w.birthday);
+                    lines.Add("Tonight: " + w.birthday.LabelShort + "'s birthday, with friends.");
+                    if (usual != null) lines.Add("    Their usual is " + usual.label + ": " + (InReach(usual.defName) != null ? "in the stock." : "not in the stock."));
+                    lines.Add("    A pressed cake would be cut for them: " + (cake ? "one is in reach." : "none in reach."));
+                }
+                if (w.regulars != null)
+                    for (int d = 1; d <= 5; d++)
+                        for (int i = 0; i < w.regulars.Count; i++)
+                        {
+                            Pawn r = w.regulars[i];
+                            if (r == null || r.Dead || Regulars.BirthdayOf(r) != (day + d) % 60) continue;
+                            n++;
+                            ThingDef usual = Regulars.Usual(r);
+                            lines.Add("In " + d + (d == 1 ? " day: " : " days: ") + r.LabelShort + "'s birthday" + (usual != null ? " (their usual is " + usual.label + ")" : "") + ".");
+                        }
+                if (Regulars.OtherHalf(w.coupleA) != null && w.coupleDay >= 0)
+                {
+                    int inDays = (w.coupleDay - day + 60) % 60;
+                    if (inDays <= 5 && GenDate.DaysPassed != w.coupleWed)
+                    {
+                        n++;
+                        lines.Add((inDays == 0 ? "Tonight: " : "In " + inDays + (inDays == 1 ? " day: " : " days: ")) + "the wedding anniversary of " + w.coupleA.LabelShort + " and " + w.coupleB.LabelShort + ".");
+                    }
+                }
+            }
+            if (exportDef != null) { n++; lines.Add("Export order: " + exportCount + " " + exportDef.label + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver, " + (Mathf.Max(0, exportUntil - now) / (float)Day).ToString("0.#") + " days left."); }
+            if (n == 0) lines.Add("Nothing is booked.");
+            return lines;
+        }
+
         // THE COUPLE COME BACK: on the day of the year they were married, the pair are sent for.
         void CoupleVisit()
         {
@@ -4998,6 +5084,13 @@ namespace OpenSeas
                 action = delegate { Find.WindowStack.Add(new Dialog_BarMenu(this)); }
             };
             if (ledgerIcon == null) ledgerIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarLedger", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Booking book",
+                defaultDesc = "Tonight's and the coming days' bookings in one place: seats booked by name, weddings, banquets, the festival, birthdays and anniversaries, with what each has asked for and whether the stock would answer it.",
+                icon = ledgerIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_BookingBook(this)); }
+            };
             yield return new Command_Action
             {
                 defaultLabel = "Ledger",
