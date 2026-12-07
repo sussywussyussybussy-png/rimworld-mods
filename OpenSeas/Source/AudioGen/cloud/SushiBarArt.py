@@ -106,12 +106,15 @@ def tank():
     for k in range(6):
         x, y = rnd.uniform(110, W - 130), rnd.uniform(300, 420)
         d.line([(x, y + 60), (x + rnd.uniform(-20, 20), y)], fill=(60, 140, 90, 255), width=10)
-    for i, c in enumerate([(240, 126, 84), (226, 226, 232), (206, 46, 54), (250, 210, 90), (140, 160, 184)]):
-        x, y = 150 + i * 160 + rnd.uniform(-20, 20), 150 + rnd.uniform(0, 180)
-        fl = 1 if i % 2 else -1
-        d.ellipse([x - 54, y - 26, x + 54, y + 26], fill=c + (255,))
-        d.polygon([(x - fl * 50, y), (x - fl * 92, y - 30), (x - fl * 92, y + 30)], fill=c + (255,))
-        d.ellipse([x + fl * 30 - 6, y - 12, x + fl * 30 + 6, y], fill=(20, 20, 26, 255))
+    # CLEAR GLASS: no painted fish (the real ones are drawn swimming by the bar's map component); a faint
+    # ripple of light on the water instead
+    rip = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rip)
+    for k in range(9):
+        x, y = rnd.uniform(110, W - 330), rnd.uniform(120, 340)
+        w = rnd.uniform(120, 220)
+        rd.arc([x, y, x + w, y + w * 0.36], 200, 340, fill=(214, 244, 250, 70), width=7)
+        rd.arc([x + 30, y + 26, x + w - 20, y + 26 + w * 0.3], 20, 150, fill=(214, 244, 250, 44), width=5)
+    img.alpha_composite(rip); d = ImageDraw.Draw(img)
     d.line([(100, 110), (W - 110, 110)], fill=(190, 230, 240, 160), width=8)
     d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, outline=(170, 200, 210, 255), width=8)
     d.rounded_rectangle([W - 150, 54, W - 70, 96], radius=10, fill=(40, 44, 52, 255))
@@ -784,14 +787,15 @@ def show_tank():
         x, y = rnd.uniform(110, W - 130), rnd.uniform(290, 420)
         d.line([(x, y + 70), (x + rnd.uniform(-22, 22), y)], fill=(56, 146, 96, 255), width=10)
     d.polygon([(660, 470), (700, 380), (760, 400), (800, 350), (850, 470)], fill=(120, 112, 110, 255))
-    cols = [(240, 126, 84), (226, 226, 232), (206, 46, 54), (250, 210, 90), (140, 160, 184), (250, 150, 190), (90, 200, 170)]
-    for i, c in enumerate(cols):
-        x, y = 160 + i * 180 + rnd.uniform(-24, 24), 160 + rnd.uniform(0, 170)
-        fl = 1 if i % 2 else -1
-        d.ellipse([x - 54, y - 26, x + 54, y + 26], fill=c + (255,))
-        d.polygon([(x - fl * 50, y), (x - fl * 92, y - 30), (x - fl * 92, y + 30)], fill=c + (255,))
-        d.ellipse([x - 30, y - 20, x + 20, y - 8], fill=(255, 255, 255, 70))
-        d.ellipse([x + fl * 30 - 6, y - 12, x + fl * 30 + 6, y], fill=(20, 20, 26, 255))
+    # CLEAR GLASS: no painted fish (the real ones are drawn swimming by the bar's map component); a faint
+    # ripple of light on the water instead
+    rip = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rip)
+    for k in range(13):
+        x, y = rnd.uniform(110, W - 330), rnd.uniform(120, 340)
+        w = rnd.uniform(120, 220)
+        rd.arc([x, y, x + w, y + w * 0.36], 200, 340, fill=(226, 248, 252, 84), width=7)
+        rd.arc([x + 30, y + 26, x + w - 20, y + 26 + w * 0.3], 20, 150, fill=(214, 244, 250, 44), width=5)
+    img.alpha_composite(rip); d = ImageDraw.Draw(img)
     d.rounded_rectangle([54, 70, W - 66, H - 80], radius=18, outline=(214, 236, 242, 255), width=8)
     d.rounded_rectangle([120, 44, W - 132, 84], radius=14, fill=(52, 54, 62, 255))
     d.rounded_rectangle([140, 56, W - 152, 74], radius=8, fill=(214, 244, 255, 255))
