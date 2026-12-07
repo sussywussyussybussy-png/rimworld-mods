@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// NUMBERED TICKETS (tickets on the menu; in QueueTidy; ticketCalled). With "Numbered tickets for the queue"
+// ticked and a waiting bench within six cells, only the first two in the line are kept at the bench. The
+// rest hold a ticket: they are not walked back when they drift off, so they go about their visit and the
+// doorway stays clear, and they keep their place. They will wait three times as long as a plain queuer
+// before giving up (the bench alone makes it twice). When one of them comes up to second in the line their
+// number is called ("Number up!") and they are walked back to the bench like anybody else. The place in
+// the line is still drawn over each head.
+//
 // HOUSE COLOURS (houseColour on the menu; HouseColours, HouseColourNames, NameColour; BarMap.DrawCrests,
 // crestMats; in MapComponentOnGUI). The menu has a button that steps through the house colours: none, red,
 // gold, green, sky, violet, white. A bar with a colour has its crest, a small round mark in that colour,
@@ -1614,6 +1622,8 @@ namespace OpenSeas
         public const int QueueMost = 4, QueueFor = 2500;
         List<int> greeted = new List<int>();                // ids of regulars met at the door, until their plate (not saved)
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
+        public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
+        List<int> ticketCalled = new List<int>();           // ids of those whose number has been called (not saved)
         List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
         int benchCups;                                      // cups poured at the bench since the last pot was used up
 
@@ -1754,6 +1764,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
+            Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
             Scribe_Values.Look(ref norenNight, "norenNight", -1);
@@ -3476,6 +3487,7 @@ namespace OpenSeas
             while (queued.Count < queue.Count) queued.Add(now);
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
             if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
+            if (queue.Count == 0 && ticketCalled.Count > 0) ticketCalled.Clear();
             for (int i = queue.Count - 1; i >= 0; i--)
             {
                 Pawn p = queue[i];
@@ -3497,12 +3509,19 @@ namespace OpenSeas
                         MoteMaker.ThrowText(p.DrawPos, Map, "Tea while they wait", new Color(0.75f, 0.95f, 0.7f), 3.5f);
                     }
                 }
-                if (now - queued[i] > QueueFor * (bench != null ? 2 : 1))
+                bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
+                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1))
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     reputation = Mathf.Max(0f, reputation - 0.5f);
                     MoteMaker.ThrowText(p.DrawPos, Map, "Gave up queueing", new Color(1f, 0.5f, 0.4f), 3.5f);
                     continue;
+                }
+                if (ticketed) continue;                 // they keep their place and wander
+                if (tickets && bench != null && !ticketCalled.Contains(p.thingIDNumber))
+                {
+                    ticketCalled.Add(p.thingIDNumber);
+                    if (!p.Position.InHorDistOf(bench.Position, 2.9f)) { MoteMaker.ThrowText(p.DrawPos, Map, "Number up!", new Color(1f, 0.9f, 0.5f), 3.5f); Sound("OS_Bar_HandBell"); }
                 }
                 if (p.CurJobDef == JobDefOf.Goto) continue;
                 if (bench != null ? p.Position.InHorDistOf(bench.Position, 2.9f) : p.Position.InHorDistOf(Position, 6.9f)) continue;
@@ -7012,6 +7031,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
             if (l.ButtonText("House colour: " + Building_SushiBar.HouseColourNames[bar.HouseColourNow] + "  (click to change; a crest on the noren and lantern, and the name over the door)")) bar.houseColour = (bar.HouseColourNow + 1) % Building_SushiBar.HouseColours.Length;
+            l.CheckboxLabeled("Numbered tickets for the queue (needs a waiting bench)", ref bar.tickets, "Only the first two in the line wait at the bench. The rest hold a numbered ticket: they wander, keep their place, wait three times as long before giving up, and are called back when they are second in line.");
             l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
