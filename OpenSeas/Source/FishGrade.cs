@@ -225,27 +225,58 @@ namespace OpenSeas
         // The meat of every sea creature carries a quality too (the bosses' excepted: theirs starts OS_).
         static readonly Dictionary<ThingDef, int> meatMethod = new Dictionary<ThingDef, int>();
 
+        static List<ThingDef> seaMeats;
+
+        // The meat of the sea's creatures: what they give when butchered (fish animals give fish instead), the great
+        // creatures' own excepted, and any meat a land animal also gives (that is not sea meat, whoever else gives it).
+        // It carries a quality, and the kitchen takes it where it takes fish (Dishes.Init, Cooking.cs).
+        public static List<ThingDef> SeaMeats
+        {
+            get
+            {
+                if (seaMeats != null) return seaMeats;
+                seaMeats = new List<ThingDef>();
+                var land = new HashSet<ThingDef>();
+                foreach (PawnKindDef k in DefDatabase<PawnKindDef>.AllDefsListForReading)
+                {
+                    try
+                    {
+                        ThingDef race = k == null ? null : k.race;
+                        if (race == null || race.race == null || !race.race.Animal) continue;
+                        if (FishKinds.OfRace(race) != null || race.defName == FishKinds.Pattern) continue;      // gives fish, not meat
+                        if (IsBoss(race) || !GradedKind(k)) continue;
+                        ThingDef meat = race.race.meatDef;
+                        if (meat == null || meat.defName == null || meat.defName.StartsWith("OS_")) continue;
+                        if (meat.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(meat.thingClass)) continue;
+                        if (!meatMethod.ContainsKey(meat)) meatMethod[meat] = MethodOfRace(race);
+                        if (!seaMeats.Contains(meat)) seaMeats.Add(meat);
+                    }
+                    catch (Exception e) { Log.Warning("[Open Seas] rarity: the meat of " + (k == null ? "?" : k.defName) + ": " + e.Message); }
+                }
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                {
+                    if (d.race == null || !d.race.Animal || d.race.meatDef == null || !seaMeats.Contains(d.race.meatDef)) continue;
+                    if (FishKinds.OfRace(d) != null || IsBoss(d)) continue;
+                    bool sea = false;
+                    foreach (PawnKindDef k in DefDatabase<PawnKindDef>.AllDefsListForReading) if (k.race == d && GradedKind(k)) { sea = true; break; }
+                    if (!sea) land.Add(d.race.meatDef);
+                }
+                seaMeats.RemoveAll(delegate(ThingDef m) { return land.Contains(m); });
+                return seaMeats;
+            }
+        }
+
+        public static bool IsSeaMeat(ThingDef d) { return d != null && SeaMeats.Contains(d); }
+
         public static int AttachMeat()
         {
             int n = 0;
-            foreach (PawnKindDef k in DefDatabase<PawnKindDef>.AllDefsListForReading)
+            foreach (ThingDef meat in SeaMeats)
             {
-                try
-                {
-                    ThingDef race = k == null ? null : k.race;
-                    if (race == null || race.race == null || !race.race.Animal) continue;
-                    if (FishKinds.OfRace(race) != null || race.defName == FishKinds.Pattern) continue;      // gives fish, not meat
-                    if (IsBoss(race) || !GradedKind(k)) continue;
-                    ThingDef meat = race.race.meatDef;
-                    if (meat == null || meat.defName == null || meat.defName.StartsWith("OS_")) continue;
-                    if (meat.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(meat.thingClass)) continue;
-                    if (!meatMethod.ContainsKey(meat)) meatMethod[meat] = MethodOfRace(race);
-                    if (meat.comps == null) meat.comps = new List<CompProperties>();
-                    if (HasComp(meat)) continue;
-                    meat.comps.Add(new CompProperties_FishGrade { meat = true });
-                    n++;
-                }
-                catch (Exception e) { Log.Warning("[Open Seas] rarity: the meat of " + (k == null ? "?" : k.defName) + ": " + e.Message); }
+                if (meat.comps == null) meat.comps = new List<CompProperties>();
+                if (HasComp(meat)) continue;
+                meat.comps.Add(new CompProperties_FishGrade { meat = true });
+                n++;
             }
             return n;
         }

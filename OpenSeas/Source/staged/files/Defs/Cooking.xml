@@ -113,8 +113,8 @@
 
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_GrilledFish</defName>
-    <label>grilled fish</label>
-    <description>A whole fish, scored and grilled over a hard heat until the skin blisters. Any stove will do it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
+    <label>grilled seafood</label>
+    <description>A fish, or a cut from some other creature of the sea, scored and grilled over a hard heat until the skin blisters. Any stove will do it.\n\nA dish has a quality. Better fish, fresher fish and a better cook make a better dish; a better dish lifts the mood more, feeds a little more, and sells for a great deal more.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/GrilledFish</texPath>
     </graphicData>
@@ -448,9 +448,9 @@
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_GrilledFish</defName>
     <soundWorking>OS_Kitchen_Sizzle</soundWorking>
-    <label>grill fish</label>
-    <description>Score a fish and grill it hard. Any fish will do; finer and fresher fish make a better dish.</description>
-    <jobString>Grilling fish.</jobString>
+    <label>grill aquatic animal</label>
+    <description>Score a fish, or a cut of any sea creature's meat (shark, crab, walrus, whale, whatever the sea gave), and grill it hard. Any of it will do; finer and fresher catch makes a better dish.</description>
+    <jobString>Grilling seafood.</jobString>
     <workAmount>400</workAmount>
     <ingredients>
       <li>

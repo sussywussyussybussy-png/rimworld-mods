@@ -612,6 +612,7 @@ namespace OpenSeas
         {
             List<ThingDef> fish = FishTiers.AllFish;
             int recipes = 0;
+            List<ThingDef> seaMeat = FishGrade.SeaMeats;
             foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
             {
                 if (r == null || r.defName == null || !r.defName.StartsWith("OS_Dish_") || r.defName.StartsWith("OS_Dish_Signature")) continue;
@@ -624,6 +625,14 @@ namespace OpenSeas
                     if (r.fixedIngredientFilter != null) r.fixedIngredientFilter.SetAllow(fish[i], true);
                     if (r.defaultIngredientFilter != null) r.defaultIngredientFilter.SetAllow(fish[i], true);
                 }
+                // and the meat of the sea's other creatures: shark, crab, walrus, whale (FishGrade.SeaMeats)
+                if (r.ingredients != null && r.ingredients.Count > 0 && r.ingredients[0].filter != null)
+                    for (int i = 0; i < seaMeat.Count; i++) r.ingredients[0].filter.SetAllow(seaMeat[i], true);
+                for (int i = 0; i < seaMeat.Count; i++)
+                {
+                    if (r.fixedIngredientFilter != null) r.fixedIngredientFilter.SetAllow(seaMeat[i], true);
+                    if (r.defaultIngredientFilter != null) r.defaultIngredientFilter.SetAllow(seaMeat[i], true);
+                }
             }
             AddPart(StatDefOf.MarketValue, true);
             AddPart(StatDefOf.Nutrition, false);
@@ -631,7 +640,7 @@ namespace OpenSeas
             catch (Exception e) { Log.Warning("[Open Seas] the scroll of names: " + e.Message); }
             int[] n = new int[4];
             for (int i = 0; i < fish.Count; i++) { int t = FishTiers.Of(fish[i]); if (t >= 0 && t < 4) n[t]++; }
-            Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) in " + recipes + " recipes.");
+            Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) and " + seaMeat.Count + " kinds of sea meat in " + recipes + " recipes.");
         }
 
         static void AddPart(StatDef stat, bool isPrice)
@@ -665,6 +674,7 @@ namespace OpenSeas
                 Thing ing = ingredients[i];
                 if (ing == null) continue;
                 int t = FishTiers.Of(ing.def);
+                if (t < 0 && FishGrade.IsSeaMeat(ing.def)) t = FishTiers.Common;      // the meat of a sea creature counts as common fish
                 if (t < 0) continue;
                 float w = Mathf.Max(1, ing.stackCount);
                 tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
