@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HOT SAKE (HotSake; in Finished at the wait and at the pour). In winter, a bar with a lit campfire or a stove
+// that is burning or powered within its stock ring warms its sake. While it pours sake and has a bottle in
+// reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
+// warmed, and nobody who drinks it makes a scene. The bar's pane says when the sake is being warmed.
+//
 // RATTLED (rattledDay, rattledUsed, rattledWhy; Rattle in BarTick; Rattled; in Finished). The opposite of
 // collected. A host who that day was drafted, was bleeding, or got into a social fight is rattled for the
 // evening: the first long wait of the night costs half a star more than it would, and the review says the host
@@ -3280,6 +3285,32 @@ namespace OpenSeas
 
         // The family meal: in the hour before opening, whoever of the host and the apprentice can is sent to eat a
         // staff meal from the stock ring.
+        // HOT SAKE: winter, and a fire or a working stove in the ring.
+        static readonly string[] sakeFires = { "Campfire", "FueledStove", "ElectricStove" };
+        public bool HotSake
+        {
+            get
+            {
+                if (!Spawned || BarProgress.SeasonIndex(Map) != 3) return false;
+                for (int k = 0; k < sakeFires.Length; k++)
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(sakeFires[k]);
+                    if (def == null) continue;
+                    List<Thing> all = Map.listerThings.ThingsOfDef(def);
+                    for (int i = 0; i < all.Count; i++)
+                    {
+                        Thing t = all[i];
+                        if (t == null || !t.Spawned || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                        CompRefuelable fuel = t.TryGetComp<CompRefuelable>();
+                        if (fuel != null) { if (fuel.HasFuel) return true; continue; }
+                        CompPowerTrader power = t.TryGetComp<CompPowerTrader>();
+                        if (power != null && power.PowerOn) return true;
+                    }
+                }
+                return false;
+            }
+        }
+
         // RATTLED: shaken today, not yet charged for, and no tea to put it right.
         public bool Rattled { get { return Spawned && rattledDay == GenLocalDate.DayOfYear(Map) && !rattledUsed && collectedDay != rattledDay; } }
 
@@ -5987,7 +6018,11 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223402); }
             if (known) waited /= 2;
             bool music = MusicNow;
-            if (music) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
+            if (music) waited = waited * 3 / 4;
+            bool hotSake = false;
+            try { hotSake = pourSake && !BanquetOn && HotSake && Sake() != null; }      // HOT SAKE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] hot sake: " + e, 81223623); }
+            if (hotSake) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
             else if (waited > 1200 && Collected) { collectedUsed = true; why += ", after a long wait that " + (host != null ? host.LabelShort : "the host") + ", collected, carried off without a ripple"; }
@@ -6311,9 +6346,9 @@ namespace OpenSeas
                         why += ", each plate with its own small cup of sake";
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
-                    else why += ", with sake";
+                    else why += hotSake ? ", with sake warmed at the fire" : ", with sake";
                     if (paired) { }
-                    else if (Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
+                    else if (!hotSake && Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
                     else if (regular && !feast && Rand.Chance(1f / 3f))
                     {
                         // a second bottle, bought whole and left behind the bar with their name on it
@@ -7112,6 +7147,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
             if (Rattled) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and is rattled: the first long wait tonight costs half a star more. A cup of tea before opening would settle them.");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
