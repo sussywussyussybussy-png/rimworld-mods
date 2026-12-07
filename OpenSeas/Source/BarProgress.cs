@@ -592,6 +592,22 @@ namespace OpenSeas
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
+        // THE SHAMISEN: the quality of the best shamisen on a stand near this bar (-1 if there is none).
+        public static int ShamisenRank(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Shamisen");
+            if (def == null || bar == null || !bar.Spawned) return -1;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            int best = -1;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                QualityCategory q;
+                int rank = all[i].TryGetQuality(out q) ? (int)q : 2;
+                if (rank > best) best = rank;
+            }
+            return best;
+        }
         // THE DISPLAY CASE: the rank (0 none, 1 awful to 7 legendary) of the best plate on show near this bar.
         public static int CaseRank(Building_SushiBar bar)
         {

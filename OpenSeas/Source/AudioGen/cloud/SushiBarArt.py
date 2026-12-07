@@ -1206,3 +1206,25 @@ def dinner_bell():
 
 
 dinner_bell()
+
+
+def shamisen():
+    # a shamisen leaning on a low wooden stand: square pale body, long dark neck, three pegs, three strings
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(120, 470), (392, 470), (360, 430), (152, 430)], fill=(96, 62, 36, 255), outline=(44, 26, 14, 255))
+    d.line([(170, 432), (150, 340)], fill=(70, 44, 24, 255), width=16)
+    d.line([(342, 432), (362, 340)], fill=(70, 44, 24, 255), width=16)
+    d.line([(214, 330), (372, 60)], fill=(40, 24, 14, 255), width=30)
+    d.line([(214, 330), (372, 60)], fill=(92, 56, 30, 255), width=18)
+    for k, (px, py) in enumerate([(344, 96), (358, 74), (372, 52)]):
+        d.line([(px - 30, py - 16), (px + 30, py + 16)], fill=(226, 214, 190, 255), width=10)
+    d.rounded_rectangle([110, 280, 290, 440], radius=26, fill=(236, 226, 204, 255), outline=(70, 44, 24, 255), width=14)
+    d.rectangle([180, 380, 220, 396], fill=(70, 44, 24, 255))
+    for off in (-8, 0, 8):
+        d.line([(200 + off, 388), (364 + off * 0.6, 70)], fill=(250, 246, 230, 255), width=3)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Shamisen.png')
+
+
+shamisen()

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE SHAMISEN (OS_Shamisen; BarProgress.ShamisenRank; MusicPct; in the diner's wait and the inspect pane).
+// A real instrument on a stand, built within six cells of the bar; it has a quality, from the builder's hand.
+// The house musician plays the best one in reach, and its quality sets how much longer diners will wait
+// while they play: awful 15%, poor 20%, normal 25%, good 30%, excellent 35%, masterwork 42%, legendary 50%.
+// With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
+// flat quarter for everybody). The inspect pane says which is being played.
+//
 // THE DINNER BELL (OS_DinnerBell; BarProgress.DinnerBellNear; DinnerBell in BarTick; bellAt; OS_Bar_HandBell).
 // A hand bell within six cells of the bar. The bar only serves what lies in its stock ring, so a plate a
 // diner is waiting for that is finished at a far stove sits there until a hauler gets round to it. With the
@@ -1916,7 +1923,7 @@ namespace OpenSeas
         public int PatienceAt(IntVec3 seat)
         {
             int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
-            if (MusicNow) p = p * 5 / 4;
+            if (MusicNow) p = p * (100 + MusicPct) / 100;
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
             return p;
         }
@@ -2366,6 +2373,17 @@ namespace OpenSeas
         public bool MusicNow
         {
             get { return musician != null && Spawned && musician.Spawned && musician.Map == Map && PlayDef != null && musician.CurJobDef == PlayDef && musician.Position.InHorDistOf(Position, 6.9f); }
+        }
+
+        // THE SHAMISEN: how many percent longer diners wait while the musician plays, by the instrument.
+        static readonly int[] musicPcts = { 15, 20, 25, 30, 35, 42, 50 };
+        public int MusicPct
+        {
+            get
+            {
+                int rank = BarProgress.ShamisenRank(this);
+                return rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
+            }
         }
 
         public static bool CanPlay(Pawn p)
@@ -5522,7 +5540,7 @@ namespace OpenSeas
             if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
             if (CornerOn) sb.AppendLine("The first seat is the regulars' corner.");
             if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first three diners will be seated at once.");
-            if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing: diners wait a quarter longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
+            if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
@@ -5698,7 +5716,7 @@ namespace OpenSeas
             yield return new Command_Action
             {
                 defaultLabel = musician == null ? "Pick a musician" : "Musician: " + musician.LabelShort,
-                defaultDesc = "A colonist with a passion for art, to play at this bar of an evening. From " + MusicFrom + "h, while somebody is seated, they stand by the bar and play: diners wait a quarter longer without minding, each tipped plate brings two silver more, and the musician learns a little Artistic.",
+                defaultDesc = "A colonist with a passion for art, to play at this bar of an evening. From " + MusicFrom + "h, while somebody is seated, they stand by the bar and play: diners wait longer without minding (15% on the musician's own battered shamisen, 15% to 50% on a shamisen built on a stand by the bar, by its quality), each tipped plate brings two silver more, and the musician learns a little Artistic.",
                 icon = hostIcon,
                 action = delegate { PickMusician(); }
             };
