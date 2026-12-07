@@ -1518,3 +1518,23 @@ def old_iron():
 
 
 old_iron()
+
+
+def patron_seat():
+    # a round stool seen from above at an angle: dark legs, a deep red silk cushion with gold piping and a tassel
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([110, 380, 402, 450], fill=(0, 0, 0, 60))
+    for x in (150, 330):
+        d.rectangle([x, 300, x + 32, 430], fill=(70, 44, 26, 255), outline=(30, 18, 10, 255), width=8)
+    d.ellipse([96, 200, 416, 380], fill=(104, 66, 38, 255), outline=(40, 24, 12, 255), width=10)
+    d.ellipse([106, 150, 406, 330], fill=(150, 24, 34, 255), outline=(214, 170, 60, 255), width=12)
+    d.ellipse([170, 180, 330, 270], fill=(182, 40, 48, 255))
+    d.ellipse([240, 224, 272, 256], fill=(214, 170, 60, 255), outline=(120, 84, 20, 255), width=4)
+    d.line([(390, 290), (420, 360)], fill=(214, 170, 60, 255), width=8)
+    d.ellipse([408, 352, 436, 392], fill=(214, 170, 60, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PatronSeat.png')
+
+
+patron_seat()

@@ -567,6 +567,17 @@ namespace OpenSeas
             }
             return null;
         }
+        // THE PATRON'S SEAT (OS_PatronSeat): the stool itself, if one stands by this bar.
+        public static Thing PatronSeatNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PatronSeat");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) return all[i];
+            return null;
+        }
+
         public static bool HerbShelfNear(Building_SushiBar bar) { return Near(bar, "OS_HerbShelf"); }
         public static bool MenuStandNear(Building_SushiBar bar) { return Near(bar, "OS_MenuStand"); }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }

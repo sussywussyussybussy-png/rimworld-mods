@@ -4332,4 +4332,35 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE PATRON'S SEAT (BarProgress.PatronSeatNear; SushiBar.cs, Finished and the map's labels): kept for the bar's patron. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PatronSeat</defName>
+    <label>patron's seat</label>
+    <description>A stool with a silk cushion and a small brass plate, kept for one person. By a sushi bar that has a patron, every course of the patron's banquet is thought half a star better for it. The rest of the time it stands empty and reserved.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/PatronSeat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Cloth>20</Cloth>
+      <Gold>5</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

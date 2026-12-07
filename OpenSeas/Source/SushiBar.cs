@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE PATRON'S SEAT (OS_PatronSeat; BarProgress.PatronSeatNear; in Finished and BarMap.MapComponentOnGUI). A
+// cushioned stool kept for the bar's patron. With one by a bar that has a patron, every course of the
+// patron's banquet is half a star better ("with the patron in their own seat"). On every other day it
+// stands empty with "Reserved" and the patron's name drawn over it (not when zoomed far out). A bar with
+// no patron gets nothing from it but its beauty.
+//
 // MASTER'S VISIT (nextMaster; MasterVisit in BarTick). Once a season (every fifteen days or so) the teacher of
 // a graduate's bar comes by while it is open and its host is there, if the teacher is a colonist, awake and
 // on the map, and is given the best plate in stock. Nobody walks: the plate is used, a word floats over the
@@ -4220,6 +4226,7 @@ namespace OpenSeas
             bool pickledPauper = !feast && purse == Diners.Pauper && def != null && def.defName == PickledName;
             if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
+            if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
             if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }
             bool shaved = false;
             try
@@ -6019,6 +6026,24 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bars' names: " + e, 81223426); }
+            // THE PATRON'S SEAT: reserved, by name
+            try
+            {
+                if ((int)Find.CameraDriver.CurrentZoom > (int)CameraZoomRange.Middle) return;
+                for (int i = 0; i < bars.Count; i++)
+                {
+                    Building_SushiBar bar = bars[i];
+                    if (bar == null || !bar.Spawned || bar.patronName.NullOrEmpty() || bar.BanquetOn) continue;
+                    Thing stool = BarProgress.PatronSeatNear(bar);
+                    if (stool == null || stool.Position.Fogged(map)) continue;
+                    Vector3 over = stool.DrawPos;
+                    over.z -= 0.55f;
+                    Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
+                    screen.y = UI.screenHeight - screen.y;
+                    GenMapUI.DrawThingLabel(screen, "Reserved: " + bar.patronName, new Color(1f, 0.82f, 0.35f));
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's seat: " + e, 81223533); }
             // QUEUE NUMBER: each queuer's place in the line, over their head
             try
             {
