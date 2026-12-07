@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MAKING IT RIGHT (Regulars.MakingRight, HouseFriend, in BarProgress.cs; called in Finished where a regular who
+// pays in advance is charged, and at the tip). See there: three five-star visits running, an offer to pay back
+// the written-off tab, and the player's choice between the silver and a friend of the house.
+//
 // SHAVED ICE (OS_ShavedIce, OS_ShaveIce; IceName; in Finished before the tip). A summer sweet: a block of ice
 // shaved fine at the counter with citron squeezed over it, six cups to a block. It melts in a day in the open
 // and keeps in an ice box. In summer, with a cup in the bar's reach, one is sold after the plate to a diner of
@@ -6631,6 +6635,7 @@ namespace OpenSeas
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
             if (regular && Regulars.TeaHonoured(diner)) tip *= 1.1f;        // CEREMONY FOR REGULARS
+            if (regular && Regulars.HouseFriend(diner)) { tip = Mathf.Max(tip, 0.1f) * 1.2f; why += ", a friend of the house"; }      // MAKING IT RIGHT
             if (coupleDay)
             {
                 BarWorld cfw = BarWorld.Get;
@@ -6756,6 +6761,11 @@ namespace OpenSeas
             bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
             bool onTab = runTabs && regular && !feast && !request && !cashNow;
             if (cashNow) why += ", paid in advance, as they do now";
+            if (cashNow)
+            {
+                try { Regulars.MakingRight(diner, stars, this); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] making it right: " + e, 81223625); }
+            }
             int settled = 0;
             if (onTab)
             {

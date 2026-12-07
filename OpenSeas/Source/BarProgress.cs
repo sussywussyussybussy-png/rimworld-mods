@@ -93,6 +93,9 @@ namespace OpenSeas
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
+        public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
+        public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
+        public List<int> houseFriends = new List<int>();                            // friends of the house, by id
         public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
         public int writtenOff;          // silver written off on regulars' tabs, in all
         public Pawn guestCook;          // POACHING BACK: the rival's cook working a season here
@@ -588,6 +591,21 @@ namespace OpenSeas
             Scribe_References.Look(ref guestCook, "guestCook");
             Scribe_Values.Look(ref guestCookUntil, "guestCookUntil");
             Scribe_Values.Look(ref poachedBack, "poachedBack");
+            Scribe_Collections.Look(ref debtIds, "debtIds", LookMode.Value);
+            Scribe_Collections.Look(ref debtAmts, "debtAmts", LookMode.Value);
+            Scribe_Collections.Look(ref rightIds, "rightIds", LookMode.Value);
+            Scribe_Collections.Look(ref rightRuns, "rightRuns", LookMode.Value);
+            Scribe_Collections.Look(ref houseFriends, "houseFriends", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (debtIds == null) debtIds = new List<int>();
+                if (debtAmts == null) debtAmts = new List<int>();
+                if (rightIds == null) rightIds = new List<int>();
+                if (rightRuns == null) rightRuns = new List<int>();
+                if (houseFriends == null) houseFriends = new List<int>();
+                while (debtAmts.Count < debtIds.Count) debtAmts.Add(50);
+                while (rightRuns.Count < rightIds.Count) rightRuns.Add(0);
+            }
             Scribe_Collections.Look(ref cashOnly, "cashOnly", LookMode.Reference);
             Scribe_Values.Look(ref writtenOff, "writtenOff");
             Scribe_Values.Look(ref poachUntil, "poachUntil");
@@ -1200,8 +1218,65 @@ namespace OpenSeas
                 w.regularTab[i] = 0;
                 w.writtenOff += gone;
                 if (!w.cashOnly.Contains(r)) w.cashOnly.Add(r);
+                if (w.debtIds == null) { w.debtIds = new List<int>(); w.debtAmts = new List<int>(); }
+                int dAt = w.debtIds.IndexOf(r.thingIDNumber);
+                if (dAt < 0) { w.debtIds.Add(r.thingIDNumber); w.debtAmts.Add(gone); } else w.debtAmts[dAt] += gone;
                 Messages.Message(r.LabelShort + " has not been in for a season, and their tab of " + gone + " silver has been written off. No hard feelings: but they pay in advance from now on.", MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // MAKING IT RIGHT (rightIds, rightRuns, debtIds, debtAmts, houseFriends; MakingRight from the bar's Finished;
+        // HouseFriend). A regular who pays in advance and gives five stars three visits running offers to pay back
+        // what was written off (fifty silver where the sum was never noted). The player chooses in a box. Taken:
+        // the silver is paid to the bar, the written-off total falls by it, and they may run a tab again. Waved
+        // away: they may run a tab again all the same, and are a friend of the house from then on, which is worth
+        // a fifth more on every tip they leave and a line in their reviews.
+        public static bool HouseFriend(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.houseFriends != null && w.houseFriends.Contains(p.thingIDNumber);
+        }
+
+        public static void MakingRight(Pawn p, float stars, Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || bar == null || !CashOnly(p)) return;
+            if (w.rightIds == null) { w.rightIds = new List<int>(); w.rightRuns = new List<int>(); }
+            int id = p.thingIDNumber;
+            int at = w.rightIds.IndexOf(id);
+            if (at < 0) { w.rightIds.Add(id); w.rightRuns.Add(0); at = w.rightIds.Count - 1; }
+            if (stars < 5f) { w.rightRuns[at] = 0; return; }
+            w.rightRuns[at]++;
+            if (w.rightRuns[at] < 3) return;
+            w.rightIds.RemoveAt(at); w.rightRuns.RemoveAt(at);
+            int dAt = w.debtIds == null ? -1 : w.debtIds.IndexOf(id);
+            int owed = dAt >= 0 ? Math.Max(1, w.debtAmts[dAt]) : 50;
+            string name = p.LabelShort, barName = bar.Label;
+            Action take = delegate
+            {
+                BarWorld tw = BarWorld.Get;
+                if (tw == null) return;
+                if (tw.cashOnly != null) tw.cashOnly.Remove(p);
+                tw.writtenOff = Math.Max(0, tw.writtenOff - owed);
+                int k = tw.debtIds == null ? -1 : tw.debtIds.IndexOf(id);
+                if (k >= 0) { tw.debtIds.RemoveAt(k); tw.debtAmts.RemoveAt(k); }
+                if (bar.Spawned) bar.FeudGift(owed);
+                Messages.Message(name + " has paid back the " + owed + " silver written off at " + barName + ". The slate is clean, and they may run a tab again.", MessageTypeDefOf.PositiveEvent, false);
+            };
+            Action wave = delegate
+            {
+                BarWorld tw = BarWorld.Get;
+                if (tw == null) return;
+                if (tw.cashOnly != null) tw.cashOnly.Remove(p);
+                int k = tw.debtIds == null ? -1 : tw.debtIds.IndexOf(id);
+                if (k >= 0) { tw.debtIds.RemoveAt(k); tw.debtAmts.RemoveAt(k); }
+                if (tw.houseFriends == null) tw.houseFriends = new List<int>();
+                if (!tw.houseFriends.Contains(id)) tw.houseFriends.Add(id);
+                Messages.Message(name + "'s silver was waved away at " + barName + ". They will not forget it: a friend of the house from now on, and a fifth more on every tip.", MessageTypeDefOf.PositiveEvent, false);
+            };
+            Find.WindowStack.Add(new Dialog_MessageBox(
+                name + " has eaten at " + barName + " three times running and given five stars each time, paying in advance as they must since their tab was written off.\n\nTonight they put " + owed + " silver on the counter: what they owed, and they would like to make it right.",
+                "Take the silver", take, "Wave it away", wave, "Making it right"));
         }
 
         public static bool CashOnly(Pawn p)
