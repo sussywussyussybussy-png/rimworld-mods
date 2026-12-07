@@ -5964,6 +5964,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             try
             {
+                // THE COOK-OFF (BarProgress.cs): a plate of the fish of the day by one of the two is a vote
+                BarWorld offWorld = BarWorld.Get;
+                if (offWorld != null && offWorld.CookOffOn && ofDay && !feast && dining != null) offWorld.CookOffVote(dining.cookName, stars, this);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook-off's vote: " + e, 81223587); }
+            try
+            {
                 string praised = dining == null ? null : dining.cookName;
                 if (stars >= 5f && !feast && dishName.NullOrEmpty() && !praised.NullOrEmpty() && Rand.Chance(0.33f))
                 {

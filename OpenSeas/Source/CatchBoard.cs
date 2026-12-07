@@ -27,6 +27,9 @@
 // the kitchen is not left cooking for a need that has been met. Pressing again while its bills stand adds nothing.
 // C# 5.
 //
+// THE COOK-OFF (a button on the board; BarWorld.CallCookOff, CookOffLine in BarProgress.cs). Once a quadrum the
+// board can call a cook-off between the two rival cooks; the full reading carries the running score.
+//
 // DIVE SLIP (DiveSlip, SendDiver; a button on the board). While the "to dive for" list is not empty the board has a
 // "Dive slip" button: choose a colonist, and they are ordered to the nearest sea water they can reach (within
 // fifty-six cells), with the wanted fish named over their head and in the message. They are not sent under:
@@ -499,6 +502,8 @@ namespace OpenSeas
                 BarWorld world = BarWorld.Get;
                 string score = world == null ? null : world.CooksLine(map);
                 if (score != null) lines.Add(score);
+                string off = world == null ? null : world.CookOffLine();
+                if (off != null) lines.Add(off);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cooks' score: " + e, 81223466); }
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
@@ -624,6 +629,21 @@ namespace OpenSeas
                 icon = prepIcon,
                 action = delegate { PrepList(); }
             };
+            Command_Action cookOff = new Command_Action
+            {
+                defaultLabel = "Cook-off",
+                defaultDesc = "Once a quadrum, call a cook-off between the two rival cooks here. For two days the first three plates of the fish of the day by each of them that are eaten at a sushi bar are judged by the diners' stars. The winner is glad of it; the loser cooks the faster for it.",
+                icon = prepIcon,
+                action = delegate { BarWorld w = BarWorld.Get; if (w != null) w.CallCookOff(Map); }
+            };
+            try
+            {
+                BarWorld offWorld = BarWorld.Get;
+                string blocked = offWorld == null ? "No bar has opened yet." : offWorld.CookOffBlocked(Map);
+                if (blocked != null) cookOff.Disable(blocked);
+            }
+            catch (Exception) { cookOff.Disable("Not now."); }
+            yield return cookOff;
             List<ThingDef> slipFish = null;
             try { slipFish = DiveFish(Map); } catch (Exception) { }
             Command_Action slip = new Command_Action

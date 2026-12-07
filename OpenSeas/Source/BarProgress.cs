@@ -252,6 +252,99 @@ namespace OpenSeas
             }
         }
 
+        // THE COOK-OFF (offA, offB, offStarsA, offStarsB, offPlatesA, offPlatesB, offUntil, offQuadrum; CallCookOff from
+        // the catch board, CookOffVote from Building_SushiBar.Finished, CookOffEnd; CookOffLine). Once a quadrum,
+        // where two rival cooks keep score, the catch board can call a cook-off between them. For two days the
+        // first three plates of the fish of the day by each of them that are eaten at a bar are votes: the
+        // diner's stars go on that cook's side. When both have had three judged, or the two days are up, the
+        // higher total wins: the winner is glad of it for ten days and learns from it, the loser is stung and
+        // driven (OS_CookOffWon, OS_CookOffLost, OS_CookDrive). A draw honours both. The board shows the running
+        // score.
+        public Pawn offA, offB;
+        public float offStarsA, offStarsB;
+        public int offPlatesA, offPlatesB, offUntil = -1, offQuadrum = -1;
+        public const int OffPlates = 3;
+
+        public bool CookOffOn { get { return offUntil >= 0 && offA != null && offB != null; } }
+
+        // Why a cook-off cannot be called here now; null if it can.
+        public string CookOffBlocked(Map map)
+        {
+            if (CookOffOn) return "A cook-off is already being judged.";
+            if (offQuadrum == GenDate.DaysPassed / 15) return "There has been a cook-off this quadrum.";
+            Pawn a, b; int an, bn;
+            if (!CookScore(map, out a, out an, out b, out bn)) return "It takes two cooks here who have each made a named dish.";
+            if (BarProgress.FishOfDay == null) return "There is no fish of the day to cook.";
+            return null;
+        }
+
+        public void CallCookOff(Map map)
+        {
+            if (CookOffBlocked(map) != null) return;
+            Pawn a, b; int an, bn;
+            CookScore(map, out a, out an, out b, out bn);
+            offA = a; offB = b;
+            offStarsA = offStarsB = 0f; offPlatesA = offPlatesB = 0;
+            offUntil = Find.TickManager.TicksGame + 120000;
+            offQuadrum = GenDate.DaysPassed / 15;
+            Find.LetterStack.ReceiveLetter("Cook-off: " + a.LabelShort + " against " + b.LabelShort,
+                "A cook-off has been called between " + a.LabelShort + " and " + b.LabelShort + ".\n\nFor two days, the first " + OffPlates + " plates made of the fish of the day (" + BarProgress.FishOfDay.label + " today) by each of them and eaten at a sushi bar are judged: the diner's stars are that cook's score. Have each of them cook, and see the plates reach a bar.\n\nThe catch board keeps the score.",
+                LetterDefOf.PositiveEvent, new LookTargets(new List<Pawn> { a, b }));
+        }
+
+        // A plate of the fish of the day has been eaten at a bar: it is a vote if one of the two cooked it.
+        public void CookOffVote(string cook, float stars, Thing bar)
+        {
+            if (!CookOffOn || cook.NullOrEmpty()) return;
+            if (offA.LabelShort == cook && offPlatesA < OffPlates) { offPlatesA++; offStarsA += stars; }
+            else if (offB.LabelShort == cook && offPlatesB < OffPlates) { offPlatesB++; offStarsB += stars; }
+            else return;
+            if (bar != null && bar.Spawned) MoteMaker.ThrowText(bar.DrawPos, bar.Map, "Cook-off: " + offA.LabelShort + " " + offStarsA.ToString("0.#") + ", " + offB.LabelShort + " " + offStarsB.ToString("0.#"), new Color(1f, 0.9f, 0.6f), 5f);
+            if (offPlatesA >= OffPlates && offPlatesB >= OffPlates) CookOffEnd();
+        }
+
+        void CookOffEnd()
+        {
+            Pawn a = offA, b = offB;
+            float sa = offStarsA, sb = offStarsB;
+            int pa = offPlatesA, pb = offPlatesB;
+            offA = null; offB = null; offUntil = -1;
+            if (a == null || b == null) return;
+            string score = a.LabelShort + " " + sa.ToString("0.#") + " stars over " + pa + (pa == 1 ? " plate" : " plates") + ", " + b.LabelShort + " " + sb.ToString("0.#") + " over " + pb;
+            ThoughtDef won = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookOffWon");
+            ThoughtDef lost = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookOffLost");
+            if (pa + pb == 0)
+            {
+                Find.LetterStack.ReceiveLetter("The cook-off came to nothing", "Two days have gone by and no plate of the fish of the day by " + a.LabelShort + " or " + b.LabelShort + " was eaten at a bar. The cook-off is off.", LetterDefOf.NeutralEvent, new LookTargets(new List<Pawn> { a, b }));
+                return;
+            }
+            if (Mathf.Abs(sa - sb) < 0.01f)
+            {
+                if (won != null) { Gain(a, won); Gain(b, won); }
+                Find.LetterStack.ReceiveLetter("The cook-off is a draw", "The cook-off is judged: " + score + ". A draw, and honour to both.", LetterDefOf.PositiveEvent, new LookTargets(new List<Pawn> { a, b }));
+                return;
+            }
+            Pawn w = sa > sb ? a : b, l = sa > sb ? b : a;
+            Gain(w, won); Gain(l, lost);
+            if (w.skills != null) w.skills.Learn(SkillDefOf.Cooking, 2000f, false, false);
+            HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
+            if (drive != null && l.health != null && !l.Dead && l.health.hediffSet.GetFirstHediffOfDef(drive) == null) l.health.AddHediff(drive);
+            Find.LetterStack.ReceiveLetter(w.LabelShort + " wins the cook-off", "The cook-off is judged: " + score + ".\n\n" + w.LabelShort + " has won it, and will be glad of that for some time. " + l.LabelShort + " is stung, and will cook the faster for it.", LetterDefOf.PositiveEvent, new LookTargets(w));
+        }
+
+        static void Gain(Pawn p, ThoughtDef th)
+        {
+            if (p != null && th != null && !p.Dead && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+        }
+
+        // For the catch board; null with no cook-off on.
+        public string CookOffLine()
+        {
+            if (!CookOffOn) return null;
+            int hours = Mathf.Max(0, (offUntil - Find.TickManager.TicksGame) / 2500);
+            return "Cook-off (fish of the day, " + OffPlates + " plates each, " + hours + "h left): " + offA.LabelShort + " " + offStarsA.ToString("0.#") + " stars over " + offPlatesA + ", " + offB.LabelShort + " " + offStarsB.ToString("0.#") + " over " + offPlatesB + ".";
+        }
+
         public BarWorld(Game game) { }
 
         // Each morning, if the colony keeps a bar, one kind of fish comes into fashion.
@@ -260,6 +353,8 @@ namespace OpenSeas
             int now = Find.TickManager.TicksGame;
             if (now % 1000 != 11) return;
             int day = now / 60000;
+            try { if (offUntil >= 0 && (now > offUntil || offA == null || offB == null)) CookOffEnd(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ending the cook-off: " + e, 81223586); }
             try { Rival.PoachTick(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's offer to the cook: " + e, 81223477); }
             if (day != cooksDay)
@@ -349,6 +444,14 @@ namespace OpenSeas
             Scribe_Collections.Look(ref goldIds, "goldIds", LookMode.Value);
             Scribe_Collections.Look(ref goldTicks, "goldTicks", LookMode.Value);
             Scribe_Collections.Look(ref magnateIds, "magnateIds", LookMode.Value);
+            Scribe_References.Look(ref offA, "offA");
+            Scribe_References.Look(ref offB, "offB");
+            Scribe_Values.Look(ref offStarsA, "offStarsA");
+            Scribe_Values.Look(ref offStarsB, "offStarsB");
+            Scribe_Values.Look(ref offPlatesA, "offPlatesA");
+            Scribe_Values.Look(ref offPlatesB, "offPlatesB");
+            Scribe_Values.Look(ref offUntil, "offUntil", -1);
+            Scribe_Values.Look(ref offQuadrum, "offQuadrum", -1);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");

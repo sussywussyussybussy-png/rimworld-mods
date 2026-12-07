@@ -5446,4 +5446,31 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE COOK-OFF (BarWorld.CookOffEnd in BarProgress.cs). -->
+  <ThoughtDef>
+    <defName>OS_CookOffWon</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won the cook-off</label>
+        <description>Three plates each, the same fish, and strangers to judge. They judged for me.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_CookOffLost</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lost the cook-off</label>
+        <description>Three plates each, the same fish, and strangers to judge. Next quadrum.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
