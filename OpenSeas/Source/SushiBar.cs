@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PAIRING (paired in Finished; pairings). A diner who takes a tasting flight at a bar that pours sake, and who
+// is poured sake with it, has the bottle poured as three small cups, one to each plate, instead of one. It
+// is the same one bottle. Nobody makes a scene over three small cups and no second bottle is bought that
+// visit; the tip for a paired flight is doubled; and when the diner is the critic they write of the pairing:
+// half a star more and a point of reputation. The inspect pane counts the pairings beside the flights.
+//
 // FLIGHT OF ONE FISH (OneFish in Flight; lastFlightFish, the driver's flightFish; in Serve and Finished).
 // When the stock has three plates of one style all made of the same fish, the tasting flight is those three
 // (the finest three of that fish) in preference to a mixed three, unless a mixed flight's best plate is two
@@ -1097,6 +1103,7 @@ namespace OpenSeas
         public bool dayInStock;                     // a dish of the fish of the day is in the stock now (not saved)
         public bool flight;                         // tasting flights for the wealthy and the critic
         public int flightsSold;
+        public int pairings;                        // PAIRING: flights poured with sake, a cup to a plate
         public bool lastFlight;                     // what Serve last handed over was a flight (not saved)
         public List<string> praiseNames = new List<string>();   // cooks named in five-star reviews
         public List<int> praiseFives = new List<int>();         // and how many such reviews each has
@@ -1696,6 +1703,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref missDay, "missDay", -1);
             Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref doorNotes, "doorNotes");
+            Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref outDay, "outDay", -1);
             Scribe_Values.Look(ref outBack, "outBack", -1);
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
@@ -5128,6 +5136,7 @@ namespace OpenSeas
             // a drink with it
             float drink = 0f;
             bool drank = false;
+            bool paired = false;                    // PAIRING
             Thing pot = Tea();
             bool ownBottle = false;
             try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
@@ -5242,8 +5251,16 @@ namespace OpenSeas
                     drink = bottle.MarketValue * 2f;
                     Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
                     if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-                    why += ", with sake";
-                    if (Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
+                    paired = setDriver != null && setDriver.flight && !feast;
+                    if (paired)
+                    {
+                        pairings++;
+                        why += ", each plate with its own small cup of sake";
+                        if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
+                    }
+                    else why += ", with sake";
+                    if (paired) { }
+                    else if (Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
                     else if (regular && !feast && Rand.Chance(1f / 3f))
                     {
                         // a second bottle, bought whole and left behind the bar with their name on it
@@ -5410,6 +5427,7 @@ namespace OpenSeas
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= BarProgress.StaffCaughtToday ? 2.25f : 2f;       // STAFF OUTING
+            if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING
             if (regular) tip *= 1.5f;
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
@@ -5934,7 +5952,7 @@ namespace OpenSeas
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
-            if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)"));
+            if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
             {
                 BarWorld bw = BarWorld.Get;
