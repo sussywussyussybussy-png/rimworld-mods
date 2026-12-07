@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ORDERS MESSAGE BY DISH (orderLines, orderLinesDay; filled in StandingOrders; in its message and in the tip
+// of the menu's "Standing orders" line). The morning's standing orders are remembered dish by dish: how many
+// plates of each were ordered and at which table. The message names them (the first three, then "and n
+// more"), and resting the mouse on the menu's "Standing orders" line shows the whole of the morning's list
+// with the day it was written. A game message has no tip of its own, so the full list is on the menu.
+//
 // YESTERDAY'S SALES ON THE BOARD (fishDay, fishNow, fishNowN, fishWas, fishWasN; SoldFish, in Finished;
 // FishSalesLine, read by the catch board). The bar counts the plates it sells by the fish they were made of,
 // today's and yesterday's. The catch board has a line for each bar with what it sold yesterday by fish, the
@@ -1812,6 +1818,8 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        public List<string> orderLines = new List<string>();    // ORDERS MESSAGE BY DISH: this morning's orders, a line a dish
+        public int orderLinesDay = -1;
         public DayLog soldLog = new DayLog();               // SELL-THROUGH (SellThrough.cs): plates sold, by dish and day
         // YESTERDAY'S SALES ON THE BOARD
         public int fishDay = -1;
@@ -2716,6 +2724,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref sidesOff, "sidesOff");
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Deep.Look(ref soldLog, "soldLog");
+            Scribe_Values.Look(ref orderLinesDay, "orderLinesDay", -1);
+            Scribe_Collections.Look(ref orderLines, "orderLines", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && soldLog == null) soldLog = new DayLog();
             Scribe_Collections.Look(ref fishNow, "fishNow", LookMode.Def);
             Scribe_Collections.Look(ref fishNowN, "fishNowN", LookMode.Value);
@@ -8771,6 +8781,16 @@ if (BarProgress.FishOfDay != null)
         }
 
         // ---- standing orders
+        // ORDERS MESSAGE BY DISH: the morning's orders in one line (the first few), or one to a line (most <= 0).
+        public string OrderList(int most)
+        {
+            if (orderLines == null || orderLines.Count == 0) return "nothing";
+            if (most <= 0) return string.Join("\n", orderLines.ToArray());
+            var first = new List<string>();
+            for (int i = 0; i < orderLines.Count && i < most; i++) first.Add(orderLines[i]);
+            return string.Join("; ", first.ToArray()) + (orderLines.Count > most ? "; and " + (orderLines.Count - most) + " more (the whole list is on the menu, under Standing orders)" : "");
+        }
+
         void StandingOrders()
         {
             int day = GenLocalDate.DayOfYear(Map);
@@ -8782,6 +8802,9 @@ if (BarProgress.FishOfDay != null)
             List<Thing> stock = Stock();
             int plates = 0, kinds = 0, cannot = 0;
             bool trimmed = false;
+            if (orderLines == null) orderLines = new List<string>();
+            orderLines.Clear();
+            orderLinesDay = GenDate.DaysPassed;
             for (int i = 0; i < lastDefs.Count; i++)
             {
                 ThingDef dish = lastDefs[i];
@@ -8805,6 +8828,7 @@ if (BarProgress.FishOfDay != null)
                     if (LimitOn && dish == limitDef && bill.repeatCount > shortBy) { bill.repeatCount = shortBy; trimmed = true; }
                     if (bill.repeatCount >= shortBy) continue;
                     plates += shortBy - bill.repeatCount;
+                    orderLines.Add((shortBy - bill.repeatCount) + " more " + dish.label + " at the " + table.LabelShort + " (" + shortBy + " on its bill now)");
                     bill.repeatCount = shortBy;
                 }
                 else
@@ -8815,10 +8839,11 @@ if (BarProgress.FishOfDay != null)
                     bill.repeatCount = shortBy;
                     table.billStack.AddBill(bill);
                     plates += shortBy;
+                    orderLines.Add(shortBy + " " + dish.label + " at the " + table.LabelShort);
                 }
                 kinds++;
             }
-            if (plates > 0) Messages.Message(Label + "'s standing orders: " + plates + (plates == 1 ? " plate" : " plates") + " of " + kinds + (kinds == 1 ? " dish" : " dishes") + " ordered from the kitchen, to keep " + standing + " of each that sold." + (cannot > 0 ? " " + cannot + " could not be ordered: nothing here can make them now." : ""), new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            if (plates > 0) Messages.Message(Label + "'s standing orders: " + plates + (plates == 1 ? " plate" : " plates") + " of " + kinds + (kinds == 1 ? " dish" : " dishes") + " ordered from the kitchen, to keep " + standing + " of each that sold: " + OrderList(3) + "." + (cannot > 0 ? " " + cannot + " could not be ordered: nothing here can make them now." : ""), new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             if (trimmed) Messages.Message(Label + "'s standing orders: the kitchen's bill for " + limitDef.label + " has been cut back to the day's limited run of " + limitN + ".", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
             if (plates > 0) return;
             else if (cannot > 0) Messages.Message(Label + "'s standing orders: no counter or stove on this map can make what sold yesterday.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
@@ -9219,7 +9244,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sides switchboard: " + e, 81223660); }
-            l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered."));
+            l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered." + (bar.orderLinesDay >= 0 && bar.orderLines != null && bar.orderLines.Count > 0 ? "\n\nOrdered " + (bar.orderLinesDay == GenDate.DaysPassed ? "this morning" : (GenDate.DaysPassed - bar.orderLinesDay) + " days ago") + ":\n" + bar.OrderList(0) : "")));
             bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
             MenuHead(l, "The dishes");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
