@@ -96,6 +96,7 @@ namespace OpenSeas
         public bool loyalTold;                          // the rival has been laughed at once this feud
         public List<int> teaIds = new List<int>(), teaVisits = new List<int>();   // CEREMONY FOR REGULARS: visits counted, by the regular's id
         public List<int> teaHonoured = new List<int>();            // regulars who have been given the ceremony
+        public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
@@ -609,6 +610,8 @@ namespace OpenSeas
                 while (teaVisits.Count < teaIds.Count) teaVisits.Add(0);
             }
             Scribe_Collections.Look(ref namedSets, "namedSets", LookMode.Value);
+            Scribe_Collections.Look(ref threeHouses, "threeHouses", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && threeHouses == null) threeHouses = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();

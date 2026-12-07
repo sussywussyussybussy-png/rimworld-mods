@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FAMILY TREE (FamilyTree, TaughtBy, AllBars; the ledger's house lines; BarWorld.threeHouses, FameScroll.cs). The
+// ledger of any bar in a lineage shows the whole line: the first house at the top, each pupil's bar under
+// its teacher's, a step further in for each generation, every bar with its reputation and its host, and this
+// bar marked. A bar's teacher's bar is the one that bears the name it was taught at, or failing that the one
+// whose host or apprentice taught its first host. Bars on every map of the colony are looked at. A bar with
+// no teacher and no pupil has no tree and shows nothing. The first time a line reaches three generations
+// (a pupil's pupil has a bar), it is written on the fame scroll, once for each first house.
+//
 // LANTERN LIT (BarMap.DrawLateLanterns; in WakeOwls; the inspect pane). While a bar's late shift is on, every bar
 // lantern within its decor reach is drawn lit: a warm glow over it that breathes slowly (FestivalGlow.png, the
 // glow shader, amber). The lantern is how the night owls find the place. Without one by the bar only half of
@@ -3051,6 +3059,69 @@ namespace OpenSeas
         public Pawn teacher;                // LINEAGE: who taught this bar's first host
         public string teacherHouse;         // and at which bar, if it had a name
         public int lineageLeft;             // plates still served on the teacher's name
+
+        // FAMILY TREE
+        static List<Building_SushiBar> AllBars()
+        {
+            var all = new List<Building_SushiBar>();
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+                foreach (Building_SushiBar b in maps[m].listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (b != null && b.Spawned) all.Add(b);
+            return all;
+        }
+        static Building_SushiBar TaughtBy(Building_SushiBar b, List<Building_SushiBar> all)
+        {
+            if (b == null || (b.teacher == null && b.teacherHouse.NullOrEmpty())) return null;
+            if (!b.teacherHouse.NullOrEmpty())
+                for (int i = 0; i < all.Count; i++) if (all[i] != b && all[i].barName == b.teacherHouse) return all[i];
+            if (b.teacher != null)
+                for (int i = 0; i < all.Count; i++) if (all[i] != b && (all[i].host == b.teacher || all[i].apprentice == b.teacher)) return all[i];
+            return null;
+        }
+        static int TreeUnder(Building_SushiBar at, Building_SushiBar me, List<Building_SushiBar> all, int depth, List<string> lines)
+        {
+            if (depth > 8) return depth;
+            string pad = "";
+            for (int i = 0; i < depth; i++) pad += "      ";
+            lines.Add(pad + (depth > 0 ? "> " : "") + at.Label + ", reputation " + at.reputation.ToString("0") + (at.host == null ? "" : ", kept by " + at.host.LabelShort) + (at == me ? "  (this bar)" : ""));
+            int deepest = depth;
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] != at && TaughtBy(all[i], all) == at) deepest = Mathf.Max(deepest, TreeUnder(all[i], me, all, depth + 1, lines));
+            return deepest;
+        }
+        // The lines of this bar's family tree, or null if it has neither teacher's bar nor pupil's.
+        public List<string> FamilyTree()
+        {
+            List<Building_SushiBar> all = AllBars();
+            Building_SushiBar root = this;
+            for (int guard = 0; guard < 8; guard++)
+            {
+                Building_SushiBar up = TaughtBy(root, all);
+                if (up == null || up == this) break;
+                root = up;
+            }
+            var lines = new List<string>();
+            int deepest = TreeUnder(root, this, all, 0, lines);
+            if (lines.Count < 2) return null;
+            if (deepest >= 2)
+            {
+                BarWorld w = BarWorld.Get;
+                if (w != null)
+                {
+                    if (w.threeHouses == null) w.threeHouses = new List<string>();
+                    string first = root.Label;
+                    bool known = false;
+                    for (int i = 0; i < w.threeHouses.Count; i++) if (w.threeHouses[i].StartsWith(first + ",")) known = true;
+                    if (!known)
+                    {
+                        w.threeHouses.Add(first + ", a house of three generations: its pupil's pupil keeps a bar");
+                        Messages.Message(first + " is a house of three generations now: a pupil of its pupil keeps a bar of their own. It is written on the fame scroll.", new LookTargets(root), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+            return lines;
+        }
 
         public string LineageLine()
         {
@@ -10354,6 +10425,13 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             // nothing under it is not shown.
             var houseLines = new List<string>();
             if (bar.LineageLine() != null) houseLines.Add(bar.LineageLine() + (bar.lineageLeft > 0 ? " The next " + bar.lineageLeft + " plates are served on that name." : ""));
+            try
+            {
+                // FAMILY TREE
+                List<string> tree = bar.FamilyTree();
+                if (tree != null) { houseLines.Add("The line of the house:"); for (int ti = 0; ti < tree.Count; ti++) houseLines.Add("      " + tree[ti]); }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the family tree: " + e, 81223688); }
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");

@@ -103,6 +103,13 @@ namespace OpenSeas
                         for (int i = w.lost.Count - 1; i >= 0; i--)
                             text.AppendLine("<color=#8a8a8a>\"" + w.lost[i] + "\"" + (w.lostNote != null && i < w.lostNote.Count && !w.lostNote[i].NullOrEmpty() ? "  -  " + w.lostNote[i] : "") + "</color>");
                     }
+                    if (w != null && w.threeHouses != null && w.threeHouses.Count > 0)
+                    {
+                        // FAMILY TREE (SushiBar.cs)
+                        text.AppendLine();
+                        text.AppendLine("The houses of three generations:");
+                        for (int i = 0; i < w.threeHouses.Count; i++) text.AppendLine("- " + w.threeHouses[i] + ".");
+                    }
                     if (w != null && w.namedSets != null && w.namedSets.Count > 0)
                     {
                         // QUALITY ON THE TEA SET (SushiBar.cs)
