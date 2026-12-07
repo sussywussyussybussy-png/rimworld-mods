@@ -911,6 +911,16 @@ namespace OpenSeas
         }
 
         public static bool HerbShelfNear(Building_SushiBar bar) { return Near(bar, "OS_HerbShelf"); }
+        // WINTER HERBS (SushiBar.cs): is any herb shelf by this bar standing where it is above freezing?
+        public static bool HerbShelfWarm(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HerbShelf");
+            if (def == null || bar == null || !bar.Spawned) return false;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, DecorRadius) && all[i].Position.GetTemperature(bar.Map) >= 0f) return true;
+            return false;
+        }
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }

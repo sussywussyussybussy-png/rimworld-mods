@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WINTER HERBS (BarProgress.HerbShelfWarm; in HerbsFresh; the inspect pane). Potted herbs do not stand frost.
+// While the air where the herb shelf stands is below freezing the shelf gives no sprig, watered or not; in
+// a room kept above freezing it carries on all winter. With more than one shelf by the bar, one warm shelf
+// is enough. The pane says which is the case whenever it is freezing out of doors: that the shelf is frozen
+// and wants a heated room, or that the herbs are being kept warm indoors. A shelf that thaws gives sprigs
+// again at once if it was watered today or yesterday (watering goes on in the cold).
+//
 // NAMED HERBS (HerbName; in Finished, where the sprig from the herb shelf goes on the plate). The sprig is no
 // longer just a sprig: it is shiso with raw fish and with the grand dishes, mitsuba with stews and hotpot,
 // and sansho leaf with grilled and fried dishes, and the review names it ("with a sprig of shiso from the
@@ -2414,7 +2421,8 @@ namespace OpenSeas
         public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
         public int hostPlateDay = -1;
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
-        public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this); } }
+        public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this) && BarProgress.HerbShelfWarm(this); } }
+        public bool HerbsWatered { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1; } }
 
         void WaterHerbs()
         {
@@ -8607,7 +8615,13 @@ namespace OpenSeas
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
-            if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+            if (BarProgress.HerbShelfNear(this))
+            {
+                bool warm = BarProgress.HerbShelfWarm(this);
+                if (!warm) sb.AppendLine("The herb shelf is frozen and gives nothing: stand it indoors, in a room kept above freezing.");
+                else if (!HerbsWatered) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+                else if (Map.mapTemperature.OutdoorTemp < 0f) sb.AppendLine("It is freezing out, and the herbs are kept warm indoors: a sprig still goes on every plate.");
+            }
             if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
             if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
             else
