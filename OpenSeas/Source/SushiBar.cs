@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FRESHNESS ON THE PLATE (CompDish.age, CompDish.MadeOf; lastLive, the driver's liveCut; in Finished). A dish
+// remembers how many days landed its fish was when it was cooked (Dishes.Judge: the oldest of its main fish,
+// by how far it had gone towards rotting), and its inspect pane says so: "live mackerel", "mackerel landed
+// that day", "two-day-old cod". Frozen fish does not age, so it reads younger than it is. A plate cut from
+// live fish has it quoted in the diner's review, and they say so over the plate now and then.
+//
 // AMBERGRIS AT THE BAR (OS_Ambergris in the stock ring; in Finished). Ambergris is left by the Devil Whale
 // (Leviathan.cs). With some in reach of the bar, the plate of a wealthy diner, a magnate or the critic is
 // finished with a shaving of it: one is used, and the review is a star better. Nobody else is given any.
@@ -892,6 +898,7 @@ namespace OpenSeas
         public float jarSilver;                     // what is in it
         public string jarLine;                      // how the last one was split, for the ledger
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
+        public bool lastLive;               // and whether it was cut from live fish (FRESHNESS ON THE PLATE)
         public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
@@ -3413,6 +3420,7 @@ namespace OpenSeas
             lastName = cd == null ? null : cd.name;
             lastCook = cd == null ? null : cd.madeBy;
             lastGrade = cd == null ? FishGrade.Ordinary : cd.grade;
+            lastLive = cd != null && cd.live;
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -3750,6 +3758,16 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ambergris at the bar: " + e, 81223512); }
+            if (dining != null && dining.liveCut && fish != null)
+            {
+                why += ", cut from live " + fish.label;
+                try
+                {
+                    if (Rand.Chance(0.3f) && diner.Spawned)
+                        MoteMaker.ThrowText(diner.DrawPos, diner.Map, Rand.Bool ? "It was swimming a minute ago." : "You can taste the tank was full.", 4f);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] live fish on the plate: " + e, 81223513); }
+            }
             int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
             if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary specimen"; }
             else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from a prize specimen"; }
@@ -5550,6 +5568,7 @@ namespace OpenSeas
         public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
+        public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
@@ -5586,6 +5605,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref soup, "soup");
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
+            Scribe_Values.Look(ref liveCut, "liveCut");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
@@ -5639,7 +5659,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);

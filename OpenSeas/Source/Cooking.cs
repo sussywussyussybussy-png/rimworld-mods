@@ -229,6 +229,7 @@ namespace OpenSeas
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
+        public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -240,6 +241,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref madeBy, "osMadeBy");
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
+            Scribe_Values.Look(ref age, "osAge", -1f);
         }
 
         // A named dish says so wherever it is labelled.
@@ -259,7 +261,30 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; }
+        }
+
+        // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
+        public override void PreAbsorbStack(Thing otherStack, int count)
+        {
+            base.PreAbsorbStack(otherStack, count);
+            CompDish o = otherStack == null ? null : otherStack.TryGetComp<CompDish>();
+            if (o == null) return;
+            if (!o.live) live = false;
+            if (age >= 0f && (o.age < 0f || o.age > age)) age = o.age;
+        }
+
+        // "live mackerel", "mackerel landed that day", "two-day-old cod".
+        public string MadeOf()
+        {
+            if (fish == null) return null;
+            if (live) return "live " + fish.label;
+            if (age < 0f) return fish.label;
+            int days = Mathf.FloorToInt(age);
+            if (days <= 0) return fish.label + " landed that day";
+            if (days == 1) return "day-old " + fish.label;
+            string[] n = { "", "", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+            return (days < n.Length ? n[days] : days.ToString()) + "-day-old " + fish.label;
         }
 
         public QualityCategory Quality
@@ -305,7 +330,7 @@ namespace OpenSeas
         {
             QualityCategory q = Quality;
             string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of.\n";
-            string made = called + (fish == null ? "" : "Made of " + (live ? "live " : "") + fish.label + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
+            string made = called + (fish == null ? "" : "Made of " + MadeOf() + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
             if (grade != FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Trash ? "trash specimens: a sushi bar's diners will know." : (grade == FishGrade.Legendary ? "a legendary specimen" : "a prize specimen") + ": a sushi bar charges more for it, and its diners say so.") + "\n";
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
@@ -574,7 +599,20 @@ namespace OpenSeas
             }
             if (weight <= 0f) return;
             CompDish dishComp = dish.TryGetComp<CompDish>();
-            if (dishComp != null) { dishComp.fish = main; dishComp.live = allLive; }
+            if (dishComp != null)
+            {
+                dishComp.fish = main; dishComp.live = allLive;
+                // FRESHNESS ON THE PLATE: how long landed the oldest of its main fish was
+                float oldest = 0f;
+                for (int i = 0; i < ingredients.Count; i++)
+                {
+                    Thing ing = ingredients[i];
+                    if (ing == null || ing.def != main) continue;
+                    CompRottable rot = ing.TryGetComp<CompRottable>();
+                    if (rot != null && rot.RotProgress / 60000f > oldest) oldest = rot.RotProgress / 60000f;
+                }
+                dishComp.age = oldest;
+            }
             int tier = Mathf.RoundToInt(tierSum / weight);
             float fresh = freshSum / weight;
             int q = (int)cq.Quality;
