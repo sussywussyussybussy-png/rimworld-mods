@@ -88,6 +88,12 @@ namespace OpenSeas
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
+        // A CARD FROM THE BAR (missed, missedDay, missedBar, cardDue, cardCalled): the regular whose birthday was last
+        // missed, the day it was, the bar that missed it, and when they answer the card (-1: none sent).
+        public Pawn missed;
+        public int missedDay = -1, cardDue = -1;
+        public Building_SushiBar missedBar;
+        public bool cardCalled;
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
@@ -502,6 +508,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref namers, "namers", LookMode.Reference);
             Scribe_Values.Look(ref cooksDay, "cooksDay", -1);
             Scribe_References.Look(ref birthday, "birthday");
+            Scribe_References.Look(ref missed, "missed");
+            Scribe_References.Look(ref missedBar, "missedBar");
+            Scribe_Values.Look(ref missedDay, "missedDay", -1);
+            Scribe_Values.Look(ref cardDue, "cardDue", -1);
+            Scribe_Values.Look(ref cardCalled, "cardCalled");
             Scribe_Values.Look(ref rivalName, "rivalName");
             Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);
             Scribe_Collections.Look(ref cardStamps, "cardStamps", LookMode.Value);
@@ -1618,7 +1629,7 @@ namespace OpenSeas
         }
 
         // The colony's silver lying unforbidden on this map; taken only if there is enough.
-        static bool Spend(Map map, int n)
+        public static bool Spend(Map map, int n)
         {
             if (map == null || n <= 0) return false;
             List<Thing> all = map.listerThings.ThingsOfDef(ThingDefOf.Silver);

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A CARD FROM THE BAR (BarWorld.missed, missedDay, missedBar, cardDue; CardReady, SendCard, CardAnswer from
+// BarTick; a gizmo on the bar). A missed birthday can be mended. For seven days after a regular's birthday
+// went by without their plate, the bar that missed it has an order, "Send a card": forty silver from the
+// colony's stores and one plate from the bar's stock (their usual, if there is one) go to them by pod. One
+// to three days later they come back with whoever is visiting, the missed birthday is taken off the
+// ledger's count, and a message says so. If they cannot come within the week the card is wasted.
+//
 // BIRTHDAY CANDLE (candleDay; Candle from BarTick; in Finished). While the regular whose birthday it is sits at
 // the counter, a candle burns at their place: a small glow over them every second or so, and a note the
 // first time. Everybody else whose plate is reviewed at that bar for the rest of that day gives a quarter
@@ -3391,6 +3398,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
+            try { if (this.IsHashIntervalTick(250)) CardAnswer(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a card from the bar: " + e, 81223593); }
             try { Birthday(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday: " + e, 81223410); }
             try { Anniversary(); }
@@ -3781,6 +3790,7 @@ namespace OpenSeas
                 {
                     Messages.Message(w.birthday.LabelShort + "'s birthday has gone by without their plate at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
                     w.birthdaysMissed++;
+                    w.missed = w.birthday; w.missedDay = GenDate.DaysPassed; w.missedBar = this; w.cardDue = -1; w.cardCalled = false;      // A CARD FROM THE BAR
                     w.birthday = null; w.birthdayBar = null;
                     return;
                 }
@@ -3973,6 +3983,70 @@ namespace OpenSeas
             ThoughtDef met = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_MetTheCook");
             if (met != null && diner != null && diner.Spawned && diner.Map == Map && !diner.Dead && diner.needs != null && diner.needs.mood != null)
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
+        }
+
+        // ---- a card from the bar
+        public const int CardSilver = 40;
+
+        // A CARD FROM THE BAR: is there a missed birthday this bar can still mend?
+        public bool CardReady
+        {
+            get
+            {
+                BarWorld w = BarWorld.Get;
+                return w != null && w.missed != null && w.missedBar == this && w.cardDue < 0 && !w.missed.Dead && !w.missed.Destroyed && GenDate.DaysPassed - w.missedDay <= 7;
+            }
+        }
+
+        void SendCard()
+        {
+            BarWorld w = BarWorld.Get;
+            if (!CardReady) return;
+            List<Thing> stock = Stock();
+            ThingDef usual = Regulars.Usual(w.missed);
+            Thing plate = null;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                if (stock[i] == null || !Dishes.IsDish(stock[i].def)) continue;
+                if (plate == null) plate = stock[i];
+                if (usual != null && stock[i].def == usual) { plate = stock[i]; break; }
+            }
+            if (plate == null) { Messages.Message("There is no plate in " + Label + "'s stock to send with the card.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            if (!Rival.Spend(Map, CardSilver)) { Messages.Message("The card and its pod cost " + CardSilver + " silver, and the colony's stores here do not hold that much.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            string sent = plate.def.label;
+            Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            w.cardDue = Find.TickManager.TicksGame + Rand.RangeInclusive(Day, 3 * Day);
+            w.cardCalled = false;
+            Messages.Message("A card and a plate of " + sent + " have gone to " + w.missed.LabelShort + " by pod, with the bar's apologies for their birthday. They will answer in a day or three.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // The card is answered: they come back with whoever is visiting, and the missed birthday is forgiven.
+        void CardAnswer()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.missed == null || w.missedBar != this) return;
+            if (w.missed.Dead || w.missed.Destroyed) { w.missed = null; w.cardDue = -1; return; }
+            if (w.cardDue < 0)
+            {
+                if (GenDate.DaysPassed - w.missedDay > 7) w.missed = null;      // the chance has gone by
+                return;
+            }
+            int now = Find.TickManager.TicksGame;
+            if (now < w.cardDue) return;
+            if (now > w.cardDue + 4 * Day)
+            {
+                Messages.Message(w.missed.LabelShort + " never found a day to come back to " + Label + " after the card. It is not held against the bar, nor forgiven.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                w.missed = null; w.cardDue = -1;
+                return;
+            }
+            if (!open || !Hours || w.missed.Spawned) return;
+            if (!w.cardCalled) { w.cardCalled = true; Invite(w.missed.Faction); return; }
+            if (!Regulars.Bring(this, w.missed)) return;
+            w.birthdaysMissed = Mathf.Max(0, w.birthdaysMissed - 1);
+            reputation = Mathf.Clamp(reputation + 1f, 0f, 100f);
+            Messages.Message(w.missed.LabelShort + " has come back to " + Label + " after the bar's card. The missed birthday is forgiven (reputation +1).", new LookTargets(w.missed), MessageTypeDefOf.PositiveEvent, false);
+            w.missed = null; w.cardDue = -1;
         }
 
         // ---- the birthday candle
@@ -6402,6 +6476,17 @@ namespace OpenSeas
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (CardReady)
+            {
+                BarWorld cardWorld = BarWorld.Get;
+                yield return new Command_Action
+                {
+                    defaultLabel = "Send a card",
+                    defaultDesc = cardWorld.missed.LabelShort + "'s birthday went by without their plate. Send them a card and a plate from the stock by pod (" + CardSilver + " silver; their usual is sent if the bar has it). They come back within a few days and the missed birthday is forgiven. " + Mathf.Max(0, 7 - (GenDate.DaysPassed - cardWorld.missedDay)) + " days left to send it.",
+                    icon = familyIcon,
+                    action = delegate { SendCard(); }
+                };
+            }
             if (OutingReady)
             {
                 if (outingIcon == null) outingIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffOuting", false) ?? BaseContent.BadTex;
