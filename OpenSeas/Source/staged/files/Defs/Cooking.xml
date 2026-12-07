@@ -7007,4 +7007,18 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- CALLED TO THE COUNTER (SushiBar.cs, CalledOut): a cook complimented three times in an evening. -->
+  <ThoughtDef>
+    <defName>OS_CalledToCounter</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>called to the counter</label>
+        <description>Three of them sent their compliments to the kitchen tonight, and at closing I was called out front to take a bow. They clapped.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

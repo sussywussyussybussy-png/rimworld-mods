@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CALLED TO THE COUNTER (praisedTonight; CalledOut, from ClosedUp; OS_CalledToCounter). Every "compliments to"
+// in a review (COOK'S NAME ON THE REVIEW) is noted against the cook's name. When the bar is wiped down for the
+// night, a cook complimented three times or more that evening is called out to the counter: a message says
+// so, any diners still seated applaud (a note over each), the cook has a larger memory than the compliment's
+// (+8 for two days), and the bar's reputation rises by one. The notes are cleared at every closing. The cook
+// is not walked to the bar; it is the call and the applause that count.
+//
 // TOAST TO THE REGULAR (fiveRegular, toasted; set in Finished, read in ClosingDrink and Finished). When the plate
 // that earned the evening's five stars was a regular's, the closing drink is raised to them by name and the
 // message says so. From then on that regular is greeted as known at this bar whoever is behind it: their wait
@@ -4160,6 +4167,8 @@ namespace OpenSeas
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_References.Look(ref staffCook, "staffCook");
             Scribe_References.Look(ref fiveRegular, "fiveRegular");
+            Scribe_Collections.Look(ref praisedTonight, "praisedTonight", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && praisedTonight == null) praisedTonight = new List<string>();
             Scribe_Collections.Look(ref toasted, "toasted", LookMode.Reference);
             Scribe_Collections.Look(ref toastGreeted, "toastGreeted", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (toasted == null) toasted = new List<Pawn>(); if (toastGreeted == null) toastGreeted = new List<Pawn>(); toasted.RemoveAll(delegate(Pawn x) { return x == null; }); toastGreeted.RemoveAll(delegate(Pawn x) { return x == null; }); }
@@ -5441,6 +5450,38 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // CALLED TO THE COUNTER
+        public List<string> praisedTonight = new List<string>();
+        void CalledOut()
+        {
+            if (praisedTonight == null || praisedTonight.Count == 0) return;
+            var counts = new Dictionary<string, int>();
+            for (int i = 0; i < praisedTonight.Count; i++) { int n; counts.TryGetValue(praisedTonight[i], out n); counts[praisedTonight[i]] = n + 1; }
+            praisedTonight.Clear();
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CalledToCounter");
+            List<Pawn> staff = Map.mapPawns.FreeColonistsSpawned;
+            foreach (KeyValuePair<string, int> kv in counts)
+            {
+                if (kv.Value < 3) continue;
+                Pawn c = null;
+                for (int i = 0; i < staff.Count; i++) if (staff[i] != null && staff[i].LabelShort == kv.Key) { c = staff[i]; break; }
+                if (c == null) continue;
+                int clapping = 0;
+                IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Pawn d = all[i];
+                    JobDriver_DineAtBar dd = d == null || d.jobs == null ? null : d.jobs.curDriver as JobDriver_DineAtBar;
+                    if (dd == null || dd.Bar != this) continue;
+                    clapping++;
+                    MoteMaker.ThrowText(d.DrawPos, Map, "Applauds", new Color(1f, 0.95f, 0.7f), 3f);
+                }
+                if (th != null && c.needs != null && c.needs.mood != null) c.needs.mood.thoughts.memories.TryGainMemory(th);
+                reputation = Mathf.Min(100f, reputation + 1f);
+                MoteMaker.ThrowText(c.DrawPos, Map, "Called to the counter", new Color(1f, 0.9f, 0.6f), 4f);
+                Messages.Message(c.LabelShort + " was complimented " + kv.Value + " times at " + Label + " this evening, and is called out to the counter at closing" + (clapping > 0 ? ": the " + clapping + (clapping == 1 ? " diner" : " diners") + " still seated applaud." : ".") + " The house's name is the better for it.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
         // TOAST TO THE REGULAR
         public Pawn fiveRegular;
         public List<Pawn> toasted = new List<Pawn>();
@@ -5504,6 +5545,8 @@ namespace OpenSeas
             }
             try { ClosingDrink(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
+            try { CalledOut(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] called to the counter: " + e, 81223741); }
             if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
             try
             {
@@ -10085,6 +10128,8 @@ namespace OpenSeas
                 if (stars >= 5f && !feast && dishName.NullOrEmpty() && !praised.NullOrEmpty() && Rand.Chance(0.33f))
                 {
                     why += ", compliments to " + praised;
+                    if (praisedTonight == null) praisedTonight = new List<string>();
+                    praisedTonight.Add(praised);       // CALLED TO THE COUNTER
                     List<Pawn> staff = Map.mapPawns.FreeColonistsSpawned;
                     for (int i = 0; i < staff.Count; i++)
                     {
