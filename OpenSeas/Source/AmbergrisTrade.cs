@@ -31,6 +31,33 @@ namespace OpenSeas
         Faction traderFaction;
         const float ToldOver = 1.1f;
         const int ToldSooner = 7 * Day;
+        // THE TRADER'S OWN TALE (Leviathan.cs): no word from a trader before this tick, and the trader last asked
+        public int nextTale;
+        string taleAsked = "";
+        static readonly string[] taleWhere = { "off the northern shoals", "a day's sail to the east", "in the deep water to the south", "past the western reef", "where the cold current turns", "off the cape, close in" };
+        static readonly string[] taleWay = { "heading this way", "in no hurry, but turning toward this shore", "following the storms, as they do", "and one of them had left the circle" };
+
+        void TraderTale()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now < nextTale || toldFactions == null || toldFactions.Count == 0) return;
+            if (OpenSeasMod.Settings.leviathan <= 0f || !Sea.IsSeaMap(map)) return;
+            OceanWorld ow = OceanWorld.Get;
+            if (ow != null && ow.leviathanSlain) return;
+            LeviathanSea sea = map.GetComponent<LeviathanSea>();
+            if (sea == null || sea.kinWord || sea.WhaleAbout) return;
+            string who = TraderHere();
+            if (who == null || traderFaction == null || !toldFactions.Contains(traderFaction.GetUniqueLoadID())) return;
+            if (who == taleAsked) return;               // this trader has been asked already
+            taleAsked = who;
+            if (!Rand.Chance(0.34f)) return;
+            sea.kinWord = true;
+            nextTale = now + 10 * Day;
+            Find.LetterStack.ReceiveLetter("Word of the kin",
+                who + " brings word back. Their people were told at your bar of the kin that circle off the iron's shore, and they have kept an eye out since: the kin were last seen " + taleWhere[Rand.Range(0, taleWhere.Length)] + ", " + taleWay[Rand.Range(0, taleWay.Length)] + "."
+                + "\n\nThe next Devil Whale is likelier to come with any storm until one does.",
+                LetterDefOf.NeutralEvent, LookTargets.Invalid);
+        }
 
         // A visitor of this faction has been told. True the first time for that faction.
         public static bool Tell(Map map, Faction f)
@@ -53,6 +80,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextOffer, "osAmberNext");
             Scribe_Values.Look(ref offerFrom, "osAmberFrom", "");
             Scribe_Values.Look(ref offerTold, "osAmberTold");
+            Scribe_Values.Look(ref nextTale, "osAmberNextTale");
+            Scribe_Values.Look(ref taleAsked, "osAmberTaleAsked", "");
             Scribe_Collections.Look(ref toldFactions, "osAmberToldFactions", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && toldFactions == null) toldFactions = new List<string>();
         }
@@ -108,6 +137,8 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 2500 != 77) return;
             try { Check(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ambergris traders: " + e, 81223539); }
+            try { TraderTale(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trader's own tale: " + e, 81223682); }
         }
 
         void Check()

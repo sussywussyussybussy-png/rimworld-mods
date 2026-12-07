@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE TRADER'S OWN TALE (kinWord, here; AmbergrisOffers.TraderTale, nextTale, in AmbergrisTrade.cs). A faction
+// that was told of the counted circle keeps an eye out for the kin. When a trader on foot of such a faction
+// is on the map, now and then (one visit in three, and not within ten days of the last time) they bring word
+// back: a letter says where the kin were last seen and which way they were heading. While that word stands
+// the next Devil Whale is twice as likely to come in any storm (so, on the whole, it comes sooner), and the
+// word is spent when a whale arrives. No word is brought once the whale is slain, or while one is here or
+// its omen is on, or while the last word still stands.
+//
 // THE HORN HANDED ON (callers; Teach, from Answer; in CallBack and Arrive; OS_LearnedCall). A colonist the whale
 // has answered back knows the call. The next time such a one answers the song on the horn, somebody standing
 // within six cells of them, awake and out of doors, learns it from them: a child first, else whoever has been
@@ -528,6 +536,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref fightStart, "fightStart", -1);
             Scribe_Values.Look(ref wakeUntil, "wakeUntil", -1);
             Scribe_Values.Look(ref omenAt, "omenAt", -1);
+            Scribe_Values.Look(ref kinWord, "kinWord");
             Scribe_Values.Look(ref pilotLeft, "pilotLeft");
             Scribe_Values.Look(ref pilotSide, "pilotSide", 1);
             Scribe_Defs.Look(ref pilotFish, "pilotFish");
@@ -570,7 +579,7 @@ namespace OpenSeas
             {
                 OceanWorld ow = OceanWorld.Get;
                 if (tick % 250 == 97 && OpenSeasMod.Settings.leviathan > 0f && (ow == null || !ow.leviathanSlain) && Sea.IsSeaMap(map) && Stormy()
-                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs(18f / OpenSeasMod.Settings.leviathan, 60000f, 250f))
+                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs((kinWord ? 9f : 18f) / OpenSeasMod.Settings.leviathan, 60000f, 250f))      // THE TRADER'S OWN TALE: sooner on their word
                     Omen(tick);
                 else if (omenAt >= 0 && tick >= omenAt) { omenAt = -1; if (ow == null || !ow.leviathanSlain) Arrive(); }
                 else if (tick % 250 == 97 && Under) DeepArrival(ow);
@@ -635,6 +644,7 @@ namespace OpenSeas
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
+            kinWord = false;                                                    // THE TRADER'S OWN TALE: the word is spent
             calmCall = calmPass ? (Voices >= 2 ? 300 : 500) : 0;                // THE WHALE ANSWERS BACK (THE HORN HANDED ON: sooner for two voices)
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
@@ -694,6 +704,8 @@ namespace OpenSeas
 
         // ---- the omen
         public int omenAt = -1;
+        public bool kinWord;                // THE TRADER'S OWN TALE: a told faction's trader has said where the kin were last seen
+        public bool WhaleAbout { get { return active || omenAt >= 0; } }
 
         void Omen(int tick)
         {
