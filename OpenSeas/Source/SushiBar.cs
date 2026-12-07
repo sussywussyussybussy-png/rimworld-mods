@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BRANCH, NOT MOVE (branchOf; the "Open as a branch" button; BranchFrom; BranchWord; Branches; the inspect pane).
+// A bar that has not served a plate yet, on a map with a bar that has, may open as a branch of that bar and
+// leave it standing. The branch takes the first bar's name with a word added: "harbour" if there is water
+// within five cells of it, else "east", "west", "north" or "south" by where it stands from the first bar. It
+// starts with half the first bar's reputation and keeps its own from then on; nothing else is shared, and it
+// needs its own host. The branch's inspect pane names the house it is a branch of, and the first bar's lists
+// its branches. If the first bar is taken down the branch simply stands on its own; if the first bar's house
+// is moved, its branches follow the house to the new counter. A branch cannot open a branch of a branch: it
+// may only be made from a bar that is not one itself.
+//
 // REOPENING NIGHT (reopenDay, reopenTold, oldPlace; set in MoveHouseFrom; ReopenNow; ReopenNotice in BarTick;
 // in the seating chance and Finished). The first evening after the house has moved (that day from 17h; the
 // next day if it moved after closing time) the regulars come to see the new room. A message says so when
@@ -1588,6 +1598,36 @@ namespace OpenSeas
         public int reopenDay = -1;
         public bool reopenTold;
         public string oldPlace;
+        // BRANCH, NOT MOVE
+        public Building_SushiBar branchOf;
+        string BranchWord(Building_SushiBar first)
+        {
+            int cells = GenRadial.NumCellsInRadius(5f);
+            for (int i = 0; i < cells; i++)
+            {
+                IntVec3 c = Position + GenRadial.RadialPattern[i];
+                if (c.InBounds(Map) && c.GetTerrain(Map) != null && c.GetTerrain(Map).IsWater) return "harbour";
+            }
+            int dx = Position.x - first.Position.x, dz = Position.z - first.Position.z;
+            if (Mathf.Abs(dx) >= Mathf.Abs(dz)) return dx >= 0 ? "east" : "west";
+            return dz >= 0 ? "north" : "south";
+        }
+        public List<Building_SushiBar> Branches()
+        {
+            var list = new List<Building_SushiBar>();
+            if (!Spawned) return list;
+            foreach (Building_SushiBar b in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (b != null && b != this && b.Spawned && b.branchOf == this) list.Add(b);
+            return list;
+        }
+        void BranchFrom(Building_SushiBar first)
+        {
+            if (first == null || !first.Spawned || first == this || served > 0 || branchOf != null) return;
+            branchOf = first;
+            barName = first.Label + " " + BranchWord(first);
+            reputation = first.reputation * 0.5f;
+            Messages.Message(Label + " opens as a branch of " + first.Label + ", with half its reputation (" + reputation.ToString("0") + ") to start from. It keeps its own book from here, and wants its own host.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         public bool ReopenNow { get { return Spawned && reopenDay == GenDate.DaysPassed && GenLocalDate.HourOfDay(Map) >= 17; } }
         static readonly string[] oldPlaceLines = { "and says the old room had the better draught", "and misses the corner seat at the old place", "and says the new room is the better of the two", "and says it still smells of the old place, which is as it should be", "and found the way here without being told", "and asked whether the old counter came too" };
         void ReopenNotice()
@@ -3062,6 +3102,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref reopenDay, "reopenDay", -1);
             Scribe_Values.Look(ref reopenTold, "reopenTold");
             Scribe_Values.Look(ref oldPlace, "oldPlace");
+            Scribe_References.Look(ref branchOf, "branchOf");
             Scribe_Values.Look(ref toldStayed, "toldStayed");
             Scribe_Values.Look(ref toldLeft, "toldLeft");
             Scribe_Values.Look(ref wornDay, "wornDay", -1);
@@ -3315,6 +3356,10 @@ namespace OpenSeas
                 f.SetValue(this, f.GetValue(old));
             }
             reopenDay = GenDate.DaysPassed + (late ? 1 : 0); reopenTold = false; oldPlace = "the old place";        // REOPENING NIGHT
+            // BRANCH, NOT MOVE: the old bar's branches follow the house
+            List<Building_SushiBar> its = old.Branches();
+            for (int i = 0; i < its.Count; i++) its[i].branchOf = this;
+            if (branchOf == this) branchOf = null;
             // the old bar still points at the same lists, which is harmless: it is taken down now and never ticks again
             old.Destroy(DestroyMode.Deconstruct);
             Messages.Message("The house has moved: " + Label + " carries on where " + was + " left off, with its name, its host, its reputation and its book.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
@@ -8421,6 +8466,17 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+            if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
+            else
+            {
+                List<Building_SushiBar> mine = Branches();
+                if (mine.Count > 0)
+                {
+                    string names = "";
+                    for (int i = 0; i < mine.Count; i++) names += (i > 0 ? ", " : "") + mine[i].Label;
+                    sb.AppendLine((mine.Count == 1 ? "Branch: " : "Branches: ") + names + ".");
+                }
+            }
             if (reopenDay == GenDate.DaysPassed) sb.AppendLine(ReopenNow ? "Reopening night: the regulars are here to see the new room." : "Reopening night is this evening, from 17h.");
             if (toldStayed + toldLeft > 0) sb.AppendLine("Told the wait at the door: " + toldStayed + " stayed, " + toldLeft + " went without hard feelings.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
@@ -8698,6 +8754,30 @@ if (BarProgress.FishOfDay != null)
                             }));
                         }
                         if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                };
+            if (olderBars.Count > 0 && branchOf == null)
+                yield return new Command_Action
+                {
+                    defaultLabel = "Open as a branch",
+                    defaultDesc = "This bar has served nobody yet. It can open as a branch of a bar on this map that has: it takes that bar's name with a word added (harbour if it stands by water, else east, west, north or south of the first), and starts with half its reputation. The first bar stays as it is. The branch keeps its own book and needs its own host.",
+                    icon = nameIcon ?? BaseContent.BadTex,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        List<Building_SushiBar> from = OlderBars();
+                        for (int i = 0; i < from.Count; i++)
+                        {
+                            Building_SushiBar first = from[i];
+                            if (first.branchOf != null) continue;
+                            opts.Add(new FloatMenuOption(first.Label + " (reputation " + first.reputation.ToString("0") + "; the branch starts at " + (first.reputation * 0.5f).ToString("0") + ")", delegate
+                            {
+                                try { BranchFrom(first); }
+                                catch (Exception e) { Log.Error("[Open Seas] opening a branch: " + e); }
+                            }));
+                        }
+                        if (opts.Count == 0) opts.Add(new FloatMenuOption("No bar here can take a branch (a branch cannot have one of its own)", null));
+                        Find.WindowStack.Add(new FloatMenu(opts));
                     }
                 };
             yield return new Command_Action
