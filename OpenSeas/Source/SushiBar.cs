@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COUNTER SHOW (CounterShow, looked at afresh every sixty ticks; the driver's sawShow; in the diner's wait
+// and Finished). While the host who left to rush an order is working a bill within six cells of the bar, the
+// diners seated and not yet served watch them cook: their wait does not count at all for as long as it
+// lasts, they take a little recreation from it if they have the need, a note goes up over each of them once,
+// and the review says they watched it made. A counter further off is out of sight and gives no show. (COOKED
+// IN FRONT OF YOU still gives its half star for the plate itself.)
+//
 // WHO SERVED YOU (standIn, standServed, standTimes; StandTidy; in Knows, Served and Finished). A review of a
 // plate served while the apprentice stands in says so and names them. And the regulars keep the two faces
 // apart: the one standing in has a memory of their own, beside the host's, of the regulars they have served.
@@ -1534,6 +1541,26 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // THE COUNTER SHOW
+        bool counterShow;
+        int counterShowAt = -9999;
+        public bool CounterShow
+        {
+            get
+            {
+                int now = Find.TickManager.TicksGame;
+                if (now - counterShowAt < 60 && now >= counterShowAt) return counterShow;
+                counterShowAt = now;
+                counterShow = false;
+                try
+                {
+                    counterShow = Spawned && rusher != null && rusher.Spawned && rusher.Map == Map && !rusher.Downed && now - rushedAt < 7500
+                        && rusher.CurJobDef == JobDefOf.DoBill && rusher.Position.InHorDistOf(Position, 6.9f);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the counter show: " + e, 81223669); }
+                return counterShow;
+            }
+        }
         bool cookAtWork;
         int cookAtWorkAt = -9999;
         public bool CookAtWork
@@ -7474,6 +7501,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
             if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (dining != null && dining.sawShow && !feast) why += ", having watched it made at the counter";
             if (covering && host != null) why += ", served by " + host.LabelShort + (JourneymanOn ? "" : ", the apprentice,") + " standing in";
             if (!feast && JourneymanOn && SecondWanted) { stars += 0.25f; why += ", with two hosts behind the bar"; }
             try { SoldFish(fish); }
@@ -10534,6 +10562,7 @@ if (!DrawStars(bar, screen))
         public bool snacked;                // BAR SNACKS: they have had the snack while they waited
         public bool readScroll;             // READING THE SCROLL: they read it while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
+        public bool sawShow;                // THE COUNTER SHOW: they watched the host cook a rushed order
         public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
@@ -10608,7 +10637,13 @@ if (!DrawStars(bar, screen))
                     try { if (BarProgress.NorenNear(bar) && bar.NorenUp) waited -= Building_SushiBar.NorenGrace; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the noren: " + e, 81223458); }
                 }
-                if (!bar.CookAtWork || pawn.IsHashIntervalTick(2)) waited++;        // THE KNIFE ON THE TICKET: half speed while a cook is at it
+                if (bar.CounterShow)
+                {
+                    // THE COUNTER SHOW: nobody minds the wait while the host cooks in sight
+                    if (!sawShow) { sawShow = true; MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Watching it made", new Color(0.9f, 0.9f, 0.8f), 3.5f); }
+                    if (pawn.needs != null && pawn.needs.joy != null) pawn.needs.joy.GainJoy(0.00012f, JoyKindDefOf.Social);
+                }
+                else if (!bar.CookAtWork || pawn.IsHashIntervalTick(2)) waited++;        // THE KNIFE ON THE TICKET: half speed while a cook is at it
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
                     bar.Walkout(pawn, false);
