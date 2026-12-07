@@ -1,7 +1,6 @@
 // STARTUP CHECK (StartupCheck, run once when the game has loaded its defs). One line in the log saying what the
 // cooking side of the mod found: how many kinds of fish, how many dishes (things named OS_Dish_...), how many
-// recipes that make a dish, how many kinds of sushi bar, and how many of the kept things the cellar book
-// lists. If any of the first four is nothing, the line is a warning, not a message, and says which: a count
+// recipes that make a dish, and how many kinds of sushi bar. If any of the four is nothing, the line is a warning, not a message, and says which: a count
 // of nothing means a def file did not load or a name changed, and is better seen at once than found out at
 // the stove. It changes nothing in the game.
 //
