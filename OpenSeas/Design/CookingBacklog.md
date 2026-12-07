@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 380 is a LEVIATHAN round** (the top open idea in the leviathan list, "The scraper's nose"). After it, Part 6 goes on with round 381 from the top of the backlog at the bottom.
+**Next: Part 6, round 381** (the top idea in the backlog at the bottom, "Corner cushion"). The next leviathan round is round 390.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -48,21 +48,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 22. ~~**Gathered off the sand.**~~ Done in round 350.
 23. ~~**The call across the water.**~~ Done in round 360.
 24. ~~**Word sent ahead.**~~ Done in round 370.
-25. **The scraper's nose.** A colonist who has scraped the stained sand knows the smell: out of doors on a day
-    a slick is on the water they say which way it lies, and the slick's line on the board gives its bearing
-    from them.
+25. ~~**The scraper's nose.**~~ Done in round 380.
 26. **The call at sea.** A colonist who knows the call, aboard a ship of the colony's when a Devil Whale passes
     it at sea, may blow it from the deck: the whale passes that ship calm, once a voyage.
 27. **The horn at the board.** The catch board gets a "Blow the horn" order while word of the kin stands: a chosen
     colonist fetches a shell horn and blows it from the nearest shore cell at dusk, rather than whoever is about.
+28. **Following the nose.** A colonist with the scraper's nose who fishes within ten cells of a slick they have
+    smelt that day lands the ambergris a third sooner than another would.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 380: the top idea in the backlog at the bottom** (it is "Corner cushion"). Rounds 1 to
-379 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 381: the top idea in the backlog at the bottom** (it is "Corner cushion"). Rounds 1 to
+380 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -4606,6 +4606,19 @@ Check:
 - `Favours` reads the host's and the stand-in's lists as they stand: while the apprentice serves (rota day or
   covering) "mine" is the stand-in's list.
 - The board does not write the names or the days on the map; it is one drawn picture.
+
+### Round 380 (leviathan round), the scraper's nose
+
+Built:
+- `Leviathan.cs`: `scrapers` (saved; whoever finishes a scrape is added), `Nose()` every 2500 ticks: on a
+  slick day the first scraper awake out of doors gets a note and a message with the slick's bearing from
+  them; `NoseLine()` gives the live bearing for the catch board. `noseDay`, `nosePawn` saved.
+- `CatchBoard.cs`: the nose line under the slick's line.
+
+Check:
+- Scrape a stain (round 350) with a colonist; on the next slick day they say which way it lies, and the
+  catch board carries the line, which changes as the slick drifts or they walk.
+- The bearing takes +z as north and +x as east, as the map is drawn.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

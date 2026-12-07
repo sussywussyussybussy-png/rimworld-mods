@@ -530,6 +530,8 @@ namespace OpenSeas
                 if (wake != null) lines.Add(wake);
                 string slick = whale == null ? null : whale.SlickLine();        // FISHING THE SLICK
                 if (slick != null) lines.Add(slick);
+                string nose = whale == null ? null : whale.NoseLine();          // THE SCRAPER'S NOSE
+                if (nose != null) lines.Add(nose);
                 string omen = whale == null ? null : whale.OmenLine();
                 if (omen != null) lines.Add(omen);
                 string kin = whale == null ? null : whale.KinLine();            // WORD SENT AHEAD

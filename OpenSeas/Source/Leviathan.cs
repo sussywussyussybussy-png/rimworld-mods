@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE SCRAPER'S NOSE (scrapers, noseDay, nosePawn; Nose, from MapComponentTick every 2500 ticks; NoseLine on
+// the catch board). A colonist who has scraped the stained sand (GATHERED OFF THE SAND) knows the smell of
+// ambergris for good. On a day a slick is on the water, the first such colonist to be awake out of doors
+// catches it on the wind: a note over their head and a message say which way it lies from them (one of eight
+// points of the compass). For the rest of that day the catch board carries a line under the slick's own,
+// giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
+// against the shore is smelt just the same.
+//
 // WORD SENT AHEAD (WordAhead, from MapComponentTick every 2500 ticks beside CallAcross; KinLine on the catch
 // board). While a told faction's word of the kin stands (kinWord, THE TRADER'S OWN TALE) the catch board says
 // so. At dusk (19h to 21h) on such a day, a colonist awake out of doors with a shell horn to hand (carried,
@@ -323,6 +331,43 @@ namespace OpenSeas
             Messages.Message(learner.LabelShort + " stood by while " + blower.LabelShort + " answered the Devil Whale, and has the call from them now. This shore has " + Voices + " voices: the whale that comes will call back sooner, and to each of them.", new LookTargets(learner), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE SCRAPER'S NOSE
+        public List<Pawn> scrapers = new List<Pawn>();
+        public int noseDay = -1;
+        public Pawn nosePawn;
+        static readonly string[] compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" };
+        string Bearing(Pawn p)
+        {
+            Vector3 to = SlickPos;
+            float dx = to.x - p.Position.x, dz = to.z - p.Position.z;
+            if (dx * dx + dz * dz < 9f) return null;        // on top of it
+            int at = Mathf.RoundToInt(Mathf.Atan2(dz, dx) * Mathf.Rad2Deg / 45f);
+            return compass[((at % 8) + 8) % 8];
+        }
+        void Nose()
+        {
+            if (!SlickOn || noseDay == GenDate.DaysPassed) return;
+            if (scrapers == null) scrapers = new List<Pawn>();
+            scrapers.RemoveAll(delegate(Pawn c) { return c == null || c.Dead || c.Destroyed; });
+            for (int i = 0; i < scrapers.Count; i++)
+            {
+                Pawn p = scrapers[i];
+                if (!p.Spawned || p.Map != map || p.Faction != Faction.OfPlayer || p.Downed || !p.Awake() || p.Position.Roofed(map)) continue;
+                noseDay = GenDate.DaysPassed; nosePawn = p;
+                string way = Bearing(p);
+                MoteMaker.ThrowText(p.DrawPos, map, way == null ? "Smells ambergris, close" : "Smells ambergris to the " + way, new Color(0.95f, 0.9f, 0.7f), 5f);
+                Messages.Message(p.LabelShort + " knows the smell from scraping the sand, and has caught it on the wind: there is a slick of ambergris on the water" + (way == null ? ", close by." : ", to the " + way + " of where they stand."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+        // for the catch board, under the slick's line
+        public string NoseLine()
+        {
+            if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned || nosePawn.Map != map) return null;
+            string way = Bearing(nosePawn);
+            return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.");
+        }
+
         // WORD SENT AHEAD
         void WordAhead()
         {
@@ -509,6 +554,8 @@ namespace OpenSeas
             lump.stackCount = 1;
             GenPlace.TryPlaceThing(lump, where, map, ThingPlaceMode.Near);
             if (at.skills != null) at.skills.Learn(SkillDefOf.Plants, 200f, false, false);
+            if (scrapers == null) scrapers = new List<Pawn>();
+            if (!scrapers.Contains(at)) scrapers.Add(at);       // THE SCRAPER'S NOSE
             Messages.Message(at.LabelShort + " has scraped the stained sand clean and got a small lump of ambergris out of it. The stain is gone with it.", new LookTargets(lump), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -645,6 +692,10 @@ namespace OpenSeas
             Scribe_References.Look(ref hornBlower, "hornBlower");
             Scribe_Collections.Look(ref callers, "callers", LookMode.Reference);
             Scribe_Collections.Look(ref calledAway, "calledAway", LookMode.Reference);
+            Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
+            Scribe_Values.Look(ref noseDay, "noseDay", -1);
+            Scribe_References.Look(ref nosePawn, "nosePawn");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && scrapers == null) scrapers = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && calledAway == null) calledAway = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && callers == null) callers = new List<Pawn>();
             Scribe_Values.Look(ref calmCall, "calmCall");
@@ -712,6 +763,8 @@ namespace OpenSeas
             {
                 try { CallAcross(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the call across the water: " + e, 81223696); }
+                try { Nose(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the scraper's nose: " + e, 81223721); }
                 try { WordAhead(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] word sent ahead: " + e, 81223709); }
             }
