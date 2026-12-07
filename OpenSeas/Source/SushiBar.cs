@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BIRTHDAY CANDLE (candleDay; Candle from BarTick; in Finished). While the regular whose birthday it is sits at
+// the counter, a candle burns at their place: a small glow over them every second or so, and a note the
+// first time. Everybody else whose plate is reviewed at that bar for the rest of that day gives a quarter
+// of a star more for it. The inspect pane says a candle was lit today.
+//
 // READING THE SCROLL (the driver's readScroll; in the waiting toil and Finished; BarProgress.ScrollToRead,
 // OnScroll). A seated diner kept waiting a quarter of their patience at a bar with a scroll of names within
 // six cells (one name on it is enough) reads it: a note over their head, and a third of their patience is
@@ -1814,6 +1819,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
             Scribe_Values.Look(ref ironDay, "ironDay", -1);
+            Scribe_Values.Look(ref candleDay, "candleDay", -1);
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
@@ -3411,6 +3417,8 @@ namespace OpenSeas
             if (SetOutPending) return;                  // OPENING UP: nobody is seated until the counter is set
             try { SendOff(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the caravan send-off: " + e, 81223568); }
+            try { if (this.IsHashIntervalTick(60)) Candle(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the birthday candle: " + e, 81223592); }
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
             HouseCheck(stock);
@@ -3965,6 +3973,24 @@ namespace OpenSeas
             ThoughtDef met = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_MetTheCook");
             if (met != null && diner != null && diner.Spawned && diner.Map == Map && !diner.Dead && diner.needs != null && diner.needs.mood != null)
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
+        }
+
+        // ---- the birthday candle
+        public int candleDay = -1;                  // BIRTHDAY CANDLE: the day a candle was last lit at this bar
+
+        void Candle()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.birthday == null || w.birthdayBar != this) return;
+            Pawn guest = w.birthday;
+            if (!guest.Spawned || guest.Map != Map || !seats.Contains(guest) || !(guest.jobs.curDriver is JobDriver_DineAtBar)) return;
+            if (!guest.Position.InHorDistOf(Position, 3.9f)) return;       // not at the counter yet
+            if (candleDay != GenDate.DaysPassed)
+            {
+                candleDay = GenDate.DaysPassed;
+                MoteMaker.ThrowText(guest.DrawPos, Map, "A candle for the birthday", new Color(1f, 0.9f, 0.55f), 4f);
+            }
+            FleckMaker.ThrowFireGlow(guest.DrawPos + new Vector3(0f, 0f, 0.35f), Map, 0.35f);
         }
 
         // ---- the limited run
@@ -5396,6 +5422,12 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple's plate: " + e, 81223538); }
+            // BIRTHDAY CANDLE: everybody else at the bar that day is the better for it
+            if (candleDay == GenDate.DaysPassed && !feast)
+            {
+                BarWorld cw = BarWorld.Get;
+                if (cw == null || cw.birthday != diner) { stars += 0.25f; why += ", with a birthday candle lit at the counter"; }
+            }
             bool birthdayGuest = false;
             try
             {
@@ -6275,6 +6307,7 @@ namespace OpenSeas
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
+            if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
