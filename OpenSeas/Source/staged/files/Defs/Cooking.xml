@@ -5182,4 +5182,36 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- CARAVAN SEND-OFF (Building_SushiBar.SendOff): breakfast at the bar before the caravan leaves. -->
+  <HediffDef>
+    <defName>OS_RoadBreakfast</defName>
+    <label>breakfast for the road</label>
+    <description>A hot breakfast at the sushi bar before setting out. For two days this person travels in better spirits.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.82, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120000~120000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_RoadBreakfastThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_RoadBreakfast</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>breakfast for the road</label>
+        <description>They opened the bar early and fed us before we left. The road is shorter on a full stomach.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CARAVAN SEND-OFF (SendOff in BarTick; OS_RoadBreakfast, OS_RoadBreakfastThought). While a caravan is being
+// formed on the bar's map before nine in the morning, and the bar is open with its host at hand, every
+// colonist going with it is given breakfast on the house: a bowl of rice porridge if there is one in reach,
+// else a staff meal, else the plainest plate in the stock. It is not acted out (they are not walked to the
+// bar): the food is used up, they are fed by it, and they leave with "a breakfast for the road", a better
+// mood for two days that lasts on the road. Once a person a caravan (not again while the two days last).
+// No food in reach, nobody is fed. A message says how many ate.
+//
 // RICE PORRIDGE (OS_RicePorridge, OS_MakeRicePorridge; PorridgeName; the top of Serve, FinishBreakfast;
 // lastPorridge, the driver's porridge). A proper breakfast: rice simmered in fish stock with a pickle on top,
 // made at a stove, four bowls from six rice, a pot of stock and a jar of pickles. It keeps a day. A bar that
@@ -2324,6 +2332,43 @@ namespace OpenSeas
         // The day the next opening falls on: today if the bar has yet to open, tomorrow if it already has.
         int NextOpening { get { return Find.TickManager.TicksGame / Day + (GenLocalDate.HourOfDay(Map) < openHour ? 0 : 1); } }
 
+        // CARAVAN SEND-OFF
+        void SendOff()
+        {
+            if (GenLocalDate.HourOfDay(Map) >= BreakfastUntil || BanquetOn) return;
+            HediffDef road = DefDatabase<HediffDef>.GetNamedSilentFail("OS_RoadBreakfast");
+            if (road == null) return;
+            List<Lord> lords = Map.lordManager.lords;
+            int fed = 0;
+            bool ranOut = false;
+            for (int i = 0; i < lords.Count && !ranOut; i++)
+            {
+                Lord lord = lords[i];
+                if (lord == null || lord.faction != Faction.OfPlayer || !(lord.LordJob is LordJob_FormAndSendCaravan)) continue;
+                for (int k = 0; k < lord.ownedPawns.Count; k++)
+                {
+                    Pawn p = lord.ownedPawns[k];
+                    if (p == null || !p.Spawned || p.Dead || !p.IsColonist || p.health == null || p.health.hediffSet.HasHediff(road)) continue;
+                    Thing meal = InReach(PorridgeName);
+                    if (meal == null) meal = InReach("OS_StaffMeal");
+                    if (meal == null)
+                    {
+                        List<Thing> stock = Stock();
+                        float least = float.MaxValue;
+                        for (int s = 0; s < stock.Count; s++) if (stock[s].MarketValue < least) { least = stock[s].MarketValue; meal = stock[s]; }
+                    }
+                    if (meal == null) { ranOut = true; break; }
+                    float nutrition = meal.def.GetStatValueAbstract(StatDefOf.Nutrition);
+                    Thing eaten = meal.stackCount > 1 ? meal.SplitOff(1) : meal;
+                    if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
+                    if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += nutrition;
+                    p.health.AddHediff(road);
+                    fed++;
+                }
+            }
+            if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // STAFF OUTING
         public int outDay = -1, outBack = -1;
         static Texture2D outingIcon;
@@ -3105,6 +3150,8 @@ namespace OpenSeas
             try { OpenUp(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening up: " + e, 81223565); }
             if (SetOutPending) return;                  // OPENING UP: nobody is seated until the counter is set
+            try { SendOff(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the caravan send-off: " + e, 81223568); }
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
             HouseCheck(stock);
