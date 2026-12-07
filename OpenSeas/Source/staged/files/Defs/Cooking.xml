@@ -5557,4 +5557,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- LOYAL TO THE HOUSE (Rival.PayBonus and Poach in BarProgress.cs): a cook paid a bonus twice. -->
+  <ThoughtDef>
+    <defName>OS_LoyalToTheHouse</defName>
+    <durationDays>60</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>loyal to the house</label>
+        <description>They have paid me twice to stay, and I have stopped opening the letters. This is my kitchen. The other place can find its own cook.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

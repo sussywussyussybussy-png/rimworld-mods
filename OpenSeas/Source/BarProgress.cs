@@ -82,6 +82,9 @@ namespace OpenSeas
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
+        public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
+        public List<int> loyalCooks = new List<int>();  // cooks paid two: they turn offers down by themselves
+        public bool loyalTold;                          // the rival has been laughed at once this feud
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
@@ -541,6 +544,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref feudOver, "feudOver");
             Scribe_Values.Look(ref feudEndTick, "feudEndTick");
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
+            Scribe_Collections.Look(ref bonusOnce, "bonusOnce", LookMode.Value);
+            Scribe_Collections.Look(ref loyalCooks, "loyalCooks", LookMode.Value);
+            Scribe_Values.Look(ref loyalTold, "loyalTold");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (bonusOnce == null) bonusOnce = new List<int>();
+                if (loyalCooks == null) loyalCooks = new List<int>();
+            }
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
@@ -1696,6 +1707,17 @@ namespace OpenSeas
                 if (best == null || sk.Level > bestLevel) { best = p; bestLevel = sk.Level; }
             }
             if (best == null) return;
+            // LOYAL TO THE HOUSE: a cook paid a bonus twice answers for themselves. The rival hears it once a feud
+            // and does not ask anybody here again until a new rival tries its luck.
+            if (w.loyalCooks != null && w.loyalCooks.Contains(best.thingIDNumber))
+            {
+                if (w.loyalTold) return;
+                w.loyalTold = true;
+                ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LoyalToTheHouse");
+                if (proud != null && best.needs != null && best.needs.mood != null) best.needs.mood.thoughts.memories.TryGainMemory(proud);
+                Messages.Message(Name() + " made " + best.LabelShort + " another offer. " + best.LabelShort + " sent it back unopened, and nobody had to pay a thing. The rival will not ask again.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             w.poached = best;
             w.poachUntil = Find.TickManager.TicksGame + 2 * Day;
             w.poachPrice = 150 + 10 * bestLevel;
@@ -1842,6 +1864,21 @@ namespace OpenSeas
             w.poached = null;
             ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookBonus");
             if (glad != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(glad);
+            if (w.bonusOnce == null) w.bonusOnce = new List<int>();
+            if (w.loyalCooks == null) w.loyalCooks = new List<int>();
+            if (w.bonusOnce.Contains(p.thingIDNumber))
+            {
+                w.bonusOnce.Remove(p.thingIDNumber);
+                w.loyalCooks.Add(p.thingIDNumber);
+                w.loyalTold = true;
+                ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LoyalToTheHouse");
+                if (proud != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(proud);
+                Find.LetterStack.ReceiveLetter(p.LabelShort + " is loyal to the house",
+                    "That is the second bonus " + p.LabelShort + " has been paid to stay, and it is the last one anybody will need to pay. " + p.LabelShort + " has let it be known that offers from other bars are to go straight in the stove.\n\nFrom now on " + p.LabelShort + " turns them down without being asked, and is quietly proud of it.",
+                    LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+            if (!w.loyalCooks.Contains(p.thingIDNumber)) w.bonusOnce.Add(p.thingIDNumber);
             Messages.Message(p.LabelShort + " has been paid a bonus of " + w.poachPrice + " silver and has told " + Name() + " where to put its offer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -1877,6 +1914,7 @@ namespace OpenSeas
             w.rivalStanding = Mathf.Min(95f, 60f + 10f * w.rivalsBeaten);
             w.feudWon = 0; w.feudLost = 0;
             w.poachedBack = false;
+            w.loyalTold = false;
             w.feudOver = false;
             w.feudEndTick = 0;
             w.nextRival = now + Rand.Range(3 * Day, 6 * Day);
