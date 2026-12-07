@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// BAR SNACKS (OS_BarSnacks, OS_MakeBarSnacks; SnackName, SnackPrice, BarSnack; JobDriver_DineAtBar.snacked).
+// Fish frames grilled crisp, made four portions at a time from fish trimmings at a stove or the counter and
+// kept in the bar's stock ring. A seated diner who has waited two thirds of their patience and still has no
+// plate takes a portion, once: it is used up, the bar is paid a small charge (4 silver), and a third of
+// their patience is given back. It needs no host. Not during a banquet. Snacks keep ten days.
+//
 // SEEING THEM OUT (in Finished, after the review; Regulars.Sooner; OS_SawThemOut). When a plate earns five
 // stars and the host knows the diner (a regular they have served three times), the host sees them to the
 // door: a line over the host, a good memory for the host for a day (it stacks up to three), and the regular
@@ -979,6 +985,22 @@ namespace OpenSeas
         static readonly string[] tastingSides = { "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", "OS_CondimentSet" };
 
         // TASTING PLATE: two different sides, one of each used; false if the bar cannot make one up.
+        public const string SnackName = "OS_BarSnacks";
+        public const int SnackPrice = 4;
+
+        // BAR SNACKS: a waiting diner helps themselves. False if there are none in reach.
+        public bool BarSnack(Pawn diner)
+        {
+            if (BanquetOn || !Spawned) return false;
+            Thing snacks = InReach(SnackName);
+            if (snacks == null) return false;
+            Thing one = snacks.stackCount > 1 ? snacks.SplitOff(1) : snacks;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Pay(SnackPrice);
+            if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Bar snacks +" + SnackPrice, new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            return true;
+        }
+
         public bool TastingPlate(Pawn diner)
         {
             if (!setCondiments || !HostAvailable || BanquetOn) return false;
@@ -6764,6 +6786,7 @@ namespace OpenSeas
         public bool flight;                 // they were served a tasting flight: three plates
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
+        public bool snacked;                // BAR SNACKS: they have had the snack while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
@@ -6805,6 +6828,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref liveCut, "liveCut");
             Scribe_Values.Look(ref tasted, "tasted");
+            Scribe_Values.Look(ref snacked, "snacked");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
@@ -6837,6 +6861,11 @@ namespace OpenSeas
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
                     return;
+                }
+                if (!snacked && waited % 60 == 30 && waited > bar.PatienceAt(pawn.Position) * 2 / 3)
+                {
+                    try { if (bar.BarSnack(pawn)) { snacked = true; waited -= bar.PatienceAt(pawn.Position) / 3; } }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] bar snacks: " + e, 81223545); }
                 }
                 if (!tasted && waited % 60 == 0 && waited > bar.PatienceAt(pawn.Position) / 2)
                 {

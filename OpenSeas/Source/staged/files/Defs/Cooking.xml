@@ -4588,4 +4588,64 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- BAR SNACKS (SushiBar.cs: SnackName, BarSnack): a waiting diner takes one, pays a little, and waits longer. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_BarSnacks</defName>
+    <label>bar snacks</label>
+    <description>Fish frames and trimmings grilled until they snap, salted, and put out in a bowl. Kept in a sushi bar's stock, a seated diner who has waited a long while takes a portion for a few silver and waits a good deal longer for it. They keep ten days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BarSnacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>40</stackLimit>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.8</Flammability>
+      <WorkToMake>300</WorkToMake>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>10</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_MakeBarSnacks</defName>
+    <soundWorking>OS_Kitchen_Sizzle</soundWorking>
+    <label>grill bar snacks</label>
+    <description>Grill fish trimmings crisp for the bowl on the counter. Four trimmings make four portions.</description>
+    <jobString>Grilling bar snacks.</jobString>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_FishScraps</li>
+          </thingDefs>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_FishScraps</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_BarSnacks>4</OS_BarSnacks>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

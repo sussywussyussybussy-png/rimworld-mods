@@ -1604,3 +1604,23 @@ def perfume():
 
 
 perfume()
+
+
+def bar_snacks():
+    # a small dark bowl heaped with crisp golden fish frames
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(179)
+    for k in range(16):
+        x = rnd.randint(150, 330); y = rnd.randint(170, 270); a = rnd.randint(-40, 40)
+        col = rnd.choice([(214, 160, 70, 255), (190, 130, 50, 255), (230, 186, 100, 255)])
+        d.line([(x, y), (x + 70, y + a)], fill=(90, 54, 20, 255), width=22)
+        d.line([(x, y), (x + 70, y + a)], fill=col, width=12)
+    d.pieslice([90, 130, 422, 470], 0, 180, fill=(52, 44, 58, 255), outline=(20, 16, 24, 255), width=12)
+    d.line([(90, 300), (422, 300)], fill=(20, 16, 24, 255), width=12)
+    d.arc([130, 200, 382, 440], 20, 80, fill=(120, 110, 130, 255), width=10)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'BarSnacks.png')
+
+
+bar_snacks()
