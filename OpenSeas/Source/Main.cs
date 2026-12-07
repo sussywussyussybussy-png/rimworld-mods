@@ -78,6 +78,7 @@ namespace OpenSeas
             Ripsaw.Patch(h, notes);
             Envoy.Patch(h, notes);
             Cooking.Patch(h, notes);
+            FishKinds.Patch(h, notes);
             FishGrade.Patch(h, notes);
             BarProgress.Patch(h, notes);
             Carey.Patch(h, notes);

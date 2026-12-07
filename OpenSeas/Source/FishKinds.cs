@@ -1,0 +1,436 @@
+// FISH ANIMALS: every fish that can be caught is also a proper animal of its own.
+//
+// For each fish item in the game (the game's own Fish_*, and any other mod's that is in a fish category) one
+// race and one kind of animal are made at startup from the pattern OS_Fish in Defs/Cooking.xml:
+//     OS_FishRace_<fish>   the animal: "tuna", with a tuna's size, speed, health, bite and temper
+//     OS_FishKind_<fish>   its kind: group size, strength, and its picture in three views
+// They are made just before the game makes its own implied defs (corpses, meat), so each gets a corpse and
+// everything else an animal written out in XML would have: it is in the wildlife list under its own name,
+// has its own information card, can be hunted, tamed by those who can, and butchered.
+//
+//  - PICTURE. The fourteen fish of the game are drawn by hand (FishArt.Known) and their pictures are shipped
+//    in Textures/OpenSeas/FishAnimal (made by Design/fish-preview/tool). Any other fish is drawn when it is
+//    first seen (Graphic_FishAnimal), its shape guessed from its name and its colours from its item's picture.
+//  - BUTCHERED, a fish animal gives its fish (FishPawn), of a quality that follows its rarity and how cleanly
+//    it was killed (FishGrade.cs).
+//  - EACH HAS A BEST WAY OF BEING TAKEN (Method): harpoon, blade, shot, blast or magic.
+//  - They come up with the rest of the sea's life (SeaLife.cs, Surfacing.cs), each in the waters that list its
+//    fish as a catch, and live on Ocean Floor's sea floors (its own spawner is told of them).
+//
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class FishInfo
+    {
+        public ThingDef fish;       // the item
+        public ThingDef race;
+        public PawnKindDef kind;
+        public float size = 0.3f, draw = 1f, speed = 3.6f;
+        public int method = FishGrade.Harpoon;
+        public bool known;          // drawn by hand, its picture shipped
+    }
+
+    public static class FishKinds
+    {
+        public const string Pattern = "OS_Fish";
+        public const string TexFolder = "OpenSeas/FishAnimal/";
+
+        static readonly Dictionary<ThingDef, FishInfo> byRace = new Dictionary<ThingDef, FishInfo>();
+        static readonly Dictionary<ThingDef, FishInfo> byFish = new Dictionary<ThingDef, FishInfo>();
+        static readonly Dictionary<string, FishInfo> byPath = new Dictionary<string, FishInfo>();
+        static readonly List<FishInfo> all = new List<FishInfo>();
+        static bool made;
+
+        public static List<FishInfo> All { get { return all; } }
+
+        public static FishInfo OfRace(ThingDef race)
+        {
+            FishInfo i;
+            return race != null && byRace.TryGetValue(race, out i) ? i : null;
+        }
+
+        public static FishInfo OfFish(ThingDef fish)
+        {
+            FishInfo i;
+            return fish != null && byFish.TryGetValue(fish, out i) ? i : null;
+        }
+
+        public static FishInfo OfPath(string path)
+        {
+            FishInfo i;
+            return path != null && byPath.TryGetValue(path, out i) ? i : null;
+        }
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo pre = AccessTools.Method(typeof(DefGenerator), "GenerateImpliedDefs_PreResolve");
+                if (pre == null) { notes.Add("fish animals: NOT made (the game's def generator was not found)"); return; }
+                h.Patch(pre, new HarmonyMethod(typeof(FishKinds), "Implied_Pre"));
+                notes.Add("fish animals: an animal of its own for every fish");
+            }
+            catch (Exception e) { notes.Add("fish animals: NOT made: " + e.Message); }
+        }
+
+        static void Implied_Pre()
+        {
+            if (made) return;
+            made = true;
+            try { Make(); }
+            catch (Exception e) { Log.Error("[Open Seas] fish animals: " + e); }
+        }
+
+        // ---- what each fish of the game is like. size, draw size, speed, group, predator, temper, bite, method
+        class Trait
+        {
+            public float size, draw, speed, temper, bite;
+            public int gMin, gMax, method;
+            public bool predator;
+            public string about;
+        }
+
+        static Trait T(float size, float draw, float speed, int gMin, int gMax, bool predator, float temper, float bite, int method, string about)
+        {
+            return new Trait { size = size, draw = draw, speed = speed, gMin = gMin, gMax = gMax, predator = predator, temper = temper, bite = bite, method = method, about = about };
+        }
+
+        static Trait TraitOf(ThingDef fish)
+        {
+            switch (fish.defName)
+            {
+                case "Fish_Salmon": return T(0.35f, 1.0f, 4.8f, 3, 6, false, 0f, 3f, FishGrade.Harpoon, "It runs in shoals and fights the whole way in.");
+                case "Fish_Bass": return T(0.3f, 0.95f, 4.0f, 2, 4, false, 0f, 3f, FishGrade.Blade, "A wary fish that keeps to cover.");
+                case "Fish_Tilapia": return T(0.25f, 0.85f, 3.4f, 4, 8, false, 0f, 2f, FishGrade.Blast, "It shoals thickly and scatters at a shadow.");
+                case "Fish_Cod": return T(0.45f, 1.05f, 3.6f, 3, 6, false, 0f, 3f, FishGrade.Shot, "A heavy, slow fish of cold water.");
+                case "Fish_Bluefish": return T(0.35f, 1.0f, 5.2f, 3, 6, true, 0.15f, 5f, FishGrade.Shot, "Fast, and it bites.");
+                case "Fish_Guppy": return T(0.06f, 0.5f, 3.0f, 5, 9, false, 0f, 1f, FishGrade.Blast, "Tiny, bright, and never alone.");
+                case "Fish_Frostfish": return T(0.3f, 1.1f, 4.6f, 3, 6, false, 0f, 4f, FishGrade.Magic, "A long silver fish of freezing water. Its flesh bruises at a touch.");
+                case "Fish_Catfish": return T(0.5f, 1.15f, 3.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A bottom feeder with whiskers and a wide, flat head.");
+                case "Fish_Piranha": return T(0.2f, 0.8f, 4.6f, 4, 8, true, 0.85f, 7f, FishGrade.Blast, "Small, toothed, and many. Hurt one and the shoal turns.");
+                case "Fish_Dogfish": return T(0.8f, 1.4f, 5.0f, 1, 3, true, 0.5f, 10f, FishGrade.Harpoon, "A small shark. It will take a swimmer's leg if it is hungry or hurt.");
+                case "Fish_Marlin": return T(1.6f, 2.3f, 6.6f, 1, 2, true, 0.65f, 14f, FishGrade.Harpoon, "A great fish with a spear for a nose, among the fastest things in the sea. It turns on whatever hurts it.");
+                case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
+                case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Blade, "A flat fish that lies on the bottom, both eyes on one side.");
+                case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
+            }
+            // any other fish: from what it is worth and its name
+            int seed = FishArt.Seed(fish.defName);
+            float value = 3f;
+            try { value = fish.BaseMarketValue; } catch (Exception) { }
+            float size = Mathf.Clamp(0.15f + value * 0.03f + (seed % 100) / 400f, 0.1f, 1.2f);
+            int method = seed % 5;
+            string n = (fish.defName + " " + (fish.label ?? "")).ToLowerInvariant();
+            if (n.Contains("shark") || n.Contains("marlin") || n.Contains("sword") || n.Contains("tuna")) { size = Mathf.Max(size, 1.1f); method = FishGrade.Harpoon; }
+            return T(size, Mathf.Clamp(0.6f + size * 1.0f, 0.5f, 2.4f), 3.2f + (seed % 30) / 10f, 2, 5, false, 0f, 2f + size * 5f, method, null);
+        }
+
+        static bool IsFishItem(ThingDef d)
+        {
+            if (d == null || d.category != ThingCategory.Item || d.ingestible == null || d.defName == null) return false;
+            if (d.defName.StartsWith("OS_")) return false;                  // sashimi, trimmings, frames: not a fish that swims
+            if (d.defName.StartsWith("Fish_")) return true;
+            if (d.thingCategories != null)
+                for (int i = 0; i < d.thingCategories.Count; i++)
+                {
+                    ThingCategoryDef c = d.thingCategories[i];
+                    if (c != null && c.defName != null && c.defName.IndexOf("Fish", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                }
+            return false;
+        }
+
+        static readonly MethodInfo cloner = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+        static T Copy<T>(T o) where T : class { return o == null ? null : (T)cloner.Invoke(o, null); }
+
+        static void Make()
+        {
+            ThingDef pRace = DefDatabase<ThingDef>.GetNamedSilentFail(Pattern);
+            PawnKindDef pKind = DefDatabase<PawnKindDef>.GetNamedSilentFail(Pattern);
+            if (pRace == null || pKind == null || pRace.race == null || pKind.lifeStages == null || pKind.lifeStages.Count == 0)
+            {
+                Log.Error("[Open Seas] fish animals: the pattern OS_Fish is missing or incomplete, so no fish animals were made.");
+                return;
+            }
+            var fish = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading) if (IsFishItem(d)) fish.Add(d);
+            Type oceanFloor = AccessTools.TypeByName("Depths.SeaLifeExtension");
+            int n = 0;
+            for (int i = 0; i < fish.Count; i++)
+            {
+                try
+                {
+                    FishInfo info = MakeOne(fish[i], pRace, pKind, oceanFloor);
+                    if (info == null) continue;
+                    all.Add(info); byRace[info.race] = info; byFish[info.fish] = info; byPath[TexFolder + info.fish.defName] = info;
+                    n++;
+                }
+                catch (Exception e) { Log.Error("[Open Seas] fish animals: " + fish[i].defName + " was not made: " + e); }
+            }
+            Log.Message("[Open Seas] fish animals: " + n + " kinds of fish are animals of their own.");
+        }
+
+        static FishInfo MakeOne(ThingDef fish, ThingDef pRace, PawnKindDef pKind, Type oceanFloor)
+        {
+            string raceName = "OS_FishRace_" + fish.defName, kindName = "OS_FishKind_" + fish.defName;
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(raceName) != null) return null;
+            Trait t = TraitOf(fish);
+            var info = new FishInfo { fish = fish, size = t.size, draw = t.draw, speed = t.speed, method = t.method, known = FishArt.Known(fish.defName) != null };
+            string label = fish.label ?? fish.defName;
+
+            // ---- the race
+            ThingDef r = Copy(pRace);
+            r.defName = raceName;
+            r.label = label;
+            r.description = (fish.description.NullOrEmpty() ? "A " + label + "." : fish.description)
+                + (t.about == null ? "" : "\n\n" + t.about)
+                + "\n\nAlive, it is the same " + label + " that comes up on a line; butchered, it gives " + label + " and nothing else. Best taken by " + FishGrade.MethodLabel(t.method) + ": killed that way its flesh keeps the quality of its rarity.";
+            r.generated = true;
+            r.shortHash = 0;
+            r.ClearCachedData();
+            r.statBases = new List<StatModifier>();
+            if (pRace.statBases != null)
+                foreach (StatModifier sm in pRace.statBases)
+                {
+                    if (sm == null) continue;
+                    float v = sm.value;
+                    if (sm.stat == StatDefOf.MoveSpeed) v = t.speed;
+                    else if (sm.stat == StatDefOf.MarketValue) v = Mathf.Round(15f + t.size * 140f);
+                    r.statBases.Add(new StatModifier { stat = sm.stat, value = v });
+                }
+            if (pRace.comps != null) r.comps = new List<CompProperties>(pRace.comps);
+            if (pRace.modExtensions != null) r.modExtensions = new List<DefModExtension>(pRace.modExtensions);
+            if (pRace.tools != null)
+            {
+                r.tools = new List<Tool>();
+                for (int i = 0; i < pRace.tools.Count; i++)
+                {
+                    Tool tool = Copy(pRace.tools[i]);
+                    if (tool == null) continue;
+                    if (i == 0) tool.power = t.bite;
+                    else tool.power = Mathf.Max(1f, t.bite * 0.6f);
+                    if (fish.defName == "Fish_Marlin" && i == 1) { tool.label = "bill"; tool.power = 13f; tool.chanceFactor = 1f; }
+                    r.tools.Add(tool);
+                }
+            }
+            RaceProperties rp = Copy(pRace.race);
+            rp.baseBodySize = t.size;
+            rp.baseHealthScale = Mathf.Clamp(t.size * 1.15f, 0.12f, 2.4f);
+            rp.baseHungerRate = Mathf.Clamp(t.size * 0.3f, 0.05f, 0.6f);
+            rp.predator = t.predator;
+            if (t.predator) { rp.foodType = FoodTypeFlags.CarnivoreAnimal; rp.maxPreyBodySize = t.size * 0.9f; }
+            rp.manhunterOnDamageChance = t.temper;
+            rp.manhunterOnTameFailChance = t.temper * 0.3f;
+            rp.herdAnimal = t.gMax > 2;
+            r.race = rp;
+            DefGenerator.AddImpliedDef<ThingDef>(r, false);
+
+            // ---- the kind
+            PawnKindDef k = Copy(pKind);
+            k.defName = kindName;
+            k.label = label;
+            k.generated = true;
+            k.shortHash = 0;
+            k.ClearCachedData();
+            k.race = r;
+            k.combatPower = Mathf.Round(8f + t.size * 45f + (t.predator ? 25f : 0f) + t.temper * 20f);
+            k.wildGroupSize = new IntRange(t.gMin, t.gMax);
+            k.ecoSystemWeight = 0f;
+            k.lifeStages = new List<PawnKindLifeStage>();
+            PawnKindLifeStage ls = Copy(pKind.lifeStages[0]);
+            ls.label = label;
+            ls.labelPlural = label;
+            var g = new GraphicData();
+            g.texPath = TexFolder + fish.defName;
+            g.graphicClass = info.known ? typeof(Graphic_Multi) : typeof(Graphic_FishAnimal);
+            g.drawSize = new Vector2(t.draw, t.draw);
+            g.shaderType = ShaderTypeDefOf.Cutout;
+            ls.bodyGraphicData = g;
+            if (pKind.lifeStages[0].dessicatedBodyGraphicData != null)
+            {
+                var dg = new GraphicData();
+                dg.CopyFrom(pKind.lifeStages[0].dessicatedBodyGraphicData);
+                float ds = Mathf.Clamp(t.draw * 0.75f, 0.45f, 1.6f);
+                dg.drawSize = new Vector2(ds, ds);
+                ls.dessicatedBodyGraphicData = dg;
+            }
+            k.lifeStages.Add(ls);
+            k.modExtensions = pKind.modExtensions == null ? null : new List<DefModExtension>(pKind.modExtensions);
+            // Ocean Floor brings sea life onto its sea floors from this note on a kind
+            if (oceanFloor != null)
+            {
+                try
+                {
+                    DefModExtension ext = Activator.CreateInstance(oceanFloor) as DefModExtension;
+                    if (ext != null)
+                    {
+                        FieldInfo w = AccessTools.Field(oceanFloor, "weight");
+                        if (w != null && w.FieldType == typeof(float)) w.SetValue(ext, Mathf.Clamp(0.22f - t.size * 0.08f, 0.05f, 0.2f));
+                        if (k.modExtensions == null) k.modExtensions = new List<DefModExtension>();
+                        k.modExtensions.Add(ext);
+                    }
+                }
+                catch (Exception e) { Log.Warning("[Open Seas] fish animals: no Ocean Floor note for " + label + ": " + e.Message); }
+            }
+            DefGenerator.AddImpliedDef<PawnKindDef>(k, false);
+
+            info.race = r; info.kind = k;
+            return info;
+        }
+
+        // ---- which fish swim on this map: is there any fish animal whose fish these waters list?
+        static readonly Dictionary<BiomeDef, bool> localAny = new Dictionary<BiomeDef, bool>();
+
+        public static bool AnyLocal(Map map)
+        {
+            if (map == null || map.Biome == null) return false;
+            bool any;
+            if (localAny.TryGetValue(map.Biome, out any)) return any;
+            any = false;
+            for (int i = 0; i < all.Count && !any; i++) if (FishTiers.SwimsHere(all[i].fish, map)) any = true;
+            localAny[map.Biome] = any;
+            return any;
+        }
+
+        // ---- the picture of a fish that was not drawn by hand
+        static readonly Dictionary<string, Texture2D[]> painted = new Dictionary<string, Texture2D[]>();
+
+        // east, south, north. Main thread only.
+        public static Texture2D[] Textures(string path)
+        {
+            Texture2D[] t;
+            if (painted.TryGetValue(path, out t)) return t;
+            FishInfo info = OfPath(path);
+            FishSpec spec = null;
+            string name = info == null ? path : info.fish.defName;
+            try
+            {
+                spec = FishArt.Known(name);
+                if (spec == null)
+                {
+                    float[] mid = null, dark = null, light = null;
+                    if (info != null) Palette(info.fish, out mid, out dark, out light);
+                    spec = FishArt.Guess(name, info == null ? null : info.fish.label, mid, dark, light);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a fish's shape: " + e, 81223701); }
+            if (spec == null) spec = new FishSpec();
+            int size = Mathf.Clamp(Mathf.RoundToInt((info == null ? 1f : info.draw) * 80f / 16f) * 16, 96, 224);
+            t = new Texture2D[3];
+            for (int v = 0; v < 3; v++)
+            {
+                FishSprite sp = FishArt.Render(spec, v, size);
+                var px = new Color32[sp.W * sp.H];
+                for (int i = 0; i < px.Length; i++) px[i] = new Color32(sp.Px[i * 4], sp.Px[i * 4 + 1], sp.Px[i * 4 + 2], sp.Px[i * 4 + 3]);
+                var tex = new Texture2D(sp.W, sp.H, TextureFormat.RGBA32, true);
+                tex.SetPixels32(px);
+                tex.wrapMode = TextureWrapMode.Clamp;
+                tex.filterMode = FilterMode.Trilinear;
+                tex.name = "OS_FishAnimal_" + name + (v == 0 ? "_east" : v == 1 ? "_south" : "_north");
+                tex.Apply(true, false);
+                t[v] = tex;
+            }
+            painted[path] = t;
+            return t;
+        }
+
+        // The colours of a fish's item: its middle colour, a dark one and a light one.
+        static void Palette(ThingDef fish, out float[] mid, out float[] dark, out float[] light)
+        {
+            mid = dark = light = null;
+            try
+            {
+                Texture2D src = fish.graphic == null || fish.graphic.MatSingle == null ? null : fish.graphic.MatSingle.mainTexture as Texture2D;
+                if (src == null) return;
+                int w = Mathf.Min(64, src.width), h = Mathf.Min(64, src.height);
+                RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32);
+                RenderTexture was = RenderTexture.active;
+                Color32[] px;
+                try
+                {
+                    Graphics.Blit(src, rt);
+                    RenderTexture.active = rt;
+                    var copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                    copy.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+                    px = copy.GetPixels32();
+                    UnityEngine.Object.Destroy(copy);
+                }
+                finally { RenderTexture.active = was; RenderTexture.ReleaseTemporary(rt); }
+                var lums = new List<float>();
+                var cols = new List<Color32>();
+                for (int i = 0; i < px.Length; i++)
+                {
+                    Color32 c = px[i];
+                    float l = (c.r * 0.3f + c.g * 0.59f + c.b * 0.11f) / 255f;
+                    if (c.a < 200 || l < 0.16f) continue;       // not the outline
+                    cols.Add(c); lums.Add(l);
+                }
+                if (cols.Count < 12) return;
+                var order = new List<int>();
+                for (int i = 0; i < cols.Count; i++) order.Add(i);
+                order.Sort(delegate(int a, int b) { return lums[a].CompareTo(lums[b]); });
+                dark = Mean(cols, order, 0.05f, 0.3f);
+                mid = Mean(cols, order, 0.35f, 0.65f);
+                light = Mean(cols, order, 0.75f, 0.97f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a fish's colours: " + e, 81223702); }
+        }
+
+        static float[] Mean(List<Color32> cols, List<int> order, float from, float to)
+        {
+            int a = Mathf.Clamp((int)(order.Count * from), 0, order.Count - 1), b = Mathf.Clamp((int)(order.Count * to), a + 1, order.Count);
+            float r = 0f, g = 0f, bl = 0f;
+            for (int i = a; i < b; i++) { Color32 c = cols[order[i]]; r += c.r; g += c.g; bl += c.b; }
+            float n = (b - a) * 255f;
+            return new[] { r / n, g / n, bl / n };
+        }
+    }
+
+    // The picture of a fish animal that has no picture on disk: painted when it is first wanted (FishKinds.Textures).
+    public class Graphic_FishAnimal : Graphic
+    {
+        Material east, south, north;
+
+        public override void Init(GraphicRequest req)
+        {
+            data = req.graphicData;
+            path = req.path;
+            color = req.color;
+            colorTwo = req.colorTwo;
+            drawSize = req.drawSize;
+            Shader shader = req.shader ?? ShaderDatabase.Cutout;
+            try
+            {
+                Texture2D[] t = FishKinds.Textures(path);
+                east = MaterialPool.MatFrom(new MaterialRequest(t[0], shader, color));
+                south = MaterialPool.MatFrom(new MaterialRequest(t[1], shader, color));
+                north = MaterialPool.MatFrom(new MaterialRequest(t[2], shader, color));
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[Open Seas] a fish's picture: " + e, 81223703);
+                east = south = north = BaseContent.BadMat;
+            }
+        }
+
+        public override Material MatSingle { get { return south; } }
+        public override Material MatNorth { get { return north; } }
+        public override Material MatSouth { get { return south; } }
+        public override Material MatEast { get { return east; } }
+        public override Material MatWest { get { return east; } }
+        public override bool WestFlipped { get { return true; } }
+        public override bool ShouldDrawRotated { get { return false; } }
+
+        public override Graphic GetColoredVersion(Shader newShader, Color newColor, Color newColorTwo)
+        {
+            return GraphicDatabase.Get<Graphic_FishAnimal>(path, newShader, drawSize, newColor, newColorTwo, data);
+        }
+    }
+}

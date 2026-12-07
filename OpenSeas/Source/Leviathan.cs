@@ -1027,7 +1027,7 @@ namespace OpenSeas
         public string PilotLine()
         {
             if (!active || mode != Mode.Passing || pilotLeft <= 0 || pilotFish == null) return null;
-            return "Passing now, with " + pilotLeft + " pilot fish at its flank (" + pilotFish.label + ", prize specimens): one of yours who comes within reach takes one, and it may notice.";
+            return "Passing now, with " + pilotLeft + " pilot fish at its flank (" + pilotFish.label + ", epic or legendary): one of yours who comes within reach takes one, and it may notice.";
         }
 
         // ---- the omen

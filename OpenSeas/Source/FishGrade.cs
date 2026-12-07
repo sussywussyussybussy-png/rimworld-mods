@@ -1,37 +1,48 @@
-// SPECIMENS: fish come in grades, and the grade shows.
+// RARITY: every fish and every creature of the sea is common, uncommon, rare, epic or legendary.
 //
-// Every fish that is caught (the item) and every sea creature that swims (the pawn) is a specimen of one of
-// seven grades: trash, poor, ordinary, good, excellent, prize, legendary. Most are ordinary. The grade is rolled
-// once, when the fish is made or the creature first comes onto a map, and kept for good.
+// The rarity is rolled once, when a fish is made or a creature first comes onto a map, and kept for good.
+// About six in ten are common, a quarter uncommon, one in ten rare, one in twenty epic, three in two hundred
+// legendary. (Inside, the rarities are the numbers 2 to 6; 0 and 1 are left from an older version, which had
+// "trash" and "poor" fish, and are read as common.)
 //
-// THE LOOK. A grade other than ordinary comes with a look, and the look is painted onto the creature's own
-// picture, so it keeps its shape whatever mod it is from:
-//   trash       scarred (drab, with raw slashes across it) or sickly (a grey-green pallor, blotched)
-//   poor        nicked (a couple of old cuts) or dull (washed out)
-//   good        glossy (a little brighter)
-//   excellent   vivid (its colours deepened)
-//   prize       gilded (a gold cast) or sapphire (a blue-silver one)
-//   legendary   pale (an albino, near white with a blush), rainbow (every hue along its length) or
-//               blackened (near black with a cold sheen)
-// The picture is copied once per look and repainted (Repaint), which can only be done on the main thread; a
-// creature is drawn plain until its picture is ready, a frame or two later. Pictures wider than 512 are
-// repainted at 512.
+// IT IS IN THE NAME. A creature is "a rare gilded tuna", "a common seal", "an epic giant manta ray": the rarity,
+// then what is odd about it, then its kind (Name_Post, on the game's own label for a pawn's kind). A fish in a
+// stack is "tuna (rare, gilded)".
 //
-// THE ITEM (CompFishGrade, put on every fish at startup by Attach, sashimi excepted). The grade and look are in
-// its label and what it says when selected. Fish stack only with the same grade and look. Its price follows
-// its grade (ValueFactor), and a dish is judged a step finer or poorer for what went into it (Dishes.Judge
-// asks MeanGrade). On the ground the repainted picture is printed over the plain one; carried, or as an icon,
-// it is still shown plain.
+// THE RARE ONES LOOK DIFFERENT. Above common, a creature is one of a few variants of its kind, and the variant is
+// painted onto its own picture, so it keeps its shape whatever mod it is from:
+//   uncommon    glossy, vivid, scarred, or hefty (a quarter bigger)
+//   rare        gilded (gold), sapphire (blue-silver), crooked (its spine bent), or mutant (lumpy, green-blotched)
+//   epic        giant (far bigger), ember (red-gold, glowing spots), or abyssal (near black indigo, lit spots)
+//   legendary   albino, rainbow, or black
+// Rarer is also bigger (Scale_Post), tougher, meatier and worth more (the stages of the hediff OS_FishGrade).
+// The picture is copied once per variant and repainted (Repaint), which can only be done on the main thread; a
+// creature is drawn plain until its picture is ready, a frame or two later.
 //
-// THE CREATURE (Hediff_FishGrade, OS_FishGrade; given in Spawn_Post to an animal that lives in the sea). The
-// stages of the hediff carry what the grade does: how much meat, what it is worth, how hard it is to hurt.
-// An ordinary one shows nothing in the health tab. The look is drawn on the live animal and on its corpse.
+// HOW IT WAS KILLED DECIDES THE QUALITY OF ITS FLESH. Every kind of creature has a best way of being taken:
+// harpoon, blade, shot, blast or magic (MethodOf; a fish animal's is in FishKinds.cs). What is done to a
+// creature is counted by method as it is hurt (Damage_Post) and the blow that kills it counts again. When it
+// is butchered the flesh starts at the creature's rarity and falls with the share of the harm that was done some
+// other way, explosions counting double:
+//   six tenths or more by its own method    no loss
+//   a quarter or more                       one step down
+//   less                                    two steps down
+// but never further than its rarity allows: common flesh is common; uncommon may fall to common; rare may fall
+// two steps, to common; epic falls one step at most; LEGENDARY FLESH IS ALWAYS LEGENDARY. A creature slaughtered
+// by its keeper, or one that died of something else, is whole.
+// The quality is on the fish or meat cut from it (CompFishGrade), with the best way of taking it written under.
+// The great creatures of this mod (the bosses) have no rarity and their flesh no quality.
 //
-// Swimming fish (FishSwim.cs) are specimens too, and what is butchered from one has its grade and look.
+// ISEKAI LEVELING, if it is loaded: a creature's rank there rises one step for each step of rarity above common
+// (to SSS at most), an epic or legendary one is an elite, and its level rises with it (Isekai; done a few
+// seconds after the creature arrives, when that mod has settled its rank, from FishSwimMap).
+//
+// THE ITEM (CompFishGrade, put on every fish at startup by Attach, sashimi excepted, and on the meat of every
+// sea creature by AttachMeat). Fish stack only with the same rarity and variant. Price follows rarity
+// (ValueFactor), and a dish is judged a step finer for what went into it (Dishes.Judge asks MeanGrade).
 //
 // FISHER'S EYE (FisherEye.cs; fisher, in RollOnce): the Animals skill of whoever lands a fish moves its roll.
-//
-// In the Devil Whale's wake (Leviathan.cs, THE WAKE) each fish is rolled twice and the better grade kept.
+// In the Devil Whale's wake (Leviathan.cs, THE WAKE) each fish is rolled twice and the better kept.
 //
 // Not tested in the game. C# 5.
 using System;
@@ -46,28 +57,54 @@ namespace OpenSeas
 {
     public static class FishGrade
     {
+        // Trash and Poor are no longer rolled; they are read as common.
         public const int Trash = 0, Poor = 1, Ordinary = 2, Good = 3, Excellent = 4, Prize = 5, Legendary = 6;
-        public const int Plain = 0, Scarred = 1, Sickly = 2, Nicked = 3, Dull = 4, Glossy = 5, Vivid = 6, Gilded = 7, Sapphire = 8, Pale = 9, Rainbow = 10, Blackened = 11;
-        public const int Looks = 12;
+        public const int Common = 2, Uncommon = 3, Rare = 4, Epic = 5;
+        public const int Plain = 0, Scarred = 1, Sickly = 2, Nicked = 3, Dull = 4, Glossy = 5, Vivid = 6, Gilded = 7, Sapphire = 8, Pale = 9, Rainbow = 10, Blackened = 11,
+            Hefty = 12, Crooked = 13, Mutant = 14, Giant = 15, Ember = 16, Abyssal = 17;
+        public const int Looks = 18;
         public const string HediffName = "OS_FishGrade";
 
-        static readonly string[] gradeNames = { "trash", "poor", "ordinary", "good", "excellent", "prize", "legendary" };
-        static readonly string[] lookNames = { "", "scarred", "sickly", "nicked", "dull", "glossy", "vivid", "gilded", "sapphire", "pale", "rainbow", "blackened" };
-        static readonly float[] values = { 0.4f, 0.7f, 1f, 1.25f, 1.6f, 2.2f, 4f };
+        // the ways of taking a creature
+        public const int Harpoon = 0, Blade = 1, Shot = 2, Blast = 3, Magic = 4;
+        public const int Methods = 5;
 
+        static readonly string[] gradeNames = { "common", "common", "common", "uncommon", "rare", "epic", "legendary" };
+        static readonly string[] lookNames = { "", "scarred", "sickly", "nicked", "dull", "glossy", "vivid", "gilded", "sapphire", "albino", "rainbow", "black",
+            "hefty", "crooked", "mutant", "giant", "ember", "abyssal" };
+        static readonly float[] values = { 1f, 1f, 1f, 1.3f, 1.8f, 2.6f, 4.5f };
+        static readonly float[] gradeScale = { 1f, 1f, 1f, 1.05f, 1.12f, 1.25f, 1.5f };
+        static readonly string[] methodNames = { "harpoon", "blade (melee)", "shot (gun or bow)", "explosion", "magic" };
+
+        public static int Clamp(int g) { return Mathf.Clamp(g, Ordinary, Legendary); }
         public static string GradeLabel(int g) { return gradeNames[Mathf.Clamp(g, 0, 6)]; }
         public static string LookLabel(int look) { return look <= 0 || look >= Looks ? "" : lookNames[look]; }
         public static float ValueFactor(int g) { return values[Mathf.Clamp(g, 0, 6)]; }
+        public static string MethodLabel(int m) { return m < 0 || m >= Methods ? "any means" : methodNames[m]; }
 
-        // "legendary, rainbow", or nothing for an ordinary plain one.
+        // "legendary, rainbow"; "common".
         public static string Words(int grade, int look)
         {
-            if (grade == Ordinary && look == Plain) return "";
             string l = LookLabel(look);
             return GradeLabel(grade) + (l.Length == 0 ? "" : ", " + l);
         }
 
-        // One fish in a hundred is legendary; most are ordinary.
+        // "legendary rainbow", to go before a creature's name.
+        public static string Prefix(int grade, int look)
+        {
+            string l = LookLabel(look);
+            return GradeLabel(grade) + (l.Length == 0 ? "" : " " + l);
+        }
+
+        public static float ScaleOf(int grade, int look)
+        {
+            float s = gradeScale[Mathf.Clamp(grade, 0, 6)];
+            if (look == Hefty) s *= 1.25f;
+            else if (look == Giant) s *= 1.4f;
+            else if (look == Mutant) s *= 1.1f;
+            return s;
+        }
+
         public static int RollGrade()
         {
             int g = RollOnce();
@@ -91,56 +128,65 @@ namespace OpenSeas
                 }
             }
             catch (Exception) { k = 0f; }
-            if (k > 0f)
-            {
-                // from the top down: more legendary and prize fish; from the bottom up: less trash and fewer poor
-                float legendary = 0.01f * (1f + 0.5f * k), prize = 0.04f * (1f + k);
-                float trash = 0.06f * (1f - 0.8f * k), poor = 0.16f * (1f - 0.4f * k);
-                if (r < trash) return Trash;
-                if (r < trash + poor) return Poor;
-                if (r >= 1f - legendary) return Legendary;
-                if (r >= 1f - legendary - prize) return Prize;
-                if (r >= 1f - legendary - prize - 0.09f) return Excellent;
-                if (r >= 1f - legendary - prize - 0.29f) return Good;
-                return Ordinary;
-            }
-            if (r < 0.06f) return Trash;
-            if (r < 0.22f) return Poor;
-            if (r < 0.66f) return Ordinary;
-            if (r < 0.86f) return Good;
-            if (r < 0.95f) return Excellent;
-            if (r < 0.99f) return Prize;
-            return Legendary;
+            float legendary = 0.015f * (1f + 0.5f * k), epic = 0.045f * (1f + k), rare = 0.10f * (1f + 0.5f * k), uncommon = 0.24f * (1f + 0.25f * k);
+            if (r < legendary) return Legendary;
+            r -= legendary;
+            if (r < epic) return Epic;
+            r -= epic;
+            if (r < rare) return Rare;
+            r -= rare;
+            if (r < uncommon) return Uncommon;
+            return Common;
         }
 
         public static int RollLook(int grade)
         {
+            float r = Rand.Value;
             switch (grade)
             {
-                case Trash: return Rand.Chance(0.65f) ? Scarred : Sickly;
-                case Poor: return Rand.Chance(0.55f) ? Nicked : Dull;
-                case Good: return Glossy;
-                case Excellent: return Vivid;
-                case Prize: return Rand.Chance(0.5f) ? Gilded : Sapphire;
-                case Legendary: { float r = Rand.Value; return r < 0.4f ? Pale : r < 0.75f ? Rainbow : Blackened; }
+                case Uncommon: return r < 0.3f ? Glossy : r < 0.55f ? Vivid : r < 0.75f ? Scarred : Hefty;
+                case Rare: return r < 0.28f ? Gilded : r < 0.56f ? Sapphire : r < 0.8f ? Crooked : Mutant;
+                case Epic: return r < 0.4f ? Giant : r < 0.7f ? Ember : Abyssal;
+                case Legendary: return r < 0.4f ? Pale : r < 0.75f ? Rainbow : Blackened;
             }
             return Plain;
+        }
+
+        // A variant left from the older version on something that is now common: it is plain.
+        public static int FitLook(int grade, int look)
+        {
+            if (look < 0 || look >= Looks) return Plain;
+            if (grade <= Common) return Plain;
+            if (look == Sickly || look == Nicked || look == Dull) return Plain;
+            return look;
         }
 
         // ---- startup
 
         public static void Patch(Harmony h, List<string> notes)
         {
-            // (the grades are attached to the fish in FishGradeSetup below, once the game's defs exist: this method
-            // runs from the mod's constructor, long before that, and must not wake FishTiers, which would then
-            // count no fish at all and keep that answer)
+            // (the comps are attached in FishGradeSetup below, once the game's defs exist: this method runs from the
+            // mod's constructor, long before that, and must not wake FishTiers, which would then count no fish at all)
+            Try(h, notes, typeof(Pawn), "SpawnSetup", null, "Spawn_Post", "rarity: sea creatures have one");
+            Try(h, notes, typeof(Pawn), "PostApplyDamage", null, "Damage_Post", "rarity: how a creature is killed is counted");
+            Try(h, notes, typeof(Pawn), "Kill", "Kill_Pre", null, null);
+            Try(h, notes, typeof(Pawn), "ButcherProducts", null, "Butcher_Post", "rarity: flesh has the quality of the kill");
+            Try(h, notes, typeof(Pawn), "GetInspectString", null, "Inspect_Post", null);
+            Try(h, notes, typeof(Corpse), "GetInspectString", null, "CorpseInspect_Post", null);
             try
             {
-                MethodInfo spawn = AccessTools.Method(typeof(Pawn), "SpawnSetup");
-                if (spawn != null) { h.Patch(spawn, null, new HarmonyMethod(typeof(FishGrade), "Spawn_Post")); notes.Add("specimens: sea creatures come in grades"); }
-                else notes.Add("specimens: sea creatures NOT graded (game changed)");
+                MethodInfo label = AccessTools.Method(typeof(GenLabel), "BestKindLabel", new[] { typeof(Pawn), typeof(bool), typeof(bool), typeof(bool), typeof(int) });
+                if (label != null) { h.Patch(label, null, new HarmonyMethod(typeof(FishGrade), "Name_Post")); notes.Add("rarity: it is in every sea creature's name"); }
+                else notes.Add("rarity: NOT in names (game changed)");
             }
-            catch (Exception e) { notes.Add("specimens: sea creatures NOT graded: " + e.Message); }
+            catch (Exception e) { notes.Add("rarity: NOT in names: " + e.Message); }
+            try
+            {
+                MethodInfo scale = AccessTools.Method(typeof(PawnRenderNodeWorker), "ScaleFor");
+                if (scale != null) { h.Patch(scale, null, new HarmonyMethod(typeof(FishGrade), "Scale_Post")); notes.Add("rarity: the rarer, the bigger"); }
+                else notes.Add("rarity: size NOT changed (game changed)");
+            }
+            catch (Exception e) { notes.Add("rarity: size NOT changed: " + e.Message); }
             int parts = 0;
             var types = new List<Type>(GenTypes.AllSubclasses(typeof(PawnRenderNodeWorker)));
             types.Add(typeof(PawnRenderNodeWorker));
@@ -150,10 +196,29 @@ namespace OpenSeas
                 if (m == null || m.IsAbstract) continue;
                 try { h.Patch(m, null, new HarmonyMethod(typeof(FishGrade), "Part_Post") { priority = Priority.Low }); parts++; } catch { }
             }
-            notes.Add("specimens: a creature's grade shows on it (" + parts + " kinds of pawn parts)");
+            notes.Add("rarity: a rare creature looks it (" + parts + " kinds of pawn parts)");
         }
 
-        // Every fish gets the comp that holds its grade. Sashimi is cut from a great creature and has none.
+        static void Try(Harmony h, List<string> notes, Type type, string method, string prefix, string postfix, string note)
+        {
+            try
+            {
+                MethodInfo m = AccessTools.Method(type, method);
+                if (m == null) { notes.Add("rarity: " + type.Name + "." + method + " NOT found (game changed)"); return; }
+                h.Patch(m, prefix == null ? null : new HarmonyMethod(typeof(FishGrade), prefix), postfix == null ? null : new HarmonyMethod(typeof(FishGrade), postfix));
+                if (note != null) notes.Add(note);
+            }
+            catch (Exception e) { notes.Add("rarity: " + type.Name + "." + method + " NOT patched: " + e.Message); }
+        }
+
+        static bool HasComp(ThingDef d)
+        {
+            if (d.comps == null) return false;
+            for (int k = 0; k < d.comps.Count; k++) if (d.comps[k] is CompProperties_FishGrade) return true;
+            return false;
+        }
+
+        // Every fish gets the comp that holds its rarity. Sashimi is cut from a great creature and has none.
         public static int Attach()
         {
             int n = 0;
@@ -164,13 +229,48 @@ namespace OpenSeas
                 if (d == null || FishTiers.IsSashimi(d)) continue;
                 if (d.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(d.thingClass)) continue;
                 if (d.comps == null) d.comps = new List<CompProperties>();
-                bool has = false;
-                for (int k = 0; k < d.comps.Count; k++) if (d.comps[k] is CompProperties_FishGrade) { has = true; break; }
-                if (has) continue;
+                if (HasComp(d)) continue;
                 d.comps.Add(new CompProperties_FishGrade());
                 n++;
             }
             return n;
+        }
+
+        // The meat of every sea creature carries a quality too (the bosses' excepted: theirs starts OS_).
+        static readonly Dictionary<ThingDef, int> meatMethod = new Dictionary<ThingDef, int>();
+
+        public static int AttachMeat()
+        {
+            int n = 0;
+            foreach (PawnKindDef k in DefDatabase<PawnKindDef>.AllDefsListForReading)
+            {
+                try
+                {
+                    ThingDef race = k == null ? null : k.race;
+                    if (race == null || race.race == null || !race.race.Animal) continue;
+                    if (FishKinds.OfRace(race) != null || race.defName == FishKinds.Pattern) continue;      // gives fish, not meat
+                    if (IsBoss(race) || !GradedKind(k)) continue;
+                    ThingDef meat = race.race.meatDef;
+                    if (meat == null || meat.defName == null || meat.defName.StartsWith("OS_")) continue;
+                    if (meat.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(meat.thingClass)) continue;
+                    if (!meatMethod.ContainsKey(meat)) meatMethod[meat] = MethodOfRace(race);
+                    if (meat.comps == null) meat.comps = new List<CompProperties>();
+                    if (HasComp(meat)) continue;
+                    meat.comps.Add(new CompProperties_FishGrade { meat = true });
+                    n++;
+                }
+                catch (Exception e) { Log.Warning("[Open Seas] rarity: the meat of " + (k == null ? "?" : k.defName) + ": " + e.Message); }
+            }
+            return n;
+        }
+
+        // The best way of taking what this fish or meat came from, or -1.
+        public static int MethodOfItem(ThingDef item)
+        {
+            FishInfo f = FishKinds.OfFish(item);
+            if (f != null) return f.method;
+            int m;
+            return item != null && meatMethod.TryGetValue(item, out m) ? m : -1;
         }
 
         // ---- the creature
@@ -193,12 +293,53 @@ namespace OpenSeas
             return p.health.hediffSet.GetFirstHediffOfDef(Def) as Hediff_FishGrade;
         }
 
-        // Which creatures are specimens: animals that live in the sea, the great ones of this mod excepted.
+        static bool IsBoss(ThingDef race)
+        {
+            return race != null && race.defName != null && race.defName.StartsWith("OS_") && race.race != null && race.race.baseBodySize > 8f;
+        }
+
+        static readonly Dictionary<PawnKindDef, bool> gradedKinds = new Dictionary<PawnKindDef, bool>();
+
+        // Does this kind of animal live in or by the sea? (By what it is, so it can be asked before any exists.)
+        static bool GradedKind(PawnKindDef k)
+        {
+            if (k == null || k.race == null) return false;
+            bool v;
+            if (gradedKinds.TryGetValue(k, out v)) return v;
+            v = false;
+            try
+            {
+                ThingDef d = k.race;
+                if (d.race != null && d.race.body != null && d.race.body.defName.IndexOf("Fish", StringComparison.OrdinalIgnoreCase) >= 0) v = true;
+                if (!v) v = SeaExt(d.modExtensions) || SeaExt(k.modExtensions);
+                if (!v && d.comps != null)
+                    foreach (CompProperties c in d.comps)
+                        if (c != null && c.GetType().Name.Contains("SwimHeight")) { v = true; break; }
+                if (!v) v = SeaLife.IsAquaticKind(k) || SeaLife.EntryFor(k) != null;       // the last takes in seals, penguins, turtles
+            }
+            catch (Exception) { }
+            gradedKinds[k] = v;
+            return v;
+        }
+
+        static bool SeaExt(List<DefModExtension> exts)
+        {
+            if (exts == null) return false;
+            foreach (DefModExtension e in exts)
+            {
+                if (e == null) continue;
+                string n = e.GetType().Name;
+                if (n.Contains("SeaLife") || n.Contains("AtHomeInWater") || n.Contains("Aquatic")) return true;
+            }
+            return false;
+        }
+
+        // Which creatures have a rarity: animals that live in or by the sea, the great ones of this mod excepted.
         public static bool Graded(Pawn p)
         {
             if (p == null || p.RaceProps == null || !p.RaceProps.Animal) return false;
-            if (p.def.defName != null && p.def.defName.StartsWith("OS_") && p.RaceProps.baseBodySize > 8f) return false;
-            return SeaCreatures.IsAquatic(p);
+            if (IsBoss(p.def)) return false;
+            return GradedKind(p.kindDef) || SeaCreatures.IsAquatic(p);
         }
 
         static void Spawn_Post(Pawn __instance, bool respawningAfterLoad)
@@ -208,8 +349,9 @@ namespace OpenSeas
                 if (respawningAfterLoad || !Graded(__instance) || Def == null || Of(__instance) != null) return;
                 int grade = RollGrade();
                 Give(__instance, grade, RollLook(grade));
+                Announce(__instance, grade);
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] grading a sea creature: " + e, 81223492); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rarity of a sea creature: " + e, 81223492); }
         }
 
         public static void Give(Pawn p, int grade, int look)
@@ -217,16 +359,278 @@ namespace OpenSeas
             if (p == null || Def == null || Of(p) != null) return;
             Hediff_FishGrade h = HediffMaker.MakeHediff(Def, p) as Hediff_FishGrade;
             if (h == null) return;
-            h.look = look;
-            h.Severity = 0.05f + Mathf.Clamp(grade, 0, 6) * 0.1f;
+            grade = Clamp(grade);
+            h.look = FitLook(grade, look);
+            h.Severity = 0.05f + grade * 0.1f;
             p.health.AddHediff(h);
         }
 
-        // ---- the look, on a creature. Pawns are prepared for drawing on worker threads, so a worker only looks up
-        // what is known (lookOf) and what is made (mats); the rest is done in MainThread.
+        // An epic or legendary creature has come: say so, once.
+        static void Announce(Pawn p, int grade)
+        {
+            if (grade < Epic || !p.Spawned || Current.ProgramState != ProgramState.Playing) return;
+            Map map = p.Map;
+            if (map == null || Find.TickManager.TicksGame < 600 || p.Position.Fogged(map)) return;
+            if (Find.CurrentMap != map && !map.IsPlayerHome) return;
+            if (grade < Legendary && !(p is FishPawn)) return;          // epic: only the fish are worth a line
+            bool legend = grade >= Legendary;
+            Messages.Message((legend ? "A " : "An ") + p.LabelNoCount + " is here. Its flesh is " + (legend ? "legendary however it is killed." : "epic if it is taken cleanly: by " + MethodLabel(MethodOf(p)) + "."),
+                new LookTargets(p), MessageTypeDefOf.PositiveEvent, legend);
+        }
+
+        // ---- the best way of taking a creature
+
+        static readonly Dictionary<ThingDef, int> methods = new Dictionary<ThingDef, int>();
+
+        public static int MethodOf(Pawn p) { return p == null ? Harpoon : MethodOfRace(p.def); }
+
+        public static int MethodOfRace(ThingDef race)
+        {
+            if (race == null) return Harpoon;
+            FishInfo f = FishKinds.OfRace(race);
+            if (f != null) return f.method;
+            int m;
+            lock (methods) { if (methods.TryGetValue(race, out m)) return m; }
+            string n = ((race.defName ?? "") + " " + (race.label ?? "")).ToLowerInvariant();
+            float size = race.race == null ? 1f : race.race.baseBodySize;
+            int seed = FishArt.Seed(race.defName ?? "x");
+            if (Has(n, "jelly", "squid", "octopus", "kraken", "nautilus", "anemone", "siren", "spirit", "ghost")) m = Magic;
+            else if (Has(n, "crab", "lobster", "turtle", "shrimp", "urchin", "clam", "snail", "isopod")) m = Blade;
+            else if (Has(n, "seal", "sealion", "sea lion", "walrus", "penguin", "otter", "gull", "bird")) m = Shot;
+            else if (Has(n, "whale", "shark", "orca", "marlin", "tuna", "ray", "eel", "serpent", "narwhal", "beluga", "megalodon", "plesio", "dolphin")) m = Harpoon;
+            else if (size >= 2f) m = Harpoon;
+            else if (size <= 0.25f) m = seed % 2 == 0 ? Blast : Blade;
+            else m = new[] { Harpoon, Blade, Shot, Magic, Harpoon, Shot }[seed % 6];
+            lock (methods) { methods[race] = m; }
+            return m;
+        }
+
+        static bool Has(string n, params string[] words)
+        {
+            for (int i = 0; i < words.Length; i++) if (n.Contains(words[i])) return true;
+            return false;
+        }
+
+        // What kind of harm this is: one of the five methods, or -1 for what does not spoil flesh (a keeper's
+        // knife at slaughter, surgery, anything that is nobody's doing).
+        public static int Classify(DamageInfo d)
+        {
+            DamageDef def = d.Def;
+            if (def == null || !def.harmsHealth) return -1;
+            if (def == DamageDefOf.ExecutionCut || def.defName == "SurgicalCut") return -1;
+            string dn = (def.defName ?? "").ToLowerInvariant();
+            if (def.isExplosive || Has(dn, "bomb", "explos", "flame", "burn", "thump")) return Blast;
+            ThingDef w = d.Weapon;
+            Pawn by = d.Instigator as Pawn;
+            if (w != null && (by == null || w != by.def))
+            {
+                string wn = ((w.defName ?? "") + " " + (w.label ?? "")).ToLowerInvariant();
+                if (Has(wn, "harpoon", "spear", "trident", "javelin", "pilum", "pike", "lance")) return Harpoon;
+                if (w.weaponTags != null)
+                    for (int i = 0; i < w.weaponTags.Count; i++)
+                        if (w.weaponTags[i] != null && w.weaponTags[i].IndexOf("Harpoon", StringComparison.OrdinalIgnoreCase) >= 0) return Harpoon;
+                if (w.modExtensions != null)
+                    foreach (DefModExtension e in w.modExtensions)
+                        if (e != null && e.GetType().Name.IndexOf("Harpoon", StringComparison.OrdinalIgnoreCase) >= 0) return Harpoon;
+                if (Has(wn, "staff", "wand", "tome", "grimoire", "scepter", "sceptre", "orb", "magic", "arcane", "spell")) return Magic;
+            }
+            if (Has(dn, "magic", "arcane", "spell", "mana", "psy", "holy", "curse", "eldritch", "frostray", "lightning", "tm_", "isekai")) return Magic;
+            string pack = def.modContentPack == null ? "" : (def.modContentPack.PackageId ?? "").ToLowerInvariant();
+            if (Has(pack, "magic", "isekai", "psycast", "spell", "arcane")) return Magic;
+            try
+            {
+                // done by a person with no weapon in the matter and a power in use: a psycast, a spell, a skill
+                if (w == null && by != null && by.RaceProps != null && by.RaceProps.Humanlike && by.CurJob != null && by.CurJob.ability != null) return Magic;
+            }
+            catch (Exception) { }
+            return def.isRanged ? Shot : Blade;
+        }
+
+        static void Damage_Post(Pawn __instance, DamageInfo __0, float __1)
+        {
+            try
+            {
+                if (__1 <= 0f || __instance == null) return;
+                bool known;
+                lock (gate) { known = shown.ContainsKey(__instance.thingIDNumber); }
+                if (!known) return;
+                Hediff_FishGrade h = Of(__instance);
+                if (h == null) return;
+                int m = Classify(__0);
+                if (m >= 0) h.taken[m] += __1;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] counting how a creature was hurt: " + e, 81223711); }
+        }
+
+        static void Kill_Pre(Pawn __instance, DamageInfo? __0)
+        {
+            try
+            {
+                if (__instance == null || __instance.Dead || !__0.HasValue) return;
+                bool known;
+                lock (gate) { known = shown.ContainsKey(__instance.thingIDNumber); }
+                if (!known) return;
+                Hediff_FishGrade h = Of(__instance);
+                if (h != null) h.killedBy = Classify(__0.Value);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] how a creature was killed: " + e, 81223712); }
+        }
+
+        // How far its flesh has fallen: steps of quality lost to a messy kill, before its rarity's limit.
+        static int StepsLost(Hediff_FishGrade h, int method)
+        {
+            float own = 0f, other = 0f, all = 0f;
+            for (int i = 0; i < Methods; i++) all += h.taken[i];
+            if (all <= 0f && h.killedBy < 0) return 0;
+            float blow = Mathf.Max(1f, all * 0.5f);            // the killing blow counts again
+            for (int i = 0; i < Methods; i++)
+            {
+                float t = h.taken[i] + (h.killedBy == i ? blow : 0f);
+                if (i == method) own += t;
+                else other += t * (i == Blast ? 2f : 1f);
+            }
+            if (own + other <= 0f) return 0;
+            float share = own / (own + other);
+            return share >= 0.6f ? 0 : share >= 0.25f ? 1 : 2;
+        }
+
+        static int MaxLoss(int grade) { return grade == Uncommon ? 1 : grade == Rare ? 2 : grade == Epic ? 1 : 0; }
+
+        // The quality of the flesh of this creature as it stands (its rarity, less what a messy kill has cost).
+        public static int FleshGrade(Pawn p)
+        {
+            Hediff_FishGrade h = Of(p);
+            if (h == null) return Common;
+            int g = h.Grade;
+            return Clamp(g - Math.Min(StepsLost(h, MethodOf(p)), MaxLoss(g)));
+        }
+
+        // Meat cut from a sea creature has the quality of its kill. (A fish animal gives fish: FishPawn.)
+        static IEnumerable<Thing> Butcher_Post(IEnumerable<Thing> __result, Pawn __instance)
+        {
+            if (__result == null || __instance is FishPawn) return __result;
+            Hediff_FishGrade h = null;
+            try { h = Of(__instance); } catch (Exception) { }
+            if (h == null) return __result;
+            var made = new List<Thing>();
+            int q = Common;
+            try { q = FleshGrade(__instance); } catch (Exception) { }
+            CompFishGrade.nextGrade = q;
+            CompFishGrade.nextLook = Plain;
+            try { made.AddRange(__result); }
+            finally { CompFishGrade.nextGrade = -1; CompFishGrade.nextLook = -1; }
+            return made;
+        }
+
+        static string Lines(Pawn p)
+        {
+            Hediff_FishGrade h = Of(p);
+            if (h == null) return null;
+            int g = h.Grade, q = FleshGrade(p), m = MethodOf(p);
+            string s = "Rarity: " + Words(g, h.look);
+            if (p is FishPawn || p.RaceProps.meatDef != null)
+                s += "\nFlesh quality: " + GradeLabel(q) + (q < g ? " (spoiled by a messy kill)" : g >= Legendary ? " (always)" : "")
+                    + "\nBest taken by: " + MethodLabel(m);
+            return s;
+        }
+
+        static void Inspect_Post(Pawn __instance, ref string __result)
+        {
+            try
+            {
+                bool known;
+                lock (gate) { known = shown.ContainsKey(__instance.thingIDNumber); }
+                if (!known) return;
+                string s = Lines(__instance);
+                if (s == null) return;
+                __result = __result.NullOrEmpty() ? s : __result.TrimEnd('\n', '\r', ' ') + "\n" + s;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a creature's rarity, when selected: " + e, 81223713); }
+        }
+
+        static void CorpseInspect_Post(Corpse __instance, ref string __result)
+        {
+            try
+            {
+                Pawn p = __instance == null ? null : __instance.InnerPawn;
+                if (p == null) return;
+                string s = Lines(p);
+                if (s == null) return;
+                __result = __result.NullOrEmpty() ? s : __result.TrimEnd('\n', '\r', ' ') + "\n" + s;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a carcass's rarity, when selected: " + e, 81223714); }
+        }
+
+        // ---- ISEKAI LEVELING: rank, elite and level follow rarity.
+
+        static bool ikAsked;
+        static Type ikComp;
+        static PropertyInfo ikRank;
+        static MethodInfo ikSetRank, ikSetElite;
+        static FieldInfo ikHas, ikLevel;
+        static readonly float[] ikLevelBy = { 1f, 1f, 1f, 1.25f, 1.6f, 2.2f, 3f };
+
+        public static bool IsekaiLoaded
+        {
+            get
+            {
+                if (!ikAsked)
+                {
+                    ikAsked = true;
+                    try
+                    {
+                        ikComp = AccessTools.TypeByName("IsekaiLeveling.MobRanking.MobRankComponent");
+                        if (ikComp != null)
+                        {
+                            ikRank = AccessTools.Property(ikComp, "Rank");
+                            ikSetRank = AccessTools.Method(ikComp, "SetRankOverride");
+                            ikSetElite = AccessTools.Method(ikComp, "SetEliteOverride");
+                            ikHas = AccessTools.Field(ikComp, "hasRankOverride");
+                            ikLevel = AccessTools.Field(ikComp, "currentLevel");
+                            if (ikRank == null || ikSetRank == null) ikComp = null;
+                            Log.Message("[Open Seas] rarity: Isekai Leveling " + (ikComp == null ? "found, but its ranks could not be reached." : "found; ranks and levels follow rarity."));
+                        }
+                    }
+                    catch (Exception e) { ikComp = null; Log.Warning("[Open Seas] rarity: Isekai Leveling: " + e.Message); }
+                }
+                return ikComp != null;
+            }
+        }
+
+        public static void Isekai(Pawn p, int grade)
+        {
+            int bump = Clamp(grade) - Common;
+            if (bump <= 0 || !IsekaiLoaded || p == null) return;
+            ThingComp c = null;
+            List<ThingComp> comps = p.AllComps;
+            for (int i = 0; i < comps.Count; i++) if (ikComp.IsInstanceOfType(comps[i])) { c = comps[i]; break; }
+            if (c == null) return;
+            if (ikHas != null && ikHas.FieldType == typeof(bool) && (bool)ikHas.GetValue(c)) return;        // someone has set its rank by hand
+            object cur = ikRank.GetValue(c, null);
+            if (cur == null) return;
+            int r = Convert.ToInt32(cur);
+            int levelWas = ikLevel != null && ikLevel.FieldType == typeof(int) ? (int)ikLevel.GetValue(c) : -1;
+            if (r < 8)
+            {
+                int to = Math.Min(8, r + bump);         // SSS at most; the rank above that is not for animals
+                ikSetRank.Invoke(c, new object[] { Enum.ToObject(cur.GetType(), to) });
+            }
+            if (grade >= Epic && ikSetElite != null) ikSetElite.Invoke(c, new object[] { true });
+            if (levelWas > 0)
+            {
+                int now = (int)ikLevel.GetValue(c);
+                if (now == levelWas) ikLevel.SetValue(c, Mathf.Max(levelWas + bump, Mathf.RoundToInt(levelWas * ikLevelBy[Clamp(grade)])));
+            }
+            if (p.health != null) p.health.Notify_HediffChanged(null);
+        }
+
+        // ---- what is known of each creature, for the threads that prepare pawns for drawing: they only look
+        // things up here (shown) and in what is made (mats); the rest is done in MainThread.
+
+        class Shown { public Pawn pawn; public int grade, look; public float scale; public string prefix; }
 
         static readonly object gate = new object();
-        static readonly Dictionary<int, int> lookOf = new Dictionary<int, int>();
+        static readonly Dictionary<int, Shown> shown = new Dictionary<int, Shown>();
         static readonly Dictionary<Material, Material>[] mats = NewMats();
         static readonly List<Material> pendingMat = new List<Material>();
         static readonly List<int> pendingLook = new List<int>();
@@ -238,14 +642,68 @@ namespace OpenSeas
             return a;
         }
 
-        public static void Note(Pawn p, int look)
+        public static void Note(Pawn p, int grade, int look)
+        {
+            if (p == null) return;
+            var s = new Shown { pawn = p, grade = Clamp(grade), look = look < 0 || look >= Looks ? Plain : look };
+            s.scale = ScaleOf(s.grade, s.look);
+            s.prefix = Prefix(s.grade, s.look);
+            lock (gate)
+            {
+                if (shown.Count > 3000)
+                {
+                    var gone = new List<int>();
+                    foreach (KeyValuePair<int, Shown> kv in shown) if (kv.Value.pawn == null || kv.Value.pawn.Discarded) gone.Add(kv.Key);
+                    for (int i = 0; i < gone.Count; i++) shown.Remove(gone[i]);
+                }
+                shown[p.thingIDNumber] = s;
+            }
+        }
+
+        public static void Forget(Pawn p)
         {
             if (p == null) return;
             lock (gate)
             {
-                if (look <= Plain || look >= Looks) lookOf.Remove(p.thingIDNumber);
-                else lookOf[p.thingIDNumber] = look;
+                Shown s;
+                if (shown.TryGetValue(p.thingIDNumber, out s) && s.pawn == p) shown.Remove(p.thingIDNumber);
             }
+        }
+
+        static Shown Known(Pawn p)
+        {
+            Shown s;
+            lock (gate)
+            {
+                if (shown.Count == 0 || !shown.TryGetValue(p.thingIDNumber, out s)) return null;
+            }
+            return s.pawn == p ? s : null;
+        }
+
+        static void Name_Post(Pawn __0, ref string __result)
+        {
+            try
+            {
+                if (__0 == null || __result == null) return;
+                Shown s = Known(__0);
+                if (s == null || __result.StartsWith(s.prefix)) return;
+                __result = s.prefix + " " + __result;
+            }
+            catch { }
+        }
+
+        // Only the parts that hang straight off the root (the body) are scaled, so nothing is scaled twice.
+        static void Scale_Post(PawnRenderNode __0, PawnDrawParms __1, ref Vector3 __result)
+        {
+            try
+            {
+                Pawn p = __1.pawn;
+                if (p == null || __0 == null || __0.parent == null || __0.parent.parent != null) return;
+                Shown s = Known(p);
+                if (s == null || s.scale == 1f) return;
+                __result = new Vector3(__result.x * s.scale, __result.y, __result.z * s.scale);
+            }
+            catch { }
         }
 
         static void Part_Post(PawnDrawParms __1, ref Material __result)
@@ -254,16 +712,11 @@ namespace OpenSeas
             {
                 Pawn p = __1.pawn;
                 if (__result == null || p == null) return;
-                // a swimming fish (FishSwim.cs) wears the fish's own picture in place of the kind's plain one
-                if (p is FishPawn && (object)__result == (object)FishSwim.Placeholder)
-                {
-                    Material fishMat = FishSwim.Base(p.thingIDNumber);
-                    if (fishMat != null) __result = fishMat;
-                }
-                int look;
+                Shown s = Known(p);
+                if (s == null || s.look <= Plain) return;
+                int look = s.look;
                 lock (gate)
                 {
-                    if (lookOf.Count == 0 || !lookOf.TryGetValue(p.thingIDNumber, out look)) return;
                     Material v;
                     if (mats[look].TryGetValue(__result, out v)) { __result = v; return; }
                     for (int i = 0; i < pendingMat.Count; i++) if (pendingMat[i] == __result && pendingLook[i] == look) return;
@@ -314,7 +767,7 @@ namespace OpenSeas
             }
             catch (Exception e)
             {
-                Log.ErrorOnce("[Open Seas] repainting a specimen: " + e, 81223493);
+                Log.ErrorOnce("[Open Seas] repainting a rare creature: " + e, 81223493);
                 return m;
             }
         }
@@ -358,17 +811,54 @@ namespace OpenSeas
                     Color o = Tone(new Color(c.r / 255f, c.g / 255f, c.b / 255f), look, x / (float)w, y / (float)h);
                     px[at] = new Color32((byte)(Mathf.Clamp01(o.r) * 255f), (byte)(Mathf.Clamp01(o.g) * 255f), (byte)(Mathf.Clamp01(o.b) * 255f), c.a);
                 }
-            if (look == Scarred) Slashes(px, w, h, rng, 5);
+            if (look == Scarred) Slashes(px, w, h, rng, 4);
             if (look == Nicked) Slashes(px, w, h, rng, 2);
-            if (look == Sickly) Blotches(px, w, h, rng, 9, new Color(0.36f, 0.4f, 0.22f), 0.55f);
-            if (look == Blackened) Blotches(px, w, h, rng, 6, new Color(0.2f, 0.3f, 0.45f), 0.3f);
-            if (look == Pale) Blotches(px, w, h, rng, 4, new Color(1f, 0.78f, 0.8f), 0.35f);
+            if (look == Crooked) Slashes(px, w, h, rng, 1);
+            if (look == Sickly) Blotches(px, w, h, rng, 9, new Color(0.36f, 0.4f, 0.22f), 0.55f, 1f);
+            if (look == Blackened) Blotches(px, w, h, rng, 6, new Color(0.2f, 0.3f, 0.45f), 0.3f, 1f);
+            if (look == Pale) Blotches(px, w, h, rng, 4, new Color(1f, 0.78f, 0.8f), 0.35f, 1f);
+            if (look == Mutant)
+            {
+                Blotches(px, w, h, rng, 7, new Color(0.56f, 0.3f, 0.66f), 0.6f, 1.1f);
+                Blotches(px, w, h, rng, 6, new Color(0.7f, 0.86f, 0.3f), 0.55f, 0.6f);
+            }
+            if (look == Ember) Blotches(px, w, h, rng, 12, new Color(1f, 0.88f, 0.35f), 0.85f, 0.4f);
+            if (look == Abyssal) Blotches(px, w, h, rng, 14, new Color(0.35f, 1f, 0.92f), 0.9f, 0.3f);
+            if (look == Crooked || look == Mutant) px = Warp(px, w, h, look, rng);
             copy.SetPixels32(px);
             copy.wrapMode = TextureWrapMode.Clamp;
             copy.filterMode = src.filterMode;
             copy.name = name + "_" + lookNames[look];
             copy.Apply(true, false);
             return copy;
+        }
+
+        // MALFORMED. Crooked: the whole creature bent into a wave along its length. Mutant: swollen and pinched
+        // in places. Each pixel is fetched from where it would have been.
+        static Color32[] Warp(Color32[] src, int w, int h, int look, System.Random rng)
+        {
+            var dst = new Color32[src.Length];
+            float phase = (float)(rng.NextDouble() * Math.PI * 2.0);
+            float a = Mathf.Min(w, h) * (look == Crooked ? 0.055f : 0.03f);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float u = x / (float)w, v = y / (float)h;
+                    float sx, sy;
+                    if (look == Crooked)
+                    {
+                        sx = x + a * 0.5f * Mathf.Sin(v * 6.283f * 1.2f + phase);
+                        sy = y + a * Mathf.Sin(u * 6.283f * 1.4f + phase) + a * 0.5f * Mathf.Sin(u * 6.283f * 3.1f);
+                    }
+                    else
+                    {
+                        sx = x + a * Mathf.Sin(v * 6.283f * 2.5f + phase) * Mathf.Cos(u * 6.283f * 1.5f);
+                        sy = y + a * Mathf.Sin(u * 6.283f * 3.5f + phase);
+                    }
+                    int ix = Mathf.RoundToInt(sx), iy = Mathf.RoundToInt(sy);
+                    dst[y * w + x] = ix < 0 || iy < 0 || ix >= w || iy >= h ? new Color32(0, 0, 0, 0) : src[iy * w + ix];
+                }
+            return dst;
         }
 
         static float Lum(Color c) { return c.r * 0.3f + c.g * 0.59f + c.b * 0.11f; }
@@ -379,18 +869,28 @@ namespace OpenSeas
             return new Color(l + (c.r - l) * by, l + (c.g - l) * by, l + (c.b - l) * by);
         }
 
-        // One pixel's colour under a look. u runs along the picture, v up it.
+        // One pixel's colour under a variant. u runs along the picture, v up it.
         static Color Tone(Color c, int look, float u, float v)
         {
             float l = Lum(c);
             switch (look)
             {
-                case Scarred: return Sat(c, 0.6f) * 0.86f;
+                case Scarred: return Sat(c, 0.7f) * 0.9f;
                 case Sickly: return Color.Lerp(Sat(c, 0.45f), new Color(0.55f, 0.62f, 0.45f) * (0.4f + l), 0.45f);
                 case Nicked: return Sat(c, 0.85f) * 0.95f;
                 case Dull: return Color.Lerp(Sat(c, 0.4f), new Color(0.5f, 0.5f, 0.5f), 0.15f);
                 case Glossy: return Sat(c, 1.15f) * 1.08f + new Color(0.02f, 0.02f, 0.02f);
                 case Vivid: return Sat(c, 1.55f) * 1.04f;
+                case Hefty: return Sat(c, 1.08f) * 0.96f;
+                case Crooked: return Sat(c, 0.8f) * 0.95f;
+                case Mutant: return Color.Lerp(c, new Color(0.55f, 0.8f, 0.42f) * (0.35f + l), 0.4f);
+                case Giant: return Sat(c, 1.25f) * 1.03f;
+                case Ember: return Color.Lerp(c, new Color(1f, 0.4f, 0.12f) * (0.3f + l * 1.15f), 0.62f) + new Color(0.25f, 0.12f, 0f) * Mathf.Clamp01((l - 0.6f) * 2.5f);
+                case Abyssal:
+                {
+                    Color deep = Color.Lerp(c * 0.3f, new Color(0.24f, 0.18f, 0.55f) * (0.3f + l), 0.55f);
+                    return deep + new Color(0.05f, 0.3f, 0.3f) * Mathf.Clamp01((l - 0.62f) * 2.5f);
+                }
                 case Gilded: return Color.Lerp(c, new Color(1f, 0.8f, 0.28f) * (0.35f + l * 1.05f), 0.62f);
                 case Sapphire: return Color.Lerp(c, new Color(0.45f, 0.68f, 1f) * (0.35f + l * 1.05f), 0.62f);
                 case Pale: return Color.Lerp(Sat(c, 0.25f), new Color(1f, 0.96f, 0.94f), 0.68f);
@@ -443,8 +943,8 @@ namespace OpenSeas
             }
         }
 
-        // Soft patches of another colour, only where the creature is.
-        static void Blotches(Color32[] px, int w, int h, System.Random rng, int count, Color tint, float strength)
+        // Soft patches of another colour, only where the creature is. size: 1 for the usual patch, less for spots.
+        static void Blotches(Color32[] px, int w, int h, System.Random rng, int count, Color tint, float strength, float size)
         {
             int made = 0;
             for (int tries = 0; tries < count * 30 && made < count; tries++)
@@ -452,7 +952,7 @@ namespace OpenSeas
                 int x0 = rng.Next(w), y0 = rng.Next(h);
                 if (px[y0 * w + x0].a < 120) continue;
                 made++;
-                int r = Mathf.Max(2, (int)(Mathf.Max(w, h) * (0.03f + (float)rng.NextDouble() * 0.06f)));
+                int r = Mathf.Max(2, (int)(Mathf.Max(w, h) * (0.03f + (float)rng.NextDouble() * 0.06f) * size));
                 for (int y = Mathf.Max(0, y0 - r); y <= Mathf.Min(h - 1, y0 + r); y++)
                     for (int x = Mathf.Max(0, x0 - r); x <= Mathf.Min(w - 1, x0 + r); x++)
                     {
@@ -467,7 +967,7 @@ namespace OpenSeas
             }
         }
 
-        // ---- for the kitchen: the mean grade of the fish among these ingredients (ordinary if none carries one).
+        // ---- for the kitchen: the mean rarity of the fish among these ingredients (common if none carries one).
         public static float MeanGrade(List<Thing> ingredients)
         {
             float sum = 0f, weight = 0f;
@@ -478,7 +978,7 @@ namespace OpenSeas
                     CompFishGrade g = t == null ? null : t.TryGetComp<CompFishGrade>();
                     if (g == null) continue;
                     float w = Mathf.Max(1, t.stackCount);
-                    sum += g.grade * w; weight += w;
+                    sum += Clamp(g.grade) * w; weight += w;
                 }
             return weight <= 0f ? Ordinary : sum / weight;
         }
@@ -486,6 +986,7 @@ namespace OpenSeas
 
     public class CompProperties_FishGrade : CompProperties
     {
+        public bool meat;       // meat of a sea creature: common unless it was cut from something better
         public CompProperties_FishGrade() { compClass = typeof(CompFishGrade); }
     }
 
@@ -494,12 +995,14 @@ namespace OpenSeas
         public int grade = FishGrade.Ordinary;
         public int look = FishGrade.Plain;
         public string caughtBy;         // THE TROPHY BOARD: who landed a legendary one (FisherEye.cs), or null
-        public bool fattened;           // FAT FISH (SushiBar.cs): a week in a fed tank has put a grade on it already
+        public bool fattened;           // FAT FISH (SushiBar.cs): a week in a fed tank has put a step on it already
 
-        // What the next fish made is to be, for fish cut from a creature that had a grade of its own; -1 for a roll.
+        // What the next fish made is to be, for flesh cut from a creature that had a rarity of its own; -1 for a roll.
         public static int nextGrade = -1, nextLook = -1;
 
-        // THE SLICK (Leviathan.cs): a fish newly made and first set down in today's slick is a grade finer.
+        bool Meat { get { CompProperties_FishGrade p = props as CompProperties_FishGrade; return p != null && p.meat; } }
+
+        // THE SLICK (Leviathan.cs): a fish newly made and first set down in today's slick is a step rarer.
         bool fresh;
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
@@ -510,7 +1013,7 @@ namespace OpenSeas
             {
                 if (respawningAfterLoad || grade >= FishGrade.Legendary || parent == null || !parent.Spawned) return;
                 if (!LeviathanSea.SlickAt(parent.Map, parent.Position)) return;
-                grade++;
+                grade = FishGrade.Clamp(grade) + 1;
                 look = FishGrade.RollLook(grade);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fish out of the slick: " + e, 81223613); }
@@ -519,8 +1022,14 @@ namespace OpenSeas
         public override void PostPostMake()
         {
             base.PostPostMake();
-            fresh = nextGrade < 0;
-            if (nextGrade >= 0) { grade = nextGrade; look = nextLook >= 0 ? nextLook : FishGrade.RollLook(grade); return; }
+            if (nextGrade >= 0)
+            {
+                grade = FishGrade.Clamp(nextGrade);
+                look = FishGrade.FitLook(grade, nextLook >= 0 ? nextLook : FishGrade.RollLook(grade));
+                return;
+            }
+            if (Meat) { grade = FishGrade.Common; look = FishGrade.Plain; return; }
+            fresh = true;
             grade = FishGrade.RollGrade();
             look = FishGrade.RollLook(grade);
         }
@@ -532,12 +1041,17 @@ namespace OpenSeas
             Scribe_Values.Look(ref look, "osLook", FishGrade.Plain);
             Scribe_Values.Look(ref caughtBy, "osCaughtBy");
             Scribe_Values.Look(ref fattened, "osFattened");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                grade = FishGrade.Clamp(grade);             // "trash" and "poor" fish of an older version are common now
+                look = FishGrade.FitLook(grade, look);
+            }
         }
 
         public override string TransformLabel(string label)
         {
-            string words = FishGrade.Words(grade, look);
-            return words.Length == 0 ? label : label + " (" + words + ")";
+            if (Meat && grade <= FishGrade.Common) return label;
+            return label + " (" + FishGrade.Words(grade, look) + ")";
         }
 
         public override bool AllowStackWith(Thing other)
@@ -558,13 +1072,15 @@ namespace OpenSeas
             return stat == StatDefOf.MarketValue ? FishGrade.ValueFactor(grade) : 1f;
         }
 
+        // The quality, and under it the way of taking the creature that keeps it.
         public override string CompInspectStringExtra()
         {
-            string words = FishGrade.Words(grade, look);
-            if (words.Length == 0) return fattened ? "An ordinary specimen, fattened in the tank." : "An ordinary specimen.";
-            return "A " + words + " specimen: worth " + FishGrade.ValueFactor(grade).ToStringPercent() + " of the usual"
-                + (grade >= FishGrade.Prize ? ", and a dish of it is judged finer." : grade <= FishGrade.Trash ? ", and a dish of it is judged poorer." : ".")
-                + (fattened ? " Fattened in the tank." : "");
+            string s = "Quality: " + FishGrade.Words(grade, look);
+            if (grade > FishGrade.Common) s += " (worth " + FishGrade.ValueFactor(grade).ToStringPercent() + " of the usual" + (grade >= FishGrade.Epic ? "; a dish of it is judged finer" : "") + ")";
+            if (fattened) s += ". Fattened in the tank";
+            int m = FishGrade.MethodOfItem(parent.def);
+            if (m >= 0) s += "\nBest taken by: " + FishGrade.MethodLabel(m);
+            return s;
         }
 
         // RESCUE THE CATCH (ColdChain.cs): a live fish out of its tank can be sent back with one click.
@@ -590,7 +1106,7 @@ namespace OpenSeas
         public override void PostPrintOnto(SectionLayer layer)
         {
             base.PostPrintOnto(layer);
-            if (look <= FishGrade.Plain) return;
+            if (look <= FishGrade.Plain || look == FishGrade.Hefty || look == FishGrade.Giant) return;
             try
             {
                 Graphic g = parent.Graphic;
@@ -602,16 +1118,21 @@ namespace OpenSeas
                 c.y += 0.004f;
                 Printer_Plane.PrintPlane(layer, c, g.drawSize, v, 0f);
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] printing a specimen: " + e, 81223494); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] printing a rare fish: " + e, 81223494); }
         }
     }
 
-    // The grade of a sea creature. Its severity is its grade (0.05 trash to 0.65 legendary); the stages are in the def.
+    // The rarity of a sea creature. Its severity is its rarity (0.25 common to 0.65 legendary); the stages are in
+    // the def. It also keeps count of how the creature has been hurt, by method, for the quality of its flesh.
     public class Hediff_FishGrade : Hediff
     {
         public int look;
+        public float[] taken = new float[FishGrade.Methods];
+        public int killedBy = -1;
+        public bool ranked;             // ISEKAI: its rank there has been raised for its rarity
+        public bool seen;               // (not saved) it has been here for one sweep already
 
-        public int Grade { get { return Mathf.Clamp((int)(Severity * 10f), 0, 6); } }
+        public int Grade { get { return FishGrade.Clamp((int)(Severity * 10f + 0.001f)); } }
 
         public override string LabelInBrackets
         {
@@ -627,31 +1148,39 @@ namespace OpenSeas
         public override void PostAdd(DamageInfo? dinfo)
         {
             base.PostAdd(dinfo);
-            FishGrade.Note(pawn, look);
+            FishGrade.Note(pawn, Grade, look);
         }
 
         public override void PostRemoved()
         {
             base.PostRemoved();
-            FishGrade.Note(pawn, FishGrade.Plain);
+            FishGrade.Forget(pawn);
         }
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref look, "osLook", 0);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) FishGrade.Note(pawn, look);
+            Scribe_Values.Look(ref killedBy, "osKilledBy", -1);
+            Scribe_Values.Look(ref ranked, "osRanked", false);
+            if (taken == null || taken.Length != FishGrade.Methods) taken = new float[FishGrade.Methods];
+            for (int i = 0; i < taken.Length; i++) Scribe_Values.Look(ref taken[i], "osTaken" + i, 0f);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                look = FishGrade.FitLook(Grade, look);
+                FishGrade.Note(pawn, Grade, look);
+            }
         }
     }
 
-    // Run by the game when every def has been loaded: only then can the fish be counted and given their grades.
+    // Run by the game when every def has been loaded: only then can the fish be counted and given their rarities.
     [StaticConstructorOnStartup]
     public static class FishGradeSetup
     {
         static FishGradeSetup()
         {
-            try { Log.Message("[Open Seas] specimens: " + FishGrade.Attach() + " kinds of fish come in grades."); }
-            catch (Exception e) { Log.Error("[Open Seas] specimens: fish NOT graded: " + e); }
+            try { Log.Message("[Open Seas] rarity: " + FishGrade.Attach() + " kinds of fish and the meat of " + FishGrade.AttachMeat() + " kinds of sea creature carry a quality."); }
+            catch (Exception e) { Log.Error("[Open Seas] rarity: fish NOT given rarities: " + e); }
             try { HouseLabel.Attach(); }
             catch (Exception e) { Log.Error("[Open Seas] house label: bottles NOT labelled: " + e); }
         }

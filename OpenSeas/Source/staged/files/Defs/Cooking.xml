@@ -3983,11 +3983,12 @@
     </recipeUsers>
   </RecipeDef>
 
-  <!-- Specimens (FishGrade.cs): the grade of a sea creature. Its severity is set in code and never changes. -->
+  <!-- Rarity (FishGrade.cs): how rare a sea creature is. Its severity is set in code and never changes.
+       Common, uncommon, rare, epic, legendary; a common one shows nothing in the health tab. -->
   <HediffDef>
     <defName>OS_FishGrade</defName>
-    <label>specimen</label>
-    <description>What kind of specimen this creature is. A poor one is thin and worth little; a prize or a legendary one carries more meat, is worth far more and is harder to hurt. Its look goes with its grade.</description>
+    <label>rarity</label>
+    <description>How rare this creature is: common, uncommon, rare, epic or legendary. The rarer it is, the bigger and tougher it is, the more flesh it carries and the more that flesh is worth. A rare creature often looks different from its kind: another colour, far larger, or misshapen.\n\nThe quality of the flesh cut from it starts at its rarity and falls if it was killed messily. Each kind of creature has a way of being taken that keeps its flesh at its best.</description>
     <hediffClass>OpenSeas.Hediff_FishGrade</hediffClass>
     <defaultLabelColor>(0.75, 0.87, 1)</defaultLabelColor>
     <isBad>false</isBad>
@@ -3997,80 +3998,156 @@
     <maxSeverity>1</maxSeverity>
     <stages>
       <li>
-        <label>trash</label>
+        <label>common</label>
         <minSeverity>0</minSeverity>
-        <statFactors>
-          <MeatAmount>0.6</MeatAmount>
-          <MarketValue>0.4</MarketValue>
-          <IncomingDamageFactor>1.2</IncomingDamageFactor>
-        </statFactors>
-      </li>
-      <li>
-        <label>poor</label>
-        <minSeverity>0.1</minSeverity>
-        <statFactors>
-          <MeatAmount>0.8</MeatAmount>
-          <MarketValue>0.7</MarketValue>
-          <IncomingDamageFactor>1.1</IncomingDamageFactor>
-        </statFactors>
-      </li>
-      <li>
-        <label>ordinary</label>
-        <minSeverity>0.2</minSeverity>
         <becomeVisible>false</becomeVisible>
       </li>
       <li>
-        <label>good</label>
+        <label>uncommon</label>
         <minSeverity>0.3</minSeverity>
         <statFactors>
           <MeatAmount>1.15</MeatAmount>
-          <MarketValue>1.25</MarketValue>
-          <IncomingDamageFactor>1</IncomingDamageFactor>
-        </statFactors>
-      </li>
-      <li>
-        <label>excellent</label>
-        <minSeverity>0.4</minSeverity>
-        <statFactors>
-          <MeatAmount>1.3</MeatAmount>
-          <MarketValue>1.6</MarketValue>
+          <MarketValue>1.3</MarketValue>
           <IncomingDamageFactor>0.95</IncomingDamageFactor>
         </statFactors>
       </li>
       <li>
-        <label>prize</label>
+        <label>rare</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <MeatAmount>1.35</MeatAmount>
+          <MarketValue>1.8</MarketValue>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>epic</label>
         <minSeverity>0.5</minSeverity>
         <statFactors>
-          <MeatAmount>1.5</MeatAmount>
-          <MarketValue>2.2</MarketValue>
-          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+          <MeatAmount>1.7</MeatAmount>
+          <MarketValue>2.6</MarketValue>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
         </statFactors>
       </li>
       <li>
         <label>legendary</label>
         <minSeverity>0.6</minSeverity>
         <statFactors>
-          <MeatAmount>2</MeatAmount>
-          <MarketValue>4</MarketValue>
-          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeatAmount>2.2</MeatAmount>
+          <MarketValue>4.5</MarketValue>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
         </statFactors>
       </li>
     </stages>
   </HediffDef>
 
-  <!-- Swimming fish (FishSwim.cs): one kind of animal that is whichever catchable fish it was chosen to be.
-       It never spawns as ordinary wildlife (ecoSystemWeight 0): Surfacing.cs brings it up with the sea's life.
-       The snake's body is borrowed, as the nearest thing to a fish's. -->
+  <!-- A FISH'S BODY (for the fish animals below): trunk, gills, fins, tail and a head. -->
+  <BodyPartDef>
+    <defName>OS_FishTrunk</defName>
+    <label>body</label>
+    <hitPoints>30</hitPoints>
+    <skinCovered>true</skinCovered>
+    <tags>
+      <li>MovingLimbCore</li>
+    </tags>
+    <executionPartPriority>500</executionPartPriority>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>OS_FishGill</defName>
+    <label>gill</label>
+    <hitPoints>12</hitPoints>
+    <bleedRate>1.5</bleedRate>
+    <skinCovered>false</skinCovered>
+    <tags>
+      <li>BreathingSource</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>OS_FishFin</defName>
+    <label>fin</label>
+    <hitPoints>8</hitPoints>
+    <skinCovered>true</skinCovered>
+    <frostbiteVulnerability>1</frostbiteVulnerability>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>OS_FishTail</defName>
+    <label>tail fin</label>
+    <hitPoints>12</hitPoints>
+    <skinCovered>true</skinCovered>
+    <frostbiteVulnerability>1</frostbiteVulnerability>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>OS_FishBody</defName>
+    <label>fish</label>
+    <corePart>
+      <def>OS_FishTrunk</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <parts>
+        <li><def>Stomach</def><coverage>0.05</coverage><depth>Inside</depth></li>
+        <li><def>Heart</def><coverage>0.03</coverage><depth>Inside</depth></li>
+        <li><def>OS_FishGill</def><customLabel>left gill</customLabel><coverage>0.03</coverage></li>
+        <li><def>OS_FishGill</def><customLabel>right gill</customLabel><coverage>0.03</coverage></li>
+        <li><def>Kidney</def><customLabel>left kidney</customLabel><coverage>0.03</coverage><depth>Inside</depth></li>
+        <li><def>Kidney</def><customLabel>right kidney</customLabel><coverage>0.03</coverage><depth>Inside</depth></li>
+        <li><def>Liver</def><coverage>0.05</coverage><depth>Inside</depth></li>
+        <li><def>OS_FishFin</def><customLabel>dorsal fin</customLabel><coverage>0.04</coverage><height>Top</height></li>
+        <li><def>OS_FishFin</def><customLabel>left fin</customLabel><coverage>0.03</coverage></li>
+        <li><def>OS_FishFin</def><customLabel>right fin</customLabel><coverage>0.03</coverage></li>
+        <li><def>OS_FishTail</def><coverage>0.08</coverage></li>
+        <li>
+          <def>SnakeHead</def>
+          <coverage>0.20</coverage>
+          <groups>
+            <li>HeadAttackTool</li>
+          </groups>
+          <parts>
+            <li>
+              <def>Skull</def>
+              <coverage>0.30</coverage>
+              <depth>Inside</depth>
+              <parts>
+                <li><def>Brain</def><coverage>0.50</coverage><depth>Inside</depth></li>
+              </parts>
+            </li>
+            <li><def>Eye</def><customLabel>left eye</customLabel><coverage>0.10</coverage></li>
+            <li><def>Eye</def><customLabel>right eye</customLabel><coverage>0.10</coverage></li>
+            <li>
+              <def>SnakeMouth</def>
+              <coverage>0.20</coverage>
+              <groups>
+                <li>Mouth</li>
+                <li>Teeth</li>
+              </groups>
+            </li>
+          </parts>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- FISH ANIMALS (FishKinds.cs). This race and kind are the PATTERN: at startup the code makes one race and
+       one kind of animal from them for every fish that can be caught (OS_FishRace_[fish], OS_FishKind_[fish]),
+       each with its own name, size, speed, bite, picture and best way of being taken. The pattern itself never
+       spawns; a fish of this plain kind left in an old save is turned into the proper animal when it is seen.
+       They breathe water on the sea floors of Ocean Overhaul and Ocean Floor. -->
   <ThingDef ParentName="AnimalThingBase">
     <defName>OS_Fish</defName>
     <label>fish</label>
     <thingClass>OpenSeas.FishPawn</thingClass>
-    <description>A fish, swimming. Whatever kind it is, it is the same fish that comes up on a line, and butchered it gives that fish and nothing else. Like all the sea's creatures it is a specimen of some grade, and looks it.</description>
+    <description>A fish.</description>
     <statBases>
       <MoveSpeed>3.4</MoveSpeed>
       <MarketValue>25</MarketValue>
       <ComfyTemperatureMin>-25</ComfyTemperatureMin>
       <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <LeatherAmount>0</LeatherAmount>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <AC_WaterBreathing MayRequire="pigeaca.reefkin">1</AC_WaterBreathing>
     </statBases>
     <tools>
       <li>
@@ -4091,7 +4168,7 @@
       </li>
     </tools>
     <race>
-      <body>Snake</body>
+      <body>OS_FishBody</body>
       <baseBodySize>0.3</baseBodySize>
       <baseHealthScale>0.35</baseHealthScale>
       <baseHungerRate>0.1</baseHungerRate>
@@ -4102,9 +4179,13 @@
       <predator>false</predator>
       <trainability>None</trainability>
       <petness>0</petness>
+      <canBeVacuumBurnt>false</canBeVacuumBurnt>
       <manhunterOnDamageChance>0</manhunterOnDamageChance>
       <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
       <lifeExpectancy>8</lifeExpectancy>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
       <lifeStageAges>
         <li>
           <def>AnimalAdult</def>
@@ -4131,9 +4212,35 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>1.1</drawSize>
         </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Hare/Dessicated_Hare</texPath>
+          <drawSize>0.8</drawSize>
+        </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
   </PawnKindDef>
+
+  <!-- UNDERWATER DINERS (UnderwaterGuests.cs): a visitor the bar calls to a bar under the sea has brought
+       air enough, or needs none, for as long as the visit lasts. -->
+  <HediffDef>
+    <defName>OS_GuestAir</defName>
+    <label>at home under the sea</label>
+    <description>A guest of a bar under the sea: one of the sea's own people, or a diver who came down with air enough for the evening. They will not drown while they are here.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.87, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statOffsets>
+          <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+          <AC_WaterBreathing MayRequire="pigeaca.reefkin">1</AC_WaterBreathing>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
 
   <!-- READING THE BOOK (GuestBook.cs): a cook who turns the guest book's pages in passing. -->
   <ThoughtDef>

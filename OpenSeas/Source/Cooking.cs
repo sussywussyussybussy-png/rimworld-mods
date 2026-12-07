@@ -367,7 +367,7 @@ namespace OpenSeas
             QualityCategory q = Quality;
             string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of. " + (released ? "Released to the colony's table." : "Reserved for the bar: the colony will not eat it unasked.") + "\n";
             string made = called + (fish == null ? "" : "Made of " + MadeOf() + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
-            if (grade != FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Trash ? "trash specimens: a sushi bar's diners will know." : (grade == FishGrade.Legendary ? "a legendary specimen" : "a prize specimen") + ": a sushi bar charges more for it, and its diners say so.") + "\n";
+            if (grade > FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Legendary ? "legendary" : "epic") + " fish: a sushi bar charges more for it, and its diners say so.\n";
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
         }
     }

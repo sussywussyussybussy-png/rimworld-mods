@@ -3149,7 +3149,7 @@ namespace OpenSeas
                             Thing t = here[k];
                             CompFishGrade g = t == null ? null : t.TryGetComp<CompFishGrade>();
                             if (g == null || g.fattened || g.grade >= FishGrade.Legendary) continue;
-                            g.grade++;
+                            g.grade = FishGrade.Clamp(g.grade) + 1;
                             g.look = FishGrade.RollLook(g.grade);
                             g.fattened = true;
                             n += t.stackCount;
@@ -6998,6 +6998,8 @@ namespace OpenSeas
         {
             try
             {
+                // UNDERWATER DINERS (UnderwaterGuests.cs): under the sea the guests are the sea's own people, or divers
+                if (UnderwaterGuests.Applies(Map)) return UnderwaterGuests.Invite(this, from);
                 IncidentDef visit = DefDatabase<IncidentDef>.GetNamedSilentFail("VisitorGroup");
                 if (visit == null || visit.Worker == null) return false;
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(DefDatabase<IncidentCategoryDef>.GetNamed("FactionArrival"), Map);
@@ -9130,7 +9132,7 @@ namespace OpenSeas
                 if (specimen != null)
                 {
                     CompFishGrade sc = specimen.TryGetComp<CompFishGrade>();
-                    string words = sc == null ? "prize" : FishGrade.Words(sc.grade, sc.look);
+                    string words = sc == null ? "epic" : FishGrade.Words(sc.grade, sc.look);
                     specimenDay = GenDate.DaysPassed;
                     specimenPlate = true;
                     UseNote(specimen);
@@ -9715,8 +9717,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] live fish on the plate: " + e, 81223513); }
             }
             int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
-            if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary specimen"; }
-            else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from a prize specimen"; }
+            if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary fish"; }
+            else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from an epic fish"; }
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }

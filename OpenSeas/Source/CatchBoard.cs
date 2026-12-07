@@ -37,7 +37,7 @@
 //
 // DIVE ORDER FROM THE LIST (ShortSwimming, MarkShort; a button on the board). Beside the dive slip, "Send for
 // what is short": every swimming fish on this map (FishSwim.cs) that is of a kind on the "to dive for" list,
-// can be seen and is not yet marked, is marked for hunting, so the hunters shoot it or scoop it alive as they
+// can be seen and is not yet marked, is marked for hunting, so the hunters take it as they
 // would any fish marked by hand. The button is greyed while none of the wanted kinds is swimming here, and
 // its text says how many would be marked.
 //
@@ -315,7 +315,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
-                if (f == null || f.Dead || f.fish == null || !fish.Contains(f.fish) || f.Position.Fogged(Map)) continue;
+                if (f == null || f.Dead || f.Fish == null || !fish.Contains(f.Fish) || f.Position.Fogged(Map)) continue;
                 if (f.Faction != null) continue;
                 if (Map.designationManager.DesignationOn(f, DesignationDefOf.Hunt) != null) continue;
                 found.Add(f);
@@ -331,7 +331,7 @@ namespace OpenSeas
             for (int i = 0; i < found.Count; i++)
             {
                 Map.designationManager.AddDesignation(new Designation(found[i], DesignationDefOf.Hunt));
-                string name = ((FishPawn)found[i]).fish.label;
+                string name = ((FishPawn)found[i]).Fish.label;
                 if (!kinds.Contains(name)) kinds.Add(name);
             }
             Messages.Message(found.Count + (found.Count == 1 ? " swimming fish is" : " swimming fish are") + " marked for the hunters: " + string.Join(", ", kinds.ToArray()) + ".", new LookTargets(found[0]), MessageTypeDefOf.TaskCompletion, false);
@@ -763,7 +763,7 @@ namespace OpenSeas
             Command_Action sendFor = new Command_Action
             {
                 defaultLabel = "Send for what is short",
-                defaultDesc = "Mark for hunting every swimming fish on this map that is of a kind on the \"to dive for\" list. The hunters shoot them, or scoop them alive from close by." + (shortHere > 0 ? "\n\n" + shortHere + " would be marked now." : ""),
+                defaultDesc = "Mark for hunting every swimming fish on this map that is of a kind on the \"to dive for\" list. The hunters take them; each kind has a way of being taken that keeps its flesh at its best (select a fish to see it)." + (shortHere > 0 ? "\n\n" + shortHere + " would be marked now." : ""),
                 icon = readIcon,
                 action = delegate { MarkShort(); }
             };

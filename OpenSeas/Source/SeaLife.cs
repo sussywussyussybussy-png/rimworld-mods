@@ -30,10 +30,12 @@ namespace OpenSeas
         public bool shore;          // needs land nearby; may haul out (not an aquatic pathing creature)
         public bool oceanOverhaul;  // breathes water; needs its air exposure held off while up here
         public int groupMin = 1, groupMax = 1;
+        public ThingDef fish;       // a fish animal (FishKinds.cs): the fish it is, and it comes up only where that fish is caught
 
         public bool Fits(Map map, float lat, float temp, bool hasLand)
         {
             if (shore && !hasLand) return false;
+            if (fish != null && FishKinds.AnyLocal(map) && !FishTiers.SwimsHere(fish, map)) return false;
             if (lat < minLat || lat > maxLat) return false;
             return temp >= comfyMin - 8f && temp <= comfyMax + 8f;
         }
@@ -114,12 +116,17 @@ namespace OpenSeas
                     if (Legendary.Contains(k.defName)) { e.tier = SurfaceTier.Legendary; e.groupMin = e.groupMax = 1; }
                     else if (Uncommon.ContainsKey(k.defName)) { e.tier = SurfaceTier.Uncommon; e.weight = Uncommon[k.defName]; e.groupMax = Math.Min(e.groupMax, 3); }
                     else if (Shore.TryGetValue(k.defName, out band)) { e.tier = SurfaceTier.Common; e.shore = true; e.minLat = band[0]; e.maxLat = band[1]; e.weight = 0.8f; }
-                    else if (k.defName == FishSwim.KindName)                        // this mod's own: every catchable fish, swimming (FishSwim.cs)
+                    else if (FishKinds.OfRace(k.race) != null)                     // this mod's own: a fish animal for every fish (FishKinds.cs)
                     {
-                        e.tier = SurfaceTier.Common; e.weight = 2.5f;
-                        e.groupMin = 2; e.groupMax = 4;
+                        FishInfo fi = FishKinds.OfRace(k.race);
+                        int ft = FishTiers.Of(fi.fish);
+                        e.tier = SurfaceTier.Common;
+                        e.weight = ft <= FishTiers.Common ? 0.9f : ft == FishTiers.Fine ? 0.45f : ft == FishTiers.Rare ? 0.2f : 0.06f;
+                        e.fish = fi.fish;
+                        if (k.wildGroupSize != null) { e.groupMin = Math.Max(1, k.wildGroupSize.min); e.groupMax = Math.Max(e.groupMin, Math.Min(7, k.wildGroupSize.max)); }
                         aquaticKinds.Add(k.shortHash);
                     }
+                    else if (k.defName == FishSwim.KindName) continue;              // the pattern the fish animals are made from: never spawns
                     else if (strange) { skipped++; continue; }                     // Strange Seas: never seen up here
                     else if (swim != null)
                     {
