@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// NAME ON THE CORNER (cornerWho, cornerPlates, cornerTag, tagDay, tagVisits; CornerPlate in Finished,
+// CornerTagVisit in BarTick; drawn by BarMap beside the patron's seat). The bar counts the plates each
+// regular has had in the regulars' corner. The first to reach ten has their name put on a small brass tag
+// there: a message says so, and while the corner is kept the tag shows under the first seat on the map
+// ("Okuda's corner"), as the patron's reserved seat does. The tagged regular tips a tenth more in the corner
+// ("under their own name"), and comes back a little sooner: once a day after opening, one time in six, if
+// they are out in the world and visitors are on the map, they are brought with them. One tag a bar. If the
+// tagged regular dies or is no longer a regular the tag comes off, and the next to reach ten has it.
+//
 // CORNER CUSHION (OS_CornerCushion; BarProgress.CushionNear, cushionSeconds; in Finished). A cushion kept
 // within the bar's six cells is the regulars' corner's: it cannot share the stool's cell, so it is told of,
 // not drawn on the seat. A regular sat in the corner (THE REGULARS' CORNER) with the cushion about is
@@ -3448,6 +3457,52 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // NAME ON THE CORNER
+        public List<Pawn> cornerWho = new List<Pawn>();
+        public List<int> cornerPlates = new List<int>();
+        public Pawn cornerTag;
+        public int tagDay = -1, tagVisits;
+        public const int TagAfter = 10;
+        void CornerTidy()
+        {
+            if (cornerWho == null) cornerWho = new List<Pawn>();
+            if (cornerPlates == null) cornerPlates = new List<int>();
+            while (cornerPlates.Count < cornerWho.Count) cornerPlates.Add(0);
+            while (cornerPlates.Count > cornerWho.Count) cornerPlates.RemoveAt(cornerPlates.Count - 1);
+            for (int i = cornerWho.Count - 1; i >= 0; i--)
+                if (cornerWho[i] == null || cornerWho[i].Dead || !Regulars.Is(cornerWho[i])) { cornerWho.RemoveAt(i); cornerPlates.RemoveAt(i); }
+            if (cornerTag != null && (cornerTag.Dead || !Regulars.Is(cornerTag))) cornerTag = null;
+        }
+        // a plate eaten in the corner; true if this diner is the one whose name is on it
+        bool CornerPlate(Pawn diner)
+        {
+            if (diner == null || !Regulars.Is(diner)) return false;
+            CornerTidy();
+            int at = cornerWho.IndexOf(diner);
+            if (at < 0) { cornerWho.Add(diner); cornerPlates.Add(0); at = cornerWho.Count - 1; }
+            cornerPlates[at]++;
+            if (cornerTag == null && cornerPlates[at] >= TagAfter)
+            {
+                cornerTag = diner;
+                Messages.Message(diner.LabelShort + " has had " + TagAfter + " plates in the regulars' corner at " + Label + ". Their name has been put on a brass tag there: it is " + diner.LabelShort + "'s corner now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return cornerTag == diner;
+        }
+        void CornerTagVisit()
+        {
+            if (cornerTag == null || !Spawned || !open) return;
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (tagDay == day || h < openHour + 1 || h >= closeHour - 2 || !CornerOn) return;
+            tagDay = day;
+            CornerTidy();
+            if (cornerTag == null || cornerTag.Spawned || !Find.WorldPawns.Contains(cornerTag) || !Rand.Chance(1f / 6f)) return;
+            if (BarMap.Of(Map).GuestCount() == 0) return;
+            if (Regulars.Bring(this, cornerTag))
+            {
+                tagVisits++;
+                Messages.Message(cornerTag.LabelShort + ", whose name is on the corner at " + Label + ", has come to sit in it.", new LookTargets(cornerTag), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
         // CORNER CUSHION
         public int cushionSeconds;
         // ROTA ON THE DOOR
@@ -4184,6 +4239,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Collections.Look(ref cornerWho, "cornerWho", LookMode.Reference);
+            Scribe_Collections.Look(ref cornerPlates, "cornerPlates", LookMode.Value);
+            Scribe_References.Look(ref cornerTag, "cornerTag");
+            Scribe_Values.Look(ref tagDay, "tagDay", -1);
+            Scribe_Values.Look(ref tagVisits, "tagVisits");
             Scribe_Values.Look(ref cushionSeconds, "cushionSeconds");
             Scribe_References.Look(ref favGuest, "favGuest");
             Scribe_Values.Look(ref favDay, "favDay", -1);
@@ -6005,6 +6065,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { CornerTagVisit(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the name on the corner: " + e, 81223724); }
             try { RotaDoor(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rota on the door: " + e, 81223719); }
             try { ReadParty(); }
@@ -9473,6 +9535,8 @@ namespace OpenSeas
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
+            try { if (dining != null && dining.corner && CornerPlate(diner)) { tip *= 1.1f; why += ", under their own name"; } }      // NAME ON THE CORNER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the corner's plates: " + e, 81223725); }
             try
             {
                 // CORNER CUSHION: a second plate now and then
@@ -10070,6 +10134,7 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
             if (BarProgress.CushionNear(this)) sb.AppendLine(CornerOn ? "The corner has its cushion (" + cushionSeconds + (cushionSeconds == 1 ? " second plate" : " second plates") + " so far)." : "A cushion is kept for the regulars' corner, but the corner is not being kept (see the menu).");
             if (BarProgress.RotaBoardNear(this)) sb.AppendLine(rota == 0 || apprentice == null ? "The rota board is blank: set a rota on the menu." : "The rota is on the door (" + favCame + (favCame == 1 ? " regular" : " regulars") + " drawn by it)." + (favGuest != null ? " " + favGuest.LabelShort + " is on the way." : ""));
             if (stoolSaves > 0 || BarProgress.StandbyStoolNear(this)) sb.AppendLine(BarProgress.StandbyStoolNear(this) ? "A folding stool stands by for a late party (" + stoolSaves + (stoolSaves == 1 ? " booking" : " bookings") + " saved)." : "The folding stool is gone (" + stoolSaves + " saved).");
@@ -12192,6 +12257,23 @@ if (!DrawStars(bar, screen))
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's seat: " + e, 81223533); }
+            // NAME ON THE CORNER: the brass tag under the first seat
+            try
+            {
+                for (int i = 0; i < bars.Count; i++)
+                {
+                    Building_SushiBar bar = bars[i];
+                    if (bar == null || !bar.Spawned || bar.cornerTag == null || !bar.CornerOn) continue;
+                    IntVec3 seat = bar.SeatCell(0);
+                    if (!seat.IsValid || !seat.InBounds(map) || seat.Fogged(map)) continue;
+                    Vector3 over = seat.ToVector3Shifted();
+                    over.z -= 0.55f;
+                    Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
+                    screen.y = UI.screenHeight - screen.y;
+                    GenMapUI.DrawThingLabel(screen, bar.cornerTag.LabelShort + "'s corner", new Color(0.92f, 0.78f, 0.4f));
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the corner's tag: " + e, 81223726); }
             // QUEUE NUMBER: each queuer's place in the line, over their head
             try
             {
