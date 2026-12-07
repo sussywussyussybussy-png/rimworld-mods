@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HOT DAY, COLD PLATES (HotDay, hotTold, hotFor; in Serve where a diner chooses for themselves, in Finished,
+// HotNotice in BarTick). Over 30 degrees outdoors nobody wants a stew, a hotpot or anything off the grill. A
+// diner whose taste is for those asks for something raw instead, and whoever chooses for themselves takes a
+// cold plate while there is one in the stock ring. If there are only hot plates left they eat one and mind:
+// half a star off, said in the review. Asked-for dishes, pointed-at fish, sets and flights are served as
+// ordered. The first time each day that an open bar finds it that hot, a message and a note over the bar
+// say that it is a day for sashimi and chirashi, and the bar's own text says so while it lasts.
+//
 // SIDES SWITCHBOARD (sidesOff, sideUsed, sideSeason; Side, SideUse, SideNames; on the menu under "Cook a
 // pointed-at fish to order"). Six things the bar hands out without being asked each use something up: shaved
 // ice with berries, a shaving of ambergris, the drink poured for a fish they did not get, tea over ice, the
@@ -1798,6 +1806,19 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        // HOT DAY, COLD PLATES
+        public bool HotDay { get { return Spawned && Map.mapTemperature.OutdoorTemp > 30f; } }
+        int hotTold = -1;                                   // the day the heat was last announced (not saved)
+        List<int> hotFor = new List<int>();                 // diners handed a hot plate on a hot day (not saved)
+        static bool HotPlate(ThingDef d) { int st = Diners.StyleOf(d); return st == Diners.Stew || st == Diners.Grilled; }
+        void HotNotice()
+        {
+            if (!HotDay || !open || !Hours || hotTold == GenDate.DaysPassed) return;
+            hotTold = GenDate.DaysPassed;
+            MoteMaker.ThrowText(DrawPos, Map, "Too hot for the grill today", new Color(1f, 0.85f, 0.6f), 4f);
+            Messages.Message("It is over 30C at " + Label + ": the diners will not want stew or anything off the grill today. They will ask for sashimi, chirashi and other cold plates, and mind if there are none.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         // SIDES SWITCHBOARD: which extras are held back (a bit each), how often each went out this season, and the season counted
         public int sidesOff, sideSeason = -1;
         public List<int> sideUsed = new List<int>();
@@ -4298,6 +4319,8 @@ namespace OpenSeas
             }
             try { TidyOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
+            try { HotNotice(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] hot day, cold plates: " + e, 81223661); }
             try { Reserve(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reserving a pointed-at fish: " + e, 81223651); }
             try { PriceWar(); }
@@ -6678,10 +6701,20 @@ namespace OpenSeas
             if (pick == null)
             {
                 int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
+                bool hot = HotDay && !BanquetOn;            // HOT DAY, COLD PLATES
+                if (hot && (taste == Diners.Stew || taste == Diners.Grilled)) taste = Diners.Raw;
                 var liked = new List<Thing>();
                 if (taste != Diners.Any)
                     for (int i = 0; i < stock.Count; i++) if (Diners.StyleOf(stock[i].def) == taste) liked.Add(stock[i]);
                 List<Thing> from = liked.Count > 0 ? liked : stock;
+                if (hot)
+                {
+                    var cold = new List<Thing>();
+                    for (int i = 0; i < from.Count; i++) if (!HotPlate(from[i].def)) cold.Add(from[i]);
+                    if (cold.Count == 0 && from != stock)
+                        for (int i = 0; i < stock.Count; i++) if (!HotPlate(stock[i].def)) cold.Add(stock[i]);
+                    if (cold.Count > 0) from = cold;
+                }
                 if (purse != Diners.Pauper)
                 {
                     // a grilled frame is a pauper's plate: the rest take one only when there is nothing else
@@ -6738,6 +6771,7 @@ namespace OpenSeas
             lastCook = cd == null ? null : cd.madeBy;
             lastGrade = cd == null ? FishGrade.Ordinary : cd.grade;
             lastLive = cd != null && cd.live;
+            if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             value = pick.MarketValue;
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
@@ -7294,6 +7328,7 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
+            if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
             if (diner != null && boatFor.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", the fish straight off the boat"; }
             if (dining != null && dining.liveCut && fish != null)
             {
@@ -8069,6 +8104,7 @@ if (BarProgress.FishOfDay != null)
             if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
+            if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
             if (setA != null && setB != null) sb.AppendLine("Set menu: " + setA.label + " and " + setB.label + (SetOfSeason ? ", THE SET OF THE SEASON: full price, taken twice as often (" : " at 90% (") + setsSold + " sold)");
