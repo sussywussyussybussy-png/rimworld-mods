@@ -380,9 +380,7 @@ namespace OpenSeas
             ThingDef d = Copy(pattern);
             d.defName = defName;
             d.label = label;
-            d.description = d.label.CapitalizeFirst() + ": a dish made only from " + of + ", and from nothing else. " + s.line
-                + "\n\nCooked with the bill \"cook a sea specialty\": whichever creature's meat or fish the cook takes decides the dish."
-                + "\n\nIt has two qualities, each a buff of its own. Its dish quality comes from the cook, the freshness and the season; its meat quality from the rarity of the " + name + " it was cut from and how cleanly it was killed. Each raises what it feeds, what it sells for, and the mood of whoever eats it.";
+            d.description = d.label.CapitalizeFirst() + ": a dish made only from " + of + ", and from nothing else. " + s.line;
             d.generated = true;
             d.shortHash = 0;
             d.ClearCachedData();
