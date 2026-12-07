@@ -590,6 +590,7 @@ namespace OpenSeas
 
         public static bool HerbShelfNear(Building_SushiBar bar) { return Near(bar, "OS_HerbShelf"); }
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
+        public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool MenuStandNear(Building_SushiBar bar) { return Near(bar, "OS_MenuStand"); }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }

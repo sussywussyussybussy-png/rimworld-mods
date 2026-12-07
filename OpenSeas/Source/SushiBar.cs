@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// GOOD-LUCK COIN (coinMade, coinSeason; FirstCoin from Finished, CoinLuck in BarTick; CompLuckCoin on
+// OS_LuckCoin; BarProgress.LuckCoinNear). The first silver a bar takes is kept back and framed: when its
+// first plate is paid for, a framed coin is put down by the bar, boxed, with the date, the bar's name and
+// the diner's name written on it (the inspect pane and the description show them). A bar from before this
+// was written frames the coin of its next plate. Each bar has one, once. Hung within six cells of a bar it
+// is a little beauty, and once a season (fifteen days) it is worth a point of reputation to every bar that
+// can see it. It can be sold, which is unlucky only in that it stops.
+//
 // KITTEN FOR A REGULAR (bowlFeeds, kittens; in FeedBowl and Finished; BarWorld.lifers; Regulars.Reviewed).
 // A bar cat fed at its bowl twenty days (they need not be running) has a kitten, and the bar may have two
 // waiting at a time; a message says so and the inspect pane counts them. The kittens are not animals on the
@@ -1073,6 +1081,8 @@ namespace OpenSeas
             return true;
         }
         public int fiveTick = -999999, drinkDay = -1;       // CLOSING DRINK: when the last five-star review was; the opening the last drink was before
+        public bool coinMade;                               // GOOD-LUCK COIN: this bar's first coin has been framed
+        public int coinSeason = -1;                         // the season (days passed / 15) the coin last brought luck
         public int bowlFeeds, kittens;                      // KITTEN FOR A REGULAR: bowls filled since the last kitten; kittens waiting (two at most)
         public int bowlDay = -1;                            // THE MOUSER: the day (days passed) the cat's bowl was last filled
         public bool MouserOn { get { return Spawned && cat != null && !cat.Dead && cat.Spawned && cat.Map == Map && bowlDay >= 0 && GenDate.DaysPassed - bowlDay <= 1 && BarProgress.CatBowlNear(this); } }
@@ -1090,6 +1100,39 @@ namespace OpenSeas
             bool drooped = herbDay >= 0 && today - herbDay > 1;
             herbDay = today;
             MoteMaker.ThrowText(DrawPos, Map, drooped ? "Herbs watered at last" : "Herbs watered", new Color(0.7f, 1f, 0.7f), 3.5f);
+        }
+
+        // GOOD-LUCK COIN: the first silver taken, framed.
+        void FirstCoin(Pawn diner)
+        {
+            if (coinMade || !Spawned) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_LuckCoin");
+            if (def == null) return;
+            coinMade = true;
+            Thing frame = ThingMaker.MakeThing(def);
+            CompLuckCoin c = frame.TryGetComp<CompLuckCoin>();
+            if (c != null)
+            {
+                c.bar = Label;
+                c.diner = diner == null ? "" : diner.LabelShort;
+                c.date = "day " + (GenLocalDate.DayOfYear(Map) + 1) + " of the year " + GenLocalDate.Year(Map);
+                c.first = served <= 1;
+            }
+            Thing boxed = def.Minifiable ? (Thing)MinifyUtility.MakeMinified(frame) : frame;
+            GenPlace.TryPlaceThing(boxed, InteractionCell, Map, ThingPlaceMode.Near);
+            Messages.Message((served <= 1 ? "The first silver taken at " + Label : "A coin from today's takings at " + Label) + " has been kept back and framed, for luck. Hang it near the bar.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // Once a season a framed coin in sight is worth a point of reputation.
+        void CoinLuck()
+        {
+            int season = GenDate.DaysPassed / 15;
+            if (coinSeason == season) return;
+            if (coinSeason < 0) { coinSeason = season; return; }
+            if (!open || !BarProgress.LuckCoinNear(this)) return;
+            coinSeason = season;
+            reputation = Mathf.Min(100f, reputation + 1f);
+            Messages.Message("Another season, and the framed coin still hangs by " + Label + ": reputation +1.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
 
         // THE MOUSER: one trimming in the bowl a day.
@@ -1576,6 +1619,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref realJar, "realJar");
             Scribe_Values.Look(ref bowlDay, "bowlDay", -1);
             Scribe_Values.Look(ref bowlFeeds, "bowlFeeds");
+            Scribe_Values.Look(ref coinMade, "coinMade");
+            Scribe_Values.Look(ref coinSeason, "coinSeason", -1);
             Scribe_Values.Look(ref kittens, "kittens");
             Scribe_Values.Look(ref fiveTick, "fiveTick", -999999);
             Scribe_Values.Look(ref drinkDay, "drinkDay", -1);
@@ -2683,6 +2728,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
             try { HostPlate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's plate: " + e, 81223543); }
+            try { CoinLuck(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin's season: " + e, 81223556); }
             try { FeedBowl(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cat's bowl: " + e, 81223552); }
             try { PointOrders(); }
@@ -5084,6 +5131,8 @@ namespace OpenSeas
             }
             else Pay(silver);
             served++;
+            try { FirstCoin(diner); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin: " + e, 81223555); }
             if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
@@ -7382,5 +7431,33 @@ namespace OpenSeas
             int t = Taste(p);
             return (t == Any ? "will eat anything" : "wants " + TasteLabel(t)) + ", " + PurseLabel(Purse(p));
         }
+    }
+
+    // GOOD-LUCK COIN: what is written on the frame.
+    public class CompLuckCoin : ThingComp
+    {
+        public string bar = "", diner = "", date = "";
+        public bool first = true;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref bar, "osCoinBar", "");
+            Scribe_Values.Look(ref diner, "osCoinDiner", "");
+            Scribe_Values.Look(ref date, "osCoinDate", "");
+            Scribe_Values.Look(ref first, "osCoinFirst", true);
+        }
+
+        public string Written
+        {
+            get
+            {
+                if (bar.NullOrEmpty()) return "A coin in a frame. Nothing is written on it.";
+                return (first ? "The first silver taken at " : "Silver taken at ") + bar + (date.NullOrEmpty() ? "" : ", " + date) + (diner.NullOrEmpty() ? "." : ", from " + diner + ".");
+            }
+        }
+
+        public override string CompInspectStringExtra() { return Written; }
+        public override string GetDescriptionPart() { return Written; }
     }
 }

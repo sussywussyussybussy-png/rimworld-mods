@@ -1682,3 +1682,19 @@ def old_iron_trophy():
 
 
 old_iron_trophy()
+
+
+def luck_coin():
+    # a small dark wood frame, cream mount, one silver coin
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([96, 96, 416, 416], fill=(92, 58, 34, 255), outline=(40, 24, 12, 255), width=14)
+    d.rectangle([140, 140, 372, 372], fill=(236, 228, 204, 255), outline=(120, 100, 70, 255), width=6)
+    d.ellipse([196, 196, 316, 316], fill=(200, 206, 214, 255), outline=(90, 96, 106, 255), width=10)
+    d.arc([212, 212, 300, 300], 200, 320, fill=(255, 255, 255, 255), width=8)
+    d.rectangle([236, 244, 276, 268], outline=(120, 126, 136, 255), width=6)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'LuckCoin.png')
+
+
+luck_coin()

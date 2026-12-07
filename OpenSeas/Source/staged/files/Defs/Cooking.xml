@@ -4863,4 +4863,41 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- GOOD-LUCK COIN (SushiBar.cs: FirstCoin, CoinLuck, CompLuckCoin; BarProgress.LuckCoinNear): a bar's first silver, framed.
+       It cannot be built (no designation category): it comes boxed and is installed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_LuckCoin</defName>
+    <label>framed coin</label>
+    <description>A single silver coin in a small frame, kept back from a sushi bar's takings for luck. Hung within reach of a sushi bar it brings the bar a point of reputation every season.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LuckCoin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>150</WorkToBuild>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>0.5</Mass>
+      <MarketValue>40</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompLuckCoin</compClass>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
