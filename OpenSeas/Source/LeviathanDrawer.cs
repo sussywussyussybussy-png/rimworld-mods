@@ -4,6 +4,11 @@
 // pectoral fins and a notched fluke. When it attacks, its maw gapes: a black gullet ringed with rows of teeth.
 // Below the waterline it is a black shape under the sea; only what has surfaced is drawn in full, with foam where it
 // breaks the water. The body is a strip mesh along the path the head took, so it really swims.
+//
+// OLD IRON (DrawOldIron; Textures/OpenSeas/Leviathan/OldIron.png). The scarred whale carries the harpoons
+// that drove it off: one for each time it has been driven off (OceanWorld.whaleDriven) and one more for every
+// two times it has risen (whaleRisen), six at most, standing out of its back behind the head, leaning left and
+// right by turns. Only those on the part of the body that is out of the water are drawn.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -127,6 +132,11 @@ namespace OpenSeas
                     float rage = l.Rage;
                     glowMatS.color = new Color(1f, 1f, 1f, Mathf.Clamp01(0.18f + 0.82f * rage) * (0.8f + 0.2f * Mathf.Sin(time * (2.2f + 3f * rage))));
                     Graphics.DrawMesh(brightMesh, Matrix4x4.identity, glowMatS, 0);
+                }
+                if (l.scarredRun)
+                {
+                    try { DrawOldIron(l, solidEnd, yBright + 0.008f); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the old iron in the whale: " + e, 81223525); }
                 }
                 // Eyes.
                 Vector3 ep, et;
@@ -596,6 +606,34 @@ namespace OpenSeas
                 Vector3 pos = l.PilotPos(i) + side * (Mathf.Sin(time * 2.1f + i * 1.7f) * 0.35f);
                 pos.y = y;
                 DrawQuad(m, pos, dir + side * (Mathf.Cos(time * 2.1f + i * 1.7f) * 0.25f), 0.95f, 0.95f);
+            }
+        }
+
+        static Material ironMat;
+        static bool ironLooked;
+
+        static void DrawOldIron(LeviathanSea l, float upTo, float y)
+        {
+            if (!ironLooked)
+            {
+                ironLooked = true;
+                Texture2D tex = ContentFinder<Texture2D>.Get("OpenSeas/Leviathan/OldIron", false);
+                if (tex != null) ironMat = MaterialPool.MatFrom(tex, ShaderDatabase.Cutout, Color.white);
+            }
+            if (ironMat == null) return;
+            OceanWorld ow = OceanWorld.Get;
+            int irons = ow == null ? 1 : Mathf.Clamp(ow.whaleDriven + ow.whaleRisen / 2, 1, 6);
+            for (int k = 0; k < irons; k++)
+            {
+                float s = EyeS + 3.5f + k * 2.6f;
+                if (s > upTo - 0.5f) break;
+                Vector3 p, t;
+                l.Spine(s, out p, out t);
+                float lean = (k % 2 == 0 ? 1f : -1f);
+                Vector3 side = new Vector3(-t.z, 0f, t.x);
+                Vector3 at = p + side * (WidthAt(s) * 0.16f * lean) + new Vector3(0f, y, 0f);
+                Vector3 points = Quaternion.AngleAxis(lean * (35f + 9f * (k % 3)), Vector3.up) * (-t);
+                DrawQuad(ironMat, at + points * 0.9f, points, 0.7f, 2.4f);
             }
         }
 

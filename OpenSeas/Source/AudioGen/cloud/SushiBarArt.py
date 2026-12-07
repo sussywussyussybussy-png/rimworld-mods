@@ -1498,3 +1498,23 @@ def vintage_soy():
 
 
 vintage_soy()
+
+
+def old_iron():
+    # a harpoon standing out of the whale's back, seen from above: barbed head down (buried end), shaft, a frayed line
+    S = 512
+    im = Image.new('RGBA', (S // 4, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w = S // 4
+    cx = w // 2
+    d.ellipse([cx - 26, 20, cx + 26, 70], fill=(40, 18, 16, 255))                      # the wound it stands in
+    d.rectangle([cx - 7, 44, cx + 7, 430], fill=(92, 96, 104, 255), outline=(30, 32, 36, 255), width=3)
+    for y in range(90, 420, 46):
+        d.ellipse([cx - 10, y, cx + 10, y + 16], fill=(130, 74, 40, 255))              # rust
+    d.rectangle([cx - 12, 400, cx + 12, 470], fill=(110, 76, 44, 255), outline=(48, 30, 16, 255), width=3)
+    d.ellipse([cx - 16, 462, cx + 16, 494], outline=(60, 62, 70, 255), width=6)        # the ring
+    d.line([(cx + 12, 480), (cx + 40, 440), (cx + 30, 380), (cx + 46, 330)], fill=(196, 180, 140, 255), width=5)
+    im.resize((w // 4 * 2, S // 4 * 2), Image.LANCZOS).save(OUT + '../Leviathan/OldIron.png')
+
+
+old_iron()
