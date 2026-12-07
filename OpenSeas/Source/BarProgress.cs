@@ -252,6 +252,57 @@ namespace OpenSeas
             }
         }
 
+        // TAUGHT BY THE RIVAL (teachDay; Teach, from the tick; OS_ShownATrick). The two rival cooks are not enemies.
+        // When the one ahead and the one behind are both at a loose end (idle, wandering or at leisure; awake, not
+        // drafted) in the same room as a cooking stove or counter, one look in four the leader shows the other a
+        // trick: a good piece of Cooking experience for the one behind, and each thinks better of the other for
+        // ten days. Once a day at most, a map.
+        public int teachDay = -1;
+
+        static bool AtLooseEnd(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Downed || p.Drafted || p.InMentalState || !p.Awake()) return false;
+            Verse.AI.Job j = p.CurJob;
+            return j == null || j.def == JobDefOf.Wait_Wander || j.def == JobDefOf.GotoWander || j.def.joyKind != null || (p.mindState != null && p.mindState.IsIdle);
+        }
+
+        void Teach(int day)
+        {
+            if (teachDay == day) return;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (!maps[i].IsPlayerHome) continue;
+                Pawn a, b; int an, bn;
+                if (!CookScore(maps[i], out a, out an, out b, out bn) || an == bn) continue;
+                if (!AtLooseEnd(a) || !AtLooseEnd(b)) continue;
+                Room room = a.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors || b.GetRoom() != room) continue;
+                bool kitchen = false;
+                List<Thing> inRoom = room.ContainedAndAdjacentThings;
+                for (int k = 0; k < inRoom.Count && !kitchen; k++)
+                {
+                    Building_WorkTable t = inRoom[k] as Building_WorkTable;
+                    if (t == null || t.def.AllRecipes == null) continue;
+                    List<RecipeDef> rs = t.def.AllRecipes;
+                    for (int r = 0; r < rs.Count; r++) if (rs[r].workSkill == SkillDefOf.Cooking) { kitchen = true; break; }
+                }
+                if (!kitchen || !Rand.Chance(0.25f)) continue;
+                teachDay = day;
+                if (b.skills != null) b.skills.Learn(SkillDefOf.Cooking, 1500f, false, false);
+                ThoughtDef shown = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ShownATrick");
+                if (shown != null)
+                {
+                    if (a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(shown, b);
+                    if (b.needs != null && b.needs.mood != null) b.needs.mood.thoughts.memories.TryGainMemory(shown, a);
+                }
+                MoteMaker.ThrowText(a.DrawPos, a.Map, "Look, like this", new Color(1f, 0.95f, 0.7f), 4f);
+                MoteMaker.ThrowText(b.DrawPos, b.Map, "Cooking: shown a trick", new Color(0.8f, 1f, 0.8f), 4f);
+                Messages.Message(a.LabelShort + ", ahead at the board, has shown " + b.LabelShort + " a trick in the kitchen. " + b.LabelShort + " has learned from it, and they think the better of each other.", new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         // THE COOK-OFF (offA, offB, offStarsA, offStarsB, offPlatesA, offPlatesB, offUntil, offQuadrum; CallCookOff from
         // the catch board, CookOffVote from Building_SushiBar.Finished, CookOffEnd; CookOffLine). Once a quadrum,
         // where two rival cooks keep score, the catch board can call a cook-off between them. For two days the
@@ -355,6 +406,8 @@ namespace OpenSeas
             int day = now / 60000;
             try { if (offUntil >= 0 && (now > offUntil || offA == null || offB == null)) CookOffEnd(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ending the cook-off: " + e, 81223586); }
+            try { Teach(day); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] taught by the rival: " + e, 81223588); }
             try { Rival.PoachTick(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's offer to the cook: " + e, 81223477); }
             if (day != cooksDay)
@@ -452,6 +505,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref offPlatesB, "offPlatesB");
             Scribe_Values.Look(ref offUntil, "offUntil", -1);
             Scribe_Values.Look(ref offQuadrum, "offQuadrum", -1);
+            Scribe_Values.Look(ref teachDay, "teachDay", -1);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
