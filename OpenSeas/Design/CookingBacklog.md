@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 230 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 231 (the top idea in the backlog at the bottom, "The cook-off"). The next leviathan round is round 230. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 231** (the top idea in the backlog at the bottom, "The cook-off"). The next leviathan round is round 240. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -34,21 +34,22 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 7. ~~**Scent of the whale.**~~ Done in round 200.
 8. ~~**The watchers' tale.**~~ Done in round 210.
 9. ~~**The iron at the bar.**~~ Done in round 220.
-10. **Ambergris on the water.** A bottle of perfume poured on the sea ahead of the passing whale turns it
-    aside: it gives that lane a wide berth for the rest of the pass.
+10. ~~**Ambergris on the water.**~~ Done in round 230.
 11. **The song at night.** On the night after a peaceful passing the whale is heard far off: sleepers under a
     roof near the shore dream of it (a small good or bad dream by their traits), with a new distant call.
 12. **The iron remembers.** While an old iron is mounted on the map, the scarred whale's kin know it: the next
     Devil Whale to pass circles a little longer off that shore, and those who come out to watch it get a
     stronger memory.
+13. **The slick.** Perfume poured on the water shows: a pale slick is drawn on the sea where it lies for the
+    rest of the pass, and fish caught within it that day are a step finer.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 230: the top idea in the backlog at the bottom** (it is "The cook-off"). Rounds 1 to
-229 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 231: the top idea in the backlog at the bottom** (it is "The cook-off"). Rounds 1 to
+230 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3144,6 +3145,17 @@ Check:
   the cook, "Cook of the month: X" under the price on the bar's sign, and the name in the ledger's staff lines.
 - A quadrum with no mentions should clear the name from the sign.
 - An old save should start counting from the current quadrum with no winner.
+
+### Round 230 (leviathan round), ambergris on the water
+
+Built: `scentOn`, `scentAt` (saved), `PourScent`, a bend in the Passing steer and a skip in `InPath`
+(Leviathan.cs); `CompUseEffect_Perfume` tries `PourScent` first (AmbergrisTrade.cs); the perfume's description.
+Nothing is drawn on the water. Check:
+- With the whale passing in peace, have a swimmer, or someone on a deck afloat, use a bottle of perfume: the
+  "poured on the sea" message, no perfume mood on them, and the bottle gone.
+- The whale should bend away from that place as it nears it and still leave the map at the far side. A boat
+  within nine cells of the place should not provoke it even if the whale's lane crosses it.
+- On land, or with no whale passing, or once it has risen, the bottle should be worn as before.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

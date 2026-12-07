@@ -4481,7 +4481,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_Perfume</defName>
     <label>ambergris perfume</label>
-    <description>A small bottle of scent fixed with ambergris from the Devil Whale. Somebody who puts it on has had some recreation and is in a better mood for six days. One bottle, one wearing. The Devil Whale knows the smell: one who wears it is noticed half as often taking a pilot fish, is slower to be turned on, and is fought a fifth less long.</description>
+    <description>A small bottle of scent fixed with ambergris from the Devil Whale. Somebody who puts it on has had some recreation and is in a better mood for six days. One bottle, one wearing. The Devil Whale knows the smell: one who wears it is noticed half as often taking a pilot fish, is slower to be turned on, and is fought a fifth less long.\n\nUsed by someone in the sea or on a deck afloat while the whale is passing in peace, the bottle is poured on the water instead: the whale gives that place a wide berth for the rest of its pass.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Perfume</texPath>
       <graphicClass>Graphic_Single</graphicClass>

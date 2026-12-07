@@ -163,6 +163,16 @@ namespace OpenSeas
         {
             base.DoEffect(usedBy);
             if (usedBy == null) return;
+            bool poured = false;
+            try
+            {
+                // AMBERGRIS ON THE WATER (Leviathan.cs): at sea with the whale passing, the bottle goes on the water
+                Map sea = Decks.Root(usedBy.Map) ?? usedBy.Map;
+                LeviathanSea whale = LeviathanSea.For(sea);
+                poured = whale != null && whale.PourScent(usedBy);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] perfume on the water: " + e, 81223585); }
+            if (!poured)
             try
             {
                 ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Perfumed");

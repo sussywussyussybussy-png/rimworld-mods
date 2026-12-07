@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// AMBERGRIS ON THE WATER (scentOn, scentAt; PourScent, from CompUseEffect_Perfume; in Passing and InPath). A
+// bottle of perfume used by someone standing in the sea, or on a deck afloat on it, while the Devil Whale is
+// passing in peace is not worn: it is poured on the water where they are. For the rest of that pass the
+// whale turns aside from the place (it bends away while within twenty-two cells of it), and nothing within
+// nine cells of it counts as being in the whale's path. One bottle, one place: a second bottle moves it.
+// It does nothing once the whale has risen, and nothing under the sea.
+//
 // SCENT OF THE WHALE (Perfumed; in TakePilot, PickTarget and StartCircling). Ambergris came out of a whale,
 // and one who wears the perfume made from it (the OS_Perfumed memory, six days from the bottle) smells of its
 // own kind. Such a one, swimming or among the crew of a boat, can take a pilot fish with half the chance of
@@ -140,6 +147,22 @@ namespace OpenSeas
         public int modeTick;
         public Vector3 head;
         public float heading;            // radians
+        public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
+        public Vector3 scentAt;          // here
+
+        // AMBERGRIS ON THE WATER: pour a bottle where this one stands. False if it is not the time or place.
+        public bool PourScent(Pawn by)
+        {
+            if (!active || mode != Mode.Passing || Under || by == null || !by.Spawned) return false;
+            Vector3 at = Decks.SeaPos(by);
+            IntVec3 cell = at.ToIntVec3();
+            if (!cell.InBounds(map) || !Sea.IsSeaWater(cell, map)) return false;
+            scentOn = true;
+            scentAt = new Vector3(at.x, 0f, at.z);
+            MoteMaker.ThrowText(by.DrawPos, by.Map, "Perfume on the water", new Color(1f, 0.9f, 0.6f), 5f);
+            Messages.Message(by.LabelShort + " has poured a bottle of ambergris perfume on the sea. The Devil Whale knows the smell, and will give that water a wide berth for the rest of its pass.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
         public float speed;
         public Vector3 goal;
         public Thing target;
@@ -214,6 +237,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref modeTick, "modeTick");
             Scribe_Values.Look(ref head, "head");
             Scribe_Values.Look(ref heading, "heading");
+            Scribe_Values.Look(ref scentOn, "scentOn");
+            Scribe_Values.Look(ref scentAt, "scentAt");
             Scribe_Values.Look(ref speed, "speed");
             Scribe_Values.Look(ref goal, "goal");
             Scribe_References.Look(ref target, "target");
@@ -314,6 +339,7 @@ namespace OpenSeas
             trail.Clear();
             for (int i = 26; i >= 0; i--) trail.Add(head - new Vector3(d.x, 0f, d.y) * i);
             mode = Mode.Passing; modeTick = 0;
+            scentOn = false;
             surface = surfaceTarget = 0f; jaw = jawTarget = 0f; tail = tailTarget = 0f;
             target = null; announced = false; roseOnce = false;
             fightStart = -1;
@@ -836,7 +862,20 @@ namespace OpenSeas
                 case Mode.Passing:
                 {
                     float weave = 0.35f * Mathf.Sin(tick / 700f) + 0.15f * Mathf.Sin(tick / 233f);
-                    Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x) + weave, 0.6f);
+                    float bend = 0f;
+                    if (scentOn)
+                    {
+                        // AMBERGRIS ON THE WATER: bend away from the side the scent lies on
+                        Vector3 to = scentAt - head;
+                        float far = to.magnitude;
+                        if (far < 22f)
+                        {
+                            Vector3 g = goal - head;
+                            float cross = g.x * to.z - g.z * to.x;
+                            bend = (cross >= 0f ? -1f : 1f) * 0.9f * (1f - far / 22f);
+                        }
+                    }
+                    Steer(Mathf.Atan2(goal.z - head.z, goal.x - head.x) + weave + bend, 0.6f);
                     speed = Mathf.MoveTowards(speed, 0.065f, 0.002f);
                     surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
                     if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
@@ -1296,6 +1335,7 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
             {
                 if (IsPart(p) || p.Dead || p.Flying || Mover.IsFish(p)) continue;
+                if (scentOn && (p.DrawPos - scentAt).sqrMagnitude < 81f) continue;        // AMBERGRIS ON THE WATER
                 Vector3 rel = p.DrawPos - head;
                 float ahead = rel.x * d.x + rel.z * d.z;
                 float side = Mathf.Abs(rel.x * -d.z + rel.z * d.x);
