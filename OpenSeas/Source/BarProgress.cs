@@ -196,7 +196,7 @@ namespace OpenSeas
 
         // FIRST OF THE SEASON (firstOf, FirstOfSeason). When a fish comes into its season, the first dish of it any of
         // the colony's bars serves is news: that diner tips triple and the bar gains a point of reputation (in the
-        // bar's Finished). Once a season for each kind of fish; the last sixty are remembered, as year:season:fish.
+        // bar's Finished). Once a season for each kind of fish; the last two hundred are remembered, as year:season:fish.
         public List<string> firstOf = new List<string>();
 
         public bool FirstOfSeason(Map map, ThingDef fish)
@@ -208,8 +208,17 @@ namespace OpenSeas
             string key = GenLocalDate.Year(map) + ":" + season + ":" + fish.defName;
             if (firstOf.Contains(key)) return false;
             firstOf.Add(key);
-            while (firstOf.Count > 60) firstOf.RemoveAt(0);
+            while (firstOf.Count > 200) firstOf.RemoveAt(0);
             return true;
+        }
+
+        // FIRSTS ON THE BOARD (CatchBoard.cs, Lines): is this fish's first of the season still to be served?
+        public bool FirstPending(Map map, ThingDef fish)
+        {
+            if (map == null || fish == null) return false;
+            int season = BarProgress.SeasonIndex(map);
+            if (season < 0 || FishTiers.InSeason(fish, season) <= 0) return false;
+            return firstOf == null || !firstOf.Contains(GenLocalDate.Year(map) + ":" + season + ":" + fish.defName);
         }
 
         // True the first time a name is served (of the last thirty).

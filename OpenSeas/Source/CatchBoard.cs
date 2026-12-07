@@ -444,6 +444,24 @@ namespace OpenSeas
                         lines.Add("  " + kinds[i].LabelCap + " " + FishTiers.Where(kinds[i], map) + ".");
                         told++;
                     }
+                    // FIRSTS ON THE BOARD: the season's fish nobody has been served yet (BarWorld.FirstPending). The
+                    // first plate of each is worth a triple tip, so these are the catches still worth going out
+                    // for; those already in store are marked, since they only need cooking.
+                    BarWorld firsts = BarWorld.Get;
+                    if (firsts != null)
+                    {
+                        var open = new List<string>(); int served = 0;
+                        for (int i = 0; i < kinds.Count; i++)
+                        {
+                            if (kinds[i] == null || FishTiers.InSeason(kinds[i], idx) <= 0) continue;
+                            if (!firsts.FirstPending(map, kinds[i])) { served++; continue; }
+                            int fl;
+                            int fn = Count(map, kinds[i], out fl);
+                            open.Add(kinds[i].label + (fn > 0 ? " (in store)" : ""));
+                        }
+                        if (open.Count > 0) lines.Add("First of the season still to be served (the first plate tips triple): " + string.Join(", ", open.ToArray()) + ".");
+                        else if (served > 0) lines.Add("Every fish of the season has had its first plate served.");
+                    }
                     if (poor.Count > 0) lines.Add("Poor this season (a step worse): " + Some(poor) + ".");
                 }
             }
