@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COURSES ON THE TICKET (JobDriver_DineAtBar.CoursesSoFar; BarMap.DrawTickets, courseMat; in Finished). The
+// order ticket over a waiting diner shows a small gold pip for each course they have already had: the soup,
+// a tasting plate, a bar snack. When the plate is reviewed the courses are counted: the plate, the soup, the
+// tasting plate, the snack, a drink or tea, and shaved ice after. A diner given three or more has had a
+// tasting: the review says so ("a tasting of four courses") and the tip is half as big again.
+//
 // MISO (OS_Miso, OS_MakeMiso; MisoName, lastSoupMiso, in BeginSoup; JobDriver_DineAtBar.miso; in Finished).
 // Miso paste is made at a stove from raw plant food and salt, a long job (four tubs at a time; it keeps
 // sixty days). With a soup course on and miso in the stock ring as well as fish stock, the cup of clear
@@ -4848,6 +4854,11 @@ namespace OpenSeas
                 if (!drank && !tea) banquetDry++;
             }
             if (drank) tip *= 1.33f;
+            {
+                // COURSES ON THE TICKET
+                int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
+                if (courses >= 3 && !feast) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a tasting of " + (courses == 3 ? "three" : courses == 4 ? "four" : courses == 5 ? "five" : "six") + " courses"; }
+            }
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (shaved) silver += 3;
@@ -6331,6 +6342,7 @@ namespace OpenSeas
         public List<Building_SushiBar> bars = new List<Building_SushiBar>();
         static readonly string[] ticketNames = { "Any", "Raw", "Fried", "Grilled", "Stew", "Grand" };
         static Material[] ticketMat;
+        static Material courseMat;          // COURSES ON THE TICKET: the pip
         static Material barBack, barGood, barMid, barBad;
 
         public BarMap(Map map) : base(map) { }
@@ -6664,6 +6676,13 @@ namespace OpenSeas
                     Vector3 at = p.DrawPos;
                     int taste = Mathf.Clamp(Diners.Taste(p), 0, ticketMat.Length - 1);
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 1.05f), Quaternion.identity, new Vector3(0.78f, 1f, 0.78f)), ticketMat[taste], 0);
+                    int had = d.CoursesSoFar;
+                    if (had > 0)
+                    {
+                        if (courseMat == null) courseMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.78f, 0.25f));
+                        for (int c = 0; c < had; c++)
+                            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x - 0.24f + c * 0.16f, y + 0.01f, at.z + 0.62f), Quaternion.identity, new Vector3(0.11f, 1f, 0.11f)), courseMat, 0);
+                    }
                     if (d.pointed != null && d.pointed.uiIcon != null)
                     {
                         Material pm;
@@ -6821,6 +6840,7 @@ namespace OpenSeas
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
         public bool matcha;                 // their ceremony was whisked from matcha
+        public int CoursesSoFar { get { return (soup ? 1 : 0) + (tasted ? 1 : 0) + (snacked ? 1 : 0); } }     // COURSES ON THE TICKET
         public bool miso;                   // MISO: and it was miso soup
         public bool soup;                   // they were given a cup of stock before the plate
         bool soupAsked;
