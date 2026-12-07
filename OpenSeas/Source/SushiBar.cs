@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MOVE THE HOUSE (the "Move the house here" button; MoveHouseFrom). A bar that has not served a plate yet,
+// on a map with a bar that has, can take that bar's place: its name, host and apprentice, reputation,
+// reviews, ledger, menu and every other thing the old bar remembered. Everything the old bar kept is handed
+// over as it stands (each field of the bar is copied, but for who is sitting and who is queueing), and the
+// old bar is taken down, giving back what it was built of. It asks first. The old bar must have nobody
+// sitting or queueing. So building a long bar does not mean starting again. Regulars and gold cards belong
+// to the colony, not to one bar, and are untouched.
+//
 // QUEUE NUMBER (BarMap.MapComponentOnGUI; QueueWait; the inspect pane). Everyone queueing for a seat has
 // their place in the line drawn over their head as "#1", "#2" (not when zoomed far out). The bar's inspect
 // pane says how many are waiting and about how long the last of them will wait: one sitting (eating and
@@ -1340,6 +1348,38 @@ namespace OpenSeas
             if (!Spawned) return 0;
             for (int i = 0; i < SeatCount; i++) if (BarProgress.SeatAt(Map, SeatCell(i))) n++;
             return n;
+        }
+
+        // MOVE THE HOUSE: the bars on this map whose house could be moved here.
+        List<Building_SushiBar> OlderBars()
+        {
+            var list = new List<Building_SushiBar>();
+            if (!Spawned || served > 0) return list;
+            foreach (Building_SushiBar b in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (b != null && b != this && b.Spawned && b.served > 0) list.Add(b);
+            return list;
+        }
+
+        void MoveHouseFrom(Building_SushiBar old)
+        {
+            if (old == null || !old.Spawned || old == this) return;
+            if (old.AnySeated || old.queue.Count > 0)
+            {
+                Messages.Message("Somebody is sitting or queueing at " + old.Label + ". Move the house when it is empty.", new LookTargets(old), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            string was = old.Label;
+            System.Reflection.FieldInfo[] fields = typeof(Building_SushiBar).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                System.Reflection.FieldInfo f = fields[i];
+                if (f.IsInitOnly || f.IsLiteral) continue;
+                if (f.Name == "seats" || f.Name == "queue" || f.Name == "queued" || f.Name == "queueTea") continue;
+                f.SetValue(this, f.GetValue(old));
+            }
+            // the old bar still points at the same lists, which is harmless: it is taken down now and never ticks again
+            old.Destroy(DestroyMode.Deconstruct);
+            Messages.Message("The house has moved: " + Label + " carries on where " + was + " left off, with its name, its host, its reputation and its book.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // QUEUE NUMBER: about how many ticks the one at this place in the line (0 is first) has still to wait.
@@ -4437,6 +4477,32 @@ namespace OpenSeas
                 isActive = () => open,
                 toggleAction = delegate { open = !open; }
             };
+            List<Building_SushiBar> olderBars = OlderBars();
+            if (olderBars.Count > 0)
+                yield return new Command_Action
+                {
+                    defaultLabel = "Move the house here",
+                    defaultDesc = "This bar has served nobody yet. It can take over a bar on this map that has: its name, host, reputation, reviews, ledger and menu all come here, and the old bar is taken down (what it was built of is given back). The old bar must be empty. It cannot be undone.",
+                    icon = nameIcon ?? BaseContent.BadTex,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        List<Building_SushiBar> from = OlderBars();
+                        for (int i = 0; i < from.Count; i++)
+                        {
+                            Building_SushiBar old = from[i];
+                            opts.Add(new FloatMenuOption(old.Label + " (reputation " + old.reputation.ToString("0") + ", " + old.served + " plates served)", delegate
+                            {
+                                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("Move the house from " + old.Label + " to this bar? The old bar is taken down and this one carries on as it. This cannot be undone.", delegate
+                                {
+                                    try { MoveHouseFrom(old); }
+                                    catch (Exception e) { Log.Error("[Open Seas] moving the house: " + e); }
+                                }, true));
+                            }));
+                        }
+                        if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                };
             yield return new Command_Action
             {
                 defaultLabel = host == null ? "Pick a host" : "Host: " + host.LabelShort,
