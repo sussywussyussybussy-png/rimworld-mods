@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STAFF MEAL ON STANDING ORDER (StaffMealOrder, from StandingOrders). With the family meal on and the
+// standing orders slider above nothing, the morning's standing orders also see to the staff: if fewer than
+// two staff meals are within reach of the bar, enough to make two are billed at the nearest stove that can
+// cook them (an existing counted bill for staff meals there is topped up, not doubled). It is done even on a
+// morning when no dish sold the day before. A message says so.
+//
 // COURSES ON THE TICKET (JobDriver_DineAtBar.CoursesSoFar; BarMap.DrawTickets, courseMat; in Finished). The
 // order ticket over a waiting diner shows a small gold pip for each course they have already had: the soup,
 // a tasting plate, a bar snack. When the plate is reviewed the courses are counted: the plate, the soup, the
@@ -5686,12 +5692,43 @@ namespace OpenSeas
             return "Shopping for " + Label + "'s standing orders: " + sb + (lacking ? ". Bring up what is short before five." : ". All in store.");
         }
 
+        // STAFF MEAL ON STANDING ORDER: two staff meals in reach, or a bill for what is missing.
+        void StaffMealOrder()
+        {
+            if (!familyMeal || !open) return;
+            ThingDef meal = DefDatabase<ThingDef>.GetNamedSilentFail("OS_StaffMeal");
+            if (meal == null) return;
+            int have = 0;
+            List<Thing> meals = InReachAll("OS_StaffMeal");
+            for (int i = 0; i < meals.Count; i++) have += meals[i].stackCount;
+            int shortBy = 2 - have;
+            if (shortBy <= 0) return;
+            Building_WorkTable table;
+            RecipeDef recipe = RecipeMaking(meal, out table);
+            if (recipe == null || table == null) return;
+            for (int k = 0; k < table.billStack.Count; k++)
+            {
+                Bill_Production b = table.billStack[k] as Bill_Production;
+                if (b == null || b.recipe != recipe || b.repeatMode != BillRepeatModeDefOf.RepeatCount || b.suspended) continue;
+                if (b.repeatCount < shortBy) b.repeatCount = shortBy;
+                return;
+            }
+            Bill_Production bill = recipe.MakeNewBill() as Bill_Production;
+            if (bill == null) return;
+            bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+            bill.repeatCount = shortBy;
+            table.billStack.AddBill(bill);
+            Messages.Message(Label + "'s standing orders: " + shortBy + (shortBy == 1 ? " staff meal" : " staff meals") + " ordered for the family meal.", new LookTargets(table), MessageTypeDefOf.SilentInput, false);
+        }
+
         // ---- standing orders
         void StandingOrders()
         {
             int day = GenLocalDate.DayOfYear(Map);
             if (standing <= 0 || standingDay == day || GenLocalDate.HourOfDay(Map) < 5) return;
             standingDay = day;
+            try { StaffMealOrder(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the staff meal on standing order: " + e, 81223548); }
             if (!open || banquetStage >= 2 || lastDefs == null || lastDefs.Count == 0 || lastDay == day) return;
             List<Thing> stock = Stock();
             int plates = 0, kinds = 0, cannot = 0;
