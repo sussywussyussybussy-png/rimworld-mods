@@ -56,6 +56,15 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE CALL AT SEA (deckCalm, deckUsed; DeckCall, from InPath; OS_CalledFromDeck). A ship of the colony's with
+// somebody aboard who knows the call (callers, THE HORN HANDED ON) is not simply run down. The first time the
+// passing whale finds that ship right in its way, the one who knows the call blows it from the deck: the horn
+// sounds, a message says who blew it, and for the rest of that passing the whale does not take that ship for
+// something in its path. Everybody aboard gets a lift for it. It works once a voyage: the ship cannot be
+// spared again until it has been off this map and come back. It does nothing for the scarred whale, nothing
+// once the whale has risen to fight, and nothing if the ship's crew strike the whale (that provokes it as
+// ever). The caller need not have the horn with them.
+//
 // THE SCRAPER'S NOSE (scrapers, noseDay, nosePawn; Nose, from MapComponentTick every 2500 ticks; NoseLine on
 // the catch board). A colonist who has scraped the stained sand (GATHERED OFF THE SAND) knows the smell of
 // ambergris for good. On a day a slick is on the water, the first such colonist to be awake out of doors
@@ -404,6 +413,33 @@ namespace OpenSeas
                                 : "The traders' word is that the kin are near. A shell horn blown out of doors at dusk will be heard.";
         }
 
+        // THE CALL AT SEA
+        public List<Pawn> deckCalm = new List<Pawn>();     // ships this whale passes calm
+        public List<Pawn> deckUsed = new List<Pawn>();     // ships that have had their call this voyage
+        bool DeckCall(Pawn ship)
+        {
+            if (deckCalm == null) deckCalm = new List<Pawn>();
+            if (deckUsed == null) deckUsed = new List<Pawn>();
+            if (deckCalm.Contains(ship)) return true;
+            deckUsed.RemoveAll(delegate(Pawn s) { return s == null || s.Destroyed || !s.Spawned || s.Map != map; });
+            if (scarredRun || ship.Faction != Faction.OfPlayer || deckUsed.Contains(ship) || callers == null) return false;
+            List<Pawn> crew = ShipSpawner.CrewOf(ship);
+            if (crew == null) return false;
+            Pawn blower = null;
+            for (int i = 0; i < crew.Count; i++)
+                if (crew[i] != null && !crew[i].Dead && !crew[i].Downed && callers.Contains(crew[i])) { blower = crew[i]; break; }
+            if (blower == null) return false;
+            deckCalm.Add(ship); deckUsed.Add(ship);
+            Play("OS_Leviathan_Horn");
+            MoteMaker.ThrowText(ship.DrawPos, map, blower.LabelShort + " blows the call from the deck", new Color(0.75f, 0.9f, 1f), 5f);
+            Messages.Message("The Devil Whale was bearing down on " + ship.LabelShort + " when " + blower.LabelShort + " blew the whale's call from the deck. It has turned its eye from the ship and will pass it by. That will not work twice this voyage.", new LookTargets(ship), MessageTypeDefOf.PositiveEvent, false);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CalledFromDeck");
+            if (th != null)
+                for (int i = 0; i < crew.Count; i++)
+                    if (crew[i] != null && crew[i].needs != null && crew[i].needs.mood != null) crew[i].needs.mood.thoughts.memories.TryGainMemory(th);
+            return true;
+        }
+
         // THE CALL ACROSS THE WATER: travellers already called this journey
         public List<Pawn> calledAway = new List<Pawn>();
         void CallAcross()
@@ -692,6 +728,8 @@ namespace OpenSeas
             Scribe_References.Look(ref hornBlower, "hornBlower");
             Scribe_Collections.Look(ref callers, "callers", LookMode.Reference);
             Scribe_Collections.Look(ref calledAway, "calledAway", LookMode.Reference);
+            Scribe_Collections.Look(ref deckCalm, "deckCalm", LookMode.Reference);
+            Scribe_Collections.Look(ref deckUsed, "deckUsed", LookMode.Reference);
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
@@ -1168,6 +1206,7 @@ namespace OpenSeas
             try { if (active) StartWake(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Devil Whale's wake: " + e, 81223495); }
             active = false;
+            if (deckCalm != null) deckCalm.Clear();         // THE CALL AT SEA
             mode = Mode.None;
             RemoveParts();
             target = null;
@@ -1922,7 +1961,14 @@ namespace OpenSeas
                 float ahead = rel.x * d.x + rel.z * d.z;
                 float side = Mathf.Abs(rel.x * -d.z + rel.z * d.x);
                 float near = calmPass ? 0.7f : 1f;              // ANSWERING THE SONG
-                if (ahead > -1f && ahead < 9f * near && side < (4f + (Mover.IsVehicle(p) ? 1.5f : 0f)) * near && (!Under || DeepNotices(p))) return p;
+                if (ahead > -1f && ahead < 9f * near && side < (4f + (Mover.IsVehicle(p) ? 1.5f : 0f)) * near && (!Under || DeepNotices(p)))
+                {
+                    bool spared = false;                        // THE CALL AT SEA
+                    try { spared = Mover.IsVehicle(p) && DeckCall(p); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the call at sea: " + e, 81223735); }
+                    if (spared) continue;
+                    return p;
+                }
             }
             return null;
         }

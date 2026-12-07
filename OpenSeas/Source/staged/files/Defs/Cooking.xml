@@ -6773,4 +6773,18 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- THE CALL AT SEA (Leviathan.cs): aboard a ship the whale passed by for the call. -->
+  <ThoughtDef>
+    <defName>OS_CalledFromDeck</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the whale passed us by</label>
+        <description>It was coming straight for the ship. Somebody blew its own call back at it from the deck, and it went under us and on.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
