@@ -1838,3 +1838,26 @@ def reminder_card():
 
 
 reminder_card()
+
+
+def rota_board():
+    # ROTA ON THE DOOR: a small wooden board on a post, five pegs in a row with two colours of tag hung on them
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([190, 430, 322, 476], fill=(0, 0, 0, 70))
+    d.rectangle([240, 300, 272, 456], fill=(96, 62, 38, 255))                       # the post
+    d.rounded_rectangle([70, 90, 442, 320], radius=16, fill=(96, 62, 38, 255))     # the board
+    d.rounded_rectangle([86, 106, 426, 304], radius=10, fill=(176, 132, 82, 255))
+    d.line([(100, 150), (412, 150)], fill=(120, 82, 48, 255), width=6)
+    tags = [(168, 62, 54), (60, 104, 150), (168, 62, 54), (168, 62, 54), (60, 104, 150)]
+    for k in range(5):
+        x = 124 + k * 66
+        d.ellipse([x - 9, 168, x + 9, 186], fill=(70, 46, 30, 255))                 # the peg
+        d.rounded_rectangle([x - 22, 186, x + 22, 272], radius=8, fill=tags[k] + (255,))
+        d.ellipse([x - 6, 194, x + 6, 206], fill=(240, 226, 190, 255))
+    d.line([(110, 128), (200, 128)], fill=(70, 46, 30, 255), width=7)               # a painted heading
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'RotaBoard.png')
+
+
+rota_board()

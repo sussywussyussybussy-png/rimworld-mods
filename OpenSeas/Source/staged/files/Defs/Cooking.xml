@@ -6523,4 +6523,41 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- ROTA ON THE DOOR (SushiBar.cs): a board near the bar showing who serves which day; regulars who favour one come on their days. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_RotaBoard</defName>
+    <label>rota board</label>
+    <description>A small board on a post with five pegs and two names, showing who serves at the bar on each day of the five-day week. Built within six cells of a sushi bar that has a rota set (on its menu), it lets the regulars see whose day it is: one who favours today's server may come for it, and tips a tenth more when served by the one they favour.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RotaBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+      <Mass>5</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

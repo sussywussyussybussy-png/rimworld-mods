@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ROTA ON THE DOOR (OS_RotaBoard; BarProgress.RotaBoardNear, Favours, favGuest, favDay, favCalled, favCame;
+// RotaDoor in BarTick; in Finished). A small board within the bar's six cells that shows who serves which day
+// of the five-day week. It does something only for a bar with a rota set. A regular favours whichever of the
+// two has served them more (three servings at least, and more than from the other). With the board up, once
+// a day after opening, one time in four, a regular out in the world who favours today's server has read it
+// and comes: they are brought as regulars are (visitors are called once if none are about), and a message
+// says whose day drew them. And any regular served by the one they favour, on a day the board is up, tips a
+// tenth more ("having seen on the board who was serving"). The bar counts the regulars the board has brought.
+//
 // THE APPRENTICE'S REGULARS (KnownToBoth, bothKnown; in Finished and the host's line). The apprentice already
 // keeps a memory of their own of the regulars they serve while they stand in or take their days on the rota
 // (WHO SERVED YOU), so a regular's usual is put down whoever is on. What this adds is the regular's side of
@@ -3430,6 +3439,54 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // ROTA ON THE DOOR
+        public Pawn favGuest;
+        public int favDay = -1, favCame;
+        public bool favCalled;
+        // Does this regular favour whoever is serving now?
+        public bool Favours(Pawn r)
+        {
+            if (r == null || host == null || hostServed == null || standServed == null) return false;
+            int a = hostServed.IndexOf(r), b = standServed.IndexOf(r);
+            int byHost = a >= 0 && a < hostTimes.Count ? hostTimes[a] : 0;
+            int bySecond = b >= 0 && b < standTimes.Count ? standTimes[b] : 0;
+            int mine = covering ? bySecond : byHost, theirs = covering ? byHost : bySecond;
+            return mine >= KnowsAfter && mine > theirs;
+        }
+        void RotaDoor()
+        {
+            if (!Spawned) return;
+            int day = GenLocalDate.DayOfYear(Map), h = GenLocalDate.HourOfDay(Map);
+            if (favGuest != null)
+            {
+                if (favDay != day || h >= closeHour - 1 || favGuest.Dead || favGuest.Spawned || !open) { favGuest = null; return; }
+                if (BarMap.Of(Map).GuestCount() == 0)
+                {
+                    if (!favCalled) { favCalled = true; Invite(favGuest.Faction); }
+                    return;
+                }
+                if (Regulars.Bring(this, favGuest))
+                {
+                    favCame++;
+                    Messages.Message(favGuest.LabelShort + " saw on the board at " + Label + " that " + host.LabelShort + " is serving today, and has come for it.", new LookTargets(favGuest), MessageTypeDefOf.PositiveEvent, false);
+                    favGuest = null;
+                }
+                return;
+            }
+            if (favDay == day || !open || host == null || apprentice == null || rota == 0 || h < openHour + 1 || h >= closeHour - 2) return;
+            if (BanquetOn || WeddingNow || !BarProgress.RotaBoardNear(this)) return;
+            favDay = day; favCalled = false;
+            if (!Rand.Chance(0.25f)) return;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return;
+            List<Pawn> fans = new List<Pawn>();
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r != null && !r.Dead && !r.Spawned && Find.WorldPawns.Contains(r) && Favours(r)) fans.Add(r);
+            }
+            if (fans.Count > 0) favGuest = fans.RandomElement();
+        }
         // THE APPRENTICE'S REGULARS
         public List<Pawn> bothKnown = new List<Pawn>();
         public Pawn bothSecond;         // whose second the list was made with
@@ -4116,6 +4173,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_References.Look(ref favGuest, "favGuest");
+            Scribe_Values.Look(ref favDay, "favDay", -1);
+            Scribe_Values.Look(ref favCame, "favCame");
+            Scribe_Values.Look(ref favCalled, "favCalled");
             Scribe_Defs.Look(ref verdictDish, "verdictDish");
             Scribe_Values.Look(ref verdictDay, "verdictDay", -1);
             Scribe_Values.Look(ref verdictUsed, "verdictUsed");
@@ -5932,6 +5993,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { RotaDoor(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rota on the door: " + e, 81223719); }
             try { ReadParty(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the party: " + e, 81223710); }
             try { PatronPost(now); }
@@ -9391,6 +9454,8 @@ namespace OpenSeas
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
+            try { if (rota != 0 && apprentice != null && Regulars.Is(diner) && Favours(diner) && BarProgress.RotaBoardNear(this)) { tip = Mathf.Max(tip, 0.1f) * 1.1f; why += ", having seen on the board who was serving"; } }       // ROTA ON THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rota board at the tip: " + e, 81223720); }
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (dining != null && dining.wish > 0 && !feast)
             {
@@ -9965,6 +10030,7 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (BarProgress.RotaBoardNear(this)) sb.AppendLine(rota == 0 || apprentice == null ? "The rota board is blank: set a rota on the menu." : "The rota is on the door (" + favCame + (favCame == 1 ? " regular" : " regulars") + " drawn by it)." + (favGuest != null ? " " + favGuest.LabelShort + " is on the way." : ""));
             if (stoolSaves > 0 || BarProgress.StandbyStoolNear(this)) sb.AppendLine(BarProgress.StandbyStoolNear(this) ? "A folding stool stands by for a late party (" + stoolSaves + (stoolSaves == 1 ? " booking" : " bookings") + " saved)." : "The folding stool is gone (" + stoolSaves + " saved).");
             if (!houseSeat.NullOrEmpty()) sb.AppendLine("The last seat has a brass plate: " + houseSeat + (HouseSeatKept ? ". It is kept for them this evening." : "."));
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
