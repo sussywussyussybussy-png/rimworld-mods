@@ -4798,4 +4798,32 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE MOUSER (BarProgress.CatBowlNear; SushiBar.cs: FeedBowl, MouserOn, KeepMice): the bar's cat, fed, keeps vermin off the stock. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CatBowl</defName>
+    <label>cat bowl</label>
+    <description>A shallow dish on the floor for the bar's cat. Within reach of a sushi bar that has a cat of its own, the host puts a fish trimming in it once a day. A fed cat earns its keep: food in the bar's stock spoils a tenth slower, and the health inspector overlooks one piece of filth.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CatBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <costList>
+      <WoodLog>5</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>150</WorkToBuild>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE MOUSER (OS_CatBowl; bowlDay; FeedBowl in BarTick; MouserOn; KeepMice from the map's tick; in Faults).
+// A bar that has its own cat (the stray from the back door) and a cat bowl within six cells feeds the cat
+// once a day while it is open: the host puts one fish trimming from the stock ring in the bowl. A cat fed
+// today or yesterday keeps the vermin down as long as it is alive and on the map: food lying in the bar's
+// stock ring spoils a tenth slower, and the health inspector overlooks one piece of filth. No trimmings,
+// no bowl or no cat, and the mice come back. The inspect pane says which.
+//
 // REAL COINS IN THE JAR (realJar on the menu; TakeFromTill; in JarShare). The staff tips jar is on paper
 // unless "Pay the tips jar in real silver" is ticked. Then, when the jar is shared out at closing, the
 // silver is really taken from what lies by the bar (within four cells of where the takings are put down),
@@ -1059,6 +1066,8 @@ namespace OpenSeas
             return true;
         }
         public int fiveTick = -999999, drinkDay = -1;       // CLOSING DRINK: when the last five-star review was; the opening the last drink was before
+        public int bowlDay = -1;                            // THE MOUSER: the day (days passed) the cat's bowl was last filled
+        public bool MouserOn { get { return Spawned && cat != null && !cat.Dead && cat.Spawned && cat.Map == Map && bowlDay >= 0 && GenDate.DaysPassed - bowlDay <= 1 && BarProgress.CatBowlNear(this); } }
         public bool realJar;                                // REAL COINS IN THE JAR: the tips jar is paid in silver from the takings
         public bool hostPlate;                              // THE HOST'S PLATE: the host eats a plate from the stock before service
         public int hostPlateDay = -1;
@@ -1073,6 +1082,40 @@ namespace OpenSeas
             bool drooped = herbDay >= 0 && today - herbDay > 1;
             herbDay = today;
             MoteMaker.ThrowText(DrawPos, Map, drooped ? "Herbs watered at last" : "Herbs watered", new Color(0.7f, 1f, 0.7f), 3.5f);
+        }
+
+        // THE MOUSER: one trimming in the bowl a day.
+        void FeedBowl()
+        {
+            if (!Spawned || cat == null || cat.Dead || !BarProgress.CatBowlNear(this)) return;
+            int today = GenDate.DaysPassed;
+            if (bowlDay == today || !open || !Hours || !HostAvailable) return;
+            Thing scraps = InReach(Cooking.ScrapsName);
+            if (scraps == null) return;
+            Thing one = scraps.stackCount > 1 ? scraps.SplitOff(1) : scraps;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            bowlDay = today;
+            MoteMaker.ThrowText(DrawPos, Map, cat.LabelShort + "'s bowl is filled", new Color(1f, 0.9f, 0.75f), 3.5f);
+        }
+
+        // THE MOUSER: every 250 ticks, a tenth of the spoiling of food in the stock ring is undone.
+        public void KeepMice()
+        {
+            if (!MouserOn) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                float rate = GenTemperature.RotRateAtTemperature(c.GetTemperature(Map));
+                if (rate <= 0f) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int k = 0; k < here.Count; k++)
+                {
+                    Thing t = here[k];
+                    if (t == null || t.def.category != ThingCategory.Item || t.def.ingestible == null) continue;
+                    CompRottable rot = t.TryGetComp<CompRottable>();
+                    if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * 0.1f);
+                }
+            }
         }
 
         void HostPlate()
@@ -1518,6 +1561,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref regularsCorner, "regularsCorner");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
             Scribe_Values.Look(ref realJar, "realJar");
+            Scribe_Values.Look(ref bowlDay, "bowlDay", -1);
             Scribe_Values.Look(ref fiveTick, "fiveTick", -999999);
             Scribe_Values.Look(ref drinkDay, "drinkDay", -1);
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
@@ -2624,6 +2668,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
             try { HostPlate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's plate: " + e, 81223543); }
+            try { FeedBowl(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cat's bowl: " + e, 81223552); }
             try { PointOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ordering a pointed-at fish: " + e, 81223507); }
             try { PoachCrowd(); }
@@ -3374,6 +3420,7 @@ namespace OpenSeas
                     if (rot != null && rot.Stage != RotStage.Fresh) spoiling++;
                 }
             }
+            if (filth > 0 && MouserOn) filth--;        // THE MOUSER
         }
 
         void Inspection(int now)
@@ -5406,6 +5453,7 @@ namespace OpenSeas
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
+            if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();
@@ -6869,6 +6917,8 @@ namespace OpenSeas
                 BarProgress.KeepTanks(map);
                 BarProgress.KeepIce(map);
                 IceCutting.KeepIceHouse(map);
+                foreach (Building_SushiBar mb in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (mb != null && mb.Spawned) mb.KeepMice();
                 FindPlates();
                 bars.Clear();
                 foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())

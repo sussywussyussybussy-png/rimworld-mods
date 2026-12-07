@@ -1644,3 +1644,18 @@ def miso():
 
 
 miso()
+
+
+def cat_bowl():
+    # a shallow blue dish seen from above with a fish trimming in it
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([96, 96, 416, 416], fill=(74, 110, 160, 255), outline=(26, 40, 66, 255), width=14)
+    d.ellipse([150, 150, 362, 362], fill=(196, 214, 232, 255), outline=(40, 60, 96, 255), width=8)
+    d.polygon([(200, 256), (280, 216), (320, 256), (280, 296)], fill=(226, 150, 130, 255), outline=(120, 60, 50, 255))
+    d.polygon([(200, 256), (166, 226), (172, 286)], fill=(226, 150, 130, 255), outline=(120, 60, 50, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'CatBowl.png')
+
+
+cat_bowl()
