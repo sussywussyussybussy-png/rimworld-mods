@@ -904,6 +904,19 @@ namespace OpenSeas
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
         public static bool MopBucketNear(Building_SushiBar bar) { return Near(bar, "OS_MopBucket"); }
         public static bool PlaqueNear(Building_SushiBar bar) { return Near(bar, "OS_FoundingPlaque"); }
+        // THE TROPHY BOARD (TrophyBoard.cs): a board with a fish on it by this bar, or null.
+        public static Building_TrophyBoard TrophyNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_TrophyBoard.DefName);
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_TrophyBoard b = all[i] as Building_TrophyBoard;
+                if (b != null && b.Mounted && b.Position.InHorDistOf(bar.Position, DecorRadius)) return b;
+            }
+            return null;
+        }
         // THE IRON AT THE BAR (OS_OldIronTrophy): the mounted iron itself, if one stands by this bar.
         public static Thing OldIronNear(Building_SushiBar bar)
         {

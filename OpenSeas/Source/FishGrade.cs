@@ -493,6 +493,7 @@ namespace OpenSeas
     {
         public int grade = FishGrade.Ordinary;
         public int look = FishGrade.Plain;
+        public string caughtBy;         // THE TROPHY BOARD: who landed a legendary one (FisherEye.cs), or null
 
         // What the next fish made is to be, for fish cut from a creature that had a grade of its own; -1 for a roll.
         public static int nextGrade = -1, nextLook = -1;
@@ -528,6 +529,7 @@ namespace OpenSeas
             base.PostExposeData();
             Scribe_Values.Look(ref grade, "osGrade", FishGrade.Ordinary);
             Scribe_Values.Look(ref look, "osLook", FishGrade.Plain);
+            Scribe_Values.Look(ref caughtBy, "osCaughtBy");
         }
 
         public override string TransformLabel(string label)
@@ -539,14 +541,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompFishGrade o = other == null ? null : other.TryGetComp<CompFishGrade>();
-            return o != null && o.grade == grade && o.look == look;
+            return o != null && o.grade == grade && o.look == look && (o.caughtBy ?? "") == (caughtBy ?? "");
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompFishGrade o = piece == null ? null : piece.TryGetComp<CompFishGrade>();
-            if (o != null) { o.grade = grade; o.look = look; o.fresh = false; }
+            if (o != null) { o.grade = grade; o.look = look; o.fresh = false; o.caughtBy = caughtBy; }
         }
 
         public override float GetStatFactor(StatDef stat)

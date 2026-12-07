@@ -1593,3 +1593,38 @@ def brass_plate():
 
 
 brass_plate()
+
+
+def trophy_board():
+    # THE TROPHY BOARD: a dark oval board on a short post, a brass label at the foot; and the fish that goes on it,
+    # drawn in near-white so the game can tint it to the specimen's look
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 440, 362, 486], fill=(0, 0, 0, 55))
+    d.rectangle([236, 330, 276, 464], fill=(84, 58, 36, 255), outline=(40, 26, 14, 255), width=6)
+    d.ellipse([40, 90, 472, 370], fill=(60, 38, 22, 255))
+    d.ellipse([58, 106, 454, 354], fill=(122, 82, 46, 255))
+    d.ellipse([78, 122, 434, 338], fill=(104, 68, 38, 255))
+    random.seed(283)
+    for _ in range(26):
+        y = random.randint(140, 320); x = random.randint(110, 330)
+        d.line([(x, y), (x + random.randint(30, 80), y + random.randint(-3, 3))], fill=(92, 60, 32, 255), width=3)
+    d.rounded_rectangle([196, 300, 316, 334], radius=8, fill=(214, 172, 74, 255), outline=(92, 66, 22, 255), width=4)
+    d.line([(214, 317), (298, 317)], fill=(110, 80, 26, 255), width=5)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'TrophyBoard.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    out = (70, 70, 74, 255)
+    d.polygon([(372, 216), (446, 150), (432, 222), (446, 290)], fill=(232, 232, 236, 255), outline=out)
+    d.ellipse([100, 150, 390, 290], fill=(244, 244, 246, 255), outline=out, width=8)
+    d.polygon([(210, 156), (270, 110), (310, 160)], fill=(226, 226, 232, 255), outline=out)
+    d.polygon([(230, 284), (262, 318), (290, 282)], fill=(226, 226, 232, 255), outline=out)
+    d.arc([150, 170, 230, 270], 290, 70, fill=out, width=6)
+    d.ellipse([136, 196, 160, 220], fill=(40, 40, 44, 255))
+    for x in range(230, 360, 30):
+        d.arc([x, 190, x + 40, 250], 100, 260, fill=(190, 190, 198, 255), width=5)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'TrophyFish.png')
+
+
+trophy_board()

@@ -58,6 +58,7 @@ namespace OpenSeas
                     Thing t = got[i];
                     CompFishGrade c = t == null ? null : t.TryGetComp<CompFishGrade>();
                     if (c == null || c.grade < FishGrade.Legendary) continue;
+                    c.caughtBy = who.LabelShortCap;         // THE TROPHY BOARD reads this
                     string look = FishGrade.LookLabel(c.look);
                     Messages.Message(who.LabelShortCap + " has landed a legendary fish: " + (look.Length == 0 ? "" : look + " ") + t.def.label + ". It will be talked of.", new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
                     return;

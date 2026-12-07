@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TROPHY BOARD (TrophyBoard.cs; BarProgress.TrophyNear; in Finished before the tip, the inspect text, and
+// BarMap.DrawTrophies). See there: a mounted legendary fish within six cells adds a tenth of a point of
+// reputation for every plate of four stars or better, and is drawn on its board in the colours of its look.
+//
 // A FRIEND'S FIRST ORDER (goldFriend, goldFriendDish; set in GoldSeated, read where the order is picked;
 // FriendOrdered, called from Regulars where a regular is made). The friend of means a gold-card regular brings
 // orders whatever that regular's usual is, if it is in stock, with a mote saying so. If that plate is worth
@@ -6690,6 +6694,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
             try
             {
+                if (stars >= 4f && BarProgress.TrophyNear(this) != null) reputation = Mathf.Min(100f, reputation + 0.1f);       // THE TROPHY BOARD
                 if (regular && !feast && GoldSeat(diner)) { stars = Mathf.Min(5f, stars + 0.5f); why += ", in the seat with their name on it"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
@@ -7287,6 +7292,8 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            Building_TrophyBoard trophy = BarProgress.TrophyNear(this);
+            if (trophy != null) sb.AppendLine("On the trophy board: " + trophy.What + ". Good plates lift the bar's name a little more.");
             if (goldSeatNames != null && goldSeatNames.Count > 0) sb.AppendLine("Seats with a brass plate: " + string.Join(", ", goldSeatNames.ToArray()));
             if (Rattled) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and is rattled: the first long wait tonight costs half a star more. A cup of tea before opening would settle them.");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
@@ -8770,6 +8777,38 @@ namespace OpenSeas
             }
         }
 
+        // THE TROPHY BOARD: the mounted fish, over its board, in the colours of its look.
+        static Material[] trophyMats;
+        static ThingDef trophyDef;
+        static bool trophyLooked;
+        void DrawTrophies()
+        {
+            if (!trophyLooked) { trophyLooked = true; trophyDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_TrophyBoard.DefName); }
+            if (trophyDef == null) return;
+            List<Thing> boards = map.listerThings.ThingsOfDef(trophyDef);
+            if (boards.Count == 0) return;
+            if (trophyMats == null)
+            {
+                trophyMats = new Material[]
+                {
+                    MaterialPool.MatFrom("OpenSeas/Cooking/TrophyFish", ShaderDatabase.Transparent, new Color(0.72f, 0.78f, 0.84f)),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/TrophyFish", ShaderDatabase.Transparent, new Color(0.96f, 0.95f, 0.9f)),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/TrophyFish", ShaderDatabase.Transparent, new Color(0.95f, 0.62f, 0.9f)),
+                    MaterialPool.MatFrom("OpenSeas/Cooking/TrophyFish", ShaderDatabase.Transparent, new Color(0.24f, 0.24f, 0.28f))
+                };
+            }
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            for (int i = 0; i < boards.Count; i++)
+            {
+                Building_TrophyBoard b = boards[i] as Building_TrophyBoard;
+                if (b == null || !b.Spawned || !b.Mounted || !view.Contains(b.Position) || b.Position.Fogged(map)) continue;
+                int k = b.look == FishGrade.Pale ? 1 : b.look == FishGrade.Rainbow ? 2 : b.look == FishGrade.Blackened ? 3 : 0;
+                Vector3 at = b.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.08f), Quaternion.identity, new Vector3(0.8f, 1f, 0.8f)), trophyMats[k], 0);
+            }
+        }
+
         // THE GOLD CARD'S SEAT: a brass plate at each seat a gold-card regular has named.
         static Material brassMat;
         static bool brassTried;
@@ -8947,6 +8986,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the festival lights: " + e, 81223616); }
             try { DrawCertificates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
+            try { DrawTrophies(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the trophy boards: " + e, 81223635); }
             try { DrawTankFish(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fish in the tanks: " + e, 81223510); }
             try { DrawShelves(); }

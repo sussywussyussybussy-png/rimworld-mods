@@ -5889,4 +5889,35 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE TROPHY BOARD (TrophyBoard.cs): a legendary specimen mounted instead of cooked; lifts a bar's name. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_TrophyBoard</defName>
+    <label>trophy board</label>
+    <description>An oval board of dark wood on a short post, with a brass label at the foot. A legendary fish can be mounted on it instead of being cooked: the board then shows the fish in its own colours and says who landed it. Within six cells of a sushi bar a mounted trophy lifts the bar's name a little with every plate of four stars or better.</description>
+    <thingClass>OpenSeas.Building_TrophyBoard</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TrophyBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Gold>2</Gold>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>5</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>
