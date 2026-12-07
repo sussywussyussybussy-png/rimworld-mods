@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sushi counter is a cooking bench: the game's "cook" work giver must list it, or no cook works at it and a
+     right-click on it has no "Prioritize cooking". (Its bills were made by nobody but the bar's rush order before.) -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsCook"]/fixedBillGiverDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/WorkGiverDef[defName="DoBillsCook"]/fixedBillGiverDefs</xpath>
+      <value>
+        <li>OS_SushiCounter</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

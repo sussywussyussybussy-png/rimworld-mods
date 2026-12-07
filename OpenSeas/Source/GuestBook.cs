@@ -43,8 +43,11 @@
 // C# 5.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using RimWorld;
+using Verse.AI;
 using UnityEngine;
 using Verse;
 
@@ -229,6 +232,25 @@ namespace OpenSeas
         static Texture2D readIcon;
         List<int> readers = new List<int>();        // who has read it today (not saved: a reload lets them read again)
         int readersDay = -1;
+
+        // RIGHT-CLICK: the selected colonist sits down by the book and reads it, as they would for recreation.
+        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
+        {
+            foreach (FloatMenuOption o in base.GetFloatMenuOptions(selPawn)) yield return o;
+            if (selPawn == null || !selPawn.IsColonistPlayerControlled) yield break;
+            Job job = null;
+            try
+            {
+                JoyGiverDef giver = DefDatabase<JoyGiverDef>.GetNamedSilentFail("OS_ReadGuestBookSit");
+                MethodInfo m = giver == null ? null : AccessTools.Method(giver.Worker.GetType(), "TryGivePlayJob", new[] { typeof(Pawn), typeof(Thing) });
+                if (m != null) job = m.Invoke(giver.Worker, new object[] { selPawn, this }) as Job;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the guest book on an order: " + e, 81223743); }
+            if (job == null) { yield return new FloatMenuOption("Cannot read the guest book: nowhere free to sit beside it, or it cannot be reached", null); yield break; }
+            Pawn who = selPawn;
+            Job go = job;
+            yield return new FloatMenuOption("Read the guest book", delegate { go.playerForced = true; who.jobs.TryTakeOrderedJob(go, JobTag.Misc); });
+        }
 
         public override void TickRare()
         {

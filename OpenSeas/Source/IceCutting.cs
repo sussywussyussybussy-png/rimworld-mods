@@ -138,6 +138,25 @@ namespace OpenSeas
     {
         static Texture2D cutIcon;
 
+        // RIGHT-CLICK: the selected colonist is sent to cut ice, as the Cut ice button sends one.
+        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
+        {
+            foreach (FloatMenuOption o in base.GetFloatMenuOptions(selPawn)) yield return o;
+            if (selPawn == null || Faction != Faction.OfPlayer || selPawn.Faction != Faction.OfPlayer || !selPawn.IsColonistPlayerControlled) yield break;
+            JobDef def = DefDatabase<JobDef>.GetNamedSilentFail("OS_CutIce");
+            if (def == null) yield break;
+            if (!IceCutting.Freezing(Map)) { yield return new FloatMenuOption("Cannot cut ice: it is not freezing outdoors", null); yield break; }
+            if (selPawn.WorkTagIsDisabled(WorkTags.ManualDumb)) { yield return new FloatMenuOption("Cannot cut ice: " + selPawn.LabelShort + " will not do manual work", null); yield break; }
+            IntVec3 shore = IceCutting.Shore(this, selPawn);
+            if (!shore.IsValid) { yield return new FloatMenuOption("Cannot cut ice: no water within " + (int)IceCutting.Reach + " cells that " + selPawn.LabelShort + " can reach", null); yield break; }
+            Pawn who = selPawn;
+            yield return new FloatMenuOption("Cut ice", delegate
+            {
+                Job job = JobMaker.MakeJob(def, this, shore);
+                who.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            });
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();

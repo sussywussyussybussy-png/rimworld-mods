@@ -11481,6 +11481,41 @@ if (BarProgress.FishOfDay != null)
             }
         }
 
+        // RIGHT-CLICK: the selected colonist is made the host or the apprentice here, as the Host and Apprentice
+        // buttons make them (and taken off any other bar's staff on the map first).
+        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
+        {
+            foreach (FloatMenuOption o in base.GetFloatMenuOptions(selPawn)) yield return o;
+            if (selPawn == null || Faction != Faction.OfPlayer || !selPawn.IsColonistPlayerControlled) yield break;
+            Pawn who = selPawn;
+            if (host == who)
+            {
+                yield return new FloatMenuOption("Stop hosting " + Label, delegate { host = null; covering = false; });
+                yield break;
+            }
+            int social = who.skills == null ? 0 : who.skills.GetSkill(SkillDefOf.Social).Level;
+            yield return new FloatMenuOption("Host " + Label + " (Social " + social + ")", delegate
+            {
+                Unstaff(who);
+                host = who; covering = false;
+                if (apprentice == who) apprentice = null;
+            });
+            if (apprentice == who) yield return new FloatMenuOption("Stop being apprentice at " + Label, delegate { apprentice = null; covering = false; });
+            else if (host != null) yield return new FloatMenuOption("Become apprentice at " + Label, delegate { Unstaff(who); apprentice = who; covering = false; });
+        }
+
+        // a colonist taken on here leaves any other bar's staff on this map
+        void Unstaff(Pawn who)
+        {
+            if (Map == null) return;
+            foreach (Building_SushiBar other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (other == null || other == this) continue;
+                if (other.apprentice == who) { other.apprentice = null; other.covering = false; }
+                if (other.host == who) { other.host = null; other.covering = false; }
+            }
+        }
+
         void PickApprentice()
         {
             var opts = new List<FloatMenuOption>();

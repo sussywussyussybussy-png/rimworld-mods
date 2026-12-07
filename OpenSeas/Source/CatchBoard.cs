@@ -337,6 +337,22 @@ namespace OpenSeas
             Messages.Message(found.Count + (found.Count == 1 ? " swimming fish is" : " swimming fish are") + " marked for the hunters: " + string.Join(", ", kinds.ToArray()) + ".", new LookTargets(found[0]), MessageTypeDefOf.TaskCompletion, false);
         }
 
+        // RIGHT-CLICK: the selected diver takes the dive slip, as the Dive slip button gives it.
+        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
+        {
+            foreach (FloatMenuOption o in base.GetFloatMenuOptions(selPawn)) yield return o;
+            if (selPawn == null || Faction != Faction.OfPlayer || !selPawn.IsColonistPlayerControlled) yield break;
+            List<ThingDef> fish = null;
+            try { fish = DiveFish(Map); } catch (Exception) { }
+            if (fish == null || fish.Count == 0) yield break;
+            if (!Diving.Diver(selPawn)) { yield return new FloatMenuOption("Cannot take the dive slip: " + selPawn.LabelShort + " cannot dive", null); yield break; }
+            var names = new List<string>();
+            for (int i = 0; i < fish.Count; i++) names.Add(fish[i].label);
+            string list = string.Join(", ", names.ToArray());
+            Pawn who = selPawn;
+            yield return new FloatMenuOption("Take the dive slip (" + list + ")", delegate { SendDiver(who, list); });
+        }
+
         // DIVE SLIP: choose a colonist; they are sent to the nearest sea water they can reach, with the list.
         void DiveSlip()
         {
