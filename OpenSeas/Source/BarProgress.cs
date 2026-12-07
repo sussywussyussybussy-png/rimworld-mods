@@ -591,6 +591,7 @@ namespace OpenSeas
         public static bool HerbShelfNear(Building_SushiBar bar) { return Near(bar, "OS_HerbShelf"); }
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
+        public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
         // THE DISPLAY CASE: the rank (0 none, 1 awful to 7 legendary) of the best plate on show near this bar.
         public static int CaseRank(Building_SushiBar bar)
         {

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE DINNER BELL (OS_DinnerBell; BarProgress.DinnerBellNear; DinnerBell in BarTick; bellAt; OS_Bar_HandBell).
+// A hand bell within six cells of the bar. The bar only serves what lies in its stock ring, so a plate a
+// diner is waiting for that is finished at a far stove sits there until a hauler gets round to it. With the
+// bell, the cook rings: when a seated diner waits for a style the ring does not have and a plate of that
+// style lies outside the ring within forty cells, the bell sounds and the host goes for it at once and sets
+// it down by the bar (the game's own hauling job, given as an order). One fetch at a time, and not while the
+// host is away rushing an order. Nobody is served while the host is on the way, as with a rushed order.
+//
 // RING ON THE TICKET (JobDriver_DineAtBar.FinePlate, envy, envyMet; Envy, EnvyPick; BarMap.DrawTickets; in
 // Serve and Finished). A diner eating a masterwork or legendary plate has the gold ring (the one such plates
 // wear on the floor) over their head while they eat. Those sitting on either side who have not been served
@@ -2761,6 +2769,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
+            try { DinnerBell(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dinner bell: " + e, 81223561); }
             try { TeaBreak(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea break: " + e, 81223486); }
             try
@@ -5866,6 +5876,51 @@ namespace OpenSeas
                 if (!have) list.Add(taste);
             }
             return list;
+        }
+
+        // THE DINNER BELL: a plate somebody is waiting for lies outside the ring; the host fetches it.
+        int bellAt = -99999;
+        void DinnerBell()
+        {
+            if (!Spawned || !open || !HostAvailable) return;
+            int now = Find.TickManager.TicksGame;
+            if (now - bellAt < 600) return;
+            if (host.CurJobDef == JobDefOf.HaulToCell || host.CurJobDef == JobDefOf.DoBill) return;
+            if (!BarProgress.DinnerBellNear(this)) return;
+            List<int> unmet = Unmet();
+            if (unmet.Count == 0) return;
+            Map map = Map;
+            Thing best = null;
+            float bestD = 40f * 40f;
+            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || !Dishes.IsDish(t.def) || t.def.defName == CakeName || offMenu.Contains(t.def)) continue;
+                if (!unmet.Contains(Diners.StyleOf(t.def)) || t.IsForbidden(Faction.OfPlayer)) continue;
+                float d = t.Position.DistanceToSquared(Position);
+                if (d <= StockRadius * StockRadius || d >= bestD) continue;
+                if (!host.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
+                best = t; bestD = d;
+            }
+            if (best == null) return;
+            IntVec3 put = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, 3.9f, true))
+            {
+                if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstItem(map) != null) continue;
+                if (!host.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                put = c; break;
+            }
+            if (!put.IsValid) return;
+            Job job = JobMaker.MakeJob(JobDefOf.HaulToCell, best, put);
+            job.count = 1;
+            job.haulMode = HaulMode.ToCellNonStorage;
+            job.playerForced = true;
+            if (!host.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return;
+            bellAt = now;
+            Sound("OS_Bar_HandBell");
+            MoteMaker.ThrowText(best.DrawPos, map, "Order up!", new Color(1f, 0.9f, 0.5f), 3.5f);
+            MoteMaker.ThrowText(host.DrawPos, map, "Coming", new Color(0.9f, 0.9f, 0.9f), 3.5f);
         }
 
         void RushOrder()

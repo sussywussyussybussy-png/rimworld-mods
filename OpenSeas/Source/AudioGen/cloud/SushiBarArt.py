@@ -1187,3 +1187,22 @@ def display_case():
 
 
 display_case()
+
+
+def dinner_bell():
+    # a brass hand bell with a dark wooden handle, standing on a small round mat
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([110, 380, 402, 460], fill=(96, 62, 36, 255), outline=(44, 26, 14, 255), width=10)
+    d.rectangle([236, 70, 276, 200], fill=(70, 44, 24, 255), outline=(30, 18, 10, 255), width=8)
+    d.ellipse([226, 50, 286, 100], fill=(90, 58, 32, 255), outline=(30, 18, 10, 255), width=8)
+    d.polygon([(220, 190), (292, 190), (350, 360), (380, 420), (132, 420), (162, 360)], fill=(214, 168, 62, 255), outline=(96, 66, 14, 255))
+    d.line([(220, 190), (292, 190), (350, 360), (380, 420), (132, 420), (162, 360), (220, 190)], fill=(96, 66, 14, 255), width=10)
+    d.line([(236, 220), (200, 380)], fill=(250, 226, 150, 255), width=18)
+    d.line([(150, 396), (362, 396)], fill=(150, 108, 30, 255), width=8)
+    d.ellipse([236, 410, 276, 450], fill=(120, 84, 22, 255), outline=(60, 40, 10, 255), width=6)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'DinnerBell.png')
+
+
+dinner_bell()

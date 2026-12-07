@@ -4944,4 +4944,50 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE DINNER BELL (SushiBar.cs: DinnerBell; BarProgress.DinnerBellNear): the cook rings, the host fetches the plate. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_DinnerBell</defName>
+    <label>dinner bell</label>
+    <description>A brass hand bell on a small stand. Within six cells of a sushi bar it is rung when a plate a diner is waiting for has been finished somewhere the bar cannot reach, and the host goes for it at once and sets it down by the bar, instead of the plate waiting for a hauler.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/DinnerBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Steel>15</Steel>
+      <WoodLog>5</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <SoundDef>
+    <defName>OS_Bar_HandBell</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/HandBell1</clipPath></li>
+        </grains>
+        <volumeRange><min>30</min><max>34</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>10</min><max>50</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

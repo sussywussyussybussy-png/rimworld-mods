@@ -251,7 +251,17 @@ def pour(name, seed):
         l[i] = s; r[i] = s * 0.92
     save(name, l, r)
 
+def hand_bell(name):
+    # the cook's hand bell: two quick strokes of a small bright bell
+    n = int(1.6 * RATE); buf = [0.0] * n
+    parts = [(2480.0, 1.0, 1.0), (2480.0 * 2.76, 0.45, 1.8), (2480.0 * 5.4, 0.2, 3.0), (2496.0, 0.5, 1.1)]
+    ring(buf, 0.0, parts, 4.5)
+    ring(buf, 0.22, parts, 4.5, 0.9)
+    save(name, buf)
+
 if __name__ == '__main__':
+    hand_bell('HandBell1')
+
     simmer('Simmer1', 51)
     pour('Pour1', 52)
     pour('Pour2', 53)
