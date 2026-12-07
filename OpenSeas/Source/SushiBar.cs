@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PUPIL RETURNS THE VISIT (returnDue, returnUntil; set in MasterJudge; ReturnVisit in BarTick; OS_PupilReturned).
+// A season (fifteen days) after a master's visit that went well, the pupil is asked to cook one plate for the
+// teacher's bar. A letter says so. For the next five days, any dish the pupil cooked themselves that lies in
+// the teacher's bar's stock ring is taken as the plate: the first one found, so put the best there. A
+// masterwork or better gives teacher and pupil a mood that lasts twenty days (OS_PupilReturned) and each bar
+// two points of reputation; an excellent plate is thanked for and gives one point to the pupil's bar; less
+// than that is eaten and nothing said. If no plate comes in five days the asking lapses quietly. The
+// teacher's bar must stand on the same map (FAMILY TREE's TaughtBy finds it); with none, nothing is asked.
+//
 // THE MASTER WALKS IN (masterSitting, masterDish, masterQ, masterSince; MasterVisit, MasterJudge, MasterSat;
 // JobDriver_MasterSits, OS_MasterSits). The master's visit is no longer only a letter. When it falls due the
 // plate is set aside as before, and the teacher is given a job: they walk to a free seat at the pupil's bar
@@ -3060,6 +3069,57 @@ namespace OpenSeas
             MasterJudge();
         }
 
+        // PUPIL RETURNS THE VISIT
+        public int returnDue = -1, returnUntil = -1;
+        void ReturnVisit(int now)
+        {
+            if (returnDue < 0 && returnUntil < 0) return;
+            if (host == null || teacher == null || host == teacher || host.Dead || teacher.Dead) { returnDue = -1; returnUntil = -1; return; }
+            Building_SushiBar first = TaughtBy(this, AllBars());
+            if (first == null || !first.Spawned || first.Map != Map) { if (returnUntil >= 0 && now > returnUntil) { returnDue = -1; returnUntil = -1; } return; }
+            if (returnUntil < 0)
+            {
+                if (now < returnDue) return;
+                returnDue = -1; returnUntil = now + 5 * Day;
+                Find.LetterStack.ReceiveLetter("The pupil is asked back",
+                    "A season has gone by since " + teacher.LabelShort + " sat at " + Label + " and was pleased. Now " + host.LabelShort + " is asked to return the visit: to cook one plate and bring it to " + first.Label + "."
+                    + "\n\nIn the next five days, put a dish that " + host.LabelShort + " cooked themselves within " + first.Label + "'s stock ring. The first such dish found is the plate, so send the best. A masterwork or better will be remembered by both of them.",
+                    LetterDefOf.NeutralEvent, new LookTargets(first));
+                return;
+            }
+            if (now > returnUntil) { returnUntil = -1; return; }
+            List<Thing> stock = first.Stock();
+            string who = host.LabelShort;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                CompDish cd = stock[i].TryGetComp<CompDish>();
+                if (cd == null || (cd.madeBy != who && cd.cook != who)) continue;
+                int q = (int)cd.Quality;
+                string dish = stock[i].LabelNoCount;
+                Thing plate = stock[i].stackCount > 1 ? stock[i].SplitOff(1) : stock[i];
+                if (!plate.Destroyed) plate.Destroy(DestroyMode.Vanish);
+                returnUntil = -1;
+                if (q >= (int)QualityCategory.Masterwork)
+                {
+                    ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PupilReturned");
+                    if (proud != null)
+                    {
+                        if (host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(proud, teacher);
+                        if (teacher.needs != null && teacher.needs.mood != null) teacher.needs.mood.thoughts.memories.TryGainMemory(proud, host);
+                    }
+                    reputation = Mathf.Min(100f, reputation + 2f); first.reputation = Mathf.Min(100f, first.reputation + 2f);
+                    Find.LetterStack.ReceiveLetter("The visit returned", who + " brought the " + dish + " to " + first.Label + " and set it in front of " + teacher.LabelShort + ", who ate it slowly and then put the chopsticks down and bowed. Neither of them will forget it soon. Both bars are spoken of.", LetterDefOf.PositiveEvent, new LookTargets(first));
+                }
+                else if (q >= (int)QualityCategory.Excellent)
+                {
+                    reputation = Mathf.Min(100f, reputation + 1f);
+                    Messages.Message(who + " returned the master's visit with the " + dish + " at " + first.Label + ". " + teacher.LabelShort + " thanked them for it.", new LookTargets(first), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else Messages.Message(who + " returned the master's visit with the " + dish + " at " + first.Label + ". " + teacher.LabelShort + " ate it and said nothing.", new LookTargets(first), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
+
         public bool masterSitting;
         public string masterDish;
         public int masterQ, masterSince;
@@ -3105,6 +3165,7 @@ namespace OpenSeas
             string name = host == null ? "the host" : host.LabelShort;
             if (stars >= 4f)
             {
+                returnDue = Find.TickManager.TicksGame + 15 * Day; returnUntil = -1;       // PUPIL RETURNS THE VISIT
                 reputation = Mathf.Min(100f, reputation + 3f);
                 foreach (Building_SushiBar other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (other != null && other != this && (other.host == teacher || (!teacherHouse.NullOrEmpty() && other.barName == teacherHouse))) other.reputation = Mathf.Min(100f, other.reputation + 2f);
@@ -3276,6 +3337,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref teacherHouse, "teacherHouse");
             Scribe_Values.Look(ref lineageLeft, "lineageLeft");
             Scribe_Values.Look(ref masterSitting, "masterSitting");
+            Scribe_Values.Look(ref returnDue, "returnDue", -1);
+            Scribe_Values.Look(ref returnUntil, "returnUntil", -1);
             Scribe_Values.Look(ref masterDish, "masterDish");
             Scribe_Values.Look(ref masterQ, "masterQ");
             Scribe_Values.Look(ref masterSince, "masterSince");
@@ -5301,6 +5364,8 @@ namespace OpenSeas
             LastOrders();
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { ReturnVisit(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { MasterVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the master's visit: " + e, 81223532); }
             try { Exports(now); }
@@ -9102,6 +9167,7 @@ namespace OpenSeas
                 else if (Map.mapTemperature.OutdoorTemp < 0f) sb.AppendLine("It is freezing out, and the herbs are kept warm indoors: a sprig still goes on every plate.");
             }
             if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
+            if (returnUntil >= 0) sb.AppendLine("Asked to return the master's visit: a dish its host cooked, set in the teacher's bar's ring, within " + (Mathf.Max(0, returnUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days.");
             if (tallyDay == GenDate.DaysPassed && tallyA != null && tallyB != null && tallyHost + tallySecond > 0) sb.AppendLine("Today's tally: " + tallyA.LabelShort + " " + tallyHost + ", " + tallyB.LabelShort + " " + tallySecond + ".");
             if (branchOf != null && branchOf.Spawned) sb.AppendLine("A branch of " + branchOf.Label + ".");
             else

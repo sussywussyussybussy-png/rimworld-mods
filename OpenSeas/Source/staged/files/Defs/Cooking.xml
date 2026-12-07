@@ -6337,4 +6337,18 @@
     <reportString>sitting down at a pupil's sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- PUPIL RETURNS THE VISIT (SushiBar.cs): a masterwork cooked for the teacher's bar. -->
+  <ThoughtDef>
+    <defName>OS_PupilReturned</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the visit returned</label>
+        <description>One plate, set down between teacher and pupil, and nothing needed saying. I will remember that for a long time.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
