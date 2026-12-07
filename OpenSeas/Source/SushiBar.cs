@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CEREMONY FOR REGULARS (Regulars.TeaVisit, TeaGiven, TeaHonoured; in BeginCeremony and Finished). The tea
+// ceremony was for the critic and the magnate. With a jade tea set in reach, a regular's visits are counted as
+// the host turns to them, and on the fifth they are made tea as well (if there is tea or matcha to make it
+// with; if not, the offer waits for their next visit). It is done once for each regular, with a message, and
+// from that day their tip is a tenth larger for good.
+//
 // QUALITY ON THE TEA SET (CompQuality on OS_TeaSet; SetQuality, SetTitle; in Finished with the ceremony;
 // BarWorld.namedSets, FameScroll.cs). The jade set is carved with a quality, like an art piece, from the carver's
 // Crafting. An excellent set or better adds a further half star to the ceremony, two stars in all. A legendary
@@ -4553,7 +4559,14 @@ namespace OpenSeas
         public bool BeginCeremony(Pawn guest)
         {
             if (!teaCeremony || guest == null || BanquetOn || !CeremonyHost) return false;
-            if (!Critic.Is(guest) && Diners.Purse(guest) != Diners.Magnate) return false;
+            bool forRegular = false;
+            if (!Critic.Is(guest) && Diners.Purse(guest) != Diners.Magnate)
+            {
+                // CEREMONY FOR REGULARS
+                try { forRegular = InReach(TeaSetName) != null && Regulars.TeaVisit(guest); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the ceremony for regulars: " + e, 81223618); }
+                if (!forRegular) return false;
+            }
             lastMatcha = false;
             Thing pot = InReach(MatchaName);
             if (pot != null) lastMatcha = true; else pot = InReach("OS_TeaPot");
@@ -4561,6 +4574,11 @@ namespace OpenSeas
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
+            if (forRegular)
+            {
+                Regulars.TeaGiven(guest);
+                Messages.Message(host.LabelShort + " has brought out the jade set for " + guest.LabelShort + ", a regular of " + Label + " these five visits: the ceremony, as for a critic. " + guest.LabelShort + " will tip a tenth more from now on.", new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+            }
             return true;
         }
 
@@ -6367,6 +6385,7 @@ namespace OpenSeas
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
+            if (regular && Regulars.TeaHonoured(diner)) tip *= 1.1f;        // CEREMONY FOR REGULARS
             if (coupleDay)
             {
                 BarWorld cfw = BarWorld.Get;

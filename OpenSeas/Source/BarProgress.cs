@@ -88,6 +88,8 @@ namespace OpenSeas
         public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
         public List<int> loyalCooks = new List<int>();  // cooks paid two: they turn offers down by themselves
         public bool loyalTold;                          // the rival has been laughed at once this feud
+        public List<int> teaIds = new List<int>(), teaVisits = new List<int>();   // CEREMONY FOR REGULARS: visits counted, by the regular's id
+        public List<int> teaHonoured = new List<int>();            // regulars who have been given the ceremony
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
@@ -567,6 +569,16 @@ namespace OpenSeas
             {
                 if (bonusOnce == null) bonusOnce = new List<int>();
                 if (loyalCooks == null) loyalCooks = new List<int>();
+            }
+            Scribe_Collections.Look(ref teaIds, "teaIds", LookMode.Value);
+            Scribe_Collections.Look(ref teaVisits, "teaVisits", LookMode.Value);
+            Scribe_Collections.Look(ref teaHonoured, "teaHonoured", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (teaIds == null) teaIds = new List<int>();
+                if (teaVisits == null) teaVisits = new List<int>();
+                if (teaHonoured == null) teaHonoured = new List<int>();
+                while (teaVisits.Count < teaIds.Count) teaVisits.Add(0);
             }
             Scribe_Collections.Look(ref namedSets, "namedSets", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
@@ -1286,6 +1298,35 @@ namespace OpenSeas
             int at = w.regulars.IndexOf(p);
             if (at < 0 || at >= w.regularUsual.Count || w.regularUsual[at].NullOrEmpty()) return null;
             return DefDatabase<ThingDef>.GetNamedSilentFail(w.regularUsual[at]);
+        }
+
+        // CEREMONY FOR REGULARS (SushiBar.cs, BeginCeremony): has this regular been given the tea ceremony?
+        public static bool TeaHonoured(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.teaHonoured != null && w.teaHonoured.Contains(p.thingIDNumber);
+        }
+
+        // One more visit with a tea set in reach. True on the fifth and every later one until the ceremony is given.
+        public static bool TeaVisit(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || !Is(p) || TeaHonoured(p)) return false;
+            if (w.teaIds == null) { w.teaIds = new List<int>(); w.teaVisits = new List<int>(); }
+            int at = w.teaIds.IndexOf(p.thingIDNumber);
+            if (at < 0) { w.teaIds.Add(p.thingIDNumber); w.teaVisits.Add(0); at = w.teaIds.Count - 1; }
+            w.teaVisits[at]++;
+            return w.teaVisits[at] >= 5;
+        }
+
+        public static void TeaGiven(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            if (w.teaHonoured == null) w.teaHonoured = new List<int>();
+            if (!w.teaHonoured.Contains(p.thingIDNumber)) w.teaHonoured.Add(p.thingIDNumber);
+            int at = w.teaIds == null ? -1 : w.teaIds.IndexOf(p.thingIDNumber);
+            if (at >= 0) { w.teaIds.RemoveAt(at); w.teaVisits.RemoveAt(at); }
         }
 
         // LAST OF THE SEASON (SushiBar.cs, Finished): this regular's usual from now on. False if they are not one.
