@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HOUSE COLOURS (houseColour on the menu; HouseColours, HouseColourNames, NameColour; BarMap.DrawCrests,
+// crestMats; in MapComponentOnGUI). The menu has a button that steps through the house colours: none, red,
+// gold, green, sky, violet, white. A bar with a colour has its crest, a small round mark in that colour,
+// drawn on every noren and bar lantern within its six cells (the nearest bar's colour, where two bars reach
+// the same one), and its name over the door is written in the colour while it is open. The curtain and the
+// lantern themselves are not dyed: the pictures are painted ones and would turn muddy. So two bars on one
+// map can be told apart at a glance.
+//
 // CURTAIN IN, CURTAIN OUT (norenOut, norenNight; NorenUp; in SetOutDone, ClosedUp, NorenWatch from BarTick,
 // the diner's wait and the inspect pane). A bar with a noren now hangs it and takes it in. Setting out the
 // counter at opening hangs the curtain, and closing up at night carries it in; they are part of those two
@@ -1746,6 +1754,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
+            Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
             Scribe_Values.Look(ref norenNight, "norenNight", -1);
             Scribe_Values.Look(ref seenStyle, "seenStyle", -1);
@@ -2517,6 +2526,13 @@ namespace OpenSeas
             if (w != null) w.outingFish = fish;
             Messages.Message("The staff of " + Label + " are back from the water with " + catchOf.stackCount + " " + fish.label + ". It will be tomorrow's fish of the day, and a dish made of it will tip better than usual.", new LookTargets(catchOf), MessageTypeDefOf.PositiveEvent, false);
         }
+
+        // HOUSE COLOURS
+        public int houseColour;
+        public static readonly string[] HouseColourNames = { "none", "red", "gold", "green", "sky", "violet", "white" };
+        public static readonly Color[] HouseColours = { Color.white, new Color(0.86f, 0.22f, 0.2f), new Color(0.95f, 0.76f, 0.25f), new Color(0.35f, 0.72f, 0.38f), new Color(0.4f, 0.72f, 0.95f), new Color(0.68f, 0.45f, 0.88f), new Color(0.96f, 0.96f, 0.94f) };
+        public int HouseColourNow { get { return houseColour > 0 && houseColour < HouseColours.Length ? houseColour : 0; } }
+        public Color NameColour { get { return !open ? new Color(0.7f, 0.7f, 0.7f) : HouseColourNow > 0 ? HouseColours[HouseColourNow] : new Color(1f, 0.93f, 0.7f); } }
 
         // CURTAIN IN, CURTAIN OUT
         public bool norenOut = true;
@@ -6995,6 +7011,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
+            if (l.ButtonText("House colour: " + Building_SushiBar.HouseColourNames[bar.HouseColourNow] + "  (click to change; a crest on the noren and lantern, and the name over the door)")) bar.houseColour = (bar.HouseColourNow + 1) % Building_SushiBar.HouseColours.Length;
             l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
@@ -7427,6 +7444,47 @@ namespace OpenSeas
             }
         }
 
+        // HOUSE COLOURS: the nearest coloured bar's crest on each noren and lantern.
+        static Material[] crestMats;
+        static readonly string[] crestOn = { "OS_Noren", "OS_BarLantern" };
+        void DrawCrests()
+        {
+            bool any = false;
+            for (int b = 0; b < bars.Count && !any; b++) if (bars[b] != null && bars[b].HouseColourNow > 0) any = true;
+            if (!any) return;
+            if (crestMats == null)
+            {
+                crestMats = new Material[Building_SushiBar.HouseColours.Length];
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/HouseCrest", false) != null)
+                    for (int i = 1; i < crestMats.Length; i++) crestMats[i] = MaterialPool.MatFrom("OpenSeas/Cooking/HouseCrest", ShaderDatabase.Transparent, Building_SushiBar.HouseColours[i]);
+            }
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f;
+            for (int k = 0; k < crestOn.Length; k++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(crestOn[k]);
+                if (def == null) continue;
+                List<Thing> things = map.listerThings.ThingsOfDef(def);
+                for (int t = 0; t < things.Count; t++)
+                {
+                    Thing th = things[t];
+                    if (th == null || !th.Spawned || !view.Contains(th.Position) || th.Position.Fogged(map)) continue;
+                    int colour = 0;
+                    float nearest = 9999f;
+                    for (int b = 0; b < bars.Count; b++)
+                    {
+                        Building_SushiBar bar = bars[b];
+                        if (bar == null || !bar.Spawned) continue;
+                        float dist = th.Position.DistanceTo(bar.Position);
+                        if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; colour = bar.HouseColourNow; }
+                    }
+                    if (colour <= 0 || crestMats[colour] == null) continue;
+                    Vector3 at = th.DrawPos;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + (k == 0 ? 0.05f : -0.05f)), Quaternion.identity, new Vector3(0.3f, 1f, 0.3f)), crestMats[colour], 0);
+                }
+            }
+        }
+
         // CLOSED SIGN: a small board on the counter of a bar that is shut.
         static Material closedMat;
         static bool closedTried;
@@ -7543,6 +7601,8 @@ namespace OpenSeas
             try { DrawCases(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the display cases: " + e, 81223560); }
             if (bars.Count == 0) return;
+            try { DrawCrests(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the house crests: " + e, 81223575); }
             try { DrawClosed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
             try { DrawDress(); }
@@ -7596,7 +7656,7 @@ namespace OpenSeas
                     over.z += bar.def.size.z * 0.5f + 0.55f;
                     Vector2 screen = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
                     screen.y = UI.screenHeight - screen.y;
-                    GenMapUI.DrawThingLabel(screen, bar.barName, bar.open ? new Color(1f, 0.93f, 0.7f) : new Color(0.7f, 0.7f, 0.7f));
+                    GenMapUI.DrawThingLabel(screen, bar.barName, bar.NameColour);
                     GenMapUI.DrawThingLabel(screen + new Vector2(0f, 15f), bar.UnderName(), bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
                 }
             }

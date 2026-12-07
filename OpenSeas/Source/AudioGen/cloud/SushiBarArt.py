@@ -1358,3 +1358,19 @@ def founding_plaque():
 
 
 founding_plaque()
+
+
+def house_crest():
+    # a white round crest (tinted in the game): a ring, and inside it a simple fish, with a thin dark edge
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([60, 60, 452, 452], fill=(255, 255, 255, 255), outline=(40, 40, 40, 255), width=22)
+    d.ellipse([112, 112, 400, 400], outline=(120, 120, 120, 255), width=16)
+    d.ellipse([170, 206, 330, 306], fill=(90, 90, 90, 255))
+    d.polygon([(320, 256), (372, 212), (372, 300)], fill=(90, 90, 90, 255))
+    d.ellipse([200, 236, 220, 256], fill=(255, 255, 255, 255))
+    im.resize((64, 64), Image.LANCZOS).save(OUT + 'HouseCrest.png')
+
+
+house_crest()
