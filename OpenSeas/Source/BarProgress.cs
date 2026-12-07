@@ -93,6 +93,7 @@ namespace OpenSeas
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
+        public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
         public List<int> houseFriends = new List<int>();                            // friends of the house, by id
@@ -591,6 +592,14 @@ namespace OpenSeas
             Scribe_References.Look(ref guestCook, "guestCook");
             Scribe_Values.Look(ref guestCookUntil, "guestCookUntil");
             Scribe_Values.Look(ref poachedBack, "poachedBack");
+            Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
+            Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (remIds == null) remIds = new List<int>();
+                if (remTicks == null) remTicks = new List<int>();
+                while (remTicks.Count < remIds.Count) remTicks.Add(0);
+            }
             Scribe_Collections.Look(ref debtIds, "debtIds", LookMode.Value);
             Scribe_Collections.Look(ref debtAmts, "debtAmts", LookMode.Value);
             Scribe_Collections.Look(ref rightIds, "rightIds", LookMode.Value);
@@ -1214,6 +1223,7 @@ namespace OpenSeas
                 if (w.regularTab[i] <= 0 || now - w.regularSeen[i] < DebtDays * 60000) continue;
                 Pawn r = w.regulars[i];
                 if (r == null || r.Spawned) continue;          // one who is here now may yet settle
+                if (Reminded(r)) continue;                     // THE REMINDER: the note is out; give it its five days
                 int gone = w.regularTab[i];
                 w.regularTab[i] = 0;
                 w.writtenOff += gone;
@@ -1223,6 +1233,63 @@ namespace OpenSeas
                 if (dAt < 0) { w.debtIds.Add(r.thingIDNumber); w.debtAmts.Add(gone); } else w.debtAmts[dAt] += gone;
                 Messages.Message(r.LabelShort + " has not been in for a season, and their tab of " + gone + " silver has been written off. No hard feelings: but they pay in advance from now on.", MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // THE REMINDER (remIds, remTicks; Reminded, ReminderFor, ReminderLine, SendReminder; a button in the ledger).
+        // Ten days into an unpaid tab the bar may send its regular a polite note, for ten silver to the runner.
+        // For the next five days that regular comes with the first party of their people to visit, however lately
+        // they were in, and settles as any regular does on coming; the tab is not written off while the note is
+        // out. Nobody takes offence. One note a tab; the ledger offers the longest-standing one first.
+        public const int ReminderAfter = 10, ReminderSilver = 10, ReminderDays = 5;
+
+        public static bool Reminded(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.remIds == null) return false;
+            int at = w.remIds.IndexOf(p.thingIDNumber);
+            return at >= 0 && at < w.remTicks.Count && Find.TickManager.TicksGame - w.remTicks[at] < ReminderDays * 60000;
+        }
+
+        // The regular the note would go to: the one whose tab has stood longest past ten days, not yet written to.
+        public static Pawn ReminderFor()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            Tidy(w);
+            int now = Find.TickManager.TicksGame;
+            Pawn best = null; int bestSeen = int.MaxValue;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || r.Spawned || w.regularTab[i] <= 0 || now - w.regularSeen[i] < ReminderAfter * 60000) continue;
+                if (w.remIds != null && w.remIds.Contains(r.thingIDNumber)) continue;
+                if (w.regularSeen[i] < bestSeen) { best = r; bestSeen = w.regularSeen[i]; }
+            }
+            return best;
+        }
+
+        public static string ReminderLine()
+        {
+            Pawn r = ReminderFor();
+            return r == null ? null : "Send " + r.LabelShort + " a polite note about their tab of " + Tab(r) + " silver (" + ReminderSilver + " silver for the runner)";
+        }
+
+        public static void SendReminder(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            Pawn r = ReminderFor();
+            if (w == null || r == null || bar == null || !bar.Spawned) return;
+            if (!Rival.Spend(bar.Map, ReminderSilver))
+            {
+                Messages.Message("There is not " + ReminderSilver + " silver lying unforbidden on this map for the runner.", new LookTargets(bar), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (w.remIds == null) { w.remIds = new List<int>(); w.remTicks = new List<int>(); }
+            // old notes are cleared out as new ones go: a tab opened afresh may be written about again
+            for (int i = w.remIds.Count - 1; i >= 0; i--)
+                if (i >= w.remTicks.Count || Find.TickManager.TicksGame - w.remTicks[i] > 30 * 60000) { w.remIds.RemoveAt(i); if (i < w.remTicks.Count) w.remTicks.RemoveAt(i); }
+            w.remIds.Add(r.thingIDNumber); w.remTicks.Add(Find.TickManager.TicksGame);
+            Messages.Message("A runner has gone to " + r.LabelShort + " with a polite note from " + bar.Label + " about the tab. They will come with the next of their people to visit, in the next " + ReminderDays + " days, and settle. No offence is taken.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // MAKING IT RIGHT (rightIds, rightRuns, debtIds, debtAmts, houseFriends; MakingRight from the bar's Finished;
@@ -1774,7 +1841,7 @@ namespace OpenSeas
                 Pawn r = w.regulars[i];
                 int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
                 if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
-                if (r == null || r.Spawned || now - w.regularSeen[i] < away) continue;
+                if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r))) continue;       // (THE REMINDER brings them at once)
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
                 IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;

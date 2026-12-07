@@ -110,6 +110,9 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
+// regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
+//
 // MAKING IT RIGHT (Regulars.MakingRight, HouseFriend, in BarProgress.cs; called in Finished where a regular who
 // pays in advance is charged, and at the tip). See there: three five-star visits running, an offer to pay back
 // the written-off tab, and the player's choice between the silver and a friend of the house.
@@ -8368,6 +8371,13 @@ namespace OpenSeas
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
             Section(l, "The regulars", regularLines);
+            try
+            {
+                // THE REMINDER
+                string noteLine = Regulars.ReminderLine();
+                if (noteLine != null && l.ButtonText(noteLine)) Regulars.SendReminder(bar);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the reminder: " + e, 81223626); }
             try { CardsTable(l); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] The ledger could not draw the regulars' cards: " + e, 81223489); }
             Color headWas = GUI.color;
