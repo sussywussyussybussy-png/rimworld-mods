@@ -6199,4 +6199,70 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- TWO-YEAR SET (SushiBar.cs): a condiment set of two-year soy, for wealthy diners; and its recipe. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CondimentSetVintage</defName>
+    <label>two-year condiment set</label>
+    <description>A dab of grated wasabi and a small dish of soy that has stood two seasons in the cask. Kept within reach of a sushi bar, one goes out with a raw dish to every wealthy diner and every magnate, before any other set, and the dish is reviewed a star and a half better.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CondimentSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(236,196,130)</color>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeCondimentSetsVintage</defName>
+    <label>make two-year condiment sets</label>
+    <description>Grate wasabi root and pour out two-year soy. Four roots and one bottle make six two-year sets, each worth a star and a half beside a raw dish set before a wealthy diner.</description>
+    <jobString>Making condiment sets.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>400</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_WasabiRoot</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_VintageSoy</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_WasabiRoot</li>
+        <li>OS_VintageSoy</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_CondimentSetVintage>6</OS_CondimentSetVintage>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

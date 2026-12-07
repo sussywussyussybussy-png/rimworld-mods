@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TWO-YEAR SET (OS_CondimentSetVintage, OS_MakeCondimentSetsVintage; TwoYearSetName; in Finished, where the
+// side is set out). The sushi counter makes six two-year condiment sets from four wasabi roots and one bottle
+// of two-year soy. Kept in reach of a bar, one goes out with a raw dish to every wealthy diner and every
+// magnate, before any other set, and is worth a star and a half ("with wasabi and the two-year soy"). So the
+// bottle is not kept for two guests only. The critic and a magnate are still poured from the bottle itself
+// when there is one, but not on top of a two-year set: one or the other. Other diners get the sets they had.
+//
 // ON THE HOUSE (tastingFree, the "Tasting plates on the house" button; tastingGiven; in Finished; the ledger).
 // Switched on, a regular or the critic who was given a tasting plate while they waited is not charged the
 // six silver for it. They say so in the review ("after a tasting plate on the house") and think a quarter
@@ -2310,6 +2317,7 @@ namespace OpenSeas
             if (all <= 0) return null;
             return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
         }
+        public const string TwoYearSetName = "OS_CondimentSetVintage";       // TWO-YEAR SET
         public bool tastingFree;                    // ON THE HOUSE
         public int tastingGiven;
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
@@ -7604,9 +7612,15 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's memory: " + e, 81223403); }
             // what goes beside it: wasabi and soy with raw fish, and the garnish of each other style
             float sides = 0f;
+            bool twoYearSet = false;                // TWO-YEAR SET
             {
                 string sideWords;
                 Thing set = Side(Diners.StyleOf(def), out sideWords);
+                if (setCondiments && Diners.StyleOf(def) == Diners.Raw && diner != null && Diners.Purse(diner) >= Diners.Wealthy)
+                {
+                    Thing fine = InReach(TwoYearSetName);          // TWO-YEAR SET
+                    if (fine != null) { set = fine; sideWords = "with wasabi and the two-year soy"; twoYearSet = true; }
+                }
                 if (set != null)
                 {
                     sides = set.MarketValue * 2f;
@@ -7616,7 +7630,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen garden tally: " + e, 81223680); }
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
+                    stars += twoYearSet ? 1.5f : used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
                     why += ", " + sideWords + (pickedToday ? ", picked this morning" : limp ? ", gone limp" : "");
                 }
                 else if (setCondiments)
@@ -7884,7 +7898,7 @@ namespace OpenSeas
             {
                 if (!feast && (Critic.Is(diner) || purse == Diners.Magnate))
                 {
-                    Thing vintage = Side(SideSoy) ? InReach(Building_SoyCask.VintageName) : null;
+                    Thing vintage = Side(SideSoy) && !twoYearSet ? InReach(Building_SoyCask.VintageName) : null;
                     if (vintage != null)
                     {
                         SideUse(SideSoy);
