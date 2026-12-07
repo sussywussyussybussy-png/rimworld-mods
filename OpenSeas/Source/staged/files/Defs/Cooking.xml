@@ -5629,4 +5629,34 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- FESTIVAL STALL (SushiBar.cs: Stall; BarProgress.StallNear): sells the festival's dish to passers-by. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FestivalStall</defName>
+    <label>festival stall</label>
+    <description>A small wooden stall with a striped awning, for the yard outside a sushi bar. Stood within twelve cells of a bar that keeps the festivals, it sells the festival's dish on festival nights to people passing who do not come in to sit: every half hour of the evening one plate of that style is taken from the bar's stock and paid for at once, at the bar's price with the festival's quarter on top. No seat, no review. The rest of the year it is only a stall.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FestivalStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

@@ -770,6 +770,17 @@ namespace OpenSeas
             return false;
         }
 
+        // FESTIVAL STALL (OS_FestivalStall): the stall that sells for this bar, within twelve cells of it, or null.
+        public static Thing StallNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FestivalStall");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Position.InHorDistOf(bar.Position, 12f)) return all[i];
+            return null;
+        }
+
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank") || Near(bar, ShowTankName); }
 

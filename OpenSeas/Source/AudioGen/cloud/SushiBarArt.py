@@ -1448,3 +1448,36 @@ def firework_white():
 
 
 firework_white()
+
+
+def festival_stall():
+    # FESTIVAL STALL: a small wooden counter under a red and white striped awning on two posts, a lantern at one end
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 420, 442, 490], fill=(0, 0, 0, 60))
+    for x in (96, 392):
+        d.rectangle([x, 150, x + 24, 460], fill=(110, 74, 40, 255), outline=(44, 26, 14, 255), width=6)
+    d.rectangle([84, 300, 428, 450], fill=(160, 112, 64, 255), outline=(52, 32, 16, 255), width=10)
+    for x in (170, 256, 342):
+        d.line([(x, 310), (x, 442)], fill=(120, 82, 44, 255), width=6)
+    d.rectangle([70, 280, 442, 312], fill=(190, 140, 84, 255), outline=(52, 32, 16, 255), width=8)
+    for (x, c) in ((150, (236, 150, 110, 255)), (230, (250, 236, 200, 255)), (310, (236, 150, 110, 255))):
+        d.ellipse([x, 252, x + 56, 290], fill=(244, 240, 230, 255), outline=(90, 80, 70, 255), width=5)
+        d.ellipse([x + 14, 258, x + 42, 280], fill=c)
+    n = 8
+    w = (452 - 60) / float(n)
+    for k in range(n):
+        col = (204, 44, 40, 255) if k % 2 == 0 else (248, 244, 236, 255)
+        x0 = 60 + k * w
+        d.polygon([(x0 + 14, 70), (x0 + w + 14 if k < n - 1 else x0 + w - 14, 70), (x0 + w, 190), (x0, 190)], fill=col)
+        d.pieslice([x0, 164, x0 + w, 216], 0, 180, fill=col)
+    d.line([(74, 70), (438, 70)], fill=(52, 32, 16, 255), width=10)
+    d.line([(74, 70), (60, 190)], fill=(52, 32, 16, 255), width=8)
+    d.line([(438, 70), (452, 190)], fill=(52, 32, 16, 255), width=8)
+    d.line([(420, 200), (420, 226)], fill=(52, 32, 16, 255), width=5)
+    d.ellipse([398, 224, 442, 280], fill=(250, 190, 80, 255), outline=(150, 60, 30, 255), width=6)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'FestivalStall.png')
+
+
+festival_stall()
