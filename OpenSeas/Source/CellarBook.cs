@@ -3,6 +3,7 @@
 // much there is in store of everything the kitchen lays down: soy, aged soy, two-year soy, sake, tea, matcha,
 // condiment sets, pickled fish, cut ice (with how many blocks lie in an ice house) and ambergris. It is read
 // again every couple of seconds while it is open. Things carried by pawns are not counted.
+// It also opens from a bar's ledger, and ends with what each bar used yesterday (CELLAR BOOK FROM THE BAR, SushiBar.cs).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +22,13 @@ namespace OpenSeas
 
         static readonly string[] kept = { Building_SoyCask.SoyName, Building_SoyCask.AgedName, Building_SoyCask.VintageName, "OS_Sake", "OS_TeaLeaves", "OS_TeaPot", "OS_Matcha",
             "OS_CondimentSet", Building_SoyCask.AgedSetName, "OS_Dish_Pickled", "OS_Miso", "OS_FishStock", IceCutting.BlockName, "OS_Ambergris" };
+
+        // CELLAR BOOK FROM THE BAR (SushiBar.cs): is this one of the kept things?
+        public static bool Keeps(string defName)
+        {
+            for (int i = 0; i < kept.Length; i++) if (kept[i] == defName) return true;
+            return false;
+        }
 
         public Dialog_CellarBook(Map map)
         {
@@ -69,6 +77,24 @@ namespace OpenSeas
                     line += ", " + housed + " in an ice house";
                 }
                 lines.Add(line);
+            }
+            // CELLAR BOOK FROM THE BAR: what each bar used yesterday, and how long the store lasts at that pace
+            bool any = false;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !bar.Spawned) continue;
+                Dictionary<string, int> used = bar.UsedYesterday;
+                if (used == null || used.Count == 0) continue;
+                if (!any) { lines.Add(""); lines.Add("Used yesterday:"); any = true; }
+                for (int i = 0; i < kept.Length; i++)
+                {
+                    int n;
+                    if (!used.TryGetValue(kept[i], out n) || n <= 0) continue;
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(kept[i]);
+                    if (def == null) continue;
+                    int store = Count(map, def);
+                    lines.Add("  " + bar.Label + ": " + n + " " + def.label + (store <= 0 ? ", and there is none left in store." : ", and the store of " + store + " lasts " + (store / (float)n).ToString("0.#") + " days at that pace."));
+                }
             }
             return lines;
         }

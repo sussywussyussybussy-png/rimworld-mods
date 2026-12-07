@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CELLAR BOOK FROM THE BAR (UseNote, usedToday, usedWas, usedDay; UsedYesterday; the ledger's "Cellar book"
+// button; Dialog_CellarBook.Lines). Wherever the bar takes one of something out of its stock to use it (a
+// side, a drink, a bottle, a pot of stock: every place the bar splits one off a stack), it notes the kind,
+// if it is one of the things the cellar book keeps. At the turn of the day today's notes become yesterday's.
+// The ledger has a "Cellar book" button that opens the same window as a soy cask's does, and the window now
+// ends with a line per bar and kept thing used yesterday: how many that bar used, and how many days the
+// map's whole store of it will last at that pace. The notes are not saved: after loading, a bar has no
+// yesterday until a day has gone by.
+//
 // CASK LABEL: see HouseLabel.cs. In Finished the pour of two-year soy quotes the bottle's cask label.
 //
 // TWO-YEAR SET (OS_CondimentSetVintage, OS_MakeCondimentSetsVintage; TwoYearSetName; in Finished, where the
@@ -2320,6 +2329,30 @@ namespace OpenSeas
             return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
         }
         public const string TwoYearSetName = "OS_CondimentSetVintage";       // TWO-YEAR SET
+        // CELLAR BOOK FROM THE BAR (not saved)
+        Dictionary<string, int> usedToday = new Dictionary<string, int>(), usedWas = new Dictionary<string, int>();
+        int usedDay = -1;
+        void UseTurn()
+        {
+            int today = GenDate.DaysPassed;
+            if (usedDay == today) return;
+            usedWas = usedDay == today - 1 ? usedToday : new Dictionary<string, int>();
+            usedToday = new Dictionary<string, int>();
+            usedDay = today;
+        }
+        void UseNote(Thing t)
+        {
+            try
+            {
+                if (t == null || t.def == null || !Dialog_CellarBook.Keeps(t.def.defName)) return;
+                UseTurn();
+                int n;
+                usedToday.TryGetValue(t.def.defName, out n);
+                usedToday[t.def.defName] = n + 1;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cellar notes: " + e, 81223683); }
+        }
+        public Dictionary<string, int> UsedYesterday { get { UseTurn(); return usedWas; } }
         public bool tastingFree;                    // ON THE HOUSE
         public int tastingGiven;
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
@@ -2333,6 +2366,7 @@ namespace OpenSeas
             {
                 Thing ice = InReach(IceCutting.BlockName);
                 if (ice == null) return false;
+                UseNote(ice);
                 Thing one = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                 if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                 iceCups = 20;
@@ -2418,6 +2452,7 @@ namespace OpenSeas
             if (BanquetOn || !Spawned) return false;
             Thing snacks = InReach(SnackName);
             if (snacks == null) return false;
+            UseNote(snacks);
             Thing one = snacks.stackCount > 1 ? snacks.SplitOff(1) : snacks;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             Pay(SnackPrice);
@@ -2436,8 +2471,10 @@ namespace OpenSeas
                 if (a == null) a = t; else b = t;
             }
             if (b == null) return false;
+            UseNote(a);
             Thing one = a.stackCount > 1 ? a.SplitOff(1) : a;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            UseNote(b);
             Thing two = b.stackCount > 1 ? b.SplitOff(1) : b;
             if (!two.Destroyed) two.Destroy(DestroyMode.Vanish);
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "A tasting plate, to be going on with", new Color(0.85f, 1f, 0.8f), 4f);
@@ -2507,6 +2544,7 @@ namespace OpenSeas
             if (bowlDay == today || !open || !Hours || !HostAvailable) return;
             Thing scraps = InReach(Cooking.ScrapsName);
             if (scraps == null) return;
+            UseNote(scraps);
             Thing one = scraps.stackCount > 1 ? scraps.SplitOff(1) : scraps;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             bowlDay = today;
@@ -2563,6 +2601,7 @@ namespace OpenSeas
             if (stew == null) return;
             string what = stew.LabelNoCount;
             float nutrition = stew.def.GetStatValueAbstract(StatDefOf.Nutrition);
+            UseNote(stew);
             Thing eaten = stew.stackCount > 1 ? stew.SplitOff(1) : stew;
             if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
             hangPawn = null;
@@ -2595,6 +2634,7 @@ namespace OpenSeas
             if (plate == null) return;                      // nothing to eat yet: try again later in the day
             hostPlateDay = today;
             string what = plate.LabelNoCount;
+            UseNote(plate);
             Thing eaten = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
             if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
             HediffDef fed = DefDatabase<HediffDef>.GetNamedSilentFail("OS_FedByTheHouse");
@@ -2869,6 +2909,7 @@ namespace OpenSeas
             if (best == null) { nextMaster = now + Day; return; }
             nextMaster = now + Rand.Range(14 * Day, 17 * Day);
             string dish = best.LabelNoCount;
+            UseNote(best);
             Thing plate = best.stackCount > 1 ? best.SplitOff(1) : best;
             if (!plate.Destroyed) plate.Destroy(DestroyMode.Vanish);
             float stars = Mathf.Clamp(3f + 0.5f * (bestQ - 2), 1f, 5f);
@@ -3909,6 +3950,7 @@ namespace OpenSeas
             if (pot != null)
             {
                 charged += pot.MarketValue * 2f;
+                UseNote(pot);
                 Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
                 if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                 stars += 0.5f; why += ", with tea";
@@ -4006,6 +4048,7 @@ namespace OpenSeas
                     }
                     if (meal == null) { ranOut = true; break; }
                     float nutrition = meal.def.GetStatValueAbstract(StatDefOf.Nutrition);
+                    UseNote(meal);
                     Thing eaten = meal.stackCount > 1 ? meal.SplitOff(1) : meal;
                     if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
                     if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += nutrition;
@@ -4178,6 +4221,7 @@ namespace OpenSeas
             Thing bottle = InReach("OS_Sake");
             if (bottle == null) return;
             drinkDay = forDay;
+            UseNote(bottle);
             Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ClosingDrink");
@@ -5224,11 +5268,13 @@ namespace OpenSeas
             if (!soupCourse || diner == null || BanquetOn || WeddingNow) return false;
             Thing pot = InReach(Cooking.StockName);
             if (pot == null) return false;
+            UseNote(pot);
             Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
             Thing tub = InReach(MisoName);
             if (tub != null)
             {
+                UseNote(tub);
                 Thing paste = tub.stackCount > 1 ? tub.SplitOff(1) : tub;
                 if (!paste.Destroyed) paste.Destroy(DestroyMode.Vanish);
                 lastSoupMiso = true;
@@ -5266,6 +5312,7 @@ namespace OpenSeas
                         if (++benchCups >= 3)
                         {
                             benchCups = 0;
+                            UseNote(pot);
                             Thing used = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
                             if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                         }
@@ -5696,6 +5743,7 @@ namespace OpenSeas
             if (plate == null) return;
             int silver = Mathf.Max(1, Mathf.RoundToInt(plate.MarketValue * (1.1f + 0.9f * reputation / 100f) * 1.25f));
             string what = plate.def.label;
+            UseNote(plate);
             Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             Pay(silver);
@@ -5851,6 +5899,7 @@ namespace OpenSeas
             Thing sake = Sake();
             if (sake == null) return "";
             int paid = Mathf.Max(1, Mathf.RoundToInt(sake.MarketValue * 2f));
+            UseNote(sake);
             Thing kept = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
             if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
             Regulars.KeepBottle(r, true);
@@ -5887,6 +5936,7 @@ namespace OpenSeas
             if (houseCups > 0) return;
             Thing sake = InReach("OS_Sake");
             if (sake == null) { Messages.Message("There is no sake in " + Label + "'s stock to set aside.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            UseNote(sake);
             Thing one = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             houseCups = HouseCupsFull;
@@ -5938,6 +5988,7 @@ namespace OpenSeas
             if (plate == null) { Messages.Message("There is no plate in " + Label + "'s stock to send with the card.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             if (!Rival.Spend(Map, CardSilver)) { Messages.Message("The card and its pod cost " + CardSilver + " silver, and the colony's stores here do not hold that much.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             string sent = plate.def.label;
+            UseNote(plate);
             Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             w.cardDue = Find.TickManager.TicksGame + Rand.RangeInclusive(Day, 3 * Day);
@@ -6134,6 +6185,7 @@ namespace OpenSeas
             Thing pot = InReach(MatchaName);
             if (pot != null) lastMatcha = true; else pot = InReach("OS_TeaPot");
             if (pot == null) return false;
+            UseNote(pot);
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
@@ -7175,6 +7227,7 @@ namespace OpenSeas
                     def = meal.def;
                     value = meal.MarketValue;
                     lastName = null; lastCook = null;
+                    UseNote(meal);
                     Thing eaten = meal.stackCount > 1 ? meal.SplitOff(1) : meal;
                     if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
                     lastBreakfast = true;
@@ -7284,8 +7337,10 @@ namespace OpenSeas
                     fish = ca == null ? null : ca.fish;
                     lastName = null;
                     value = (first.MarketValue + second.MarketValue) * (SetOfSeason ? 1f : 0.9f);
+                    UseNote(first);
                     Thing a1 = first.stackCount > 1 ? first.SplitOff(1) : first;
                     if (!a1.Destroyed) a1.Destroy(DestroyMode.Vanish);
+                    UseNote(second);
                     Thing b1 = second.stackCount > 1 ? second.SplitOff(1) : second;
                     if (!b1.Destroyed) b1.Destroy(DestroyMode.Vanish);
                     lastSet = true;
@@ -7376,6 +7431,7 @@ namespace OpenSeas
             if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             value = pick.MarketValue;
+            UseNote(pick);
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             return true;
@@ -7503,6 +7559,7 @@ namespace OpenSeas
                     string words = sc == null ? "prize" : FishGrade.Words(sc.grade, sc.look);
                     specimenDay = GenDate.DaysPassed;
                     specimenPlate = true;
+                    UseNote(specimen);
                     Thing oneFish = specimen.stackCount > 1 ? specimen.SplitOff(1) : specimen;
                     if (!oneFish.Destroyed) oneFish.Destroy(DestroyMode.Vanish);
                     reputation = Mathf.Min(100f, reputation + 1f);
@@ -7527,6 +7584,7 @@ namespace OpenSeas
                 Thing sorry = host != null && Side(SideSorry) ? Sake() : null;
                 if (sorry != null)
                 {
+                    UseNote(sorry);
                     Thing poured = sorry.stackCount > 1 ? sorry.SplitOff(1) : sorry;
                     if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
                     SideUse(SideSorry);
@@ -7600,6 +7658,7 @@ namespace OpenSeas
                     Thing cake = InReach(CakeName);
                     if (cake != null)
                     {
+                        UseNote(cake);
                         Thing cut = cake.stackCount > 1 ? cake.SplitOff(1) : cake;
                         if (!cut.Destroyed) cut.Destroy(DestroyMode.Vanish);
                         cakeSlices = 4;
@@ -7630,6 +7689,7 @@ namespace OpenSeas
                     bool limp = Picked.Wilted(set);                // WILTED (Picked.cs)
                     try { GarnishCount(pickedToday); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen garden tally: " + e, 81223680); }
+                    UseNote(set);
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += twoYearSet ? 1.5f : used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
@@ -7642,6 +7702,7 @@ namespace OpenSeas
                     {
                         bool thinPurse = diner != null && Diners.Purse(diner) == Diners.Pauper;      // PICKLES ON THE SIDE
                         sides = thinPurse ? 0f : crock.MarketValue * 2f;
+                        UseNote(crock);
                         Thing dishOf = crock.stackCount > 1 ? crock.SplitOff(1) : crock;
                         if (!dishOf.Destroyed) dishOf.Destroy(DestroyMode.Vanish);
                         stars += thinPurse ? 0.5f : 0.25f;
@@ -7761,6 +7822,7 @@ namespace OpenSeas
             else if (tea)
             {
                 drink = pot.MarketValue * 2f;
+                UseNote(pot);
                 Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
                 if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
                 bool iced = false;
@@ -7775,6 +7837,7 @@ namespace OpenSeas
                         drank = true;                    // they tip as for sake
                         if (Rand.Chance(0.25f))
                         {
+                            UseNote(ice);
                             Thing melted = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                             if (!melted.Destroyed) melted.Destroy(DestroyMode.Vanish);
                         }
@@ -7790,6 +7853,7 @@ namespace OpenSeas
                 {
                     drank = true;
                     drink = bottle.MarketValue * 2f;
+                    UseNote(bottle);
                     Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
                     if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                     paired = setDriver != null && setDriver.flight && !feast;
@@ -7817,6 +7881,7 @@ namespace OpenSeas
                         if (second != null)
                         {
                             drink += second.MarketValue * 2f;
+                            UseNote(second);
                             Thing kept = second.stackCount > 1 ? second.SplitOff(1) : second;
                             if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
                             Regulars.KeepBottle(diner, true);
@@ -7851,6 +7916,7 @@ namespace OpenSeas
                     if (amber != null)
                     {
                         SideUse(SideAmber);
+                        UseNote(amber);
                         Thing shaving = amber.stackCount > 1 ? amber.SplitOff(1) : amber;
                         if (!shaving.Destroyed) shaving.Destroy(DestroyMode.Vanish);
                         stars += 1f; why += ", finished with a shaving of ambergris";
@@ -7906,6 +7972,7 @@ namespace OpenSeas
                         SideUse(SideSoy);
                         CompHouseLabel caskLabel = vintage.TryGetComp<CompHouseLabel>();          // CASK LABEL
                         string fromCask = caskLabel == null || caskLabel.cask.NullOrEmpty() ? "" : ", from the cask " + caskLabel.cask;
+                        UseNote(vintage);
                         Thing bottle = vintage.stackCount > 1 ? vintage.SplitOff(1) : vintage;
                         if (!bottle.Destroyed) bottle.Destroy(DestroyMode.Vanish);
                         stars += 1.5f; why += ", and could speak of nothing but the two-year soy" + fromCask;
@@ -7936,6 +8003,7 @@ namespace OpenSeas
                     {
                         if (shaveLeft <= 0)
                         {
+                            UseNote(ice);
                             Thing block = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                             if (!block.Destroyed) block.Destroy(DestroyMode.Vanish);
                             shaveLeft = 10;
@@ -8070,6 +8138,7 @@ namespace OpenSeas
                 if (ice != null)
                 {
                     price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f);
+                    UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
@@ -8095,6 +8164,7 @@ namespace OpenSeas
                 if (sweet != null)
                 {
                     price += sweet.MarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
+                    UseNote(sweet);
                     Thing oneSweet = sweet.stackCount > 1 ? sweet.SplitOff(1) : sweet;
                     if (!oneSweet.Destroyed) oneSweet.Destroy(DestroyMode.Vanish);
                     tip += 0.05f;
@@ -10072,6 +10142,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             Text.Font = GameFont.Medium;
             l.Label("The ledger of " + bar.Label);
             Text.Font = GameFont.Small;
+            if (bar.Map != null && l.ButtonText("Cellar book")) Find.WindowStack.Add(new Dialog_CellarBook(bar.Map));        // CELLAR BOOK FROM THE BAR
             l.Label("Reputation " + bar.reputation.ToString("0") + " (" + Building_SushiBar.Standing(bar.reputation) + "). " + bar.served + " plates served, " + bar.walkouts + " diners walked out, " + bar.earned + " silver taken in all." + (bar.reviews > 0 ? " " + (bar.starSum / bar.reviews).ToString("0.0") + " stars over " + bar.reviews + " reviews." : ""));
             l.GapLine();
 
