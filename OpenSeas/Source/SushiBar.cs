@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
+// FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
+// year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
+// (the 23rd, grilled) and midwinter (the 53rd, stews) do. And each night has its colour: while a festival is on,
+// a string of five paper lights is drawn over the bar, swaying a little, pale green in spring, red at
+// midsummer, amber at harvest and ice blue at midwinter.
+//
 // FESTIVAL STALL (OS_FestivalStall; BarProgress.StallNear; Stall in Festival, stallAt, stallSold, stallSilver). A
 // small stall stood within twelve cells of the bar, out in the yard. On a festival night, while the evening is
 // on, it sells the festival's dish to people passing who do not come in and sit: every half hour one plate of
@@ -4533,10 +4540,23 @@ namespace OpenSeas
         }
 
         // ---- festival night
-        public static bool FestivalDate(int dayOfYear) { return dayOfYear == 22 || dayOfYear == 52; }
+        public static bool FestivalDate(int dayOfYear) { return dayOfYear == 7 || dayOfYear == 22 || dayOfYear == 37 || dayOfYear == 52; }
+        // SPRING AND AUTUMN: which of the four it is (0 spring thaw, 1 midsummer, 2 harvest, 3 midwinter), by its day.
+        public static int FestivalIndex(int dayOfYear) { return dayOfYear < 0 ? 1 : Mathf.Clamp(dayOfYear / 15, 0, 3); }
+        static readonly string[] festivalNames = { "spring thaw", "midsummer", "harvest", "midwinter" };
+        public static readonly Color[] FestivalColours = { new Color(0.62f, 1f, 0.6f), new Color(1f, 0.38f, 0.3f), new Color(1f, 0.72f, 0.25f), new Color(0.55f, 0.8f, 1f) };
+        public static string FestivalName(int dayOfYear) { return festivalNames[FestivalIndex(dayOfYear)]; }
+        public int FestivalKind { get { return FestivalIndex(festivalDay); } }
         int FestivalHour { get { return Mathf.Max(openHour, Mathf.Min(16, closeHour - 4)); } }
         public bool FestivalNow { get { return festivalStage == 2; } }
-        public int FestivalStyle { get { return festivalDay >= 0 && festivalDay < 30 ? Diners.Grilled : Diners.Stew; } }
+        public int FestivalStyle
+        {
+            get
+            {
+                int k = FestivalKind;
+                return k == 0 ? Diners.Raw : k == 1 ? Diners.Grilled : k == 2 ? Diners.Fried : Diners.Stew;
+            }
+        }
         public bool FestivalDish(ThingDef def) { return FestivalNow && def != null && Diners.StyleOf(def) == FestivalStyle; }
 
         void Festival(int now)
@@ -4569,7 +4589,7 @@ namespace OpenSeas
                 festivalDay = day;
                 if (!holdFestival || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 festivalStage = 1; festivalPlates = 0; festivalStars = 0f; stallSold = 0; stallSilver = 0;
-                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + (day < 30 ? "midsummer" : "midwinter") + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + FestivalName(day) + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 return;
             }
             bool over = day != festivalDay || h >= closeHour;
@@ -7814,7 +7834,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
-            l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
+            l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 8th, 23rd, 38th and 53rd days of the year (spring thaw, midsummer, harvest, midwinter) the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
             l.CheckboxLabeled("Late shift, 22h to 2h (needs an apprentice)", ref bar.lateShift, "With an apprentice, the bar stays open from 22h (or its closing hour, if later) until 2h, and the apprentice takes over as host for it if they are awake: give them a night schedule. Seats fill at half the pace, plates are charged half as much again, and sake makes a scene one time in four.");
             l.CheckboxLabeled("Let a stray cat in", ref bar.catWelcome, "Five fish trimmings left under the open sky within twelve cells of the bar may bring a stray cat, which stays for nothing. While it is near the bar one diner in four gives half a star more.");
             MenuHead(l, "The kitchen");
@@ -8336,6 +8356,34 @@ namespace OpenSeas
             }
         }
 
+        // SPRING AND AUTUMN: a string of five paper lights over each bar that is keeping a festival, in the night's colour.
+        static Material[] festMats;
+        void DrawFestivalLights()
+        {
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.MetaOverlays.AltitudeFor();
+            float t = Time.realtimeSinceStartup;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !bar.Spawned || !bar.FestivalNow || !view.Contains(bar.Position)) continue;
+                if (festMats == null)
+                {
+                    festMats = new Material[4];
+                    for (int k = 0; k < 4; k++) festMats[k] = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, Building_SushiBar.FestivalColours[k]);
+                }
+                Material m = festMats[bar.FestivalKind];
+                Vector3 at = bar.DrawPos;
+                for (int i = 0; i < 5; i++)
+                {
+                    float x = at.x + (i - 2) * 0.7f;
+                    float sag = 0.12f * (2 - Mathf.Abs(i - 2));            // the string hangs lowest in the middle
+                    float z = at.z + 1.35f - sag + 0.04f * Mathf.Sin(t * 1.3f + i * 1.1f);
+                    float size = 0.55f + 0.04f * Mathf.Sin(t * 2.1f + i * 0.7f);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(size, 1f, size)), m, 0);
+                }
+            }
+        }
+
         static Material giltMat;
         void DrawCertificates()
         {
@@ -8407,6 +8455,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the rims of the best dishes: " + e, 81223452); }
             try { DrawBursts(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fireworks: " + e, 81223484); }
+            try { DrawFestivalLights(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the festival lights: " + e, 81223616); }
             try { DrawCertificates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
             try { DrawTankFish(); }

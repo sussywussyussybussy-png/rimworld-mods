@@ -1481,3 +1481,24 @@ def festival_stall():
 
 
 festival_stall()
+
+
+def festival_glow():
+    # SPRING AND AUTUMN: one paper light, white so the game can tint it: a bright core, a soft round body, a faint halo
+    import math
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    px = im.load()
+    for y in range(S):
+        for x in range(S):
+            r = math.hypot(x - S / 2 + 0.5, y - S / 2 + 0.5) / (S / 2)
+            if r >= 1.0:
+                continue
+            body = 1.0 if r < 0.42 else max(0.0, 1.0 - (r - 0.42) / 0.58) ** 2 * 0.55
+            core = max(0.0, 1.0 - r / 0.3)
+            v = int(200 + 55 * core)
+            px[x, y] = (v, v, v, int(255 * min(1.0, body)))
+    im.save(OUT + 'FestivalGlow.png')
+
+
+festival_glow()
