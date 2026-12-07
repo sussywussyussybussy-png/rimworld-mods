@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SELL-OUT STREAK (soldStreak; in DeclareSoldOut and EarlyQueue). Selling out on three days running makes the
+// bar "the place you cannot get into". From the third day of a streak the queue at the door next morning is
+// five, not three, and the first of them is a magnate (BarWorld.magnateIds, as a magnate's friend is). A day
+// with no sell-out, a day off included, ends the streak. The inspect pane counts it.
+//
 // THE IRON AT THE BAR (ironDay; in Finished; BarProgress.OldIronNear; OS_OldIronTrophy, Carcass.cs). An old
 // iron, the harpoon cut out of the scarred Devil Whale, mounted within six cells of the bar is a talking
 // point. A plate of the whale's own flesh eaten there (the devil's cut, or anything cut from its sashimi) is
@@ -1771,6 +1776,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
             Scribe_Values.Look(ref ironDay, "ironDay", -1);
+            Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
@@ -2274,13 +2280,28 @@ namespace OpenSeas
                 if (h < openHour - 1) return;
                 if (h >= openHour || !open || DayOffToday) { earlyStage = 0; return; }
                 earlyStage = 2;
-                for (int k = 0; k < 3 && queue.Count < QueueMost; k++)
+                bool streak = soldStreak >= 3;                 // SELL-OUT STREAK
+                for (int k = 0; k < (streak ? 5 : 3) && queue.Count < QueueMost; k++)
                 {
                     Pawn early = BarMap.Of(Map).PickGuest(this, SeatCell(0));
                     if (early == null || queue.Contains(early)) break;
                     queue.Add(early); queued.Add(now + 2500);          // their wait is counted from opening
                     earlyIds.Add(early.thingIDNumber);
                     earlyCount++;
+                    if (streak && earlyCount == 1)
+                    {
+                        try
+                        {
+                            BarWorld w = BarWorld.Get;
+                            if (w != null)
+                            {
+                                if (w.magnateIds == null) w.magnateIds = new List<int>();
+                                if (!w.magnateIds.Contains(early.thingIDNumber)) w.magnateIds.Add(early.thingIDNumber);
+                                MoteMaker.ThrowText(early.DrawPos + new Vector3(0f, 0f, 0.5f), Map, "A magnate, come to see what the fuss is", new Color(1f, 0.85f, 0.4f), 5f);
+                            }
+                        }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate in the early queue: " + e, 81223577); }
+                    }
                     MoteMaker.ThrowText(early.DrawPos, Map, "Waiting for the doors", new Color(0.85f, 0.95f, 1f), 3.5f);
                 }
                 if (earlyCount == 0) { earlyStage = 0; return; }
@@ -3600,6 +3621,7 @@ namespace OpenSeas
         // ---- the bar's own anniversary
         // THE ANNIVERSARY EVENING
         public bool plaqueMade;
+        public int soldStreak;                      // SELL-OUT STREAK: days running the bar has sold out
         public int ironDay = -1;                    // THE IRON AT THE BAR: the day its story was last told
         List<int> annivFed = new List<int>();       // regulars who have had their plate on the house this anniversary (not saved)
 
@@ -3823,7 +3845,10 @@ namespace OpenSeas
         {
             int day = GenLocalDate.DayOfYear(Map);
             if (soldOutDay == day) return;
+            // SELL-OUT STREAK
+            soldStreak = soldOutDay >= 0 && soldOutDay == (day + 59) % 60 ? soldStreak + 1 : 1;
             soldOutDay = day;
+            if (soldStreak == 3) Messages.Message(Label + " has sold out three days running. It is the place you cannot get into: five will be at the door tomorrow, and one of them a magnate.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             earlyDay = (day + 1) % 60; earlyStage = 1; earlyCount = 0; earlySeated = 0; earlyIds.Clear();
             reputation = Mathf.Clamp(reputation + 1.5f, 0f, 100f);
             MoteMaker.ThrowText(DrawPos, Map, "Sold out", new Color(1f, 0.85f, 0.4f), 5f);
@@ -6148,6 +6173,8 @@ namespace OpenSeas
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine("Jade tea set in reach: the tea ceremony is worth a star and a half.");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
+            if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))
+                sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into)."));
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
