@@ -5076,4 +5076,12 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- OPENING UP (Building_SushiBar.OpenUp, JobDriver_OpenUp). -->
+  <JobDef>
+    <defName>OS_OpenUp</defName>
+    <driverClass>OpenSeas.JobDriver_OpenUp</driverClass>
+    <reportString>setting out the counter of the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

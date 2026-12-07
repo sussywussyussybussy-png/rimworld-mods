@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// OPENING UP (setOut on the menu; OpenUp in BarTick, SetOutPending, SetOutDone; setOutDay, setAskDay;
+// JobDriver_OpenUp, OS_OpenUp). The mirror of closing up. With "Set out the counter at opening" ticked on the
+// menu (it is by default), at the opening hour the host goes to the post and sets out the counter: boards,
+// knives, cloths, about seven seconds of work, half that when the bar has an apprentice fit to help. Until
+// it is done nobody new is seated. It can only hold the bar up for the opening hour itself: when that hour
+// is over, or if there is no host able to do it, or somebody is already sitting, the bar is open regardless.
+// A message says when the counter is set.
+//
 // HANGOVER BREAKFAST (hangPawn, hangDay; set in LockIn; HangoverBreakfast in BarTick; HasStew; OS_HangoverStew).
 // The morning after a lock-in the host wants a stew. From six the next morning, once they are up and on the
 // bar's map, the first stew in the bar's stock ring (fish stew or any dish of the stew style) is theirs: it is
@@ -1704,6 +1712,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref rota, "rota");
             Scribe_Values.Look(ref regularsCorner, "regularsCorner");
             Scribe_Values.Look(ref hostPlate, "hostPlate");
+            Scribe_Values.Look(ref setOut, "setOut", true);
+            Scribe_Values.Look(ref setOutDay, "setOutDay", -1);
+            Scribe_Values.Look(ref setAskDay, "setAskDay", -1);
             Scribe_Values.Look(ref realJar, "realJar");
             Scribe_Values.Look(ref bowlDay, "bowlDay", -1);
             Scribe_Values.Look(ref bowlFeeds, "bowlFeeds");
@@ -2276,6 +2287,44 @@ namespace OpenSeas
         // ---- closing up
         // The day the next opening falls on: today if the bar has yet to open, tomorrow if it already has.
         int NextOpening { get { return Find.TickManager.TicksGame / Day + (GenLocalDate.HourOfDay(Map) < openHour ? 0 : 1); } }
+
+        // OPENING UP
+        public bool setOut = true;
+        public int setOutDay = -1, setAskDay = -1;
+        static JobDef openUpDef;
+        public static JobDef OpenUpDef { get { if (openUpDef == null) openUpDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_OpenUp"); return openUpDef; } }
+
+        public bool SetOutPending
+        {
+            get
+            {
+                if (!setOut || !Spawned || OpenUpDef == null || AnySeated || BanquetOn) return false;
+                return setOutDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(Map) == openHour;
+            }
+        }
+
+        public bool HelpedOpening { get { return apprentice != null && apprentice.Spawned && apprentice.Map == Map && Fit(apprentice, Map); } }
+
+        void OpenUp()
+        {
+            if (!SetOutPending) return;
+            int today = GenDate.DaysPassed;
+            if (host.CurJobDef == OpenUpDef) return;
+            if (setAskDay == today) return;                 // asked once; if they were called away the hour runs out instead
+            if (host.CurJob != null && host.CurJob.playerForced) return;
+            if (!host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) { setOutDay = today; return; }
+            setAskDay = today;
+            Job j = JobMaker.MakeJob(OpenUpDef, this, InteractionCell);
+            host.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        public void SetOutDone(Pawn by)
+        {
+            setOutDay = GenDate.DaysPassed;
+            if (!Spawned) return;
+            MoteMaker.ThrowText(DrawPos, Map, "Counter set", new Color(1f, 0.95f, 0.7f), 3.5f);
+            Messages.Message(by.LabelShort + " has set out the counter of " + Label + (HelpedOpening ? " with " + apprentice.LabelShort + "'s help" : "") + ". The bar is open.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
 
         void CloseUp()
         {
@@ -2950,6 +2999,9 @@ namespace OpenSeas
             try { Banquet(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the banquet: " + e, 81223391); }
             if (!open || !Hours || !HostAvailable) return;
+            try { OpenUp(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening up: " + e, 81223565); }
+            if (SetOutPending) return;                  // OPENING UP: nobody is seated until the counter is set
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
             HouseCheck(stock);
@@ -6581,6 +6633,7 @@ namespace OpenSeas
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
+            l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
             l.CheckboxLabeled("Take a deposit on bookings", ref bar.takeDeposit, "About one booked evening in eight, a party does not turn up, and a seat is held empty for an hour for nothing. With a deposit the bar is paid a little when that happens (15 silver and a quarter of its reputation), but people book half as often.");
             l.CheckboxLabeled("Keep the festivals", ref bar.holdFestival, "On the 23rd and 53rd days of the year the bar holds a festival evening: visitors keep coming, seats fill twice as fast, a lantern counts double, and a good night ends in fireworks and a better name.");
@@ -7598,6 +7651,40 @@ namespace OpenSeas
             {
                 Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
                 if (bar != null && bar.Spawned) bar.ClosedUp(pawn);
+            };
+            done.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return done;
+        }
+    }
+
+    // OPENING UP: go to the post and set out the counter.
+    public class JobDriver_OpenUp : JobDriver
+    {
+        public const int Work = 420;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil set = ToilMaker.MakeToil("OS_OpenUp");
+            set.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar != null && bar.HelpedOpening) ticksLeftThisToil = Work / 2;
+            };
+            set.tickAction = delegate { pawn.rotationTracker.FaceTarget(job.targetA); };
+            set.defaultCompleteMode = ToilCompleteMode.Delay;
+            set.defaultDuration = Work;
+            set.WithProgressBarToilDelay(TargetIndex.A);
+            set.handlingFacing = true;
+            yield return set;
+            Toil done = ToilMaker.MakeToil("OS_OpenedUp");
+            done.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar != null && bar.Spawned) bar.SetOutDone(pawn);
             };
             done.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return done;
