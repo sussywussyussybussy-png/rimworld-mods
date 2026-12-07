@@ -1812,6 +1812,7 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        public DayLog soldLog = new DayLog();               // SELL-THROUGH (SellThrough.cs): plates sold, by dish and day
         // YESTERDAY'S SALES ON THE BOARD
         public int fishDay = -1;
         public List<ThingDef> fishNow = new List<ThingDef>(), fishWas = new List<ThingDef>();
@@ -2714,6 +2715,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref sidesOff, "sidesOff");
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
+            Scribe_Deep.Look(ref soldLog, "soldLog");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && soldLog == null) soldLog = new DayLog();
             Scribe_Collections.Look(ref fishNow, "fishNow", LookMode.Def);
             Scribe_Collections.Look(ref fishNowN, "fishNowN", LookMode.Value);
             Scribe_Collections.Look(ref fishWas, "fishWas", LookMode.Def);
@@ -7970,6 +7973,8 @@ namespace OpenSeas
                 if (sold < 0) { lastDefs.Add(def); lastCounts.Add(1); }
                 else if (sold < lastCounts.Count) lastCounts[sold]++;
             }
+            if (soldLog == null) soldLog = new DayLog();
+            soldLog.Add(def, 1);
             int at = soldDefs.IndexOf(def);
             while (soldCounts.Count < soldDefs.Count) soldCounts.Add(0);
             if (at < 0) { soldDefs.Add(def); soldCounts.Add(1); } else soldCounts[at]++;
@@ -9098,7 +9103,7 @@ if (BarProgress.FishOfDay != null)
                 }
             }
             Rect body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f);
-            Rect view = new Rect(0f, 0f, body.width - 18f, 1350f + dishes.Count * 26f);
+            Rect view = new Rect(0f, 0f, body.width - 18f, 1600f + dishes.Count * 26f);
             Widgets.BeginScrollView(body, ref scroll, view);
             var l = new Listing_Standard();
             l.Begin(view);
@@ -9265,7 +9270,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (seasonLine != null) l.Label(seasonLine + ".");
             l.Label("Each plate of the house dish served lifts its price by 2%, up to 50%. Opening without one halves the streak; naming another starts again.");
             l.Gap(8f);
-            l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach; on the right, how many the standing orders keep):");
+            l.Label("On offer (what each diner wants is in brackets; the number is how many are in reach; then how many were made and sold in three days; on the right, how many the standing orders keep):");
             if (l.ButtonText("Match yesterday: keep of each dish what it sold on the last day (" + (bar.lastDefs == null ? 0 : bar.lastDefs.Count) + " dishes sold)")) bar.MatchYesterday();
             for (int i = 0; i < dishes.Count; i++)
             {
@@ -9274,8 +9279,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 int n; count.TryGetValue(d, out n);
                 Rect row = l.GetRect(24f);
                 Rect tick = new Rect(row.x, row.y, row.width - 132f, 24f);
-                Widgets.CheckboxLabeled(tick, d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n, ref on);
-                TooltipHandler.TipRegion(tick, d.description);
+                Widgets.CheckboxLabeled(tick, d.LabelCap + "  (" + Diners.TasteLabel(Diners.StyleOf(d)) + ")  x" + n + SellThrough.Line(bar, d), ref on);
+                TooltipHandler.TipRegion(tick, d.description + "\n\nMade and sold: plates of this dish made in the colony's kitchens and sold at this bar over the last three days. \"Over\" means far more is made than sells.");
                 // PAR LEVELS: this dish's own number for the standing orders
                 bool own = bar.HasPar(d);
                 int par = bar.ParOf(d);

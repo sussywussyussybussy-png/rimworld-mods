@@ -59,6 +59,7 @@ namespace OpenSeas
         public int nextRival;
         public List<string> famed = new List<string>();        // names of dishes the bars have served, newest last
         public List<string> famedNote = new List<string>();    // beside each: who cooked it, who ate it and the stars ("" on old ones)
+        public DayLog madeLog = new DayLog();                   // SELL-THROUGH (SellThrough.cs): plates made, by dish and day
         public List<string> scrawls = new List<string>();      // A PAGE TORN OUT (GuestBook.cs): what walkouts scrawled
         public List<int> ownIds = new List<int>(), ownCounts = new List<int>();     // THE COOK IN THE BOOK: entries of their own each cook has found
         public string firstPage;                               // THE BOOK'S FIRST PAGE (GuestBook.cs): kept for good
@@ -534,6 +535,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ownCounts, "ownCounts", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && (ownIds == null || ownCounts == null || ownIds.Count != ownCounts.Count)) { ownIds = new List<int>(); ownCounts = new List<int>(); }
             Scribe_Collections.Look(ref scrawls, "scrawls", LookMode.Value);
+            Scribe_Deep.Look(ref madeLog, "madeLog");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && madeLog == null) madeLog = new DayLog();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && scrawls == null) scrawls = new List<string>();
             Scribe_Collections.Look(ref shownFish, "shownFish", LookMode.Value);
             Scribe_References.Look(ref graduate, "graduate");

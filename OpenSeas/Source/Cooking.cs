@@ -646,6 +646,7 @@ namespace OpenSeas
             if (dish == null || !IsDish(dish.def) || ingredients == null) return;
             CompQuality cq = dish.TryGetComp<CompQuality>();
             if (cq == null) return;
+            SellThrough.Made(dish);
             float tierSum = 0f, freshSum = 0f, weight = 0f, mainW = 0f;
             ThingDef main = null;
             bool allLive = true;
