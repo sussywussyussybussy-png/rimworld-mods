@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE KNIFE ON THE TICKET (CookAtWork, looked at afresh every sixty ticks; in JobDriver_DineAtBar where the wait
+// is counted; BarMap.DrawTickets; Ticket_Knife.png). While a colonist is working a bill for a dish at a bench
+// within the bar's ring, the kitchen can be seen to be at it: every unserved diner's ticket carries a small
+// knife on its corner, and their wait is counted at half speed, so they sit twice as long before walking out.
+//
 // FOLLOWERS WITH ONE BAR (fiveOnce; in BarMap.Follow). A bar that is the only one on its map keeps a following
 // too, but it is harder won, there being nowhere else to go: a diner follows it on the second time they give it
 // five stars. The first time is only noted (the last sixty such diners are remembered). So followers' night, the
@@ -1420,6 +1425,36 @@ namespace OpenSeas
         }
         int toastDay = -1, toastUntil;
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
+
+        // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        bool cookAtWork;
+        int cookAtWorkAt = -9999;
+        public bool CookAtWork
+        {
+            get
+            {
+                int now = Find.TickManager.TicksGame;
+                if (now - cookAtWorkAt < 60 && now >= cookAtWorkAt) return cookAtWork;
+                cookAtWorkAt = now;
+                cookAtWork = false;
+                if (!Spawned) return false;
+                try
+                {
+                    List<Pawn> cooks = Map.mapPawns.FreeColonistsSpawned;
+                    for (int i = 0; i < cooks.Count && !cookAtWork; i++)
+                    {
+                        Pawn c = cooks[i];
+                        Job j = c == null ? null : c.CurJob;
+                        if (j == null || j.def != JobDefOf.DoBill || j.bill == null || j.bill.recipe == null || j.bill.recipe.products == null) continue;
+                        if (!c.Position.InHorDistOf(Position, StockRadius + 2f)) continue;
+                        List<ThingDefCountClass> made = j.bill.recipe.products;
+                        for (int k = 0; k < made.Count; k++) if (made[k] != null && Dishes.IsDish(made[k].thingDef)) { cookAtWork = true; break; }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife on the ticket: " + e, 81223647); }
+                return cookAtWork;
+            }
+        }
 
         // SISTER BARS
         Building_SushiBar sister;
@@ -9604,6 +9639,7 @@ if (!DrawStars(bar, screen))
             }
         }
 
+        static Material knifeMat;
         void DrawTickets()
         {
             if (ticketMat == null)
@@ -9637,6 +9673,12 @@ if (!DrawStars(bar, screen))
                     Vector3 at = p.DrawPos;
                     int taste = Mathf.Clamp(Diners.Taste(p), 0, ticketMat.Length - 1);
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 1.05f), Quaternion.identity, new Vector3(0.78f, 1f, 0.78f)), ticketMat[taste], 0);
+                    if (bar.CookAtWork)
+                    {
+                        // THE KNIFE ON THE TICKET
+                        if (knifeMat == null) knifeMat = MaterialPool.MatFrom("OpenSeas/Cooking/Ticket_Knife", ShaderDatabase.MetaOverlay);
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.3f, y + 0.012f, at.z + 1.28f), Quaternion.identity, new Vector3(0.34f, 1f, 0.34f)), knifeMat, 0);
+                    }
                     int had = d.CoursesSoFar;
                     if (had > 0)
                     {
@@ -9890,7 +9932,7 @@ if (!DrawStars(bar, screen))
                     try { if (BarProgress.NorenNear(bar) && bar.NorenUp) waited -= Building_SushiBar.NorenGrace; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the noren: " + e, 81223458); }
                 }
-                waited++;
+                if (!bar.CookAtWork || pawn.IsHashIntervalTick(2)) waited++;        // THE KNIFE ON THE TICKET: half speed while a cook is at it
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
                     bar.Walkout(pawn, false);

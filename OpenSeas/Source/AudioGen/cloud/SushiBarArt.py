@@ -1657,3 +1657,21 @@ def painted_star():
 
 
 painted_star()
+
+
+def ticket_knife():
+    # THE KNIFE ON THE TICKET: a small kitchen knife, blade up and to the right, to sit on the corner of an order ticket
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(96, 150), (214, 34), (226, 60), (124, 172)], fill=(40, 44, 52, 255))
+    d.polygon([(104, 150), (208, 46), (216, 62), (124, 164)], fill=(226, 232, 240, 255))
+    d.line([(112, 150), (206, 54)], fill=(255, 255, 255, 255), width=4)
+    d.polygon([(30, 214), (92, 146), (126, 176), (60, 240)], fill=(40, 26, 14, 255))
+    d.polygon([(40, 214), (94, 158), (114, 176), (60, 230)], fill=(132, 86, 46, 255))
+    d.ellipse([58, 196, 72, 210], fill=(214, 172, 74, 255))
+    d.ellipse([80, 174, 94, 188], fill=(214, 172, 74, 255))
+    im.resize((64, 64), Image.LANCZOS).save(OUT + 'Ticket_Knife.png')
+
+
+ticket_knife()
