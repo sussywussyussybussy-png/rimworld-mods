@@ -111,6 +111,7 @@ namespace OpenSeas
             if (req.HasThing && req.Thing is Building_GuestBook) return GuestBook.Beauty();
             if (req.HasThing && req.Thing is Building_BottleShelf) return 2f * Building_BottleShelf.Shown();
             if (req.HasThing && req.Thing is Building_BarCertificate) return Building_BarCertificate.Shining(req.Thing) ? 6f : 0f;
+            if (req.HasThing && req.Thing is Building_SushiBar) return 5f * ((Building_SushiBar)req.Thing).milestoneTold;       // TEN THOUSAND PLATES
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
             BarWorld sw = BarWorld.Get;
             return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned());       // THE DINER SIGNS TOO
@@ -122,7 +123,7 @@ namespace OpenSeas
         {
             float b = Bonus(req);
             if (b == 0f) return null;
-            return (req.Thing is Building_GuestBook ? "Pages written in: +" : req.Thing is Building_BottleShelf ? "Bottles kept: +" : req.Thing is Building_BarCertificate ? "The seal shines: +" : "Names on the scroll: +") + b.ToString("0");
+            return (req.Thing is Building_GuestBook ? "Pages written in: +" : req.Thing is Building_BottleShelf ? "Bottles kept: +" : req.Thing is Building_BarCertificate ? "The seal shines: +" : req.Thing is Building_SushiBar ? "Plates served: +" : "Names on the scroll: +") + b.ToString("0");
         }
 
         public static void Add()

@@ -1037,6 +1037,23 @@ namespace OpenSeas
     public static class Regulars
     {
         public const int Most = 6;
+        // TEN THOUSAND PLATES (SushiBar.cs): each milestone the colony's best bar has passed allows one regular more.
+        public static int MostNow
+        {
+            get
+            {
+                int extra = 0;
+                try
+                {
+                    List<Map> maps = Find.Maps;
+                    for (int i = 0; i < maps.Count; i++)
+                        foreach (Building_SushiBar b in maps[i].listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                            if (b != null && b.milestoneTold > extra) extra = b.milestoneTold;
+                }
+                catch (Exception) { }
+                return Most + extra;
+            }
+        }
         const int Away = 120000;            // a regular does not come again for two days
 
         // The lists kept in step, and the dead and the estranged struck off.
@@ -1252,7 +1269,7 @@ namespace OpenSeas
             }
             // one who watched a regular met at the door wants to be one: less will do, and it is certain
             bool keen = bar != null && bar.SawGreeting(diner);
-            if (stars < (keen ? 4.5f : 5f) || w.regulars.Count >= Most || (!keen && !Rand.Chance(0.5f))) return;
+            if (stars < (keen ? 4.5f : 5f) || w.regulars.Count >= MostNow || (!keen && !Rand.Chance(0.5f))) return;
             w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);
             Messages.Message(diner.LabelShort + " says they will be back: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " From now on the " + dish.label + " is their usual."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
@@ -1434,7 +1451,7 @@ namespace OpenSeas
         public static bool Welcome(Building_SushiBar bar, Pawn diner, ThingDef dish)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || diner == null || w.regulars.Contains(diner) || w.regulars.Count >= Most) return false;
+            if (w == null || diner == null || w.regulars.Contains(diner) || w.regulars.Count >= MostNow) return false;
             w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);
             Messages.Message(diner.LabelShort + ", one of the following of " + (bar == null ? "the bar" : bar.Label) + ", was made much of on its followers' night and is a regular from now on (" + Diners.Describe(diner) + ")."
@@ -1456,7 +1473,7 @@ namespace OpenSeas
         public static bool Couple(Building_SushiBar bar)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || bar == null || !bar.Spawned || w.regulars.Count + 2 > Most) return false;
+            if (w == null || bar == null || !bar.Spawned || w.regulars.Count + 2 > MostNow) return false;
             Pawn a = null, b = null;
             IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
             for (int k = 0; k < all.Count && b == null; k++)
@@ -1491,7 +1508,7 @@ namespace OpenSeas
         public static void Befriend(Building_SushiBar bar, Pawn regular)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || regular == null || bar == null || !bar.Spawned || w.regulars.Count >= Most) return;
+            if (w == null || regular == null || bar == null || !bar.Spawned || w.regulars.Count >= MostNow) return;
             Lord lord = regular.GetLord();
             if (lord == null) return;
             for (int k = 0; k < lord.ownedPawns.Count; k++)

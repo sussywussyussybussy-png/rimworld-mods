@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TEN THOUSAND PLATES (milestoneTold, MilestoneAt, Milestone in Finished; StatPart_FameScroll; Regulars.MostNow).
+// A bar keeps count of the plates it has served, and four numbers matter: 100, 500, 1000 and 5000. Passing
+// each brings a letter, five points of beauty on the bar itself for good, and room for one regular more in
+// the colony (by the colony's best bar: six, then up to ten). The inspect pane says how far the next is.
+//
 // ANNIVERSARY PLATE (firstDish, annivPlateYear; AnnivDish; in Anniversary and Finished). The bar remembers the
 // first dish it ever sold (a bar older than this remembers its dish of the house instead). On its
 // anniversary it asks for that dish: the day's letter is followed by a message naming it, and the inspect
@@ -1839,6 +1844,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
             Scribe_Values.Look(ref ironDay, "ironDay", -1);
             Scribe_Values.Look(ref candleDay, "candleDay", -1);
+            Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
@@ -3999,6 +4005,22 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- ten thousand plates
+        public int milestoneTold;                   // TEN THOUSAND PLATES: how many of the four milestones have been marked
+        public static readonly int[] MilestoneAt = { 100, 500, 1000, 5000 };
+
+        void Milestone()
+        {
+            int reached = 0;
+            for (int i = 0; i < MilestoneAt.Length; i++) if (served >= MilestoneAt[i]) reached = i + 1;
+            if (reached <= milestoneTold) return;
+            milestoneTold = reached;
+            Find.LetterStack.ReceiveLetter(MilestoneAt[reached - 1] + " plates at " + Label,
+                Label + " has served its " + MilestoneAt[reached - 1] + "th plate.\n\nA counter that has seen that many meals has something about it: the bar itself is five points more beautiful for good (" + (5 * reached) + " in all), and the colony's bars have room for one regular more (" + Regulars.MostNow + " now)."
+                + (reached < MilestoneAt.Length ? "\n\nThe next mark is " + MilestoneAt[reached] + "." : "\n\nThere is no mark beyond this one."),
+                LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+
         // ---- a card from the bar
         public const int CardSilver = 40;
 
@@ -6062,6 +6084,8 @@ namespace OpenSeas
             }
             else Pay(silver);
             served++;
+            try { Milestone(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the plates milestone: " + e, 81223596); }
             try { FirstCoin(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin: " + e, 81223555); }
             if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; }
@@ -6412,6 +6436,8 @@ namespace OpenSeas
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
+            if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
+            else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
