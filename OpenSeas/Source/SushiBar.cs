@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A PRICE WAR (markupWas, cutRun, priceDay; PriceWar in BarTick; the inspect text). Each bar notes once a day
+// whether its markup is lower than it was the day before, and for how many days running that has been so.
+// When two bars on one map have each cut their prices three days running, the town decides the colony's bars
+// are cheapening themselves: both lose three points of reputation, a message says so, and the count starts
+// again. A day without a cut ends a bar's run. One bar cutting alone is only being generous.
+//
 // THE CLOSED SIGN (ClosedWhy, worked out afresh every hundred ticks; shown by BarMap.DrawStars and UnderName
 // where the evening's word would go, and in the inspect text). A named bar that is not serving says why under
 // its name: "shut" if it has been closed by hand, "day off", "opens at 10h" outside its hours, "sold out" when
@@ -1384,6 +1390,29 @@ namespace OpenSeas
             return closedWhy;
         }
 
+        // A PRICE WAR
+        float markupWas = -1f;
+        public int cutRun;
+        int priceDay = -1;
+        void PriceWar()
+        {
+            int day = GenDate.DaysPassed;
+            if (day == priceDay) return;
+            priceDay = day;
+            if (markupWas >= 0f) cutRun = markup < markupWas - 0.001f ? cutRun + 1 : 0;
+            markupWas = markup;
+            if (cutRun < 3) return;
+            foreach (Building_SushiBar other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (other == null || other == this || !other.Spawned || other.cutRun < 3) continue;
+                reputation = Mathf.Max(0f, reputation - 3f);
+                other.reputation = Mathf.Max(0f, other.reputation - 3f);
+                cutRun = 0; other.cutRun = 0;
+                Messages.Message(Label + " and " + other.Label + " have undercut each other three days running. The town thinks the colony's bars are cheapening themselves: both lose three points of reputation.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+                return;
+            }
+        }
+
         void StarCheck()
         {
             int whole = HalfStars / 2;
@@ -2170,6 +2199,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_Values.Look(ref starsShown, "starsShown", -1);
+            Scribe_Values.Look(ref markupWas, "markupWas", -1f);
+            Scribe_Values.Look(ref cutRun, "cutRun");
+            Scribe_Values.Look(ref priceDay, "priceDay", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_References.Look(ref apologyHost, "apologyHost");
@@ -3850,6 +3882,8 @@ namespace OpenSeas
                 JobDriver_DineAtBar d = p.Dead || !p.Spawned || p.jobs == null ? null : p.jobs.curDriver as JobDriver_DineAtBar;
                 if (d == null || d.Bar != this) seats[i] = null;
             }
+            try { PriceWar(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a price war: " + e, 81223645); }
             try { StarCheck(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a new star: " + e, 81223644); }
             try { ApologyBack(now); }
@@ -7494,6 +7528,7 @@ if (BarProgress.FishOfDay != null)
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
+            if (cutRun >= 2) sb.AppendLine("Prices cut " + cutRun + " days running. If another bar here does the same for three days, the town will call it a price war.");
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
