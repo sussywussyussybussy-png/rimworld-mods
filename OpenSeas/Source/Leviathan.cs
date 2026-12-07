@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// GATHERED OFF THE SAND (scrapeTicks, scraper; Scrape, from MapComponentTick beside Stain). On the day the slick
+// comes ashore, and only that day, the stained sand can be scraped by hand. There is no order for it: send a
+// colonist to stand on the stain (within a cell and a half of its middle; drafting them there is the easy
+// way) and they kneel to it. It is slow: about an hour of standing there, counted every 250 ticks, with
+// "Scraping the sand" over their head while it goes on. Walking off starts the count again. When it is done
+// one lump of ambergris is set down where they stand, and the stain goes with it: no more pleasant sand
+// today or tomorrow. One stain, one lump.
+//
 // THE TRADER'S OWN TALE (kinWord, here; AmbergrisOffers.TraderTale, nextTale, in AmbergrisTrade.cs). A faction
 // that was told of the counted circle keeps an eye out for the kin. When a trader on foot of such a faction
 // is on the map, now and then (one visit in three, and not within ten days of the last time) they bring word
@@ -378,12 +386,49 @@ namespace OpenSeas
         public int stainDay = -1;
         public Vector3 SlickPos { get { return slickAt.x == 0f && slickAt.z == 0f ? scentAt : slickAt; } }
         public bool StainOn { get { return stainDay >= 0 && stainAt.IsValid && GenDate.DaysPassed - stainDay <= 1; } }
+        // GATHERED OFF THE SAND
+        int scrapeTicks;
+        public int scrapedDay = -1;         // the day's slick has been scraped off the sand: it does not drift ashore again
+        Pawn scraper;
+        const int ScrapeNeed = 2500;
+        void Scrape()
+        {
+            if (!StainOn || stainDay != GenDate.DaysPassed) { scrapeTicks = 0; scraper = null; return; }
+            Pawn at = null;
+            List<Pawn> cols = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p == null || p.Downed || p.Dead || !p.Awake() || p.InMentalState || !p.Position.InHorDistOf(stainAt, 1.5f)) continue;
+                if (p.pather != null && p.pather.Moving) continue;
+                if (p == scraper) { at = p; break; }
+                if (at == null) at = p;
+            }
+            if (at == null) { scrapeTicks = 0; scraper = null; return; }
+            if (at != scraper) { scraper = at; scrapeTicks = 0; }
+            scrapeTicks += 250;
+            if (scrapeTicks < ScrapeNeed)
+            {
+                MoteMaker.ThrowText(at.DrawPos, map, "Scraping the sand (" + (100 * scrapeTicks / ScrapeNeed) + "%)", new Color(0.95f, 0.9f, 0.7f), 3f);
+                return;
+            }
+            ThingDef amber = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            IntVec3 where = at.Position;
+            scrapeTicks = 0; scraper = null;
+            scrapedDay = GenDate.DaysPassed; stainDay = -1; stainAt = IntVec3.Invalid;
+            if (amber == null) return;
+            Thing lump = ThingMaker.MakeThing(amber);
+            lump.stackCount = 1;
+            GenPlace.TryPlaceThing(lump, where, map, ThingPlaceMode.Near);
+            if (at.skills != null) at.skills.Learn(SkillDefOf.Plants, 200f, false, false);
+            Messages.Message(at.LabelShort + " has scraped the stained sand clean and got a small lump of ambergris out of it. The stain is gone with it.", new LookTargets(lump), MessageTypeDefOf.PositiveEvent, false);
+        }
 
         void Drift()
         {
             if (slickDay != GenDate.DaysPassed) return;
             if (slickAt.x == 0f && slickAt.z == 0f) slickAt = scentAt;
-            if (stainDay == slickDay) return;                   // it has come ashore and stopped
+            if (stainDay == slickDay || scrapedDay == slickDay) return;         // it has come ashore and stopped (or been scraped up)
             float rad = slickDir * Mathf.Deg2Rad;
             Vector3 next = slickAt + new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad)) * 0.03f;
             IntVec3 cell = next.ToIntVec3();
@@ -391,7 +436,7 @@ namespace OpenSeas
             if (!cell.InBounds(map)) { slickDir += 180f; return; }      // the edge of the map: it turns back
             stainAt = cell;
             stainDay = slickDay;
-            Messages.Message("The slick of ambergris has drifted ashore. The sand it touched is stained and smells of it: pleasant to walk on, today and tomorrow.", new LookTargets(cell, map), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The slick of ambergris has drifted ashore. The sand it touched is stained and smells of it: pleasant to walk on, today and tomorrow. Today only, a colonist left standing on it for an hour will scrape a lump of ambergris out of it, and the stain with it.", new LookTargets(cell, map), MessageTypeDefOf.PositiveEvent, false);
         }
 
         void Stain()
@@ -506,6 +551,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref slickDir, "slickDir");
             Scribe_Values.Look(ref stainAt, "stainAt", IntVec3.Invalid);
             Scribe_Values.Look(ref stainDay, "stainDay", -1);
+            Scribe_Values.Look(ref scrapedDay, "scrapedDay", -1);
             Scribe_Values.Look(ref songAnswered, "songAnswered");
             Scribe_Values.Look(ref calmPass, "calmPass");
             Scribe_References.Look(ref hornBlower, "hornBlower");
@@ -567,6 +613,8 @@ namespace OpenSeas
             }
             if (tick % 250 == 87 && (slickDay == GenDate.DaysPassed || stainDay >= 0))
             {
+                try { Scrape(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] gathered off the sand: " + e, 81223685); }
                 try { Drift(); Stain(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick drifts: " + e, 81223667); }
             }

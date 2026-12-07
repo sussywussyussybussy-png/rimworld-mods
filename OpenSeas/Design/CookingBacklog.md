@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 350 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 351 (the top idea in the backlog at the bottom, "Startup check").
+**Next: Part 6, round 351** (the top idea in the backlog at the bottom, "Startup check"). The next leviathan round is round 360.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -45,22 +45,24 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 19. ~~**The slick drifts.**~~ Done in round 320.
 20. ~~**The horn handed on.**~~ Done in round 330.
 21. ~~**The trader's own tale.**~~ Done in round 340.
-22. **Gathered off the sand.** Sand the slick stained can be scraped by hand on the day it came ashore: a slow job that
-    yields one small lump of ambergris, and takes the stain with it.
+22. ~~**Gathered off the sand.**~~ Done in round 350.
 23. **The call across the water.** A colonist who knows the call and is out of doors when a caravan of theirs is
     away at sea hears it answered from far off: the travellers who also know the call get a small lift, once a
     journey.
 24. **Word sent ahead.** While a told faction's word of the kin stands, the catch board says so, and a colonist
     with the shell horn who blows it from the shore at dusk is heard: the whale that comes passes calm, as if
     the song had been answered.
+25. **The scraper's nose.** A colonist who has scraped the stained sand knows the smell: out of doors on a day
+    a slick is on the water they say which way it lies, and the slick's line on the board gives its bearing
+    from them.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 350: the top idea in the backlog at the bottom** (it is "Startup check"). Rounds 1 to
-349 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 351: the top idea in the backlog at the bottom** (it is "Startup check"). Rounds 1 to
+350 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -4148,6 +4150,21 @@ Check:
 - Unlabelled bottles in the ring do not count toward it; labelled ones do.
 - Rename the bar afterwards: old-name bottles still fill an order asking for the old name only while a bar of
   that name stands; otherwise the order is a plain one.
+
+### Round 350 (leviathan round), gathered off the sand
+
+Built:
+- `Leviathan.cs`: `Scrape()` (every 250 ticks beside `Stain`), `scrapeTicks`, `scraper`, `scrapedDay` (saved).
+  On the day the slick comes ashore a colonist standing still within a cell and a half of the stain for 2500
+  ticks scrapes one lump of `OS_Ambergris` out of it; the stain is removed and the slick does not land again.
+  The landing message says how.
+
+Check:
+- Pour perfume, let the slick drift ashore, draft a colonist onto the stain: the percentage mote counts up
+  and after about an hour a lump appears, the stain is no longer drawn, and nobody gets the stained sand
+  thought afterwards.
+- Walk them off half way: the count starts again. The next day the stain cannot be scraped.
+- There is no work order for this: it is done by standing there. Say if a proper job is wanted.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
