@@ -667,6 +667,19 @@ namespace OpenSeas
         }
 
         // The season as a number: spring 0, summer 1, fall 2, winter 3; -1 where there is none to speak of.
+        // LAST OF THE SEASON: true in the last three days before the season turns on this map.
+        public static bool SeasonEnding(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return false;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                return GenDate.Season(Find.TickManager.TicksAbs + 3L * 60000L, at) != GenLocalDate.Season(map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the end of the season: " + e, 81223609); }
+            return false;
+        }
+
         public static int SeasonIndex(Map map)
         {
             int style = SeasonStyle(map);
@@ -1257,6 +1270,20 @@ namespace OpenSeas
             int at = w.regulars.IndexOf(p);
             if (at < 0 || at >= w.regularUsual.Count || w.regularUsual[at].NullOrEmpty()) return null;
             return DefDatabase<ThingDef>.GetNamedSilentFail(w.regularUsual[at]);
+        }
+
+        // LAST OF THE SEASON (SushiBar.cs, Finished): this regular's usual from now on. False if they are not one.
+        public static bool SetUsual(Pawn p, ThingDef dish)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || dish == null || w.regulars == null) return false;
+            int at = w.regulars.IndexOf(p);
+            if (at < 0) return false;
+            if (w.regularUsual == null) w.regularUsual = new List<string>();
+            while (w.regularUsual.Count <= at) w.regularUsual.Add("");
+            if (w.regularUsual[at] == dish.defName) return false;
+            w.regularUsual[at] = dish.defName;
+            return true;
         }
 
         // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).

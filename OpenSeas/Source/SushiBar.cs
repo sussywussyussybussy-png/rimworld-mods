@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LAST OF THE SEASON (in Finished before the tip; BarProgress.SeasonEnding, Regulars.SetUsual). In the last three
+// days of a season, a dish of a fish that is at its best now and about to go out is a farewell plate: half a
+// star more (to five at most), and the review says so. A regular who gets one takes it as their usual from then
+// on, so it is what they ask for when the fish comes round again. Not at a feast.
+//
 // MOP AND BUCKET (OS_MopBucket; BarProgress.MopBucketNear; Mop in BarTick, mopAt; in JobDriver_CloseUp). A bucket
 // and a mop stood within six cells of the bar. With one there, closing up (and the Scrub down, which is the same
 // job) takes half as long, and while the bar is open somebody runs the mop round between plates: every two
@@ -6147,6 +6152,18 @@ namespace OpenSeas
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
+            try
+            {
+                // LAST OF THE SEASON
+                if (fish != null && !feast && BarProgress.SeasonEnding(Map) && FishTiers.InSeason(fish, BarProgress.SeasonIndex(Map)) > 0)
+                {
+                    stars = Mathf.Min(5f, stars + 0.5f);
+                    why += ", the last " + fish.label + " of the season";
+                    if (regular && Regulars.SetUsual(diner, def))
+                        Messages.Message(diner.LabelShort + " had the last " + fish.label + " of the season at " + Label + " and will not hear of anything else now: the " + def.label + " is their usual.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the season: " + e, 81223610); }
             try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
