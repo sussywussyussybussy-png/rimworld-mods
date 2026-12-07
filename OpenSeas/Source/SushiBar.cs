@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PICKLES ON THE SIDE (in Finished, where the dish of pickles goes out; pauperPickles; the ledger). Most of this
+// idea was already PICKLES (below): pickled radish and scallion, a side for any dish, which keeps. What is new
+// is the pauper. To somebody with a thin purse a dish of pickles is not a stand-in for the right garnish, it is
+// the garnish: they give the full half star for it, not the quarter ("and the pickles were garnish enough"),
+// and it is not put on their bill. The ledger counts the dishes of pickles given so.
+//
 // WINTER HERBS (BarProgress.HerbShelfWarm; in HerbsFresh; the inspect pane). Potted herbs do not stand frost.
 // While the air where the herb shelf stands is below freezing the shelf gives no sprig, watered or not; in
 // a room kept above freezing it carries on all winter. With more than one shelf by the bar, one warm shelf
@@ -2292,6 +2298,7 @@ namespace OpenSeas
             if (all <= 0) return null;
             return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
         }
+        public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
 
         bool SakeOverIce()
@@ -3025,6 +3032,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
             Scribe_Values.Look(ref icedTeas, "icedTeas");
             Scribe_Values.Look(ref icedSakes, "icedSakes");
+            Scribe_Values.Look(ref pauperPickles, "pauperPickles");
             Scribe_Collections.Look(ref garnishAll, "garnishAll", LookMode.Value);
             Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
@@ -7597,11 +7605,13 @@ namespace OpenSeas
                     Thing crock = InReach("OS_Pickles");
                     if (crock != null)
                     {
-                        sides = crock.MarketValue * 2f;
+                        bool thinPurse = diner != null && Diners.Purse(diner) == Diners.Pauper;      // PICKLES ON THE SIDE
+                        sides = thinPurse ? 0f : crock.MarketValue * 2f;
                         Thing dishOf = crock.stackCount > 1 ? crock.SplitOff(1) : crock;
                         if (!dishOf.Destroyed) dishOf.Destroy(DestroyMode.Vanish);
-                        stars += 0.25f;
-                        why += ", with a dish of pickles";
+                        stars += thinPurse ? 0.5f : 0.25f;
+                        why += ", with a dish of pickles" + (thinPurse ? ", and the pickles were garnish enough" : "");
+                        if (thinPurse) pauperPickles++;
                     }
                 }
             }
@@ -10022,6 +10032,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
+            if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
