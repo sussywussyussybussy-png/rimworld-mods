@@ -6403,4 +6403,18 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- LEFTOVER SLICES (SushiBar.cs): cake not handed out by closing goes to the bar's staff. -->
+  <ThoughtDef>
+    <defName>OS_LeftoverSlice</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>leftover cake</label>
+        <description>There was cake left at closing, and nobody to give it to but us.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

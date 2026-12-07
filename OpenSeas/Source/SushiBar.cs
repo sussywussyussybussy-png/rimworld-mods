@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LEFTOVER SLICES (LeftoverSlices, beside CloseUp in BarTick; OS_LeftoverSlice). Slices of a cut cake that
+// have not been handed out when the bar's hours are over and its seats are empty go to the staff: the host
+// first, then the apprentice, one each while slices last (so a single slice goes to the host alone). Each
+// gets a small lift for a day and a message says who ate. Any slices beyond the staff are thrown out: a cut
+// cake does not keep, and tomorrow's diners get none of yesterday's.
+//
 // CAKE STAND (OS_CakeStand; BarProgress.CakeStandNear, CakeShown, cakeShownDay; CakeStandWatch in BarTick; in
 // Finished). A glass stand built within the bar's six cells. The cake is not carried to it: while a pressed
 // cake is in the bar's reach and the stand is near, the cake is "shown". On the morning of a booked wedding,
@@ -3320,6 +3326,26 @@ namespace OpenSeas
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        // LEFTOVER SLICES
+        void LeftoverSlices()
+        {
+            if (cakeSlices <= 0 || !Spawned || Hours || AnySeated) return;
+            int left = cakeSlices;
+            cakeSlices = 0;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LeftoverSlice");
+            string who = null;
+            Pawn[] staff = new Pawn[] { host, apprentice };
+            for (int i = 0; i < staff.Length && left > 0; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed) continue;
+                if (i == 1 && p == host) continue;
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
+                left--;
+            }
+            if (who != null) Messages.Message("The slices of cake left over at " + Label + " went to " + who + " at closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // CAKE STAND
         public int cakeShownDay = -1;
         public bool CakeShown { get { return Spawned && BarProgress.CakeStandNear(this) && InReach(CakeName) != null; } }
@@ -5495,6 +5521,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] poaching the crowd: " + e, 81223505); }
             try { EarlyQueue(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue for tomorrow: " + e, 81223459); }
+            try { LeftoverSlices(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover slices: " + e, 81223703); }
             try { CloseUp(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] closing up: " + e, 81223455); }
             try { CallMusician(); Tune(); }
