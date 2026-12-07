@@ -1698,3 +1698,61 @@ def luck_coin():
 
 
 luck_coin()
+
+
+def bar_dress():
+    # four small ornaments for the bar's corner, one a season
+    S = 512
+    def new():
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+        return im, ImageDraw.Draw(im)
+    rnd = random.Random(193)
+    # spring: a branch of blossom
+    im, d = new()
+    d.line([(90, 440), (220, 300), (300, 200), (420, 110)], fill=(74, 46, 30, 255), width=20, joint='curve')
+    d.line([(220, 300), (170, 190)], fill=(74, 46, 30, 255), width=12)
+    d.line([(300, 200), (390, 230)], fill=(74, 46, 30, 255), width=12)
+    for (x, y) in ((170, 190), (240, 270), (300, 190), (390, 230), (420, 110), (350, 150), (130, 390), (210, 150)):
+        for k in range(5):
+            import math
+            a = k * 1.2566
+            d.ellipse([x + 26 * math.cos(a) - 22, y + 26 * math.sin(a) - 22, x + 26 * math.cos(a) + 22, y + 26 * math.sin(a) + 22], fill=(250, 196, 214, 255), outline=(200, 120, 150, 255), width=3)
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(236, 110, 140, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Dress_Spring.png')
+    # summer: a glass wind chime with a paper slip
+    im, d = new()
+    d.line([(256, 40), (256, 120)], fill=(60, 60, 70, 255), width=8)
+    d.pieslice([156, 110, 356, 330], 180, 360, fill=(170, 214, 236, 220), outline=(50, 90, 120, 255), width=10)
+    d.line([(156, 220), (356, 220)], fill=(50, 90, 120, 255), width=10)
+    d.arc([186, 140, 300, 260], 190, 260, fill=(255, 255, 255, 255), width=10)
+    d.ellipse([196, 150, 236, 190], fill=(236, 90, 80, 255))
+    d.line([(256, 220), (256, 300)], fill=(60, 60, 70, 255), width=6)
+    d.polygon([(226, 300), (286, 300), (296, 470), (236, 470)], fill=(246, 242, 226, 255), outline=(120, 110, 90, 255))
+    d.line([(250, 330), (262, 440)], fill=(70, 110, 170, 255), width=8)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Dress_Summer.png')
+    # autumn: a spray of maple leaves
+    im, d = new()
+    d.line([(110, 450), (250, 300), (400, 150)], fill=(74, 46, 30, 255), width=16, joint='curve')
+    import math
+    for (x, y, c) in ((180, 330, (214, 70, 40, 255)), (270, 250, (236, 130, 40, 255)), (350, 190, (200, 50, 36, 255)), (300, 340, (240, 170, 50, 255)), (210, 220, (226, 96, 40, 255)), (400, 130, (236, 130, 40, 255))):
+        pts = []
+        for k in range(14):
+            a = k * math.pi / 7
+            r = 62 if k % 2 == 0 else 26
+            pts.append((x + r * math.cos(a), y + r * math.sin(a)))
+        d.polygon(pts, fill=c, outline=(110, 34, 20, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Dress_Fall.png')
+    # winter: a small iron brazier with coals
+    im, d = new()
+    d.polygon([(130, 250), (382, 250), (340, 400), (172, 400)], fill=(58, 56, 64, 255), outline=(22, 20, 26, 255))
+    d.rectangle([180, 400, 204, 460], fill=(40, 38, 46, 255)); d.rectangle([308, 400, 332, 460], fill=(40, 38, 46, 255))
+    d.ellipse([130, 215, 382, 285], fill=(40, 30, 30, 255), outline=(22, 20, 26, 255), width=8)
+    for k in range(9):
+        x = rnd.randint(170, 340); y = rnd.randint(232, 264)
+        d.ellipse([x - 22, y - 14, x + 22, y + 14], fill=rnd.choice([(250, 120, 40, 255), (255, 180, 60, 255), (220, 70, 30, 255)]))
+    d.polygon([(256, 110), (290, 200), (222, 200)], fill=(255, 200, 80, 200))
+    d.polygon([(256, 150), (274, 205), (238, 205)], fill=(255, 240, 180, 230))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Dress_Winter.png')
+
+
+bar_dress()

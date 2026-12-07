@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SEASONAL DRESS FOR THE BAR (BarMap.DrawDress, dressMats; Textures/OpenSeas/Cooking/Dress_Spring, _Summer,
+// _Fall, _Winter). Every sushi bar wears something of the season at its upper right corner, drawn over it by
+// the map component as the tickets are: a branch of blossom in spring, a wind chime in summer, a spray of
+// maple in autumn, a small brazier in winter. Where it is always summer or always winter it wears that
+// season's. It is only a picture: nothing is built, saved or changed by it. (The idea had the bar's own
+// picture change; an ornament drawn over it does the same without four copies of every bar.)
+//
 // GOOD-LUCK COIN (coinMade, coinSeason; FirstCoin from Finished, CoinLuck in BarTick; CompLuckCoin on
 // OS_LuckCoin; BarProgress.LuckCoinNear). The first silver a bar takes is kept back and framed: when its
 // first plate is paid for, a framed coin is put down by the bar, boxed, with the date, the bar's name and
@@ -6762,6 +6769,33 @@ namespace OpenSeas
             }
         }
 
+        // SEASONAL DRESS FOR THE BAR
+        static readonly string[] dressNames = { "Spring", "Summer", "Fall", "Winter" };
+        static Material[] dressMats;
+
+        void DrawDress()
+        {
+            if (dressMats == null)
+            {
+                dressMats = new Material[dressNames.Length];
+                for (int i = 0; i < dressNames.Length; i++)
+                    dressMats[i] = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/Dress_" + dressNames[i], false) == null ? null : MaterialPool.MatFrom("OpenSeas/Cooking/Dress_" + dressNames[i], ShaderDatabase.Transparent);
+            }
+            Season season = GenLocalDate.Season(map);
+            int k = season == Season.Spring ? 0 : season == Season.Summer || season == Season.PermanentSummer ? 1 : season == Season.Fall ? 2 : season == Season.Winter || season == Season.PermanentWinter ? 3 : -1;
+            if (k < 0 || dressMats[k] == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.012f;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map)) continue;
+                IntVec2 sz = bar.RotatedSize;
+                Vector3 at = bar.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + sz.x * 0.5f - 0.25f, y, at.z + sz.z * 0.5f + 0.2f), Quaternion.identity, new Vector3(0.8f, 1f, 0.8f)), dressMats[k], 0);
+            }
+        }
+
         void DrawCertificates()
         {
             if (!certLooked) { certLooked = true; certDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName); }
@@ -6829,6 +6863,8 @@ namespace OpenSeas
             try { DrawShelves(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the kept bottles: " + e, 81223474); }
             if (bars.Count == 0) return;
+            try { DrawDress(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bar's seasonal dress: " + e, 81223557); }
             try { DrawTickets(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the order tickets: " + e, 81223390); }
             try { DrawSigns(); }
