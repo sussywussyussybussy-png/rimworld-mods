@@ -1573,3 +1573,23 @@ def shaved_ice():
 
 
 shaved_ice()
+
+
+def brass_plate():
+    # THE GOLD CARD'S SEAT: a small brass name plate, two screws, three engraved lines
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([70, 190, 442, 330], radius=22, fill=(92, 66, 22, 255))
+    d.rounded_rectangle([82, 200, 430, 318], radius=16, fill=(214, 172, 74, 255))
+    d.rounded_rectangle([82, 200, 430, 240], radius=16, fill=(238, 204, 112, 255))
+    for x in (112, 400):
+        d.ellipse([x - 12, 248, x + 12, 272], fill=(120, 88, 30, 255))
+        d.line([(x - 7, 253), (x + 7, 267)], fill=(70, 50, 16, 255), width=4)
+    d.line([(150, 246), (362, 246)], fill=(110, 80, 26, 255), width=10)
+    d.line([(170, 272), (342, 272)], fill=(110, 80, 26, 255), width=8)
+    d.line([(200, 294), (312, 294)], fill=(110, 80, 26, 255), width=6)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'BrassPlate.png')
+
+
+brass_plate()

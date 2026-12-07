@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE GOLD CARD'S SEAT (goldSeatIds, goldSeats, goldSeatNames; GoldSeat in Finished before the tip;
+// BarMap.DrawBrassPlates and the name in MapComponentOnGUI; BrassPlate.png). The seat a gold-card regular first
+// eats at once they hold the card is theirs at this bar from then on, with a message. Eating there again their
+// review is half a star better. A small brass plate is drawn at each named seat, with the name under it when the
+// camera is close, and the inspect text lists the names. A regular no longer one loses the plate.
+//
 // LAPSED REGULARS (Regulars.Lapsed, LapsedLine, WriteTo, CameBack, in BarProgress.cs; a button in the ledger
 // under the regulars, and in Finished at the tip). See there: a regular a season away is marked on the cards,
 // the best cook may write to them, and they come back hungry and curious, tipping a quarter more that once.
@@ -1422,6 +1428,9 @@ namespace OpenSeas
         public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
+        public List<int> goldSeatIds = new List<int>();          // THE GOLD CARD'S SEAT: whose, where, and the name on the plate
+        public List<IntVec3> goldSeats = new List<IntVec3>();
+        public List<string> goldSeatNames = new List<string>();
         public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
         public int tabLimit = 200;                  // the most a regular may owe
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
@@ -2063,6 +2072,18 @@ namespace OpenSeas
             Scribe_Values.Look(ref rattledWhy, "rattledWhy");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
+            Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
+            Scribe_Collections.Look(ref goldSeats, "goldSeats", LookMode.Value);
+            Scribe_Collections.Look(ref goldSeatNames, "goldSeatNames", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (goldSeatIds == null) goldSeatIds = new List<int>();
+                if (goldSeats == null) goldSeats = new List<IntVec3>();
+                if (goldSeatNames == null) goldSeatNames = new List<string>();
+                while (goldSeats.Count > goldSeatIds.Count) goldSeats.RemoveAt(goldSeats.Count - 1);
+                while (goldSeatNames.Count > goldSeatIds.Count) goldSeatNames.RemoveAt(goldSeatNames.Count - 1);
+                while (goldSeatIds.Count > Math.Min(goldSeats.Count, goldSeatNames.Count)) goldSeatIds.RemoveAt(goldSeatIds.Count - 1);
+            }
             Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
@@ -3889,6 +3910,26 @@ namespace OpenSeas
 
         // A diner has just been seated. If they hold a gold card and a season has passed, one of their
         // party is the friend of means they have brought, who goes to the head of the queue.
+        // THE GOLD CARD'S SEAT: true if this gold-card regular has just eaten in the seat that is theirs. The
+        // first seat they eat at with the card is named for them; plates of those no longer regulars come down.
+        bool GoldSeat(Pawn diner)
+        {
+            if (diner == null || !diner.Spawned) return false;
+            if (goldSeatIds == null) { goldSeatIds = new List<int>(); goldSeats = new List<IntVec3>(); goldSeatNames = new List<string>(); }
+            int at = goldSeatIds.IndexOf(diner.thingIDNumber);
+            if (!Regulars.Gold(diner))
+            {
+                if (at >= 0 && !Regulars.Is(diner)) { goldSeatIds.RemoveAt(at); goldSeats.RemoveAt(at); goldSeatNames.RemoveAt(at); }
+                return false;
+            }
+            if (at >= 0) return goldSeats[at] == diner.Position;
+            if (goldSeats.Contains(diner.Position)) return false;        // somebody else's plate is on this one
+            if (goldSeatIds.Count >= 8) { goldSeatIds.RemoveAt(0); goldSeats.RemoveAt(0); goldSeatNames.RemoveAt(0); }
+            goldSeatIds.Add(diner.thingIDNumber); goldSeats.Add(diner.Position); goldSeatNames.Add(diner.LabelShortCap);
+            Messages.Message(diner.LabelShort + ", who holds a gold card at " + Label + ", has named this seat as theirs. A brass plate with their name goes up at it; eating there their reviews will be half a star better.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return false;
+        }
+
         void GoldSeated(Pawn diner, int now)
         {
             if (BanquetOn || !Regulars.Gold(diner)) return;
@@ -6621,6 +6662,11 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
+            try
+            {
+                if (regular && !feast && GoldSeat(diner)) { stars = Mathf.Min(5f, stars + 0.5f); why += ", in the seat with their name on it"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
@@ -7215,6 +7261,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            if (goldSeatNames != null && goldSeatNames.Count > 0) sb.AppendLine("Seats with a brass plate: " + string.Join(", ", goldSeatNames.ToArray()));
             if (Rattled) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and is rattled: the first long wait tonight costs half a star more. A cup of tea before opening would settle them.");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
@@ -8697,6 +8744,33 @@ namespace OpenSeas
             }
         }
 
+        // THE GOLD CARD'S SEAT: a brass plate at each seat a gold-card regular has named.
+        static Material brassMat;
+        static bool brassTried;
+        void DrawBrassPlates()
+        {
+            if (!brassTried)
+            {
+                brassTried = true;
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BrassPlate", false) != null) brassMat = MaterialPool.MatFrom("OpenSeas/Cooking/BrassPlate", ShaderDatabase.Transparent);
+            }
+            if (brassMat == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.FloorEmplacement.AltitudeFor() + 0.02f;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || bar.goldSeats == null) continue;
+                for (int i = 0; i < bar.goldSeats.Count; i++)
+                {
+                    IntVec3 c = bar.goldSeats[i];
+                    if (!c.InBounds(map) || !view.Contains(c) || c.Fogged(map)) continue;
+                    Vector3 at = c.ToVector3Shifted();
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z - 0.36f), Quaternion.identity, new Vector3(0.45f, 1f, 0.45f)), brassMat, 0);
+                }
+            }
+        }
+
         // CLOSED SIGN: a small board on the counter of a bar that is shut.
         static Material closedMat;
         static bool closedTried;
@@ -8856,6 +8930,8 @@ namespace OpenSeas
             if (bars.Count == 0) return;
             try { DrawCrests(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the house crests: " + e, 81223575); }
+            try { DrawBrassPlates(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the brass plates: " + e, 81223631); }
             try { DrawClosed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
             try { DrawDress(); }
@@ -8870,6 +8946,27 @@ namespace OpenSeas
         public override void MapComponentOnGUI()
         {
             if (Find.CurrentMap != map || bars.Count == 0) return;
+            // THE GOLD CARD'S SEAT: the name on each brass plate, read from close to
+            try
+            {
+                if ((int)Find.CameraDriver.CurrentZoom <= (int)CameraZoomRange.Closest)
+                    for (int b = 0; b < bars.Count; b++)
+                    {
+                        Building_SushiBar plateBar = bars[b];
+                        if (plateBar == null || !plateBar.Spawned || plateBar.goldSeats == null) continue;
+                        for (int i = 0; i < plateBar.goldSeats.Count && i < plateBar.goldSeatNames.Count; i++)
+                        {
+                            IntVec3 c = plateBar.goldSeats[i];
+                            if (!c.InBounds(map) || c.Fogged(map)) continue;
+                            Vector3 under = c.ToVector3Shifted();
+                            under.z -= 0.5f;
+                            Vector2 plateAt = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                            plateAt.y = UI.screenHeight - plateAt.y;
+                            GenMapUI.DrawThingLabel(plateAt, plateBar.goldSeatNames[i], new Color(0.95f, 0.82f, 0.45f));
+                        }
+                    }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the names on the brass plates: " + e, 81223632); }
             // CHALKED PRICE: today's price of the dish of the house, under each signboard
             try
             {
