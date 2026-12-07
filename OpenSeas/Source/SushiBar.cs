@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RATTLED (rattledDay, rattledUsed, rattledWhy; Rattle in BarTick; Rattled; in Finished). The opposite of
+// collected. A host who that day was drafted, was bleeding, or got into a social fight is rattled for the
+// evening: the first long wait of the night costs half a star more than it would, and the review says the host
+// was not themselves. One wait a night. A cup of tea before opening puts it right: a host who is collected is
+// not rattled, whatever the day held. The bar's pane says when the host is rattled and why.
+//
 // TEA FOR THE COOK (dayCooks, dayCookN, dayCooksOf, topCook; cookTeaDay, cookTeaPending, steadyCook, steadyDay,
 // steadyUsed; DayCook in Finished, CookTea in BarTick, SteadyDish from Cooking.cs where a dish is judged). The
 // bar counts whose plates its diners ate each day. In the hour before opening, the cook who made most of
@@ -1373,6 +1379,9 @@ namespace OpenSeas
         public int teaBreakDay = -1;                // the day the host was last sent for a cup before opening
         public bool teaPending;                     // sent, and not yet seen to have drunk it
         public int collectedDay = -1;               // the day the host is collected for
+        public int rattledDay = -1;                 // RATTLED: the day (of the year) the host was shaken
+        public bool rattledUsed;                    // and the one long wait has been charged for it
+        public string rattledWhy;                   // what did it
         public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
@@ -2011,6 +2020,9 @@ namespace OpenSeas
                 while (dayCookN.Count < dayCooks.Count) dayCookN.Add(0);
             }
             Scribe_Values.Look(ref collectedUsed, "collectedUsed");
+            Scribe_Values.Look(ref rattledDay, "rattledDay", -1);
+            Scribe_Values.Look(ref rattledUsed, "rattledUsed");
+            Scribe_Values.Look(ref rattledWhy, "rattledWhy");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
             Scribe_Values.Look(ref barName, "barName");
@@ -3268,6 +3280,22 @@ namespace OpenSeas
 
         // The family meal: in the hour before opening, whoever of the host and the apprentice can is sent to eat a
         // staff meal from the stock ring.
+        // RATTLED: shaken today, not yet charged for, and no tea to put it right.
+        public bool Rattled { get { return Spawned && rattledDay == GenLocalDate.DayOfYear(Map) && !rattledUsed && collectedDay != rattledDay; } }
+
+        void Rattle()
+        {
+            if (!Spawned || host == null || !host.Spawned || host.Map != Map) return;
+            int day = GenLocalDate.DayOfYear(Map);
+            if (rattledDay == day) return;
+            string what = null;
+            if (host.Drafted) what = "was called to arms";
+            else if (host.InMentalState && host.MentalStateDef == MentalStateDefOf.SocialFighting) what = "got into a fight";
+            else if (host.health != null && host.health.hediffSet != null && host.health.hediffSet.BleedRateTotal > 0.01f) what = "was hurt";
+            if (what == null) return;
+            rattledDay = day; rattledUsed = false; rattledWhy = what;
+        }
+
         public bool Collected { get { return Spawned && collectedDay == GenLocalDate.DayOfYear(Map) && !collectedUsed; } }
 
         // TEA FOR THE COOK: one more plate of this cook's was eaten here today; yesterday's count names the top cook.
@@ -3603,6 +3631,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea break: " + e, 81223486); }
             try { CookTea(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the cook: " + e, 81223620); }
+            try { Rattle(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattled host: " + e, 81223621); }
             try
             {
                 dayInStock = false;
@@ -5961,6 +5991,13 @@ namespace OpenSeas
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
             else if (waited > 1200 && Collected) { collectedUsed = true; why += ", after a long wait that " + (host != null ? host.LabelShort : "the host") + ", collected, carried off without a ripple"; }
+            else if (waited > 1200 && Rattled)
+            {
+                // RATTLED
+                rattledUsed = true;
+                stars -= (seated ? 0.5f : 1f) + 0.5f;
+                why += ", after a long wait made worse by " + (host != null ? host.LabelShort : "the host") + ", who " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and was not themselves";
+            }
             else if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
             else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
             if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
@@ -7075,6 +7112,7 @@ namespace OpenSeas
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            if (Rattled) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and is rattled: the first long wait tonight costs half a star more. A cup of tea before opening would settle them.");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
