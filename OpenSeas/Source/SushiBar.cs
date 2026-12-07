@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// EMPTY CHAIR (hadPatronSeat, chairSlight; ChairWatch in BarTick; in the banquet's letter and Finished). A bar
+// with a patron remembers whether a patron's seat stands by it. If the seat was there and is gone (taken
+// down, burnt, or moved out of reach), the patron hears of it: a message says so at once. Their next banquet
+// starts half a star down, on every plate of the evening ("the patron's seat having been taken away"), and
+// the letter that books it says why. Putting a seat back before the banquet does not undo the slight, but
+// the patron sits in it. The slight is spent when that banquet ends, or if the patron is lost.
+//
 // THE PATRON SITS (patronPawn; chosen in Seat; in Finished). At a patron's banquet, with a patron's seat by the
 // bar that can be stood on, the first of the party to be seated is the patron. They are sent to the patron's
 // stool and not to the bar's own seat (which is kept for them all the same, so the count of seats is as it
@@ -3287,6 +3294,18 @@ namespace OpenSeas
         public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
+        public bool hadPatronSeat, chairSlight;     // EMPTY CHAIR
+        void ChairWatch()
+        {
+            if (patronName.NullOrEmpty()) { hadPatronSeat = false; chairSlight = false; return; }
+            bool there = BarProgress.PatronSeatNear(this) != null;
+            if (there) { hadPatronSeat = true; return; }
+            if (!hadPatronSeat) return;
+            hadPatronSeat = false;
+            if (chairSlight) return;
+            chairSlight = true;
+            Messages.Message("The patron's seat at " + Label + " is gone. " + patronName + " will hear of it: their next banquet starts half a star down.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+        }
         public int patronEvenings;                  // how many perfect evenings they have had here
         static readonly string[] patronFirst = { "Madame", "Lord", "Lady", "Captain", "Old", "Doctor", "Baron", "Mistress" };
         static readonly string[] patronLast = { "Okuda", "Vance", "Maro", "Sellick", "Itsuki", "Corbray", "Teng", "Halloran", "Mizuno", "Arkwright", "Sato", "Delacroix" };
@@ -3722,6 +3741,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextBanquet, "nextBanquet");
             Scribe_Values.Look(ref patronName, "patronName");
             Scribe_References.Look(ref patronPawn, "patronPawn");
+            Scribe_Values.Look(ref hadPatronSeat, "hadPatronSeat");
+            Scribe_Values.Look(ref chairSlight, "chairSlight");
             Scribe_Values.Look(ref weddingStage, "weddingStage");
             Scribe_Values.Look(ref weddingDay, "weddingDay", -1);
             Scribe_Values.Look(ref weddingGuests, "weddingGuests");
@@ -5276,6 +5297,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying the orders: " + e, 81223648); }
             try { ReopenNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reopening night: " + e, 81223676); }
+            try { ChairWatch(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty chair: " + e, 81223695); }
             try { TallySettle(false); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] settling the tally: " + e, 81223679); }
             try { HotNotice(); }
@@ -7208,7 +7231,7 @@ namespace OpenSeas
                 banquetUntil = now + 2 * Day;
                 banquetStage = 1;
                 Find.LetterStack.ReceiveLetter(patronName.NullOrEmpty() ? "A banquet at the sushi bar" : patronName + " books the bar",
-                    (patronName.NullOrEmpty() ? "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends." : patronName + ", the patron of " + Label + ", wants it for an evening again, as they do every season (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + " here so far, and the fee has grown with them). Fail them once and they will not be back.") + " They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way." + (BanquetWishes().Length > 0 ? "\n\n" + BanquetWishes().Trim() : "") + "\n\nDeclining costs nothing. The offer stands for two days.",
+                    (patronName.NullOrEmpty() ? "A magnate who has heard of " + Label + " wants it for an evening, for a party of friends." : patronName + ", the patron of " + Label + ", wants it for an evening again, as they do every season (" + patronEvenings + (patronEvenings == 1 ? " perfect evening" : " perfect evenings") + " here so far, and the fee has grown with them). Fail them once and they will not be back." + (chairSlight ? " They have heard that their seat at the bar was taken away, and are coming all the same, but not pleased: every plate of the evening starts half a star down." : "")) + " They ask for three courses: " + BanquetCourses(false) + ", " + banquetPer + " plates of each.\n\nIf you accept (the button is on the bar), the party comes at " + BanquetHour + "h on the second evening after, and the bar is theirs until it closes. Every guest eats course after course from the bar's stock, and each plate is paid for as usual. If every course is served in full and the evening's reviews average four stars or better, the magnate pays " + banquetPay + " silver besides and the bar's name rises. If not, it falls a long way." + (BanquetWishes().Length > 0 ? "\n\n" + BanquetWishes().Trim() : "") + "\n\nDeclining costs nothing. The offer stands for two days.",
                     LetterDefOf.PositiveEvent, new LookTargets(this));
             }
             else if (banquetStage == 1)
@@ -7291,6 +7314,7 @@ namespace OpenSeas
                     patronWords = "\n\n" + patronName + " was the bar's patron. They are not any more.";
                     patronName = null; patronEvenings = 0;
                 }
+                chairSlight = false;        // EMPTY CHAIR: spent
                 if (!patronName.NullOrEmpty()) nextBanquet = now + 15 * Day;
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's patron: " + e, 81223441); }
@@ -8406,6 +8430,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting with the teacher's knife: " + e, 81223691); }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
+            if (feast && chairSlight && !patronName.NullOrEmpty()) { stars -= 0.5f; why += ", the patron's seat having been taken away"; }       // EMPTY CHAIR
             if (feast && diner != null && diner == patronPawn) { stars += 1f; why += ", being " + patronName + ", the patron, served first and in their own seat"; }       // THE PATRON SITS
             else if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
             if (HerbsFresh)
