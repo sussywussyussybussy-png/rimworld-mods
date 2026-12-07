@@ -1695,3 +1695,16 @@ def spoken_tag():
 
 
 spoken_tag()
+
+
+def tank_bubble():
+    # THE TANK AT FEEDING TIME: one bubble, a pale ring with a glint
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([28, 28, 228, 228], fill=(220, 244, 250, 60), outline=(236, 250, 254, 220), width=18)
+    d.ellipse([70, 64, 116, 104], fill=(255, 255, 255, 230))
+    im.resize((32, 32), Image.LANCZOS).save(OUT + 'TankBubble.png')
+
+
+tank_bubble()

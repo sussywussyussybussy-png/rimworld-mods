@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TANK AT FEEDING TIME (feedRush, set in FeedTanks; in BarMap.DrawTankFish; TankBubble.png). For five
+// seconds of game time after a bar feeds its tank, the fish drawn in every tank by that bar leave their rounds
+// and crowd into the corner the food went in at (the far right), jostling a little, and a few bubbles rise
+// there. They ease in over the first second and back out over the last. Not saved: it is only a picture.
+//
 // FAT FISH (fedRun; Fatten, from FeedTanks; CompFishGrade.fattened). The bar counts the days running on which
 // its tank was fed. On the seventh the fish in the tanks by it have fattened: every stack there that is not
 // yet legendary and has not been fattened before comes out one specimen grade better, with a look rolled for
@@ -1815,6 +1820,8 @@ namespace OpenSeas
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
         public const int FeedScraps = 3, StarveDays = 3;
+        public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
+        public const int RushTicks = 300;
         public int fedRun;                                  // FAT FISH: days running the tank has been fed
         public int feedHour = -1;                           // FEEDING AS A SHOW: the hour the tank is fed at (-1: as soon as open)
         List<int> showSaw = new List<int>();                // the diners who watched today's feeding (not saved)
@@ -2039,6 +2046,7 @@ namespace OpenSeas
             bool was = TankStarved;
             Thing fed = scraps.stackCount > FeedScraps ? scraps.SplitOff(FeedScraps) : scraps;
             if (!fed.Destroyed) fed.Destroy(DestroyMode.Vanish);
+            feedRush = Find.TickManager.TicksGame + RushTicks;
             fedRun = tankFedDay == today - 1 ? fedRun + 1 : 1;
             tankFedDay = today;
             if (fedRun >= 7)
@@ -9370,6 +9378,29 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     Vector3 mid = tank.DrawPos;
                     float rx = Mathf.Max(0.18f, rect.Width * 0.5f - 0.3f), rz = Mathf.Max(0.14f, rect.Height * 0.5f - 0.32f);
                     int shown = 0;
+                    // THE TANK AT FEEDING TIME: how far into the corner the fish are (0 none, 1 all the way)
+                    float rush = 0f;
+                    int nowTick = Find.TickManager.TicksGame;
+                    for (int b = 0; b < bars.Count; b++)
+                    {
+                        Building_SushiBar fb = bars[b];
+                        if (fb == null || !fb.Spawned || fb.feedRush <= nowTick || !tank.Position.InHorDistOf(fb.Position, BarProgress.DecorRadius)) continue;
+                        int left = fb.feedRush - nowTick, gone = Building_SushiBar.RushTicks - left;
+                        rush = Mathf.Max(rush, Mathf.Clamp01(Mathf.Min(left, gone) / 60f));
+                    }
+                    Vector3 corner = new Vector3(mid.x + rx * 0.85f, y, mid.z + rz * 0.7f);
+                    if (rush > 0f)
+                    {
+                        if (!bubbleLooked) { bubbleLooked = true; if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/TankBubble", false) != null) bubbleMat = MaterialPool.MatFrom("OpenSeas/Cooking/TankBubble", ShaderDatabase.Transparent); }
+                        if (bubbleMat != null)
+                            for (int b = 0; b < 4; b++)
+                            {
+                                float up = Mathf.Repeat(time * (0.5f + b * 0.13f) + b * 0.29f, 1f);
+                                float size = (0.07f + b * 0.015f) * rush;
+                                Vector3 bp = new Vector3(corner.x - 0.12f + b * 0.07f + Mathf.Sin(time * 3f + b) * 0.02f, y + 0.01f, corner.z - 0.12f + up * 0.3f);
+                                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(bp, Quaternion.identity, new Vector3(size, 1f, size)), bubbleMat, 0);
+                            }
+                    }
                     foreach (IntVec3 c in rect)
                     {
                         List<Thing> here = c.GetThingList(map);
@@ -9385,6 +9416,12 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                             float a = time * pace + phase;
                             Vector3 at = new Vector3(mid.x + Mathf.Cos(a) * rx, y + shown * 0.001f, mid.z + Mathf.Sin(a * 1.3f) * rz);
                             bool left = Mathf.Sin(a) > 0f;          // heading the way it is going
+                            if (rush > 0f)
+                            {
+                                Vector3 to = new Vector3(corner.x - 0.1f - (shown % 3) * 0.13f + Mathf.Sin(time * 5f + phase) * 0.04f, at.y, corner.z - (shown / 3) * 0.14f + Mathf.Cos(time * 4f + phase) * 0.03f);
+                                at = Vector3.Lerp(at, to, rush);
+                                if (rush > 0.5f) left = false;      // all noses to the food
+                            }
                             Graphics.DrawMesh(left ? MeshPool.plane10Flip : MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(0.5f, 1f, 0.5f)), m, 0);
                             if (Building_SushiBar.Spoken(t, null))
                             {
@@ -9397,6 +9434,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 }
             }
         }
+        static Material bubbleMat;      // THE TANK AT FEEDING TIME: a bubble rising where the food went in
+        static bool bubbleLooked;
         static Material tagMat;         // RESERVED IN THE TANK: the paper tag over a fish that is spoken for
         static bool tagLooked;
 
