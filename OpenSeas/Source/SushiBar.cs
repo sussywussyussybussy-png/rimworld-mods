@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SAKE FIRST (in Finished, with the night owl's tip; owlBottles, owlTeas; the ledger). A night owl served on the
+// late shift asks for a bottle before any plate. With sake in reach they get one: it goes on the bill at
+// twice its price, is worth half a star, and the review says so. With none in reach they take tea if there
+// is a pot (nothing charged, nothing lost) and say that too; with neither, nothing is said. The ledger counts
+// the bottles opened for night owls, how many of those were poured after midnight, and the times tea had to
+// do instead.
+//
 // ASKED FOR BY NAME (exportHouse; houseSent; ExportFits, ExportHouseNote; where Exports makes an order; in
 // ExportReady, PackCrate, ShipExportNow, CrateBack). When an export order goes out with bottles that carry a
 // house's label (HouseLabel.cs), the buyer's faction remembers the house. Their next order, if it is for
@@ -2460,6 +2467,7 @@ namespace OpenSeas
         public Dictionary<string, int> UsedYesterday { get { UseTurn(); return usedWas; } }
         public bool tastingFree;                    // ON THE HOUSE
         public int tastingGiven;
+        public int owlBottles, owlAfterMidnight, owlTeas;       // SAKE FIRST
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
         public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
@@ -3213,6 +3221,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref icedSakes, "icedSakes");
             Scribe_Values.Look(ref pauperPickles, "pauperPickles");
             Scribe_Values.Look(ref tastingSold, "tastingSold");
+            Scribe_Values.Look(ref owlBottles, "owlBottles");
+            Scribe_Values.Look(ref owlAfterMidnight, "owlAfterMidnight");
+            Scribe_Values.Look(ref owlTeas, "owlTeas");
             Scribe_Values.Look(ref tastingFree, "tastingFree");
             Scribe_Values.Look(ref tastingGiven, "tastingGiven");
             Scribe_Values.Look(ref tastingStayed, "tastingStayed");
@@ -8365,6 +8376,23 @@ namespace OpenSeas
                 tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a night owl glad to find a light on";
                 try
                 {
+                    // SAKE FIRST
+                    Thing owlSake = InReach("OS_Sake");
+                    if (owlSake != null)
+                    {
+                        price += owlSake.MarketValue * 2f;
+                        UseNote(owlSake);
+                        Thing owlBottle = owlSake.stackCount > 1 ? owlSake.SplitOff(1) : owlSake;
+                        if (!owlBottle.Destroyed) owlBottle.Destroy(DestroyMode.Vanish);
+                        stars += 0.5f; why += ", who asked for a bottle before any plate and got one";
+                        owlBottles++;
+                        if (GenLocalDate.HourOfDay(Map) < 6) owlAfterMidnight++;
+                    }
+                    else if (InReach("OS_TeaPot") != null) { why += ", who asked for a bottle, found none and took tea"; owlTeas++; }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] sake first: " + e, 81223686); }
+                try
+                {
                     ThoughtDef coin = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_NightOwlTip");
                     if (coin != null && host != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(coin);
                 }
@@ -10321,6 +10349,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
+            if (bar.owlBottles + bar.owlTeas > 0) houseLines.Add("Bottles opened for night owls: " + bar.owlBottles + " (" + bar.owlAfterMidnight + " after midnight)" + (bar.owlTeas > 0 ? "; " + bar.owlTeas + " asked and had to take tea." : "."));
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
