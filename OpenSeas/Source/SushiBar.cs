@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE PATRON SITS (patronPawn; chosen in Seat; in Finished). At a patron's banquet, with a patron's seat by the
+// bar that can be stood on, the first of the party to be seated is the patron. They are sent to the patron's
+// stool and not to the bar's own seat (which is kept for them all the same, so the count of seats is as it
+// was), "The patron takes their seat" shows over them, and being first seated they are first served. Their
+// own review is half a star better and says who they are. With no patron, no patron's seat, or the stool
+// blocked, the banquet seats everyone at the bar as before. The mark is dropped when the banquet is over.
+//
 // PUPIL RETURNS THE VISIT (returnDue, returnUntil; set in MasterJudge; ReturnVisit in BarTick; OS_PupilReturned).
 // A season (fifteen days) after a master's visit that went well, the pupil is asked to cook one plate for the
 // teacher's bar. A letter says so. For the next five days, any dish the pupil cooked themselves that lies in
@@ -3279,6 +3286,7 @@ namespace OpenSeas
         public bool whiteWorks;                     // FIREWORKS FOR A WEDDING: the bursts still to go up are white and gold
         public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
+        public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
         public int patronEvenings;                  // how many perfect evenings they have had here
         static readonly string[] patronFirst = { "Madame", "Lord", "Lady", "Captain", "Old", "Doctor", "Baron", "Mistress" };
         static readonly string[] patronLast = { "Okuda", "Vance", "Maro", "Sellick", "Itsuki", "Corbray", "Teng", "Halloran", "Mizuno", "Arkwright", "Sato", "Delacroix" };
@@ -3713,6 +3721,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref banquetStars, "banquetStars");
             Scribe_Values.Look(ref nextBanquet, "nextBanquet");
             Scribe_Values.Look(ref patronName, "patronName");
+            Scribe_References.Look(ref patronPawn, "patronPawn");
             Scribe_Values.Look(ref weddingStage, "weddingStage");
             Scribe_Values.Look(ref weddingDay, "weddingDay", -1);
             Scribe_Values.Look(ref weddingGuests, "weddingGuests");
@@ -5704,11 +5713,26 @@ namespace OpenSeas
         void Seat(Pawn guest, int i)
         {
             if (DineDef == null) return;
-            Job j = JobMaker.MakeJob(DineDef, this, SeatCell(i));
+            // THE PATRON SITS
+            IntVec3 sitAt = SeatCell(i);
+            bool asPatron = false;
+            try
+            {
+                if (!BanquetOn) patronPawn = null;
+                else if (!patronName.NullOrEmpty() && (patronPawn == null || patronPawn.Dead || !patronPawn.Spawned || patronPawn.Map != Map))
+                {
+                    Thing stool = BarProgress.PatronSeatNear(this);
+                    if (stool != null && stool.Position.Standable(Map) && stool.Position.GetFirstPawn(Map) == null && guest.CanReach(stool.Position, PathEndMode.OnCell, Danger.Some))
+                    { sitAt = stool.Position; asPatron = true; }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron sits: " + e, 81223694); sitAt = SeatCell(i); asPatron = false; }
+            Job j = JobMaker.MakeJob(DineDef, this, sitAt);
             j.count = i;
             guest.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true);
             if (guest.CurJobDef != DineDef) return;
             seats[i] = guest;
+            if (asPatron) { patronPawn = guest; MoteMaker.ThrowText(guest.DrawPos, Map, "The patron takes their seat", new Color(1f, 0.82f, 0.35f), 5f); }
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
             Rival.Seated(this, guest, Find.TickManager.TicksGame);
             if (BookedNow)
@@ -8382,7 +8406,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting with the teacher's knife: " + e, 81223691); }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
-            if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
+            if (feast && diner != null && diner == patronPawn) { stars += 1f; why += ", being " + patronName + ", the patron, served first and in their own seat"; }       // THE PATRON SITS
+            else if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
             if (HerbsFresh)
             {
                 // NAMED HERBS
