@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ROUND IN RETURN (ReturnRound, in Finished before the tip). A diner who was poured a cup in a regular's round
+// and then gives five stars buys that regular's next bottle, one time in three, if the bar has sake in its
+// stock and the regular has no bottle standing: a bottle comes out of the stock and goes on the shelf in
+// the regular's name at once, the bar is paid twice its price there and then, and the review says so.
+//
 // THE TOAST (Toast, from the round in Finished; OS_BarToast, OS_ToastedWith). When a regular stands the bar a
 // round from their own bottle and the host is at their post, the host raises a cup with them: a small good
 // mood for the host for a day, every diner seated thinks a little better of the host (a social memory), a
@@ -4016,6 +4021,28 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- round in return
+        // ROUND IN RETURN: this diner buys the next bottle of the regular who poured for them. What the review adds.
+        string ReturnRound(Pawn diner, string pourer)
+        {
+            if (!Rand.Chance(1f / 3f)) return "";
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return "";
+            Pawn r = null;
+            for (int i = 0; i < w.regulars.Count; i++)
+                if (w.regulars[i] != null && !w.regulars[i].Dead && w.regulars[i].LabelShort == pourer) { r = w.regulars[i]; break; }
+            if (r == null || r == diner || Regulars.HasBottle(r)) return "";
+            Thing sake = Sake();
+            if (sake == null) return "";
+            int paid = Mathf.Max(1, Mathf.RoundToInt(sake.MarketValue * 2f));
+            Thing kept = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
+            if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
+            Regulars.KeepBottle(r, true);
+            Pay(paid);
+            Messages.Message(diner.LabelShort + " has bought " + r.LabelShort + "'s next bottle at " + Label + ", in return for the round: it is on the shelf in their name, and " + paid + " silver is paid.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            return ", and bought " + r.LabelShort + "'s next bottle in return (" + paid + " silver)";
+        }
+
         // ---- the toast
         // THE TOAST: the host joins a round if they are at their post. True if they did.
         bool Toast(Pawn pourer)
@@ -5978,6 +6005,8 @@ namespace OpenSeas
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
+            try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
