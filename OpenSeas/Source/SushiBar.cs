@@ -5126,6 +5126,7 @@ namespace OpenSeas
                 int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
                 if (courses >= 3 && !feast) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a tasting of " + (courses == 3 ? "three" : courses == 4 ? "four" : courses == 5 ? "five" : "six") + " courses"; }
             }
+            if (tea || drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (shaved) silver += 3;

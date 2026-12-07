@@ -206,7 +206,56 @@ def firework(name, seed):
         t += rnd.uniform(0.004, 0.02) * (1.0 + t * 2.5)
     save(name, l, r)
 
+# ---- the pot and the cup: a low simmer for the stews and the stock pot (a loop, as the pan is), and the short
+# pour of tea or sake into a cup at the bar.
+
+def simmer(name, seed):
+    rnd = random.Random(seed); body = int(3.0 * RATE); fade = int(0.4 * RATE); n = body + fade
+    l = [0.0] * n; r = [0.0] * n
+    lp = 0.0
+    for i in range(n):                                      # the roll of the water: noise with the top taken off
+        lp += (rnd.uniform(-1, 1) - lp) * 0.015
+        l[i] += lp * 0.9; r[i] += lp * 0.9
+    t = 0.0
+    while t < n / float(RATE) - 0.09:                       # the bubbles: short notes that rise as they break
+        n0 = int(t * RATE); f = rnd.uniform(170, 420); g = rnd.uniform(0.08, 0.2); pan = rnd.uniform(0.25, 0.75)
+        ph = 0.0
+        for i in range(n0, n0 + int(0.07 * RATE)):
+            tt = (i - n0) / float(RATE)
+            ph += 2 * math.pi * (f * (1.0 + 5.0 * tt)) / RATE
+            s = g * math.sin(ph) * math.sin(math.pi * tt / 0.07) ** 2
+            l[i] += s * (1 - pan); r[i] += s * pan
+        t += rnd.uniform(0.03, 0.16)
+    for i in range(fade):
+        k = i / float(fade)
+        l[i] = l[i] * k + l[body + i] * (1 - k); r[i] = r[i] * k + r[body + i] * (1 - k)
+    save(name, l[:body], r[:body])
+
+def pour(name, seed):
+    rnd = random.Random(seed); secs = rnd.uniform(0.8, 1.0); n = int((secs + 0.25) * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    bp = 0.0; bp2 = 0.0; prev = 0.0; ph = 0.0
+    for i in range(n):
+        t = i / float(RATE)
+        k = min(1.0, t / secs)
+        env = min(1.0, t * 30) * (1.0 if t < secs else math.exp(-(t - secs) * 30))
+        x = rnd.uniform(-1, 1)
+        # the stream: noise through a narrow band that climbs as the cup fills
+        f = 700 + 1500 * k
+        w = 2 * math.pi * f / RATE
+        bp += w * (x - bp - 0.35 * bp2); bp2 += w * bp
+        hp = 0.6 * (x - prev); prev = x
+        # the cup itself singing, higher as the air in it shrinks
+        ph += 2 * math.pi * (420 + 900 * k * k) / RATE
+        s = env * (bp2 * 0.5 + hp * 0.12 + math.sin(ph) * 0.07 * (0.5 + 0.5 * math.sin(t * 90 + seed)))
+        l[i] = s; r[i] = s * 0.92
+    save(name, l, r)
+
 if __name__ == '__main__':
+    simmer('Simmer1', 51)
+    pour('Pour1', 52)
+    pour('Pour2', 53)
+
     knife('Knife1', 31)
     sizzle('Sizzle1', 32)
     firework('Firework1', 41)

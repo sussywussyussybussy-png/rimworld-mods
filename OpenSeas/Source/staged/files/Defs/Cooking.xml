@@ -495,7 +495,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_FishStew</defName>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
     <label>make fish stew</label>
     <description>Simmer fish with vegetables. Any fish will do; finer and fresher fish make a better dish.</description>
     <jobString>Making fish stew.</jobString>
@@ -2418,7 +2418,7 @@
     <requiredGiverWorkType>Cooking</requiredGiverWorkType>
     <workSkill>Cooking</workSkill>
     <effectWorking>Cook</effectWorking>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
     <workAmount>1200</workAmount>
     <allowMixingIngredients>true</allowMixingIngredients>
     <ingredients>
@@ -2451,7 +2451,7 @@
 
   <RecipeDef ParentName="OS_DishRecipeBase">
     <defName>OS_Dish_Make_FishStewStock</defName>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
     <label>make fish stew with stock</label>
     <description>Simmer fish with vegetables in a pot of fish stock instead of water. The stew comes out a step finer than the same fish would make without it.</description>
     <jobString>Making fish stew.</jobString>
@@ -3332,7 +3332,7 @@
     <requiredGiverWorkType>Cooking</requiredGiverWorkType>
     <workSkill>Cooking</workSkill>
     <effectWorking>Cook</effectWorking>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
     <workAmount>1200</workAmount>
     <allowMixingIngredients>true</allowMixingIngredients>
     <ingredients>
@@ -3536,7 +3536,7 @@
   </ThingDef>
 
   <!-- KITCHEN SOUNDS: what a cook at work sounds like. The dish recipes' base plays the knife; grilled fish, tempura,
-       grilled frames and the staff meal play the pan; the stews keep the game's own cooking sound. -->
+       grilled frames and the staff meal play the pan; the stews, the stock pot, simmered frames and miso play the simmer. -->
   <SoundDef>
     <defName>OS_Kitchen_Knife</defName>
     <sustain>True</sustain>
@@ -4739,7 +4739,7 @@
     <requiredGiverWorkType>Cooking</requiredGiverWorkType>
     <workSkill>Cooking</workSkill>
     <effectWorking>Cook</effectWorking>
-    <soundWorking>Recipe_CookMeal</soundWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
     <workAmount>1600</workAmount>
     <allowMixingIngredients>true</allowMixingIngredients>
     <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
@@ -4905,4 +4905,43 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- SIMMER AND POUR (BarAudio.py: simmer, pour): the pot's low bubbling for the stews and the stock, and the
+       pour of tea or sake into a diner's cup (Building_SushiBar.Finished). -->
+  <SoundDef>
+    <defName>OS_Kitchen_Simmer</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Simmer1</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>14</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>4</min><max>24</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_Pour</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Pour1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Pour2</clipPath></li>
+        </grains>
+        <volumeRange><min>18</min><max>22</max></volumeRange>
+        <pitchRange><min>0.94</min><max>1.06</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>
