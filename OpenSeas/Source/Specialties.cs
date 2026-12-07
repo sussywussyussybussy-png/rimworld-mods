@@ -312,7 +312,6 @@ namespace OpenSeas
                     if (d.defName == FishKinds.Pattern || FishKinds.OfRace(d) != null) continue;       // a fish animal gives fish
                     bool boss = d.defName.StartsWith("OS_") && d.race.baseBodySize > 8f;
                     if (!IsSea(d, kinds)) { land.Add(meat); continue; }
-                    if (d.label != null && d.label.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) >= 0) continue;    // a boss's dead form: not a creature to cook
                     if (boss || meat.defName == null || meat.defName.StartsWith("OS_")) continue;        // the great creatures have dishes of their own
                     if (meat.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(meat.thingClass)) continue;
                     ThingDef had;
