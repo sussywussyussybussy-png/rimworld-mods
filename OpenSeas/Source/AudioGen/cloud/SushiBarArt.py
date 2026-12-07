@@ -1755,3 +1755,21 @@ def export_crate():
 
 
 export_crate()
+
+
+def teachers_knife():
+    # TEACHER'S KNIFE: a long single-edged fish knife lying corner to corner, dark wooden handle, pale collar
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(70, 420), (96, 446), (360, 196), (372, 150), (330, 166)], fill=(0, 0, 0, 60))            # shadow
+    d.polygon([(64, 404), (92, 432), (366, 172), (392, 96), (322, 148)], fill=(206, 212, 220, 255))        # the blade
+    d.polygon([(64, 404), (322, 148), (392, 96), (340, 142), (78, 418)], fill=(236, 240, 244, 255))        # its edge, lighter
+    d.line([(96, 420), (360, 168)], fill=(170, 178, 188, 255), width=4)
+    d.polygon([(322, 148), (366, 172), (386, 152), (342, 128)], fill=(226, 214, 190, 255))                 # the collar
+    d.polygon([(342, 128), (386, 152), (462, 80), (430, 44)], fill=(74, 48, 34, 255))                      # the handle
+    d.line([(360, 132), (444, 62)], fill=(104, 70, 48, 255), width=8)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'TeachersKnife.png')
+
+
+teachers_knife()

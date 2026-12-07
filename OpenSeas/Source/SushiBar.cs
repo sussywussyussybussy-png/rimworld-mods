@@ -110,6 +110,8 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TEACHER'S KNIFE: see TeachersKnife.cs. Given in OpenForGraduate; a quarter star in Finished while one is in reach.
+//
 // FAMILY TREE (FamilyTree, TaughtBy, AllBars; the ledger's house lines; BarWorld.threeHouses, FameScroll.cs). The
 // ledger of any bar in a lineage shows the whole line: the first house at the top, each pupil's bar under
 // its teacher's, a step further in for each generation, every bar with its reputation and its host, and this
@@ -3687,6 +3689,16 @@ namespace OpenSeas
             host = g;
             reputation = Mathf.Clamp(w.graduateRep, 0f, 100f);
             teacher = w.graduateTeacher; teacherHouse = w.graduateHouse; lineageLeft = teacher == null ? 0 : 10;
+            try
+            {
+                // TEACHER'S KNIFE
+                if (teacher != null && !teacher.Dead)
+                {
+                    Thing knife = CompTeachersKnife.Give(teacher, InteractionCell, map);
+                    if (knife != null) Messages.Message(teacher.LabelShort + " has handed " + g.LabelShort + " a knife of their own for the new bar. Keep it within reach of " + Label + ": every plate is the better for it.", new LookTargets(knife), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the teacher's knife: " + e, 81223690); }
             w.graduateTeacher = null; w.graduateHouse = null;
             w.graduate = null;
             Find.LetterStack.ReceiveLetter(g.LabelShort + "'s own bar", g.LabelShort + " has a bar of their own. It opens with a reputation of " + reputation.ToString("0") + ", because people know who taught them. Give it a name and a stock of its own.", LetterDefOf.PositiveEvent, new LookTargets(this));
@@ -8233,6 +8245,14 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] two-year soy at the bar: " + e, 81223523); }
             bool pickledPauper = !feast && purse == Diners.Pauper && def != null && def.defName == PickledName;
             if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
+            try
+            {
+                // TEACHER'S KNIFE
+                Thing handed = InReach(CompTeachersKnife.KnifeName);
+                CompTeachersKnife handedComp = handed == null ? null : handed.TryGetComp<CompTeachersKnife>();
+                if (handedComp != null && !feast) { stars += 0.25f; why += ", cut with the knife " + handedComp.Whose + " handed on"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cutting with the teacher's knife: " + e, 81223691); }
             if (lineageLeft > 0 && !feast) { lineageLeft--; stars += 0.25f; string line = LineageLine() ?? "Of the house."; why += ", at a new bar o" + line.Substring(1).TrimEnd('.'); }
             if (feast && !patronName.NullOrEmpty() && BarProgress.PatronSeatNear(this) != null) { stars += 0.5f; why += ", with the patron in their own seat"; }
             if (HerbsFresh)
