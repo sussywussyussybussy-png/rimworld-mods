@@ -49,6 +49,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// SCENT OF THE WHALE (Perfumed; in TakePilot, PickTarget and StartCircling). Ambergris came out of a whale,
+// and one who wears the perfume made from it (the OS_Perfumed memory, six days from the bottle) smells of its
+// own kind. Such a one, swimming or among the crew of a boat, can take a pilot fish with half the chance of
+// being noticed (one in six, not one in three); the risen whale is slower to choose them (they count as half
+// as far again away when it picks whom to turn on); and if it does turn on them, an ordinary fight is a fifth
+// shorter before it breaks off. None of this moves the scarred whale, which fights to the end.
+//
 // THE WAKE (wakeUntil; in End, read by FishGrade.RollGrade and the catch board). Shoals follow the Devil Whale
 // and feed on what it stirs up. When it leaves a map, for a day (two if it rose and fought, three if it died
 // there) fish caught while the wake lasts are finer specimens: each is rolled twice and the better kept. A
@@ -415,9 +422,11 @@ namespace OpenSeas
             bool carried = false;
             try { carried = p.inventory != null && p.inventory.innerContainer.TryAdd(fish); } catch (Exception) { }
             if (!carried) GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
-            bool noticed = Rand.Chance(0.33f);
+            bool scent = false;
+            try { scent = Perfumed(p); } catch (Exception) { }
+            bool noticed = Rand.Chance(scent ? 0.167f : 0.33f);
             Messages.Message(p.LabelShortCap + " has taken a pilot fish from the Devil Whale's flank: " + what + (carried ? ", stowed." : ", in the water beside them.")
-                + (noticed ? " The whale has noticed." : pilotLeft > 0 ? " It has not noticed. " + pilotLeft + " still swim there." : " It has not noticed."),
+                + (scent && !noticed ? " They smell of ambergris." : "") + (noticed ? " The whale has noticed." : pilotLeft > 0 ? " It has not noticed. " + pilotLeft + " still swim there." : " It has not noticed."),
                 new LookTargets(p), noticed ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, true);
             if (noticed) Provoke(p);
         }
@@ -1130,6 +1139,17 @@ namespace OpenSeas
         {
             mode = Mode.Circling; modeTick = 0;
             if (fresh) { fightEnd = scarredRun ? int.MaxValue : tick + Rand.RangeInclusive(7000, 11000); orbit = ValidTarget(target) ? target.DrawPos : head; }
+            if (fresh && !scarredRun)
+            {
+                // SCENT OF THE WHALE
+                bool scent = false;
+                try { scent = Perfumed(target); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the scent of the whale: " + e, 81223562); }
+                if (scent)
+                {
+                    fightEnd = tick + (fightEnd - tick) * 4 / 5;
+                    Messages.Message("The Devil Whale has the smell of ambergris from " + target.LabelShort + ". It is angry, but not for as long.", new LookTargets(target), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
             nextAttack = tick + Rand.RangeInclusive(300, 600);
         }
 
@@ -1244,9 +1264,28 @@ namespace OpenSeas
                 float d = (p.DrawPos - head).magnitude;
                 if (d > 90f) continue;
                 float score = d * (p.Faction == Faction.OfPlayer || PirateShips.IsPirateShip(p) ? 0.6f : 1f) * (Mover.IsVehicle(p) ? 0.8f : 1f);
+                try { if (!scarredRun && Perfumed(p)) score *= 1.5f; } catch (Exception) { }     // SCENT OF THE WHALE
                 if (score < bestScore) { bestScore = score; best = p; }
             }
             return best;
+        }
+
+        // SCENT OF THE WHALE: this one, or somebody in this boat's crew, wears ambergris perfume.
+        public static bool Perfumed(Thing t)
+        {
+            Pawn p = t as Pawn;
+            if (p == null) return false;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Perfumed");
+            if (th == null) return false;
+            if (Mover.IsVehicle(p))
+            {
+                List<Pawn> crew = ShipSpawner.CrewOf(p);
+                if (crew == null) return false;
+                for (int i = 0; i < crew.Count; i++)
+                    if (crew[i] != null && crew[i].needs != null && crew[i].needs.mood != null && crew[i].needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null) return true;
+                return false;
+            }
+            return p.needs != null && p.needs.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
         }
 
         static float TargetRadius(Thing t)
