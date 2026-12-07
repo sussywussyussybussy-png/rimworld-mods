@@ -36,6 +36,7 @@ namespace OpenSeas
         static readonly Dictionary<ThingDef, ThingDef> byIngredient = new Dictionary<ThingDef, ThingDef>();
         static readonly Dictionary<ThingDef, ThingDef> ingredientOf = new Dictionary<ThingDef, ThingDef>();
         static readonly Dictionary<ThingDef, int> styles = new Dictionary<ThingDef, int>();
+        static readonly Dictionary<string, ThingDef> byLabel = new Dictionary<string, ThingDef>();
         static readonly List<ThingDef> meats = new List<ThingDef>();
         static readonly List<ThingDef> ingredients = new List<ThingDef>();
         static ThingDef pattern;
@@ -52,8 +53,10 @@ namespace OpenSeas
         // Is the meat or fish of this specialty on that map, so the bar may be asked for it?
         public static bool Stocked(ThingDef dish, Map map)
         {
-            ThingDef i = IngredientOf(dish);
-            return i != null && map != null && map.listerThings.ThingsOfDef(i).Count > 0;
+            if (dish == null || map == null) return false;
+            foreach (KeyValuePair<ThingDef, ThingDef> kv in byIngredient)      // two mods' walruses share one dish
+                if (kv.Value == dish && map.listerThings.ThingsOfDef(kv.Key).Count > 0) return true;
+            return false;
         }
 
         public static void Patch(Harmony h, List<string> notes)
@@ -118,8 +121,8 @@ namespace OpenSeas
             S("seal sealion", "{0} flipper pie", "PressedCake", Diners.Grilled, 0.2f, 1f, "The flippers braised until they give, then baked under a lid of pastry. An old sealers' dish, and a heavy one."),
             S("otter", "braised {0}", "Hotpot", Diners.Stew, 0.1f, 1f, "Dark meat braised in its own stock with kelp and pepper."),
             S("manatee dugong", "{0} pot roast", "Hotpot", Diners.Stew, 0.2f, 1f, "A great slab of mild meat roasted in a lidded pot with whatever else there is."),
-            S("narwhal beluga dolphin porpoise orca whale", "{0} steak", "GrilledFish", Diners.Grilled, 0.15f, 1.15f, "A thick dark steak cut across the grain and seared hard, red in the middle."),
             S("shark", "{0} fin soup", "Hotpot", Diners.Stew, 0f, 1.4f, "The fin and the meat simmered for a day in a clear broth. Prized well beyond what it feeds."),
+            S("narwhal beluga dolphin porpoise orca whale", "{0} steak", "GrilledFish", Diners.Grilled, 0.15f, 1.15f, "A thick dark steak cut across the grain and seared hard, red in the middle."),
             S("crab", "{0} cakes", "Tempura", Diners.Fried, 0f, 1.2f, "The picked meat bound with a little egg and crumb and fried in rounds."),
             S("lobster crayfish shrimp prawn krill", "{0} tails in butter", "GrilledFish", Diners.Grilled, 0f, 1.3f, "The tails split and grilled with butter spooned over them as they cook."),
             S("turtle", "{0} soup", "FishStew", Diners.Stew, 0.1f, 1.2f, "A clear, dark soup of the meat and the jelly under the shell. A soup for feasts."),
@@ -134,7 +137,41 @@ namespace OpenSeas
             S("isopod", "boiled {0}", "StaffMeal", Diners.Stew, 0.1f, 0.9f, "Boiled whole in salted water and cracked open at the table, as a crab is."),
             S("penguin gull seagull pelican albatross cormorant puffin petrel tern auk gannet", "roast {0}", "GrilledFish", Diners.Grilled, 0.1f, 1f, "Roasted whole until the skin crackles. The meat is dark and tastes of the sea."),
         };
-        static readonly Style_ animalDefault = S("", "{0} hotpot", "Hotpot", Diners.Stew, 0.1f, 1f, "The meat cut into pieces and cooked at the table in a pot of stock with vegetables, a few at a time.");
+        // Names only: these keys say what dish a creature of the sea makes, but not that a creature is of the sea (a
+        // "krait" or a "serpent" may live on land). Looked at after animalStyles.
+        static readonly Style_[] moreStyles =
+        {
+            S("megalodon", "{0} fin soup", "Hotpot", Diners.Stew, 0.05f, 1.5f, "The fin of something that should be long extinct, simmered for a day in a clear broth."),
+            S("swordfish sawfish", "{0} steak", "GrilledFish", Diners.Grilled, 0.15f, 1.2f, "A thick steak cut across the body and grilled quickly, so it stays moist."),
+            S("plesiosaur leviathan", "{0} steak", "GrilledFish", Diners.Grilled, 0.2f, 1.3f, "A steak off something that has no business still being alive, seared over a hard flame."),
+            S("serpent krait", "{0} kabayaki", "GrilledFish", Diners.Grilled, 0f, 1.2f, "Split, skewered and grilled over coals with a sweet sauce, as eel is."),
+            S("tuna", "{0} tataki", "SashimiPlatter", Diners.Raw, 0f, 1.35f, "The loin seared for a moment on every side and sliced, raw within a ring of grey."),
+            S("sunfish", "{0} sashimi", "SashimiPlatter", Diners.Raw, -0.05f, 1.2f, "The pale, firm flesh sliced thin and eaten raw with soy and ginger."),
+            S("barracuda", "grilled {0}", "GrilledFish", Diners.Grilled, 0f, 1.05f, "Cut into thick pieces and grilled over charcoal with lime."),
+            S("grouper", "steamed {0}", "Hotpot", Diners.Stew, 0f, 1.2f, "Steamed whole with ginger and scallion, then hot oil poured over at the table."),
+            S("puffer pufferfish fugu", "{0} usuzukuri", "SashimiPlatter", Diners.Raw, -0.1f, 1.7f, "Cut so thin the plate shows through, by a hand that knows where the poison lies."),
+            S("seahorse", "{0} tonic soup", "FishStew", Diners.Stew, -0.1f, 1.3f, "Dried, then simmered into a dark tonic broth that old sailors swear by."),
+            S("sardine", "salted {0} on toast", "PickledFish", Diners.Raw, 0.05f, 0.9f, "Salted overnight, laid on toasted bread with oil. Cheap, quick and good."),
+            S("anglerfish angler monkfish", "{0} nabe", "Hotpot", Diners.Stew, 0.1f, 1.15f, "Every part of it, liver and all, cooked at the table in a pot of miso broth."),
+            S("fangtooth viperfish dragonfish hatchetfish", "{0} miso soup", "FishStew", Diners.Stew, 0f, 1.05f, "A deep-water fish, hard to look at and good to eat, simmered in miso."),
+            S("coelacanth", "slow-braised {0}", "Hotpot", Diners.Stew, 0.1f, 1.4f, "A fish older than the shores, braised for hours until the tough flesh gives."),
+            S("blobfish", "{0} jelly broth", "FishStew", Diners.Stew, 0f, 1f, "It melts as it cooks into a soft, rich broth. Better than it looks; anything would be."),
+            S("siphonophore", "{0} salad", "Chirashi", Diners.Raw, -0.2f, 1.15f, "Shredded thin, salted, rinsed and dressed with vinegar and sesame."),
+            S("slug pig", "pickled {0}", "PickledFish", Diners.Raw, -0.1f, 1f, "Sliced and pickled in brine and chilli until it is something people will eat."),
+        };
+
+        // a creature of the sea with "fish" at the end of its name: clownfish, surgeonfish, reef fish
+        static readonly Style_ fishDefault = S("", "{0} ceviche", "Chirashi", Diners.Raw, -0.05f, 1.1f, "Cut raw and cured in lime juice with onion and chilli until it turns white at the edges.");
+
+        static Style_ NameStyle(List<string> w)
+        {
+            Style_ s = Match(w, animalStyles) ?? Match(w, moreStyles);
+            if (s != null) return s;
+            for (int i = 0; i < w.Count; i++) if (w[i].EndsWith("fish")) return fishDefault;
+            return null;
+        }
+
+        static readonly Style_ animalDefault =S("", "{0} hotpot", "Hotpot", Diners.Stew, 0.1f, 1f, "The meat cut into pieces and cooked at the table in a pot of stock with vegetables, a few at a time.");
 
         static Style_ FishStyle(ThingDef fish)
         {
@@ -155,7 +192,7 @@ namespace OpenSeas
                 case "Fish_Flounder": return S("", "{0} in brown butter", "GrilledFish", Diners.Grilled, 0f, 1.2f, "Dusted with flour and fried whole in butter taken just to brown, with lemon.");
                 case "Fish_Toxfish": return S("", "{0} usuzukuri", "SashimiPlatter", Diners.Raw, -0.1f, 1.7f, "Cut so thin the plate shows through, by a hand that knows where the poison lies. A dare, and a delicacy.");
             }
-            Style_ s = Match(Words(fish), animalStyles);
+            Style_ s = NameStyle(Words(fish));
             return s ?? S("", "{0} donburi", "Chirashi", Diners.Raw, 0f, 1.05f, "The fish cut and laid over a bowl of rice with a little sauce.");
         }
 
@@ -165,6 +202,13 @@ namespace OpenSeas
             var w = new List<string>();
             Split(d.defName, w);
             Split(d.label, w);
+            // and the label run together, so "sea lion" is also "sealion"
+            if (!d.label.NullOrEmpty())
+            {
+                var sb = new StringBuilder();
+                for (int i = 0; i < d.label.Length; i++) if (char.IsLetter(d.label[i])) sb.Append(char.ToLowerInvariant(d.label[i]));
+                if (sb.Length > 0 && !w.Contains(sb.ToString())) w.Add(sb.ToString());
+            }
             return w;
         }
 
@@ -268,6 +312,7 @@ namespace OpenSeas
                     if (d.defName == FishKinds.Pattern || FishKinds.OfRace(d) != null) continue;       // a fish animal gives fish
                     bool boss = d.defName.StartsWith("OS_") && d.race.baseBodySize > 8f;
                     if (!IsSea(d, kinds)) { land.Add(meat); continue; }
+                    if (d.label != null && d.label.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) >= 0) continue;    // a boss's dead form: not a creature to cook
                     if (boss || meat.defName == null || meat.defName.StartsWith("OS_")) continue;        // the great creatures have dishes of their own
                     if (meat.thingClass == null || !typeof(ThingWithComps).IsAssignableFrom(meat.thingClass)) continue;
                     ThingDef had;
@@ -284,7 +329,7 @@ namespace OpenSeas
                 try
                 {
                     ThingDef race = kv.Value;
-                    Style_ s = Match(Words(race), animalStyles) ?? animalDefault;
+                    Style_ s = NameStyle(Words(race)) ?? animalDefault;
                     if (MakeOne(kv.Key, race.label ?? race.defName, race.race.baseBodySize, s, "the meat of a " + (race.label ?? race.defName))) { meats.Add(kv.Key); n++; }
                 }
                 catch (Exception e) { Log.Error("[Open Seas] sea specialties: " + kv.Key.defName + ": " + e); }
@@ -306,7 +351,9 @@ namespace OpenSeas
                 Fill(r.fixedIngredientFilter, listField);
             }
             else Log.Error("[Open Seas] sea specialties: the recipe " + RecipeName + " is missing.");
-            Log.Message("[Open Seas] sea specialties: " + n + " dishes of sea meat and " + f + " of fish.");
+            var names = new List<string>();
+            foreach (KeyValuePair<string, ThingDef> kv in byLabel) names.Add(kv.Key);
+            Log.Message("[Open Seas] sea specialties: " + byLabel.Count + " dishes, from " + n + " kinds of sea meat and " + f + " of fish: " + string.Join(", ", names.ToArray()) + ".");
         }
 
         static void Fill(ThingFilter filter, FieldInfo listField)
@@ -322,9 +369,18 @@ namespace OpenSeas
         {
             string defName = Prefix + ingredient.defName;
             if (byIngredient.ContainsKey(ingredient) || DefDatabase<ThingDef>.GetNamedSilentFail(defName) != null) return false;
+            string label = string.Format(s.format, name);
+            ThingDef same;
+            if (byLabel.TryGetValue(label.ToLowerInvariant(), out same))
+            {
+                // the same creature from another mod (two walruses): one dish, either meat makes it
+                byIngredient[ingredient] = same;
+                ingredients.Add(ingredient);
+                return true;
+            }
             ThingDef d = Copy(pattern);
             d.defName = defName;
-            d.label = string.Format(s.format, name);
+            d.label = label;
             d.description = d.label.CapitalizeFirst() + ": a dish made only from " + of + ", and from nothing else. " + s.line
                 + "\n\nCooked with the bill \"cook a sea specialty\": whichever creature's meat or fish the cook takes decides the dish."
                 + "\n\nIt has two qualities, each a buff of its own. Its dish quality comes from the cook, the freshness and the season; its meat quality from the rarity of the " + name + " it was cut from and how cleanly it was killed. Each raises what it feeds, what it sells for, and the mood of whoever eats it.";
@@ -368,6 +424,7 @@ namespace OpenSeas
 
             DefGenerator.AddImpliedDef<ThingDef>(d, false);
             byIngredient[ingredient] = d;
+            byLabel[label.ToLowerInvariant()] = d;
             ingredientOf[d] = ingredient;
             styles[d] = s.style;
             ingredients.Add(ingredient);
