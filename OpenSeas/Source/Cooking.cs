@@ -27,6 +27,12 @@
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
 // good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
 // C# 5.
+//
+// RESERVED FOR THE BAR (CompDish.released; Cooking.WillEat_Post on FoodUtility.WillEat; a toggle on the dish). A
+// dish fine enough to have a name is kept for the bar: the colony's own people, prisoners and animals will
+// not choose it for a meal (the game's own question, "will this pawn eat this?", is answered no). It can
+// still be hauled, sold, served at a bar, and eaten on a direct order. A named dish has a toggle, "Reserved
+// for the bar", to release it to the colony's table; released and reserved plates do not stack together.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -228,6 +234,7 @@ namespace OpenSeas
         public bool live;               // made of nothing but live fish, straight from the tank
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
+        public bool released;           // RESERVED FOR THE BAR: a named dish the colony may eat at home after all
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
@@ -240,6 +247,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref name, "osName");
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref madeBy, "osMadeBy");
+            Scribe_Values.Look(ref released, "osReleased");
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref age, "osAge", -1f);
         }
@@ -254,14 +262,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.released = released; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -294,6 +302,23 @@ namespace OpenSeas
                 CompQuality q = parent.TryGetComp<CompQuality>();
                 return q == null ? QualityCategory.Normal : q.Quality;
             }
+        }
+
+        // RESERVED FOR THE BAR: is this plate kept from the colony's own meals?
+        public bool Reserved { get { return !name.NullOrEmpty() && !released; } }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+            if (name.NullOrEmpty() || parent.Faction != null && parent.Faction != Faction.OfPlayer) yield break;
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Reserved for the bar",
+                defaultDesc = "A named dish is kept for the bar: the colony's own people and animals will not take it for a meal. Untick to release this one to the colony's table. It can be eaten on a direct order either way.",
+                icon = parent.def.uiIcon ?? BaseContent.BadTex,
+                isActive = () => !released,
+                toggleAction = delegate { released = !released; }
+            };
         }
 
         public override void PostIngested(Pawn ingester)
@@ -329,7 +354,7 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             QualityCategory q = Quality;
-            string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of.\n";
+            string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of. " + (released ? "Released to the colony's table." : "Reserved for the bar: the colony will not eat it unasked.") + "\n";
             string made = called + (fish == null ? "" : "Made of " + MadeOf() + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
             if (grade != FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Trash ? "trash specimens: a sushi bar's diners will know." : (grade == FishGrade.Legendary ? "a legendary specimen" : "a prize specimen") + ": a sushi bar charges more for it, and its diners say so.") + "\n";
             return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
@@ -383,6 +408,33 @@ namespace OpenSeas
                 else notes.Add("cooking: CompRottable.CompInspectStringExtra was not found, so fish in a tank or ice box do not say so");
             }
             catch (Exception e) { Log.Error("[Open Seas] the ice box's inspect line: " + e); }
+            try
+            {
+                // RESERVED FOR THE BAR
+                MethodInfo will = null;
+                foreach (MethodInfo m in typeof(FoodUtility).GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static))
+                {
+                    if (m.Name != "WillEat") continue;
+                    ParameterInfo[] ps = m.GetParameters();
+                    if (ps.Length >= 2 && ps[0].ParameterType == typeof(Pawn) && ps[1].ParameterType == typeof(Thing)) { will = m; break; }
+                }
+                if (will != null) { h.Patch(will, null, new HarmonyMethod(typeof(Cooking), "WillEat_Post")); notes.Add("cooking: named dishes are reserved for the bar"); }
+                else notes.Add("cooking: FoodUtility.WillEat was not found, so named dishes are not kept from the colony's own meals");
+            }
+            catch (Exception e) { Log.Error("[Open Seas] reserving named dishes: " + e); }
+        }
+
+        // RESERVED FOR THE BAR: the colony's own do not choose a reserved named dish for a meal.
+        static void WillEat_Post(Pawn __0, Thing __1, ref bool __result)
+        {
+            if (!__result || __0 == null || __1 == null) return;
+            try
+            {
+                if (__0.Faction != Faction.OfPlayer && !__0.IsPrisonerOfColony) return;
+                CompDish d = __1.TryGetComp<CompDish>();
+                if (d != null && d.Reserved) __result = false;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reserved for the bar: " + e, 81223590); }
         }
 
         // THE ICE BOX SAYS SO. After the game has written a rotting thing's lines on the inspect pane, one more is
