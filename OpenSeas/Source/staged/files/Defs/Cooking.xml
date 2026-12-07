@@ -6882,4 +6882,129 @@
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- THE GOOD BOTTLE (MisoCrock.cs, SushiBar.cs): a rack that ages sake a year; aged sake; the larger closing drink. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SakeRack</defName>
+    <label>sake rack</label>
+    <description>A low cedar rack in which bottles of sake lie on their sides in the dark. Store sake in it: after a year (sixty days) up to six of the bottles have become aged sake, set down beside it. Taking all the sake out starts the count again.
+
+Aged sake is worth more than twice the plain, and the closing drink at a sushi bar takes it first.</description>
+    <thingClass>OpenSeas.Building_SakeRack</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SakeRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>true</castEdgeShadows>
+    <costList>
+      <WoodLog>45</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>1000</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>OS_Sake</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>OS_Sake</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="DrugBase">
+    <defName>OS_AgedSake</defName>
+    <label>aged sake</label>
+    <description>Sake that has lain a year in the sake rack and come out amber, round and quiet. It is drunk as sake is. At a sushi bar the closing drink takes it before a plain bottle: the good bottle, opened after a good evening, is remembered longer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/AgedSake</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <MarketValue>40</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.5</Flammability>
+      <Nutrition>0.08</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Fluid, Processed, Liquor</foodType>
+      <joyKind>Chemical</joyKind>
+      <joy>0.24</joy>
+      <nurseable>true</nurseable>
+      <drugCategory>Social</drugCategory>
+      <ingestSound>Ingest_Beer</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>25</chairSearchRadius>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholHigh</hediffDef>
+          <severity>0.18</severity>
+          <toleranceChemical>Alcohol</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholTolerance</hediffDef>
+          <severity>0.016</severity>
+          <divideByBodySize>true</divideByBodySize>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>Alcohol</chemical>
+        <addictiveness>0.010</addictiveness>
+        <minToleranceToAddict>0.25</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.20</existingAddictionSeverityOffset>
+        <needLevelOffset>0.9</needLevelOffset>
+        <listOrder>11</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_ClosingDrinkAged</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the good bottle after closing</label>
+        <description>After a good evening we took down the year-old sake and went over every plate. I will remember that one.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

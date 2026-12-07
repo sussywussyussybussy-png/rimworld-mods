@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE GOOD BOTTLE (ClosingDrink; OS_AgedSake from the sake rack, MisoCrock.cs; OS_ClosingDrinkAged). The closing
+// drink takes a bottle of aged sake from the stock ring before a plain one. Over aged sake the memory is the
+// larger one (+10 for two days, not +6 for one), the apprentice learns half as much Social again, and the
+// message says it was the good bottle.
+//
 // SECOND HELPING (staffCook; StaffCooked, from the cooking postfix in Cooking.cs; in FamilyMeal). The bars on a
 // map remember who last cooked a staff meal there. At the family meal, when there are three or more staff meals
 // in the stock ring, that cook (if they are not the host or the apprentice, and are free, fit and the colony's)
@@ -5435,20 +5440,22 @@ namespace OpenSeas
             bool sold = soldOutDay >= 0 && (soldOutDay == day || soldOutDay == (day + 59) % 60);
             bool five = Find.TickManager.TicksGame - fiveTick < 50000;
             if (!sold && !five) return;
-            Thing bottle = InReach("OS_Sake");
+            Thing bottle = InReach(Building_SakeRack.AgedSakeName);         // THE GOOD BOTTLE
+            bool good = bottle != null;
+            if (bottle == null) bottle = InReach("OS_Sake");
             if (bottle == null) return;
             drinkDay = forDay;
             UseNote(bottle);
             Thing one = bottle.stackCount > 1 ? bottle.SplitOff(1) : bottle;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ClosingDrink");
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(good ? "OS_ClosingDrinkAged" : "OS_ClosingDrink");
             if (th != null)
             {
                 if (host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(th, apprentice);
                 if (apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(th, host);
             }
-            if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 400f, false, false);
-            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " have opened a bottle at " + Label + " after " + (sold ? "selling out" : "a five-star evening") + ", and talked it over.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, good ? 600f : 400f, false, false);
+            Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " have opened " + (good ? "the good bottle, a year-old sake," : "a bottle") + " at " + Label + " after " + (sold ? "selling out" : "a five-star evening") + ", and talked it over.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
 
         // The wiping down is done: the ring is clean, and tomorrow's first diners will notice.

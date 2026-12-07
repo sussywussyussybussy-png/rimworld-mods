@@ -1969,3 +1969,42 @@ def bar_clock():
 
 
 bar_clock()
+
+
+def sake_rack():
+    # THE GOOD BOTTLE: from above, a low cedar rack with four dark bottles lying in it, their necks to the front
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([50, 400, 462, 480], fill=(0, 0, 0, 70))
+    d.rectangle([60, 120, 452, 440], fill=(170, 130, 84, 255))                      # the frame
+    d.rectangle([80, 140, 432, 420], fill=(60, 40, 28, 255))                        # the dark inside
+    for k in range(4):
+        x = 100 + k * 84
+        d.rounded_rectangle([x, 170, x + 64, 380], radius=28, fill=(70, 60, 54, 255))       # a bottle
+        d.rounded_rectangle([x + 20, 370, x + 44, 410], radius=6, fill=(70, 60, 54, 255))   # its neck
+        d.rectangle([x + 8, 240, x + 56, 290], fill=(236, 226, 200, 255))                    # the label
+        d.line([(x + 32, 250), (x + 32, 282)], fill=(150, 40, 34, 255), width=5)
+    for y in (160, 400):
+        d.rectangle([60, y - 8, 452, y + 8], fill=(196, 156, 104, 255))             # the slats
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SakeRack.png')
+
+
+def aged_sake():
+    # THE GOOD BOTTLE: a squat stoneware bottle, darker than the plain sake, with an amber label and a cord at the neck
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 420, 362, 480], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([156, 190, 356, 460], radius=80, fill=(74, 52, 40, 255))    # the body
+    d.rounded_rectangle([220, 90, 292, 210], radius=20, fill=(74, 52, 40, 255))     # the neck
+    d.rectangle([214, 80, 298, 104], fill=(196, 150, 80, 255))                      # the stopper's wrap
+    d.line([(214, 150), (298, 150)], fill=(180, 40, 34, 255), width=10)             # the cord
+    d.rectangle([196, 270, 316, 380], fill=(214, 160, 70, 255))                     # the amber label
+    d.line([(256, 286), (256, 364)], fill=(60, 30, 20, 255), width=8)
+    d.arc([176, 210, 250, 300], 190, 260, fill=(120, 96, 80, 255), width=8)         # a shine
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'AgedSake.png')
+
+
+sake_rack()
+aged_sake()
