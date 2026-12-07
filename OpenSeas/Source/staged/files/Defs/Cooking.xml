@@ -5,6 +5,20 @@
        The recipes here list only the leviathan sashimi as fish: every other fish in the game, from any mod, is
        added to them when the game starts (OpenSeas.Dishes). These defs need the new OpenSeas.dll. -->
 
+  <!-- The room a sushi bar stands in (Source/BarRoom.cs). Its stats move every diner's review. -->
+  <RoomRoleDef>
+    <defName>OS_SushiBarRoom</defName>
+    <label>sushi bar</label>
+    <workerClass>OpenSeas.RoomRoleWorker_SushiBar</workerClass>
+    <relatedStats>
+      <li>Beauty</li>
+      <li>Cleanliness</li>
+      <li>Impressiveness</li>
+      <li>Space</li>
+      <li>Wealth</li>
+    </relatedStats>
+  </RoomRoleDef>
+
   <!-- ============================================================ the sushi counter -->
   <ThingDef ParentName="BenchBase">
     <defName>OS_SushiCounter</defName>

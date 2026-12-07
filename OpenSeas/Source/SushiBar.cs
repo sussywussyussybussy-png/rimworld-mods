@@ -4117,6 +4117,89 @@ namespace OpenSeas
             }
             return dirtCount;
         }
+        // ---- THE ROOM. Whatever room the bar stands in is a sushi bar (RoomRoleWorker_SushiBar), and how it is
+        // to sit in moves every review: its beauty, cleanliness, impressiveness and space, the warmth against the
+        // diner's own comfort, and the seat they were given. Out in the open, there is no room to judge.
+        public Room BarRoom()
+        {
+            if (!Spawned) return null;
+            Room r = InteractionCell.GetRoom(Map);
+            if (r == null || r.PsychologicallyOutdoors) return null;
+            return r;
+        }
+
+        public float RoomStars(Pawn diner, ref string why)
+        {
+            Room room = BarRoom();
+            if (room == null) { why += ", eating out in the open"; return -0.5f; }
+            float s = 0f;
+            float beauty = room.GetStat(RoomStatDefOf.Beauty);
+            if (beauty < -3.5f) { s -= 1f; why += ", in a hideous room"; }
+            else if (beauty < 0f) { s -= 0.5f; why += ", in an ugly room"; }
+            else if (beauty >= 15f) { s += 1.5f; why += ", in an extremely beautiful room"; }
+            else if (beauty >= 5f) { s += 1f; why += ", in a beautiful room"; }
+            else if (beauty >= 2.4f) { s += 0.5f; why += ", in a pretty room"; }
+            float clean = room.GetStat(RoomStatDefOf.Cleanliness);
+            if (clean < -1.1f) { s -= 1f; why += ", in a filthy room"; }
+            else if (clean < -0.4f) { s -= 0.5f; why += ", in a dirty room"; }
+            else if (clean < -0.05f) { s -= 0.25f; why += ", in a room not quite clean"; }
+            else if (clean >= 0.6f) { s += 0.5f; why += ", in a spotless room"; }
+            float imp = room.GetStat(RoomStatDefOf.Impressiveness);
+            if (imp >= 170f) { s += 1f; why += ", in a wondrous house"; }
+            else if (imp >= 120f) { s += 0.75f; why += ", in a very impressive house"; }
+            else if (imp >= 65f) { s += 0.5f; why += ", in an impressive house"; }
+            else if (imp < 20f) { s -= 0.5f; why += ", in a dull room"; }
+            float space = room.GetStat(RoomStatDefOf.Space);
+            if (space < 12.5f) { s -= 0.5f; why += ", elbow to elbow in a cramped room"; }
+            else if (space < 29f) { s -= 0.25f; why += ", in a tight room"; }
+            if (diner != null)
+            {
+                // the warmth, against the diner's own comfortable range
+                FloatRange comfy = diner.ComfortableTemperatureRange();
+                float t = room.Temperature;
+                float off = t < comfy.min ? comfy.min - t : t > comfy.max ? t - comfy.max : 0f;
+                if (off > 0f)
+                {
+                    bool cold = t < comfy.min;
+                    if (off > 20f) { s -= 1.5f; why += cold ? ", freezing at the counter" : ", sweltering at the counter"; }
+                    else if (off > 10f) { s -= 1f; why += cold ? ", shivering through the meal" : ", sweating through the meal"; }
+                    else { s -= 0.5f; why += cold ? ", in a room too cold" : ", in a room too warm"; }
+                }
+                // the seat
+                float comfort = SeatComfort(diner.Position);
+                if (comfort < 0f) { s -= 0.5f; why += ", with no seat to sit on"; }
+                else if (comfort < 0.45f) { s -= 0.25f; why += ", on a hard seat"; }
+                else if (comfort >= 0.85f) { s += 0.5f; why += ", in a deeply comfortable seat"; }
+                else if (comfort >= 0.7f) { s += 0.25f; why += ", in a comfortable seat"; }
+            }
+            return s;
+        }
+
+        // the comfort of whatever can be sat on in that cell; -1 when there is nothing
+        float SeatComfort(IntVec3 c)
+        {
+            if (!c.InBounds(Map)) return -1f;
+            List<Thing> here = c.GetThingList(Map);
+            float best = -1f;
+            for (int i = 0; i < here.Count; i++)
+            {
+                Thing t = here[i];
+                if (t == null || t.def.building == null || !t.def.building.isSittable) continue;
+                best = Mathf.Max(best, t.GetStatValue(StatDefOf.Comfort));
+            }
+            return best;
+        }
+
+        // for the bar's own card: how the room will be taken
+        string RoomLine()
+        {
+            Room room = BarRoom();
+            if (room == null) return "The bar stands out in the open: half a star off every review. Wall it in and it is judged by its room.";
+            return "The room (a sushi bar): beauty " + room.GetStat(RoomStatDefOf.Beauty).ToString("0.0") + ", cleanliness " + room.GetStat(RoomStatDefOf.Cleanliness).ToString("0.00")
+                + ", impressiveness " + room.GetStat(RoomStatDefOf.Impressiveness).ToString("0") + ", space " + room.GetStat(RoomStatDefOf.Space).ToString("0")
+                + ", " + room.Temperature.ToStringTemperature("F0") + ". Each moves every review, and so do the seats.";
+        }
+
         void ChairWatch()
         {
             if (patronName.NullOrEmpty()) { hadPatronSeat = false; chairSlight = false; return; }
@@ -9240,16 +9323,8 @@ namespace OpenSeas
                 if (Worked(host) > SmileDays) { stars -= 0.5f; why += ", from a host tired of smiling"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's day off: " + e, 81223444); }
-            try
-            {
-                Room room = this.GetRoom(RegionType.Set_All);
-                if (room != null && !room.PsychologicallyOutdoors)
-                {
-                    float imp = room.GetStat(RoomStatDefOf.Impressiveness);
-                    if (imp >= 120f) stars += 1f; else if (imp >= 65f) stars += 0.5f; else if (imp < 20f) stars -= 0.5f;
-                }
-            }
-            catch (Exception) { }
+            try { stars += RoomStars(diner, ref why); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the room of the sushi bar: " + e, 81223744); }
             if (signature) stars += 0.5f;
             if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
             if (Shining) { shine--; stars += 0.5f; why += ", at a counter wiped down the night before"; }
@@ -10626,6 +10701,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            try { if (Spawned) sb.AppendLine(RoomLine()); } catch (Exception) { }
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this))
             {
