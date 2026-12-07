@@ -5729,4 +5729,93 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- ANSWERING THE SONG (Leviathan.cs: Answer): a shell horn, the sound of it, and the memory of having blown it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ShellHorn</defName>
+    <label>shell horn</label>
+    <description>A great spiral shell with its tip cut off for blowing, carved here out of wood where no such shell is to be had. It is not used up. When the Devil Whale sings in the night after passing in peace, a colonist who is awake and out of doors with a shell horn within fifteen cells, or carrying one, answers it. The next Devil Whale to pass that shore is a little slower to anger.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ShellHorn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>1.0</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_CarveShellHorn</defName>
+    <label>carve a shell horn</label>
+    <description>Carve a horn in the shape of a great sea shell, to answer the Devil Whale's song with.</description>
+    <jobString>Carving a shell horn.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Sculpt</effectWorking>
+    <soundWorking>Recipe_Sculpt</soundWorking>
+    <workAmount>3000</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_ShellHorn>1</OS_ShellHorn>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>TableSculpting</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <SoundDef>
+    <defName>OS_Leviathan_Horn</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Leviathan/Horn1</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_AnsweredSong</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>answered the whale</label>
+        <description>It called from far out in the dark, and I had the horn by me, and I blew it. I do not know what I said. I think it heard.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

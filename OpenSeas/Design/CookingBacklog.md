@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 270 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 271 (the top idea in the backlog at the bottom, "Hot sake"). The next leviathan round is round 270. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 271** (the top idea in the backlog at the bottom, "Hot sake"). The next leviathan round is round 280. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -38,20 +38,22 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 11. ~~**The song at night.**~~ Done in round 240.
 12. ~~**The iron remembers.**~~ Done in round 250.
 13. ~~**The slick.**~~ Done in round 260.
-14. **Answering the song.** A colonist awake and out of doors when the song comes may answer it on a horn or a
-    shell (a new small item): the next Devil Whale to pass is a little slower to anger at that shore.
+14. ~~**Answering the song.**~~ Done in round 270.
 15. **The circle counted.** A colonist who watches the whale circle off the iron's shore twice says so: on the
     second such passing the old iron gains a line in its inspect text and a little beauty, once.
 16. **Fishing the slick.** While a slick lies on the sea the catch board says so and where, and a fisher sent
     to fish prefers a spot within it when one is in reach.
+17. **The whale answers back.** When the song was answered, the next Devil Whale to pass in peace calls once as
+    it goes by that shore (the song, close): everyone out of doors hears it and the one who blew the horn takes
+    a strong memory.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 270: the top idea in the backlog at the bottom** (it is "Hot sake"). Rounds 1 to
-269 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 271: the top idea in the backlog at the bottom** (it is "Hot sake"). Rounds 1 to
+270 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3472,6 +3474,21 @@ The bar counts each day whose plates its diners ate (by the cook's name on the p
 ### Part 6 round 269, rattled
 
 A host who that day is seen drafted, bleeding, or in a social fight is rattled for the evening: the first long wait of the night costs half a star more than it would and the review says who was not themselves and why. One wait a night. A host collected by the tea break that day is not rattled. The bar's inspect text says when the host is rattled, why, and that tea would settle them. "Hurt" is built as bleeding when the bar looks; the bar only notices what is going on at its own ticks. Code: `Rattle`, `Rattled`, `rattledDay`, `rattledUsed`, `rattledWhy` and the wait line in `Finished` (`SushiBar.cs`). Check: draft the host for a few seconds in the morning: the inspect line; that evening the first diner kept waiting long loses the extra half star with the review line, the second does not; with a tea cup in the ring before opening the host drinks and the line goes; next day it is clear.
+
+### Round 270 (leviathan round), answering the song
+
+Built: `songAnswered`, `calmPass` (saved), `Answer` from `Song`, read in `Arrive` and `InPath` (Leviathan.cs);
+item `OS_ShellHorn` with recipe `OS_CarveShellHorn` (25 wood, crafting spot or sculpting table, Crafting 4; art
+`ShellHorn.png` by `shell_horn` in `SushiBarArt.py`); sound `OS_Leviathan_Horn` with a generated clip
+`Sounds/OpenSeas/Leviathan/Horn1.wav` (`Source/AudioGen/cloud/ShellHorn.py`); thought `OS_AnsweredSong`. The
+horn is carved of wood, since the mod has no great shell item. Check:
+- Carve a horn. Let a whale pass in peace; on the next night between 1h and 4h keep a colonist awake outdoors
+  within fifteen cells of the horn (or carrying it): the horn note after the song (listen to it: it was made
+  blind), the floating text, the message, "answered the whale" +4 on them.
+- Nobody outdoors, or no horn near: the song as before, no answer.
+- The next whale to pass: a boat must be nearer its path to provoke it (about three tenths nearer). The one
+  after that is back to normal. The scarred whale is unchanged. Save and load between the answer and the pass.
+- The horn's picture is rough: look at it in the game and say if it should be redrawn.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

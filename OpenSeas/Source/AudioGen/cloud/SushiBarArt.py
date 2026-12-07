@@ -1524,3 +1524,28 @@ def matcha_sweet():
 
 
 matcha_sweet()
+
+
+def shell_horn():
+    # ANSWERING THE SONG: a big spiral sea shell cut for blowing, pale with brown bands, a cord tied round it
+    import math
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([90, 380, 430, 450], fill=(0, 0, 0, 50))
+    d.polygon([(70, 300), (190, 180), (330, 150), (440, 210), (460, 300), (400, 390), (250, 410), (140, 380)], fill=(236, 218, 190, 255), outline=(96, 66, 44, 255))
+    d.line([(70, 300), (190, 180), (330, 150), (440, 210), (460, 300), (400, 390), (250, 410), (140, 380), (70, 300)], fill=(96, 66, 44, 255), width=12)
+    for k in range(5):
+        x = 200 + k * 52
+        d.arc([x - 60, 150, x + 40, 410], 250, 110, fill=(170, 112, 70, 255), width=12)
+    cx, cy = 150, 290
+    for k in range(3):
+        r = 56 - k * 18
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(120, 80, 52, 255), width=9)
+    d.ellipse([408, 232, 470, 330], fill=(252, 196, 180, 255), outline=(96, 66, 44, 255), width=10)
+    d.ellipse([52, 284, 84, 316], fill=(60, 40, 28, 255))
+    d.line([(300, 150), (290, 100), (360, 80), (400, 130), (380, 200)], fill=(150, 40, 36, 255), width=10)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'ShellHorn.png')
+
+
+shell_horn()

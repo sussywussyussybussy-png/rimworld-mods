@@ -56,6 +56,13 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// ANSWERING THE SONG (songAnswered, calmPass; Answer from Song, read in Arrive and InPath; OS_ShellHorn,
+// OS_Leviathan_Horn, OS_AnsweredSong). When the song comes in the night, a colonist who is awake, on their feet
+// and out of doors with a shell horn within fifteen cells (or carried) takes it up and answers: one long note
+// back over the water. They remember having done it, and so does the sea. The next Devil Whale to pass that
+// shore is a little slower to anger: what it takes for something in its path to provoke it is three tenths
+// nearer, ahead and to the side. One passing, then the answer is spent. The scarred whale is not moved by it.
+//
 // THE SLICK (slickDay, with scentAt; DrawSlick from MapComponentUpdate; SlickAt, read by CompFishGrade; Slick.png).
 // Perfume poured on the water shows. Until midnight of the day it was poured a pale sheen lies on the sea where
 // the bottle went in, eighteen cells across, turning slowly, whether or not the whale is still here. And the fish
@@ -176,6 +183,31 @@ namespace OpenSeas
         int songAfter;                   // and not before six hours after it left (not saved)
 
         // THE SONG AT NIGHT: in the small hours, the far call and the sleepers' dreams.
+        // ANSWERING THE SONG: the first colonist out of doors with a shell horn to hand blows it.
+        void Answer()
+        {
+            ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
+            if (hornDef == null) return;
+            List<Thing> horns = map.listerThings.ThingsOfDef(hornDef);
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p.Dead || p.Downed || !p.Awake() || p.InMentalState || p.Position.Roofed(map)) continue;
+                bool has = p.inventory != null && p.inventory.innerContainer != null && p.inventory.innerContainer.Contains(hornDef);
+                for (int k = 0; k < horns.Count && !has; k++)
+                    if (horns[k].Spawned && !horns[k].IsForbidden(p) && horns[k].Position.InHorDistOf(p.Position, 15f)) has = true;
+                if (!has) continue;
+                songAnswered = true;
+                Play("OS_Leviathan_Horn");
+                MoteMaker.ThrowText(p.DrawPos, map, "Answers on the shell horn", new Color(0.75f, 0.9f, 1f), 5f);
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AnsweredSong");
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                Messages.Message(p.LabelShort + " was out under the sky when the Devil Whale called, and answered it on the shell horn. The next one to pass this shore will be a little slower to anger.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         void Song()
         {
             int h = GenLocalDate.HourOfDay(map);
@@ -200,10 +232,14 @@ namespace OpenSeas
                 p.needs.mood.thoughts.memories.TryGainMemory(th);
                 dreamt++; if (uneasy) ill++;
             }
+            try { Answer(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] answering the song: " + e, 81223622); }
             if (Find.CurrentMap == map)
                 Messages.Message("Far out in the dark the Devil Whale is calling, a long way off and going away." + (dreamt > 0 ? " " + dreamt + (dreamt == 1 ? " sleeper dreams" : " sleepers dream") + " of it" + (ill > 0 ? " (" + ill + " uneasily)." : ".") : ""), MessageTypeDefOf.NeutralEvent, false);
         }
 
+        public bool songAnswered;        // ANSWERING THE SONG: somebody answered; the next to pass will know
+        public bool calmPass;            // this one was answered for: slower to anger
         public int slickDay = -1;        // THE SLICK: the day (days passed) perfume was poured at scentAt
         public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
         public Vector3 scentAt;          // here
@@ -298,6 +334,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scentOn, "scentOn");
             Scribe_Values.Look(ref slickDay, "slickDay", -1);
+            Scribe_Values.Look(ref songAnswered, "songAnswered");
+            Scribe_Values.Look(ref calmPass, "calmPass");
             Scribe_Values.Look(ref songDue, "songDue");
             Scribe_Values.Look(ref ironKnown, "ironKnown");
             Scribe_Values.Look(ref ironAt, "ironAt");
@@ -423,6 +461,7 @@ namespace OpenSeas
             if (w != null) w.whaleSeen++;
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
+            calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
             {
@@ -1448,7 +1487,8 @@ namespace OpenSeas
                 Vector3 rel = p.DrawPos - head;
                 float ahead = rel.x * d.x + rel.z * d.z;
                 float side = Mathf.Abs(rel.x * -d.z + rel.z * d.x);
-                if (ahead > -1f && ahead < 9f && side < 4f + (Mover.IsVehicle(p) ? 1.5f : 0f) && (!Under || DeepNotices(p))) return p;
+                float near = calmPass ? 0.7f : 1f;              // ANSWERING THE SONG
+                if (ahead > -1f && ahead < 9f * near && side < (4f + (Mover.IsVehicle(p) ? 1.5f : 0f)) * near && (!Under || DeepNotices(p))) return p;
             }
             return null;
         }
