@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PATRON'S GIFT (PatronGift, from EndBanquet; OS_PaintedScreen). After the patron's third perfect evening
+// they send a present for the bar: a painted folding screen, which cannot be built, arrives boxed by the
+// bar and is installed where the player likes (it is beautiful and worth a good deal). After the sixth they
+// send gold, sixty pieces, "towards a longer bar". Each comes once per patron, and the banquet's letter
+// says so. A new patron starts the count again and may send their own.
+//
 // THE PATRON'S SEAT (OS_PatronSeat; BarProgress.PatronSeatNear; in Finished and BarMap.MapComponentOnGUI). A
 // cushioned stool kept for the bar's patron. With one by a bar that has a patron, every course of the
 // patron's banquet is half a star better ("with the patron in their own seat"). On every other day it
@@ -1049,6 +1055,29 @@ namespace OpenSeas
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
         public bool twoHosts;               // TWO HOSTS: the apprentice serves beside the host at a long bar
+        // PATRON'S GIFT: what the patron sends after this evening, in words for the letter ("" if nothing).
+        string PatronGift()
+        {
+            if (patronEvenings == 3)
+            {
+                ThingDef screenDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PaintedScreen");
+                if (screenDef == null) return "";
+                Thing screen = ThingMaker.MakeThing(screenDef);
+                screen.SetFactionDirect(Faction.OfPlayer);
+                Thing boxed = screen.def.Minifiable ? (Thing)screen.MakeMinified() : screen;
+                if (!GenPlace.TryPlaceThing(boxed, InteractionCell, Map, ThingPlaceMode.Near)) return "";
+                return " With the fee came a present: a painted screen, boxed, left by the bar. It is for the room, wherever it looks best.";
+            }
+            if (patronEvenings == 6)
+            {
+                Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
+                gold.stackCount = 60;
+                if (!GenPlace.TryPlaceThing(gold, InteractionCell, Map, ThingPlaceMode.Near)) return "";
+                return " With the fee came sixty pieces of gold and a note: \"Towards a longer bar. I dislike being told there is no room.\"";
+            }
+            return "";
+        }
+
         public int nextMaster = -1;         // MASTER'S VISIT: when the teacher next comes by
 
         void MasterVisit(int now)
@@ -3442,6 +3471,8 @@ namespace OpenSeas
                     {
                         patronEvenings++;
                         patronWords = "\n\n" + patronName + " has had " + patronEvenings + " perfect evenings here, and will be back in a season.";
+                        try { patronWords += PatronGift(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the patron's gift: " + e, 81223534); }
                     }
                 }
                 else if (!patronName.NullOrEmpty() && !(full && mean >= 4f))

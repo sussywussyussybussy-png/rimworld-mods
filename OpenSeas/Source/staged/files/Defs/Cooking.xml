@@ -4363,4 +4363,36 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- PATRON'S GIFT (SushiBar.cs: PatronGift): sent by the bar's patron after their third perfect evening.
+       It cannot be built (no designation category): it arrives boxed and is installed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PaintedScreen</defName>
+    <label>painted screen</label>
+    <description>A folding screen of four panels, painted with a heron standing in reeds under a gold sky. It was a present from a sushi bar's patron and cannot be made here. It is very good to look at.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/PaintedScreen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>45</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>420</MarketValue>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

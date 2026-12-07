@@ -1538,3 +1538,32 @@ def patron_seat():
 
 
 patron_seat()
+
+
+def painted_screen():
+    # four folding panels, gold ground, reeds and a white heron, dark lacquer frame; 2 cells wide
+    W, H = 840, 480
+    rnd = random.Random(167)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([60, 420, 780, 470], fill=(0, 0, 0, 60))
+    for k in range(4):
+        x0 = 60 + k * 180
+        skew = 14 if k % 2 == 0 else -14
+        pts = [(x0, 70 + skew), (x0 + 180, 70 - skew), (x0 + 180, 430 - skew), (x0, 430 + skew)]
+        d.polygon(pts, fill=(206 - k * 6, 166 - k * 5, 70, 255), outline=(30, 18, 14, 255))
+        d.line(pts + [pts[0]], fill=(30, 18, 14, 255), width=10)
+        for i in range(7):
+            rx = x0 + 20 + rnd.randint(0, 140)
+            d.line([(rx, 420), (rx + rnd.randint(-20, 20), 250 + rnd.randint(0, 80))], fill=(70, 96, 50, 255), width=6)
+    # the heron, across the middle panels
+    d.ellipse([360, 220, 470, 300], fill=(244, 244, 238, 255), outline=(90, 90, 96, 255), width=4)
+    d.line([(450, 240), (490, 150), (470, 120)], fill=(244, 244, 238, 255), width=16)
+    d.polygon([(470, 112), (530, 124), (472, 134)], fill=(220, 150, 50, 255))
+    d.line([(400, 296), (396, 400)], fill=(60, 60, 66, 255), width=6)
+    d.line([(430, 296), (440, 400)], fill=(60, 60, 66, 255), width=6)
+    d.ellipse([640, 100, 720, 180], fill=(200, 50, 40, 255))
+    im.resize((W // 4, H // 4), Image.LANCZOS).save(OUT + 'PaintedScreen.png')
+
+
+painted_screen()
