@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TEN CLEAN BILLS (Building_BarCertificate.GiltAt; in Inspection and BarMap.DrawCertificates; CertificateGilt.png).
+// At a bar's tenth clean bill a letter says so and the certificate by it changes: a gilt frame is drawn over the
+// wooden one, shining seal or not, and it stays. The inspector also treats such a bar as a known house and sends
+// word a week ahead in place of a day, so the Scrub down button and the warning are there for seven days.
+//
 // THE INSPECTOR EATS (inspectorDue, inspectorPlates; InspectorAte, in Finished before the tip; set in Inspection).
 // After a clean bill the inspector stays for a plate, and does not say who they are. The first visiting diner to
 // finish a plate at the bar afterwards (not a colonist, the critic, the rival's diner or a feast guest) turns out
@@ -4424,10 +4429,12 @@ namespace OpenSeas
         {
             if (nextInspection == 0) { nextInspection = now + Rand.Range(10 * Day, 15 * Day); return; }
             if (!open || reputation < 30f) { if (now > nextInspection - Day) nextInspection = now + Day; inspectionWarned = false; return; }
-            if (!inspectionWarned && now >= nextInspection - Day)
+            bool gilt = cleanBills >= Building_BarCertificate.GiltAt;      // TEN CLEAN BILLS: word a week ahead
+            if (!inspectionWarned && now >= nextInspection - (gilt ? 7 * Day : Day))
             {
                 inspectionWarned = true;
-                Find.LetterStack.ReceiveLetter("Inspector tomorrow", "The health inspector will look over " + Label + " in a day. What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off. A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
+                int warnDays = Mathf.Max(1, Mathf.RoundToInt((nextInspection - now) / (float)Day));
+                Find.LetterStack.ReceiveLetter(warnDays <= 1 ? "Inspector tomorrow" : "Inspector in " + warnDays + " days", (gilt ? "Ten clean bills earn a house some notice. " : "") + "The health inspector will look over " + Label + (warnDays <= 1 ? " in a day." : " in " + warnDays + " days.") + " What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off. A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
             }
             if (now < nextInspection) return;
             nextInspection = now + Rand.Range(13 * Day, 17 * Day);
@@ -4438,6 +4445,8 @@ namespace OpenSeas
             if (over == 0 && spoiling == 0)
             {
                 cleanBills++; cleanNow = true;
+                if (cleanBills == Building_BarCertificate.GiltAt)
+                    Find.LetterStack.ReceiveLetter("Ten clean bills", "That is the tenth clean bill of health at " + Label + ". The inspector has had the certificate's frame gilded, and from now on sends word of a visit a week ahead in place of a day: a house like this one is not there to be caught out.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 inspectorDue = true;
                 cleanRun++;
                 try
@@ -8078,6 +8087,7 @@ namespace OpenSeas
             }
         }
 
+        static Material giltMat;
         void DrawCertificates()
         {
             if (!certLooked) { certLooked = true; certDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName); }
@@ -8090,8 +8100,16 @@ namespace OpenSeas
             for (int i = 0; i < certs.Count; i++)
             {
                 Thing t = certs[i];
-                if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map) || !Building_BarCertificate.Shining(t)) continue;
+                if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map)) continue;
                 Vector3 at = t.DrawPos;
+                Building_SushiBar certBar = Building_BarCertificate.BarOf(t);
+                if (certBar != null && certBar.cleanBills >= Building_BarCertificate.GiltAt)
+                {
+                    // TEN CLEAN BILLS: the gilt frame, under the seal
+                    if (giltMat == null) giltMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateGilt", ShaderDatabase.Transparent);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y - 0.005f, at.z), Quaternion.identity, Vector3.one), giltMat, 0);
+                }
+                if (certBar == null || !certBar.cleanNow) continue;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z), Quaternion.identity, Vector3.one), sealMat, 0);
             }
         }

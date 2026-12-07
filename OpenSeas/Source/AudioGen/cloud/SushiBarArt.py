@@ -1374,3 +1374,35 @@ def house_crest():
 
 
 house_crest()
+
+
+def certificate_gilt():
+    # TEN CLEAN BILLS: a gilt frame laid over the certificate's wooden one. Read off Certificate.png: every
+    # opaque frame pixel of the rectangle (the dark wood round the paper) turns to gold, lit from the top left.
+    src = Image.open(OUT + 'Certificate.png').convert('RGBA')
+    w, h = src.size
+    rows = [y for y in range(h) if sum(1 for x in range(w) if src.getpixel((x, y))[3] > 128) > w // 3]
+    y0, y1 = rows[0], rows[-1]
+    cols = [x for x in range(w) if src.getpixel((x, (y0 + y1) // 2))[3] > 128]
+    x0, x1 = cols[0], cols[-1]
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            r, g, b, a = src.getpixel((x, y))
+            edge = min(x - x0, x1 - x, y - y0, y1 - y)
+            wood = a > 128 and r < 190 and r > b + 25
+            if edge > 7 or not (wood or edge <= 2):
+                continue
+            lit = (x - x0) + (y - y0) < (x1 - x) + (y1 - y)
+            shade = 1.0 if lit else 0.78
+            if edge == 0:
+                col = (120, 86, 18)
+            elif edge % 3 == 1:
+                col = (255, 226, 120)
+            else:
+                col = (226, 180, 62)
+            im.putpixel((x, y), (int(col[0] * shade), int(col[1] * shade), int(col[2] * shade), 255))
+    im.save(OUT + 'CertificateGilt.png')
+
+
+certificate_gilt()
