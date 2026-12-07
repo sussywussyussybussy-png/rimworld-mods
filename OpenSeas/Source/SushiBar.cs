@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FISH THEY DID NOT GET (in Finished, beside the pointed-at fish's star). A diner who pointed at a fish in
+// the tank and was served a plate of something else says so: half a star off. If a host is at the bar and
+// sake is poured there (the menu's tick) with a bottle in reach, the host pours them one on the house
+// instead: the bottle is used, nothing is charged for it, and the half star is kept.
+//
 // THE POINTED-AT FISH, COOKED TO ORDER (cookPointed on the menu; PointOrders in BarTick). A diner who points at
 // a fish in the tank and finds no dish of it in stock no longer waits on luck. With the tick on (it is, by
 // default) the bar puts a bill of its own on the nearest counter or stove that can make a dish of the style
@@ -3477,6 +3482,17 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] selling out: " + e, 81223407); }
             ThingDef pointedAt = PointedAt(diner);
             if (pointedAt != null && fish == pointedAt && !feast) { stars += 1f; why += ", cut from the very fish they pointed at"; }
+            else if (pointedAt != null && !feast)
+            {
+                Thing sorry = host != null ? Sake() : null;
+                if (sorry != null)
+                {
+                    Thing poured = sorry.stackCount > 1 ? sorry.SplitOff(1) : sorry;
+                    if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+                    why += ", not the " + pointedAt.label + " they pointed at, though " + host.LabelShort + " poured them a drink on the house for it";
+                }
+                else { stars -= 0.5f; why += ", and not the " + pointedAt.label + " they pointed at"; }
+            }
             int inSeason = BarProgress.SeasonStyle(Map);
             if (inSeason != Diners.Any && Diners.StyleOf(def) == inSeason) { stars += 0.5f; why += ", in season"; }
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
