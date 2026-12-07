@@ -6329,4 +6329,12 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE MASTER WALKS IN (Building_SushiBar.MasterVisit, JobDriver_MasterSits). -->
+  <JobDef>
+    <defName>OS_MasterSits</defName>
+    <driverClass>OpenSeas.JobDriver_MasterSits</driverClass>
+    <reportString>sitting down at a pupil's sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE MASTER WALKS IN (masterSitting, masterDish, masterQ, masterSince; MasterVisit, MasterJudge, MasterSat;
+// JobDriver_MasterSits, OS_MasterSits). The master's visit is no longer only a letter. When it falls due the
+// plate is set aside as before, and the teacher is given a job: they walk to a free seat at the pupil's bar
+// (or, with none free, to a cell beside the host's post), sit facing the bar for ten game minutes eating it,
+// which feeds them and is recreation for them, and when they stand up the plate is judged and the letter
+// comes, as it did. If they cannot be given the job (drafted, no way there), or have not sat down and
+// finished within three hours, the visit is judged at once in the old way, so it is never lost.
+//
 // TEACHER'S KNIFE: see TeachersKnife.cs. Given in OpenForGraduate; a quarter star in Finished while one is in reach.
 //
 // FAMILY TREE (FamilyTree, TaughtBy, AllBars; the ledger's house lines; BarWorld.threeHouses, FameScroll.cs). The
@@ -3022,6 +3030,7 @@ namespace OpenSeas
 
         void MasterVisit(int now)
         {
+            if (masterSitting) { MasterLate(now); return; }      // THE MASTER WALKS IN
             if (teacher == null || teacher == host) return;
             if (nextMaster < 0) { nextMaster = now + Rand.Range(10 * Day, 15 * Day); return; }
             if (now < nextMaster || !open || !Hours || !HostAtPost || BanquetOn) return;
@@ -3041,8 +3050,58 @@ namespace OpenSeas
             UseNote(best);
             Thing plate = best.stackCount > 1 ? best.SplitOff(1) : best;
             if (!plate.Destroyed) plate.Destroy(DestroyMode.Vanish);
+            // THE MASTER WALKS IN: they come and sit; the judging waits until they stand up
+            masterDish = dish; masterQ = bestQ;
+            try
+            {
+                if (MasterSend(now)) return;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the master walks in: " + e, 81223692); }
+            MasterJudge();
+        }
+
+        public bool masterSitting;
+        public string masterDish;
+        public int masterQ, masterSince;
+        bool MasterSend(int now)
+        {
+            JobDef sit = DefDatabase<JobDef>.GetNamedSilentFail("OS_MasterSits");
+            if (sit == null || teacher.Drafted || teacher.jobs == null) return false;
+            IntVec3 seat = IntVec3.Invalid;
+            for (int i = 0; i < SeatCount && i < seats.Count; i++)
+                if (seats[i] == null) { IntVec3 c = SeatCell(i); if (c.IsValid && c.InBounds(Map) && c.Standable(Map)) { seat = c; break; } }
+            if (!seat.IsValid)
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 2.9f, false))
+                    if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null) { seat = c; break; }
+            if (!seat.IsValid || !teacher.CanReach(seat, PathEndMode.OnCell, Danger.Some)) return false;
+            Job job = JobMaker.MakeJob(sit, this, seat);
+            if (!teacher.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return false;
+            masterSitting = true; masterSince = now;
+            Messages.Message(teacher.LabelShort + " is walking over to " + Label + " to sit down and be served. It is the master's visit.", new LookTargets(teacher), MessageTypeDefOf.NeutralEvent, false);
+            return true;
+        }
+        // called by the job when the master stands up
+        public void MasterSat(Pawn who)
+        {
+            if (!masterSitting || who != teacher) return;
+            if (who.needs != null && who.needs.food != null) who.needs.food.CurLevel = Mathf.Min(who.needs.food.MaxLevel, who.needs.food.CurLevel + 0.5f);
+            MasterJudge();
+        }
+        // the visit was begun but the master never finished sitting: judge it anyway
+        void MasterLate(int now)
+        {
+            if (!masterSitting) return;
+            if (teacher == null || teacher.Dead) { masterSitting = false; return; }
+            if (now - masterSince > 7500) MasterJudge();
+        }
+        void MasterJudge()
+        {
+            masterSitting = false;
+            string dish = masterDish ?? "plate";
+            int bestQ = masterQ;
             float stars = Mathf.Clamp(3f + 0.5f * (bestQ - 2), 1f, 5f);
-            MoteMaker.ThrowText(teacher.DrawPos, Map, stars >= 4f ? "The master nods" : "The master says nothing", new Color(1f, 0.93f, 0.7f), 5f);
+            if (teacher == null) return;
+            if (teacher.Spawned && teacher.Map == Map) MoteMaker.ThrowText(teacher.DrawPos, Map, stars >= 4f ? "The master nods" : "The master says nothing", new Color(1f, 0.93f, 0.7f), 5f);
             string name = host == null ? "the host" : host.LabelShort;
             if (stars >= 4f)
             {
@@ -3216,6 +3275,10 @@ namespace OpenSeas
             Scribe_References.Look(ref teacher, "teacher");
             Scribe_Values.Look(ref teacherHouse, "teacherHouse");
             Scribe_Values.Look(ref lineageLeft, "lineageLeft");
+            Scribe_Values.Look(ref masterSitting, "masterSitting");
+            Scribe_Values.Look(ref masterDish, "masterDish");
+            Scribe_Values.Look(ref masterQ, "masterQ");
+            Scribe_Values.Look(ref masterSince, "masterSince");
             Scribe_Values.Look(ref nextMaster, "nextMaster", -1);
             Scribe_Values.Look(ref rushedAt, "rushedAt", -99999);
             Scribe_Values.Look(ref lateShift, "lateShift");
@@ -11760,6 +11823,36 @@ if (!DrawStars(bar, screen))
             {
                 Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
                 if (bar != null && bar.Spawned) bar.BowTaken(pawn, job.targetC.Thing as Pawn);
+            };
+            done.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return done;
+        }
+    }
+
+    // THE MASTER WALKS IN: the teacher walks to a seat at the pupil's bar, sits and eats, and stands up to be heard.
+    public class JobDriver_MasterSits : JobDriver
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil sit = ToilMaker.MakeToil("OS_MasterSits");
+            sit.tickAction = delegate
+            {
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (pawn.needs != null && pawn.needs.joy != null) pawn.needs.joy.GainJoy(0.00015f, JoyKindDefOf.Gluttonous);
+            };
+            sit.defaultCompleteMode = ToilCompleteMode.Delay;
+            sit.defaultDuration = 420;
+            sit.handlingFacing = true;
+            yield return sit;
+            Toil done = ToilMaker.MakeToil("OS_MasterStands");
+            done.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar != null && bar.Spawned) bar.MasterSat(pawn);
             };
             done.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return done;
