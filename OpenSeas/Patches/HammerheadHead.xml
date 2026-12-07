@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ocean Floor's hammerhead shark is drawn with an ordinary pointed shark's head. Open Seas carries its three
+     pictures with the snout cut away and a hammer drawn on (Textures/OpenSeas/Fixes/Hammerhead, made by
+     Design/fixes/Hammer.cs) and points the shark at them. Nothing else about it changes. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="DP_Hammerhead"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/PawnKindDef[defName="DP_Hammerhead"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+      <value>
+        <texPath>OpenSeas/Fixes/Hammerhead/Hammerhead</texPath>
+      </value>
+    </match>
+  </Operation>
+</Patch>

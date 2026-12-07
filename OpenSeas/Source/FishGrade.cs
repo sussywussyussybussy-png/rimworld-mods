@@ -170,7 +170,14 @@ namespace OpenSeas
             Try(h, notes, typeof(Pawn), "SpawnSetup", null, "Spawn_Post", "rarity: sea creatures have one");
             Try(h, notes, typeof(Pawn), "PostApplyDamage", null, "Damage_Post", "rarity: how a creature is killed is counted");
             Try(h, notes, typeof(Pawn), "Kill", "Kill_Pre", null, null);
-            Try(h, notes, typeof(Pawn), "ButcherProducts", null, "Butcher_Post", "rarity: flesh has the quality of the kill");
+            try
+            {
+                // last of all, so that what other mods do to a butchering (Ocean Floor swaps the meat) is done first
+                MethodInfo butcher = AccessTools.Method(typeof(Pawn), "ButcherProducts");
+                if (butcher == null) notes.Add("rarity: Pawn.ButcherProducts NOT found (game changed)");
+                else { h.Patch(butcher, null, new HarmonyMethod(typeof(FishGrade), "Butcher_Post") { priority = Priority.Last }); notes.Add("rarity: flesh has the quality of the kill"); }
+            }
+            catch (Exception e) { notes.Add("rarity: butchering NOT patched: " + e.Message); }
             Try(h, notes, typeof(Pawn), "GetInspectString", null, "Inspect_Post", null);
             Try(h, notes, typeof(Corpse), "GetInspectString", null, "CorpseInspect_Post", null);
             try
@@ -541,6 +548,12 @@ namespace OpenSeas
             CompFishGrade.nextLook = Plain;
             try { made.AddRange(__result); }
             finally { CompFishGrade.nextGrade = -1; CompFishGrade.nextLook = -1; }
+            // and stamped on afterwards, for meat another mod made outside that window
+            for (int i = 0; i < made.Count; i++)
+            {
+                CompFishGrade c = made[i] == null ? null : made[i].TryGetComp<CompFishGrade>();
+                if (c != null) { c.grade = q; c.look = Plain; }
+            }
             return made;
         }
 
