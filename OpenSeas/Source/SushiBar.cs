@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COOKED IN FRONT OF YOU (rusher, rushedAt; in RushOrder and Finished). The bar remembers who left to rush
+// an order and when. The first plate served within three hours of that which was cooked by that same person
+// (CompDish.madeBy, kept on the diner's job as cookName) is the one the order was rushed for: if their
+// Cooking is 8 or more it is half a star better, "made by the host's own hand". One plate only.
+//
 // SECOND PAIR OF HANDS (secondHands; in RushOrder, StandIn, the diner's wait and Finished). When the host
 // leaves to rush an order and the bar has an apprentice fit to serve, the two change places at once, as
 // they do when the host cannot serve (covering), and stay changed for as long as the host is at the forced
@@ -922,6 +927,8 @@ namespace OpenSeas
         public Pawn apprentice;             // the second pair of hands
         public bool lateShift;              // stay open from 22h to 2h, with the apprentice as host
         public bool lateOn;                 // the late shift has begun and the two have changed places for it
+        public Pawn rusher;                 // COOKED IN FRONT OF YOU: who last left to rush an order
+        public int rushedAt = -99999;       // and when
         public bool secondHands;            // SECOND PAIR OF HANDS: the covering began because the host went to rush an order
         public bool covering;               // the apprentice is standing in: host and apprentice have changed places
         public List<Pawn> queue = new List<Pawn>();         // waiting for a seat, first come first
@@ -987,6 +994,8 @@ namespace OpenSeas
             Scribe_References.Look(ref apprentice, "apprentice");
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
+            Scribe_References.Look(ref rusher, "rusher");
+            Scribe_Values.Look(ref rushedAt, "rushedAt", -99999);
             Scribe_Values.Look(ref lateShift, "lateShift");
             Scribe_Values.Look(ref lateOn, "lateOn");
             Scribe_Values.Look(ref reputation, "reputation");
@@ -3829,6 +3838,18 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ambergris at the bar: " + e, 81223512); }
+            try
+            {
+                if (rusher != null && dining != null && !dining.cookName.NullOrEmpty() && Find.TickManager.TicksGame - rushedAt < 7500 && dining.cookName == rusher.LabelShort)
+                {
+                    if (rusher.skills != null && rusher.skills.GetSkill(SkillDefOf.Cooking).Level >= 8)
+                    {
+                        stars += 0.5f; why += ", made by " + rusher.LabelShort + "'s own hand while they waited";
+                    }
+                    rusher = null;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cooked in front of you: " + e, 81223516); }
             bool shaved = false;
             try
             {
@@ -4593,6 +4614,7 @@ namespace OpenSeas
             }
             job.playerForced = true;
             host.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            rusher = host; rushedAt = Find.TickManager.TicksGame;
             if (!covering && apprentice != null && Fit(apprentice, Map))
             {
                 Pawn cook = host; host = apprentice; apprentice = cook; covering = true; secondHands = true;
