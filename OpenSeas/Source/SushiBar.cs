@@ -2854,6 +2854,7 @@ namespace OpenSeas
             if (IllTalk) chance *= 0.6f;
             chance *= SignDraw;
             chance *= LuckyDraw;
+            chance *= BarProgress.CaseDraw(this);       // THE DISPLAY CASE (DisplayCase.cs)
             if (BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) chance *= 1.1f;
             if (FestivalNow) chance *= 2f;
             if (LeviathanSea.WatchedToday(Map)) chance *= 1.5f;     // WHALE WATCHERS (Leviathan.cs)
@@ -5583,6 +5584,7 @@ namespace OpenSeas
             else if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
+            if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
@@ -6820,6 +6822,28 @@ namespace OpenSeas
         static readonly string[] dressNames = { "Spring", "Summer", "Fall", "Winter" };
         static Material[] dressMats;
 
+        // THE DISPLAY CASE (DisplayCase.cs): the plate on show, drawn small inside the glass.
+        void DrawCases()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_DisplayCase.DefName);
+            if (def == null) return;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            if (all.Count == 0) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_DisplayCase c = all[i] as Building_DisplayCase;
+                if (c == null || !c.Spawned || !view.Contains(c.Position) || c.Position.Fogged(map)) continue;
+                Thing t = c.Shown;
+                if (t == null || t.Graphic == null) continue;
+                Material m = t.Graphic.MatSingle;
+                if (m == null) continue;
+                Vector3 at = c.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.05f), Quaternion.identity, new Vector3(0.55f, 1f, 0.55f)), m, 0);
+            }
+        }
+
         void DrawDress()
         {
             if (dressMats == null)
@@ -6909,6 +6933,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fish in the tanks: " + e, 81223510); }
             try { DrawShelves(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the kept bottles: " + e, 81223474); }
+            try { DrawCases(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the display cases: " + e, 81223560); }
             if (bars.Count == 0) return;
             try { DrawDress(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bar's seasonal dress: " + e, 81223557); }

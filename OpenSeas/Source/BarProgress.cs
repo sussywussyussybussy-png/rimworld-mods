@@ -591,6 +591,22 @@ namespace OpenSeas
         public static bool HerbShelfNear(Building_SushiBar bar) { return Near(bar, "OS_HerbShelf"); }
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
+        // THE DISPLAY CASE: the rank (0 none, 1 awful to 7 legendary) of the best plate on show near this bar.
+        public static int CaseRank(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_DisplayCase.DefName);
+            if (def == null || bar == null || !bar.Spawned) return 0;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            int best = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_DisplayCase c = all[i] as Building_DisplayCase;
+                if (c == null || !c.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                if (c.Rank > best) best = c.Rank;
+            }
+            return best;
+        }
+        public static float CaseDraw(Building_SushiBar bar) { return 1f + 0.03f * CaseRank(bar); }
         public static bool MenuStandNear(Building_SushiBar bar) { return Near(bar, "OS_MenuStand"); }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }

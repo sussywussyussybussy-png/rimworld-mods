@@ -3453,7 +3453,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CatBowl</defName>
     <label>cat's bowl</label>
-    <description>A glazed dish for the floor, for the cat that came to the back door. It holds fish trimmings and nothing else. Stood within twelve cells of a sushi bar that has a cat, and kept filled, it keeps the cat close to the bar without a zone, and the cat eats one trimming from it a day. A cat fed at the bowl every day for a season (fifteen days) brings two kittens to it, which are the colony's to keep or sell.</description>
+    <description>A glazed dish for the floor, for the cat that came to the back door. It holds fish trimmings and nothing else. Stood within twelve cells of a sushi bar that has a cat, and kept filled, it keeps the cat close to the bar without a zone, and the cat eats one trimming from it a day. A cat fed at the bowl every day for a season (fifteen days) brings two kittens to it, which are the colony's to keep or sell. Within six cells of the bar, the host also drops a trimming from the bar's stock in it once a day, and a cat fed so keeps vermin down: food in the bar's stock spoils a tenth slower, and the health inspector overlooks one piece of filth.</description>
     <thingClass>OpenSeas.Building_CatBowl</thingClass>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -4799,34 +4799,6 @@
     </stages>
   </ThoughtDef>
 
-  <!-- THE MOUSER (BarProgress.CatBowlNear; SushiBar.cs: FeedBowl, MouserOn, KeepMice): the bar's cat, fed, keeps vermin off the stock. -->
-  <ThingDef ParentName="BuildingBase">
-    <defName>OS_CatBowl</defName>
-    <label>cat bowl</label>
-    <description>A shallow dish on the floor for the bar's cat. Within reach of a sushi bar that has a cat of its own, the host puts a fish trimming in it once a day. A fed cat earns its keep: food in the bar's stock spoils a tenth slower, and the health inspector overlooks one piece of filth.</description>
-    <thingClass>Building</thingClass>
-    <graphicData>
-      <texPath>OpenSeas/Cooking/CatBowl</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(0.8,0.8)</drawSize>
-    </graphicData>
-    <altitudeLayer>FloorEmplacement</altitudeLayer>
-    <costList>
-      <WoodLog>5</WoodLog>
-    </costList>
-    <statBases>
-      <WorkToBuild>150</WorkToBuild>
-      <MaxHitPoints>30</MaxHitPoints>
-      <Flammability>1.0</Flammability>
-      <Beauty>1</Beauty>
-    </statBases>
-    <size>(1,1)</size>
-    <rotatable>false</rotatable>
-    <passability>Standable</passability>
-    <pathCost>0</pathCost>
-    <designationCategory>Furniture</designationCategory>
-  </ThingDef>
-
   <!-- PULL THE IRON (Carcass.cs: CompOldIron, LeviathanCarcass.PullIron): a harpoon cut from the scarred Devil Whale's carcass.
        It cannot be built (no designation category): it comes boxed and is installed. -->
   <ThingDef ParentName="BuildingBase">
@@ -4899,5 +4871,38 @@
         <compClass>OpenSeas.CompLuckCoin</compClass>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- THE DISPLAY CASE (DisplayCase.cs: Building_DisplayCase; BarProgress.CaseDraw): one plate on show, which does not spoil. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_DisplayCase</defName>
+    <label>display case</label>
+    <description>A glass case on a wooden stand, for one plate of the bar's best work. Stood within six cells of a sushi bar, it is filled by an order on the case with the finest plate in the bar's stock. Nothing spoils inside it. While a plate is on show the bar's seats fill faster: 3% for an awful plate, up to 21% for a legendary one. The plate can be taken out again and sold or eaten.</description>
+    <thingClass>OpenSeas.Building_DisplayCase</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/DisplayCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Steel>20</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
   </ThingDef>
 </Defs>
