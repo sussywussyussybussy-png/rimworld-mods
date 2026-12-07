@@ -6663,4 +6663,29 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- STOCK FOR THE COLD (Broth.cs): a chilled colonist drinks a pot of fish stock kept by the door. -->
+  <HediffDef>
+    <defName>OS_HotStock</defName>
+    <label>hot stock inside</label>
+    <description>A pot of fish stock drunk hot on coming in from the cold. For six hours this person bears the cold better, and the chill goes out of them the sooner.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.82, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000~15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-8</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

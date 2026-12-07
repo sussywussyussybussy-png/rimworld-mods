@@ -6,6 +6,13 @@
 // hundred) and are in a better mood. It is looked at every two thousand ticks; nobody has to carry it, which
 // is a simplification: the pot goes from the shelf to the patient by itself.
 //
+// STOCK FOR THE COLD (Cold, in the same round; OS_HotStock). A colonist who has come in with hypothermia (any
+// stage that shows) and is under a roof, on their feet and awake, drinks a pot of fish stock if one that is
+// not forbidden lies within six cells: keep a few by the door. The pot is used up. The chill eases at once
+// (hypothermia falls by eight parts in a hundred) and for six hours they have "hot stock inside": they bear
+// cold eight degrees better, which is what lets the rest of the chill go faster. Not again while that
+// lasts. One colonist a round; nobody carries it.
+//
 // CARRIED BY HAND (Carrier, JobDriver_CarryBroth; OS_CarryBroth, OS_BroughtBroth). That simplification now
 // holds only when nobody can carry it. If a colonist who does doctoring is free (awake, not drafted, not
 // already on an urgent or ordered job, able to reach both pot and bed) they are sent: they walk to the pot,
@@ -31,8 +38,43 @@ namespace OpenSeas
         public override void MapComponentTick()
         {
             if (Find.TickManager.TicksGame % 2000 != 311) return;
+            try { Cold(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] stock for the cold: " + e, 81223733); }
             try { Round(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] broth for the sick: " + e, 81223547); }
+        }
+
+        // STOCK FOR THE COLD
+        void Cold()
+        {
+            ThingDef stock = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishStock");
+            HediffDef hot = DefDatabase<HediffDef>.GetNamedSilentFail("OS_HotStock");
+            if (stock == null || hot == null) return;
+            List<Thing> pots = map.listerThings.ThingsOfDef(stock);
+            if (pots.Count == 0) return;
+            List<Pawn> cols = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p == null || p.Dead || p.Downed || !p.Awake() || p.InMentalState || p.health == null) continue;
+                Hediff chill = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                if (chill == null || chill.Severity < 0.04f || p.health.hediffSet.HasHediff(hot)) continue;
+                if (!p.Position.Roofed(map)) continue;
+                Thing pot = null;
+                for (int k = 0; k < pots.Count && pot == null; k++)
+                {
+                    Thing t = pots[k];
+                    if (t != null && t.Spawned && !t.IsForbidden(p) && t.Position.InHorDistOf(p.Position, 6f)) pot = t;
+                }
+                if (pot == null) continue;
+                Thing one = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                p.health.AddHediff(hot);
+                chill.Severity = Mathf.Max(0f, chill.Severity - 0.08f);
+                MoteMaker.ThrowText(p.DrawPos, map, "Hot stock", new Color(1f, 0.92f, 0.6f), 3.5f);
+                Messages.Message(p.LabelShort + " came in chilled and drank a pot of hot stock by the door. The cold is going out of them.", new LookTargets(p), MessageTypeDefOf.SilentInput, false);
+                return;
+            }
         }
 
         // CARRIED BY HAND: send a free doctor with the pot. coming: one is already bringing this patient broth.
