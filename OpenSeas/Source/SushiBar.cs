@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// KITTEN FOR A REGULAR (bowlFeeds, kittens; in FeedBowl and Finished; BarWorld.lifers; Regulars.Reviewed).
+// A bar cat fed at its bowl twenty days (they need not be running) has a kitten, and the bar may have two
+// waiting at a time; a message says so and the inspect pane counts them. The kittens are not animals on the
+// map: they are in a box behind the bar until somebody asks. A regular with a gold card who is served a
+// plate of four stars or more asks for one and is given it. They are then a regular for life (no bad
+// review loses them), and their faction thinks better of the colony (goodwill +8). A letter says so.
+//
 // THE MOUSER (OS_CatBowl; bowlDay; FeedBowl in BarTick; MouserOn; KeepMice from the map's tick; in Faults).
 // A bar that has its own cat (the stray from the back door) and a cat bowl within six cells feeds the cat
 // once a day while it is open: the host puts one fish trimming from the stock ring in the bowl. A cat fed
@@ -1066,6 +1073,7 @@ namespace OpenSeas
             return true;
         }
         public int fiveTick = -999999, drinkDay = -1;       // CLOSING DRINK: when the last five-star review was; the opening the last drink was before
+        public int bowlFeeds, kittens;                      // KITTEN FOR A REGULAR: bowls filled since the last kitten; kittens waiting (two at most)
         public int bowlDay = -1;                            // THE MOUSER: the day (days passed) the cat's bowl was last filled
         public bool MouserOn { get { return Spawned && cat != null && !cat.Dead && cat.Spawned && cat.Map == Map && bowlDay >= 0 && GenDate.DaysPassed - bowlDay <= 1 && BarProgress.CatBowlNear(this); } }
         public bool realJar;                                // REAL COINS IN THE JAR: the tips jar is paid in silver from the takings
@@ -1096,6 +1104,11 @@ namespace OpenSeas
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             bowlDay = today;
             MoteMaker.ThrowText(DrawPos, Map, cat.LabelShort + "'s bowl is filled", new Color(1f, 0.9f, 0.75f), 3.5f);
+            if (kittens < 2 && ++bowlFeeds >= 20)
+            {
+                bowlFeeds = 0; kittens++;
+                Messages.Message(cat.LabelShort + ", the cat of " + Label + ", has a kitten in a box behind the bar. A regular with a gold card who eats well here will ask for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // THE MOUSER: every 250 ticks, a tenth of the spoiling of food in the stock ring is undone.
@@ -1562,6 +1575,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref hostPlate, "hostPlate");
             Scribe_Values.Look(ref realJar, "realJar");
             Scribe_Values.Look(ref bowlDay, "bowlDay", -1);
+            Scribe_Values.Look(ref bowlFeeds, "bowlFeeds");
+            Scribe_Values.Look(ref kittens, "kittens");
             Scribe_Values.Look(ref fiveTick, "fiveTick", -999999);
             Scribe_Values.Look(ref drinkDay, "drinkDay", -1);
             Scribe_Values.Look(ref hostPlateDay, "hostPlateDay", -1);
@@ -5172,6 +5187,20 @@ namespace OpenSeas
             try { if (fanTonight && !fansNightMade && stars >= 4.5f && Regulars.Welcome(this, diner, def)) fansNightMade = true; }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] followers' night: " + e, 81223506); }
             if (stars >= 5f) fiveTick = Find.TickManager.TicksGame;      // CLOSING DRINK
+            try
+            {
+                BarWorld kw = BarWorld.Get;
+                if (kittens > 0 && stars >= 4f && kw != null && Regulars.Gold(diner) && !kw.lifers.Contains(diner))
+                {
+                    kittens--;
+                    kw.lifers.Add(diner);
+                    try { if (diner.Faction != null && diner.Faction != Faction.OfPlayer) diner.Faction.TryAffectGoodwillWith(Faction.OfPlayer, 8, false, false); }
+                    catch (Exception) { }
+                    Find.LetterStack.ReceiveLetter("A kitten for " + diner.LabelShort, diner.LabelShort + ", who holds a gold card at " + Label + ", asked after the kitten in the box behind the bar and has been given it.\n\nThey are a regular for life now: no bad evening will lose them."
+                        + (diner.Faction != null && diner.Faction != Faction.OfPlayer ? " " + diner.Faction.Name + " has heard of it, and thinks the better of the colony." : ""), LetterDefOf.PositiveEvent, new LookTargets(this));
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a kitten for a regular: " + e, 81223553); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
             try
@@ -5454,6 +5483,7 @@ namespace OpenSeas
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();

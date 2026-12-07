@@ -62,6 +62,7 @@ namespace OpenSeas
         public float bookStars;
         public int bookDay = -1;
         public Pawn graduate;           // an apprentice who has been offered a bar of their own, until one is built
+        public List<Pawn> lifers = new List<Pawn>();    // KITTEN FOR A REGULAR: regulars for life, never lost to a bad review
         public Pawn coupleA, coupleB;   // THE COUPLE: the pair whose wedding went well
         public int coupleDay = -1, coupleWed = -1, coupleCalled = -1;   // day of the year of the wedding; the day it was held and the day they were last sent for, by days passed
         public Pawn graduateTeacher;    // LINEAGE: who taught the graduate, and at which bar
@@ -316,6 +317,8 @@ namespace OpenSeas
             Scribe_References.Look(ref graduate, "graduate");
             Scribe_Values.Look(ref graduateRep, "graduateRep");
             Scribe_References.Look(ref graduateTeacher, "graduateTeacher");
+            Scribe_Collections.Look(ref lifers, "lifers", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (lifers == null) lifers = new List<Pawn>(); lifers.RemoveAll(delegate(Pawn lp) { return lp == null; }); }
             Scribe_References.Look(ref coupleA, "coupleA");
             Scribe_References.Look(ref coupleB, "coupleB");
             Scribe_Values.Look(ref coupleDay, "coupleDay", -1);
@@ -978,7 +981,7 @@ namespace OpenSeas
                 w.regularSeen[at] = Find.TickManager.TicksGame;
                 // a regular from before the bar kept note of such things: the first dish they love is their usual
                 if (dish != null && stars >= 4.5f && w.regularUsual[at].NullOrEmpty()) w.regularUsual[at] = dish.defName;
-                if (stars <= 2f)
+                if (stars <= 2f && !(w.lifers != null && w.lifers.Contains(diner)))
                 {
                     int lost = w.regularTab[at];
                     w.regulars.RemoveAt(at); w.regularSeen.RemoveAt(at); w.regularUsual.RemoveAt(at); w.regularTab.RemoveAt(at);
