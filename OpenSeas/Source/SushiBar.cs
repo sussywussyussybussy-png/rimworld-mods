@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE TASTING MENU (tastingMenu, menusSold, TastingMenuPrice, TakesMenu; JobDriver_DineAtBar.menu, menuAsked;
+// in BeginSoup and Finished). With "Offer the tasting menu" ticked, a wealthy diner, a magnate or the critic
+// who sits down while fish stock is in reach and the condiment set can make a tasting plate takes the tasting
+// menu: they pay sixty silver up front, as soon as they sit, and are given the tasting plate at once rather
+// than after a wait. The soup course comes to them whether or not the soup course is ticked; then the plate;
+// the drink as ever; and shaved ice after whatever the weather, if there is ice and berries. Nothing more is
+// charged for the plate, the tasting plate or the ice: what they pay at the end is only their tip, reckoned
+// on the menu's sixty. A diner who had all five courses says "the whole of the tasting menu". The inspect pane
+// counts the menus sold.
+//
 // MISO CROCK (OS_MisoCrock, Building_MisoCrock in MisoCrock.cs; OS_AgedMiso; AgedMisoName, lastSoupAged;
 // JobDriver_DineAtBar.misoAged; in BeginSoup and Finished). The crock itself is in MisoCrock.cs: a store for
 // tubs of miso that turns up to ten of them into aged miso every ten days. What the bar does with it is
@@ -2837,6 +2847,21 @@ namespace OpenSeas
             return true;
         }
 
+        // THE TASTING MENU
+        public const int TastingMenuPrice = 60;
+        public bool tastingMenu;
+        public int menusSold;
+        public bool TakesMenu(Pawn diner)
+        {
+            if (!tastingMenu || diner == null || !diner.Spawned || BanquetOn || WeddingNow || !HostAvailable) return false;
+            if (Diners.Purse(diner) < Diners.Wealthy && !Critic.Is(diner)) return false;
+            if (InReach(Cooking.StockName) == null) return false;
+            if (!TastingPlate(diner)) return false;
+            menusSold++;
+            Pay(TastingMenuPrice);
+            MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "Takes the tasting menu, " + TastingMenuPrice + " silver up front", new Color(1f, 0.9f, 0.6f), 4f);
+            return true;
+        }
         public bool TastingPlate(Pawn diner)
         {
             if (!setCondiments || !HostAvailable || BanquetOn) return false;
@@ -4364,6 +4389,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref tastingMenu, "tastingMenu");
+            Scribe_Values.Look(ref menusSold, "menusSold");
             Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
@@ -6482,10 +6509,11 @@ namespace OpenSeas
         public bool lastSoupAged;                   // MISO CROCK: and the miso was aged (read at once by the driver; not saved)
         public bool lastSoupMiso;                   // MISO: the soup just begun was made with miso (read at once by the driver; not saved)
 
-        public bool BeginSoup(Pawn diner)
+        public bool BeginSoup(Pawn diner) { return BeginSoup(diner, false); }
+        public bool BeginSoup(Pawn diner, bool menu)      // menu: THE TASTING MENU, served whether or not the course is on
         {
             lastSoupMiso = false; lastSoupAged = false;
-            if (!soupCourse || diner == null || BanquetOn || WeddingNow) return false;
+            if ((!soupCourse && !menu) || diner == null || BanquetOn || WeddingNow) return false;
             Thing pot = InReach(Cooking.StockName);
             if (pot == null) return false;
             UseNote(pot);
@@ -9425,7 +9453,7 @@ namespace OpenSeas
             bool shaved = false;
             try
             {
-                if (!feast && Side(SideShaved) && Map.mapTemperature.OutdoorTemp > 25f)
+                if (!feast && Side(SideShaved) && (Map.mapTemperature.OutdoorTemp > 25f || (setDriver != null && setDriver.menu)))      // THE TASTING MENU: whatever the weather
                 {
                     Thing berries = InReach("RawBerries");
                     Thing ice = shaveLeft > 0 ? null : InReach(IceCutting.BlockName);
@@ -9779,7 +9807,14 @@ namespace OpenSeas
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
             if (shaved) silver += 3;
-            if (dining != null && dining.tasted)
+            if (dining != null && dining.menu)
+            {
+                // THE TASTING MENU: paid for up front; what is paid now is the tip on it
+                silver = Mathf.Max(1, Mathf.RoundToInt(TastingMenuPrice * tip));
+                int menuCourses = 1 + dining.CoursesSoFar + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
+                if (menuCourses >= 5) why += ", the whole of the tasting menu";
+            }
+            else if (dining != null && dining.tasted)
             {
                 tastingStayed++;
                 if (tastingFree && (regular || Critic.Is(diner))) { stars += 0.25f; tastingGiven++; why += ", after a tasting plate on the house"; }       // ON THE HOUSE
@@ -10301,6 +10336,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
@@ -11432,6 +11468,7 @@ if (BarProgress.FishOfDay != null)
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
             l.CheckboxLabeled("Keep the matcha for the tea ceremony", ref bar.keepMatcha, "Raw dishes are not dusted with matcha; what there is in the stock ring is kept for the host to whisk for great guests. For a bar that has little.");
             l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
+            l.CheckboxLabeled("Offer the tasting menu", ref bar.tastingMenu, "A wealthy diner, a magnate or the critic takes the tasting menu when fish stock is in reach and the condiment set can make a tasting plate: " + Building_SushiBar.TastingMenuPrice + " silver up front for a tasting plate at once, the soup, the plate, the drink and shaved ice whatever the weather. At the end they pay only their tip.");
             l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (rice porridge or a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
             MenuHead(l, "Regulars");
             l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
@@ -12747,6 +12784,8 @@ if (!DrawStars(bar, screen))
         public bool snacked;                // BAR SNACKS: they have had the snack while they waited
         public bool readScroll;             // READING THE SCROLL: they read it while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
+        public bool menu;                   // THE TASTING MENU: they took it, and paid up front
+        bool menuAsked;
         public bool sawShow;                // THE COUNTER SHOW: they watched the host cook a rushed order
         public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
@@ -12804,6 +12843,8 @@ if (!DrawStars(bar, screen))
             Scribe_Defs.Look(ref flightFish, "flightFish");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
+            Scribe_Values.Look(ref menu, "menu");
+            Scribe_Values.Look(ref menuAsked, "menuAsked");
             Scribe_Values.Look(ref norenAsked, "norenAsked");
         }
 
@@ -12851,6 +12892,12 @@ if (!DrawStars(bar, screen))
                     }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll: " + e, 81223589); }
                 }
+                if (!menuAsked)
+                {
+                    menuAsked = true;               // THE TASTING MENU: asked once, as they sit
+                    try { menu = bar.TakesMenu(pawn); if (menu) tasted = true; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting menu: " + e, 81223736); }
+                }
                 if (!snacked && waited % 60 == 30 && waited > bar.PatienceAt(pawn.Position) * 2 / 3)
                 {
                     try { if (bar.BarSnack(pawn)) { snacked = true; waited -= bar.PatienceAt(pawn.Position) / 3; } }
@@ -12879,7 +12926,7 @@ if (!DrawStars(bar, screen))
                 if (!soupAsked)
                 {
                     soupAsked = true;
-                    try { soup = !ceremony && bar.BeginSoup(pawn); if (soup) { waited = 0; miso = bar.lastSoupMiso; misoAged = bar.lastSoupAged; } }
+                    try { soup = !ceremony && bar.BeginSoup(pawn, menu); if (soup) { waited = 0; miso = bar.lastSoupMiso; misoAged = bar.lastSoupAged; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
