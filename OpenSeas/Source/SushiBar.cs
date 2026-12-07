@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SEASON'S CHANGE (seenStyle, seasonDay, seasonTreated; SeasonChange in BarTick; in Finished). When the season
+// turns and a new style comes into favour, each bar says so once (the style, and whether its set menu is now
+// the set of the season). On that first day, the first regular to take the set of the season has it on the
+// house: they pay a token coin, the bar's name goes up a point and a half, and their faction thinks a little
+// better of the colony (goodwill +3). One treat a bar a season.
+//
 // MORE FRIED AND STEWED DISHES (OS_Dish_Karaage, OS_Dish_Hotpot; Diners.StyleOf). Fried fish bites are a second
 // fried dish, made as tempura is; the fish hotpot is a second stew, made with a pot of fish stock as the
 // stew with stock is. With them every style has at least two dishes, so a flight, a set of the season or a
@@ -1709,6 +1715,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
+            Scribe_Values.Look(ref seenStyle, "seenStyle", -1);
+            Scribe_Values.Look(ref seasonDay, "seasonDay", -1);
+            Scribe_Values.Look(ref seasonTreated, "seasonTreated");
             Scribe_Values.Look(ref outDay, "outDay", -1);
             Scribe_Values.Look(ref outBack, "outBack", -1);
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
@@ -2378,6 +2387,23 @@ namespace OpenSeas
         // ---- closing up
         // The day the next opening falls on: today if the bar has yet to open, tomorrow if it already has.
         int NextOpening { get { return Find.TickManager.TicksGame / Day + (GenLocalDate.HourOfDay(Map) < openHour ? 0 : 1); } }
+
+        // SEASON'S CHANGE
+        public int seenStyle = -1, seasonDay = -1;
+        public bool seasonTreated;
+
+        void SeasonChange()
+        {
+            int style = BarProgress.SeasonStyle(Map);
+            if (seenStyle == -1) { seenStyle = style; return; }
+            if (style == seenStyle) return;
+            seenStyle = style;
+            if (style == Diners.Any) return;
+            seasonDay = GenDate.DaysPassed;
+            seasonTreated = false;
+            string set = setA != null && setB != null ? (SetOfSeason ? " Its set menu is the set of the season: the first regular to take it today has it on the house." : " Its set menu is not of the season's style: change a plate and the first regular to take it today has it on the house.") : "";
+            Messages.Message("The season has turned. At " + Label + " the season is now for " + Diners.TasteLabel(style) + "." + set, new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
 
         // CARAVAN SEND-OFF
         void SendOff()
@@ -3124,6 +3150,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
             try { StageLockIn(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] staging the lock-in: " + e, 81223563); }
+            try { SeasonChange(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's change: " + e, 81223571); }
             try { DinnerBell(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dinner bell: " + e, 81223561); }
             try { TeaBreak(); }
@@ -5052,6 +5080,15 @@ namespace OpenSeas
             if (inSeason != Diners.Any && Diners.StyleOf(def) == inSeason) { stars += 0.5f; why += ", in season"; }
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
             bool regular = Regulars.Is(diner);
+            bool seasonTreat = false;               // SEASON'S CHANGE
+            if (tookSet && regular && !BanquetOn && !seasonTreated && seasonDay == GenDate.DaysPassed && SetOfSeason)
+            {
+                seasonTreat = true; seasonTreated = true;
+                reputation = Mathf.Min(100f, reputation + 1.5f);
+                why += ", on the house for the first day of the season";
+                try { if (diner.Faction != null && diner.Faction != Faction.OfPlayer) diner.Faction.TryAffectGoodwillWith(Faction.OfPlayer, 3, false, false); } catch (Exception) { }
+                Messages.Message(diner.LabelShort + ", a regular, had the first set of the season at " + Label + " on the house. It will be talked of (reputation +1.5).", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
             if (regular) { stars += 0.5f; why += ", greeted by name"; }
             if (!regular && !feast && !request && TalkDish != null)
             {
@@ -5517,6 +5554,7 @@ namespace OpenSeas
             }
             if (tea || drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
+            if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (shaved) silver += 3;
             if (dining != null && dining.tasted) { silver += 6; why += ", after a tasting plate while they waited"; }
