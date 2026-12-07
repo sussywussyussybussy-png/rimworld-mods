@@ -56,6 +56,11 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// FISHING THE SLICK (SlickLine, on the catch board; SlickOn; FisherEye.Cells_Post in FisherEye.cs, a patch on the
+// game's fishing work giver). While today's slick lies on the sea the catch board says so, with the cell at its
+// middle and the hours left of the day. A colonist looking for somewhere to fish is offered only the fishing
+// cells that lie within the slick, when the zones have any there; when they have none, everything is as before.
+//
 // THE CIRCLE COUNTED (CircleDone, called in Passing where the slow circle ends; CompOldIron.circleIds, countedBy,
 // circles, CircleLine, in Carcass.cs). When a whale has finished its circle off the iron's shore, every colonist
 // who watched this passing is noted on the iron. One who had already watched a circle before says so aloud: a
@@ -736,6 +741,16 @@ namespace OpenSeas
             if (!OmenOn) return null;
             int left = omenAt - Find.TickManager.TicksGame;
             return "A wail has been heard from the deep. Something very large is on its way" + (left > 2500 ? ", though not within the hour." : ", and soon.") + " Diners are uneasy and will not wait long.";
+        }
+
+        // FISHING THE SLICK
+        public bool SlickOn { get { return slickDay == GenDate.DaysPassed; } }
+
+        public string SlickLine()
+        {
+            if (!SlickOn) return null;
+            int hours = Mathf.Max(1, 24 - GenLocalDate.HourOfDay(map));
+            return "A slick of ambergris lies on the sea about (" + Mathf.RoundToInt(scentAt.x) + ", " + Mathf.RoundToInt(scentAt.z) + ") for " + hours + (hours == 1 ? " more hour" : " more hours") + ": fish first landed within nine cells of it are a grade finer, and fishers go there when a fishing zone reaches it.";
         }
 
         public string WakeLine()

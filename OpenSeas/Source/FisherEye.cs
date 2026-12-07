@@ -7,6 +7,9 @@
 //
 // A legendary catch is told to the colony by name: who landed it, and what it looks like.
 //
+// FISHING THE SLICK (Cells_Post; see Leviathan.cs). The game's fishing work giver lists the cells a colonist may
+// fish from. While a slick lies on that map, and the list has cells within it, only those are offered.
+//
 // The game's method is found by name; if it is not there the note in the log says so and nothing changes. The
 // patch reads its arguments by position, not by name, so a renamed parameter does not break it.
 // Not tested in the game. C# 5.
@@ -30,8 +33,42 @@ namespace OpenSeas
                 notes.Add("cooking: the game's catch method was not found, so a fisher's skill does not move the grade of the fish");
                 return;
             }
+            try
+            {
+                Type giver = AccessTools.TypeByName("RimWorld.WorkGiver_Fish");
+                MethodInfo cells = giver == null ? null : AccessTools.DeclaredMethod(giver, "PotentialWorkCellsGlobal");
+                if (cells != null && typeof(IEnumerable<IntVec3>).IsAssignableFrom(cells.ReturnType))
+                {
+                    h.Patch(cells, null, new HarmonyMethod(typeof(FisherEye), "Cells_Post"));
+                    notes.Add("cooking: fishers go to the slick while one lies in a fishing zone");
+                }
+                else notes.Add("cooking: the fishing work giver's list of cells was not found, so fishers do not seek out the slick");
+            }
+            catch (Exception e) { Log.Warning("[Open Seas] fishing the slick: " + e.Message); }
             h.Patch(catches, new HarmonyMethod(typeof(FisherEye), "Catches_Pre"), new HarmonyMethod(typeof(FisherEye), "Catches_Post"), null, new HarmonyMethod(typeof(FisherEye), "Catches_Final"));
             notes.Add("cooking: a fisher's Animals skill moves the grade of what they land");
+        }
+
+        public static IEnumerable<IntVec3> Cells_Post(IEnumerable<IntVec3> __result, object[] __args)
+        {
+            if (__result == null) return __result;
+            try
+            {
+                Pawn p = null;
+                for (int i = 0; __args != null && i < __args.Length && p == null; i++) p = __args[i] as Pawn;
+                Map map = p == null ? null : p.Map;
+                LeviathanSea sea = map == null ? null : LeviathanSea.For(map);
+                if (sea == null || !sea.SlickOn) return __result;
+                List<IntVec3> all = new List<IntVec3>(__result);
+                List<IntVec3> inSlick = new List<IntVec3>();
+                for (int i = 0; i < all.Count; i++) if (LeviathanSea.SlickAt(map, all[i])) inSlick.Add(all[i]);
+                return inSlick.Count > 0 ? inSlick : all;
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[Open Seas] fishing the slick: " + e, 81223642);
+                return __result;
+            }
         }
 
         public static void Catches_Pre(object[] __args)

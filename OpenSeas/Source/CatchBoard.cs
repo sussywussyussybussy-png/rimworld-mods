@@ -489,6 +489,8 @@ namespace OpenSeas
                 LeviathanSea whale = LeviathanSea.For(map);
                 string wake = whale == null ? null : whale.WakeLine();
                 if (wake != null) lines.Add(wake);
+                string slick = whale == null ? null : whale.SlickLine();        // FISHING THE SLICK
+                if (slick != null) lines.Add(slick);
                 string omen = whale == null ? null : whale.OmenLine();
                 if (omen != null) lines.Add(omen);
                 string whaleRecord = LeviathanSea.RecordLine();
