@@ -93,6 +93,8 @@ namespace OpenSeas
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
+        public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
+        public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
@@ -463,6 +465,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival cooks: " + e, 81223465); }
                 try { Regulars.BadDebts(now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bad debts: " + e, 81223488); }
+                try { Regulars.Interest(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] interest on the tabs: " + e, 81223627); }
             }
             if (day == fishDay) return;
             try
@@ -592,6 +596,9 @@ namespace OpenSeas
             Scribe_References.Look(ref guestCook, "guestCook");
             Scribe_Values.Look(ref guestCookUntil, "guestCookUntil");
             Scribe_Values.Look(ref poachedBack, "poachedBack");
+            Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
+            Scribe_Values.Look(ref interestDay, "interestDay");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -1233,6 +1240,51 @@ namespace OpenSeas
                 if (dAt < 0) { w.debtIds.Add(r.thingIDNumber); w.debtAmts.Add(gone); } else w.debtAmts[dAt] += gone;
                 Messages.Message(r.LabelShort + " has not been in for a season, and their tab of " + gone + " silver has been written off. No hard feelings: but they pay in advance from now on.", MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // TABS THAT CARRY (BarWorld.carryIds, interestDay; Carried, SetCarried, Interest; carryTabs on the bar's menu,
+        // used in Finished with the tab). A bar that ticks the box has its regulars settle only what is past half
+        // their limit at each visit, so a tab really runs. Whoever leaves with something still owing is noted here,
+        // and once a season (fifteen days) a tenth is added to each such tab, rounded up. The write-off after a
+        // season away stands as ever, and now takes the interest with it.
+        public static bool Carried(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.carryIds != null && w.carryIds.Contains(p.thingIDNumber);
+        }
+
+        public static void SetCarried(Pawn p, bool on)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            if (w.carryIds == null) w.carryIds = new List<int>();
+            bool has = w.carryIds.Contains(p.thingIDNumber);
+            if (on && !has) w.carryIds.Add(p.thingIDNumber);
+            if (!on && has) w.carryIds.Remove(p.thingIDNumber);
+        }
+
+        public static void Interest()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.carryIds == null || w.carryIds.Count == 0) return;
+            int day = GenDate.DaysPassed;
+            if (w.interestDay <= 0) { w.interestDay = day; return; }
+            if (day - w.interestDay < 15) return;
+            w.interestDay = day;
+            Tidy(w);
+            int added = 0, tabs = 0;
+            List<int> still = new List<int>();
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || w.regularTab[i] <= 0 || !w.carryIds.Contains(r.thingIDNumber)) continue;
+                int more = (w.regularTab[i] + 9) / 10;
+                w.regularTab[i] += more;
+                added += more; tabs++;
+                still.Add(r.thingIDNumber);
+            }
+            w.carryIds = still;          // and those gone, or paid up, drop off the list
+            if (added > 0) Messages.Message("A season's interest is written up on the running tabs: " + added + " silver more owed across " + tabs + (tabs == 1 ? " tab." : " tabs."), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // THE REMINDER (remIds, remTicks; Reminded, ReminderFor, ReminderLine, SendReminder; a button in the ledger).

@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TABS THAT CARRY (carryTabs, on the menu under the tab limit; Regulars.Carried, SetCarried, Interest in
+// BarProgress.cs; in Finished with the tab). With the box ticked a regular settles only what is past half the
+// limit at each visit, so a tab really runs, and a tenth is added to a running tab each season. The fifth more
+// for a four-star visit is paid on the part settled. The inspect line says the tabs are carrying.
+//
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
@@ -1404,6 +1409,7 @@ namespace OpenSeas
         public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
+        public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
         public int tabLimit = 200;                  // the most a regular may owe
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
@@ -2043,6 +2049,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rattledUsed, "rattledUsed");
             Scribe_Values.Look(ref rattledWhy, "rattledWhy");
             Scribe_Values.Look(ref runTabs, "runTabs");
+            Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
             Scribe_Values.Look(ref barName, "barName");
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
@@ -6775,14 +6782,21 @@ namespace OpenSeas
                 int owed = Regulars.Tab(diner);
                 if (owed > 0)
                 {
-                    settled = Mathf.RoundToInt(owed * (stars >= 4f ? 1.2f : 1f));
-                    Regulars.AddTab(diner, -owed);
-                    Pay(settled);
+                    int due = owed;
+                    if (carryTabs) due = Mathf.Max(0, owed - Mathf.Clamp(tabLimit, 50, 500) / 2);       // TABS THAT CARRY
+                    if (due > 0)
+                    {
+                        settled = Mathf.RoundToInt(due * (stars >= 4f ? 1.2f : 1f));
+                        Regulars.AddTab(diner, -due);
+                        Pay(settled);
+                    }
+                    if (carryTabs && due < owed) why += ", with " + (owed - due) + " silver left running on their tab";
                 }
                 int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
                 int cash = Mathf.Max(0, silver - room);
                 if (silver - cash > 0) Regulars.AddTab(diner, silver - cash);
                 if (cash > 0) { Pay(cash); why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
+                Regulars.SetCarried(diner, carryTabs && Regulars.Tab(diner) > 0);
             }
             else Pay(silver);
             served++;
@@ -7227,7 +7241,7 @@ namespace OpenSeas
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();
-            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? "" : " (no new tabs)"));
+            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? (carryTabs ? " (carrying, a tenth a season)" : "") : " (no new tabs)"));
             Pawn plant = Rival.Spotted(this);
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
@@ -8156,6 +8170,7 @@ namespace OpenSeas
             {
                 l.Label("The most a regular may owe: " + bar.tabLimit + " silver" + (bar.tabLimit >= 300 ? " (generous: regulars with a tab come back sooner)" : ""), -1f, (TipSignal?)new TipSignal("A plate dearer than the room left on a regular's tab goes on the tab up to this limit, and the rest is paid on the spot. At 300 or more the limit is a draw in itself: regulars who may run a tab come back a sixth sooner. A tab is at risk until it is settled, and one left a season is written off."));
                 bar.tabLimit = Mathf.RoundToInt(l.Slider(Mathf.Clamp(bar.tabLimit, 50, 500), 50f, 500f) / 10f) * 10;
+                l.CheckboxLabeled("Let tabs carry", ref bar.carryTabs, "A regular settles only what they owe past half the limit (" + (bar.tabLimit / 2) + " silver) at each visit, and the rest runs on. A tenth is added to a running tab each season. More is owed and more comes in, in time: but a tab left a season is still written off, and it will be a bigger one.");
             }
             l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
             MenuHead(l, "Bookings and occasions");
