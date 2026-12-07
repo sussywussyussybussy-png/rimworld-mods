@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TANK FISH SWIM (BarMap.DrawTankFish). Every stack of fish kept in a fish tank or a show tank is drawn as one
+// small fish of that kind, in its own picture and its specimen's look, swimming a slow loop over the tank:
+// what is in a tank can be seen at a glance, and a legendary rainbow one can be seen from across the room.
+// Up to six a tank. Only drawn for tanks in view.
+//
 // FEEDING TIME (tankFedDay; FeedTanks in BarTick; TankFed, TankStarved). A bar with a stocked tank in reach
 // feeds it once a day when it is open and a host is there: three fish trimmings from the stock ring, and a
 // note over the bar. On a day the tank has been fed, half the diners add half a star for the fish coming up
@@ -5197,6 +5202,46 @@ namespace OpenSeas
         static Material sealMat;
         static ThingDef certDef;
         static bool certLooked;
+        void DrawTankFish()
+        {
+            List<ThingDef> tds = BarProgress.TankDefs();
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f;
+            float time = Time.realtimeSinceStartup;
+            for (int d = 0; d < tds.Count; d++)
+            {
+                List<Thing> tanks = map.listerThings.ThingsOfDef(tds[d]);
+                for (int i = 0; i < tanks.Count; i++)
+                {
+                    Thing tank = tanks[i];
+                    if (tank == null || !tank.Spawned || !view.Contains(tank.Position) || tank.Position.Fogged(map)) continue;
+                    CellRect rect = tank.OccupiedRect();
+                    Vector3 mid = tank.DrawPos;
+                    float rx = Mathf.Max(0.18f, rect.Width * 0.5f - 0.3f), rz = Mathf.Max(0.14f, rect.Height * 0.5f - 0.32f);
+                    int shown = 0;
+                    foreach (IntVec3 c in rect)
+                    {
+                        List<Thing> here = c.GetThingList(map);
+                        for (int k = 0; k < here.Count && shown < 6; k++)
+                        {
+                            Thing t = here[k];
+                            if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0 || t.def.graphic == null) continue;
+                            Material m = t.def.graphic.MatSingle;
+                            CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                            if (g != null) m = FishGrade.VariantNow(m, g.look);
+                            if (m == null) continue;
+                            float phase = (t.thingIDNumber % 97) * 0.37f, pace = 0.35f + (t.thingIDNumber % 5) * 0.06f;
+                            float a = time * pace + phase;
+                            Vector3 at = new Vector3(mid.x + Mathf.Cos(a) * rx, y + shown * 0.001f, mid.z + Mathf.Sin(a * 1.3f) * rz);
+                            bool left = Mathf.Sin(a) > 0f;          // heading the way it is going
+                            Graphics.DrawMesh(left ? MeshPool.plane10Flip : MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(0.5f, 1f, 0.5f)), m, 0);
+                            shown++;
+                        }
+                    }
+                }
+            }
+        }
+
         void DrawCertificates()
         {
             if (!certLooked) { certLooked = true; certDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName); }
@@ -5259,6 +5304,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fireworks: " + e, 81223484); }
             try { DrawCertificates(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the certificate's seal: " + e, 81223481); }
+            try { DrawTankFish(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the fish in the tanks: " + e, 81223510); }
             try { DrawShelves(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the kept bottles: " + e, 81223474); }
             if (bars.Count == 0) return;
