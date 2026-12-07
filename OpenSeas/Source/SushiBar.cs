@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// KITCHEN GARDEN TALLY (garnishAll, garnishPicked; GarnishCount, where the side is set out in Finished; the
+// ledger's house lines). Every garnish or side set out beside a plate is counted under the season it was
+// served in, and so is every one of them that was "picked this morning" (Picked.cs). The ledger gives one
+// line: for each season with any served, how many were picked that morning out of how many, and the share
+// over the whole year. A planter by the bar that earns its keep shows a high share in the growing seasons;
+// one nobody harvests shows none. Permanent summer counts as summer and permanent winter as winter.
+//
 // RIVALRY BEHIND THE BAR (tallyDay, tallyHost, tallySecond, tallyA, tallyB; counted in Finished; TallySettle in
 // BarTick; the inspect pane; OS_AheadBehindBar, OS_BehindBehindBar, OS_TallyBetweenFriends). While host and
 // second host both serve, the plates each one served that day are counted. The day after, if six plates or
@@ -2232,6 +2239,38 @@ namespace OpenSeas
         }
         void SideUse(int i) { SideSeasonCheck(); sideUsed[i]++; }
         public int SideUsed(int i) { SideSeasonCheck(); return sideUsed[i]; }
+        // KITCHEN GARDEN TALLY: by season (spring, summer, fall, winter)
+        public List<int> garnishAll = new List<int> { 0, 0, 0, 0 }, garnishPicked = new List<int> { 0, 0, 0, 0 };
+        static readonly string[] seasonWords = { "spring", "summer", "fall", "winter" };
+        void GarnishFix()
+        {
+            if (garnishAll == null) garnishAll = new List<int>();
+            if (garnishPicked == null) garnishPicked = new List<int>();
+            while (garnishAll.Count < 4) garnishAll.Add(0);
+            while (garnishPicked.Count < 4) garnishPicked.Add(0);
+        }
+        void GarnishCount(bool picked)
+        {
+            GarnishFix();
+            Season s = GenLocalDate.Season(Map);
+            int k = s == Season.Spring ? 0 : s == Season.Summer || s == Season.PermanentSummer ? 1 : s == Season.Fall ? 2 : s == Season.Winter || s == Season.PermanentWinter ? 3 : -1;
+            if (k < 0) return;
+            garnishAll[k]++;
+            if (picked) garnishPicked[k]++;
+        }
+        public string GarnishLine()
+        {
+            GarnishFix();
+            int all = 0, picked = 0; string parts = "";
+            for (int k = 0; k < 4; k++)
+            {
+                if (garnishAll[k] <= 0) continue;
+                all += garnishAll[k]; picked += garnishPicked[k];
+                parts += (parts.Length > 0 ? ", " : "") + seasonWords[k] + " " + garnishPicked[k] + " of " + garnishAll[k];
+            }
+            if (all <= 0) return null;
+            return "Garnishes picked that morning: " + parts + " (" + (100f * picked / all).ToString("0") + "% of all " + all + " set out).";
+        }
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
 
         bool SakeOverIce()
@@ -2964,6 +3003,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
             Scribe_Values.Look(ref icedTeas, "icedTeas");
             Scribe_Values.Look(ref icedSakes, "icedSakes");
+            Scribe_Collections.Look(ref garnishAll, "garnishAll", LookMode.Value);
+            Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
             Scribe_Values.Look(ref iceCups, "iceCups");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -7520,6 +7562,8 @@ namespace OpenSeas
                 {
                     sides = set.MarketValue * 2f;
                     bool pickedToday = Picked.Fresh(set);          // PICKED THIS MORNING (Picked.cs)
+                    try { GarnishCount(pickedToday); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen garden tally: " + e, 81223680); }
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : 0.5f;
@@ -9941,6 +9985,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
+            { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
