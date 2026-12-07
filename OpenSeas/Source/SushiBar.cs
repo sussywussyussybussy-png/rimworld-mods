@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COOK'S FOLLOWING (followNames, followN, FollowedToday; counted where a review sends compliments, read in
+// PatienceAt and Finished). Every "compliments to" in a review counts for that cook, for good. At ten the cook
+// has a following, and a message says so. On a day when a cook with a following has had a plate of theirs
+// served at this bar (the day's cooks, as TEA FOR THE COOK counts them), word is about that they are in the
+// kitchen: every diner's patience is a quarter longer, and reviews say they were glad of it. (The idea had only
+// the followers wait longer; here it is every diner on such a day.)
+//
 // CALLED TO THE COUNTER (praisedTonight; CalledOut, from ClosedUp; OS_CalledToCounter). Every "compliments to"
 // in a review (COOK'S NAME ON THE REVIEW) is noted against the cook's name. When the bar is wiped down for the
 // night, a cook complimented three times or more that evening is called out to the counter: a message says
@@ -4168,6 +4175,9 @@ namespace OpenSeas
             Scribe_References.Look(ref staffCook, "staffCook");
             Scribe_References.Look(ref fiveRegular, "fiveRegular");
             Scribe_Collections.Look(ref praisedTonight, "praisedTonight", LookMode.Value);
+            Scribe_Collections.Look(ref followNames, "followNames", LookMode.Value);
+            Scribe_Collections.Look(ref followN, "followN", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (followNames == null || followN == null)) { followNames = new List<string>(); followN = new List<int>(); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit && praisedTonight == null) praisedTonight = new List<string>();
             Scribe_Collections.Look(ref toasted, "toasted", LookMode.Reference);
             Scribe_Collections.Look(ref toastGreeted, "toastGreeted", LookMode.Reference);
@@ -4820,6 +4830,8 @@ namespace OpenSeas
             int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
             if (MusicNow) p = p * (100 + MusicPct) / 100;
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
+            try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
             return p;
         }
 
@@ -5450,6 +5462,27 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE COOK'S FOLLOWING
+        public const int FollowingAt = 10;
+        public List<string> followNames = new List<string>();
+        public List<int> followN = new List<int>();
+        void Followed(string cook)
+        {
+            if (cook.NullOrEmpty()) return;
+            if (followNames == null || followN == null || followNames.Count != followN.Count) { followNames = new List<string>(); followN = new List<int>(); }
+            int at = followNames.IndexOf(cook);
+            if (at < 0) { followNames.Add(cook); followN.Add(0); at = followNames.Count - 1; }
+            followN[at]++;
+            if (followN[at] == FollowingAt) Messages.Message(cook + " has been complimented by name in " + FollowingAt + " reviews at " + Label + ", and has a following now: on days when their plates go out, diners ask whether they are in the kitchen, and wait the longer for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+        // the followed cook whose plate has gone out here today, if any
+        public string FollowedToday()
+        {
+            if (followNames == null || followN == null || dayCooks == null || dayCooksOf != GenDate.DaysPassed) return null;
+            for (int i = 0; i < followNames.Count && i < followN.Count; i++)
+                if (followN[i] >= FollowingAt && dayCooks.Contains(followNames[i])) return followNames[i];
+            return null;
+        }
         // CALLED TO THE COUNTER
         public List<string> praisedTonight = new List<string>();
         void CalledOut()
@@ -9593,6 +9626,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
             try
             {
+                // THE COOK'S FOLLOWING
+                string followed = feast ? null : FollowedToday();
+                if (followed != null) why += ", glad to hear " + followed + " was in the kitchen";
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following, the review: " + e, 81223743); }
+            try
+            {
                 // COURSE PACING
                 List<int> at = setDriver == null ? null : setDriver.courseAt;
                 if (!feast && at != null && at.Count >= 3)
@@ -10130,6 +10170,7 @@ namespace OpenSeas
                     why += ", compliments to " + praised;
                     if (praisedTonight == null) praisedTonight = new List<string>();
                     praisedTonight.Add(praised);       // CALLED TO THE COUNTER
+                    Followed(praised);                 // THE COOK'S FOLLOWING
                     List<Pawn> staff = Map.mapPawns.FreeColonistsSpawned;
                     for (int i = 0; i < staff.Count; i++)
                     {
