@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FOLLOWER'S SEAT (Eldest; toastDay, toastUntil; in Finished with followers' night; the ledger's house
+// section and the inspect text). The longest-standing of a bar's following is named on its ledger. On followers'
+// night, when that one has eaten, they stand and propose a toast to the house: for the next hour every diner
+// who finishes a plate there tips a tenth more, and the review says so. Once a followers' night.
+//
 // SISTER BARS (sister, kept on both; SetSister, Sister; a button on the menu; in PoachCrowd, where a queuer gives
 // up, and the inspect text). Two bars on one map can be declared sisters from either one's menu. Sisters do not
 // win each other's followers by price. One who would give up queueing at a full bar is sent over to the sister
@@ -1397,6 +1402,18 @@ namespace OpenSeas
             return closedWhy;
         }
 
+        // THE FOLLOWER'S SEAT: the longest-standing follower still living; the toast's day and until when it lasts.
+        public Pawn Eldest
+        {
+            get
+            {
+                if (following == null) return null;
+                for (int i = 0; i < following.Count; i++) if (following[i] != null && !following[i].Dead) return following[i];
+                return null;
+            }
+        }
+        int toastDay = -1, toastUntil;
+
         // SISTER BARS
         Building_SushiBar sister;
         public Building_SushiBar Sister
@@ -2231,6 +2248,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref starsShown, "starsShown", -1);
             Scribe_Values.Look(ref markupWas, "markupWas", -1f);
             Scribe_References.Look(ref sister, "sister");
+            Scribe_Values.Look(ref toastDay, "toastDay", -1);
+            Scribe_Values.Look(ref toastUntil, "toastUntil");
             Scribe_Values.Look(ref cutRun, "cutRun");
             Scribe_Values.Look(ref priceDay, "priceDay", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
@@ -6998,6 +7017,20 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the matcha sweet: " + e, 81223619); }
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
+            try
+            {
+                // THE FOLLOWER'S SEAT
+                int toastNow = Find.TickManager.TicksGame;
+                if (toastNow < toastUntil && !feast) { tip += 0.1f; why += ", after the toast"; }
+                if (fanTonight && toastDay != GenDate.DaysPassed && diner == Eldest)
+                {
+                    toastDay = GenDate.DaysPassed;
+                    toastUntil = toastNow + 2500;
+                    MoteMaker.ThrowText(diner.DrawPos, Map, "To the house!", new Color(1f, 0.88f, 0.4f), 4f);
+                    Messages.Message(diner.LabelShort + ", who has followed " + Label + " longer than anybody, stands and proposes a toast to the house. For the next hour every diner here tips a little more.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the follower's toast: " + e, 81223646); }
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= BarProgress.StaffCaughtToday ? 2.25f : 2f;       // STAFF OUTING
             if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING
@@ -7561,7 +7594,7 @@ if (BarProgress.FishOfDay != null)
             if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(closeHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
-            if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
+            if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice" + (Eldest != null ? " (" + Eldest.LabelShort + " the longest)" : ""));
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
@@ -8793,6 +8826,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
             if (!bar.lostLine.NullOrEmpty()) houseLines.Add("Lost to another bar. " + bar.lostLine);
+            if (bar.Eldest != null) houseLines.Add("Longest-standing follower: " + bar.Eldest.LabelShort + ". On followers' night they propose the toast.");      // THE FOLLOWER'S SEAT
             Section(l, "The house", houseLines);
 
             var staffLines = new List<string>();
