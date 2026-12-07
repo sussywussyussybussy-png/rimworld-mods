@@ -372,7 +372,7 @@ namespace OpenSeas
         {
             Pawn p = FindCarver(c);
             if (p == null) return;
-            Job j = JobMaker.MakeJob(JobDefOf.UseItem, c);
+            Job j = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("UseItem"), c);
             j.playerForced = true;
             if (p.jobs.TryTakeOrderedJob(j, JobTag.Misc, false))
                 Messages.Message(p.LabelShort + " goes to carve the " + c.Label + ".", p, MessageTypeDefOf.NeutralEvent, false);

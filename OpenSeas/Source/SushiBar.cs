@@ -7000,13 +7000,13 @@ namespace OpenSeas
             {
                 IncidentDef visit = DefDatabase<IncidentDef>.GetNamedSilentFail("VisitorGroup");
                 if (visit == null || visit.Worker == null) return false;
-                IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
+                IncidentParms parms = StorytellerUtility.DefaultParmsNow(DefDatabase<IncidentCategoryDef>.GetNamed("FactionArrival"), Map);
                 parms.forced = true;
                 if (from != null && !from.IsPlayer && !from.defeated && !from.HostileTo(Faction.OfPlayer))
                 {
                     parms.faction = from;
                     if (visit.Worker.TryExecute(parms)) return true;
-                    parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.FactionArrival, Map);
+                    parms = StorytellerUtility.DefaultParmsNow(DefDatabase<IncidentCategoryDef>.GetNamed("FactionArrival"), Map);
                     parms.forced = true;
                 }
                 if (talkBig && from == null) parms.points = TalkPoints;
@@ -9547,6 +9547,7 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the iron at the bar: " + e, 81223576); }
+            JobDriver_DineAtBar dining = diner == null || diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             try
             {
                 if (rusher != null && dining != null && !dining.cookName.NullOrEmpty() && Find.TickManager.TicksGame - rushedAt < 7500 && dining.cookName == rusher.LabelShort)
@@ -9925,7 +9926,7 @@ namespace OpenSeas
             int looks = TraitDegree(host, "Beauty");
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);
-            JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
             try { if (dining != null && dining.corner && CornerPlate(diner)) { tip *= 1.1f; why += ", under their own name"; } }      // NAME ON THE CORNER
@@ -9965,11 +9966,11 @@ namespace OpenSeas
                     string tn = dining.wishName;
                     if (!tn.NullOrEmpty())
                     {
-                        bool house = households.Contains(tn);
-                        if (house) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a household that always books here"; }
+                        bool household = households.Contains(tn);
+                        if (household) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a household that always books here"; }
                         if (!sentName.NullOrEmpty() && tn == sentName && !sentBy.NullOrEmpty()) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", sent by the " + sentBy + " household, and minded to be pleased"; }     // WORD FROM THE HOUSEHOLD
-                        if (house && houseSeat == tn) { tip *= 1.25f; why += ", at their own seat, their name on a brass plate"; }       // HOUSEHOLD'S SEAT
-                        if (granted || house)
+                        if (household && houseSeat == tn) { tip *= 1.25f; why += ", at their own seat, their name on a brass plate"; }       // HOUSEHOLD'S SEAT
+                        if (granted || household)
                         {
                             if (tableName != tn) { tableName = tn; tableEvenings = 0; }
                             if (tableDue < 0 || GenDate.DaysPassed >= tableDue)
@@ -9978,7 +9979,7 @@ namespace OpenSeas
                                 tableWish = dining.wish;
                                 tableDue = GenDate.DaysPassed + Rand.RangeInclusive(6, 14);
                             }
-                            if (!house && tableEvenings >= 3)
+                            if (!household && tableEvenings >= 3)
                             {
                                 households.Add(tn);
                                 reputation = Mathf.Min(100f, reputation + 2f);
@@ -11787,7 +11788,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 }
                 Find.WindowStack.Add(new FloatMenu(opts));
             }
-            if (l.ButtonText("Limited run: " + (bar.limitDef == null ? "none" : bar.limitDef.LabelCap + ", " + (bar.limitN < 2 ? "pick how many below" : bar.limitN + " a day (a quarter dearer; the last one sold is a sell-out)"))))
+            if (l.ButtonText("Limited run: " + (bar.limitDef == null ? "none" : (string)bar.limitDef.LabelCap + ", " + (bar.limitN < 2 ? "pick how many below" : bar.limitN + " a day (a quarter dearer; the last one sold is a sell-out)"))))
             {
                 var lim = new List<FloatMenuOption>();
                 lim.Add(new FloatMenuOption("None (no limited dish)", delegate { bar.limitDef = null; }));
@@ -11799,7 +11800,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 Find.WindowStack.Add(new FloatMenu(lim));
             }
             if (bar.limitDef != null) bar.limitN = Mathf.RoundToInt(l.Slider(Mathf.Max(2, bar.limitN), 2f, 8f));
-            if (l.ButtonText("Set menu, first plate: " + (bar.setA == null ? "none" : bar.setA.LabelCap)))
+            if (l.ButtonText("Set menu, first plate: " + (bar.setA == null ? "none" : (string)bar.setA.LabelCap)))
             {
                 var first = new List<FloatMenuOption>();
                 first.Add(new FloatMenuOption("None (no set menu)", delegate { bar.setA = null; bar.setB = null; }));
@@ -11810,7 +11811,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 }
                 Find.WindowStack.Add(new FloatMenu(first));
             }
-            if (bar.setA != null && l.ButtonText("Set menu, second plate: " + (bar.setB == null ? "pick one" : bar.setB.LabelCap + (bar.SetOfSeason ? "  (the set of the season: full price; eight diners in ten take it)" : "  (the pair at 90%; four diners in ten take it; both of the season's style: full price, eight in ten)"))))
+            if (bar.setA != null && l.ButtonText("Set menu, second plate: " + (bar.setB == null ? "pick one" : (string)bar.setB.LabelCap + (bar.SetOfSeason ? "  (the set of the season: full price; eight diners in ten take it)" : "  (the pair at 90%; four diners in ten take it; both of the season's style: full price, eight in ten)"))))
             {
                 var second = new List<FloatMenuOption>();
                 for (int i = 0; i < dishes.Count; i++)
