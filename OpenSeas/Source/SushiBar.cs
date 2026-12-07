@@ -8945,6 +8945,21 @@ if (BarProgress.FishOfDay != null)
             MenuHead(l, "Hours");
             if (bar.host != null) l.Label("Host: " + bar.EveningsLine(bar.host), -1f, (TipSignal?)new TipSignal("A host can smile through five days running. From the sixth, every review of their service is half a star worse until they have one day without serving a plate: shut the bar for a day, or let the apprentice cover."));
             l.Label("Hours: " + bar.openHour + "h to " + bar.closeHour + "h" + (bar.openHour < Building_SushiBar.LunchUntil ? "  (lunch until 12h: fuller, 85% prices)" : "") + (bar.closeHour > Building_SushiBar.LateFrom ? "  (late from 22h: quieter, 125% prices)" : ""));
+            try
+            {
+                // TANK CAPACITY (TankCount.cs)
+                int tankTaken, tankPlaces, tankFish;
+                if (TankCount.By(bar, out tankTaken, out tankPlaces, out tankFish))
+                {
+                    bool tankEmpty = tankFish == 0, tankFull = tankTaken >= tankPlaces;
+                    Color tankWas = GUI.color;
+                    if (tankEmpty || tankFull) GUI.color = new Color(1f, 0.8f, 0.35f);
+                    l.Label("Tanks by the bar: " + tankFish + " fish in " + tankTaken + " of " + tankPlaces + " places"
+                        + (tankEmpty ? ". EMPTY: nothing for a diner to point at, and no live fish for the cook." : tankFull ? ". FULL: the next live catch has nowhere to go." : "."));
+                    GUI.color = tankWas;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tank capacity on the menu: " + e, 81223657); }
             bar.openHour = Mathf.RoundToInt(l.Slider(bar.openHour, 6f, 20f));
             {
                 int to = bar.DaysToDayOff;

@@ -1253,6 +1253,12 @@
     <inspectorTabs>
       <li>ITab_Storage</li>
     </inspectorTabs>
+    <comps>
+      <!-- TANK CAPACITY (TankCount.cs) -->
+      <li>
+        <compClass>OpenSeas.CompTankCount</compClass>
+      </li>
+    </comps>
     <researchPrerequisites>
       <li>OS_FineDining</li>
     </researchPrerequisites>
@@ -2886,6 +2892,10 @@
       <li Class="CompProperties_Glower">
         <glowRadius>6</glowRadius>
         <glowColor>(120,200,235,0)</glowColor>
+      </li>
+      <!-- TANK CAPACITY (TankCount.cs) -->
+      <li>
+        <compClass>OpenSeas.CompTankCount</compClass>
       </li>
     </comps>
     <inspectorTabs>
