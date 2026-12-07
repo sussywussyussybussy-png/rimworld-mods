@@ -1633,6 +1633,33 @@ namespace OpenSeas
             Name();
         }
 
+        // THE RIVAL'S MENU (Style, StyleBeaten; from Building_SushiBar.Finished; in Line and the new rival's letter). Each
+        // rival bar is known for one style of dish: raw, fried, grilled or stewed, fixed by its name. While the feud
+        // runs, a five-star review of a dish of that style at one of the colony's bars is a blow where it hurts: two
+        // off the rival's standing, and the review says the town is comparing. The ledger names the style.
+        public static int Style()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.rivalName.NullOrEmpty()) return Diners.Any;
+            int sum = 0;
+            for (int i = 0; i < w.rivalName.Length; i++) sum += w.rivalName[i];
+            int[] styles = { Diners.Raw, Diners.Fried, Diners.Grilled, Diners.Stew };
+            return styles[sum % styles.Length];
+        }
+
+        static string StyleName(int style) { return style == Diners.Raw ? "raw fish" : style == Diners.Fried ? "fried dishes" : style == Diners.Grilled ? "grilled dishes" : style == Diners.Stew ? "stews" : "cooking"; }
+
+        // A five-star plate of this dish has been reviewed: what the review adds, if it was the rival's own style.
+        public static string StyleBeaten(ThingDef dish)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || dish == null || w.feudOver || w.rivalName.NullOrEmpty()) return "";
+            int style = Style();
+            if (style == Diners.Any || Diners.StyleOf(dish) != style) return "";
+            w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 2f);
+            return ", better than " + w.rivalName + " does its own " + StyleName(style) + " (their standing falls by two)";
+        }
+
         // THE RIVAL'S NAME. The rival bar has a name and a standing (it starts at 60), both on the ledger. Each of its
         // diners shown the door is a point to the colony and six off its standing; each whose review lands is a point
         // to it and four on. Three points and the lead, with the bar's own reputation above the rival's standing, ends
@@ -1783,7 +1810,7 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || w.rivalName.NullOrEmpty()) return null;
             if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards. Rivals seen off: " + Math.Max(1, w.rivalsBeaten) + ". Another will take notice in time.";
-            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ". Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
+            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ", known for its " + StyleName(Style()) + " (a five-star plate of that here takes two off their standing). Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
         }
 
         // won: the colony's bar saw the diner off; otherwise the bad review landed.

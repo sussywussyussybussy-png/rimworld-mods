@@ -6005,6 +6005,8 @@ namespace OpenSeas
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
+            try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
