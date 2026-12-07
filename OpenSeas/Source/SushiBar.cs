@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FEEDING TIME (tankFedDay; FeedTanks in BarTick; TankFed, TankStarved). A bar with a stocked tank in reach
+// feeds it once a day when it is open and a host is there: three fish trimmings from the stock ring, and a
+// note over the bar. On a day the tank has been fed, half the diners add half a star for the fish coming up
+// to feed. Unfed for three days the tank looks listless: the tank's lift to prices is lost and each review
+// loses half a star, until trimmings are found. (No job is given for it: the host does it between plates.)
+// The bar says which when selected. A bar with a tank from before this starts as fed today.
+//
 // THE FISH THEY DID NOT GET (in Finished, beside the pointed-at fish's star). A diner who pointed at a fish in
 // the tank and was served a plate of something else says so: half a star off. If a host is at the bar and
 // sake is poured there (the menu's tick) with a bottle in reach, the host pours them one on the house
@@ -723,6 +730,27 @@ namespace OpenSeas
         public bool GenerousTabs { get { return runTabs && tabLimit >= 300; } }
         public string barName;
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
+        public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
+        public const int FeedScraps = 3, StarveDays = 3;
+        public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
+        public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
+
+        void FeedTanks()
+        {
+            if (!Spawned || !BarProgress.TankNear(this)) return;
+            int today = GenDate.DaysPassed;
+            if (tankFedDay < 0) { tankFedDay = today; return; }
+            if (tankFedDay == today || !open || !Hours || !HostAvailable) return;
+            Thing scraps = InReach(Cooking.ScrapsName);
+            if (scraps == null || scraps.stackCount < FeedScraps) return;
+            bool was = TankStarved;
+            Thing fed = scraps.stackCount > FeedScraps ? scraps.SplitOff(FeedScraps) : scraps;
+            if (!fed.Destroyed) fed.Destroy(DestroyMode.Vanish);
+            tankFedDay = today;
+            MoteMaker.ThrowText(DrawPos, Map, "Feeding time", new Color(0.75f, 0.95f, 1f), 3.5f);
+            if (was) Messages.Message("The tank by " + Label + " has been fed at last, and the fish in it are lively again.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public bool cookPointed = true;                     // a pointed-at fish with no dish of it is ordered from the kitchen
         List<int> pointOrdered = new List<int>();           // diners whose pointed-at fish has been ordered already (not saved)
 
@@ -982,6 +1010,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref following, "following", LookMode.Reference);
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
+            Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
             Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
             Scribe_Values.Look(ref fansNightMade, "fansNightMade");
@@ -1899,6 +1928,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
             if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
+            try { FeedTanks(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { PointOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ordering a pointed-at fish: " + e, 81223507); }
             try { PoachCrowd(); }
@@ -3687,6 +3718,15 @@ namespace OpenSeas
             if (dear < 0f) why += ", and dear at the price";
             else if (dear > 0f) why += happy ? ", and a bargain at happy hour" : ", and a bargain";
             stars += dear;
+            try
+            {
+                if (BarProgress.TankNear(this))
+                {
+                    if (TankStarved) { stars -= 0.5f; why += ", by a tank of listless fish nobody has fed"; }
+                    else if (TankFed && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with the fish in the tank up and feeding"; }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fed tank in a review: " + e, 81223509); }
             int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
             if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary specimen"; }
             else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from a prize specimen"; }
@@ -3713,7 +3753,7 @@ namespace OpenSeas
             float price = value * (1.1f + 0.9f * reputation / 100f);
             if (AnniversaryOn) { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
-            if (BarProgress.TankNear(this)) price *= BarProgress.TankPrice;
+            if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
             if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             if (LimitOn && def == limitDef && !feast)
@@ -4103,6 +4143,9 @@ namespace OpenSeas
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice");
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
+            if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
+                sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
+                    : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
             if (weddingStage == 1) sb.AppendLine("A wedding is booked: " + weddingGuests + " guests from " + BookHour + "h, and a legendary centrepiece.");
