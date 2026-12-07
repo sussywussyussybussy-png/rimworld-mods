@@ -86,6 +86,9 @@ namespace OpenSeas
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<Pawn> cashOnly = new List<Pawn>();  // regulars whose tab was written off: they pay in advance now
         public int writtenOff;          // silver written off on regulars' tabs, in all
+        public Pawn guestCook;          // POACHING BACK: the rival's cook working a season here
+        public int guestCookUntil;      // the tick they go home
+        public bool poachedBack;        // done once a feud
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
@@ -427,6 +430,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ending the cook-off: " + e, 81223586); }
             try { Teach(day); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] taught by the rival: " + e, 81223588); }
+            try { Rival.GuestCookTick(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's cook going home: " + e, 81223601); }
             try { Rival.PoachTick(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's offer to the cook: " + e, 81223477); }
             if (day != cooksDay)
@@ -539,6 +544,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
+            Scribe_References.Look(ref guestCook, "guestCook");
+            Scribe_Values.Look(ref guestCookUntil, "guestCookUntil");
+            Scribe_Values.Look(ref poachedBack, "poachedBack");
             Scribe_Collections.Look(ref cashOnly, "cashOnly", LookMode.Reference);
             Scribe_Values.Look(ref writtenOff, "writtenOff");
             Scribe_Values.Look(ref poachUntil, "poachUntil");
@@ -1709,6 +1717,85 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " turned down " + Name() + "'s offer, and nobody here said a word about it. They are thinking about that.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
         }
 
+        // POACHING BACK (BarWorld.guestCook, guestCookUntil, poachedBack; PoachBackReady, PoachBack, GuestCookTick,
+        // GuestCookLine). The other side of the poached cook. While the colony is ahead in the feud, the bar has an
+        // order: for silver, a skilled cook of the rival's comes over and works here for fifteen days as one of the
+        // colony, then walks off the books and goes home. The rival loses standing the day they leave it. Once a feud.
+        public const int PoachBackSilver = 400;
+        public const int GuestCookDays = 15;
+
+        public static bool PoachBackReady(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned || w.feudOver || w.rivalName.NullOrEmpty()) return false;
+            return !w.poachedBack && w.guestCook == null && w.feudWon > w.feudLost;
+        }
+
+        public static void PoachBack(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (!PoachBackReady(bar)) return;
+            Map map = bar.Map;
+            if (!Spend(map, PoachBackSilver))
+            {
+                Messages.Message("There is not " + PoachBackSilver + " silver lying unforbidden on this map to turn " + Name() + "'s cook with.", new LookTargets(bar), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Pawn p = null;
+            for (int tries = 0; tries < 6; tries++)
+            {
+                p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Villager, Faction.OfPlayer, PawnGenerationContext.NonPlayer, -1, true));
+                SkillRecord sk = p.skills != null ? p.skills.GetSkill(SkillDefOf.Cooking) : null;
+                if (sk != null && !sk.TotallyDisabled)
+                {
+                    sk.Level = Mathf.Max(sk.Level, Rand.RangeInclusive(10, 14));
+                    if (sk.passion == Passion.None) sk.passion = Passion.Minor;
+                    break;
+                }
+                if (tries < 5) { p.Destroy(DestroyMode.Vanish); p = null; }
+            }
+            if (p == null) return;
+            IntVec3 cell;
+            if (!CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(map) && !c.Fogged(map) && map.reachability.CanReachColony(c), map, CellFinder.EdgeRoadChance_Neutral, out cell))
+                cell = bar.InteractionCell;
+            GenSpawn.Spawn(p, cell, map);
+            w.guestCook = p;
+            w.guestCookUntil = Find.TickManager.TicksGame + GuestCookDays * Day;
+            w.poachedBack = true;
+            w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 8f);
+            Find.LetterStack.ReceiveLetter("Poached: " + p.LabelShort,
+                p.LabelShort + " cooked for " + Name() + " until this morning. For " + PoachBackSilver + " silver they have walked out on it and come here, and will work as one of the colony for " + GuestCookDays + " days before going home.\n\nThe town has heard already. " + Name() + " now stands at " + w.rivalStanding.ToString("0") + ".",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public static void GuestCookTick(int now)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.guestCook == null) return;
+            Pawn p = w.guestCook;
+            if (p.Dead || p.Destroyed || p.Faction != Faction.OfPlayer) { w.guestCook = null; return; }
+            if (now < w.guestCookUntil || !p.Spawned) return;      // away with a caravan: they go when they are back
+            w.guestCook = null;
+            Messages.Message(p.LabelShort + "'s " + GuestCookDays + " days are up. They have hung up the apron, left what they were carrying and gone home.", new LookTargets(p.Position, p.Map), MessageTypeDefOf.NeutralEvent, false);
+            if (p.inventory != null) p.inventory.DropAllNearPawn(p.Position);
+            if (p.carryTracker != null && p.carryTracker.CarriedThing != null)
+            {
+                Thing dropped;
+                p.carryTracker.TryDropCarriedThing(p.Position, ThingPlaceMode.Near, out dropped);
+            }
+            p.DeSpawn();
+            Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Discard);
+        }
+
+        // For the ledger: the rival's cook on loan, or null.
+        public static string GuestCookLine()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.guestCook == null) return null;
+            int days = Mathf.Max(0, (w.guestCookUntil - Find.TickManager.TicksGame + Day - 1) / Day);
+            return w.guestCook.LabelShort + ", poached from the rival, works here for " + days + " more day" + (days == 1 ? "" : "s") + ".";
+        }
+
         // For the ledger: the offer that stands, or null.
         public static string PoachLine()
         {
@@ -1789,6 +1876,7 @@ namespace OpenSeas
             }
             w.rivalStanding = Mathf.Min(95f, 60f + 10f * w.rivalsBeaten);
             w.feudWon = 0; w.feudLost = 0;
+            w.poachedBack = false;
             w.feudOver = false;
             w.feudEndTick = 0;
             w.nextRival = now + Rand.Range(3 * Day, 6 * Day);

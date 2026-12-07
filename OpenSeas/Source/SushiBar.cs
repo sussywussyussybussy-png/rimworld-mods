@@ -6627,6 +6627,16 @@ namespace OpenSeas
                     action = delegate { SetHouseBottle(); }
                 };
             }
+            if (Rival.PoachBackReady(this))
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "Poach their cook",
+                    defaultDesc = Rival.Name() + " is losing the feud, and its cook knows it. For " + Rival.PoachBackSilver + " silver (lying unforbidden on this map) a skilled cook of theirs comes over and works here for " + Rival.GuestCookDays + " days as one of the colony, then goes home. The rival loses standing for it. Once a feud.",
+                    icon = familyIcon,
+                    action = delegate { Rival.PoachBack(this); }
+                };
+            }
             if (CardReady)
             {
                 BarWorld cardWorld = BarWorld.Get;
@@ -7708,6 +7718,7 @@ namespace OpenSeas
             var rivalLines = new List<string>();
             if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
             string poachLine = Rival.PoachLine();
+            if (Rival.GuestCookLine() != null) rivalLines.Add(Rival.GuestCookLine());
             if (rivalLines.Count > 0 || poachLine != null)
             {
                 Section(l, "The rival", rivalLines);
