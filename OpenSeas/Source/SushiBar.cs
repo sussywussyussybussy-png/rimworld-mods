@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TOLD THE WAIT (toldStayed, toldLeft; ToldWait, where somebody joins the queue; the bar's text). When
+// somebody joins the queue and the wait for their place is over half an hour (QueueWait and 250 ticks for
+// each one ahead of them in the line, above 1250: in practice the fourth in the queue), a host who is there tells them so, and they decide at
+// once. Regulars, and half of the rest (it is the person, not the day: the same ones are always patient),
+// say they will wait, and having been told they queue half an hour longer than they would have before they
+// give up. The others thank the host and go now: they leave the queue at once and it does not count against
+// the bar's name as a queuer giving up does. With no host at the bar nobody is told and all is as before.
+//
 // CHALKED SPECIALS (CompMenuStand, in TankCount.cs; Special, in Serve where a diner chooses for themselves;
 // specialFor; in Finished). The menu stand shows the fish of the day and the dish of the house when it is
 // selected. And a diner at a bar with a stand, choosing for themselves, takes one of those two two times in
@@ -1562,6 +1570,27 @@ namespace OpenSeas
         public List<int> fiveOnce = new List<int>();        // FOLLOWERS WITH ONE BAR: diners who have given five stars once
 
         // THE KNIFE ON THE TICKET: is a colonist making a dish at a bench in the ring just now?
+        // TOLD THE WAIT: how many stayed and how many went, all told
+        public int toldStayed, toldLeft;
+        // Called for the one who has just joined at the back. False if they have gone again.
+        bool ToldWait(Pawn joiner, int now)
+        {
+            int at = queue.Count - 1;
+            int wait = at < 0 ? 0 : QueueWait(at) + at * 250;      // a sitting for each full bar ahead, and six minutes for each one ahead in the line
+            if (at < 0 || queue[at] != joiner || !HostAvailable || wait <= 1250) return true;
+            int minutes = Mathf.CeilToInt(wait / 41.67f);
+            if (Regulars.Is(joiner) || joiner.thingIDNumber % 2 == 0)
+            {
+                toldStayed++;
+                queued[at] = now + 1250;
+                MoteMaker.ThrowText(joiner.DrawPos, Map, "Told " + minutes + " minutes: will wait", new Color(0.85f, 0.95f, 1f), 3.5f);
+                return true;
+            }
+            toldLeft++;
+            queue.RemoveAt(at); queued.RemoveAt(at);
+            MoteMaker.ThrowText(joiner.DrawPos, Map, "Told " + minutes + " minutes: another day", new Color(0.9f, 0.9f, 0.8f), 3.5f);
+            return false;
+        }
         // CHALKED SPECIALS: a plate of the fish of the day, else of the dish of the house, among these; null if neither
         List<int> specialFor = new List<int>();             // diners who took the chalked special (not saved)
         Thing Special(List<Thing> among)
@@ -2971,6 +3000,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rushDay, "rushDay", -1);
             Scribe_Values.Look(ref rushCount, "rushCount");
             Scribe_Values.Look(ref rushTotal, "rushTotal");
+            Scribe_Values.Look(ref toldStayed, "toldStayed");
+            Scribe_Values.Look(ref toldLeft, "toldLeft");
             Scribe_Values.Look(ref wornDay, "wornDay", -1);
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
@@ -4815,6 +4846,10 @@ namespace OpenSeas
                 if (joiner != null && !queue.Contains(joiner))
                 {
                     queue.Add(joiner); queued.Add(now);
+                    bool stays = true;
+                    try { stays = ToldWait(joiner, now); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] told the wait: " + e, 81223674); }
+                    if (!stays) return;
                     MoteMaker.ThrowText(joiner.DrawPos, Map, "Queues for " + Label, new Color(0.85f, 0.95f, 1f), 3.5f);
                     if (queue.Count >= 3 && queueDay != GenLocalDate.DayOfYear(Map))
                     {
@@ -8313,6 +8348,7 @@ namespace OpenSeas
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
             if (LineageLine() != null) sb.AppendLine(LineageLine() + (nextMaster > 0 && teacher != null && teacher != host ? " The master visits in " + (Mathf.Max(0, nextMaster - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days." : ""));
             if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
+            if (toldStayed + toldLeft > 0) sb.AppendLine("Told the wait at the door: " + toldStayed + " stayed, " + toldLeft + " went without hard feelings.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
