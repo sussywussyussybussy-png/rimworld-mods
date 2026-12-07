@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TWO SIGNS (BarProgress.SignsNear; TwoSigns; SignDraw; BarMap.DrawSigns). One signboard shows the fish of the
+// day while a dish of it is in stock and the dish of the house otherwise, so the house dish goes unshown on
+// just the days the fish is in. With a second signboard within the six cells, and both things to show, the
+// older board shows the fish of the day and the other the dish of the house. The second board's draw adds
+// to the first's at a lesser rate: seats fill 8% faster again. A third board adds nothing.
+//
 // CHALKED PRICE (ChalkPrice, HappyCheap; SignDraw; BarMap.MapComponentOnGUI). A signboard within six cells of
 // a bar that has a dish of the house shows, chalked under the picture, what a plate of that dish costs at
 // this hour: its worth, by the bar's name, the menu's price (or the happy-hour price) and the hour of the
@@ -3749,8 +3755,11 @@ namespace OpenSeas
 
         public float SignDraw
         {
-            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) : 1f; }
+            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : 1f) : 1f; }
         }
+
+        // TWO SIGNS: two boards, and both a fish of the day in stock and a dish of the house to show.
+        public bool TwoSigns { get { return house != null && dayInStock && BarProgress.FishOfDay != null && BarProgress.SignsNear(this) >= 2; } }
 
         // CHALKED PRICE
         public bool HappyCheap { get { return HappyNow && happyMarkup < markup; } }
@@ -6011,6 +6020,7 @@ namespace OpenSeas
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
+            if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
@@ -7580,6 +7590,7 @@ namespace OpenSeas
                 Thing sign = signs[s];
                 if (sign == null || !sign.Spawned) continue;
                 ThingDef shown = null;
+                Building_SushiBar shownBar = null;
                 float nearest = 9999f;
                 for (int b = 0; b < bars.Count; b++)
                 {
@@ -7588,7 +7599,19 @@ namespace OpenSeas
                     ThingDef shows = bar.dayInStock && BarProgress.FishOfDay != null ? BarProgress.FishOfDay : bar.house;
                     if (shows == null) continue;
                     float dist = sign.Position.DistanceTo(bar.Position);
-                    if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; shown = shows; }
+                    if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; shown = shows; shownBar = bar; }
+                }
+                // TWO SIGNS: any board but the oldest by this bar shows the dish of the house
+                if (shownBar != null && shownBar.house != null && shown != shownBar.house)
+                {
+                    for (int o = 0; o < signs.Count; o++)
+                    {
+                        Thing other = signs[o];
+                        if (other == null || other == sign || !other.Spawned || other.thingIDNumber >= sign.thingIDNumber) continue;
+                        if (!other.Position.InHorDistOf(shownBar.Position, BarProgress.DecorRadius)) continue;
+                        shown = shownBar.house;
+                        break;
+                    }
                 }
                 if (shown == null || shown.uiIcon == null) continue;
                 Material m;

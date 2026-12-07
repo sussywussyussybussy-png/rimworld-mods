@@ -638,6 +638,16 @@ namespace OpenSeas
         public static float CaseDraw(Building_SushiBar bar) { return 1f + 0.03f * CaseRank(bar); }
         public static bool MenuStandNear(Building_SushiBar bar) { return Near(bar, "OS_MenuStand"); }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
+        // TWO SIGNS: how many signboards stand within the six cells.
+        public static int SignsNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign");
+            if (def == null || bar == null || !bar.Spawned) return 0;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            int n = 0;
+            for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) n++;
+            return n;
+        }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
