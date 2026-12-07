@@ -5374,4 +5374,41 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE ANNIVERSARY EVENING (SushiBar.cs: MakePlaque, CompPlaque; BarProgress.PlaqueNear): given on a bar's first anniversary.
+       It cannot be built (no designation category): it comes boxed and is installed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FoundingPlaque</defName>
+    <label>founding plaque</label>
+    <description>A brass plaque with a sushi bar's name and the day it served its first plate, made for its first anniversary. Hung within reach of the bar, every review on an anniversary kept under it is half a star better.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FoundingPlaque</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>150</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>1.5</Mass>
+      <MarketValue>90</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPlaque</compClass>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -604,6 +604,7 @@ namespace OpenSeas
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
+        public static bool PlaqueNear(Building_SushiBar bar) { return Near(bar, "OS_FoundingPlaque"); }
         // THE SHAMISEN: the quality of the best shamisen on a stand near this bar (-1 if there is none).
         public static int ShamisenRank(Building_SushiBar bar)
         {

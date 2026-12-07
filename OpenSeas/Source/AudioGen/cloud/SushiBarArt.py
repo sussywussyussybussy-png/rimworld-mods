@@ -1338,3 +1338,23 @@ def hotpot():
 
 
 hotpot()
+
+
+def founding_plaque():
+    # a brass plate on a dark wooden back, four rivets, lines of engraving and a small fish cut at the top
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([70, 110, 442, 410], radius=24, fill=(70, 44, 24, 255), outline=(30, 18, 10, 255), width=12)
+    d.rounded_rectangle([100, 140, 412, 380], radius=14, fill=(214, 172, 70, 255), outline=(110, 80, 20, 255), width=10)
+    d.line([(120, 160), (392, 160)], fill=(246, 220, 140, 255), width=6)
+    for (x, y) in ((122, 182), (390, 182), (122, 358), (390, 358)):
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(150, 110, 30, 255), outline=(90, 60, 10, 255), width=4)
+    d.ellipse([216, 186, 290, 222], outline=(110, 80, 20, 255), width=7)
+    d.polygon([(290, 204), (316, 186), (316, 222)], outline=(110, 80, 20, 255))
+    for (y, a0, b0) in ((256, 160, 352), (290, 180, 332), (324, 200, 312)):
+        d.line([(a0, y), (b0, y)], fill=(110, 80, 20, 255), width=9)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'FoundingPlaque.png')
+
+
+founding_plaque()

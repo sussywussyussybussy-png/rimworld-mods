@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE ANNIVERSARY EVENING (plaqueMade, annivFed; MakePlaque from Anniversary; in Finished; OS_FoundingPlaque,
+// CompPlaque; BarProgress.PlaqueNear). The bar's anniversary was half price for everybody. Now a regular's
+// first plate that evening is on the house instead (a token coin; each regular once), and the first time a
+// bar keeps its anniversary it is given a brass plaque with its name and the day of its first plate, boxed,
+// to be hung within six cells. The plaque is a handsome thing in a room, and on every anniversary kept under
+// it each review is half a star better ("under the bar's plaque"). One plaque a bar.
+//
 // TWO SIGNS (BarProgress.SignsNear; TwoSigns; SignDraw; BarMap.DrawSigns). One signboard shows the fish of the
 // day while a dish of it is in stock and the dish of the house otherwise, so the house dish goes unshown on
 // just the days the fish is in. With a second signboard within the six cells, and both things to show, the
@@ -1728,6 +1735,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
+            Scribe_Values.Look(ref plaqueMade, "plaqueMade");
             Scribe_Values.Look(ref seenStyle, "seenStyle", -1);
             Scribe_Values.Look(ref seasonDay, "seasonDay", -1);
             Scribe_Values.Look(ref seasonTreated, "seasonTreated");
@@ -3515,6 +3523,24 @@ namespace OpenSeas
         }
 
         // ---- the bar's own anniversary
+        // THE ANNIVERSARY EVENING
+        public bool plaqueMade;
+        List<int> annivFed = new List<int>();       // regulars who have had their plate on the house this anniversary (not saved)
+
+        void MakePlaque()
+        {
+            if (plaqueMade || !Spawned) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FoundingPlaque");
+            if (def == null) return;
+            plaqueMade = true;
+            Thing plaque = ThingMaker.MakeThing(def);
+            CompPlaque c = plaque.TryGetComp<CompPlaque>();
+            if (c != null) { c.bar = Label; c.date = "day " + (firstDoy + 1) + " of the year " + firstYear; }
+            Thing boxed = def.Minifiable ? (Thing)MinifyUtility.MakeMinified(plaque) : plaque;
+            GenPlace.TryPlaceThing(boxed, InteractionCell, Map, ThingPlaceMode.Near);
+            Messages.Message("A brass plaque has been made for " + Label + " with the day of its first plate on it. Hang it near the bar: reviews on every anniversary kept under it are half a star better.", new LookTargets(boxed), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public bool AnniversaryOn
         {
             get { return Spawned && firstYear >= 0 && GenLocalDate.DayOfYear(Map) == firstDoy && GenLocalDate.Year(Map) > firstYear; }
@@ -3529,6 +3555,9 @@ namespace OpenSeas
                 if (h < openHour - 2 || h >= closeHour) return;
                 annivYear = year;
                 annivCalled = false;
+                annivFed.Clear();
+                try { MakePlaque(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the founding plaque: " + e, 81223573); }
                 int years = year - firstYear;
                 Find.LetterStack.ReceiveLetter("The bar's anniversary",
                     "It is " + years + (years == 1 ? " year" : " years") + " to the day since " + Label + " served its first plate.\n\nEvery regular has been asked for this evening, from " + PartyHour + "h. By custom the house charges half today, and every review of the day counts double for the bar's name, for good or ill. Stock the ring well.",
@@ -5465,7 +5494,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate at the wedding: " + e, 81223443); }
 
             float price = value * (1.1f + 0.9f * reputation / 100f);
-            if (AnniversaryOn) { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
+            if (AnniversaryOn)
+            {
+                // THE ANNIVERSARY EVENING: a regular's first plate is on the house
+                if (regular && diner != null && !annivFed.Contains(diner.thingIDNumber)) { annivFed.Add(diner.thingIDNumber); price = 0f; why += ", on the house for the bar's anniversary"; }
+                else { price *= 0.5f; why += ", at half price for the bar's anniversary"; }
+                if (BarProgress.PlaqueNear(this)) { stars += 0.5f; why += ", under the bar's plaque"; }
+            }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
             if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f;
@@ -8220,6 +8255,27 @@ namespace OpenSeas
                 if (bar.NullOrEmpty()) return "A coin in a frame. Nothing is written on it.";
                 return (first ? "The first silver taken at " : "Silver taken at ") + bar + (date.NullOrEmpty() ? "" : ", " + date) + (diner.NullOrEmpty() ? "." : ", from " + diner + ".");
             }
+        }
+
+        public override string CompInspectStringExtra() { return Written; }
+        public override string GetDescriptionPart() { return Written; }
+    }
+
+    // THE ANNIVERSARY EVENING: what is cut into the bar's brass plaque.
+    public class CompPlaque : ThingComp
+    {
+        public string bar = "", date = "";
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref bar, "osPlaqueBar", "");
+            Scribe_Values.Look(ref date, "osPlaqueDate", "");
+        }
+
+        public string Written
+        {
+            get { return bar.NullOrEmpty() ? "A brass plaque with nothing cut into it yet." : bar + ". First plate served on " + date + "."; }
         }
 
         public override string CompInspectStringExtra() { return Written; }
