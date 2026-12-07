@@ -1337,7 +1337,13 @@ namespace OpenSeas
             return n;
         }
 
-        public int PatienceAt(IntVec3 seat) { int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience; return MusicNow ? p * 5 / 4 : p; }
+        public int PatienceAt(IntVec3 seat)
+        {
+            int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
+            if (MusicNow) p = p * 5 / 4;
+            if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
+            return p;
+        }
 
         public bool AnySeated
         {
@@ -4305,6 +4311,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
             if (BarProgress.FishOfDay != null) sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label);

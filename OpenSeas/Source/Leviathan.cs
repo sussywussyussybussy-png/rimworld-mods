@@ -12,6 +12,11 @@
 //  - Tail slam: it lifts its flukes and brings them down, throwing a huge wave at the target.
 //  - Wail: a cry so loud everything nearby freezes in terror.
 //  - Undertow: it churns the water into a whirlpool beneath its prey.
+// THE OMEN ON THE BOARD (OmenOn, OmenOver, OmenLine). Between the wail and the whale (omenAt set), the catch
+// board carries a line saying the wail was heard and whether it is close, and every sushi bar on the map
+// says so when selected. Diners are uneasy: a bar's patience is halved for as long as the omen lasts
+// (Building_SushiBar.PatienceAt), so those kept waiting leave early.
+//
 // AMBERGRIS (OS_Ambergris; LeaveAmbergris, from StartWake). A Devil Whale that passed without ever rising
 // leaves, one time in two, a lump of ambergris floating in the open sea where it went by: six to twelve
 // shavings, each worth a good deal, and wanted at a sushi bar (SushiBar.cs: AMBERGRIS AT THE BAR). A message
@@ -424,6 +429,21 @@ namespace OpenSeas
         }
 
         // The catch board's line while it lasts, or null.
+        public bool OmenOn { get { return omenAt >= 0; } }
+
+        public static bool OmenOver(Map map)
+        {
+            LeviathanSea s = map == null ? null : For(map);
+            return s != null && s.OmenOn;
+        }
+
+        public string OmenLine()
+        {
+            if (!OmenOn) return null;
+            int left = omenAt - Find.TickManager.TicksGame;
+            return "A wail has been heard from the deep. Something very large is on its way" + (left > 2500 ? ", though not within the hour." : ", and soon.") + " Diners are uneasy and will not wait long.";
+        }
+
         public string WakeLine()
         {
             if (!WakeOn) return null;
