@@ -5,6 +5,11 @@
 // names). And a bar with a shelf of three bottles or more within six cells looks like a place with a following:
 // its seats fill a tenth faster (BarProgress.ShelfBottlesNear, in the bar's draw of diners). The shelf itself holds
 // nothing: the bottles are the regulars', and go when a regular finishes theirs or stops being one.
+//
+// NAME TAGS ON THE BOTTLES (BarWorld.bottleLeft; Regulars.PourFromBottle, BottleLeft). A kept bottle holds eight
+// pours, counted down as its keeper drinks (it used to be one chance in eight of being the last). The shelf's
+// inspect pane names each bottle's keeper and the pours left in it, and a bottle with two pours or fewer left
+// is drawn leaning. A bottle kept before the pours were counted is taken to be half full.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,7 +45,8 @@ namespace OpenSeas
                     {
                         if (w.bottleKeepers[i] == null) continue;
                         if (names.Length > 0) names.Append(", ");
-                        names.Append(w.bottleKeepers[i].LabelShort);
+                        int left = Regulars.BottleLeft(i);
+                        names.Append(w.bottleKeepers[i].LabelShort + " (" + left + (left == 1 ? " pour" : " pours") + " left)");
                     }
                     sb.AppendLine("Bottles kept: " + n + (n > Most ? " (" + Most + " shown)" : "") + " (beauty +" + (2 * Mathf.Min(Most, n)) + ")");
                     if (names.Length > 0) sb.AppendLine("For: " + names);

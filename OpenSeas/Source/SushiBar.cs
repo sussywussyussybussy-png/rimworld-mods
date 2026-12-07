@@ -1019,7 +1019,7 @@
 // (one time in three, if there is a second bottle in the stock) buy a whole bottle and leave it behind the bar
 // with their name on it: the bottle is paid for there and then. After that their sake is poured from it: it takes
 // nothing from the stock, is still charged as a drink, and they never make a scene over their own bottle. They come
-// back a third sooner. Each pour has one chance in eight of being the last of the bottle.
+// back a third sooner. A bottle holds eight pours (BottleShelf.cs: NAME TAGS ON THE BOTTLES).
 //
 // A REGULAR'S BIRTHDAY (Birthday in BarTick; BarWorld.birthday; Regulars.BirthdayOf, Bring, Befriend). Each regular
 // has a day of the year. On the morning of it, if they are out in the world and a bar is open with a host, a letter
@@ -5682,11 +5682,7 @@ namespace OpenSeas
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a round for the bar: " + e, 81223475); }
-                if (!round && Rand.Chance(1f / 8f))
-                {
-                    Regulars.KeepBottle(diner, false);
-                    why += " (the last of it)";
-                }
+                if (!round && Regulars.PourFromBottle(diner)) why += " (the last of it)";      // NAME TAGS ON THE BOTTLES: eight pours a bottle
             }
             else if (tea)
             {
@@ -7990,7 +7986,9 @@ namespace OpenSeas
                 {
                     float x = at.x - 0.24f + 0.24f * (k % 3);
                     float z = at.z + (k < 3 ? 0.2f : -0.2f);
-                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(0.22f, 1f, 0.36f)), bottleMats[k % 3], 0);
+                    // NAME TAGS ON THE BOTTLES: a bottle with two pours or fewer left leans
+                    Quaternion lean = Regulars.BottleLeft(k) <= 2 ? Quaternion.AngleAxis(24f, Vector3.up) : Quaternion.identity;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bottleMats[k % 3], 0);
                 }
             }
         }

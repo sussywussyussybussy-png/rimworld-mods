@@ -87,6 +87,7 @@ namespace OpenSeas
         public int writtenOff;          // silver written off on regulars' tabs, in all
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
+        public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         // A CARD FROM THE BAR (missed, missedDay, missedBar, cardDue, cardCalled): the regular whose birthday was last
         // missed, the day it was, the bar that missed it, and when they answer the card (-1: none sent).
@@ -540,6 +541,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref poachUntil, "poachUntil");
             Scribe_Values.Look(ref poachPrice, "poachPrice");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
+            Scribe_Collections.Look(ref bottleLeft, "bottleLeft", LookMode.Value);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
             Scribe_Values.Look(ref birthdaysMissed, "birthdaysMissed");
@@ -1384,7 +1386,9 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || p == null) return false;
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
-            w.bottleKeepers.RemoveAll(delegate(Pawn k) { return k == null || !w.regulars.Contains(k); });
+            BottleSync(w);
+            for (int i = w.bottleKeepers.Count - 1; i >= 0; i--)
+                if (w.bottleKeepers[i] == null || !w.regulars.Contains(w.bottleKeepers[i])) { w.bottleKeepers.RemoveAt(i); w.bottleLeft.RemoveAt(i); }
             return w.bottleKeepers.Contains(p);
         }
 
@@ -1393,8 +1397,46 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || p == null) return;
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
-            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) w.bottleKeepers.Add(p); }
-            else w.bottleKeepers.Remove(p);
+            BottleSync(w);
+            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) { w.bottleKeepers.Add(p); w.bottleLeft.Add(BottlePours); } }
+            else
+            {
+                int at = w.bottleKeepers.IndexOf(p);
+                if (at >= 0) { w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at); }
+            }
+        }
+
+        // NAME TAGS ON THE BOTTLES: a kept bottle holds eight pours. The two lists are kept the same length; a bottle
+        // from before the pours were counted is taken to be half full.
+        public const int BottlePours = 8;
+        static void BottleSync(BarWorld w)
+        {
+            if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
+            if (w.bottleLeft == null) w.bottleLeft = new List<int>();
+            while (w.bottleLeft.Count < w.bottleKeepers.Count) w.bottleLeft.Add(BottlePours / 2);
+            while (w.bottleLeft.Count > w.bottleKeepers.Count) w.bottleLeft.RemoveAt(w.bottleLeft.Count - 1);
+        }
+
+        // One pour from this keeper's bottle; true if that was the last of it (the bottle is then gone).
+        public static bool PourFromBottle(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return false;
+            BottleSync(w);
+            int at = w.bottleKeepers.IndexOf(p);
+            if (at < 0) return false;
+            w.bottleLeft[at]--;
+            if (w.bottleLeft[at] > 0) return false;
+            w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at);
+            return true;
+        }
+
+        public static int BottleLeft(int at)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return 0;
+            BottleSync(w);
+            return at >= 0 && at < w.bottleLeft.Count ? w.bottleLeft[at] : 0;
         }
 
         public static int Bottles()
