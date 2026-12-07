@@ -2223,7 +2223,7 @@ Done. `Building_SushiBar.ShoppingLine()` repeats the reckoning of `StandingOrder
 for each dish that sold and is short of the standing number it takes the recipe (`RecipeMaking`) and, for
 every ingredient whose filter allows any fish, adds `CountRequiredOfFor` times the shortfall: under the
 fish's own name if the filter allows just one kind, under "any fish" otherwise. Each is set beside
-`CatchBoard.Count` for the map, and marked SHORT if there is less. The catch board adds one line per bar
+`Building_CatchBoard.Count` for the map, and marked SHORT if there is less. The catch board adds one line per bar
 after the swimming line.
 
 To check locally: set standing orders to 3, sell a few dishes, let stock run down, and read the catch

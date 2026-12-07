@@ -4610,7 +4610,7 @@ namespace OpenSeas
             foreach (KeyValuePair<ThingDef, int> kv in need)
             {
                 int live;
-                int inStore = CatchBoard.Count(Map, kv.Key, out live);
+                int inStore = Building_CatchBoard.Count(Map, kv.Key, out live);
                 if (sb.Length > 0) sb.Append(", ");
                 sb.Append(kv.Value + " " + kv.Key.label + " (" + inStore + " in store" + (inStore < kv.Value ? ", SHORT" : "") + ")");
                 if (inStore < kv.Value) lacking = true;
@@ -4618,7 +4618,7 @@ namespace OpenSeas
             if (any > 0)
             {
                 int total = 0, live;
-                for (int f = 0; f < allFish.Count; f++) total += CatchBoard.Count(Map, allFish[f], out live);
+                for (int f = 0; f < allFish.Count; f++) total += Building_CatchBoard.Count(Map, allFish[f], out live);
                 if (sb.Length > 0) sb.Append(", ");
                 sb.Append(any + " of any fish (" + total + " in store" + (total < any ? ", SHORT" : "") + ")");
                 if (total < any) lacking = true;
