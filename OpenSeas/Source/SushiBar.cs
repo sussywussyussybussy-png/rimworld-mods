@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CLOSED SIGN (ClosedWhy, worked out afresh every hundred ticks; shown by BarMap.DrawStars and UnderName
+// where the evening's word would go, and in the inspect text). A named bar that is not serving says why under
+// its name: "shut" if it has been closed by hand, "day off", "opens at 10h" outside its hours, "sold out" when
+// it is open with nothing in the ring to serve, "host away" during an apology, or "no host". An occasion's
+// word, when there is one, still comes first.
+//
 // A PAINTED STAR (HalfStars, UnderWord, StarCheck in BarTick, starsShown; BarMap.DrawStars in MapComponentOnGUI;
 // StarGold.png, StarHalf.png; OS_Bar_StarChime). The stars under a named bar's name are small gold pictures now,
 // not asterisks, and they count in halves: a star for every twenty points of reputation, a half for every ten,
@@ -1359,6 +1365,25 @@ namespace OpenSeas
             catch (Exception) { return null; }
         }
 
+        // THE CLOSED SIGN: why nobody is being served just now, in a word or two; null if somebody could be.
+        string closedWhy;
+        int closedWhyAt = -9999;
+        public string ClosedWhy()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - closedWhyAt < 100 && now >= closedWhyAt) return closedWhy;
+            closedWhyAt = now;
+            closedWhy = null;
+            if (!Spawned) return null;
+            if (!open) closedWhy = "shut";
+            else if (DayOffToday) closedWhy = "day off";
+            else if (!Hours) closedWhy = "opens at " + openHour + "h";
+            else if (apologyHost != null && host == null) closedWhy = "host away";
+            else if (host == null) closedWhy = "no host";
+            else if (Stock().Count == 0) closedWhy = "sold out";
+            return closedWhy;
+        }
+
         void StarCheck()
         {
             int whole = HalfStars / 2;
@@ -1385,6 +1410,7 @@ namespace OpenSeas
                     : (w != null && w.birthday != null && open) ? "birthday" : HappyNow ? "happy hour" : null;
             }
             catch (Exception) { }
+            if (word == null) { try { word = ClosedWhy(); } catch (Exception) { } }       // THE CLOSED SIGN
             return word == null ? line : line + "  " + word;
         }
 
@@ -7468,6 +7494,7 @@ if (BarProgress.FishOfDay != null)
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
                 sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, when the bar is open).");
+            if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked.");
@@ -9251,6 +9278,7 @@ if (BarProgress.FishOfDay != null)
             }
             GUI.color = was;
             string word = bar.UnderWord();
+            if (word == null) word = bar.ClosedWhy();        // THE CLOSED SIGN
             if (word != null) GenMapUI.DrawThingLabel(screen + new Vector2(0f, 28f), word, bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
             return true;
         }
