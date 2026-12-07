@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PICK THE SECOND POST (postPick, postPicked; the "Second post" button; in SecondPost; DrawExtraSelectionOverlays).
+// The second host's post is two cells along the bar from the host's, which in some rooms is a wall. On a bar
+// with the "Second host" button there is now a "Second post" button too: click a cell to stand the second
+// host there. It must be standable, within four cells of the host's own post, and not a seat or the host's
+// post. The same button's menu puts it back to the usual place. While the bar is selected the
+// post in use is edged in pale blue, picked or not. A picked post that stops being standable (something
+// was built on it) is ignored, and the usual one is used, until it is clear again.
+//
 // BRANCH, NOT MOVE (branchOf; the "Open as a branch" button; BranchFrom; BranchWord; Branches; the inspect pane).
 // A bar that has not served a plate yet, on a map with a bar that has, may open as a branch of that bar and
 // leave it standing. The branch takes the first bar's name with a word added: "harbour" if there is water
@@ -2830,6 +2838,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref covering, "covering");
             Scribe_Values.Look(ref secondHands, "secondHands");
             Scribe_Values.Look(ref twoHosts, "twoHosts");
+            Scribe_Values.Look(ref postPick, "postPick");
+            Scribe_Values.Look(ref postPicked, "postPicked");
             Scribe_References.Look(ref soloFor, "soloFor");
             Scribe_References.Look(ref journeyman, "journeyman");
             Scribe_Values.Look(ref soloPlates, "soloPlates");
@@ -4653,11 +4663,22 @@ namespace OpenSeas
             get { return twoHosts && SeatCount >= 5 && apprentice != null && !covering && !lateOn && !secondHands && Fit(apprentice, Map); }
         }
 
+        // PICK THE SECOND POST
+        public IntVec3 postPick;
+        public bool postPicked;
+        bool PostOk(IntVec3 c)
+        {
+            if (!c.IsValid || !c.InBounds(Map) || !c.Standable(Map) || c == InteractionCell || !c.InHorDistOf(InteractionCell, 4f)) return false;
+            for (int i = 0; i < SeatCount; i++) if (SeatCell(i) == c) return false;
+            return true;
+        }
+
         // Two cells along the bar from the host's post, on whichever side can be stood on.
         public IntVec3 SecondPost
         {
             get
             {
+                if (postPicked && PostOk(postPick)) return postPick;
                 IntVec3 at = InteractionCell, along = Rotation.RighthandCell;
                 for (int k = 0; k < 2; k++)
                 {
@@ -8730,6 +8751,30 @@ if (BarProgress.FishOfDay != null)
                     isActive = delegate { return twoHosts; },
                     toggleAction = delegate { twoHosts = !twoHosts; }
                 };
+            if (SeatCount >= 5 && apprentice != null)
+                yield return new Command_Action
+                {
+                    defaultLabel = postPicked ? "Second post: picked" : "Second post",
+                    defaultDesc = "Choose where the second host stands. Click a cell that can be stood on, within four cells of the host's post, and not a seat. Left alone, the post is two cells along the bar from the host's. The post in use is edged in pale blue while the bar is selected.",
+                    icon = hostIcon ?? BaseContent.BadTex,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        opts.Add(new FloatMenuOption("Pick a cell", delegate
+                        {
+                            var tp = new TargetingParameters();
+                            tp.canTargetLocations = true; tp.canTargetPawns = false; tp.canTargetBuildings = false; tp.canTargetItems = false;
+                            tp.validator = delegate(TargetInfo t) { return t.Map == Map && PostOk(t.Cell); };
+                            Find.Targeter.BeginTargeting(tp, delegate(LocalTargetInfo t)
+                            {
+                                if (!PostOk(t.Cell)) { Messages.Message("The second host cannot stand there: it must be standable, within four cells of the host's post, and not a seat.", MessageTypeDefOf.RejectInput, false); return; }
+                                postPick = t.Cell; postPicked = true;
+                            });
+                        }));
+                        if (postPicked) opts.Add(new FloatMenuOption("Back to the usual place", delegate { postPicked = false; }));
+                        Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                };
             List<Building_SushiBar> olderBars = OlderBars();
             if (olderBars.Count > 0)
                 yield return new Command_Action
@@ -9401,6 +9446,12 @@ if (BarProgress.FishOfDay != null)
             var cells = new List<IntVec3>();
             for (int i = 0; i < SeatCount; i++) { IntVec3 c = SeatCell(i); if (c.IsValid && c.InBounds(Map)) cells.Add(c); }
             if (cells.Count > 0) GenDraw.DrawFieldEdges(cells, new Color(1f, 0.85f, 0.4f));
+            // PICK THE SECOND POST: the post in use, edged in pale blue
+            if (SeatCount >= 5 && apprentice != null && twoHosts)
+            {
+                IntVec3 post = SecondPost;
+                if (post.IsValid && post != InteractionCell) GenDraw.DrawFieldEdges(new List<IntVec3> { post }, new Color(0.6f, 0.85f, 1f));
+            }
         }
     }
 
