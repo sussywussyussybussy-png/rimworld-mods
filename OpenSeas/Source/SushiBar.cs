@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MATCHA SWEETS (OS_MatchaSweet, OS_MakeMatchaSweets; SweetName; in Finished at the tip). A small green sweet of
+// matcha and rice, made four at a time at the sushi counter. Kept in the bar's reach, one is offered after the
+// plate to a diner who is giving four stars or more: it is eaten there, sold with the plate at a good price
+// (the bar's price for a thing worth what the sweet is, doubled), and the tip is a twentieth of the bill
+// larger. The review says so. Not at a feast, and never to the rival's diner.
+//
 // MATCHA FOR THE CEREMONY ONLY (keepMatcha; on the menu; where a raw dish's side is chosen). A tick box under the
 // tea ceremony's on the bar's menu. With it ticked the matcha in the bar's reach is kept for the tea ceremony:
 // raw dishes are not dusted with it, and take whatever other side the bar has, as they would with none. For a
@@ -4552,6 +4558,7 @@ namespace OpenSeas
         // ---- the tea ceremony
         public const string TeaSetName = "OS_TeaSet";
         public const string MatchaName = "OS_Matcha";
+        public const string SweetName = "OS_MatchaSweet";
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
@@ -6371,6 +6378,20 @@ namespace OpenSeas
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            try
+            {
+                // MATCHA SWEETS
+                Thing sweet = stars >= 4f && !feast && !rival ? InReach(SweetName) : null;
+                if (sweet != null)
+                {
+                    price += sweet.MarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
+                    Thing oneSweet = sweet.stackCount > 1 ? sweet.SplitOff(1) : sweet;
+                    if (!oneSweet.Destroyed) oneSweet.Destroy(DestroyMode.Vanish);
+                    tip += 0.05f;
+                    why += ", and a matcha sweet after";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the matcha sweet: " + e, 81223619); }
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
             tip *= Diners.TipFactor(purse);

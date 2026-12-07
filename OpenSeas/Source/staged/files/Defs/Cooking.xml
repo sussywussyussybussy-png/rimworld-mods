@@ -5664,4 +5664,69 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- MATCHA SWEETS (Building_SushiBar.SweetName; in Finished): offered after the plate to a diner giving four stars. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_MatchaSweet</defName>
+    <label>matcha sweet</label>
+    <description>A small green sweet of pounded rice and matcha, dusted with more. It keeps. Kept within reach of a sushi bar, one is offered after the plate to any diner who is giving four stars or more: it is sold with the plate at a good price, and the tip is a little larger for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/MatchaSweet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+      <Mass>0.03</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MakeMatchaSweets</defName>
+    <label>make matcha sweets</label>
+    <description>Pound rice with matcha and shape it into small sweets for the bar. Two measures of matcha and some rice make four.</description>
+    <jobString>Making matcha sweets.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Matcha</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawRice</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Matcha</li>
+        <li>RawRice</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_MatchaSweet>4</OS_MatchaSweet>
+    </products>
+    <researchPrerequisite>OS_FineDining</researchPrerequisite>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

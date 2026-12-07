@@ -1502,3 +1502,25 @@ def festival_glow():
 
 
 festival_glow()
+
+
+def matcha_sweet():
+    # MATCHA SWEETS: three small green rounds dusted darker, on a little dark lacquer dish
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 250, 442, 440], fill=(0, 0, 0, 50))
+    d.ellipse([60, 210, 452, 420], fill=(46, 30, 28, 255), outline=(20, 12, 10, 255), width=12)
+    d.ellipse([92, 232, 420, 392], fill=(74, 42, 38, 255))
+    for (cx, cy) in ((180, 290), (332, 290), (256, 220)):
+        d.ellipse([cx - 70, cy - 58, cx + 70, cy + 58], fill=(126, 170, 84, 255), outline=(60, 96, 40, 255), width=10)
+        d.ellipse([cx - 44, cy - 42, cx + 20, cy - 2], fill=(160, 200, 112, 255))
+        random.seed(cx)
+        for _ in range(26):
+            x = cx + random.randint(-52, 52)
+            y = cy + random.randint(-40, 40)
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(82, 124, 52, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'MatchaSweet.png')
+
+
+matcha_sweet()
