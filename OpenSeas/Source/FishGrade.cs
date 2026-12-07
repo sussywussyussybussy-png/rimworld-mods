@@ -494,6 +494,7 @@ namespace OpenSeas
         public int grade = FishGrade.Ordinary;
         public int look = FishGrade.Plain;
         public string caughtBy;         // THE TROPHY BOARD: who landed a legendary one (FisherEye.cs), or null
+        public bool fattened;           // FAT FISH (SushiBar.cs): a week in a fed tank has put a grade on it already
 
         // What the next fish made is to be, for fish cut from a creature that had a grade of its own; -1 for a roll.
         public static int nextGrade = -1, nextLook = -1;
@@ -530,6 +531,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref grade, "osGrade", FishGrade.Ordinary);
             Scribe_Values.Look(ref look, "osLook", FishGrade.Plain);
             Scribe_Values.Look(ref caughtBy, "osCaughtBy");
+            Scribe_Values.Look(ref fattened, "osFattened");
         }
 
         public override string TransformLabel(string label)
@@ -541,14 +543,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompFishGrade o = other == null ? null : other.TryGetComp<CompFishGrade>();
-            return o != null && o.grade == grade && o.look == look && (o.caughtBy ?? "") == (caughtBy ?? "");
+            return o != null && o.grade == grade && o.look == look && o.fattened == fattened && (o.caughtBy ?? "") == (caughtBy ?? "");
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompFishGrade o = piece == null ? null : piece.TryGetComp<CompFishGrade>();
-            if (o != null) { o.grade = grade; o.look = look; o.fresh = false; o.caughtBy = caughtBy; }
+            if (o != null) { o.grade = grade; o.look = look; o.fresh = false; o.caughtBy = caughtBy; o.fattened = fattened; }
         }
 
         public override float GetStatFactor(StatDef stat)
@@ -559,9 +561,10 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             string words = FishGrade.Words(grade, look);
-            if (words.Length == 0) return "An ordinary specimen.";
+            if (words.Length == 0) return fattened ? "An ordinary specimen, fattened in the tank." : "An ordinary specimen.";
             return "A " + words + " specimen: worth " + FishGrade.ValueFactor(grade).ToStringPercent() + " of the usual"
-                + (grade >= FishGrade.Prize ? ", and a dish of it is judged finer." : grade <= FishGrade.Trash ? ", and a dish of it is judged poorer." : ".");
+                + (grade >= FishGrade.Prize ? ", and a dish of it is judged finer." : grade <= FishGrade.Trash ? ", and a dish of it is judged poorer." : ".")
+                + (fattened ? " Fattened in the tank." : "");
         }
 
         // Lying on the ground, the repainted picture goes over the plain one.

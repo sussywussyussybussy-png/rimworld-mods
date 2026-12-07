@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FAT FISH (fedRun; Fatten, from FeedTanks; CompFishGrade.fattened). The bar counts the days running on which
+// its tank was fed. On the seventh the fish in the tanks by it have fattened: every stack there that is not
+// yet legendary and has not been fattened before comes out one specimen grade better, with a look rolled for
+// the new grade. It happens to a fish once only (the stack remembers, and fattened fish do not stack with
+// lean ones), and the count starts again, so fish put in later get their own week. A day missed starts the
+// count again. The bar's text shows the count.
+//
 // FEEDING AS A SHOW (feedHour, showSaw; in FeedTanks, Finished, a button on the bar; OS_WatchedFeeding,
 // OS_ThrewTheFood). A button on a bar with a tank sets the feeding hour (or none, which is how it was: the tank
 // is fed as soon as the bar is open). With an hour set the host waits for it, so the tank is fed with diners
@@ -1808,6 +1815,7 @@ namespace OpenSeas
         public List<Pawn> following = new List<Pawn>();    // diners who gave this bar five stars and come back to it by choice
         public int tankFedDay = -1;                         // the day the tank by this bar was last fed (-1: not yet known)
         public const int FeedScraps = 3, StarveDays = 3;
+        public int fedRun;                                  // FAT FISH: days running the tank has been fed
         public int feedHour = -1;                           // FEEDING AS A SHOW: the hour the tank is fed at (-1: as soon as open)
         List<int> showSaw = new List<int>();                // the diners who watched today's feeding (not saved)
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
@@ -2031,11 +2039,49 @@ namespace OpenSeas
             bool was = TankStarved;
             Thing fed = scraps.stackCount > FeedScraps ? scraps.SplitOff(FeedScraps) : scraps;
             if (!fed.Destroyed) fed.Destroy(DestroyMode.Vanish);
+            fedRun = tankFedDay == today - 1 ? fedRun + 1 : 1;
             tankFedDay = today;
+            if (fedRun >= 7)
+            {
+                fedRun = 0;
+                try { Fatten(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] fattening the tank's fish: " + e, 81223653); }
+            }
             MoteMaker.ThrowText(DrawPos, Map, "Feeding time", new Color(0.75f, 0.95f, 1f), 3.5f);
             try { FeedingShow(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the feeding show: " + e, 81223652); }
             if (was) Messages.Message("The tank by " + Label + " has been fed at last, and the fish in it are lively again.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // FAT FISH: a week of feeding puts a grade on every fish in the tanks by the bar, once.
+        void Fatten()
+        {
+            int n = 0;
+            List<ThingDef> tds = BarProgress.TankDefs();
+            for (int d = 0; d < tds.Count; d++)
+            {
+                List<Thing> tanks = Map.listerThings.ThingsOfDef(tds[d]);
+                for (int i = 0; i < tanks.Count; i++)
+                {
+                    Thing tank = tanks[i];
+                    if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                    foreach (IntVec3 c in tank.OccupiedRect())
+                    {
+                        List<Thing> here = c.GetThingList(Map);
+                        for (int k = 0; k < here.Count; k++)
+                        {
+                            Thing t = here[k];
+                            CompFishGrade g = t == null ? null : t.TryGetComp<CompFishGrade>();
+                            if (g == null || g.fattened || g.grade >= FishGrade.Legendary) continue;
+                            g.grade++;
+                            g.look = FishGrade.RollLook(g.grade);
+                            g.fattened = true;
+                            n += t.stackCount;
+                        }
+                    }
+                }
+            }
+            if (n > 0) Messages.Message("A week of feeding has fattened the fish in the tank by " + Label + ": " + n + " of them are a grade finer for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // FEEDING AS A SHOW: those seated watch, and a visiting child throws the food in.
@@ -2518,6 +2564,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref feedHour, "feedHour", -1);
+            Scribe_Values.Look(ref fedRun, "fedRun");
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
             Scribe_Values.Look(ref cakeDay, "cakeDay", -1);
@@ -7844,7 +7891,7 @@ if (BarProgress.FishOfDay != null)
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice" + (Eldest != null ? " (" + Eldest.LabelShort + " the longest)" : ""));
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
-                sb.AppendLine(TankFed ? "The tank has been fed today." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
+                sb.AppendLine(TankFed ? "The tank has been fed today (" + fedRun + " of 7 days running towards fat fish)." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, " + (feedHour >= 0 ? "at " + feedHour + "h, as a show for those seated)." : "when the bar is open)."));
             if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
             for (int i = 0; i < spoken.Count && i < spokenBy.Count; i++)
