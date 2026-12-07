@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RING ON THE TICKET (JobDriver_DineAtBar.FinePlate, envy, envyMet; Envy, EnvyPick; BarMap.DrawTickets; in
+// Serve and Finished). A diner eating a masterwork or legendary plate has the gold ring (the one such plates
+// wear on the floor) over their head while they eat. Those sitting on either side who have not been served
+// yet see it and want the same dish ("The same for me"): when their turn comes they are given that dish if
+// there is one in the stock, the best of them, before their own taste is asked (a request by a faction or a
+// fish they pointed at still comes first). Having had it, they tip a quarter more ("the same as their
+// neighbour's"). If there is none left they order as they would have. Not at a banquet.
+//
 // SEASONAL DRESS FOR THE BAR (BarMap.DrawDress, dressMats; Textures/OpenSeas/Cooking/Dress_Spring, _Summer,
 // _Fall, _Winter). Every sushi bar wears something of the season at its upper right corner, drawn over it by
 // the map component as the tickets are: a branch of blossom in spring, a wind chime in summer, a spray of
@@ -4340,6 +4348,42 @@ namespace OpenSeas
             return null;
         }
 
+        // RING ON THE TICKET: the unserved diners either side of this one want what they have.
+        public void Envy(Pawn diner, ThingDef def)
+        {
+            if (def == null || BanquetOn) return;
+            int at = seats.IndexOf(diner);
+            if (at < 0) return;
+            for (int k = -1; k <= 1; k += 2)
+            {
+                int i = at + k;
+                if (i < 0 || i >= seats.Count) continue;
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.jobs == null) continue;
+                JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || !d.Unserved || d.envy != null) continue;
+                d.envy = def;
+                MoteMaker.ThrowText(p.DrawPos, Map, "The same for me", new Color(1f, 0.9f, 0.5f), 3.5f);
+            }
+        }
+
+        // The best plate in the stock of the dish this diner saw next to them, if any.
+        Thing EnvyPick(Pawn diner, List<Thing> stock)
+        {
+            JobDriver_DineAtBar d = diner == null || diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (d == null || d.envy == null) return null;
+            Thing best = null;
+            int bestQ = -1;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                if (stock[i].def != d.envy) continue;
+                QualityCategory q;
+                int rank = stock[i].TryGetQuality(out q) ? (int)q : 2;
+                if (rank > bestQ) { bestQ = rank; best = stock[i]; }
+            }
+            return best;
+        }
+
         // ---- serving one diner
         // One dish leaves the stock: the one asked for by request if this is it; else one to the diner's taste if there
         // is one; and among those, by their purse - a pauper the cheapest, the rich the dearest, the rest as they fancy.
@@ -4369,6 +4413,7 @@ namespace OpenSeas
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
+            if (pick == null && !BanquetOn) pick = EnvyPick(diner, stock);
             if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
             if (pick == null && !BanquetOn && fanOf != null && diner != null && !Critic.Is(diner) && !Rival.Is(diner) && Regulars.Usual(diner) == null)
             {
@@ -5031,6 +5076,7 @@ namespace OpenSeas
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);
             JobDriver_DineAtBar dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (dining != null && dining.wish > 0 && !feast)
@@ -6633,6 +6679,7 @@ namespace OpenSeas
         public List<Building_SushiBar> bars = new List<Building_SushiBar>();
         static readonly string[] ticketNames = { "Any", "Raw", "Fried", "Grilled", "Stew", "Grand" };
         static Material[] ticketMat;
+        static Material ringMat;            // RING ON THE TICKET
         static Material courseMat;          // COURSES ON THE TICKET: the pip
         static Material barBack, barGood, barMid, barBad;
 
@@ -6992,6 +7039,14 @@ namespace OpenSeas
                     Pawn p = bar.seats[i];
                     if (p == null || !p.Spawned || p.jobs == null) continue;
                     JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                    if (d != null && d.FinePlate && p.Position == bar.SeatCell(i))
+                    {
+                        // RING ON THE TICKET: the gold ring over one who is eating a masterwork
+                        if (ringMat == null) ringMat = MaterialPool.MatFrom("OpenSeas/Cooking/PlateRim", ShaderDatabase.MetaOverlay);
+                        Vector3 ra = p.DrawPos;
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(ra.x, y, ra.z + 1.0f), Quaternion.identity, new Vector3(0.6f, 1f, 0.6f)), ringMat, 0);
+                        continue;
+                    }
                     if (d == null || !d.Unserved || p.Position != bar.SeatCell(i)) continue;
                     Vector3 at = p.DrawPos;
                     int taste = Mathf.Clamp(Diners.Taste(p), 0, ticketMat.Length - 1);
@@ -7142,6 +7197,9 @@ namespace OpenSeas
         bool request;
         ThingDef dish, fish;
         string dishName;
+        public ThingDef envy;               // RING ON THE TICKET: the dish they saw beside them and want
+        public bool envyMet;                // and they were given it
+        public bool FinePlate { get { return dish != null && quality >= (int)QualityCategory.Masterwork; } }
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
         public bool corner;                 // THE REGULARS' CORNER: sat in the seat kept for regulars
@@ -7186,6 +7244,8 @@ namespace OpenSeas
             Scribe_Defs.Look(ref fish, "fish");
             Scribe_Values.Look(ref dishName, "dishName");
             Scribe_Defs.Look(ref pointed, "pointed");
+            Scribe_Defs.Look(ref envy, "envy");
+            Scribe_Values.Look(ref envyMet, "envyMet");
             Scribe_Values.Look(ref booked, "booked");
             Scribe_Values.Look(ref corner, "corner");
             Scribe_Values.Look(ref wish, "wish");
@@ -7265,7 +7325,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
