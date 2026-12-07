@@ -12,6 +12,11 @@
 // box, is in an ice house, and melts at a fifth of the pace. Every 250 ticks four fifths of what the warmth put
 // on it is taken off again, as the ice box does. Selected, such a block says so and how many days it has left
 // at the room's temperature now. A cellar dug into rock and filled in winter lasts the summer.
+//
+// SAWDUST (Packed, PackedFactor, PackWood; in KeepIceHouse and IceHouseLine). Wood stacked in the same room as
+// an ice house's blocks packs them: while at least 20 wood lies in that room the blocks melt at a tenth of the
+// pace instead of a fifth. The wood is not used up. A selected block says whether it is packed, and if not,
+// how much more wood the room wants.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +35,23 @@ namespace OpenSeas
         public const float Reach = 40f;
 
         public const float HouseFactor = 0.2f;
+        public const float PackedFactor = 0.1f;             // SAWDUST
+        public const int PackWood = 20;
+
+        // SAWDUST: the wood lying in this room.
+        static int WoodIn(Room room)
+        {
+            if (room == null) return 0;
+            int n = 0;
+            foreach (Thing t in room.ContainedThings(ThingDefOf.WoodLog)) if (t != null) n += t.stackCount;
+            return n;
+        }
+
+        public static bool Packed(Thing block)
+        {
+            try { return block != null && block.Spawned && WoodIn(block.Position.GetRoom(block.Map)) >= PackWood; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] sawdust on the ice: " + e, 81223658); return false; }
+        }
 
         static bool Stone(TerrainDef t)
         {
@@ -55,14 +77,22 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BlockName);
             if (def == null) return;
             List<Thing> blocks = map.listerThings.ThingsOfDef(def);
+            Dictionary<Room, bool> packed = null;           // SAWDUST: looked up once for each room
             for (int i = 0; i < blocks.Count; i++)
             {
                 Thing b = blocks[i];
                 if (!InIceHouse(b)) continue;
+                Room room = b.Position.GetRoom(map);
+                bool pack = false;
+                if (room != null)
+                {
+                    if (packed == null) packed = new Dictionary<Room, bool>();
+                    if (!packed.TryGetValue(room, out pack)) { pack = Packed(b); packed[room] = pack; }
+                }
                 float rate = GenTemperature.RotRateAtTemperature(b.Position.GetTemperature(map));
                 if (rate <= 0f) continue;
                 CompRottable rot = b.TryGetComp<CompRottable>();
-                if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - HouseFactor));
+                if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - (pack ? PackedFactor : HouseFactor)));
             }
         }
 
@@ -74,8 +104,12 @@ namespace OpenSeas
             if (rot == null || rot.PropsRot == null) return null;
             float rate = GenTemperature.RotRateAtTemperature(block.Position.GetTemperature(block.Map));
             if (rate <= 0f) return "In an ice house: it is cold enough here that it does not melt at all.";
-            float days = (rot.PropsRot.TicksToRotStart - rot.RotProgress) / (rate * HouseFactor) / 60000f;
-            return "In an ice house (roofed, on stone): melts at a fifth of the pace. About " + days.ToString("0.#") + " days left as warm as it is now.";
+            bool pack = Packed(block);
+            float days = (rot.PropsRot.TicksToRotStart - rot.RotProgress) / (rate * (pack ? PackedFactor : HouseFactor)) / 60000f;
+            int wood = pack ? 0 : WoodIn(block.Position.GetRoom(block.Map));
+            return (pack ? "In an ice house (roofed, on stone), packed with the wood stacked in the room: melts at a tenth of the pace."
+                : "In an ice house (roofed, on stone): melts at a fifth of the pace. " + (PackWood - wood) + " more wood stacked in this room would pack it, and halve that.")
+                + " About " + days.ToString("0.#") + " days left as warm as it is now.";
         }
 
         public static bool Freezing(Map map) { return map != null && map.mapTemperature.OutdoorTemp < 0f; }
