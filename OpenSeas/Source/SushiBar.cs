@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STANDING ORDERS RESPECT THE LIMIT (OrderOf; in StandingOrders and ShoppingLine). The morning order never
+// keeps more of the limited dish than the day's run, whatever the slider or the dish's own par says, so the
+// kitchen does not cook plates the bar will refuse to sell. A bill already on the table asking for more is
+// cut back, with a quiet message. The shopping list counts the same way, and the dish's tip on the menu says so.
+//
 // LIMITED ON THE SIGN (BarMap.DrawSigns and MapComponentOnGUI; LastBid in Finished). A signboard by a bar with a
 // limited run shows the limited dish small in its corner while any is left, and chalks under the price how
 // many are left ("3 left", then "last one", then "gone"). The last plate of the day draws a bid: if others
@@ -6650,7 +6655,7 @@ namespace OpenSeas
                 if (dish == null || offMenu.Contains(dish)) continue;
                 int have = 0;
                 for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
-                int shortBy = ParOf(dish) - have;
+                int shortBy = OrderOf(dish) - have;
                 if (shortBy <= 0) continue;
                 Building_WorkTable table;
                 RecipeDef recipe = RecipeMaking(dish, out table);
@@ -6719,6 +6724,15 @@ namespace OpenSeas
             Messages.Message(Label + "'s standing orders: " + shortBy + (shortBy == 1 ? " staff meal" : " staff meals") + " ordered for the family meal.", new LookTargets(table), MessageTypeDefOf.SilentInput, false);
         }
 
+        // STANDING ORDERS RESPECT THE LIMIT: what the morning order keeps of a dish. The limited dish is never
+        // kept above the day's run.
+        public int OrderOf(ThingDef dish)
+        {
+            int par = ParOf(dish);
+            if (LimitOn && dish == limitDef && par > limitN) return limitN;
+            return par;
+        }
+
         // ---- standing orders
         void StandingOrders()
         {
@@ -6730,13 +6744,14 @@ namespace OpenSeas
             if (!open || banquetStage >= 2 || lastDefs == null || lastDefs.Count == 0 || lastDay == day) return;
             List<Thing> stock = Stock();
             int plates = 0, kinds = 0, cannot = 0;
+            bool trimmed = false;
             for (int i = 0; i < lastDefs.Count; i++)
             {
                 ThingDef dish = lastDefs[i];
                 if (dish == null || offMenu.Contains(dish)) continue;
                 int have = 0;
                 for (int k = 0; k < stock.Count; k++) if (stock[k].def == dish) have += stock[k].stackCount;
-                int shortBy = ParOf(dish) - have;
+                int shortBy = OrderOf(dish) - have;
                 if (shortBy <= 0) continue;
                 Building_WorkTable table;
                 RecipeDef recipe = RecipeMaking(dish, out table);
@@ -6749,6 +6764,8 @@ namespace OpenSeas
                 }
                 if (bill != null)
                 {
+                    // STANDING ORDERS RESPECT THE LIMIT: a bill left asking for more of the limited dish is cut back
+                    if (LimitOn && dish == limitDef && bill.repeatCount > shortBy) { bill.repeatCount = shortBy; trimmed = true; }
                     if (bill.repeatCount >= shortBy) continue;
                     plates += shortBy - bill.repeatCount;
                     bill.repeatCount = shortBy;
@@ -6765,6 +6782,8 @@ namespace OpenSeas
                 kinds++;
             }
             if (plates > 0) Messages.Message(Label + "'s standing orders: " + plates + (plates == 1 ? " plate" : " plates") + " of " + kinds + (kinds == 1 ? " dish" : " dishes") + " ordered from the kitchen, to keep " + standing + " of each that sold." + (cannot > 0 ? " " + cannot + " could not be ordered: nothing here can make them now." : ""), new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            if (trimmed) Messages.Message(Label + "'s standing orders: the kitchen's bill for " + limitDef.label + " has been cut back to the day's limited run of " + limitN + ".", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            if (plates > 0) return;
             else if (cannot > 0) Messages.Message(Label + "'s standing orders: no counter or stove on this map can make what sold yesterday.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
         }
 
@@ -7190,7 +7209,7 @@ namespace OpenSeas
                 Rect parRect = new Rect(row.xMax - 102f, row.y, 76f, 24f);
                 Widgets.Label(parRect, own ? "keep " + par : "auto");
                 Text.Anchor = TextAnchor.UpperLeft;
-                TooltipHandler.TipRegion(parRect, "How many of this dish the standing orders keep. Auto follows the slider (" + bar.standing + "). 0: never ordered. Only used while the standing orders slider is above nothing.");
+                TooltipHandler.TipRegion(parRect, (bar.LimitOn && bar.limitDef == d ? "On a limited run: never more than " + bar.limitN + " are ordered. " : "") + "How many of this dish the standing orders keep. Auto follows the slider (" + bar.standing + "). 0: never ordered. Only used while the standing orders slider is above nothing.");
                 if (Widgets.ButtonText(new Rect(row.xMax - 24f, row.y, 24f, 24f), "+")) bar.SetPar(d, own ? Mathf.Min(12, par + 1) : Mathf.Max(1, bar.standing));
                 l.Gap(2f);
                 if (on != was) { if (on) bar.offMenu.Remove(d); else bar.offMenu.Add(d); }
