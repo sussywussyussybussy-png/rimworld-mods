@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// TEA FOR THE COOK (dayCooks, dayCookN, dayCooksOf, topCook; cookTeaDay, cookTeaPending, steadyCook, steadyDay,
+// steadyUsed; DayCook in Finished, CookTea in BarTick, SteadyDish from Cooking.cs where a dish is judged). The
+// bar counts whose plates its diners ate each day. In the hour before opening, the cook who made most of
+// yesterday's is sent for a cup of green tea from the ring as the host is, if a second cup is there. Once it has
+// them calm they are collected too: the first dish they cook that day cannot come out below good, whatever the
+// fish. One dish. The host's own cup is taken first; a host who is also the cook drinks once and has both.
+//
 // MATCHA SWEETS (OS_MatchaSweet, OS_MakeMatchaSweets; SweetName; in Finished at the tip). A small green sweet of
 // matcha and rice, made four at a time at the sushi counter. Kept in the bar's reach, one is offered after the
 // plate to a diner who is giving four stars or more: it is eaten there, sold with the plate at a good price
@@ -1356,6 +1363,13 @@ namespace OpenSeas
         float nextTune;                             // real time; not saved
         public bool familyMeal;                     // host and apprentice eat a staff meal together before opening
         public int familyDay = -1;                  // the day it was last seen to
+        public List<string> dayCooks = new List<string>();     // TEA FOR THE COOK: today's cooks by name
+        public List<int> dayCookN = new List<int>();           // and the plates of each that were eaten here
+        public int dayCooksOf = -1;                 // the day (days passed) those are counted for
+        public string topCook;                      // who made most of yesterday's
+        public int cookTeaDay = -1, steadyDay = -1; // the day the cook was last sent for tea; the day they are collected for
+        public Pawn cookTeaPending, steadyCook;     // sent and not yet calm; collected
+        public bool steadyUsed;                     // their one sure dish is made
         public int teaBreakDay = -1;                // the day the host was last sent for a cup before opening
         public bool teaPending;                     // sent, and not yet seen to have drunk it
         public int collectedDay = -1;               // the day the host is collected for
@@ -1981,6 +1995,21 @@ namespace OpenSeas
             Scribe_Values.Look(ref teaBreakDay, "teaBreakDay", -1);
             Scribe_Values.Look(ref teaPending, "teaPending");
             Scribe_Values.Look(ref collectedDay, "collectedDay", -1);
+            Scribe_Collections.Look(ref dayCooks, "dayCooks", LookMode.Value);
+            Scribe_Collections.Look(ref dayCookN, "dayCookN", LookMode.Value);
+            Scribe_Values.Look(ref dayCooksOf, "dayCooksOf", -1);
+            Scribe_Values.Look(ref topCook, "topCook");
+            Scribe_Values.Look(ref cookTeaDay, "cookTeaDay", -1);
+            Scribe_Values.Look(ref steadyDay, "steadyDay", -1);
+            Scribe_Values.Look(ref steadyUsed, "steadyUsed");
+            Scribe_References.Look(ref cookTeaPending, "cookTeaPending");
+            Scribe_References.Look(ref steadyCook, "steadyCook");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (dayCooks == null) dayCooks = new List<string>();
+                if (dayCookN == null) dayCookN = new List<int>();
+                while (dayCookN.Count < dayCooks.Count) dayCookN.Add(0);
+            }
             Scribe_Values.Look(ref collectedUsed, "collectedUsed");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref tabLimit, "tabLimit", 200);
@@ -3241,6 +3270,97 @@ namespace OpenSeas
         // staff meal from the stock ring.
         public bool Collected { get { return Spawned && collectedDay == GenLocalDate.DayOfYear(Map) && !collectedUsed; } }
 
+        // TEA FOR THE COOK: one more plate of this cook's was eaten here today; yesterday's count names the top cook.
+        void DayCook(string name)
+        {
+            int today = GenDate.DaysPassed;
+            if (dayCooks == null) { dayCooks = new List<string>(); dayCookN = new List<int>(); }
+            if (dayCooksOf != today) RollCooks(today);
+            if (name.NullOrEmpty()) return;
+            int at = dayCooks.IndexOf(name);
+            if (at < 0) { dayCooks.Add(name); dayCookN.Add(0); at = dayCooks.Count - 1; }
+            dayCookN[at]++;
+        }
+
+        void RollCooks(int today)
+        {
+            topCook = null;
+            if (dayCooksOf == today - 1)
+            {
+                int best = 0;
+                for (int i = 0; i < dayCooks.Count && i < dayCookN.Count; i++)
+                    if (dayCookN[i] > best) { best = dayCookN[i]; topCook = dayCooks[i]; }
+            }
+            dayCooks.Clear(); dayCookN.Clear();
+            dayCooksOf = today;
+        }
+
+        void CookTea()
+        {
+            if (!open || !Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (dayCooks == null) { dayCooks = new List<string>(); dayCookN = new List<int>(); }
+            if (dayCooksOf != today) RollCooks(today);
+            if (cookTeaPending != null)
+            {
+                Pawn c = cookTeaPending;
+                if (cookTeaDay != today || c.Dead || !c.Spawned || c.Map != Map) { cookTeaPending = null; return; }
+                HediffDef calm = DefDatabase<HediffDef>.GetNamedSilentFail("OS_TeaCalm");
+                if (calm != null && c.health != null && c.health.hediffSet.HasHediff(calm))
+                {
+                    cookTeaPending = null;
+                    steadyCook = c; steadyDay = today; steadyUsed = false;
+                    MoteMaker.ThrowText(c.DrawPos, Map, "Collected", new Color(0.8f, 1f, 0.8f), 3.5f);
+                    Messages.Message(c.LabelShort + ", who cooked most of yesterday's plates at " + Label + ", has had a cup of tea before opening. Their first dish today will not come out below good.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (cookTeaDay == today || topCook.NullOrEmpty()) return;
+            if (teaPending) return;                                  // the host's cup first
+            Pawn cook = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != null && p.LabelShort == topCook) { cook = p; break; }
+            if (cook == null) { cookTeaDay = today; return; }
+            if (cook == host)
+            {
+                // host and cook in one: their own tea break serves for both
+                if (collectedDay == GenLocalDate.DayOfYear(Map)) { cookTeaDay = today; steadyCook = cook; steadyDay = today; steadyUsed = false; }
+                return;
+            }
+            if (GenLocalDate.HourOfDay(Map) != openHour - 1) return;
+            if (!Fit(cook, Map) || cook.Drafted) return;
+            if (cook.CurJob != null && (cook.CurJob.playerForced || cook.CurJob.def == JobDefOf.Ingest)) return;
+            Thing cup = null;
+            List<Thing> cups = InReachAll("OS_TeaCup");
+            for (int i = 0; i < cups.Count; i++)
+                if (!cups[i].IsForbidden(cook) && cook.CanReserveAndReach(cups[i], PathEndMode.Touch, Danger.Some, 10, 1)) { cup = cups[i]; break; }
+            if (cup == null) { cookTeaDay = today; return; }
+            Job j = JobMaker.MakeJob(JobDefOf.Ingest, cup);
+            j.count = 1;
+            if (!cook.jobs.TryTakeOrderedJob(j, JobTag.Misc)) return;
+            cookTeaDay = today;
+            cookTeaPending = cook;
+        }
+
+        // Called where a dish is judged (Cooking.cs): a collected cook's first dish of the day is good at the least.
+        public static void SteadyDish(Thing dish, Pawn cook)
+        {
+            if (dish == null || cook == null || cook.MapHeld == null) return;
+            int today = GenDate.DaysPassed;
+            foreach (Building_SushiBar bar in cook.MapHeld.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || bar.steadyCook != cook || bar.steadyDay != today || bar.steadyUsed) continue;
+                bar.steadyUsed = true;
+                CompQuality cq = dish.TryGetComp<CompQuality>();
+                if (cq != null && (int)cq.Quality < (int)QualityCategory.Good)
+                {
+                    cq.SetQuality(QualityCategory.Good, ArtGenerationContext.Colony);
+                    MoteMaker.ThrowText(cook.DrawPos, cook.MapHeld, "A steady hand", new Color(0.8f, 1f, 0.8f), 3.5f);
+                }
+                return;
+            }
+        }
+
         void TeaBreak()
         {
             if (!open || !Spawned || host == null) return;
@@ -3481,6 +3601,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dinner bell: " + e, 81223561); }
             try { TeaBreak(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea break: " + e, 81223486); }
+            try { CookTea(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the cook: " + e, 81223620); }
             try
             {
                 dayInStock = false;
@@ -6617,6 +6739,7 @@ namespace OpenSeas
             try
             {
                 string praised = dining == null ? null : dining.cookName;
+                DayCook(praised);       // TEA FOR THE COOK
                 if (stars >= 5f && !feast && dishName.NullOrEmpty() && !praised.NullOrEmpty() && Rand.Chance(0.33f))
                 {
                     why += ", compliments to " + praised;
@@ -6953,6 +7076,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
+            if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
