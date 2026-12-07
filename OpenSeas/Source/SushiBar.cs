@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// READING THE SCROLL (the driver's readScroll; in the waiting toil and Finished; BarProgress.ScrollToRead,
+// OnScroll). A seated diner kept waiting a quarter of their patience at a bar with a scroll of names within
+// six cells (one name on it is enough) reads it: a note over their head, and a third of their patience is
+// given back, once. If the plate they are then served has a name that is on the scroll, they had read of
+// it: half a star more, and the review says so.
+//
 // COOK OF THE MONTH (monthNames, monthFives, monthOf, cookOfMonth; MonthRoll from BarTick and Praise; the sign's
 // chalk in BarMap.MapComponentOnGUI; OS_CookOfTheMonth). The bar counts each cook's five-star mentions by
 // quadrum. When the quadrum turns, the cook with the most (at least one) is the cook of the month for the
@@ -5924,6 +5930,7 @@ namespace OpenSeas
             if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
+            bool wasOnScroll = BarProgress.OnScroll(dishName);      // READING THE SCROLL: before this plate's own name is written
             if (!dishName.NullOrEmpty())
             {
                 why = " \"" + dishName + "\"" + why;
@@ -5951,6 +5958,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook comes out: " + e, 81223582); }
                 }
                 else if (!dishName.NullOrEmpty() && !by.NullOrEmpty()) why += ", cooked by " + by;
+                // READING THE SCROLL: the plate has a name they read while they waited
+                if (dining != null && dining.readScroll && wasOnScroll) { stars = Mathf.Min(5f, stars + 0.5f); why += ", a name they had read on the scroll"; }
                 if (!dishName.NullOrEmpty() && !by.NullOrEmpty() && stars >= 5f && !rival) Praise(by);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's name in the review: " + e, 81223464); }
@@ -8204,6 +8213,7 @@ namespace OpenSeas
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
         public bool snacked;                // BAR SNACKS: they have had the snack while they waited
+        public bool readScroll;             // READING THE SCROLL: they read it while they waited
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool liveCut;                // their plate was cut from live fish
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
@@ -8250,6 +8260,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref liveCut, "liveCut");
             Scribe_Values.Look(ref tasted, "tasted");
+            Scribe_Values.Look(ref readScroll, "readScroll");
             Scribe_Values.Look(ref snacked, "snacked");
             Scribe_Values.Look(ref fanOf, "fanOfCook");
             Scribe_Values.Look(ref roundFrom, "roundFrom");
@@ -8284,6 +8295,20 @@ namespace OpenSeas
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
                     return;
+                }
+                if (!readScroll && waited % 60 == 15 && waited > bar.PatienceAt(pawn.Position) / 4)
+                {
+                    // READING THE SCROLL
+                    try
+                    {
+                        if (BarProgress.ScrollToRead(bar))
+                        {
+                            readScroll = true;
+                            waited -= bar.PatienceAt(pawn.Position) / 3;
+                            MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Reading the scroll of names", new Color(0.9f, 0.9f, 0.8f), 3.5f);
+                        }
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll: " + e, 81223589); }
                 }
                 if (!snacked && waited % 60 == 30 && waited > bar.PatienceAt(pawn.Position) * 2 / 3)
                 {

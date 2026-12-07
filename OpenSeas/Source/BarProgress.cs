@@ -831,6 +831,18 @@ namespace OpenSeas
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
         public static int ShelfBottlesNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName) ? Building_BottleShelf.Shown() : 0; }
+        // READING THE SCROLL: a scroll with anything written on it, by this bar.
+        public static bool ScrollToRead(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && w.famed != null && w.famed.Count >= 1 && Near(bar, "OS_FameScroll");
+        }
+        public static bool OnScroll(string name)
+        {
+            BarWorld w = BarWorld.Get;
+            return !name.NullOrEmpty() && w != null && w.famed != null && w.famed.Contains(name);
+        }
+
         public const int ScrollNames = 10;
         public static bool ScrollNear(Building_SushiBar bar)
         {
