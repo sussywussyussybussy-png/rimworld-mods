@@ -27,6 +27,11 @@
 // the kitchen is not left cooking for a need that has been met. Pressing again while its bills stand adds nothing.
 // C# 5.
 //
+// DIVE SLIP (DiveSlip, SendDiver; a button on the board). While the "to dive for" list is not empty the board has a
+// "Dive slip" button: choose a colonist, and they are ordered to the nearest sea water they can reach (within
+// fifty-six cells), with the wanted fish named over their head and in the message. They are not sent under:
+// which floor to dive to, and whether they can breathe there, is still asked by the Dive button (Diving.cs).
+//
 // PREP AT DAWN (dawnPrep, dawnDay; in TickRare; LoosePlates, in PrepList). A tick box beside Prep list: the board
 // presses it by itself each morning at five, quietly when there is nothing to do. And the prep list, pressed
 // by hand or at dawn, now counts plates that are cooked but not yet carried into a bar's stock ring (on the
@@ -47,6 +52,7 @@ using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -287,6 +293,50 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To dive for: " + fresh[0].label : "To dive for: " + fresh.Count + " fish", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board alert: " + e, 81223461); }
+        }
+
+        // DIVE SLIP: choose a colonist; they are sent to the nearest sea water they can reach, with the list.
+        void DiveSlip()
+        {
+            List<ThingDef> fish = DiveFish(Map);
+            if (fish.Count == 0) return;
+            var names = new List<string>();
+            for (int i = 0; i < fish.Count; i++) names.Add(fish[i].label);
+            string list = string.Join(", ", names.ToArray());
+            var opts = new List<FloatMenuOption>();
+            List<Pawn> col = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (!Diving.Diver(p)) continue;
+                Pawn diver = p;
+                opts.Add(new FloatMenuOption(p.LabelShort, delegate { SendDiver(diver, list); }));
+            }
+            if (opts.Count == 0) { Messages.Message("Nobody here can take the dive slip.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+
+        void SendDiver(Pawn p, string list)
+        {
+            try
+            {
+                if (p == null || !p.Spawned || p.Map != Map) return;
+                if (Diving.Underwater(Map)) { Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+                IntVec3 at = IntVec3.Invalid;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(p.Position, 56f, true))
+                {
+                    if (!c.InBounds(Map) || !Sea.IsSeaWater(c, Map) || !Bands.InSea(Map, c)) continue;
+                    if (!c.Walkable(Map) || !p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    at = c; break;
+                }
+                if (!at.IsValid) { Messages.Message(p.LabelShort + " can reach no sea water within fifty-six cells to dive from.", new LookTargets(p), MessageTypeDefOf.RejectInput, false); return; }
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, at);
+                go.playerForced = true;
+                p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+                MoteMaker.ThrowText(p.DrawPos, Map, "Dive slip: " + list, new Color(0.8f, 0.95f, 1f), 5f);
+                Messages.Message(p.LabelShort + " has the dive slip (" + list + ") and is going to the water. Press Dive when they are in.", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dive slip: " + e, 81223581); }
         }
 
         // COOK ALERT: a letter for each line new to the "to cook" list. A banquet course that is short is known by
@@ -574,6 +624,17 @@ namespace OpenSeas
                 icon = prepIcon,
                 action = delegate { PrepList(); }
             };
+            List<ThingDef> slipFish = null;
+            try { slipFish = DiveFish(Map); } catch (Exception) { }
+            Command_Action slip = new Command_Action
+            {
+                defaultLabel = "Dive slip",
+                defaultDesc = "Hand a colonist the list of fish to dive for and send them to the nearest sea water they can reach. They walk there and wait; the Dive button takes them down from there.",
+                icon = readIcon,
+                action = delegate { DiveSlip(); }
+            };
+            if (slipFish == null || slipFish.Count == 0) slip.Disable("Nothing is on the \"to dive for\" list.");
+            yield return slip;
             yield return new Command_Toggle
             {
                 defaultLabel = "Prep at dawn",
