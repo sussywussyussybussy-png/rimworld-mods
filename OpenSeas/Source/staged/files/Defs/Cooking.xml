@@ -4784,4 +4784,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- COOK'S NAME ON THE REVIEW (SushiBar.cs, Finished): the cook of a five-star plate, when the review names them. -->
+  <ThoughtDef>
+    <defName>OS_Complimented</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>compliments to the cook</label>
+        <description>Somebody at the bar asked who had made their plate, and sent their compliments back to the kitchen. By name.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

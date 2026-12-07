@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// COOK'S NAME ON THE REVIEW (in Finished, before the review is written; OS_Complimented). A five-star
+// review of a dish that has no name of its own, one time in three, ends "compliments to X", X being whoever
+// cooked the plate (the name the dish carries for the tips jar). If that cook is a colonist on the map they
+// hear of it: a good memory for a day (up to three at once) and a little Cooking experience. Named dishes
+// already carry their cook's name, so they are left alone. Not at a banquet.
+//
 // CLOSING DRINK (fiveTick, drinkDay; ClosingDrink from ClosedUp; OS_ClosingDrink). When the bar has been
 // wiped down for the night after an evening that sold out or earned a five-star review, and host and
 // apprentice are both on the map, they share a bottle of sake from the stock ring: the bottle is used up,
@@ -4999,6 +5005,26 @@ namespace OpenSeas
                     scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
+            try
+            {
+                string praised = dining == null ? null : dining.cookName;
+                if (stars >= 5f && !feast && dishName.NullOrEmpty() && !praised.NullOrEmpty() && Rand.Chance(0.33f))
+                {
+                    why += ", compliments to " + praised;
+                    List<Pawn> staff = Map.mapPawns.FreeColonistsSpawned;
+                    for (int i = 0; i < staff.Count; i++)
+                    {
+                        Pawn c = staff[i];
+                        if (c == null || c.LabelShort != praised) continue;
+                        ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Complimented");
+                        if (th != null && c.needs != null && c.needs.mood != null) c.needs.mood.thoughts.memories.TryGainMemory(th);
+                        if (c.skills != null) c.skills.Learn(SkillDefOf.Cooking, 250f, false, false);
+                        MoteMaker.ThrowText(c.DrawPos, Map, "Compliments from the bar", new Color(1f, 0.95f, 0.7f), 3.5f);
+                        break;
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] compliments to the cook: " + e, 81223550); }
             string voiced = Diners.Voice(diner, stars, false, dear < 0f);
             Review(stars, diner.LabelShort + (critic ? " (the critic)" : "") + ": " + stars.ToString("0.#") + " stars for " + q.GetLabel() + " " + def.label + why + "." + voiced, critic ? Critic.Weight : rival ? Rival.Weight : 1);
             try { if (!rival) GuestBook.Heard(Map, diner, def, stars, voiced); }
