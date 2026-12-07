@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE APPRENTICE SWEEPS (in CloseUp, Scrubber and ClosedUp; sweeps). A bar with an apprentice leaves the
+// nightly closing up to them: the apprentice is asked first and the host goes to bed. Each night they do it
+// they learn a little Cooking and Social from the quiet of it, and the bar counts the nights (the inspect
+// pane says how many). Only when the apprentice is not fit or not free does the host close up as before.
+// "Scrub down" for the inspector asks the apprentice first too. (The two do not share the job: one wipes.)
+//
 // OPENING UP (setOut on the menu; OpenUp in BarTick, SetOutPending, SetOutDone; setOutDay, setAskDay;
 // JobDriver_OpenUp, OS_OpenUp). The mirror of closing up. With "Set out the counter at opening" ticked on the
 // menu (it is by default), at the opening hour the host goes to the post and sets out the counter: boards,
@@ -1651,6 +1657,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref missDay, "missDay", -1);
             Scribe_Values.Look(ref missLeft, "missLeft");
             Scribe_Values.Look(ref closeAskDay, "closeAskDay", -1);
+            Scribe_Values.Look(ref sweeps, "sweeps");
             Scribe_Values.Look(ref shineDay, "shineDay", -1);
             Scribe_Values.Look(ref shine, "shine");
             Scribe_Values.Look(ref lockDay, "lockDay", -1);
@@ -2340,10 +2347,11 @@ namespace OpenSeas
             who.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
         }
 
-        // Who wipes down: the host if they are fit and free, else the apprentice.
+        public int sweeps;                  // THE APPRENTICE SWEEPS: nights the apprentice closed up
+        // Who wipes down: the apprentice if they are fit and free, else the host.
         Pawn Scrubber()
         {
-            Pawn[] staff = new Pawn[] { host, apprentice };
+            Pawn[] staff = new Pawn[] { apprentice, host };       // THE APPRENTICE SWEEPS: the apprentice first
             for (int i = 0; i < staff.Length; i++)
             {
                 Pawn p = staff[i];
@@ -2407,6 +2415,12 @@ namespace OpenSeas
             for (int i = 0; i < dirt.Count; i++) if (!dirt[i].Destroyed) dirt[i].Destroy(DestroyMode.Vanish);
             shineDay = NextOpening;
             shine = 3;
+            if (by != null && by == apprentice && by != host)
+            {
+                // THE APPRENTICE SWEEPS
+                sweeps++;
+                if (by.skills != null) { by.skills.Learn(SkillDefOf.Cooking, 120f); by.skills.Learn(SkillDefOf.Social, 80f); }
+            }
             try { ClosingDrink(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
             if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
@@ -5761,6 +5775,7 @@ namespace OpenSeas
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far.");
             if (hangPawn != null) sb.AppendLine(hangPawn.LabelShort + " wants a stew the morning after the lock-in: " + (HasStew() ? "there is one in reach." : "none in reach."));
             if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
