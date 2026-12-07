@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// HERB SHELF (OS_HerbShelf; herbDay; WaterHerbs in BarTick; HerbsFresh; in Finished). A small shelf of potted
+// herbs within reach of the bar. Once a day, while the bar is open in its hours with its host about, the
+// herbs are watered (no job: it is done between plates, with a floating word, as the tank is fed). While
+// they were watered today or yesterday every plate goes out with a sprig, free, worth a quarter star
+// ("with a sprig from the shelf"). Left two days unwatered they droop and give nothing until watered again;
+// the bar's inspect pane says so.
+//
 // TWO HOSTS (twoHosts; the "Second host" button on a bar of five seats with an apprentice; SecondPost,
 // SecondAtPost; in CallHost, BarTick's seating, JobDriver_TendBar and Finished). Switched on, the apprentice
 // is called to the bar whenever the host is, to a post two cells along from the host's, and tends it as the
@@ -836,6 +843,19 @@ namespace OpenSeas
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
         public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
 
+        public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
+        public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this); } }
+
+        void WaterHerbs()
+        {
+            if (!Spawned || !BarProgress.HerbShelfNear(this)) return;
+            int today = GenDate.DaysPassed;
+            if (herbDay == today || !open || !Hours || !HostAvailable) return;
+            bool drooped = herbDay >= 0 && today - herbDay > 1;
+            herbDay = today;
+            MoteMaker.ThrowText(DrawPos, Map, drooped ? "Herbs watered at last" : "Herbs watered", new Color(0.7f, 1f, 0.7f), 3.5f);
+        }
+
         void FeedTanks()
         {
             if (!Spawned || !BarProgress.TankNear(this)) return;
@@ -1122,6 +1142,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref crowdDay, "crowdDay", -1);
             Scribe_Values.Look(ref cookPointed, "cookPointed", true);
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
+            Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref shaveLeft, "shaveLeft");
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
             Scribe_Values.Look(ref fansNightTick, "fansNightTick", -1);
@@ -2141,6 +2162,8 @@ namespace OpenSeas
             if (DayOffToday) { missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3; }
             try { FeedTanks(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
+            try { WaterHerbs(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
             try { PointOrders(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ordering a pointed-at fish: " + e, 81223507); }
             try { PoachCrowd(); }
@@ -3968,6 +3991,7 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cooked in front of you: " + e, 81223516); }
+            if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }
             bool shaved = false;
             try
             {
@@ -4423,6 +4447,7 @@ namespace OpenSeas
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
+            if (BarProgress.HerbShelfNear(this) && !HerbsFresh) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));

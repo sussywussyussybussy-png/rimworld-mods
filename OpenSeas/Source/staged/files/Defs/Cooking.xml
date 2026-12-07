@@ -4179,4 +4179,33 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- HERB SHELF (BarProgress.HerbShelfNear; SushiBar.cs: WaterHerbs, HerbsFresh): a sprig on every plate while the herbs are watered. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_HerbShelf</defName>
+    <label>herb shelf</label>
+    <description>A small shelf of potted herbs: shiso, mitsuba, a little sansho. Within reach of a sushi bar, every plate goes out with a sprig from it, which costs nothing and is worth a quarter star. The herbs are watered once a day when the bar is open with its host about; left two days without, they droop and give nothing until watered again.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/HerbShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

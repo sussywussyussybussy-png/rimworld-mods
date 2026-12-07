@@ -1435,3 +1435,28 @@ def menu_stand():
 
 
 menu_stand()
+
+
+def herb_shelf():
+    # two wooden shelves on side posts, three clay pots of green herbs on each
+    S = 512
+    rnd = random.Random(155)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([110, 430, 402, 476], fill=(0, 0, 0, 60))
+    for x in (110, 372):
+        d.rectangle([x, 90, x + 30, 450], fill=(120, 78, 44, 255), outline=(52, 32, 18, 255), width=8)
+    for y in (240, 420):
+        d.rectangle([96, y, 416, y + 26], fill=(150, 100, 58, 255), outline=(52, 32, 18, 255), width=8)
+        for k in range(3):
+            cx = 176 + k * 80
+            for i in range(9):
+                gx, gy = cx + rnd.randint(-30, 30), y - 78 + rnd.randint(-34, 16)
+                g = (rnd.randint(50, 90), rnd.randint(140, 190), rnd.randint(50, 80), 255)
+                d.ellipse([gx - 16, gy - 12, gx + 16, gy + 12], fill=g, outline=(28, 70, 30, 255), width=4)
+            d.polygon([(cx - 28, y - 60), (cx + 28, y - 60), (cx + 20, y), (cx - 20, y)], fill=(186, 96, 60, 255), outline=(84, 40, 24, 255))
+            d.line([(cx - 28, y - 60), (cx + 28, y - 60)], fill=(84, 40, 24, 255), width=8)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'HerbShelf.png')
+
+
+herb_shelf()
