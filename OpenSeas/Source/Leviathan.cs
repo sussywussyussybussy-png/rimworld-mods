@@ -17,6 +17,14 @@
 // says so when selected. Diners are uneasy: a bar's patience is halved for as long as the omen lasts
 // (Building_SushiBar.PatienceAt), so those kept waiting leave early.
 //
+// WHALE WATCHERS (Watchers, watched, watchDay, WatchedToday; OS_WatchedWhale; SushiBar.cs, the seating
+// chance). While the Devil Whale is passing in peace (mode Passing, not under), people out of doors stop and
+// look: every few seconds each colonist and each visitor who is awake, on their feet, not drafted and under
+// open sky gains a little recreation, and the first time in a passing they take away the memory of it (a
+// good mood for three days). A message says so once. The day it passes this way is a good day for a bar:
+// every sushi bar on the map fills half as fast again until midnight. If the whale is made to rise, the
+// watching stops; the memory already taken stays.
+//
 // AMBERGRIS (OS_Ambergris; LeaveAmbergris, from StartWake). A Devil Whale that passed without ever rising
 // leaves, one time in two, a lump of ambergris floating in the open sea where it went by: six to twelve
 // shavings, each worth a good deal, and wanted at a sushi bar (SushiBar.cs: AMBERGRIS AT THE BAR). A message
@@ -177,6 +185,7 @@ namespace OpenSeas
         public override void ExposeData()
         {
             Scribe_Values.Look(ref active, "active");
+            Scribe_Values.Look(ref watchDay, "watchDay", -1);
             Scribe_Values.Look(ref mode, "mode");
             Scribe_Values.Look(ref modeTick, "modeTick");
             Scribe_Values.Look(ref head, "head");
@@ -234,7 +243,12 @@ namespace OpenSeas
             try
             {
                 Step(tick);
-                if (!active) return;
+                if (!active) { watched.Clear(); return; }
+                if (mode == Mode.Passing && !Under && tick % 500 == 13)
+                {
+                    try { Watchers(); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale watchers: " + e, 81223546); }
+                }
                 TickStrikes(tick);
                 PlaceParts();
                 Calls(tick);
@@ -431,6 +445,38 @@ namespace OpenSeas
 
         // The catch board's line while it lasts, or null.
         public bool OmenOn { get { return omenAt >= 0; } }
+
+        // WHALE WATCHERS
+        List<int> watched = new List<int>();        // ids of those who have the memory of this passing (not saved)
+        public int watchDay = -1;                   // the day (days passed) the whale was last watched going by
+        public static bool WatchedToday(Map map)
+        {
+            LeviathanSea s = map == null ? null : For(map);
+            return s != null && s.watchDay == GenDate.DaysPassed;
+        }
+
+        void Watchers()
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedWhale");
+            bool first = watchDay != GenDate.DaysPassed && watched.Count == 0;
+            int n = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || !p.RaceProps.Humanlike || p.Dead || p.Downed || !p.Awake() || p.Drafted || p.InMentalState) continue;
+                if (p.Faction == null || p.HostileTo(Faction.OfPlayer) || p.Position.Roofed(map)) continue;
+                n++;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Mathf.Min(1f, p.needs.joy.CurLevel + 0.02f);
+                if (watched.Contains(p.thingIDNumber)) continue;
+                watched.Add(p.thingIDNumber);
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                MoteMaker.ThrowText(p.DrawPos, map, "Watching the whale", new Color(0.75f, 0.9f, 1f), 3.5f);
+            }
+            if (n == 0) return;
+            watchDay = GenDate.DaysPassed;
+            if (first) Messages.Message("People have stopped to watch the Devil Whale go by. Those under open sky will remember it, and it is a good day to keep a bar open: the sushi bars here fill half as fast again until midnight.", MessageTypeDefOf.PositiveEvent, false);
+        }
 
         public static bool OmenOver(Map map)
         {

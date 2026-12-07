@@ -4648,4 +4648,18 @@
       <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- WHALE WATCHERS (Leviathan.cs, Watchers): somebody under open sky while the Devil Whale passed in peace. -->
+  <ThoughtDef>
+    <defName>OS_WatchedWhale</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the Devil Whale go by</label>
+        <description>It came up out of the storm and went past like a hillside moving, and it did not so much as look at us. I stood and watched until it was gone.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
