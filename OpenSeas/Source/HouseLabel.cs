@@ -5,6 +5,13 @@
 // is worth a tenth more for every step (a bar at 60 sells its soy three tenths dearer). Bottles of different
 // houses or steps do not stack. Soy that ages in the cask keeps the label it went in with (SoyCask.cs).
 // The component is added to the four things in code when the game has loaded, not in the XML.
+//
+// CASK LABEL (CompHouseLabel.cask; Building_SoyCask.caskName, Stamp, the "Name the cask" button and
+// Dialog_NameCask in SoyCask.cs; quoted in the bar's Finished). A soy cask can be given a name. Soy that
+// turns to aged soy in a named cask has the cask's name and the year on its label after its own:
+// "Salt Heron aged soy (Old Cedar, 5503)". Two-year soy keeps the label its aged soy had. Bottles from
+// different casks or years do not stack. When the critic or a magnate is poured the two-year soy at a bar, the
+// review quotes the label ("from the cask Old Cedar, 5503"). Naming changes nothing already bottled.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -22,30 +29,33 @@ namespace OpenSeas
     {
         public string house;        // the bar's name; null for an unlabelled bottle
         public int steps;           // twenties of reputation when it was filled
+        public string cask;         // CASK LABEL: the cask's name and the year, or null
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref house, "osHouse");
             Scribe_Values.Look(ref steps, "osHouseSteps");
+            Scribe_Values.Look(ref cask, "osCask");
         }
 
         public override string TransformLabel(string label)
         {
-            return house.NullOrEmpty() ? label : house + " " + label;
+            string named = house.NullOrEmpty() ? label : house + " " + label;
+            return cask.NullOrEmpty() ? named : named + " (" + cask + ")";
         }
 
         public override bool AllowStackWith(Thing other)
         {
             CompHouseLabel o = other == null ? null : other.TryGetComp<CompHouseLabel>();
-            return o != null && o.house == house && o.steps == steps;
+            return o != null && o.house == house && o.steps == steps && (o.cask ?? "") == (cask ?? "");
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompHouseLabel o = piece == null ? null : piece.TryGetComp<CompHouseLabel>();
-            if (o != null) { o.house = house; o.steps = steps; }
+            if (o != null) { o.house = house; o.steps = steps; o.cask = cask; }
         }
 
         public override float GetStatFactor(StatDef stat)
@@ -56,7 +66,8 @@ namespace OpenSeas
 
         public override string CompInspectStringExtra()
         {
-            if (house.NullOrEmpty()) return null;
+            if (house.NullOrEmpty()) return cask.NullOrEmpty() ? null : "From the cask " + cask + ".";
+            if (!cask.NullOrEmpty()) return "Bottled under the name of " + house + (steps > 0 ? ": worth " + (steps * 10) + "% more for the house's name." : ".") + "\nFrom the cask " + cask + ".";
             return "Bottled under the name of " + house + (steps > 0 ? ": worth " + (steps * 10) + "% more for the house's name." : ".");
         }
     }
@@ -98,7 +109,7 @@ namespace OpenSeas
         {
             CompHouseLabel a = from == null ? null : from.TryGetComp<CompHouseLabel>();
             CompHouseLabel b = to == null ? null : to.TryGetComp<CompHouseLabel>();
-            if (a != null && b != null) { b.house = a.house; b.steps = a.steps; }
+            if (a != null && b != null) { b.house = a.house; b.steps = a.steps; b.cask = a.cask; }
         }
     }
 }

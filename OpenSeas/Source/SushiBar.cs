@@ -110,6 +110,8 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CASK LABEL: see HouseLabel.cs. In Finished the pour of two-year soy quotes the bottle's cask label.
+//
 // TWO-YEAR SET (OS_CondimentSetVintage, OS_MakeCondimentSetsVintage; TwoYearSetName; in Finished, where the
 // side is set out). The sushi counter makes six two-year condiment sets from four wasabi roots and one bottle
 // of two-year soy. Kept in reach of a bar, one goes out with a raw dish to every wealthy diner and every
@@ -7902,9 +7904,11 @@ namespace OpenSeas
                     if (vintage != null)
                     {
                         SideUse(SideSoy);
+                        CompHouseLabel caskLabel = vintage.TryGetComp<CompHouseLabel>();          // CASK LABEL
+                        string fromCask = caskLabel == null || caskLabel.cask.NullOrEmpty() ? "" : ", from the cask " + caskLabel.cask;
                         Thing bottle = vintage.stackCount > 1 ? vintage.SplitOff(1) : vintage;
                         if (!bottle.Destroyed) bottle.Destroy(DestroyMode.Vanish);
-                        stars += 1.5f; why += ", and could speak of nothing but the two-year soy";
+                        stars += 1.5f; why += ", and could speak of nothing but the two-year soy" + fromCask;
                     }
                 }
             }

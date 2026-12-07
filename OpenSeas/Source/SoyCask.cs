@@ -27,12 +27,22 @@ namespace OpenSeas
 
         int aged2;                                  // VINTAGE: ticks the aged soy now in the cask has lain there
         int aged;                                   // ticks the soy now in the cask has lain there
+        public string caskName;                     // CASK LABEL (HouseLabel.cs)
+
+        // CASK LABEL: a bottle that has just turned in this cask takes its name and the year, if it has no cask's yet
+        void Stamp(Thing made)
+        {
+            if (caskName.NullOrEmpty() || !Spawned) return;
+            CompHouseLabel c = made == null ? null : made.TryGetComp<CompHouseLabel>();
+            if (c != null && c.cask.NullOrEmpty()) c.cask = caskName + ", " + GenLocalDate.Year(Map);
+        }
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref aged, "osAged");
             Scribe_Values.Look(ref aged2, "osAged2");
+            Scribe_Values.Look(ref caskName, "osCaskName");
         }
 
         List<Thing> Soy() { return Holding(SoyName); }
@@ -68,6 +78,7 @@ namespace OpenSeas
                 int n = old[i].stackCount;
                 Thing made = ThingMaker.MakeThing(vintage);
                 HouseLabel.Carry(old[i], made);
+                Stamp(made);
                 old[i].Destroy(DestroyMode.Vanish);
                 made.stackCount = Mathf.Min(n, vintage.stackLimit);
                 GenPlace.TryPlaceThing(made, at, map, ThingPlaceMode.Near);
@@ -99,6 +110,7 @@ namespace OpenSeas
                     int n = old.stackCount;
                     Thing made = ThingMaker.MakeThing(agedDef);
                     HouseLabel.Carry(old, made);
+                    Stamp(made);
                     old.Destroy(DestroyMode.Vanish);
                     made.stackCount = Mathf.Min(n, agedDef.stackLimit);
                     GenPlace.TryPlaceThing(made, at, map, ThingPlaceMode.Near);
@@ -128,6 +140,13 @@ namespace OpenSeas
             foreach (Gizmo g in base.GetGizmos()) yield return g;
             yield return new Command_Action
             {
+                defaultLabel = caskName.NullOrEmpty() ? "Name the cask" : "Cask: " + caskName,
+                defaultDesc = "Give this cask a name. Soy that turns to aged soy in it carries the name and the year on its label, and a review of the two-year soy quotes it. Bottles from different casks or years do not stack.",
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/AgedSoy", false) ?? BaseContent.BadTex,
+                action = delegate { Find.WindowStack.Add(new Dialog_NameCask(this)); }
+            };
+            yield return new Command_Action
+            {
                 defaultLabel = "Cellar book",
                 defaultDesc = "Everything the colony is keeping and ageing on this map: each cask and its clocks, and what is in store of soy, sake, tea, ice and the rest.",
                 icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/AgedSoy", false) ?? BaseContent.BadTex,
@@ -138,12 +157,47 @@ namespace OpenSeas
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
+            if (!caskName.NullOrEmpty()) b = b.NullOrEmpty() ? "The cask " + caskName + "." : b + "\nThe cask " + caskName + ".";
             string line;
             if (Soy().Count == 0) line = "Empty. Bottled soy sauce stored here ages into aged soy in " + (AgeTicks / 60000) + " days.";
             else line = "Ageing: " + (aged / 60000f).ToString("0.#") + " of " + (AgeTicks / 60000) + " days.";
             if (Holding(AgedName).Count > 0) line += "\nAged soy standing a second season: " + (aged2 / 60000f).ToString("0.#") + " of " + (AgeTicks / 60000) + " days.";
             else line += "\nAllow aged soy in its storage settings to age it a second season into two-year soy.";
             return b.NullOrEmpty() ? line : b + "\n" + line;
+        }
+    }
+
+    // CASK LABEL: the window that names a cask.
+    public class Dialog_NameCask : Window
+    {
+        Building_SoyCask cask;
+        string text;
+
+        public Dialog_NameCask(Building_SoyCask cask)
+        {
+            this.cask = cask;
+            text = cask.caskName ?? "";
+            doCloseX = true;
+            forcePause = true;
+            absorbInputAroundWindow = true;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(380f, 170f); } }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (cask == null || cask.Destroyed) { Close(); return; }
+            Text.Font = GameFont.Small;
+            Widgets.Label(new Rect(0f, 0f, inRect.width, 28f), "The cask's name (leave it empty for none):");
+            text = Widgets.TextField(new Rect(0f, 34f, inRect.width, 30f), text ?? "");
+            if (text.Length > 24) text = text.Substring(0, 24);
+            if (Widgets.ButtonText(new Rect(inRect.width - 120f, inRect.height - 36f, 120f, 36f), "OK"))
+            {
+                string name = text.Trim();
+                cask.caskName = name.Length == 0 ? null : name;
+                Close();
+            }
         }
     }
 }
