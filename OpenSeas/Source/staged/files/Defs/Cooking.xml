@@ -999,6 +999,12 @@
     <reportString>serving at the sushi bar.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+  <JobDef>
+    <defName>OS_StandByBar</defName>
+    <driverClass>OpenSeas.JobDriver_StandByBar</driverClass>
+    <reportString>standing by at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 
   <!-- ============================================================ progression (Source/BarProgress.cs)
        Two dishes the cooks learn from serving at the bar (10 and 30 plates), and the bar's furniture. -->

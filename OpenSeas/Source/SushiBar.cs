@@ -7047,6 +7047,8 @@ namespace OpenSeas
             j.count = i;
             guest.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true);
             if (guest.CurJobDef != DineDef) return;
+            try { ReadyAtSeat(guest); }         // STAND BY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] staff standing by: " + e, 81223745); }
             seats[i] = guest;
             if (asPatron) { patronPawn = guest; MoteMaker.ThrowText(guest.DrawPos, Map, "The patron takes their seat", new Color(1f, 0.82f, 0.35f), 5f); }
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
@@ -9325,6 +9327,9 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host's day off: " + e, 81223444); }
             try { stars += RoomStars(diner, ref why); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the room of the sushi bar: " + e, 81223744); }
+            // STAND BY: the staff were in their places before they came in
+            if (setDriver != null && setDriver.hostReady) { stars += 0.5f; why += ", with the host already waiting at the counter"; }
+            if (setDriver != null && setDriver.staffReady > 0) { stars += 0.25f * Math.Min(2, setDriver.staffReady); why += setDriver.staffReady > 1 ? ", the whole staff ready and waiting" : ", someone ready to see to them"; }
             if (signature) stars += 0.5f;
             if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
             if (Shining) { shine--; stars += 0.5f; why += ", at a counter wiped down the night before"; }
@@ -11102,6 +11107,19 @@ if (BarProgress.FishOfDay != null)
                 icon = hostIcon,
                 action = delegate { PickMusician(); }
             };
+            if (StandByDef != null && (host != null || apprentice != null || musician != null))
+            {
+                var standBy = new Command_Action
+                {
+                    defaultLabel = "Stand by",
+                    defaultDesc = "Send the host, the apprentice and the musician to their places now, to wait for the next diners. Diners who find the host already waiting at the counter, and the staff in their places, think better of the bar. Any other colonist can be sent too: select them and right-click the bar.",
+                    icon = hostIcon,
+                    action = delegate { StaffStandBy(); }
+                };
+                if (!open) standBy.Disable("The bar is closed.");
+                else if (AnySeated) standBy.Disable("Diners are already seated.");
+                yield return standBy;
+            }
             if (menuIcon == null) menuIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex;
             yield return new Command_Action
             {
@@ -11710,6 +11728,19 @@ if (BarProgress.FishOfDay != null)
             foreach (FloatMenuOption o in base.GetFloatMenuOptions(selPawn)) yield return o;
             if (selPawn == null || Faction != Faction.OfPlayer || !selPawn.IsColonistPlayerControlled) yield break;
             Pawn who = selPawn;
+            // STAND BY
+            if (StandByDef != null)
+            {
+                if (!open) yield return new FloatMenuOption("Cannot stand by: " + Label + " is closed", null);
+                else if (AnySeated) yield return new FloatMenuOption("Cannot stand by: diners are already seated", null);
+                else if (OnStandBy(who)) yield return new FloatMenuOption(who.LabelShort + " is standing by", null);
+                else
+                {
+                    IntVec3 post = StandByPost(who);
+                    if (!post.IsValid) yield return new FloatMenuOption("Cannot stand by: no free place by " + Label + " that " + who.LabelShort + " can reach", null);
+                    else yield return new FloatMenuOption("Stand by at " + Label, delegate { StandBy(who); });
+                }
+            }
             if (host == who)
             {
                 yield return new FloatMenuOption("Stop hosting " + Label, delegate { host = null; covering = false; });
@@ -11724,6 +11755,101 @@ if (BarProgress.FishOfDay != null)
             });
             if (apprentice == who) yield return new FloatMenuOption("Stop being apprentice at " + Label, delegate { apprentice = null; covering = false; });
             else if (host != null) yield return new FloatMenuOption("Become apprentice at " + Label, delegate { Unstaff(who); apprentice = who; covering = false; });
+        }
+
+        // ---- STAND BY: staff (or anybody) waiting in their places before the diners come
+        static JobDef standByDef;
+        public static JobDef StandByDef { get { if (standByDef == null) standByDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_StandByBar"); return standByDef; } }
+        public const int ReadyWindow = 2500;        // diners seated within the hour after the first still find them ready
+        public int readyHostUntil = -1, readyStaffUntil = -1, readyStaffCount;
+
+        bool IsSeatCell(IntVec3 c)
+        {
+            for (int i = 0; i < SeatCount; i++) if (SeatCell(i) == c) return true;
+            return false;
+        }
+
+        // where this pawn stands by: the host at the counter, the apprentice at the second post, anyone else close by
+        public IntVec3 StandByPost(Pawn p)
+        {
+            if (!Spawned || p == null) return IntVec3.Invalid;
+            Map map = Map;
+            if (p == host && p.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some)) return InteractionCell;
+            if (p == apprentice)
+            {
+                IntVec3 second = SecondPost;
+                if (second.IsValid && p.CanReach(second, PathEndMode.OnCell, Danger.Some)) return second;
+            }
+            IntVec3 post = InteractionCell;
+            var taken = new List<IntVec3>();
+            foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                if (o != p && o.CurJobDef == StandByDef && o.CurJob != null && o.CurJob.targetA.Thing == this) taken.Add(o.CurJob.targetB.Cell);
+            IntVec3 best = IntVec3.Invalid; float bestD = 9999f;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(post, 4.9f, false))
+            {
+                if (!c.InBounds(map) || !c.Standable(map) || c.Fogged(map) || c == post || IsSeatCell(c) || taken.Contains(c)) continue;
+                if (c.GetFirstPawn(map) != null && c.GetFirstPawn(map) != p) continue;
+                if (c.GetRoom(map) != post.GetRoom(map)) continue;
+                float d = c.DistanceToSquared(post);
+                if (d >= bestD || !p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                best = c; bestD = d;
+            }
+            return best;
+        }
+
+        public bool OnStandBy(Pawn p)
+        {
+            return p != null && p.CurJobDef != null && p.CurJobDef == StandByDef && p.CurJob.targetA.Thing == this;
+        }
+
+        bool ReadyAtPost(Pawn p)
+        {
+            if (!OnStandBy(p)) return false;
+            JobDriver_StandByBar d = p.jobs.curDriver as JobDriver_StandByBar;
+            return d != null && d.atPost;
+        }
+
+        public bool StandBy(Pawn p)
+        {
+            if (p == null || StandByDef == null || !p.Spawned || p.Map != Map || p.Downed || p.Drafted) return false;
+            IntVec3 post = StandByPost(p);
+            if (!post.IsValid) return false;
+            Job j = JobMaker.MakeJob(StandByDef, this, post);
+            j.playerForced = true;
+            return p.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+        }
+
+        // the host, the apprentice and the musician, all at once
+        void StaffStandBy()
+        {
+            var sent = new List<string>();
+            Pawn[] staff = { host, apprentice, musician };
+            for (int i = 0; i < staff.Length; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || sent.Contains(p.LabelShort) || p.Dead || !Fit(p, Map)) continue;
+                if (OnStandBy(p) || StandBy(p)) sent.Add(p.LabelShort);
+            }
+            if (sent.Count == 0) Messages.Message("Nobody of " + Label + "'s staff can stand by now.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+            else Messages.Message(string.Join(", ", sent.ToArray()) + (sent.Count == 1 ? " is" : " are") + " standing by at " + Label + ".", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
+
+        // A diner is being seated: who was ready for them? The first arrivals start the hour in which later ones
+        // find the staff still ready.
+        void ReadyAtSeat(Pawn diner)
+        {
+            JobDriver_DineAtBar d = diner == null || diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            if (d == null) return;
+            int now = Find.TickManager.TicksGame;
+            bool hostNow = host != null && ReadyAtPost(host);
+            int staffNow = 0;
+            foreach (Pawn o in Map.mapPawns.FreeColonistsSpawned)
+                if (o != host && ReadyAtPost(o)) staffNow++;
+            if (hostNow) readyHostUntil = now + ReadyWindow;
+            if (staffNow > 0) { readyStaffUntil = now + ReadyWindow; readyStaffCount = Math.Max(readyStaffCount, staffNow); }
+            d.hostReady = hostNow || now < readyHostUntil;
+            d.staffReady = Math.Max(staffNow, now < readyStaffUntil ? readyStaffCount : 0);
+            if (now >= readyStaffUntil && staffNow == 0) readyStaffCount = 0;
         }
 
         // a colonist taken on here leaves any other bar's staff on this map
@@ -13321,9 +13447,14 @@ if (!DrawStars(bar, screen))
 
         public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
 
+        public bool hostReady;              // STAND BY: the host was at the counter, waiting, when they came
+        public int staffReady;              // and so many more of the staff were in their places
+
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref hostReady, "hostReady");
+            Scribe_Values.Look(ref staffReady, "staffReady");
             Scribe_Values.Look(ref waited, "waited");
             Scribe_Values.Look(ref serving, "serving");
             Scribe_Values.Look(ref quality, "quality");
@@ -13501,6 +13632,47 @@ if (!DrawStars(bar, screen))
             tend.defaultCompleteMode = ToilCompleteMode.Never;
             tend.handlingFacing = true;
             yield return tend;
+        }
+    }
+
+    // STAND BY: a colonist goes to their place at the bar (B) and waits there for the first diners. When somebody
+    // sits down it ends by itself, so the host is called to serve and the musician to play as before; the bar
+    // remembers who was ready (Building_SushiBar.ReadyAtSeat), and the diners think the better of it.
+    public class JobDriver_StandByBar : JobDriver
+    {
+        public bool atPost;
+        int stood;
+        public const int MostTicks = 30000;     // half a day, then they give it up
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref atPost, "atPost");
+            Scribe_Values.Look(ref stood, "stood");
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil wait = ToilMaker.MakeToil("OS_StandByBar");
+            wait.initAction = delegate { atPost = true; };
+            wait.tickAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (++stood % 60 != 0) return;
+                if (bar == null || !bar.Spawned || !bar.open) { EndJobWith(JobCondition.Succeeded); return; }
+                if (bar.AnySeated) { EndJobWith(JobCondition.Succeeded); return; }      // they are here: to work
+                if (stood > MostTicks) { EndJobWith(JobCondition.Succeeded); return; }
+                if (pawn.needs != null && ((pawn.needs.food != null && pawn.needs.food.Starving) || (pawn.needs.rest != null && pawn.needs.rest.CurCategory == RestCategory.Exhausted)))
+                    EndJobWith(JobCondition.InterruptForced);
+            };
+            wait.defaultCompleteMode = ToilCompleteMode.Never;
+            wait.handlingFacing = true;
+            yield return wait;
         }
     }
 
