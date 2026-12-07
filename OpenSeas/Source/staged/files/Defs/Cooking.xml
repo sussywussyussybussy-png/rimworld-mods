@@ -5991,4 +5991,31 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE WHALE ANSWERS BACK (Leviathan.cs, CallBack): the whale that was answered for calls as it passes. -->
+  <ThoughtDef>
+    <defName>OS_HeardWhaleCall</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the whale call</label>
+        <description>It called as it went by, close enough to feel in the chest. Nobody said anything for a while afterwards.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_WhaleAnsweredBack</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the whale answered back</label>
+        <description>I blew the horn into the dark and did not know if anything heard. Today it came past the shore and called, once. That was for me.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

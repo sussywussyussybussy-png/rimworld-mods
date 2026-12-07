@@ -56,6 +56,12 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE WHALE ANSWERS BACK (hornBlower, calmCall; set in Answer and Arrive, CallBack from Passing; OS_HeardWhaleCall,
+// OS_WhaleAnsweredBack). The Devil Whale that comes after the song was answered passes more gently, and a little
+// way into its passing, while it is at the surface, it calls once: the song, close this time. Every colonist out
+// of doors hears it and is the better for it for two days. The one who blew the horn knows what it is, wherever
+// they are on the map, and keeps it for eight days. If the whale is angered before it calls, it does not call.
+//
 // FISHING THE SLICK (SlickLine, on the catch board; SlickOn; FisherEye.Cells_Post in FisherEye.cs, a patch on the
 // game's fishing work giver). While today's slick lies on the sea the catch board says so, with the cell at its
 // middle and the hours left of the day. A colonist looking for somewhere to fish is offered only the fishing
@@ -210,6 +216,7 @@ namespace OpenSeas
                     if (horns[k].Spawned && !horns[k].IsForbidden(p) && horns[k].Position.InHorDistOf(p.Position, 15f)) has = true;
                 if (!has) continue;
                 songAnswered = true;
+                hornBlower = p;
                 Play("OS_Leviathan_Horn");
                 MoteMaker.ThrowText(p.DrawPos, map, "Answers on the shell horn", new Color(0.75f, 0.9f, 1f), 5f);
                 ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AnsweredSong");
@@ -217,6 +224,33 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " was out under the sky when the Devil Whale called, and answered it on the shell horn. The next one to pass this shore will be a little slower to anger.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+        }
+
+        // THE WHALE ANSWERS BACK: one call, close, from the whale that was answered for.
+        void CallBack()
+        {
+            Play("OS_Leviathan_Song");
+            ThoughtDef heard = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_HeardWhaleCall");
+            ThoughtDef mine = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WhaleAnsweredBack");
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            int n = 0;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p.Dead || p == hornBlower || p.needs == null || p.needs.mood == null) continue;
+                if (p.Downed || !p.Awake() || p.Position.Roofed(map)) continue;
+                if (heard != null) p.needs.mood.thoughts.memories.TryGainMemory(heard);
+                n++;
+            }
+            Pawn b = hornBlower;
+            hornBlower = null;
+            bool told = b != null && !b.Dead && b.Spawned && b.Map == map && b.needs != null && b.needs.mood != null;
+            if (told)
+            {
+                if (mine != null) b.needs.mood.thoughts.memories.TryGainMemory(mine);
+                MoteMaker.ThrowText(b.DrawPos, map, "It answered", new Color(0.75f, 0.9f, 1f), 5f);
+            }
+            Messages.Message("The Devil Whale calls once as it passes, close in: the song, as it was heard in the night." + (told ? " " + b.LabelShort + ", who answered it on the horn, knows who that was for." : "") + (n > 0 ? " " + n + (n == 1 ? " colonist" : " colonists") + " out of doors heard it." : ""), told ? new LookTargets(b) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
         }
 
         void Song()
@@ -250,6 +284,8 @@ namespace OpenSeas
         }
 
         public bool songAnswered;        // ANSWERING THE SONG: somebody answered; the next to pass will know
+        Pawn hornBlower;                 // THE WHALE ANSWERS BACK: who answered the song
+        int calmCall;                    // ticks of calm passing left before it calls (0: not due, or done)
         public bool calmPass;            // this one was answered for: slower to anger
         public int slickDay = -1;        // THE SLICK: the day (days passed) perfume was poured at scentAt
         public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
@@ -347,6 +383,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref slickDay, "slickDay", -1);
             Scribe_Values.Look(ref songAnswered, "songAnswered");
             Scribe_Values.Look(ref calmPass, "calmPass");
+            Scribe_References.Look(ref hornBlower, "hornBlower");
+            Scribe_Values.Look(ref calmCall, "calmCall");
             Scribe_Values.Look(ref songDue, "songDue");
             Scribe_Values.Look(ref ironKnown, "ironKnown");
             Scribe_Values.Look(ref ironAt, "ironAt");
@@ -473,6 +511,7 @@ namespace OpenSeas
             try { SetPilots(); } catch (Exception) { pilotLeft = 0; }
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
+            calmCall = calmPass ? 500 : 0;                                      // THE WHALE ANSWERS BACK
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
             {
@@ -1043,6 +1082,15 @@ namespace OpenSeas
                             Vector3 g = goal - head;
                             float cross = g.x * to.z - g.z * to.x;
                             bend = (cross >= 0f ? -1f : 1f) * 0.9f * (1f - far / 22f);
+                        }
+                    }
+                    if (calmPass && calmCall > 0 && !Under)
+                    {
+                        calmCall--;
+                        if (calmCall == 0)
+                        {
+                            try { CallBack(); }
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale answering back: " + e, 81223649); }
                         }
                     }
                     if (ironKnown && ironLoop == 0 && !Under)

@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 300 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 301 (the top idea in the backlog at the bottom, "Who got it"). Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 301** (the top idea in the backlog at the bottom, "Who got it"). The next leviathan round is round 310. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -41,21 +41,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 14. ~~**Answering the song.**~~ Done in round 270.
 15. ~~**The circle counted.**~~ Done in round 280.
 16. ~~**Fishing the slick.**~~ Done in round 290.
-17. **The whale answers back.** When the song was answered, the next Devil Whale to pass in peace calls once as
-    it goes by that shore (the song, close): everyone out of doors hears it and the one who blew the horn takes
-    a strong memory.
+17. ~~**The whale answers back.**~~ Done in round 300.
 18. **The counted circle told.** Once the circle has been counted, a visitor shown the old iron is told of it:
     traders of that faction ask after the whale sooner, and pay a little more for the telling.
 19. **The slick drifts.** The slick does not sit still: over the day it drifts a few cells with the wind, and where it
     touches the shore it leaves a line of ambergris-stained sand that is pleasant to walk on for a day.
+20. **The horn handed on.** A colonist the whale has answered back can teach the call: a child or a newcomer who
+    stands by while they blow the horn at dusk learns it, and the sea remembers two voices from that shore.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 300: the top idea in the backlog at the bottom** (it is "Who got it"). Rounds 1 to
-299 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 301: the top idea in the backlog at the bottom** (it is "Who got it"). Rounds 1 to
+300 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3669,6 +3669,16 @@ Check: with a cook working a dish bill beside the bar, waiting diners' tickets s
 
 Built: `CookToOrder` notes each bill it touches (`NoteOrder`; `orderBills/orderAdded/orderOurs`, not saved). `TidyOrders` in `BarTick`: once no seated diner is unserved, what the bar added and nobody made is taken back off each bill, and a bill the bar itself created that is left at nothing is deleted from the counter, with a quiet message. Player-made bills are only reduced by what the bar added. The pointed-at-fish and standing-order bills are not tracked.
 Check: press Cook to order with a diner waiting, then let them be served from elsewhere or walk out: the bill's count drops back and a bill the button created disappears; a bill of your own with the same recipe keeps its own count; a cook midway through the order is not interrupted badly when the bill goes.
+
+### Round 300 (leviathan round), the whale answers back
+
+Built: `hornBlower` (set in `Answer`, saved) and `calmCall` (500 ticks, set in `Arrive` for a calm pass). In `Passing`, while the whale is at the surface, the count runs down and `CallBack` plays the song once: colonists out of doors get `OS_HeardWhaleCall` (+3, two days), the one who blew the horn gets `OS_WhaleAnsweredBack` (+10, eight days) wherever they are on the map, with a mote and a message. A whale provoked out of `Passing` before then does not call.
+
+Check:
+- answer the song with a shell horn, then wait for the next Devil Whale: about 500 ticks into its passing the song plays once and the message comes;
+- the blower has the strong thought, others outdoors the small one, those indoors nothing;
+- a scarred whale, or one attacked early, does not call;
+- saving between the answer and the pass keeps the blower.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
