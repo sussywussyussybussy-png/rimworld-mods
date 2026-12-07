@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 320 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 321 (the top idea in the backlog at the bottom, "Graduation"). Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 321** (the top idea in the backlog at the bottom, "Graduation"). The next leviathan round is round 330. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -43,20 +43,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 16. ~~**Fishing the slick.**~~ Done in round 290.
 17. ~~**The whale answers back.**~~ Done in round 300.
 18. ~~**The counted circle told.**~~ Done in round 310.
-19. **The slick drifts.** The slick does not sit still: over the day it drifts a few cells with the wind, and where it
-    touches the shore it leaves a line of ambergris-stained sand that is pleasant to walk on for a day.
+19. ~~**The slick drifts.**~~ Done in round 320.
 20. **The horn handed on.** A colonist the whale has answered back can teach the call: a child or a newcomer who
     stands by while they blow the horn at dusk learns it, and the sea remembers two voices from that shore.
 21. **The trader's own tale.** A trader of a faction that has been told of the circle brings word back: now and then
     their letter says where the kin were last seen, and the next whale to pass comes a day or two sooner.
+22. **Gathered off the sand.** Sand the slick stained can be scraped by hand on the day it came ashore: a slow job that
+    yields one small lump of ambergris, and takes the stain with it.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 320: the top idea in the backlog at the bottom** (it is "Graduation"). Rounds 1 to
-319 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 321: the top idea in the backlog at the bottom** (it is "Graduation"). Rounds 1 to
+320 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -3793,6 +3794,11 @@ Check: make and sell some plates: the menu rows show the counts, and they drop o
 
 Built: `orderLines` and `orderLinesDay` on the bar (saved), filled in `StandingOrders` with a line for each dish ordered ("3 sashimi at the sushi counter", or "2 more ... (5 on its bill now)" where a bill was raised). `OrderList(n)` joins them; the morning's message ends with the first three and "and n more", and the tip on the menu's "Standing orders" line carries the whole list and when it was written. ErrorOnce: none new.
 Check: at five in the morning with standing orders on, the message names dishes and tables; the menu's Standing orders line, hovered, shows the full list under its explanation, "this morning" or "n days ago". A message cannot carry a tooltip in the game, so the full list is on the menu and not on the message itself, as the idea asked: say if a letter would be better. A morning with nothing to order clears the list.
+
+### Round 320 (leviathan round), the slick drifts
+
+- Built: `slickAt`, `slickDir`, `stainAt`, `stainDay` on `LeviathanSea` (saved); `SlickPos`, `StainOn`. `PourScent` gives the slick a heading; `Drift` (every 250 ticks from `MapComponentTick`) moves it 0.03 of a cell along it while the next cell is sea, turns it back at the map's edge, and where it would leave the sea stops it and stains that shore cell with a message. `Stain` gives colonists within 2.9 cells `OS_StainedSand` (+3, a day; new in `Cooking.xml`) for that day and the next. `SlickAt`, `SlickLine` and `DrawSlick` use where the slick is now; the stain is drawn as a small still patch. The whale still shuns `scentAt`, where the bottle went in. ErrorOnce id 81223667.
+- Check: pour perfume during a pass: over the day the sheen moves a few cells in one direction (about seven from morning to midnight), the catch board's coordinates follow, and fish landed near where it is now are the finer ones. When it reaches land it stops, a message points at the shore, a pale patch lies there until the end of the next day, and a colonist walking by gets "walked on ambergris sand". The heading is random, not the game's wind (which has no direction). A save with a slick already poured keeps it where it was until it starts to drift.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

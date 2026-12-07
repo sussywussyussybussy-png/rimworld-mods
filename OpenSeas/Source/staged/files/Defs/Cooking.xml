@@ -6069,4 +6069,18 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- THE SLICK DRIFTS (Leviathan.cs): sand the ambergris slick came ashore on. -->
+  <ThoughtDef>
+    <defName>OS_StainedSand</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>walked on ambergris sand</label>
+        <description>The slick came ashore and the sand there is pale and sweet with it. I took my boots off.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -56,6 +56,14 @@
 // are gone when it rises, dives or leaves, and it has none under the sea. The lane it watches ahead of its
 // head is four cells either side, so the flank can be reached without crossing it - just.
 //
+// THE SLICK DRIFTS (slickAt, slickDir, stainAt, stainDay; SlickPos, Drift and Stain from MapComponentTick; in
+// DrawSlick, SlickAt and SlickLine; OS_StainedSand). The slick does not sit still. When the perfume is poured
+// the wind of that day is given a heading, and every few seconds the sheen moves a little along it: some
+// seven cells between morning and midnight. The finer fish and the fishers follow it, for they ask where the
+// slick is now (the whale still shuns where the bottle went in). Where its middle would leave the sea it
+// stops, and the shore it touched is stained: a pale patch on the sand there for the rest of that day and the
+// next, and a colonist who walks within three cells of it has a small good memory of it. One stain a slick.
+//
 // THE COUNTED CIRCLE TOLD (AmbergrisOffers.toldFactions, Tell, offerTold, in AmbergrisTrade.cs; told in the
 // bar's Finished, where the host tells the story of the old iron). Once somebody has counted the kin's circle
 // (THE CIRCLE COUNTED), the host's story of the iron at the bar has that in it too. A diner of another
@@ -295,6 +303,42 @@ namespace OpenSeas
         int calmCall;                    // ticks of calm passing left before it calls (0: not due, or done)
         public bool calmPass;            // this one was answered for: slower to anger
         public int slickDay = -1;        // THE SLICK: the day (days passed) perfume was poured at scentAt
+        // THE SLICK DRIFTS: where the slick is now, its heading in degrees, and the shore it stained and when
+        public Vector3 slickAt;
+        public float slickDir;
+        public IntVec3 stainAt = IntVec3.Invalid;
+        public int stainDay = -1;
+        public Vector3 SlickPos { get { return slickAt.x == 0f && slickAt.z == 0f ? scentAt : slickAt; } }
+        public bool StainOn { get { return stainDay >= 0 && stainAt.IsValid && GenDate.DaysPassed - stainDay <= 1; } }
+
+        void Drift()
+        {
+            if (slickDay != GenDate.DaysPassed) return;
+            if (slickAt.x == 0f && slickAt.z == 0f) slickAt = scentAt;
+            if (stainDay == slickDay) return;                   // it has come ashore and stopped
+            float rad = slickDir * Mathf.Deg2Rad;
+            Vector3 next = slickAt + new Vector3(Mathf.Cos(rad), 0f, Mathf.Sin(rad)) * 0.03f;
+            IntVec3 cell = next.ToIntVec3();
+            if (cell.InBounds(map) && Sea.IsSeaWater(cell, map)) { slickAt = next; return; }
+            if (!cell.InBounds(map)) { slickDir += 180f; return; }      // the edge of the map: it turns back
+            stainAt = cell;
+            stainDay = slickDay;
+            Messages.Message("The slick of ambergris has drifted ashore. The sand it touched is stained and smells of it: pleasant to walk on, today and tomorrow.", new LookTargets(cell, map), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void Stain()
+        {
+            if (!StainOn) return;
+            ThoughtDef good = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_StainedSand");
+            if (good == null) return;
+            List<Pawn> cols = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p == null || p.needs == null || p.needs.mood == null || !p.Position.InHorDistOf(stainAt, 2.9f)) continue;
+                p.needs.mood.thoughts.memories.TryGainMemory(good);
+            }
+        }
         public bool scentOn;             // AMBERGRIS ON THE WATER: perfume lies on the sea this pass,
         public Vector3 scentAt;          // here
 
@@ -308,6 +352,8 @@ namespace OpenSeas
             scentOn = true;
             slickDay = GenDate.DaysPassed;
             scentAt = new Vector3(at.x, 0f, at.z);
+            slickAt = scentAt;
+            slickDir = Rand.Range(0f, 360f);
             MoteMaker.ThrowText(by.DrawPos, by.Map, "Perfume on the water", new Color(1f, 0.9f, 0.6f), 5f);
             Messages.Message(by.LabelShort + " has poured a bottle of ambergris perfume on the sea. The Devil Whale knows the smell, and will give that water a wide berth for the rest of its pass.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
             return true;
@@ -388,6 +434,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref heading, "heading");
             Scribe_Values.Look(ref scentOn, "scentOn");
             Scribe_Values.Look(ref slickDay, "slickDay", -1);
+            Scribe_Values.Look(ref slickAt, "slickAt");
+            Scribe_Values.Look(ref slickDir, "slickDir");
+            Scribe_Values.Look(ref stainAt, "stainAt", IntVec3.Invalid);
+            Scribe_Values.Look(ref stainDay, "stainDay", -1);
             Scribe_Values.Look(ref songAnswered, "songAnswered");
             Scribe_Values.Look(ref calmPass, "calmPass");
             Scribe_References.Look(ref hornBlower, "hornBlower");
@@ -443,6 +493,11 @@ namespace OpenSeas
             {
                 try { Song(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the song at night: " + e, 81223595); }
+            }
+            if (tick % 250 == 87 && (slickDay == GenDate.DaysPassed || stainDay >= 0))
+            {
+                try { Drift(); Stain(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick drifts: " + e, 81223667); }
             }
             if (tick % 500 == 251 && taleFactions.Count > 0)
             {
@@ -796,7 +851,7 @@ namespace OpenSeas
         {
             if (!SlickOn) return null;
             int hours = Mathf.Max(1, 24 - GenLocalDate.HourOfDay(map));
-            return "A slick of ambergris lies on the sea about (" + Mathf.RoundToInt(scentAt.x) + ", " + Mathf.RoundToInt(scentAt.z) + ") for " + hours + (hours == 1 ? " more hour" : " more hours") + ": fish first landed within nine cells of it are a grade finer, and fishers go there when a fishing zone reaches it.";
+            return "A slick of ambergris " + (stainDay == slickDay ? "has come to rest against the shore" : "is drifting on the sea") + " about (" + Mathf.RoundToInt(SlickPos.x) + ", " + Mathf.RoundToInt(SlickPos.z) + ") for " + hours + (hours == 1 ? " more hour" : " more hours") + ": fish first landed within nine cells of it are a grade finer, and fishers go there when a fishing zone reaches it.";
         }
 
         public string WakeLine()
@@ -2329,18 +2384,27 @@ namespace OpenSeas
         {
             LeviathanSea s = map == null ? null : For(map);
             if (s == null || s.slickDay != GenDate.DaysPassed) return false;
-            float dx = c.x + 0.5f - s.scentAt.x, dz = c.z + 0.5f - s.scentAt.z;
+            Vector3 mid = s.SlickPos;
+            float dx = c.x + 0.5f - mid.x, dz = c.z + 0.5f - mid.z;
             return dx * dx + dz * dz <= 81f;
         }
 
         static Material slickMat;
         void DrawSlick()
         {
+            if (slickMat == null && (slickDay == GenDate.DaysPassed || StainOn)) slickMat = MaterialPool.MatFrom("OpenSeas/Leviathan/Slick", ShaderDatabase.Transparent);
+            if (StainOn)
+            {
+                // THE SLICK DRIFTS: the stained sand, small and still
+                Vector3 sand = stainAt.ToVector3Shifted();
+                sand.y = AltitudeLayer.Filth.AltitudeFor();
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(sand, Quaternion.AngleAxis(stainAt.x * 37f, Vector3.up), new Vector3(5f, 1f, 5f)), slickMat, 0);
+            }
             if (slickDay != GenDate.DaysPassed) return;
             if (slickMat == null) slickMat = MaterialPool.MatFrom("OpenSeas/Leviathan/Slick", ShaderDatabase.Transparent);
             float t = Time.realtimeSinceStartup;
             float size = 18f + 0.6f * Mathf.Sin(t * 0.4f);
-            Vector3 at = new Vector3(scentAt.x, AltitudeLayer.Filth.AltitudeFor(), scentAt.z);
+            Vector3 at = new Vector3(SlickPos.x, AltitudeLayer.Filth.AltitudeFor(), SlickPos.z);
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(t * 2f, Vector3.up), new Vector3(size, 1f, size)), slickMat, 0);
         }
 
