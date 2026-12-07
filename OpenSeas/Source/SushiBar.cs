@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// FLIGHT OF ONE FISH (OneFish in Flight; lastFlightFish, the driver's flightFish; in Serve and Finished).
+// When the stock has three plates of one style all made of the same fish, the tasting flight is those three
+// (the finest three of that fish) in preference to a mixed three, unless a mixed flight's best plate is two
+// grades finer. Such a flight, nose to tail, is a whole star better than a flight already is, the review
+// names the fish, and if the best plate's name goes on the hall of fame its note says so.
+//
 // CARAVAN SEND-OFF (SendOff in BarTick; OS_RoadBreakfast, OS_RoadBreakfastThought). While a caravan is being
 // formed on the bar's map before nine in the morning, and the bar is open with its host at hand, every
 // colonist going with it is given breakfast on the house: a bowl of rice porridge if there is one in reach,
@@ -2235,6 +2241,26 @@ namespace OpenSeas
         }
 
         // ---- the tasting flight
+        // FLIGHT OF ONE FISH: the first three stacks (in the order given) that share a fish, or null.
+        static List<Thing> OneFish(List<Thing> of)
+        {
+            for (int i = 0; i < of.Count; i++)
+            {
+                CompDish c = of[i].TryGetComp<CompDish>();
+                if (c == null || c.fish == null) continue;
+                var same = new List<Thing>();
+                for (int k = i; k < of.Count && same.Count < 3; k++)
+                {
+                    CompDish ck = of[k].TryGetComp<CompDish>();
+                    if (ck != null && ck.fish == c.fish) same.Add(of[k]);
+                }
+                if (same.Count == 3) return same;
+            }
+            return null;
+        }
+
+        public ThingDef lastFlightFish;             // the fish, when the flight Serve last handed over was all of one (not saved)
+
         // Three different stacks of one style, finest first; null if no style has three.
         List<Thing> Flight(List<Thing> stock)
         {
@@ -2255,6 +2281,14 @@ namespace OpenSeas
                 CompDish top = of[0].TryGetComp<CompDish>();
                 int topQ = top == null ? 2 : (int)top.Quality;
                 if (topQ > foundBest) { foundBest = topQ; found = of.GetRange(0, 3); }
+                // FLIGHT OF ONE FISH: three of one fish (the list is finest first) count as two grades finer
+                List<Thing> one = OneFish(of);
+                if (one != null)
+                {
+                    CompDish oneTop = one[0].TryGetComp<CompDish>();
+                    int oneQ = (oneTop == null ? 2 : (int)oneTop.Quality) + 2;
+                    if (oneQ > foundBest) { foundBest = oneQ; found = one; }
+                }
             }
             return found;
         }
@@ -4797,6 +4831,12 @@ namespace OpenSeas
                     lastName = best == null ? null : best.name;
                     lastCook = best == null ? null : best.madeBy;
                     value = 0f;
+                    lastFlightFish = fish;
+                    for (int i = 0; i < three.Count && lastFlightFish != null; i++)
+                    {
+                        CompDish fc = three[i].TryGetComp<CompDish>();
+                        if (fc == null || fc.fish != lastFlightFish) lastFlightFish = null;
+                    }
                     for (int i = 0; i < three.Count; i++)
                     {
                         value += three[i].MarketValue * 0.95f;
@@ -4911,6 +4951,7 @@ namespace OpenSeas
             if (setDriver != null && setDriver.flight)
             {
                 why = ", a tasting flight of three, judged by the best";
+                if (setDriver.flightFish != null) { stars += 1f; why = ", a tasting flight of three, all " + setDriver.flightFish.label + ", nose to tail"; }     // FLIGHT OF ONE FISH
                 if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += 2f * def.GetStatValueAbstract(StatDefOf.Nutrition);
             }
             bool tookSet = setDriver != null && setDriver.tookSet && setB != null;
@@ -5549,7 +5590,7 @@ namespace OpenSeas
                 BarWorld scrollWorld = BarWorld.Get;
                 string scrollCook = dining == null ? null : dining.cookName;
                 if (scrollWorld != null && !dishName.NullOrEmpty())
-                    scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars");
+                    scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : ""));
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             try
@@ -7648,6 +7689,7 @@ namespace OpenSeas
         public bool ceremony;               // the host made tea for them before the plate
         bool ceremonyAsked;
         public bool flight;                 // they were served a tasting flight: three plates
+        public ThingDef flightFish;         // FLIGHT OF ONE FISH: and all three were of this fish
         public bool breakfast;              // what they were served was the breakfast
         public string cookName;             // who cooked their plate, for the tips jar
         public bool snacked;                // BAR SNACKS: they have had the snack while they waited
@@ -7702,6 +7744,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref roundFrom, "roundFrom");
             Scribe_Values.Look(ref matcha, "matcha");
             Scribe_Values.Look(ref flight, "flight");
+            Scribe_Defs.Look(ref flightFish, "flightFish");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
             Scribe_Values.Look(ref norenAsked, "norenAsked");
@@ -7762,7 +7805,7 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);
