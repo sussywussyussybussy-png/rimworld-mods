@@ -6605,4 +6605,41 @@
     <reportString>seeing a regular to the door.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- SNACK BOWL ON THE COUNTER (SushiBar.cs): with it near, the host offers bar snacks down the queue as well. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SnackBowl</defName>
+    <label>snack bowl</label>
+    <description>A wide lacquered bowl on a low stand, for the bar's snacks. Kept within six cells of a sushi bar, it lets the host offer a portion to those waiting in the queue and not only to the seated: one who takes it pays for it and is content to wait a while longer. The bar's own text says how many portions are left.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SnackBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>25</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>500</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>3</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

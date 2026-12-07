@@ -1882,3 +1882,27 @@ def corner_cushion():
 
 
 corner_cushion()
+
+
+def snack_bowl():
+    # SNACK BOWL: from above and a little to the front, a wide dark red lacquered bowl of mixed snacks on a low stand
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(86)
+    d.ellipse([80, 330, 432, 450], fill=(0, 0, 0, 70))
+    d.rounded_rectangle([170, 330, 342, 410], radius=20, fill=(52, 34, 28, 255))    # the stand
+    d.ellipse([60, 120, 452, 380], fill=(110, 26, 26, 255))                         # the bowl
+    d.ellipse([78, 132, 434, 350], fill=(150, 38, 34, 255))
+    d.ellipse([100, 148, 412, 322], fill=(40, 24, 22, 255))                         # the inside
+    cols = [(226, 190, 96), (196, 150, 84), (120, 150, 70), (236, 226, 200), (170, 96, 50)]
+    for k in range(70):
+        x = rnd.uniform(130, 382); y = rnd.uniform(170, 300)
+        if ((x - 256) / 150.0) ** 2 + ((y - 235) / 78.0) ** 2 > 1: continue
+        r = rnd.uniform(9, 16)
+        d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=cols[k % 5] + (255,))
+    d.arc([78, 132, 434, 350], 200, 250, fill=(226, 120, 110, 255), width=7)        # a shine on the rim
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SnackBowl.png')
+
+
+snack_bowl()

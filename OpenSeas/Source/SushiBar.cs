@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SNACK BOWL ON THE COUNTER (OS_SnackBowl; BarProgress.SnackBowlNear, queueSnack, bowlOffers; in QueueTidy and
+// the inspect string). A bowl kept within the bar's six cells. Without it only the seated help themselves to
+// bar snacks. With it the host, when free, offers the bowl down the queue: each time the queue is looked
+// over, anyone in it who has not had a portion has one chance in ten of being offered one. They pay for it
+// as the seated do (and take a drink with it, SNACK AND A DRINK), and their wait in the queue starts again
+// from nothing. One portion a queuer. The bar's text says how many portions are left in reach whenever a
+// bowl is about, and counts the portions handed down the queue.
+//
 // SNACK AND A DRINK (snackDrinks, snackDrinkSilver; in BarSnack; the inspect string). Salt sells the bottle.
 // A waiting diner who helps themselves to bar snacks takes a drink with them at once if the bar is pouring
 // and has it in reach: sake first (if "pour sake" is on), else tea (if "pour tea" is on). One bottle or pot
@@ -3484,6 +3492,8 @@ namespace OpenSeas
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
         List<int> ticketCalled = new List<int>();           // ids of those whose number has been called (not saved)
+        List<int> queueSnack = new List<int>();             // SNACK BOWL ON THE COUNTER: ids of queuers who have had a portion (not saved)
+        public int bowlOffers;
         List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
         int benchCups;                                      // cups poured at the bench since the last pot was used up
 
@@ -4347,6 +4357,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref heldUntil, "heldUntil");
             Scribe_Values.Look(ref houseSeat, "houseSeat");
             Scribe_Values.Look(ref readTold, "readTold");
+            Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
             Scribe_References.Look(ref wordFaction, "wordFaction");
@@ -4697,7 +4708,7 @@ namespace OpenSeas
             {
                 System.Reflection.FieldInfo f = fields[i];
                 if (f.IsInitOnly || f.IsLiteral) continue;
-                if (f.Name == "seats" || f.Name == "queue" || f.Name == "queued" || f.Name == "queueTea") continue;
+                if (f.Name == "seats" || f.Name == "queue" || f.Name == "queued" || f.Name == "queueTea" || f.Name == "queueSnack") continue;
                 f.SetValue(this, f.GetValue(old));
             }
             reopenDay = GenDate.DaysPassed + (late ? 1 : 0); reopenTold = false; oldPlace = "the old place";        // REOPENING NIGHT
@@ -6498,6 +6509,10 @@ namespace OpenSeas
             Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU
             if (queue.Count == 0 && menuGoing.Count > 0) menuGoing.Clear();
             if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
+            if (queue.Count == 0 && queueSnack.Count > 0) queueSnack.Clear();
+            bool bowl = false;
+            try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
             if (queue.Count == 0 && ticketCalled.Count > 0) ticketCalled.Clear();
             for (int i = queue.Count - 1; i >= 0; i--)
             {
@@ -6521,6 +6536,17 @@ namespace OpenSeas
                         MoteMaker.ThrowText(p.DrawPos, Map, "Tea while they wait", new Color(0.75f, 0.95f, 0.7f), 3.5f);
                     }
                 }
+                try
+                {
+                    // SNACK BOWL ON THE COUNTER
+                    if (bowl && !queueSnack.Contains(p.thingIDNumber) && Rand.Chance(0.1f) && BarSnack(p))
+                    {
+                        queueSnack.Add(p.thingIDNumber);
+                        bowlOffers++;
+                        queued[i] = now;
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl in the queue: " + e, 81223731); }
                 bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
                 if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1))
                 {
@@ -10258,6 +10284,11 @@ if (BarProgress.FishOfDay != null)
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
+            if (BarProgress.SnackBowlNear(this))
+            {
+                Thing bowlStock = InReach(SnackName);
+                sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
+            }
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
