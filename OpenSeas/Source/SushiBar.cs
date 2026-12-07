@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COMPLAINT BOOK (complaints, complaintCauses, complaintDays; Complain, called in Finished for a review of
+// one star; ComplaintLines, a section of the ledger). Every one-star review that was honestly given (not a
+// rival's plant, not at a banquet) is written down with the day, who gave it, the dish, and what was wrong,
+// read off the review itself: the wait, not being given what they wanted, the host's manner, or the dish. The
+// book keeps the last thirty. Three of the same complaint inside a season (fifteen days) are called out in a
+// message, with what would mend it. The ledger shows the season's tally and the last six entries.
+//
 // AN APOLOGY IN PERSON (apologyHost, apologyUntil; Apologise, a button while bad talk lasts; ApologyBack in
 // BarTick; the inspect text). While a one-star review is being repeated in town, the host can be sent to say
 // sorry in person. The talk ends at once. For half a day (30,000 ticks) the bar has no host: an apprentice
@@ -1452,6 +1459,8 @@ namespace OpenSeas
         public List<int> goldSeatIds = new List<int>();          // THE GOLD CARD'S SEAT: whose, where, and the name on the plate
         public List<IntVec3> goldSeats = new List<IntVec3>();
         public List<string> goldSeatNames = new List<string>();
+        public List<string> complaints = new List<string>(), complaintCauses = new List<string>();      // THE COMPLAINT BOOK
+        public List<int> complaintDays = new List<int>();
         Pawn apologyHost;                           // AN APOLOGY IN PERSON: the host who has gone to town, and until when
         int apologyUntil;
         int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
@@ -2101,6 +2110,13 @@ namespace OpenSeas
             Scribe_References.Look(ref goldFriend, "goldFriend");
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_References.Look(ref apologyHost, "apologyHost");
+            Scribe_Collections.Look(ref complaints, "complaints", LookMode.Value);
+            Scribe_Collections.Look(ref complaintCauses, "complaintCauses", LookMode.Value);
+            Scribe_Collections.Look(ref complaintDays, "complaintDays", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (complaints == null || complaintCauses == null || complaintDays == null || complaintCauses.Count != complaints.Count || complaintDays.Count != complaints.Count))
+            {
+                complaints = new List<string>(); complaintCauses = new List<string>(); complaintDays = new List<int>();
+            }
             Scribe_Values.Look(ref apologyUntil, "apologyUntil");
             Scribe_Defs.Look(ref goldFriendDish, "goldFriendDish");
             Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
@@ -2515,6 +2531,48 @@ namespace OpenSeas
                 if (c != null && c.grade > bestGrade) { best = t; bestGrade = c.grade; }
             }
             return best;
+        }
+
+        // THE COMPLAINT BOOK: a one-star review is written down, and the third of a kind in a season called out.
+        void Complain(Pawn diner, ThingDef dish, string why)
+        {
+            if (complaints == null) { complaints = new List<string>(); complaintCauses = new List<string>(); complaintDays = new List<int>(); }
+            string text = why ?? "";
+            string cause = "the dish";
+            if (text.Contains("wait")) cause = "the wait";
+            else if (text.Contains("though they wanted") || text.Contains("had asked for") || text.Contains("had come for")) cause = "not what they wanted";
+            else if (text.Contains("sharp with them")) cause = "the host's manner";
+            int day = GenDate.DaysPassed;
+            complaints.Add("Day " + (day + 1) + ": " + (diner == null ? "a diner" : diner.LabelShort) + ", " + (dish == null ? "a plate" : dish.label) + ": " + cause + ".");
+            complaintCauses.Add(cause); complaintDays.Add(day);
+            while (complaints.Count > 30) { complaints.RemoveAt(0); complaintCauses.RemoveAt(0); complaintDays.RemoveAt(0); }
+            int same = 0;
+            for (int i = 0; i < complaintCauses.Count; i++) if (complaintCauses[i] == cause && day - complaintDays[i] < 15) same++;
+            if (same != 3) return;
+            string mend = cause == "the wait" ? "More cooked stock in reach, a second pair of hands, or fewer seats would shorten it."
+                : cause == "not what they wanted" ? "A wider board would help: more kinds of dish in stock, and what booked parties asked for."
+                : cause == "the host's manner" ? "Another host, or tea for this one before opening, would help."
+                : "Better fish, a better cook, or fresher stock would help.";
+            Messages.Message("The complaint book at " + Label + " has three entries this season with the same cause: " + cause + ". " + mend, new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
+        public List<string> ComplaintLines()
+        {
+            var lines = new List<string>();
+            if (complaints == null || complaints.Count == 0) return lines;
+            int day = GenDate.DaysPassed;
+            var causes = new List<string>(); var counts = new List<int>();
+            for (int i = 0; i < complaintCauses.Count; i++)
+            {
+                if (day - complaintDays[i] >= 15) continue;
+                int at = causes.IndexOf(complaintCauses[i]);
+                if (at < 0) { causes.Add(complaintCauses[i]); counts.Add(1); } else counts[at]++;
+            }
+            string tally = "";
+            for (int i = 0; i < causes.Count; i++) tally += (tally.Length > 0 ? ", " : "") + causes[i] + " " + counts[i] + (counts[i] >= 3 ? " (!)" : "");
+            lines.Add("One-star reviews this season: " + (tally.Length == 0 ? "none" : tally) + ". " + complaints.Count + " kept in all.");
+            for (int i = complaints.Count - 1; i >= 0 && i >= complaints.Count - 6; i--) lines.Add(complaints[i]);
+            return lines;
         }
 
         // AN APOLOGY IN PERSON: the host goes to town; and, half a day on, is back.
@@ -7089,6 +7147,11 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the feud with the rival: " + e, 81223413); }
                 Messages.Message(diner.LabelShort + " was paid by " + Rival.Name() + " to sit at " + Label + " and find fault. It is said afterwards, when the review is already out. A host good with people might have seen it in time.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
             }
+            if (stars <= 1f && !feast && !rival && !BanquetOn)
+            {
+                try { Complain(diner, def, why); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the complaint book: " + e, 81223638); }
+            }
             if (stars <= 1f && !feast && !rival && !critic && !BanquetOn && !IllTalk && Rand.Chance(0.33f))
             {
                 illUntil = Find.TickManager.TicksGame + Day;
@@ -8599,6 +8662,8 @@ if (BarProgress.FishOfDay != null)
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
             Section(l, "The regulars", regularLines);
+            List<string> complaintLines = bar.ComplaintLines();
+            if (complaintLines.Count > 0) Section(l, "The complaint book", complaintLines);
             try
             {
                 // THE REMINDER
