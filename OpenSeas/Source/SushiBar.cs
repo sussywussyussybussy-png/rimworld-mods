@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CLEAR THE RING (ClearRing; a second button beside Scrub down while the inspector is expected). The scrub clears
+// filth, but food going off in the ring is the other thing the inspector counts. This order takes every stack
+// in the ring that is no longer fresh and has the nearest free colonist who hauls carry each one, one after the
+// other, to a stockpile cell outside the ring that accepts it (the nearest such cell to the stack). Nothing is
+// forbidden and nothing is thrown away. Stacks no outside stockpile will take are left, and the message says how
+// many, so the player knows what is still to be dealt with by hand.
+//
 // TEN CLEAN BILLS (Building_BarCertificate.GiltAt; in Inspection and BarMap.DrawCertificates; CertificateGilt.png).
 // At a bar's tenth clean bill a letter says so and the certificate by it changes: a gilt frame is drawn over the
 // wooden one, shining seal or not, and it stays. The inspector also treats such a bar as a known house and sends
@@ -4037,6 +4044,72 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- clear the ring
+        // CLEAR THE RING: every stack going off in the ring is carried to a stockpile outside it.
+        void ClearRing()
+        {
+            if (!Spawned) return;
+            Map map = Map;
+            var stale = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t == null || t.def.category != ThingCategory.Item || t.def.ingestible == null) continue;
+                    CompRottable rot = t.TryGetComp<CompRottable>();
+                    if (rot != null && rot.Stage != RotStage.Fresh) stale.Add(t);
+                }
+            }
+            if (stale.Count == 0) { Messages.Message("Nothing in the ring of " + Label + " is going off.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            Pawn who = null; float best = 0f;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling)) continue;
+                if (p.CurJob != null && p.CurJob.playerForced) continue;
+                if (!p.CanReach(InteractionCell, PathEndMode.Touch, Danger.Some)) continue;
+                float d = p.Position.DistanceToSquared(Position);
+                if (who == null || d < best) { who = p; best = d; }
+            }
+            if (who == null) { Messages.Message("Nobody who hauls is free to clear the ring of " + Label + ".", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
+            float ring = StockRadius * StockRadius + 0.01f;
+            var used = new HashSet<IntVec3>();
+            int sent = 0, left = 0;
+            for (int i = 0; i < stale.Count; i++)
+            {
+                Thing t = stale[i];
+                if (t.IsForbidden(who) || !who.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) { left++; continue; }
+                IntVec3 to = IntVec3.Invalid; float toDist = 0f;
+                List<Zone> zones = map.zoneManager.AllZones;
+                for (int z = 0; z < zones.Count; z++)
+                {
+                    Zone_Stockpile pile = zones[z] as Zone_Stockpile;
+                    if (pile == null || pile.settings == null || !pile.settings.AllowedToAccept(t)) continue;
+                    List<IntVec3> cells = pile.Cells;
+                    for (int k = 0; k < cells.Count; k++)
+                    {
+                        IntVec3 c = cells[k];
+                        if (c.DistanceToSquared(Position) <= ring || used.Contains(c) || c.GetFirstItem(map) != null || !c.Standable(map)) continue;
+                        float d = c.DistanceToSquared(t.Position);
+                        if (to.IsValid && d >= toDist) continue;
+                        if (!who.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                        to = c; toDist = d;
+                    }
+                }
+                if (!to.IsValid) { left++; continue; }
+                used.Add(to);
+                Job j = HaulAIUtility.HaulToCellStorageJob(who, t, to, false);
+                if (j == null) { left++; continue; }
+                j.playerForced = true;
+                who.jobs.TryTakeOrderedJob(j, JobTag.Misc, sent > 0);
+                sent++;
+            }
+            if (sent == 0) Messages.Message("No stockpile outside the ring of " + Label + " has a free cell that takes what is going off there (" + left + (left == 1 ? " stack" : " stacks") + "). It has to be dealt with by hand.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+            else Messages.Message(who.LabelShort + " is carrying " + sent + (sent == 1 ? " stack" : " stacks") + " of food going off out of the ring of " + Label + (left > 0 ? ". " + left + " more could not be placed or reached, and are still there." : "."), new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         // ---- the inspector eats
         // THE INSPECTOR EATS: the quiet one at the end was the inspector. What the review adds.
         string InspectorAte(Pawn diner, float stars)
@@ -6708,6 +6781,17 @@ namespace OpenSeas
                     defaultDesc = "The inspector is expected. Send the host, or the apprentice if the host is not free, to scrub the bar's ring now: every piece of filth in it is cleared. Food going off in the ring still has to be carried out.",
                     icon = scrubIcon,
                     action = delegate { ScrubNow(); }
+                };
+                yield return new Command_Action
+                {
+                    defaultLabel = "Clear the ring",
+                    defaultDesc = "The inspector is expected. Have the nearest free hauler carry every stack of food going off in the bar's ring to a stockpile outside it. Nothing is forbidden or thrown away; stacks no outside stockpile takes are left, and you are told how many.",
+                    icon = scrubIcon,
+                    action = delegate
+                    {
+                        try { ClearRing(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] clearing the ring: " + e, 81223604); }
+                    }
                 };
             }
             yield return new Command_Toggle
