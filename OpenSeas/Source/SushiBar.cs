@@ -110,6 +110,16 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// CURTAIN IN, CURTAIN OUT (norenOut, norenNight; NorenUp; in SetOutDone, ClosedUp, NorenWatch from BarTick,
+// the diner's wait and the inspect pane). A bar with a noren now hangs it and takes it in. Setting out the
+// counter at opening hangs the curtain, and closing up at night carries it in; they are part of those two
+// jobs, not jobs of their own. The curtain only takes the edge off a wait while it is out. A bar that
+// opened without setting out (the host slept through the opening hour) has its curtain still inside, and
+// gets nothing from it that day. A bar that was not closed up leaves its curtain out all night: at four in
+// the morning somebody finds a shut bar with its curtain out, and the bar's name loses half a point. With
+// "Set out the counter at opening" unticked none of this applies and the curtain always counts, as before.
+// The curtain is not drawn any differently when it is in.
+//
 // THE ANNIVERSARY EVENING (plaqueMade, annivFed; MakePlaque from Anniversary; in Finished; OS_FoundingPlaque,
 // CompPlaque; BarProgress.PlaqueNear). The bar's anniversary was half price for everybody. Now a regular's
 // first plate that evening is on the house instead (a token coin; each regular once), and the first time a
@@ -1736,6 +1746,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref doorNotes, "doorNotes");
             Scribe_Values.Look(ref pairings, "pairings");
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
+            Scribe_Values.Look(ref norenOut, "norenOut", true);
+            Scribe_Values.Look(ref norenNight, "norenNight", -1);
             Scribe_Values.Look(ref seenStyle, "seenStyle", -1);
             Scribe_Values.Look(ref seasonDay, "seasonDay", -1);
             Scribe_Values.Look(ref seasonTreated, "seasonTreated");
@@ -2506,6 +2518,22 @@ namespace OpenSeas
             Messages.Message("The staff of " + Label + " are back from the water with " + catchOf.stackCount + " " + fish.label + ". It will be tomorrow's fish of the day, and a dish made of it will tip better than usual.", new LookTargets(catchOf), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // CURTAIN IN, CURTAIN OUT
+        public bool norenOut = true;
+        public int norenNight = -1;
+        public bool NorenUp { get { return !setOut || norenOut; } }
+
+        void NorenWatch()
+        {
+            if (!setOut || !Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (norenNight == today || GenLocalDate.HourOfDay(Map) != 4) return;
+            norenNight = today;
+            if (!norenOut || Hours || !open || !BarProgress.NorenNear(this)) return;
+            reputation = Mathf.Max(0f, reputation - 0.5f);
+            Messages.Message("The curtain of " + Label + " hung out all night, and somebody came by to a shut bar. Closing up carries it in (reputation -0.5).", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+        }
+
         // OPENING UP
         public bool setOut = true;
         public int setOutDay = -1, setAskDay = -1;
@@ -2539,7 +2567,9 @@ namespace OpenSeas
         public void SetOutDone(Pawn by)
         {
             setOutDay = GenDate.DaysPassed;
+            norenOut = true;                        // CURTAIN IN, CURTAIN OUT
             if (!Spawned) return;
+            if (BarProgress.NorenNear(this)) MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "Curtain hung", new Color(0.7f, 0.8f, 1f), 3.5f);
             MoteMaker.ThrowText(DrawPos, Map, "Counter set", new Color(1f, 0.95f, 0.7f), 3.5f);
             Messages.Message(by.LabelShort + " has set out the counter of " + Label + (HelpedOpening ? " with " + apprentice.LabelShort + "'s help" : "") + ". The bar is open.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
@@ -2626,6 +2656,7 @@ namespace OpenSeas
             for (int i = 0; i < dirt.Count; i++) if (!dirt[i].Destroyed) dirt[i].Destroy(DestroyMode.Vanish);
             shineDay = NextOpening;
             shine = 3;
+            if (setOut && norenOut && !Hours) norenOut = false;       // CURTAIN IN, CURTAIN OUT: carried in for the night
             if (by != null && by == apprentice && by != host)
             {
                 // THE APPRENTICE SWEEPS
@@ -3125,6 +3156,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { NorenWatch(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the curtain: " + e, 81223574); }
             try { OutingBack(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the staff outing: " + e, 81223567); }
             if (DayOffToday)
@@ -6051,7 +6084,7 @@ namespace OpenSeas
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine("Jade tea set in reach: the tea ceremony is worth a star and a half.");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
-            if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine("Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count.");
+            if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
@@ -7928,7 +7961,7 @@ namespace OpenSeas
                 if (!norenAsked)
                 {
                     norenAsked = true;
-                    try { if (BarProgress.NorenNear(bar)) waited -= Building_SushiBar.NorenGrace; }
+                    try { if (BarProgress.NorenNear(bar) && bar.NorenUp) waited -= Building_SushiBar.NorenGrace; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the noren: " + e, 81223458); }
                 }
                 waited++;
