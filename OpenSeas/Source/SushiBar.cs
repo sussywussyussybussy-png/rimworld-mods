@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// ICE FOR THE DRINKS (icedSakes, iceCups; SakeOverIce, in Finished where the sake is poured; a line in the
+// ledger). On a day over 25 degrees outdoors, a bar with a block of cut ice in reach pours its sake over ice,
+// unless it is warming it at a fire: the review says so and is a quarter star better. One block does for
+// twenty cups: the bar takes a block from its ring when it starts on one and counts the cups down. With no
+// block in reach and none started, the sake is poured as it always was. The ledger counts the cups.
+//
 // CATCH OF THE HOUR (CompDish.boat, set in Dishes.Judge; boatFor, filled in Serve and read in Finished). A
 // dish whose main fish had been landed less than an hour when it was cooked, and was not live fish from a
 // tank, is "straight off the boat": the dish says so where it says what it is made of, a stack keeps the
@@ -1784,6 +1790,23 @@ namespace OpenSeas
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
         public int icedTeas;                        // pots of tea poured over ice in summer
+        public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
+
+        bool SakeOverIce()
+        {
+            if (!Spawned || Map.mapTemperature.OutdoorTemp <= 25f) return false;
+            if (iceCups <= 0)
+            {
+                Thing ice = InReach(IceCutting.BlockName);
+                if (ice == null) return false;
+                Thing one = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                iceCups = 20;
+            }
+            iceCups--;
+            icedSakes++;
+            return true;
+        }
         public bool breakfast;                      // staff meals sold as breakfast before 9h
         public int breakfasts;                      // how many have been
         public const string PorridgeName = "OS_RicePorridge";
@@ -2478,6 +2501,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref annivCalled, "annivCalled");
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
             Scribe_Values.Look(ref icedTeas, "icedTeas");
+            Scribe_Values.Look(ref icedSakes, "icedSakes");
+            Scribe_Values.Look(ref iceCups, "iceCups");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -7095,7 +7120,15 @@ namespace OpenSeas
                         why += ", each plate with its own small cup of sake";
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
-                    else why += hotSake ? ", with sake warmed at the fire" : ", with sake";
+                    else if (hotSake) why += ", with sake warmed at the fire";
+                    else
+                    {
+                        bool overIce = false;
+                        try { overIce = SakeOverIce(); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] ice for the drinks: " + e, 81223659); }
+                        if (overIce) { stars += 0.25f; why += ", with sake over ice on a hot day"; }
+                        else why += ", with sake";
+                    }
                     if (paired) { }
                     else if (!hotSake && Rand.Chance(LateShiftNow ? 0.25f : 1f / 12f)) { stars -= 0.5f; why += " (and made a scene)"; }
                     else if (regular && !feast && Rand.Chance(1f / 3f))
@@ -9217,6 +9250,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.LineageLine() != null) houseLines.Add(bar.LineageLine() + (bar.lineageLeft > 0 ? " The next " + bar.lineageLeft + " plates are served on that name." : ""));
             if (bar.house != null) houseLines.Add("Dish of the house: " + bar.house.label + ", a streak of " + bar.houseStreak + ", which lifts its price by " + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%.");
             if (bar.firstYear >= 0) houseLines.Add("First plate served on day " + (bar.firstDoy + 1) + " of the year " + bar.firstYear + ". The anniversary is kept each year on that day: half price, and reviews count double.");
+            if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
             if (!bar.lostLine.NullOrEmpty()) houseLines.Add("Lost to another bar. " + bar.lostLine);
