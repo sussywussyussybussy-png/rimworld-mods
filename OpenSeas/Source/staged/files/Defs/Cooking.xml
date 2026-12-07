@@ -5054,4 +5054,12 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <!-- THE LOCK-IN, SHOWN (Building_SushiBar.StageLockIn, JobDriver_LockInSit): the regular and the host sit on after closing. -->
+  <JobDef>
+    <defName>OS_LockInSit</defName>
+    <driverClass>OpenSeas.JobDriver_LockInSit</driverClass>
+    <reportString>sitting late at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

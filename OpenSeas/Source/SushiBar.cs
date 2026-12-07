@@ -110,6 +110,15 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE LOCK-IN, SHOWN (lockGuest, lockSeat, lockUntil; StageLockIn in BarTick; JobDriver_LockInSit,
+// OS_LockInSit). The lock-in used to be a message and nothing to see. Now, when the door is locked for a
+// regular, the two of them stay: as soon as the regular has got up from their plate they are sent back to
+// their seat and the host to the post, and both sit there for an hour of the game's time with the bottle,
+// saying a word now and then, before the regular goes home and the host to bed. Neither job is given while
+// the pawn is drafted, downed or out of their mind, and either may be interrupted by the player or by
+// danger; nothing else about the lock-in depends on it. The staging is not kept in a save: load in the
+// middle of it and they simply get up. The lights are not lowered (the mod does not touch lighting).
+//
 // THE SHAMISEN (OS_Shamisen; BarProgress.ShamisenRank; MusicPct; in the diner's wait and the inspect pane).
 // A real instrument on a stand, built within six cells of the bar; it has a quality, from the builder's hand.
 // The house musician plays the best one in reach, and its quality sets how much longer diners will wait
@@ -2319,6 +2328,31 @@ namespace OpenSeas
         bool Shining { get { return shine > 0 && shineDay == Find.TickManager.TicksGame / Day; } }
 
         // ---- the lock-in
+        // THE LOCK-IN, SHOWN: who stays, where they sat, and until when (not saved).
+        Pawn lockGuest;
+        IntVec3 lockSeat;
+        public int lockUntil;
+        bool lockStaged;
+        static JobDef lockSitDef;
+
+        void StageLockIn()
+        {
+            if (lockGuest == null) return;
+            int now = Find.TickManager.TicksGame;
+            if (lockStaged || now >= lockUntil || !Spawned) { if (now >= lockUntil || !Spawned) lockGuest = null; return; }
+            if (lockSitDef == null) lockSitDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_LockInSit");
+            if (lockSitDef == null) { lockGuest = null; return; }
+            Pawn g = lockGuest;
+            if (g.Dead || !g.Spawned || g.Map != Map || g.Downed || g.InMentalState) { lockGuest = null; return; }
+            if (g.jobs == null || g.jobs.curDriver is JobDriver_DineAtBar) return;        // still at their plate
+            lockStaged = true;
+            if (lockSeat.IsValid && lockSeat.InBounds(Map) && g.CanReach(lockSeat, PathEndMode.OnCell, Danger.Some))
+                g.jobs.StartJob(JobMaker.MakeJob(lockSitDef, this, lockSeat), JobCondition.InterruptForced, null, false, true);
+            if (HostAvailable && host != g && !(host.CurJob != null && host.CurJob.playerForced) && host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some))
+                host.jobs.StartJob(JobMaker.MakeJob(lockSitDef, this, InteractionCell), JobCondition.InterruptForced, null, false, true);
+            MoteMaker.ThrowText(DrawPos, Map, "The door is locked", new Color(1f, 0.85f, 0.55f), 4f);
+        }
+
         void LockIn(Pawn regular)
         {
             if (!lockIn || regular == null || host == null || covering || BanquetOn || WeddingNow || !LastOrdersNow) return;
@@ -2328,6 +2362,7 @@ namespace OpenSeas
             if (sake == null) return;
             lockDay = day;
             lockIns++;
+            lockGuest = regular; lockSeat = regular.Position; lockUntil = Find.TickManager.TicksGame + 2500 + 300; lockStaged = false;      // THE LOCK-IN, SHOWN
             int bottles = Math.Min(2, sake.stackCount);
             if (bottles >= sake.stackCount) sake.Destroy(DestroyMode.Vanish); else sake.stackCount -= bottles;
             string what;
@@ -2790,6 +2825,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing out the tips jar: " + e, 81223450); }
             try { FamilyMeal(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
+            try { StageLockIn(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] staging the lock-in: " + e, 81223563); }
             try { DinnerBell(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dinner bell: " + e, 81223561); }
             try { TeaBreak(); }
@@ -7537,6 +7574,32 @@ namespace OpenSeas
             play.defaultCompleteMode = ToilCompleteMode.Never;
             play.handlingFacing = true;
             yield return play;
+        }
+    }
+
+    // THE LOCK-IN, SHOWN: sit at the bar (target A) on a cell (target B) until the bar's lock-in is over.
+    public class JobDriver_LockInSit : JobDriver
+    {
+        static readonly string[] words = { "One more", "To the house", "...and then", "Ha!", "Another?", "Do not tell anyone", "It is late" };
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil sit = ToilMaker.MakeToil("OS_LockInSit");
+            sit.tickAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar == null || Find.TickManager.TicksGame >= bar.lockUntil) { EndJobWith(JobCondition.Succeeded); return; }
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (pawn.IsHashIntervalTick(420) && pawn.Map != null)
+                    MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, words[Rand.Range(0, words.Length)], new Color(1f, 0.9f, 0.7f), 3f);
+            };
+            sit.defaultCompleteMode = ToilCompleteMode.Never;
+            sit.handlingFacing = true;
+            yield return sit;
         }
     }
 

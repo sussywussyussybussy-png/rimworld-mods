@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: Part 6, round 201** (the top idea in the backlog at the bottom, "The lock-in, shown"). The next leviathan round is round 210. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 202** (the top idea in the backlog at the bottom, "Hangover breakfast"). The next leviathan round is round 210. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -44,8 +44,8 @@ to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 201: the top idea in the backlog at the bottom** (it is "The lock-in, shown"). Rounds 1 to
-200 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 202: the top idea in the backlog at the bottom** (it is "Hangover breakfast"). Rounds 1 to
+201 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -113,7 +113,8 @@ display case,
 simmer and pour,
 dinner bell,
 shamisen,
-more tunes) are done. Part 6 goes
+more tunes,
+lock-in, shown) are done. Part 6 goes
 on for ever: each round, take the top idea from the backlog, build it fully (code, defs, art, sound, "to check
 locally" notes here), strike it from the list, add at least two new ideas, re-rank, commit, push. Read the
 code the idea touches first (`Source/SushiBar.cs`, `Source/BarProgress.cs`, `Source/Cooking.cs`,
@@ -2935,359 +2936,363 @@ Check:
 - a fight against a perfumed target ends sooner, with the message; the scarred whale's does not;
 - a boat with a perfumed crew member counts (`CrewOf` on a colony boat).
 
+### Part 6 round 201, the lock-in, shown
+
+`LockIn` now sets `lockGuest`, `lockSeat` and `lockUntil` (an hour and a little), and `StageLockIn` in the bar's tick, once the regular has left the dining job, gives them the new job `OS_LockInSit` (`JobDriver_LockInSit`) back on their seat and the host the same job at the post. Both sit facing the bar until `lockUntil`, with a few words thrown as text. Not saved: loading mid-way ends it. The lights are not lowered. Check: get a lock-in (the menu's tick, a regular, four stars in the last hour, sake in reach); the regular should sit down again and the host stay for about an hour, then both leave; the regular is a visitor, so watch that their group does not walk off the map without them or drag them away at once, and that a host with a forced job is left alone.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **The lock-in, shown.** Stage it: the regular keeps their seat and the host their post for an hour
-    after closing with the lights low (a job for each), so the player sees the late one happen.
-2. **Hangover breakfast.** The morning after a lock-in the host wants a fish stew: eating one clears the
+1. **Hangover breakfast.** The morning after a lock-in the host wants a fish stew: eating one clears the
     tiredness at once and is remembered kindly; the menu reminds the player to keep one by.
-3. **Opening up.** The mirror of closing up: at the opening hour the host sets out the counter (a short
+2. **Opening up.** The mirror of closing up: at the opening hour the host sets out the counter (a short
     job); until it is done nobody is seated, and with an apprentice it takes half the time.
-4. **The apprentice sweeps.** With an apprentice, closing up is theirs: the host goes to bed, and the
+3. **The apprentice sweeps.** With an apprentice, closing up is theirs: the host goes to bed, and the
     apprentice learns a little from it; the job is shared if both are free.
-5. **Closed sign.** On the day off (and outside hours) a small "closed" board is drawn on the bar, and
+4. **Closed sign.** On the day off (and outside hours) a small "closed" board is drawn on the bar, and
     visitors who would have come leave a note instead: the count shows as pent-up custom next day.
-6. **Staff outing.** On the bar's day off the host and apprentice may be sent fishing together (a gizmo):
+5. **Staff outing.** On the bar's day off the host and apprentice may be sent fishing together (a gizmo):
     what they catch comes back as the next day's fish of the day at a better price.
-7. **Rice porridge.** A proper breakfast dish (rice, stock, a pickle) made at the stove: cheap, keeps a
+6. **Rice porridge.** A proper breakfast dish (rice, stock, a pickle) made at the stove: cheap, keeps a
     day, and sold as the breakfast in place of the staff meal for a whole star more.
-8. **Caravan send-off.** A caravan leaving the colony's map before 9h stops at an open bar for breakfast
+7. **Caravan send-off.** A caravan leaving the colony's map before 9h stops at an open bar for breakfast
     first: its people leave with a mood buff for the road.
-9. **Flight of one fish.** A flight whose three plates are all of the same fish (nose to tail) is a
+8. **Flight of one fish.** A flight whose three plates are all of the same fish (nose to tail) is a
     star better still, and the fish's name goes in the hall of fame beside the dish.
-10. **Pairing.** A flight with sake poured takes three small pours of one bottle instead of one: the tip
+9. **Pairing.** A flight with sake poured takes three small pours of one bottle instead of one: the tip
     for a paired flight is doubled, and the critic writes of it.
-11. **More fried and stewed dishes.** Autumn and winter have one dish each: add karaage-style fried fish
+10. **More fried and stewed dishes.** Autumn and winter have one dish each: add karaage-style fried fish
     bites and a miso hotpot (defs, recipes, art) so every season can make a true pair.
-12. **Season's change.** On the first day of a season the menu board announces the new style and the first
+11. **Season's change.** On the first day of a season the menu board announces the new style and the first
     set of the season sold that day is on the house for a regular (a stamp-card style goodwill).
-13. **Chalked price.** The signboard also shows today's price for the shown dish as a small number, and
+12. **Chalked price.** The signboard also shows today's price for the shown dish as a small number, and
     a sign showing a happy-hour price draws a little more.
-14. **Two signs.** A second signboard by the same bar shows the other thing (house dish on one, fish of
+13. **Two signs.** A second signboard by the same bar shows the other thing (house dish on one, fish of
     the day on the other) and their draws add, at a diminishing rate.
-15. **Hundredth round: the anniversary.** A year to the day after a bar's first plate, the bar holds an
+14. **Hundredth round: the anniversary.** A year to the day after a bar's first plate, the bar holds an
     anniversary evening: regulars all come, the first plate each is on the house, and the bar gains a
     permanent plaque with its founding date.
-16. **Curtain in, curtain out.** The host carries the noren in at closing and hangs it at opening (two short
+15. **Curtain in, curtain out.** The host carries the noren in at closing and hangs it at opening (two short
     jobs); a bar whose noren is out outside hours confuses people and loses a walk-in the next day.
-17. **House colours.** A colour picked on the menu tints the noren, the lantern and the name over the door
+16. **House colours.** A colour picked on the menu tints the noren, the lantern and the name over the door
     alike, so two bars on a map can be told apart at a glance.
-18. **Numbered tickets.** With a waiting bench, early queuers take a numbered ticket and may wander off:
+17. **Numbered tickets.** With a waiting bench, early queuers take a numbered ticket and may wander off:
     they keep their place and come back when called, so a long queue does not clog the doorway.
-19. **Sell-out streak.** Selling out three days running makes the bar "the place you cannot get into": the
+18. **Sell-out streak.** Selling out three days running makes the bar "the place you cannot get into": the
     early queue grows to five and a magnate arrives among them.
-20. **Limited on the sign.** The signboard shows the limited dish with the number left chalked beside it,
+19. **Limited on the sign.** The signboard shows the limited dish with the number left chalked beside it,
     and the last plate of the day draws a bid: the richest diner present pays double for it.
-21. **Standing orders respect the limit.** The morning order never bills more of the limited dish than
+20. **Standing orders respect the limit.** The morning order never bills more of the limited dish than
     the day's run, so the kitchen does not cook plates the bar will refuse to sell.
-22. **Waters on the board.** The catch board's full reading says, beside each wanted fish and each fish at its
+21. **Waters on the board.** The catch board's full reading says, beside each wanted fish and each fish at its
    best this season, where it swims (the same line the alert uses), so a dive can be planned from the board alone.
-23. **Cook alert.** A second tick box on the catch board: a letter when a "to cook" line appears (a request with
+22. **Cook alert.** A second tick box on the catch board: a letter when a "to cook" line appears (a request with
    no plate that answers it, a banquet course short), naming the bar and the dish style.
-24. **Prep at dawn.** A tick box beside Prep list: the board presses it by itself each morning at 5h, and
+23. **Prep at dawn.** A tick box beside Prep list: the board presses it by itself each morning at 5h, and
    counts plates already cooked but not yet carried into a bar's ring so nothing is ordered twice.
-25. **Dive slip.** A button on the catch board that orders a chosen diver to the nearest dive point when the
+24. **Dive slip.** A button on the catch board that orders a chosen diver to the nearest dive point when the
    "to dive for" list is not empty, with the wanted fish named in the message.
-26. **The cook comes out.** When an admirer or a five-star diner names the cook and the cook is idle nearby,
+25. **The cook comes out.** When an admirer or a five-star diner names the cook and the cook is idle nearby,
    the cook walks to the bar and takes a bow: a small social gain with the diner and a mote over the bar.
-27. **Cook of the month.** Each quadrum the cook with the most five-star mentions at a bar gets their name
+26. **Cook of the month.** Each quadrum the cook with the most five-star mentions at a bar gets their name
    chalked on its sign for the next quadrum and a lasting good mood; shown in the ledger.
-28. **The cook-off.** Once a season, with two rival cooks, a gizmo on the catch board calls a cook-off: each
+27. **The cook-off.** Once a season, with two rival cooks, a gizmo on the catch board calls a cook-off: each
    cooks one dish of the fish of the day, the next three diners are served one of each and vote with their stars.
-29. **Taught by the rival.** When the cook ahead and the cook behind are both idle in the kitchen, the leader
+28. **Taught by the rival.** When the cook ahead and the cook behind are both idle in the kitchen, the leader
    sometimes shows the other a trick: a little Cooking experience for the one behind and a social boost between them.
-30. **The diner signs too.** A critic or magnate who gives five stars to a named dish signs the scroll beside
+29. **The diner signs too.** A critic or magnate who gives five stars to a named dish signs the scroll beside
    it, and each such signature is worth two points of beauty instead of one.
-31. **Reading the scroll.** A diner kept waiting at a bar with a scroll in sight reads it: their patience runs
+30. **Reading the scroll.** A diner kept waiting at a bar with a scroll in sight reads it: their patience runs
    down a third slower while they do, and they may ask for a dish by a name on it.
-32. **Reserved for the bar.** A named dish is forbidden to colonists' own meals by default (a tick box on the
+31. **Reserved for the bar.** A named dish is forbidden to colonists' own meals by default (a tick box on the
    dish to release it), so the kitchen's best work is not eaten at home by accident.
-33. **Past its best.** A named dish with under a quarter of its freshness left raises an alert naming the dish
+32. **Past its best.** A named dish with under a quarter of its freshness left raises an alert naming the dish
    and where it lies, so it can be served or eaten before it is lost.
-34. **Birthday candle.** A birthday guest's plate is brought with a candle: a small glow mote over their seat
+33. **Birthday candle.** A birthday guest's plate is brought with a candle: a small glow mote over their seat
    while they eat, and the other diners seated then each give a quarter star more for the evening.
-35. **A card from the bar.** A missed birthday can be mended: a gizmo sends the regular a card and a plate
+34. **A card from the bar.** A missed birthday can be mended: a gizmo sends the regular a card and a plate
    by caravan pod for a little silver, and they come back within the week with the missed count forgiven.
-36. **Anniversary plate.** On its anniversary the bar asks for one dish, the first it ever sold: served that
+35. **Anniversary plate.** On its anniversary the bar asks for one dish, the first it ever sold: served that
    day at masterwork or better it is written on the scroll as "the house's first, x years on".
-37. **Ten thousand plates.** Milestones by plates served (100, 500, 1000, 5000): each a letter, a lasting
+36. **Ten thousand plates.** Milestones by plates served (100, 500, 1000, 5000): each a letter, a lasting
    beauty bonus on the bar itself and one extra regular allowed.
-38. **Name tags on the bottles.** Hovering the bottle shelf shows each bottle's keeper and how many pours
+37. **Name tags on the bottles.** Hovering the bottle shelf shows each bottle's keeper and how many pours
    are left in it, and a bottle nearly empty is drawn tilted.
-39. **The house bottle.** One bottle on the shelf is the house's own: a gizmo sets a sake aside, and a
+38. **The house bottle.** One bottle on the shelf is the house's own: a gizmo sets a sake aside, and a
    five-star diner is poured a cup from it for a tip a fifth larger, until its ten cups are gone.
-40. **The toast.** When a round is poured the host joins it if they have a moment: a small mood for the
+39. **The toast.** When a round is poured the host joins it if they have a moment: a small mood for the
    host and one more opinion point with every diner seated, and the review of whoever poured mentions it.
-41. **Round in return.** A diner who was poured a cup and gives five stars sometimes buys the regular's
+40. **Round in return.** A diner who was poured a cup and gives five stars sometimes buys the regular's
    next bottle: it is back on the shelf at once and the bar is paid for it.
-42. **The rival's menu.** Each rival is known for one style (raw, fried, grilled, stew): while the feud runs,
+41. **The rival's menu.** Each rival is known for one style (raw, fried, grilled, stew): while the feud runs,
    a five-star review of that style at the colony's bar takes two off the rival's standing.
-43. **Rivals on the scroll.** Every rival seen off is written at the foot of the scroll of names with the
+42. **Rivals on the scroll.** Every rival seen off is written at the foot of the scroll of names with the
    score, and each is worth three beauty there.
-44. **Poaching back.** While a feud is being won, a gizmo offers the rival's cook a place: for silver, a
+43. **Poaching back.** While a feud is being won, a gizmo offers the rival's cook a place: for silver, a
    skilled cook from the rival's faction joins as a guest worker for a season and the rival loses standing.
-45. **Loyal to the house.** A cook paid a bonus twice refuses all later offers by themselves, with a
+44. **Loyal to the house.** A cook paid a bonus twice refuses all later offers by themselves, with a
    lasting small pride, and the rival stops asking.
-46. **The inspector eats.** After a clean bill the inspector sits down as a diner: served four stars or
+45. **The inspector eats.** After a clean bill the inspector sits down as a diner: served four stars or
    better they add a line to the certificate and the next inspection comes five days later.
-47. **Ten clean bills.** At ten clean bills the certificate's frame turns to gilt (new art) and the bar may
+46. **Ten clean bills.** At ten clean bills the certificate's frame turns to gilt (new art) and the bar may
    skip one inspection's warning letter: the inspector sends word a week ahead instead of a day.
-48. **Clear the ring.** With the inspector expected, a second button forbids nothing but marks every stack
+47. **Clear the ring.** With the inspector expected, a second button forbids nothing but marks every stack
    going off in the ring for hauling out to the nearest stockpile outside it, so a scrub is truly enough.
-49. **Mop and bucket.** A small bucket building by the bar: with one within six cells, closing up takes half
+48. **Mop and bucket.** A small bucket building by the bar: with one within six cells, closing up takes half
    as long and the ring's filth builds half as fast while the bar is open.
-50. **Season filter on bills.** A tick box on a dish bill, "fish in season only": the cook takes only fish at
+49. **Season filter on bills.** A tick box on a dish bill, "fish in season only": the cook takes only fish at
    their best this season (and never ones out of season), by a check where ingredients are chosen.
-51. **Season calendar.** A page on the catch board's Read window: the four seasons across, each with the fish
+50. **Season calendar.** A page on the catch board's Read window: the four seasons across, each with the fish
    at their best and the style in fashion, so a year of menus can be planned.
-52. **Firsts on the board.** The catch board lists the in-season fish whose "first of the season" has not
+51. **Firsts on the board.** The catch board lists the in-season fish whose "first of the season" has not
    been served yet, so the divers know which catch is still worth triple.
-53. **Last of the season.** In the last three days of a season a dish of a fish about to go out is a
+52. **Last of the season.** In the last three days of a season a dish of a fish about to go out is a
    farewell: half a star more and a regular who gets it remembers it as their usual for next year.
-54. **Fireworks for a wedding.** The same bursts go up at the end of a wedding banquet that averaged four
+53. **Fireworks for a wedding.** The same bursts go up at the end of a wedding banquet that averaged four
    and a half stars, in white and gold, and the couple remember them.
-55. **Watching the fireworks.** Colonists and guests outdoors within sight of the bar stop for a moment to
+54. **Watching the fireworks.** Colonists and guests outdoors within sight of the bar stop for a moment to
    watch: a small shared mood for everyone who saw them, once per festival.
-56. **Festival stall.** On a festival night a second serving point, a small stall building outside the bar,
+55. **Festival stall.** On a festival night a second serving point, a small stall building outside the bar,
    sells the festival's dish to passers-by who do not sit: quick sales at full price, no reviews.
-57. **Spring and autumn.** Two more festivals (raw at the spring thaw, fried at harvest), each with its own
+56. **Spring and autumn.** Two more festivals (raw at the spring thaw, fried at harvest), each with its own
    lantern colour drawn over the bar, so every season has its night.
-58. **Quality on the tea set.** The set is carved with a quality like an art piece: excellent or better adds
+57. **Quality on the tea set.** The set is carved with a quality like an art piece: excellent or better adds
    a further half star to the ceremony, and a legendary set is named and listed on the scroll.
-59. **Ceremony for regulars.** With a tea set in reach, a regular on their fifth visit running is offered
+58. **Ceremony for regulars.** With a tea set in reach, a regular on their fifth visit running is offered
    the ceremony too, and from then on leaves a tip a tenth larger for good.
-60. **Matcha for the ceremony only.** A tick box on the menu: keep the matcha for the tea ceremony and do not
+59. **Matcha for the ceremony only.** A tick box on the menu: keep the matcha for the tea ceremony and do not
    dust raw dishes with it, for a bar that has little.
-61. **Matcha sweets.** A small dessert made of matcha and rice at the counter: offered after the plate to a
+60. **Matcha sweets.** A small dessert made of matcha and rice at the counter: offered after the plate to a
    diner who gave four stars or more, sold at a good price and worth a little extra tip.
-62. **Tea for the cook.** The cook who made most of yesterday's plates is sent for a cup too: collected, the
+61. **Tea for the cook.** The cook who made most of yesterday's plates is sent for a cup too: collected, the
    first dish they cook that evening cannot come out below good.
-63. **Rattled.** The opposite of collected: a host who was drafted, hurt or in a social fight that day starts
+62. **Rattled.** The opposite of collected: a host who was drafted, hurt or in a social fight that day starts
    the evening rattled, and the first long wait costs half a star more, unless they have had their tea.
-64. **Hot sake.** In winter a bar with a lit stove or campfire within its ring warms its sake: the review
+63. **Hot sake.** In winter a bar with a lit stove or campfire within its ring warms its sake: the review
    says so, nobody makes a scene, and the diner's wait counts a quarter shorter.
-65. **Shaved ice.** A summer sweet made of an ice block and a citron at the counter: sold after the plate to
+64. **Shaved ice.** A summer sweet made of an ice block and a citron at the counter: sold after the plate to
    diners with children's tastes (paupers and the ordinary), cheap, and it clears a bad wait.
-66. **Making it right.** A pay-in-advance regular who gives five stars three visits running offers to pay
+65. **Making it right.** A pay-in-advance regular who gives five stars three visits running offers to pay
    back the written-off tab: taken, they may run a tab again; waved away, they become a friend of the house.
-67. **The reminder.** Ten days into an unpaid tab the bar may send a polite note (a ledger button, 10 silver
+66. **The reminder.** Ten days into an unpaid tab the bar may send a polite note (a ledger button, 10 silver
    for the runner): the regular comes within three days and settles, with no offence taken.
-68. **Tabs that carry.** A tick box: regulars settle only what is past half their limit at each visit, so a
+67. **Tabs that carry.** A tick box: regulars settle only what is past half their limit at each visit, so a
    tab really runs, interest of a tenth a season is added, and the bad-debt risk is real.
-69. **Settling up day.** On the last day of each quadrum every regular with a tab is asked in to settle: a
+68. **Settling up day.** On the last day of each quadrum every regular with a tab is asked in to settle: a
    busy evening, tips a fifth larger from those who clear their slate.
-70. **Sort the cards.** Clicking a heading of the regulars' table on the ledger sorts by that column, so
+69. **Sort the cards.** Clicking a heading of the regulars' table on the ledger sorts by that column, so
     the next birthday or the fullest card can be found at once.
-71. **Lapsed regulars.** A regular who has not come for a season is marked on the ledger, and a cook can
+70. **Lapsed regulars.** A regular who has not come for a season is marked on the ledger, and a cook can
     be sent to write them a note that brings them back once, hungry and curious.
-72. **The gold card's seat.** A gold-card regular may name one seat as theirs; seated there their review
+71. **The gold card's seat.** A gold-card regular may name one seat as theirs; seated there their review
     is half a star better, and a brass plate with their name is drawn on the bar at that seat.
-73. **A friend's first order.** The friend a gold-card regular brings orders whatever the regular's usual
+72. **A friend's first order.** The friend a gold-card regular brings orders whatever the regular's usual
     is, and a five-star plate of it makes them a regular at once.
-74. **Fisher's eye.** The Animals skill of whoever lands a fish moves its specimen roll: a master lands far
+73. **Fisher's eye.** The Animals skill of whoever lands a fish moves its specimen roll: a master lands far
     fewer trash fish and twice the prize ones, and a legendary catch is told to the colony by name.
-75. **The trophy board.** A legendary specimen can be mounted instead of cooked: a wall trophy that shows
+74. **The trophy board.** A legendary specimen can be mounted instead of cooked: a wall trophy that shows
     its look, lifts the bar's name while it hangs nearby, and names who caught it.
-76. **Specimen of the day.** When the fish of the day is in store as a prize or legendary specimen the menu
+75. **Specimen of the day.** When the fish of the day is in store as a prize or legendary specimen the menu
     board says so, and the first diner to have it pays double and tells the town.
-77. **An apology in person.** While bad talk lasts, the host can be sent to town for half a day to apologise:
+76. **An apology in person.** While bad talk lasts, the host can be sent to town for half a day to apologise:
     the talk ends at once, but the bar has no host that evening.
-78. **The complaint book.** One-star reviews are kept on their own page of the ledger with what was wrong,
+77. **The complaint book.** One-star reviews are kept on their own page of the ledger with what was wrong,
     and three of the same complaint in a season is called out so the cause can be fixed.
-79. **The book's first page.** The very first entry in a guest book is kept at the top for good and read out
+78. **The book's first page.** The very first entry in a guest book is kept at the top for good and read out
     at each anniversary, when it gives the whole colony a small mood.
-80. **A page torn out.** A walkout sometimes scrawls in the guest book on the way: the entry counts against
+79. **A page torn out.** A walkout sometimes scrawls in the guest book on the way: the entry counts against
     beauty until a host with Social 8 has it removed, which costs the bar a point of reputation.
-81. **The cook in the book.** Guest book entries record who cooked the plate, and that cook, reading the
+80. **The cook in the book.** Guest book entries record who cooked the plate, and that cook, reading the
     book, finds their own name: a stronger mood, once per entry.
-82. **A reading corner.** A chair facing the guest book makes reading it a proper recreation: colonists sit
+81. **A reading corner.** A chair facing the guest book makes reading it a proper recreation: colonists sit
     and read for an hour, and a visitor who does so leaves a line of their own.
-83. **A painted star.** The stars under the name are drawn as small gold star pictures rather than asterisks,
+82. **A painted star.** The stars under the name are drawn as small gold star pictures rather than asterisks,
     with half stars, and a new star is announced with a chime.
-84. **The closed sign.** A named bar that is shut shows why under its name: day off, sold out, no host, or
+83. **The closed sign.** A named bar that is shut shows why under its name: day off, sold out, no host, or
     the hours it opens again.
-85. **A price war.** Two bars that keep undercutting each other for three days both lose reputation, and a
+84. **A price war.** Two bars that keep undercutting each other for three days both lose reputation, and a
     message says the town thinks the colony's bars are cheapening themselves.
-86. **Sister bars.** Two bars on a map can be declared sisters from the menu: they stop taking each other's
+85. **Sister bars.** Two bars on a map can be declared sisters from the menu: they stop taking each other's
     followers, share a guest book and send the overflow of a full queue to each other.
-87. **The follower's seat.** The longest-standing follower of a bar is named in its ledger and, seated at
+86. **The follower's seat.** The longest-standing follower of a bar is named in its ledger and, seated at
     the bar on followers' night, proposes a toast: every diner there tips a little more that hour.
-88. **Followers with one bar.** A lone bar keeps a following too (diners who gave five stars twice), so
+87. **Followers with one bar.** A lone bar keeps a following too (diners who gave five stars twice), so
     followers' night and the bottle shelf's following are not only for maps with two bars.
-89. **The knife on the ticket.** An order ticket whose dish is being cut to order shows a small knife, and
+88. **The knife on the ticket.** An order ticket whose dish is being cut to order shows a small knife, and
     the diner's patience runs at half speed while a cook is actually at the counter making it.
-90. **Tidy orders.** A to-order bill that nobody made is taken off the counter when the diner leaves, so
+89. **Tidy orders.** A to-order bill that nobody made is taken off the counter when the diner leaves, so
     the bill list does not fill with dead orders.
-91. **Who got it.** When the fish a diner pointed at is served to another diner first, the review names
+90. **Who got it.** When the fish a diner pointed at is served to another diner first, the review names
     them, and the two of them think a little less of each other for a day.
-92. **Reserved in the tank.** A pointed-at fish is marked as spoken for: the cooks will not take it for any
+91. **Reserved in the tank.** A pointed-at fish is marked as spoken for: the cooks will not take it for any
     other bill until that diner has been served or has left.
-93. **Feeding as a show.** At a set hour the host feeds the tank with the bar full: every diner seated then
+92. **Feeding as a show.** At a set hour the host feeds the tank with the bar full: every diner seated then
     watches, and a child among the visitors is let to throw the food in.
-94. **Fat fish.** A tank fed every day for a week fattens what is in it: those fish come out a specimen
+93. **Fat fish.** A tank fed every day for a week fattens what is in it: those fish come out a specimen
     grade better, once.
-95. **Clear glass.** The tanks' own pictures are redrawn without painted fish, now that the real ones are
+94. **Clear glass.** The tanks' own pictures are redrawn without painted fish, now that the real ones are
     shown, with a faint ripple of light on the water instead.
-96. **The tank at feeding time.** When the tank is fed the drawn fish all rush to one corner for a few
+95. **The tank at feeding time.** When the tank is fed the drawn fish all rush to one corner for a few
     seconds, and bubbles rise there.
-97. **Yesterday's fish.** The bar will not serve a dish of fish three days old or more to the critic or a
+96. **Yesterday's fish.** The bar will not serve a dish of fish three days old or more to the critic or a
     magnate while a fresher one of the same kind is in reach; the ledger counts plates held back.
-98. **Catch of the hour.** A fish landed within the hour and cooked at once is "straight off the boat":
+97. **Catch of the hour.** A fish landed within the hour and cooked at once is "straight off the boat":
     said on the dish, and worth a quarter star at the bar.
-99. **Rescue the catch.** A gizmo on the cold chain alert's fish ("back in the tank") queues a haul to the
+98. **Rescue the catch.** A gizmo on the cold chain alert's fish ("back in the tank") queues a haul to the
     nearest tank or ice box with room, at high priority.
-100. **Tank capacity.** A tank says how many fish it holds and how many it can, and the menu warns when the
+99. **Tank capacity.** A tank says how many fish it holds and how many it can, and the menu warns when the
     tanks by a bar are full or empty.
-101. **Sawdust.** Wood stacked in the same room as an ice house's blocks packs them: a tenth of the pace
+100. **Sawdust.** Wood stacked in the same room as an ice house's blocks packs them: a tenth of the pace
     instead of a fifth while at least 20 wood lies there.
-102. **Ice for the drinks.** With a block in reach the bar serves sake over ice in summer: a quarter star on
+101. **Ice for the drinks.** With a block in reach the bar serves sake over ice in summer: a quarter star on
     days over 25C, and a block is used every twenty cups.
-103. **Sides switchboard.** One row of toggles on the menu for every extra the bar hands out unasked (shaved
+102. **Sides switchboard.** One row of toggles on the menu for every extra the bar hands out unasked (shaved
     ice, ambergris, comp sake, iced tea), each with what it has used this season.
-104. **Hot day, cold plates.** Over 30C diners will not order soup or grilled dishes and ask for sashimi
+103. **Hot day, cold plates.** Over 30C diners will not order soup or grilled dishes and ask for sashimi
     and chirashi instead; the menu board says so that morning.
-105. **Dive order from the list.** A button on the catch board, "send the divers for what is short", that
+104. **Dive order from the list.** A button on the catch board, "send the divers for what is short", that
     marks the swimming fish of the short kinds for hunting.
-106. **Yesterday's sales on the board.** The catch board lists what each bar sold yesterday by fish, so the
+105. **Yesterday's sales on the board.** The catch board lists what each bar sold yesterday by fish, so the
     list reads as a ledger of demand and not only of stock.
-107. **Sell-through.** Beside each dish on the menu, how many were made and how many sold over the last
+106. **Sell-through.** Beside each dish on the menu, how many were made and how many sold over the last
     three days, so a par that is set too high shows as plates thrown away.
-108. **Orders message by dish.** The morning standing-orders message lists what was ordered, dish by dish,
+107. **Orders message by dish.** The morning standing-orders message lists what was ordered, dish by dish,
     in its tooltip, and names the table each went to.
-109. **Graduation.** An apprentice who has served 200 plates alone is offered the bar's second seat as a
+108. **Graduation.** An apprentice who has served 200 plates alone is offered the bar's second seat as a
     host in their own right: two hosts, two posts, at a bar of six seats or more.
-110. **Who served you.** The review names the apprentice when they served it, and a regular remembers both
+109. **Who served you.** The review names the apprentice when they served it, and a regular remembers both
     faces separately.
-111. **The counter show.** While the host cooks a rushed order at a counter within six cells of the bar,
+110. **The counter show.** While the host cooks a rushed order at a counter within six cells of the bar,
     seated diners watch: joy for them, and their patience does not run down.
-112. **Rush fatigue.** A host who rushes more than three orders in a day is worn: the next day's first
+111. **Rush fatigue.** A host who rushes more than three orders in a day is worn: the next day's first
     plate is slower, and the ledger says how many they rushed.
-113. **Reading the menu.** Queuers at the bench walk to the menu stand and stand reading it for a moment,
+112. **Reading the menu.** Queuers at the bench walk to the menu stand and stand reading it for a moment,
     with a line of what they have picked; one who reads is served a little sooner.
-114. **Chalked specials.** The menu stand shows the fish of the day and the house dish when selected, and
+113. **Chalked specials.** The menu stand shows the fish of the day and the house dish when selected, and
     a diner who chose from it takes one of those two in three when it is in stock.
-115. **Told the wait.** A queuer told the wait is over half an hour decides at once: the patient stay, the
+114. **Told the wait.** A queuer told the wait is over half an hour decides at once: the patient stay, the
     rest leave now without the walkout counting against the bar.
-116. **Take a number.** With a waiting bench, queuers may wander within twelve cells (look at the tank,
+115. **Take a number.** With a waiting bench, queuers may wander within twelve cells (look at the tank,
     the scroll, the guest book) and come back when their number is next.
-117. **Reopening night.** The first evening after the house has moved, regulars come to see the new room:
+116. **Reopening night.** The first evening after the house has moved, regulars come to see the new room:
     seats fill faster and each says a line about the old place.
-118. **Branch, not move.** A second bar may instead open as a branch of the first: its own reputation, but
+117. **Branch, not move.** A second bar may instead open as a branch of the first: its own reputation, but
     it starts at half the first bar's and shares its name with "east" or "harbour" added.
-119. **Pick the second post.** A button to choose the second host's cell by clicking, drawn as a small
+118. **Pick the second post.** A button to choose the second host's cell by clicking, drawn as a small
     marker when the bar is selected, for rooms where two cells along is a wall.
-120. **Rivalry behind the bar.** Host and second host keep a tally of plates each day; the one behind gets
+119. **Rivalry behind the bar.** Host and second host keep a tally of plates each day; the one behind gets
     a small mood penalty, the one ahead a bonus, unless they are friends.
-121. **Kitchen garden tally.** The ledger counts garnishes served "picked this morning" against all
+120. **Kitchen garden tally.** The ledger counts garnishes served "picked this morning" against all
     garnishes served, by season, so the planter's worth can be read.
-122. **Wilted.** A garnish more than three days from the field is limp: a quarter star, not a half, and
+121. **Wilted.** A garnish more than three days from the field is limp: a quarter star, not a half, and
     the review says so; an ice box holds the clock.
-123. **Named herbs.** The sprig is shiso with sashimi, mitsuba with soup and sansho with grilled dishes; the
+122. **Named herbs.** The sprig is shiso with sashimi, mitsuba with soup and sansho with grilled dishes; the
     review names it, and a diner of matching taste gives the quarter star twice.
-124. **Winter herbs.** Below freezing the shelf gives nothing unless it stands indoors in a heated room;
+123. **Winter herbs.** Below freezing the shelf gives nothing unless it stands indoors in a heated room;
     the pane says which.
-125. **The crock.** A pickling crock building: fish put in with nothing else comes out as pickled fish
+124. **The crock.** A pickling crock building: fish put in with nothing else comes out as pickled fish
     after five days with no cook's work, twelve at a time.
-126. **Pickles on the side.** Pickled radish from the radish crop: a side for any dish, keeps a season, and
+125. **Pickles on the side.** Pickled radish from the radish crop: a side for any dish, keeps a season, and
     a pauper counts it as the whole garnish.
-127. **Tasting plate tally.** The ledger counts tasting plates sold and how many of those diners stayed to
+126. **Tasting plate tally.** The ledger counts tasting plates sold and how many of those diners stayed to
     be served, so the sides' worth as patience can be read.
-128. **On the house.** A toggle: tasting plates are given free to regulars and the critic, who say so in
+127. **On the house.** A toggle: tasting plates are given free to regulars and the critic, who say so in
     the review, at the cost of the sides.
-129. **Two-year set.** The sushi counter makes a two-year condiment set from a bottle: every wealthy diner
+128. **Two-year set.** The sushi counter makes a two-year condiment set from a bottle: every wealthy diner
     is given one with a raw dish, worth a star and a half, so the bottle is not kept for two guests only.
-130. **Cask label.** A cask can be named and dated; soy from it carries the name on its label and the
+129. **Cask label.** A cask can be named and dated; soy from it carries the name on its label and the
     review quotes it.
-131. **Cellar book from the bar.** The same window opens from the bar's ledger, with a line per bar of what
+130. **Cellar book from the bar.** The same window opens from the bar's ledger, with a line per bar of what
     it used of each kept thing yesterday and how many days the store will last at that pace.
-132. **Low stock marks.** In the cellar book a number can be set against each thing; below it the line
+131. **Low stock marks.** In the cellar book a number can be set against each thing; below it the line
     turns red and the catch board says what the cellar is short of.
-133. **The crate.** The export order is packed into a crate item first (a short job for the host); the
+132. **The crate.** The export order is packed into a crate item first (a short job for the host); the
     courier picks the crate up and carries it off the map, and a crate stolen or burnt is an order lost.
-134. **Courier's word.** A courier who was fed well tells the buyer: the next order from that faction is a
+133. **Courier's word.** A courier who was fed well tells the buyer: the next order from that faction is a
     fifth bigger; one kept waiting past dark makes it a fifth smaller.
-135. **Asked for by name.** An export order from a faction that has had a labelled bottle asks for that
+134. **Asked for by name.** An export order from a faction that has had a labelled bottle asks for that
     house's bottles only, and pays a fifth more for them.
-136. **Startup check.** One log line at startup listing how many fish, dishes, recipes and bars' defs the
+135. **Startup check.** One log line at startup listing how many fish, dishes, recipes and bars' defs the
     mod found, so a count of nothing is seen at once.
-137. **Sake first.** A night owl asks for a bottle before any plate; with none in reach they take tea and
+136. **Sake first.** A night owl asks for a bottle before any plate; with none in reach they take tea and
     say so, and the bar's ledger counts bottles poured after midnight.
-138. **Lantern lit.** A bar lantern by a bar on the late shift is drawn lit and brighter; without one the
+137. **Lantern lit.** A bar lantern by a bar on the late shift is drawn lit and brighter; without one the
     night owls find the bar only half as often.
-139. **Family tree.** The ledger of any bar in a lineage shows the whole line, teacher to pupil to pupil's
+138. **Family tree.** The ledger of any bar in a lineage shows the whole line, teacher to pupil to pupil's
     pupil, with each bar's reputation, and a house of three generations is worth a line on the scroll.
-140. **Teacher's knife.** On graduation the teacher hands over a knife (an item): kept in reach of the
+139. **Teacher's knife.** On graduation the teacher hands over a knife (an item): kept in reach of the
     pupil's bar it is worth a quarter star; sold, the teacher is hurt by it.
-141. **The master walks in.** The teacher really walks to the pupil's bar and sits (a colonist's dining
+140. **The master walks in.** The teacher really walks to the pupil's bar and sits (a colonist's dining
     job at the bar), eating for their own food and joy, with the visit judged when they stand up.
-142. **Pupil returns the visit.** A season after a good master's visit the pupil is asked to cook one plate
+141. **Pupil returns the visit.** A season after a good master's visit the pupil is asked to cook one plate
     at the teacher's bar: a masterwork there gives both a lasting mood.
-143. **The patron sits.** One of the banquet party is marked as the patron and walks to the patron's seat
+142. **The patron sits.** One of the banquet party is marked as the patron and walks to the patron's seat
     to be served there, before anyone else.
-144. **Empty chair.** If the patron's seat is deconstructed while the bar has a patron, they hear of it:
+143. **Empty chair.** If the patron's seat is deconstructed while the bar has a patron, they hear of it:
     the next banquet starts half a star down and the letter says why.
-145. **The screen's room.** A painted screen within six cells of a bar hides the kitchen: diners do not see
+144. **The screen's room.** A painted screen within six cells of a bar hides the kitchen: diners do not see
     filth behind it, and the banquet party says so.
-146. **Patron's letters.** Between banquets the patron writes now and then: asking after a dish, sending a
+145. **Patron's letters.** Between banquets the patron writes now and then: asking after a dish, sending a
     friend (a wealthy diner by name), or warning of the critic's coming.
-147. **Cake stand.** A glass stand on the counter that shows the pressed cake off before it is cut, drawing passers-by in on the day of a wedding.
-148. **Leftover slices.** Slices of cake not handed out by closing go to the staff, a small mood lift for whoever worked the bar that day.
-149. **Seats for two.** A regular who arrives with their other half waits for two free seats next to each other and the pair sit down together, sharing one plate order.
-150. **The first child.** Some years after the wedding the couple bring a child, who eats a half portion, cannot be served drink, and judges nothing but the sweets.
-151. **Booking alert.** An alert on the right of the screen the morning of a wedding, banquet or birthday when the stock cannot answer it yet, naming what is missing.
-152. **Turn a booking down.** From the booking book a wedding or a named booking can be refused politely days ahead, for a small loss of reputation instead of the large one for failing it.
-153. **Household's seat.** A regular household may be given a named seat at the bar with a small brass plate; nobody else is sat there on the evenings they book, and they tip more for it.
-154. **Word from the household.** A regular household recommends the bar to another family: now and then a new named booking arrives saying who sent them, and treats the first evening kindly.
-155. **Reading the party.** A host with Social 10 can tell a no-show from a late party after half the hour: the held-seat order then says which it is.
-156. **Standby stool.** A folding stool kept by the bar that the host can put out for a late party whose seat was given away, saving the booking at a small cost in stars.
-157. **Cancellation list.** When a party cancels at noon, a host may offer the freed booking to a regular out in the world, who comes that evening in their place.
-158. **Reminder cards.** Printed cards (made at a crafting spot from paper or wood) that let any host confirm bookings whatever their Social skill, one card a booking.
-159. **Family meal.** After closing, plates in the stock that would spoil before tomorrow are shared out among the bar's staff (host, second host, cook) as a meal together, a mood lift for each instead of waste.
-160. **The host's verdict.** A host who ate a plate before service can describe that dish to diners: the first diner that day who orders the same dish gives half a star more.
-161. **The apprentice's regulars.** An apprentice who serves by the rota comes to know regulars of their own (their own patter list), so a regular's usual is put down whoever is on.
-162. **Rota on the door.** A small board by the bar showing who serves which day; regulars who favour one of the two come more often on that one's days.
-163. **Corner cushion.** A cushion (a small buildable) on the regulars' corner stool: a regular sat there is comfortable, waits twice as patiently and stays for a second plate now and then.
-164. **Name on the corner.** After ten plates in the corner a regular has their name on a brass tag there; the tag shows over the seat, and that regular comes back a little sooner.
-165. **The real walk.** When seeing a regular out the host actually walks with them to the edge of the bar's room and back (a short job), and no plate is served meanwhile unless there is a second host.
-166. **A word at the door.** A regular seen out mentions the bar where they go next: a small chance that the next visiting group from their faction arrives a day early and comes straight to the bar.
-167. **Snack and a drink.** A diner who takes a bar snack also takes a drink at once if there is sake or tea in reach, at full price: salty frames sell the bottle.
-168. **Snack bowl on the counter.** A bowl (a small buildable) that shows how many portions are left and from which diners waiting in the queue, not only the seated, may be offered a portion by the host.
-169. **Carried by hand.** Broth for the sick is carried to the bed by a doctor (a real job, on the doctoring work type), who gains a little social with the patient for it.
-170. **Stock for the cold.** A colonist coming in with hypothermia drinks a pot of stock kept by the door and warms up faster.
-171. **Miso crock.** A crock (a building) that ferments miso over ten days into aged miso, worth more and making the soup a star and a half; the plain recipe stays for young miso.
-172. **Miso-glazed fish.** A grilled dish brushed with miso at the counter: one tub and a fish, a step finer than the same fish grilled plain.
-173. **Tasting menu.** A set tasting on the menu at a fixed price: soup, tasting plate, plate, drink and shaved ice served in order to diners of means, who pay for all five up front.
-174. **Course pacing.** A diner given courses too fast (three within a short while) enjoys them less; a host with a clock by the bar paces them and the tasting is worth half a star.
-175. **Trimmings on order.** When the standing orders bill staff meals, stock or snacks and the map has too few fish trimmings, the shopping list says how many are short.
-176. **Second helping.** When there are three or more staff meals in reach at the family meal, the cook who made them is called to eat with the host and apprentice.
-177. **The good bottle.** If aged or two-year soy has a counterpart in aged sake (a bottle kept a year in the cellar), the closing drink prefers it and the memory is larger.
-178. **Toast to the regular.** When the five-star plate of the evening was a regular's, the closing drink is to them by name, and next visit that regular is greeted as known whoever is hosting.
-179. **Called to the counter.** A cook complimented three times in one evening is called out to the bar at closing: the diners still seated applaud, a larger memory, and reputation +1.
-180. **The cook's following.** A cook named in ten reviews has diners who ask whether they are in the kitchen today; on their days those diners are more patient.
-181. **The strongbox.** A small strongbox by the bar: takings are put in it, not on the floor, haulers empty it once a day, and the real tips jar is always paid from it.
-182. **Saving up.** A staff member who has had a hundred silver in real tips buys themselves something: a random small item of apparel or art appears by their bed, with a memory.
-183. **A present from the cat.** A mousing cat now and then leaves a dead rat by the back door: a piece of filth that must be cleaned before opening, and a small smile for whoever finds it.
-184. **Kittens.** A well-fed bar cat of three seasons brings a kitten: a second cat that can be given to a regular household as a present, which makes them tip more ever after.
-185. **The kitten grows up.** A regular for life who was given a kitten mentions it in later reviews, and once a year brings the grown cat along: the diners seated that evening are charmed.
-186. **Kittens on the map.** The kittens are real: small animals that tumble about the bar's room, charm diners as the cat does, and must be fed.
-187. **Wall of firsts.** Other firsts are framed too, once each: the first five-star review (a clipping), the first critic's card, the first banquet's menu; three or more frames near the bar read as a history and add half a star for regulars.
-188. **Stolen luck.** A rival's shill now and then pockets the framed coin; a host with sharp eyes stops them, otherwise the coin turns up for sale with the next trader.
-189. **Art polish, the furniture.** The same pass, without the shadow, for the bar's small furniture: menu stand, herb shelf, patron's seat, painted screen, cat bowl, framed coin, lucky cat, lantern.
-190. **Stack pictures.** Sake, soy and stock show two or three bottles or pots when the stack is large (the game's stack-count graphics), so a full shelf looks full.
-191. **The chime rings.** In summer, in wind, the bar's wind chime gives a soft sound now and then, and diners seated that hour are a little more patient.
-192. **Brazier warmth.** In winter the bar's brazier really warms: diners seated at an outdoor bar do not mind the cold while it burns a little wood from the ring each day.
-193. **The envied plate runs out.** A diner who asked for "the same" and found none left is a little put out (a small mood thought), unless the host comes over with a word and a snack.
-194. **Ring of the house.** When three ringed plates have been eaten in one evening the bar is said to be "on song": a line in the closing report and the next day's first diner arrives early.
-195. **Card in the case.** The display case shows a small card with the cook's name and the day the plate was made; the cook gets a small mood lift while their plate is on show.
-196. **Stale showpiece.** A plate left in the case more than a season stops drawing anyone ("they have all seen it"): the case asks for a new one.
-197. **Kettle on.** A short rising kettle whistle when tea is brewed, and the tea ceremony gets a soft whisk sound (BarAudio.py).
-198. **Last pour.** When the last bottle of sake in reach is emptied the host says so ("That is the last of the sake") and the board's to-cook list asks for a brew.
-199. **Runner.** With a dinner bell and an apprentice, the apprentice fetches the plate instead of the host, so service does not stop.
-200. **Rung too often.** A cook who rings the bell five times in an evening is "run off their feet" (a small mood penalty) unless a second cook worked that evening too.
-201. **Tuned by hand.** The musician tunes the bar's shamisen before the evening (a short job at the stand); an untuned one plays a grade worse.
-202. **A string breaks.** One evening in thirty a string snaps mid-tune: the playing stops for the night unless there is cloth in reach to restring it, and the diners laugh about it in the review.
-203. **A request from the floor.** A diner with a gold card may ask the musician for the slow tune or the bright one: it is played next, and they tip a little more.
-204. **Wedding tune.** A fourth phrase kept for wedding parties at the bar, played as the couple sit down.
+146. **Cake stand.** A glass stand on the counter that shows the pressed cake off before it is cut, drawing passers-by in on the day of a wedding.
+147. **Leftover slices.** Slices of cake not handed out by closing go to the staff, a small mood lift for whoever worked the bar that day.
+148. **Seats for two.** A regular who arrives with their other half waits for two free seats next to each other and the pair sit down together, sharing one plate order.
+149. **The first child.** Some years after the wedding the couple bring a child, who eats a half portion, cannot be served drink, and judges nothing but the sweets.
+150. **Booking alert.** An alert on the right of the screen the morning of a wedding, banquet or birthday when the stock cannot answer it yet, naming what is missing.
+151. **Turn a booking down.** From the booking book a wedding or a named booking can be refused politely days ahead, for a small loss of reputation instead of the large one for failing it.
+152. **Household's seat.** A regular household may be given a named seat at the bar with a small brass plate; nobody else is sat there on the evenings they book, and they tip more for it.
+153. **Word from the household.** A regular household recommends the bar to another family: now and then a new named booking arrives saying who sent them, and treats the first evening kindly.
+154. **Reading the party.** A host with Social 10 can tell a no-show from a late party after half the hour: the held-seat order then says which it is.
+155. **Standby stool.** A folding stool kept by the bar that the host can put out for a late party whose seat was given away, saving the booking at a small cost in stars.
+156. **Cancellation list.** When a party cancels at noon, a host may offer the freed booking to a regular out in the world, who comes that evening in their place.
+157. **Reminder cards.** Printed cards (made at a crafting spot from paper or wood) that let any host confirm bookings whatever their Social skill, one card a booking.
+158. **Family meal.** After closing, plates in the stock that would spoil before tomorrow are shared out among the bar's staff (host, second host, cook) as a meal together, a mood lift for each instead of waste.
+159. **The host's verdict.** A host who ate a plate before service can describe that dish to diners: the first diner that day who orders the same dish gives half a star more.
+160. **The apprentice's regulars.** An apprentice who serves by the rota comes to know regulars of their own (their own patter list), so a regular's usual is put down whoever is on.
+161. **Rota on the door.** A small board by the bar showing who serves which day; regulars who favour one of the two come more often on that one's days.
+162. **Corner cushion.** A cushion (a small buildable) on the regulars' corner stool: a regular sat there is comfortable, waits twice as patiently and stays for a second plate now and then.
+163. **Name on the corner.** After ten plates in the corner a regular has their name on a brass tag there; the tag shows over the seat, and that regular comes back a little sooner.
+164. **The real walk.** When seeing a regular out the host actually walks with them to the edge of the bar's room and back (a short job), and no plate is served meanwhile unless there is a second host.
+165. **A word at the door.** A regular seen out mentions the bar where they go next: a small chance that the next visiting group from their faction arrives a day early and comes straight to the bar.
+166. **Snack and a drink.** A diner who takes a bar snack also takes a drink at once if there is sake or tea in reach, at full price: salty frames sell the bottle.
+167. **Snack bowl on the counter.** A bowl (a small buildable) that shows how many portions are left and from which diners waiting in the queue, not only the seated, may be offered a portion by the host.
+168. **Carried by hand.** Broth for the sick is carried to the bed by a doctor (a real job, on the doctoring work type), who gains a little social with the patient for it.
+169. **Stock for the cold.** A colonist coming in with hypothermia drinks a pot of stock kept by the door and warms up faster.
+170. **Miso crock.** A crock (a building) that ferments miso over ten days into aged miso, worth more and making the soup a star and a half; the plain recipe stays for young miso.
+171. **Miso-glazed fish.** A grilled dish brushed with miso at the counter: one tub and a fish, a step finer than the same fish grilled plain.
+172. **Tasting menu.** A set tasting on the menu at a fixed price: soup, tasting plate, plate, drink and shaved ice served in order to diners of means, who pay for all five up front.
+173. **Course pacing.** A diner given courses too fast (three within a short while) enjoys them less; a host with a clock by the bar paces them and the tasting is worth half a star.
+174. **Trimmings on order.** When the standing orders bill staff meals, stock or snacks and the map has too few fish trimmings, the shopping list says how many are short.
+175. **Second helping.** When there are three or more staff meals in reach at the family meal, the cook who made them is called to eat with the host and apprentice.
+176. **The good bottle.** If aged or two-year soy has a counterpart in aged sake (a bottle kept a year in the cellar), the closing drink prefers it and the memory is larger.
+177. **Toast to the regular.** When the five-star plate of the evening was a regular's, the closing drink is to them by name, and next visit that regular is greeted as known whoever is hosting.
+178. **Called to the counter.** A cook complimented three times in one evening is called out to the bar at closing: the diners still seated applaud, a larger memory, and reputation +1.
+179. **The cook's following.** A cook named in ten reviews has diners who ask whether they are in the kitchen today; on their days those diners are more patient.
+180. **The strongbox.** A small strongbox by the bar: takings are put in it, not on the floor, haulers empty it once a day, and the real tips jar is always paid from it.
+181. **Saving up.** A staff member who has had a hundred silver in real tips buys themselves something: a random small item of apparel or art appears by their bed, with a memory.
+182. **A present from the cat.** A mousing cat now and then leaves a dead rat by the back door: a piece of filth that must be cleaned before opening, and a small smile for whoever finds it.
+183. **Kittens.** A well-fed bar cat of three seasons brings a kitten: a second cat that can be given to a regular household as a present, which makes them tip more ever after.
+184. **The kitten grows up.** A regular for life who was given a kitten mentions it in later reviews, and once a year brings the grown cat along: the diners seated that evening are charmed.
+185. **Kittens on the map.** The kittens are real: small animals that tumble about the bar's room, charm diners as the cat does, and must be fed.
+186. **Wall of firsts.** Other firsts are framed too, once each: the first five-star review (a clipping), the first critic's card, the first banquet's menu; three or more frames near the bar read as a history and add half a star for regulars.
+187. **Stolen luck.** A rival's shill now and then pockets the framed coin; a host with sharp eyes stops them, otherwise the coin turns up for sale with the next trader.
+188. **Art polish, the furniture.** The same pass, without the shadow, for the bar's small furniture: menu stand, herb shelf, patron's seat, painted screen, cat bowl, framed coin, lucky cat, lantern.
+189. **Stack pictures.** Sake, soy and stock show two or three bottles or pots when the stack is large (the game's stack-count graphics), so a full shelf looks full.
+190. **The chime rings.** In summer, in wind, the bar's wind chime gives a soft sound now and then, and diners seated that hour are a little more patient.
+191. **Brazier warmth.** In winter the bar's brazier really warms: diners seated at an outdoor bar do not mind the cold while it burns a little wood from the ring each day.
+192. **The envied plate runs out.** A diner who asked for "the same" and found none left is a little put out (a small mood thought), unless the host comes over with a word and a snack.
+193. **Ring of the house.** When three ringed plates have been eaten in one evening the bar is said to be "on song": a line in the closing report and the next day's first diner arrives early.
+194. **Card in the case.** The display case shows a small card with the cook's name and the day the plate was made; the cook gets a small mood lift while their plate is on show.
+195. **Stale showpiece.** A plate left in the case more than a season stops drawing anyone ("they have all seen it"): the case asks for a new one.
+196. **Kettle on.** A short rising kettle whistle when tea is brewed, and the tea ceremony gets a soft whisk sound (BarAudio.py).
+197. **Last pour.** When the last bottle of sake in reach is emptied the host says so ("That is the last of the sake") and the board's to-cook list asks for a brew.
+198. **Runner.** With a dinner bell and an apprentice, the apprentice fetches the plate instead of the host, so service does not stop.
+199. **Rung too often.** A cook who rings the bell five times in an evening is "run off their feet" (a small mood penalty) unless a second cook worked that evening too.
+200. **Tuned by hand.** The musician tunes the bar's shamisen before the evening (a short job at the stand); an untuned one plays a grade worse.
+201. **A string breaks.** One evening in thirty a string snaps mid-tune: the playing stops for the night unless there is cloth in reach to restring it, and the diners laugh about it in the review.
+202. **A request from the floor.** A diner with a gold card may ask the musician for the slow tune or the bright one: it is played next, and they tip a little more.
+203. **Wedding tune.** A fourth phrase kept for wedding parties at the bar, played as the couple sit down.
+204. **Lamp turned down.** During a staged lock-in the bar's lantern (if there is one) is drawn dimmer and the seasonal ornament is not lit, so the room reads as closed.
+205. **The third chair.** If the bar's apprentice is still about when the door is locked, they are asked to sit too: they learn a little Social and are as tired as the host next day.
