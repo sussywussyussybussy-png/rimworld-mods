@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE INSPECTOR EATS (inspectorDue, inspectorPlates; InspectorAte, in Finished before the tip; set in Inspection).
+// After a clean bill the inspector stays for a plate, and does not say who they are. The first visiting diner to
+// finish a plate at the bar afterwards (not a colonist, the critic, the rival's diner or a feast guest) turns out
+// to have been the inspector. Served four stars or better they write a line on the certificate (its inspect
+// text counts them) and put the next inspection back five days. Served worse they pay and go, and nothing else
+// comes of it. A failed inspection, or the next one coming round, ends the wait.
+//
 // ROUND IN RETURN (ReturnRound, in Finished before the tip). A diner who was poured a cup in a regular's round
 // and then gives five stars buys that regular's next bottle, one time in three, if the bar has sake in its
 // stock and the regular has no bottle standing: a bottle comes out of the stock and goes on the shelf in
@@ -1610,6 +1617,8 @@ namespace OpenSeas
         public Pawn cat;
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
+        public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
+        public int inspectorPlates;                 // lines the inspector has written on the certificate
         public bool inspectionWarned, cleanNow;
         public int cleanRun;                        // clean bills in a row (the certificate on the wall)
         public bool certGiven;                      // the inspector has left the framed certificate
@@ -1861,6 +1870,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref candleDay, "candleDay", -1);
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
+            Scribe_Values.Look(ref inspectorDue, "inspectorDue");
+            Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref houseColour, "houseColour");
@@ -4021,6 +4032,22 @@ namespace OpenSeas
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
         }
 
+        // ---- the inspector eats
+        // THE INSPECTOR EATS: the quiet one at the end was the inspector. What the review adds.
+        string InspectorAte(Pawn diner, float stars)
+        {
+            inspectorDue = false;
+            if (stars < 4f)
+            {
+                Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They paid, said nothing and wrote nothing.", new LookTargets(diner), MessageTypeDefOf.NeutralEvent, false);
+                return "";
+            }
+            inspectorPlates++;
+            if (nextInspection > 0) nextInspection += 5 * Day;
+            Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They have written a line on the certificate, and the next inspection is put back five days.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return " The inspector ate here and wrote it on the certificate.";
+        }
+
         // ---- round in return
         // ROUND IN RETURN: this diner buys the next bottle of the regular who poured for them. What the review adds.
         string ReturnRound(Pawn diner, string pourer)
@@ -4411,6 +4438,7 @@ namespace OpenSeas
             if (over == 0 && spoiling == 0)
             {
                 cleanBills++; cleanNow = true;
+                inspectorDue = true;
                 cleanRun++;
                 try
                 {
@@ -4434,6 +4462,7 @@ namespace OpenSeas
                 return;
             }
             cleanNow = false;
+            inspectorDue = false;
             bool halved = cleanRun >= Building_BarCertificate.RunForHalf;
             cleanRun = 0;
             int fine = Math.Min(400, over * 40 + spoiling * 60);
@@ -6009,6 +6038,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
+            try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
