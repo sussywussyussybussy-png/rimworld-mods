@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// MOP AND BUCKET (OS_MopBucket; BarProgress.MopBucketNear; Mop in BarTick, mopAt; in JobDriver_CloseUp). A bucket
+// and a mop stood within six cells of the bar. With one there, closing up (and the Scrub down, which is the same
+// job) takes half as long, and while the bar is open somebody runs the mop round between plates: every two
+// hours one piece of filth in the ring is gone. That stands in for "filth builds half as fast", since the dirt
+// itself is the game's and not the bar's to slow.
+//
 // CLEAR THE RING (ClearRing; a second button beside Scrub down while the inspector is expected). The scrub clears
 // filth, but food going off in the ring is the other thing the inspector counts. This order takes every stack
 // in the ring that is no longer fresh and has the nearest free colonist who hauls carry each one, one after the
@@ -1629,6 +1635,7 @@ namespace OpenSeas
         public Pawn cat;
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
+        public int mopAt;                           // MOP AND BUCKET: the tick of the next pass with the mop
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
         public bool inspectionWarned, cleanNow;
@@ -1883,6 +1890,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
+            Scribe_Values.Look(ref mopAt, "mopAt");
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
@@ -3451,6 +3459,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the show tank: " + e, 81223428); }
+            try { Mop(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the mop and bucket: " + e, 81223605); }
             try { Inspection(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
@@ -4042,6 +4052,27 @@ namespace OpenSeas
             ThoughtDef met = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_MetTheCook");
             if (met != null && diner != null && diner.Spawned && diner.Map == Map && !diner.Dead && diner.needs != null && diner.needs.mood != null)
                 diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
+        }
+
+        // ---- mop and bucket
+        // MOP AND BUCKET: while the bar is open, one piece of filth in the ring goes every two hours.
+        void Mop(int now)
+        {
+            if (now < mopAt) return;
+            mopAt = now + 5000;
+            if (!open || !BarProgress.MopBucketNear(this)) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t == null || t.def.category != ThingCategory.Filth) continue;
+                    t.Destroy(DestroyMode.Vanish);
+                    return;
+                }
+            }
         }
 
         // ---- clear the ring
@@ -6707,6 +6738,7 @@ namespace OpenSeas
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
+            if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far.");
             if (hangPawn != null) sb.AppendLine(hangPawn.LabelShort + " wants a stew the morning after the lock-in: " + (HasStew() ? "there is one in reach." : "none in reach."));
@@ -8826,7 +8858,8 @@ namespace OpenSeas
             Toil wipe = ToilMaker.MakeToil("OS_CloseUp");
             wipe.tickAction = delegate { pawn.rotationTracker.FaceTarget(job.targetA); };
             wipe.defaultCompleteMode = ToilCompleteMode.Delay;
-            wipe.defaultDuration = Work;
+            Building_SushiBar mopBar = job.targetA.Thing as Building_SushiBar;
+            wipe.defaultDuration = mopBar != null && BarProgress.MopBucketNear(mopBar) ? Work / 2 : Work;       // MOP AND BUCKET
             wipe.WithProgressBarToilDelay(TargetIndex.A);
             wipe.handlingFacing = true;
             yield return wipe;

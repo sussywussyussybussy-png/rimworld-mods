@@ -1406,3 +1406,29 @@ def certificate_gilt():
 
 
 certificate_gilt()
+
+
+def mop_bucket():
+    # MOP AND BUCKET: a wooden bucket with two iron hoops and grey water, a mop standing in it, head down
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([120, 400, 400, 470], fill=(0, 0, 0, 60))
+    d.polygon([(130, 230), (382, 230), (352, 440), (160, 440)], fill=(150, 104, 60, 255), outline=(52, 32, 16, 255))
+    d.line([(130, 230), (382, 230), (352, 440), (160, 440), (130, 230)], fill=(52, 32, 16, 255), width=12)
+    for x in (190, 256, 322):
+        d.line([(x, 250), (x - (256 - x) // -8, 432)], fill=(110, 74, 40, 255), width=6)
+    d.line([(138, 290), (374, 290)], fill=(84, 88, 96, 255), width=18)
+    d.line([(152, 390), (360, 390)], fill=(84, 88, 96, 255), width=18)
+    d.ellipse([130, 196, 382, 264], fill=(120, 140, 150, 255), outline=(52, 32, 16, 255), width=12)
+    d.ellipse([170, 212, 300, 240], fill=(160, 180, 188, 255))
+    d.line([(300, 232), (410, 50)], fill=(196, 160, 104, 255), width=24)
+    d.line([(300, 232), (410, 50)], fill=(120, 90, 50, 255), width=6)
+    d.ellipse([396, 34, 426, 64], fill=(196, 160, 104, 255), outline=(90, 64, 34, 255), width=6)
+    for k in range(7):
+        x = 250 + k * 14
+        d.line([(296, 226), (x, 262 + (k % 2) * 8)], fill=(232, 228, 214, 255), width=12)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'MopBucket.png')
+
+
+mop_bucket()

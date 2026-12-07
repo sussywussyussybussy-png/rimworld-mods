@@ -5585,4 +5585,34 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- MOP AND BUCKET (SushiBar.cs: Mop; BarProgress.MopBucketNear): closing up is quicker, the ring is mopped while open. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_MopBucket</defName>
+    <label>mop and bucket</label>
+    <description>A wooden bucket with a mop stood in it. Within six cells of a sushi bar, closing up and scrubbing down take half as long, and while the bar is open the mop goes round between plates: one piece of filth in the bar's ring is cleared every two hours.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/MopBucket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>20</WoodLog>
+      <Cloth>5</Cloth>
+    </costList>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
 </Defs>

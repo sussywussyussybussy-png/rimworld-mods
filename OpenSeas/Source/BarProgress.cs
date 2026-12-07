@@ -807,6 +807,7 @@ namespace OpenSeas
         public static bool CatBowlNear(Building_SushiBar bar) { return Near(bar, "OS_CatBowl"); }
         public static bool LuckCoinNear(Building_SushiBar bar) { return Near(bar, "OS_LuckCoin"); }
         public static bool DinnerBellNear(Building_SushiBar bar) { return Near(bar, "OS_DinnerBell"); }
+        public static bool MopBucketNear(Building_SushiBar bar) { return Near(bar, "OS_MopBucket"); }
         public static bool PlaqueNear(Building_SushiBar bar) { return Near(bar, "OS_FoundingPlaque"); }
         // THE IRON AT THE BAR (OS_OldIronTrophy): the mounted iron itself, if one stands by this bar.
         public static Thing OldIronNear(Building_SushiBar bar)
