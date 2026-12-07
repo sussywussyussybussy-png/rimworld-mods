@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// PICKLED FISH (OS_Dish_Pickled, OS_Dish_Make_Pickled; PickledName; in Serve and Finished). Any fish, salted
+// and pickled: a cheap plate (10 silver) that keeps thirty days where other dishes keep three, so a bar can
+// hold a crock of it against a bad week. A pauper orders it by choice when there is one (before the cheapest
+// plate, which they would otherwise take), reviews it half a star better ("the pickled fish they came for")
+// and tips twice over, at least a tenth. Everyone else treats it as any raw dish.
+//
 // HERB SHELF (OS_HerbShelf; herbDay; WaterHerbs in BarTick; HerbsFresh; in Finished). A small shelf of potted
 // herbs within reach of the bar. Once a day, while the bar is open in its hours with its host about, the
 // herbs are watered (no job: it is done between plates, with a floating word, as the tank is fed). While
@@ -843,6 +849,7 @@ namespace OpenSeas
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
         public bool TankStarved { get { return tankFedDay >= 0 && GenDate.DaysPassed - tankFedDay >= StarveDays; } }
 
+        public const string PickledName = "OS_Dish_Pickled";
         public int herbDay = -1;                            // HERB SHELF: the day the herbs by this bar were last watered
         public bool HerbsFresh { get { return herbDay >= 0 && GenDate.DaysPassed - herbDay <= 1 && BarProgress.HerbShelfNear(this); } }
 
@@ -3620,7 +3627,10 @@ namespace OpenSeas
                         for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName != "OS_Dish_GrilledFrame") better.Add(stock[i]);
                     if (better.Count > 0) from = better;
                 }
-                if (purse == Diners.Pauper || purse >= Diners.Wealthy)
+                if (purse == Diners.Pauper)
+                    for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName == PickledName) { pick = stock[i]; break; }
+                if (pick != null) { }
+                else if (purse == Diners.Pauper || purse >= Diners.Wealthy)
                 {
                     float best = -1f;
                     for (int i = 0; i < from.Count; i++)
@@ -3991,6 +4001,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cooked in front of you: " + e, 81223516); }
+            bool pickledPauper = !feast && purse == Diners.Pauper && def != null && def.defName == PickledName;
+            if (pickledPauper) { stars += 0.5f; why += ", the pickled fish they came for"; }
             if (HerbsFresh) { stars += 0.25f; why += ", with a sprig from the shelf"; }
             bool shaved = false;
             try
@@ -4082,6 +4094,7 @@ namespace OpenSeas
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= 2f;
             if (regular) tip *= 1.5f;
+            if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;

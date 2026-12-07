@@ -1460,3 +1460,23 @@ def herb_shelf():
 
 
 herb_shelf()
+
+
+def pickled_fish():
+    # a small brown crock seen from above at an angle, two silver fish in brine, a slice of something red
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 130, 442, 440], fill=(112, 70, 42, 255), outline=(48, 28, 16, 255), width=12)
+    d.ellipse([112, 168, 400, 396], fill=(196, 188, 140, 255), outline=(74, 46, 26, 255), width=10)
+    for (x, y, r) in ((150, 230, 0), (190, 300, 1)):
+        d.polygon([(x, y + 30), (x + 60, y), (x + 150, y + 10), (x + 200, y + 34), (x + 150, y + 58), (x + 60, y + 62)], fill=(176, 188, 198, 255), outline=(60, 70, 84, 255))
+        d.polygon([(x + 190, y + 34), (x + 232, y + 8), (x + 232, y + 60)], fill=(150, 164, 178, 255), outline=(60, 70, 84, 255))
+        d.line([(x + 50, y + 30), (x + 170, y + 34)], fill=(110, 124, 140, 255), width=6)
+        d.ellipse([x + 22, y + 20, x + 36, y + 34], fill=(30, 30, 36, 255))
+    d.ellipse([300, 190, 350, 240], fill=(200, 60, 50, 255), outline=(110, 26, 22, 255), width=6)
+    d.ellipse([140, 330, 164, 354], fill=(236, 230, 200, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'PickledFish.png')
+
+
+pickled_fish()

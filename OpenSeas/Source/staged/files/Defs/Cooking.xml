@@ -4208,4 +4208,78 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- PICKLED FISH (SushiBar.cs: PickledName; Serve, Finished): a cheap dish that keeps a long time, and the poor ask for it. -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Pickled</defName>
+    <label>pickled fish</label>
+    <description>Fish salted down and pickled in a crock, eaten cold with whatever there is. It keeps thirty days where other dishes keep three. At a sushi bar the poor ask for it before anything else, think the better of the house for having it, and tip for it.\n\nA dish has a quality. Better fish and a better cook make a better dish; a better dish lifts the mood more and sells for more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/PickledFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Nutrition>0.5</Nutrition>
+      <WorkToMake>300</WorkToMake>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+      <li Class="CompProperties_FoodPoisonable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>30</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Pickled</defName>
+    <label>pickle fish</label>
+    <description>Salt fish down and pickle it. Any fish will do. It makes a cheap dish that keeps thirty days.</description>
+    <jobString>Pickling fish.</jobString>
+    <workAmount>300</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Pickled>1</OS_Dish_Pickled>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
