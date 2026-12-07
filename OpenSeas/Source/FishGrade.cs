@@ -29,6 +29,8 @@
 //
 // Swimming fish (FishSwim.cs) are specimens too, and what is butchered from one has its grade and look.
 //
+// FISHER'S EYE (FisherEye.cs; fisher, in RollOnce): the Animals skill of whoever lands a fish moves its roll.
+//
 // In the Devil Whale's wake (Leviathan.cs, THE WAKE) each fish is rolled twice and the better grade kept.
 //
 // Not tested in the game. C# 5.
@@ -73,9 +75,35 @@ namespace OpenSeas
             return g;
         }
 
+        // FISHER'S EYE (FisherEye.cs): whoever is landing the fish being made now, or null.
+        public static Pawn fisher;
+
         static int RollOnce()
         {
             float r = Rand.Value;
+            float k = 0f;
+            try
+            {
+                if (fisher != null && fisher.skills != null)
+                {
+                    SkillRecord sk = fisher.skills.GetSkill(SkillDefOf.Animals);
+                    if (sk != null && !sk.TotallyDisabled) k = Mathf.Clamp01(sk.Level / 20f);
+                }
+            }
+            catch (Exception) { k = 0f; }
+            if (k > 0f)
+            {
+                // from the top down: more legendary and prize fish; from the bottom up: less trash and fewer poor
+                float legendary = 0.01f * (1f + 0.5f * k), prize = 0.04f * (1f + k);
+                float trash = 0.06f * (1f - 0.8f * k), poor = 0.16f * (1f - 0.4f * k);
+                if (r < trash) return Trash;
+                if (r < trash + poor) return Poor;
+                if (r >= 1f - legendary) return Legendary;
+                if (r >= 1f - legendary - prize) return Prize;
+                if (r >= 1f - legendary - prize - 0.09f) return Excellent;
+                if (r >= 1f - legendary - prize - 0.29f) return Good;
+                return Ordinary;
+            }
             if (r < 0.06f) return Trash;
             if (r < 0.22f) return Poor;
             if (r < 0.66f) return Ordinary;

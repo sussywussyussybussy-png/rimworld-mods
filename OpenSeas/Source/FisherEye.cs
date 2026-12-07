@@ -1,0 +1,76 @@
+// FISHER'S EYE (FisherEye; FishGrade.fisher, read in FishGrade.RollOnce; patches on FishingUtility.GetCatchesFor,
+// set from Cooking's patches). Whoever lands a fish has a hand in what it is. While the game works out a
+// colonist's catch, that colonist is remembered, and every fish made in that moment is rolled with their Animals
+// skill (the skill the game fishes by): at level 20 a fifth of the usual trash, three fifths of the poor, twice
+// the prize fish and half as many legendary again; in proportion below that. An unskilled fisher rolls as
+// before. Fish that come any other way (traders, butchery, the nets) are not touched.
+//
+// A legendary catch is told to the colony by name: who landed it, and what it looks like.
+//
+// The game's method is found by name; if it is not there the note in the log says so and nothing changes. The
+// patch reads its arguments by position, not by name, so a renamed parameter does not break it.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class FisherEye
+    {
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            MethodInfo catches = AccessTools.Method(typeof(FishingUtility), "GetCatchesFor");
+            if (catches == null)
+            {
+                notes.Add("cooking: the game's catch method was not found, so a fisher's skill does not move the grade of the fish");
+                return;
+            }
+            h.Patch(catches, new HarmonyMethod(typeof(FisherEye), "Catches_Pre"), new HarmonyMethod(typeof(FisherEye), "Catches_Post"), null, new HarmonyMethod(typeof(FisherEye), "Catches_Final"));
+            notes.Add("cooking: a fisher's Animals skill moves the grade of what they land");
+        }
+
+        public static void Catches_Pre(object[] __args)
+        {
+            FishGrade.fisher = null;
+            if (__args == null) return;
+            for (int i = 0; i < __args.Length; i++)
+            {
+                Pawn p = __args[i] as Pawn;
+                if (p != null) { FishGrade.fisher = p; return; }
+            }
+        }
+
+        public static void Catches_Post(object __result)
+        {
+            Pawn who = FishGrade.fisher;
+            FishGrade.fisher = null;
+            try
+            {
+                List<Thing> got = __result as List<Thing>;
+                if (who == null || got == null || !who.IsColonist) return;
+                for (int i = 0; i < got.Count; i++)
+                {
+                    Thing t = got[i];
+                    CompFishGrade c = t == null ? null : t.TryGetComp<CompFishGrade>();
+                    if (c == null || c.grade < FishGrade.Legendary) continue;
+                    string look = FishGrade.LookLabel(c.look);
+                    Messages.Message(who.LabelShortCap + " has landed a legendary fish: " + (look.Length == 0 ? "" : look + " ") + t.def.label + ". It will be talked of.", new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] telling of a legendary catch: " + e, 81223634); }
+        }
+
+        // whatever happened in there, nobody is remembered afterwards
+        public static Exception Catches_Final(Exception __exception)
+        {
+            FishGrade.fisher = null;
+            return __exception;
+        }
+    }
+}
