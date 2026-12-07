@@ -17,6 +17,13 @@
 // says so when selected. Diners are uneasy: a bar's patience is halved for as long as the omen lasts
 // (Building_SushiBar.PatienceAt), so those kept waiting leave early.
 //
+// THE WATCHERS' TALE (taleFactions, taleDays; in Watchers; AskAfter from the map's tick). A visitor or trader
+// of another faction who watches the whale go by carries the story home. The first of each faction to watch
+// in a passing does it: that faction thinks a little better of the colony at once (goodwill +4, a message).
+// And the next time a trader of that faction stands on this map on a later day, they ask whether it is
+// true about the whale: a letter says so, and they leave a small present of silver (30 to 60) for the
+// telling. Once a faction a passing.
+//
 // WHALE WATCHERS (Watchers, watched, watchDay, WatchedToday; OS_WatchedWhale; SushiBar.cs, the seating
 // chance). While the Devil Whale is passing in peace (mode Passing, not under), people out of doors stop and
 // look: every few seconds each colonist and each visitor who is awake, on their feet, not drafted and under
@@ -193,6 +200,16 @@ namespace OpenSeas
         {
             Scribe_Values.Look(ref active, "active");
             Scribe_Values.Look(ref watchDay, "watchDay", -1);
+            Scribe_Collections.Look(ref taleFactions, "taleFactions", LookMode.Reference);
+            Scribe_Collections.Look(ref taleDays, "taleDays", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (taleFactions == null) taleFactions = new List<Faction>();
+                if (taleDays == null) taleDays = new List<int>();
+                for (int ti = taleFactions.Count - 1; ti >= 0; ti--) if (taleFactions[ti] == null) { taleFactions.RemoveAt(ti); if (ti < taleDays.Count) taleDays.RemoveAt(ti); }
+                while (taleDays.Count < taleFactions.Count) taleDays.Add(GenDate.DaysPassed);
+                while (taleDays.Count > taleFactions.Count) taleDays.RemoveAt(taleDays.Count - 1);
+            }
             Scribe_Values.Look(ref mode, "mode");
             Scribe_Values.Look(ref modeTick, "modeTick");
             Scribe_Values.Look(ref head, "head");
@@ -237,6 +254,11 @@ namespace OpenSeas
         {
             int tick = Find.TickManager.TicksGame;
             if (!partsChecked) { partsChecked = true; ClearStrayParts(); if (active) MakeParts(); }
+            if (tick % 500 == 251 && taleFactions.Count > 0)
+            {
+                try { AskAfter(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the watchers' tale: " + e, 81223569); }
+            }
             if (!active)
             {
                 OceanWorld ow = OceanWorld.Get;
@@ -464,6 +486,40 @@ namespace OpenSeas
             return s != null && s.watchDay == GenDate.DaysPassed;
         }
 
+        // THE WATCHERS' TALE: factions whose people watched and have not yet sent a trader to ask, and the day they watched.
+        List<Faction> taleFactions = new List<Faction>();
+        List<int> taleDays = new List<int>();
+
+        void Tale(Pawn p)
+        {
+            Faction f = p.Faction;
+            if (f == null || f == Faction.OfPlayer || f.IsPlayer || f.defeated || f.def.hidden || f.HostileTo(Faction.OfPlayer)) return;
+            int at = taleFactions.IndexOf(f);
+            if (at >= 0) { if (taleDays[at] == GenDate.DaysPassed) return; taleDays[at] = GenDate.DaysPassed; }
+            else { taleFactions.Add(f); taleDays.Add(GenDate.DaysPassed); }
+            try { f.TryAffectGoodwillWith(Faction.OfPlayer, 4, false, true, null, null); } catch (Exception) { }
+            Messages.Message(p.LabelShortCap + " of " + f.Name + " has watched the Devil Whale go by from your shore, and will carry the story home. " + f.Name + " thinks a little better of you for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void AskAfter()
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.Faction == null || p.trader == null || p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                int at = taleFactions.IndexOf(p.Faction);
+                if (at < 0 || taleDays[at] >= GenDate.DaysPassed) continue;
+                Faction f = p.Faction;
+                taleFactions.RemoveAt(at); taleDays.RemoveAt(at);
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = Rand.RangeInclusive(30, 60);
+                GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
+                Find.LetterStack.ReceiveLetter("Asked about the whale", p.LabelShortCap + ", trading for " + f.Name + ", wants to know whether it is true: that the Devil Whale went by this shore and people stood and watched it. The story got home before they left. They have put down " + silver.stackCount + " silver for the telling of it.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
         void Watchers()
         {
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedWhale");
@@ -480,6 +536,8 @@ namespace OpenSeas
                 if (watched.Contains(p.thingIDNumber)) continue;
                 watched.Add(p.thingIDNumber);
                 if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                try { Tale(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the watchers' tale: " + e, 81223570); }
                 MoteMaker.ThrowText(p.DrawPos, map, "Watching the whale", new Color(0.75f, 0.9f, 1f), 3.5f);
             }
             if (n == 0) return;

@@ -4,7 +4,7 @@ Branch: `cooking-update`. Work is done by a cloud session that cannot build or r
 below is **untested in the game** until it is built locally.
 
 ## Where to pick up next
-**Next: round 210 is a LEVIATHAN round** (the top of the leviathan list below; do not strike a sushi bar idea for it). After it: Part 6, round 211 (the top idea in the backlog at the bottom, "Pairing"). The next leviathan round is round 210. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
+**Next: Part 6, round 211** (the top idea in the backlog at the bottom, "Pairing"). The next leviathan round is round 220. Round 130 was the leviathan round (the record on the board); the next leviathan round is 140, from the leviathan list below. Part 7's steps 1 to 4 are done. From here on, as the owner asked: the sushi bar's backlog for ever, and every tenth round (130, 140, ...) is a leviathan round instead, from the leviathan list below. Ideas about specimens and swimming fish (sizes; the fisher's skill moving the roll; nets keeping the grade of what they catch; a trophy for a legendary catch) may be added to the bottom backlog and ranked with the rest.
 Part 6 resumes. Its steps, in this order:
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
@@ -32,20 +32,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 5. ~~**Whale watchers.**~~ Done in round 180.
 6. ~~**Pull the iron.**~~ Done in round 190.
 7. ~~**Scent of the whale.**~~ Done in round 200.
-8. **The watchers' tale.** Visitors who watched the whale pass carry the story home: their faction thinks a
-   little better of the colony, and the next caravan from them asks after it.
+8. ~~**The watchers' tale.**~~ Done in round 210.
 9. **The iron at the bar.** An old iron mounted within sight of a sushi bar is a talking point: diners of the
    whale's sashimi there give half a star more, and the host tells the story to the first diner each day.
 10. **Ambergris on the water.** A bottle of perfume poured on the sea ahead of the passing whale turns it
     aside: it gives that lane a wide berth for the rest of the pass.
+11. **The song at night.** On the night after a peaceful passing the whale is heard far off: sleepers under a
+    roof near the shore dream of it (a small good or bad dream by their traits), with a new distant call.
 
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 210: the top idea in the backlog at the bottom** (it is "Pairing"). Rounds 1 to
-209 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 211: the top idea in the backlog at the bottom** (it is "Pairing"). Rounds 1 to
+210 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -2979,6 +2980,15 @@ Gizmo "Staff outing" on the bar on its day off before 14h, with a fit host and a
 ### Part 6 round 209, the flight of one fish
 
 `OneFish` picks, within a style, the finest three stacks that share a fish; `Flight` prefers them to a mixed three unless the mixed flight's best plate is two grades finer. `Serve` records `lastFlightFish`, the driver keeps `flightFish` (saved), and `Finished` gives one more star, words the review "a tasting flight of three, all <fish>, nose to tail", and adds "in a flight of <fish> nose to tail" to the hall of fame note when the best plate's name is first famed. Check: tick flights, stock three raw plates of one fish and three mixed ones, serve a wealthy diner until a flight comes: it should be the one-fish three, a star up, with the review line; with only mixed plates the flight is as before.
+
+### Round 210 (leviathan round), the watchers' tale
+
+`LeviathanSea.Tale` (from `Watchers`, for each new watcher): the first watcher of a friendly or neutral faction in a day gives that faction goodwill +4 with a message, and the faction is listed (`taleFactions`, `taleDays`, saved). `AskAfter` (map tick, every 500): the first humanlike trader of a listed faction on the map on a later day asks about the whale: a letter, 30 to 60 silver put down beside them, and the faction comes off the list.
+
+Check:
+- visitors out of doors while the whale passes: one message and +4 goodwill for their faction, once;
+- a trade caravan from that faction on a later day: the letter and the silver; a second caravan gets nothing;
+- visitors who are still on the map the same day do not trigger it; save and load between the two.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
