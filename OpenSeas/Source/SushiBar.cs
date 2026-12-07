@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE COOK COMES OUT (CookBow from Finished, BowTaken; JobDriver_TakeBow, OS_TakeBow; OS_MetTheCook). When an
+// admirer has eaten, or a five-star review sends its compliments to the cook, and that cook is on the map,
+// awake, not drafted, doing nothing that matters (idle, wandering or at leisure) and within twenty-five cells,
+// they walk out to the bar and take a bow. The diner, if still there, thinks better of them (a social
+// memory), the cook learns a little of talking to people, and a note goes up over the bar.
+//
 // STANDING ORDERS RESPECT THE LIMIT (OrderOf; in StandingOrders and ShoppingLine). The morning order never
 // keeps more of the limited dish than the day's run, whatever the slider or the dish's own par says, so the
 // kitchen does not cook plates the bar will refuse to sell. A bill already on the table asking for more is
@@ -3867,6 +3873,42 @@ namespace OpenSeas
             Messages.Message(Label + " has sold out of " + gone + ". Word of that gets about: the bar's name rises a little.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---- the cook comes out
+        // THE COOK COMES OUT: send an idle cook nearby to the bar to take a bow before this diner.
+        void CookBow(Pawn cook, Pawn diner)
+        {
+            if (cook == null || diner == null || cook == host || cook == apprentice || !cook.Spawned || cook.Map != Map) return;
+            if (cook.Downed || cook.Drafted || cook.InMentalState || !cook.Awake() || cook.jobs == null) return;
+            if (!cook.Position.InHorDistOf(Position, 25f)) return;
+            JobDef bow = DefDatabase<JobDef>.GetNamedSilentFail("OS_TakeBow");
+            if (bow == null) return;
+            Job cur = cook.CurJob;
+            bool free = cur == null || cur.def == JobDefOf.Wait_Wander || cur.def == JobDefOf.GotoWander || cur.def == JobDefOf.Wait
+                || (cur.def.joyKind != null) || (cook.mindState != null && cook.mindState.IsIdle);
+            if (!free || cur != null && cur.def == bow) return;
+            IntVec3 stand = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 2.9f, true))
+            {
+                if (!c.InBounds(Map) || !c.Standable(Map) || c.GetFirstPawn(Map) != null) continue;
+                if (!cook.CanReach(c, PathEndMode.OnCell, Danger.None)) continue;
+                stand = c; break;
+            }
+            if (!stand.IsValid) return;
+            Job go = JobMaker.MakeJob(bow, this, stand, diner);
+            cook.jobs.StartJob(go, JobCondition.InterruptForced, null, false, true);
+        }
+
+        // The bow is taken: what comes of it.
+        public void BowTaken(Pawn cook, Pawn diner)
+        {
+            if (cook == null || !Spawned) return;
+            MoteMaker.ThrowText(DrawPos, Map, cook.LabelShort + " takes a bow", new Color(1f, 0.95f, 0.7f), 4f);
+            if (cook.skills != null) cook.skills.Learn(SkillDefOf.Social, 150f, false, false);
+            ThoughtDef met = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_MetTheCook");
+            if (met != null && diner != null && diner.Spawned && diner.Map == Map && !diner.Dead && diner.needs != null && diner.needs.mood != null)
+                diner.needs.mood.thoughts.memories.TryGainMemory(met, cook);
+        }
+
         // ---- the limited run
         // LIMITED ON THE SIGN: the last plate is bid for when there is a sign, company at the counter, and the
         // one who has it is at least wealthy and as rich as anyone seated.
@@ -5853,6 +5895,8 @@ namespace OpenSeas
                     foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == dining.fanOf) { praised = c; break; }
                     ThoughtDef askedFor = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AskedForByName");
                     if (praised != null && askedFor != null && praised.needs != null && praised.needs.mood != null) praised.needs.mood.thoughts.memories.TryGainMemory(askedFor);
+                    try { CookBow(praised, diner); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook comes out: " + e, 81223582); }
                 }
                 else if (!dishName.NullOrEmpty() && !by.NullOrEmpty()) why += ", cooked by " + by;
                 if (!dishName.NullOrEmpty() && !by.NullOrEmpty() && stars >= 5f && !rival) Praise(by);
@@ -5881,6 +5925,7 @@ namespace OpenSeas
                         if (th != null && c.needs != null && c.needs.mood != null) c.needs.mood.thoughts.memories.TryGainMemory(th);
                         if (c.skills != null) c.skills.Learn(SkillDefOf.Cooking, 250f, false, false);
                         MoteMaker.ThrowText(c.DrawPos, Map, "Compliments from the bar", new Color(1f, 0.95f, 0.7f), 3.5f);
+                        CookBow(c, diner);
                         break;
                     }
                 }
@@ -8287,6 +8332,36 @@ namespace OpenSeas
     }
 
     // OPENING UP: go to the post and set out the counter.
+    // THE COOK COMES OUT: A the bar, B where to stand, C the diner. Walk out, face the diner, bow, go back to the day.
+    public class JobDriver_TakeBow : JobDriver
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil bow = ToilMaker.MakeToil("OS_TakeBow");
+            bow.tickAction = delegate
+            {
+                Pawn d = job.targetC.Thing as Pawn;
+                if (d != null && d.Spawned) pawn.rotationTracker.FaceTarget(d); else pawn.rotationTracker.FaceTarget(job.targetA);
+            };
+            bow.defaultCompleteMode = ToilCompleteMode.Delay;
+            bow.defaultDuration = 150;
+            bow.handlingFacing = true;
+            yield return bow;
+            Toil done = ToilMaker.MakeToil("OS_BowTaken");
+            done.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar != null && bar.Spawned) bar.BowTaken(pawn, job.targetC.Thing as Pawn);
+            };
+            done.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return done;
+        }
+    }
+
     public class JobDriver_OpenUp : JobDriver
     {
         public const int Work = 420;

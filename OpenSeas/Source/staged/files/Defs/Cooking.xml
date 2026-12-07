@@ -5411,4 +5411,25 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- THE COOK COMES OUT (Building_SushiBar.CookBow, JobDriver_TakeBow). -->
+  <JobDef>
+    <defName>OS_TakeBow</defName>
+    <driverClass>OpenSeas.JobDriver_TakeBow</driverClass>
+    <reportString>taking a bow at the sushi bar.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_MetTheCook</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>came out to take a bow</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
