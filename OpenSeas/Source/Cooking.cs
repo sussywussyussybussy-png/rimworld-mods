@@ -367,31 +367,42 @@ namespace OpenSeas
             QualityCategory q = Quality;
             string called = name.NullOrEmpty() ? "" : "Known as \"" + name + "\". A sushi bar that serves it is talked of. " + (released ? "Released to the colony's table." : "Reserved for the bar: the colony will not eat it unasked.") + "\n";
             string made = called + (fish == null ? "" : "Made of " + MadeOf() + (BarProgress.IsFishOfDay(fish) ? " (the fish of the day)" : "") + ".\n");
-            if (grade > FishGrade.Ordinary) made += "Cut from " + (grade == FishGrade.Legendary ? "legendary" : "epic") + " fish: a sushi bar charges more for it, and its diners say so.\n";
-            return made + "Dish quality: nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten.";
+            // TWO QUALITIES: the dish's own (the cook, the freshness, the season) and its meat's (the rarity and kill of
+            // what it was cut from). Each moves nutrition, price and mood on its own.
+            made += "Dish quality: " + q.GetLabel() + " (nutrition x" + Dishes.NutritionFactor(q).ToString("0.##") + ", price x" + Dishes.PriceFactor(q).ToString("0.##") + ", mood " + Dishes.MoodText(q, Props.signature) + " when eaten).\n";
+            int g = FishGrade.Clamp(grade);
+            made += "Meat quality: " + FishGrade.GradeLabel(g) + " (nutrition x" + Dishes.MeatNutrition(g).ToString("0.##") + ", price x" + Dishes.MeatPrice(g).ToString("0.##") + (Dishes.MeatMood(g) > 0 ? ", mood +" + Dishes.MeatMood(g) + " more" : "") + ").";
+            if (g >= FishGrade.Epic) made += "\nA sushi bar charges more for it, and its diners say so.";
+            return made;
         }
     }
 
-    // Quality on a dish: a little more to eat, a great deal more to sell.
+    // Quality on a dish: a little more to eat, a great deal more to sell. The dish's own quality and its meat's are
+    // two factors, one after the other.
     public class StatPart_DishQuality : StatPart
     {
         public bool price;
 
-        float Factor(StatRequest req)
-        {
-            if (!req.HasThing || req.Thing == null) return 1f;
-            CompDish d = req.Thing.TryGetComp<CompDish>();
-            if (d == null) return 1f;
-            return price ? Dishes.PriceFactor(d.Quality) : Dishes.NutritionFactor(d.Quality);
-        }
+        float DishFactor(CompDish d) { return d == null ? 1f : price ? Dishes.PriceFactor(d.Quality) : Dishes.NutritionFactor(d.Quality); }
+        float MeatFactor(CompDish d) { return d == null ? 1f : price ? Dishes.MeatPrice(d.grade) : Dishes.MeatNutrition(d.grade); }
 
-        public override void TransformValue(StatRequest req, ref float val) { val *= Factor(req); }
+        static CompDish Of(StatRequest req) { return !req.HasThing || req.Thing == null ? null : req.Thing.TryGetComp<CompDish>(); }
+
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            CompDish d = Of(req);
+            if (d != null) val *= DishFactor(d) * MeatFactor(d);
+        }
 
         public override string ExplanationPart(StatRequest req)
         {
-            float f = Factor(req);
-            if (f == 1f) return null;
-            return "Dish quality: x" + f.ToString("0.##");
+            CompDish d = Of(req);
+            if (d == null) return null;
+            float a = DishFactor(d), b = MeatFactor(d);
+            string s = null;
+            if (a != 1f) s = "Dish quality (" + d.Quality.GetLabel() + "): x" + a.ToString("0.##");
+            if (b != 1f) s = (s == null ? "" : s + "\n") + "Meat quality (" + FishGrade.GradeLabel(FishGrade.Clamp(d.grade)) + "): x" + b.ToString("0.##");
+            return s;
         }
     }
 
@@ -507,8 +518,15 @@ namespace OpenSeas
             Pawn cook = null;
             if (__args != null)
                 for (int i = 0; i < __args.Length; i++) { cook = __args[i] as Pawn; if (cook != null) break; }
-            foreach (Thing t in __result)
+            foreach (Thing product in __result)
             {
+                Thing t = product;
+                // SEA SPECIALTIES: the one bill's dish becomes the specialty of the creature it was made of
+                if (t != null && Specialties.Pattern != null && t.def == Specialties.Pattern)
+                {
+                    try { Thing s = Specialties.Swap(t, ingredients); if (s != null) t = s; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] cooking a sea specialty: " + e, 81223741); }
+                }
                 if (t != null)
                 {
                     try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) made.madeBy = cook.LabelShort; } }
@@ -605,7 +623,17 @@ namespace OpenSeas
         public static int Mood(QualityCategory q, bool signature) { int m = mood[Mathf.Clamp((int)q, 0, 6)]; return signature && m > 0 ? Mathf.RoundToInt(m * 1.5f) : m; }
         public static string MoodText(QualityCategory q, bool signature) { int m = Mood(q, signature); return (m > 0 ? "+" : "") + m; }
 
-        public static bool IsDish(ThingDef d) { return d != null && d.HasComp(typeof(CompDish)); }
+        // MEAT QUALITY (CompDish.grade, the rarity and kill of what it was cut from: FishGrade, common to legendary).
+        // Apart from the dish's own quality, and on top of it.
+        static readonly float[] meatNutrition = { 1f, 1f, 1f, 1.05f, 1.1f, 1.18f, 1.3f };
+        static readonly float[] meatPrice = { 1f, 1f, 1f, 1.2f, 1.45f, 1.9f, 2.8f };
+        static readonly int[] meatMood = { 0, 0, 0, 1, 2, 4, 6 };
+        public static float MeatNutrition(int g) { return meatNutrition[FishGrade.Clamp(g)]; }
+        public static float MeatPrice(int g) { return meatPrice[FishGrade.Clamp(g)]; }
+        public static int MeatMood(int g) { return meatMood[FishGrade.Clamp(g)]; }
+
+        // (the sea specialties' pattern is not a dish of its own: it is always swapped for one as it is made)
+        public static bool IsDish(ThingDef d) { return d != null && d.defName != Specialties.PatternName && d.HasComp(typeof(CompDish)); }
 
         // Every fish there is goes into the recipes that take fish, and the two stats learn about dishes.
         static void Init()
@@ -616,6 +644,19 @@ namespace OpenSeas
             foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
             {
                 if (r == null || r.defName == null || !r.defName.StartsWith("OS_Dish_") || r.defName.StartsWith("OS_Dish_Signature")) continue;
+                if (r.defName == Specialties.RecipeName)
+                {
+                    // SEA SPECIALTIES: exactly the meats and fish that have a dish (Specialties.cs fills it before the
+                    // defs are resolved; this is in case that did not take)
+                    List<ThingDef> own = Specialties.Ingredients;
+                    for (int i = 0; i < own.Count; i++)
+                    {
+                        if (r.ingredients != null && r.ingredients.Count > 0 && r.ingredients[0].filter != null) r.ingredients[0].filter.SetAllow(own[i], true);
+                        if (r.fixedIngredientFilter != null) r.fixedIngredientFilter.SetAllow(own[i], true);
+                        if (r.defaultIngredientFilter != null) r.defaultIngredientFilter.SetAllow(own[i], true);
+                    }
+                    continue;
+                }
                 recipes++;
                 // the first ingredient is the fish
                 if (r.ingredients != null && r.ingredients.Count > 0 && r.ingredients[0].filter != null)
@@ -705,9 +746,10 @@ namespace OpenSeas
             if (tier >= FishTiers.Legendary) q += 2; else if (tier == FishTiers.Rare) q += 1;
             if (fresh < 0.2f) q -= 2; else if (fresh < 0.5f) q -= 1; else if (fresh > 0.9f && Rand.Chance(0.35f)) q += 1;
             if (allLive) q += 1;                 // cut from a fish that was swimming a moment ago
-            float specimen = FishGrade.MeanGrade(ingredients);      // what grade of fish went into it (FishGrade.cs)
-            if (specimen >= 5.5f) q += 2; else if (specimen >= 4.5f) q += 1; else if (specimen <= 0.75f) q -= 1;
-            if (dishComp != null) dishComp.grade = specimen >= 5.5f ? FishGrade.Legendary : specimen >= 4.5f ? FishGrade.Prize : specimen <= 0.75f ? FishGrade.Trash : FishGrade.Ordinary;
+            // MEAT QUALITY: what grade of fish or meat went into it (FishGrade.cs). It is the dish's second quality,
+            // kept on the dish and not folded into the cook's.
+            float specimen = FishGrade.MeanGrade(ingredients);
+            if (dishComp != null) dishComp.grade = FishGrade.Clamp(Mathf.RoundToInt(specimen));
             if (map != null) q += FishTiers.InSeason(main, BarProgress.SeasonIndex(map));       // at its best, or poor
             q = Mathf.Clamp(q, 0, (int)FishTiers.Cap(tier));
             // made with stock: one step finer than this fish could otherwise be
@@ -737,7 +779,8 @@ namespace OpenSeas
         }
 
         // ---- eating one
-        public static void Ate(Pawn p, Thing dish, QualityCategory q, bool signature)
+        // meat: the meat quality when there is no dish in hand (a plate eaten at the bar); -1 to read it off the dish
+        public static void Ate(Pawn p, Thing dish, QualityCategory q, bool signature, int meat = -1)
         {
             if (p == null || p.needs == null || p.needs.mood == null || p.needs.mood.thoughts == null) return;
             ThoughtDef def = DefDatabase<ThoughtDef>.GetNamedSilentFail(signature ? "OS_AteSignatureDish" : "OS_AteDish");
@@ -745,6 +788,14 @@ namespace OpenSeas
             int stage = Mathf.Clamp((int)q, 0, def.stages.Count - 1);
             Thought_Memory m = ThoughtMaker.MakeThought(def, stage);
             if (m != null) p.needs.mood.thoughts.memories.TryGainMemory(m, null);
+            // MEAT QUALITY: fine meat is a pleasure of its own, whoever cooked it
+            CompDish d = dish == null ? null : dish.TryGetComp<CompDish>();
+            int g = meat >= 0 ? FishGrade.Clamp(meat) : d == null ? FishGrade.Common : FishGrade.Clamp(d.grade);
+            if (g <= FishGrade.Common) return;
+            ThoughtDef fine = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AteFineMeat");
+            if (fine == null || fine.stages == null) return;
+            Thought_Memory f = ThoughtMaker.MakeThought(fine, Mathf.Clamp(g - FishGrade.Uncommon, 0, fine.stages.Count - 1));
+            if (f != null) p.needs.mood.thoughts.memories.TryGainMemory(f, null);
         }
     }
 }

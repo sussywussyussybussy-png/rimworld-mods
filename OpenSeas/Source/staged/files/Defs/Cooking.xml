@@ -335,6 +335,21 @@
     </stages>
   </ThoughtDef>
 
+  <!-- MEAT QUALITY: a dish cut from a rarer creature is a pleasure of its own, on top of the dish's own quality
+       (Dishes.Ate, Cooking.cs). Uncommon to legendary. -->
+  <ThoughtDef>
+    <defName>OS_AteFineMeat</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li><label>ate uncommon meat</label><description>The meat in that was a cut above.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>ate rare meat</label><description>That was cut from something rare. You can taste it.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>ate epic meat</label><description>Whatever that came from, it was no ordinary creature.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>ate legendary meat</label><description>I ate a legend. The cook could have burned it and it would still have been the best thing I have eaten.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the recipes -->
   <RecipeDef Name="OS_DishRecipeBase" Abstract="True">
     <workSpeedStat>CookSpeed</workSpeedStat>
@@ -5411,6 +5426,70 @@
     </products>
     <skillRequirements>
       <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- SEA SPECIALTIES (Source/Specialties.cs). The pattern every creature's own dish is copied from at startup
+       (OS_Dish_Special_<meat or fish>), and the one bill that cooks them all: whichever creature's meat or fish
+       the cook takes decides the dish. This pattern itself is never kept: it is swapped for the specialty as it
+       is made. -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Specialty</defName>
+    <label>sea specialty</label>
+    <description>A creature's own dish. Each sea animal has one, made only from it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Hotpot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Nutrition>0.95</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_Specialty</defName>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
+    <label>cook a sea specialty</label>
+    <description>Cook a sea creature's own dish: walrus blubber stew, crab cakes, shark fin soup, tuna tataki, one for every creature of the sea. Whichever creature's meat or fish the cook takes decides the dish, so set the bill's ingredients to one creature for its dish alone. Each kind of meat goes in on its own, never mixed.\n\nThe dish has two qualities, each a buff of its own: its dish quality from the cook, the freshness and the season, and its meat quality from the rarity and kill of the creature.</description>
+    <jobString>Cooking a sea specialty.</jobString>
+    <workAmount>600</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs />
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Specialty>1</OS_Dish_Specialty>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
     </skillRequirements>
     <recipeUsers>
       <li>ElectricStove</li>

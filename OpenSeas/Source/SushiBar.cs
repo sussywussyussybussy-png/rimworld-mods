@@ -8662,6 +8662,7 @@ namespace OpenSeas
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (!Dishes.IsDish(d)) continue;
+                if (Specialties.Is(d) && !Specialties.Stocked(d, Map)) continue;      // a creature's own dish, only if there is some of it here
                 CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
                 if (props != null && props.signature) signature.Add(d); else plain.Add(d);
             }
@@ -8998,9 +8999,9 @@ namespace OpenSeas
             bool signature = props != null && props.signature;
             try
             {
-                Dishes.Ate(diner, null, q, signature);
+                Dishes.Ate(diner, null, q, signature, lastGrade);
                 if (diner.needs != null && diner.needs.food != null)
-                    diner.needs.food.CurLevel += def.GetStatValueAbstract(StatDefOf.Nutrition) * Dishes.NutritionFactor(q);
+                    diner.needs.food.CurLevel += def.GetStatValueAbstract(StatDefOf.Nutrition) * Dishes.NutritionFactor(q) * Dishes.MeatNutrition(lastGrade);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a diner eating: " + e, 81223371); }
 
@@ -9719,6 +9720,7 @@ namespace OpenSeas
             int cutFrom = dining == null ? FishGrade.Ordinary : dining.specimen;
             if (cutFrom == FishGrade.Legendary) { stars += 1f; why += ", cut from a legendary fish"; }
             else if (cutFrom == FishGrade.Prize) { stars += 0.5f; why += ", cut from an epic fish"; }
+            else if (cutFrom == FishGrade.Rare) { stars += 0.25f; why += ", cut from a rare fish"; }
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
@@ -9769,7 +9771,7 @@ namespace OpenSeas
             }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
-            if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f;
+            if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f; else if (cutFrom == FishGrade.Rare) price *= 1.1f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
             if (LimitOn && def == limitDef && !feast)
             {
@@ -13486,6 +13488,8 @@ if (!DrawStars(bar, screen))
             if (d == null || d.defName == null) return Any;
             string n = d.defName;
             if (n.StartsWith("OS_Dish_Signature") || n == "OS_Dish_Omakase") return Grand;
+            int special = Specialties.Style(d);       // SEA SPECIALTIES: a steak is grilled, a chowder is a stew
+            if (special >= 0) return special;
             if (n == "OS_Dish_Tempura" || n == "OS_Dish_Karaage") return Fried;
             if (n == "OS_Dish_GrilledFish" || n == "OS_Dish_GrilledFrame") return Grilled;
             if (n == "OS_Dish_FishStew" || n == "OS_Dish_Hotpot") return Stew;

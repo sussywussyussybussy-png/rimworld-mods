@@ -157,6 +157,16 @@ namespace OpenSeas
                 else { h.Patch(butcher, null, new HarmonyMethod(typeof(FishGrade), "Butcher_Post") { priority = Priority.Last }); notes.Add("rarity: flesh has the quality of the kill"); }
             }
             catch (Exception e) { notes.Add("rarity: butchering NOT patched: " + e.Message); }
+            try
+            {
+                MethodInfo kill = AccessTools.Method(typeof(Pawn), "Kill");
+                if (kill != null)
+                {
+                    h.Patch(kill, new HarmonyMethod(typeof(FishGrade), "KillGrade_Pre") { priority = Priority.Last }, null, null, new HarmonyMethod(typeof(FishGrade), "KillGrade_Fin"));
+                    notes.Add("rarity: meat left where a creature dies has the quality of the kill");
+                }
+            }
+            catch (Exception e) { notes.Add("rarity: dying NOT patched: " + e.Message); }
             Try(h, notes, typeof(Pawn), "GetInspectString", null, "Inspect_Post", null);
             Try(h, notes, typeof(Corpse), "GetInspectString", null, "CorpseInspect_Post", null);
             try
@@ -262,6 +272,9 @@ namespace OpenSeas
                     if (!sea) land.Add(d.race.meatDef);
                 }
                 seaMeats.RemoveAll(delegate(ThingDef m) { return land.Contains(m); });
+                // and every meat that has a sea specialty (Specialties.cs), so it carries a meat quality
+                List<ThingDef> special = Specialties.Meats;
+                for (int i = 0; i < special.Count; i++) if (!seaMeats.Contains(special[i])) seaMeats.Add(special[i]);
                 return seaMeats;
             }
         }
@@ -506,6 +519,30 @@ namespace OpenSeas
                 if (s.look > Plain) Counterparts.OnHurt(__instance, s.look, __0);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] counting how a creature was hurt: " + e, 81223711); }
+        }
+
+        // WHILE IT DIES: anything with a grade made during the death itself (Ocean Floor can leave a sea creature's
+        // meat where it died) is of its flesh grade. Runs after Kill_Pre, which records the kill; the finalizer
+        // puts things back however the death ended.
+        static void KillGrade_Pre(Pawn __instance, out int __state)
+        {
+            __state = -2;
+            try
+            {
+                if (__instance == null || __instance.Dead || CompFishGrade.nextGrade >= 0) return;
+                if (Of(__instance) == null) return;
+                __state = -1;
+                CompFishGrade.nextGrade = FleshGrade(__instance);
+                CompFishGrade.nextLook = Plain;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grade of a dying creature's flesh: " + e, 81223742); }
+        }
+
+        static void KillGrade_Fin(int __state)
+        {
+            if (__state == -2) return;
+            CompFishGrade.nextGrade = -1;
+            CompFishGrade.nextLook = -1;
         }
 
         static void Kill_Pre(Pawn __instance, DamageInfo? __0)
