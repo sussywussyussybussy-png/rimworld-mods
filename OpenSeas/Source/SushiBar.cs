@@ -110,6 +110,9 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WILTED: see Picked.cs. Where the side is set out in Finished, a garnish over three days from the field earns
+// a quarter star, not a half ("gone limp").
+//
 // KITCHEN GARDEN TALLY (garnishAll, garnishPicked; GarnishCount, where the side is set out in Finished; the
 // ledger's house lines). Every garnish or side set out beside a plate is counted under the season it was
 // served in, and so is every one of them that was "picked this morning" (Picked.cs). The ledger gives one
@@ -7562,12 +7565,13 @@ namespace OpenSeas
                 {
                     sides = set.MarketValue * 2f;
                     bool pickedToday = Picked.Fresh(set);          // PICKED THIS MORNING (Picked.cs)
+                    bool limp = Picked.Wilted(set);                // WILTED (Picked.cs)
                     try { GarnishCount(pickedToday); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen garden tally: " + e, 81223680); }
                     Thing used = set.stackCount > 1 ? set.SplitOff(1) : set;
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
-                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : 0.5f;
-                    why += ", " + sideWords + (pickedToday ? ", picked this morning" : "");
+                    stars += used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
+                    why += ", " + sideWords + (pickedToday ? ", picked this morning" : limp ? ", gone limp" : "");
                 }
                 else if (setCondiments)
                 {

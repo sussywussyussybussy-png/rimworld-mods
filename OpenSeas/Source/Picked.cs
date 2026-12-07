@@ -5,6 +5,13 @@
 // double in the review, "picked this morning" (SushiBar.cs, where the side is set out). Selected, a crop or
 // garnish that fresh says so. A stack is as old as the oldest thing put on it. Things from before this update,
 // and things bought, count from when they first appeared.
+//
+// WILTED (Picked.Wilted, WiltTicks; SushiBar.cs where the side is set out; BarProgress.KeepIce and the ice box's
+// storage). A garnish or garnish crop more than three days from the field is limp: set out at the bar it earns
+// a quarter star, not a half, and the review says "gone limp". Selected, it says so. The ice box holds the
+// clock: it now takes the garnish crops and garnishes as well as fish, and one kept in it that is past its
+// first day does not get any older while it is there (the first day, "picked this morning", is not held: it
+// runs out in the box as anywhere). The aged soy set and matcha are judged as before and never wilt.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -50,13 +57,29 @@ namespace OpenSeas
 
         public override string CompInspectStringExtra()
         {
-            return Picked.Fresh(parent) ? "Picked today: set out at a sushi bar before tomorrow, it counts double." : null;
+            return Picked.Fresh(parent) ? "Picked today: set out at a sushi bar before tomorrow, it counts double." : Picked.Wilted(parent) ? "Gone limp: more than three days from the field. Set out at a sushi bar it counts for half. An ice box would have kept it." : null;
         }
     }
 
     public static class Picked
     {
         public const int FreshTicks = 60000;
+        public const int WiltTicks = 180000;        // WILTED: three days from the field
+
+        public static bool Wilted(Thing t)
+        {
+            CompPicked c = t == null ? null : t.TryGetComp<CompPicked>();
+            return c != null && c.pickedTick >= 0 && Find.TickManager.TicksGame - c.pickedTick > WiltTicks;
+        }
+
+        // WILTED: the ice box holds the clock of one past its first day (called every 250 ticks for each thing in a box)
+        public static void Hold(Thing t, int ticks)
+        {
+            CompPicked c = t == null ? null : t.TryGetComp<CompPicked>();
+            if (c == null || c.pickedTick < 0) return;
+            int now = Find.TickManager.TicksGame;
+            if (now - c.pickedTick >= FreshTicks) c.pickedTick = Mathf.Min(now - FreshTicks, c.pickedTick + ticks);
+        }
 
         public static bool Fresh(Thing t)
         {

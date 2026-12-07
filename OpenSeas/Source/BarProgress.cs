@@ -1064,12 +1064,13 @@ namespace OpenSeas
                 foreach (IntVec3 c in box.OccupiedRect())
                 {
                     float rate = GenTemperature.RotRateAtTemperature(c.GetTemperature(map));
-                    if (rate <= 0f) continue;
                     List<Thing> here = c.GetThingList(map);
                     for (int k = 0; k < here.Count; k++)
                     {
                         Thing t = here[k];
                         if (t == null || t.def.category != ThingCategory.Item) continue;
+                        Picked.Hold(t, 250);            // WILTED (Picked.cs)
+                        if (rate <= 0f) continue;
                         CompRottable rot = t.TryGetComp<CompRottable>();
                         float keep = iced && t.def.defName != IceCutting.BlockName ? IcedFactor : IceFactor;
                         if (rot != null && rot.RotProgress > 0f) rot.RotProgress = Mathf.Max(0f, rot.RotProgress - 250f * rate * (1f - keep));
@@ -1168,6 +1169,11 @@ namespace OpenSeas
                 if (scraps != null) cold.Add(scraps);
                 ThingDef ice = DefDatabase<ThingDef>.GetNamedSilentFail(IceCutting.BlockName);
                 if (ice != null) cold.Add(ice);
+                // WILTED (Picked.cs): the garnish crops and garnishes keep in it too
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                    if (d != null && d.comps != null && !cold.Contains(d))
+                        for (int k = 0; k < d.comps.Count; k++)
+                            if (d.comps[k] != null && d.comps[k].compClass == typeof(CompPicked)) { cold.Add(d); break; }
                 Fill(box.building.fixedStorageSettings, cold);
                 Fill(box.building.defaultStorageSettings, cold);
             }
