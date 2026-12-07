@@ -110,6 +110,10 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LAPSED REGULARS (Regulars.Lapsed, LapsedLine, WriteTo, CameBack, in BarProgress.cs; a button in the ledger
+// under the regulars, and in Finished at the tip). See there: a regular a season away is marked on the cards,
+// the best cook may write to them, and they come back hungry and curious, tipping a quarter more that once.
+//
 // SORT THE CARDS (Dialog_BarLedger.cardSort, CardsTable, CardRow; Regulars.Cards(sort, today) in BarProgress.cs).
 // Clicking a heading of the regulars' table sorts by that column: names and usuals by the alphabet, most stamps,
 // biggest tab, kept bottles first, or the next birthday counted on from today. The heading sorted by is marked,
@@ -6620,6 +6624,7 @@ namespace OpenSeas
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
+            if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
             try
             {
                 // MATCHA SWEETS
@@ -8414,6 +8419,13 @@ namespace OpenSeas
                 if (noteLine != null && l.ButtonText(noteLine)) Regulars.SendReminder(bar);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the reminder: " + e, 81223626); }
+            try
+            {
+                // LAPSED REGULARS
+                string lapsedLine = Regulars.LapsedLine(bar);
+                if (lapsedLine != null && l.ButtonText(lapsedLine)) Regulars.WriteTo(bar);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lapsed regulars: " + e, 81223629); }
             try { CardsTable(l); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] The ledger could not draw the regulars' cards: " + e, 81223489); }
             Color headWas = GUI.color;

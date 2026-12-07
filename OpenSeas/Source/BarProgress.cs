@@ -94,6 +94,7 @@ namespace OpenSeas
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
+        public List<int> noteIds = new List<int>();                // LAPSED REGULARS: those a cook has written to, until they next eat
         public int settleTold = -1;                                // SETTLING UP DAY: the day it was last announced
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
@@ -602,6 +603,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
             Scribe_Values.Look(ref interestDay, "interestDay");
             Scribe_Values.Look(ref settleTold, "settleTold", -1);
+            Scribe_Collections.Look(ref noteIds, "noteIds", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && noteIds == null) noteIds = new List<int>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
@@ -1246,6 +1249,89 @@ namespace OpenSeas
             }
         }
 
+        // LAPSED REGULARS (BarWorld.noteIds; Lapsed, LapsedFor, LapsedLine, WriteTo, Curious, CameBack; marked in
+        // Cards, a button in the ledger, and in the bar's Finished at the tip). A regular with nothing owing who
+        // has not been in for a season (fifteen days) is lapsed, and the cards say so. The ledger offers to have
+        // the map's best cook write to the one longest away: it costs nothing but is done once for each absence.
+        // When that regular next eats at a bar they come hungry and curious: they tip a quarter more, the review
+        // says the note brought them, and they are lapsed no longer. They still travel with their own people.
+        public const int LapsedDays = 15;
+
+        public static bool Lapsed(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || p.Spawned) return false;
+            int at = w.regulars.IndexOf(p);
+            if (at < 0 || at >= w.regularSeen.Count || at >= w.regularTab.Count) return false;
+            return w.regularTab[at] <= 0 && Find.TickManager.TicksGame - w.regularSeen[at] >= LapsedDays * 60000;
+        }
+
+        public static bool Curious(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            return w != null && p != null && w.noteIds != null && w.noteIds.Contains(p.thingIDNumber);
+        }
+
+        public static Pawn LapsedFor()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            Tidy(w);
+            Pawn best = null; int bestSeen = int.MaxValue;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || !Lapsed(r) || Curious(r)) continue;
+                if (w.regularSeen[i] < bestSeen) { best = r; bestSeen = w.regularSeen[i]; }
+            }
+            return best;
+        }
+
+        static Pawn BestCook(Map map)
+        {
+            if (map == null) return null;
+            Pawn best = null; int level = -1;
+            List<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn c = all[i];
+                if (c == null || c.skills == null || c.Downed) continue;
+                SkillRecord sk = c.skills.GetSkill(SkillDefOf.Cooking);
+                if (sk == null || sk.TotallyDisabled || sk.Level <= level) continue;
+                best = c; level = sk.Level;
+            }
+            return best;
+        }
+
+        public static string LapsedLine(Building_SushiBar bar)
+        {
+            Pawn r = LapsedFor();
+            if (r == null || bar == null || !bar.Spawned) return null;
+            Pawn cook = BestCook(bar.Map);
+            return cook == null ? null : "Have " + cook.LabelShort + " write to " + r.LabelShort + ", who has not been in for a season";
+        }
+
+        public static void WriteTo(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            Pawn r = LapsedFor();
+            if (w == null || r == null || bar == null || !bar.Spawned) return;
+            Pawn cook = BestCook(bar.Map);
+            if (cook == null) return;
+            if (w.noteIds == null) w.noteIds = new List<int>();
+            w.noteIds.Add(r.thingIDNumber);
+            Messages.Message(cook.LabelShort + " has written to " + r.LabelShort + " from " + bar.Label + ": what is on the board these days, and that their seat is still there. They will come hungry and curious with the next of their people to visit.", new LookTargets(cook), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // The written-to regular has eaten: true the once, and the note is spent.
+        public static bool CameBack(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (!Curious(p)) return false;
+            w.noteIds.Remove(p.thingIDNumber);
+            return true;
+        }
+
         // SETTLING UP DAY (BarWorld.settleTold; SettlingDay, SettleNotice; in Arrive below and in the bar's Finished).
         // The last day of each quadrum is the day slates are cleared. Every regular with a tab comes that day with
         // any party of their own people, whatever their usual gap. One who eats that day settles the whole of the
@@ -1665,7 +1751,7 @@ namespace OpenSeas
                 int born = BirthdayOf(p);
                 rows.Add(new string[]
                 {
-                    p.LabelShortCap,
+                    p.LabelShortCap + (Curious(p) ? " (written to)" : Lapsed(p) ? " (lapsed)" : ""),
                     usual != null ? usual.label : "none yet",
                     Gold(p) ? "gold, " + StampsOn(p) : StampsOn(p) + " of " + CardFull,
                     CashOnly(p) ? "pays first" : (tab > 0 ? tab + " silver" : "clear"),
