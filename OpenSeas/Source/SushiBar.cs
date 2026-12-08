@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// KITTENS ON THE MAP (kittenPawns; Kitten in FeedBowl; KittenNear; in CatCheck, Finished and the kitten for a
+// regular). The kittens in the box behind the bar are real now: when the bar cat has one, a newborn cat of the
+// colony's is set down by the bar. It eats like any animal of the colony's, so it must be fed. While one is
+// within the cat's range of the bar, a diner the bar cat has not already charmed is charmed by it one time in
+// four (a quarter star, "a kitten tumbling about under the stools"). When a regular is given a kitten, one of
+// these goes with them, carried off in a basket. A kitten that dies or is lost is one fewer in the box.
+//
 // THE KITTEN GROWS UP (grownNames, grownYears, grownUntil, grownBy; GrownCat in Finished). Once a year, the
 // first time a regular who has one of the bar's kittens (KITTEN FOR A REGULAR) is served, they have brought the
 // cat along, grown now, in a basket on the counter. For the next eight hours every diner served is charmed by it
@@ -3058,6 +3065,8 @@ namespace OpenSeas
             if (kittens < 2 && ++bowlFeeds >= 20)
             {
                 bowlFeeds = 0; kittens++;
+                try { Kitten(); }       // KITTENS ON THE MAP
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] kittens on the map: " + e, 81223825); }
                 Messages.Message(cat.LabelShort + ", the cat of " + Label + ", has a kitten in a box behind the bar. A regular with a gold card who eats well here will ask for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -4326,6 +4335,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref grownYears, "grownYears", LookMode.Value);
             Scribe_Values.Look(ref grownUntil, "grownUntil", -1);
             Scribe_Values.Look(ref grownBy, "grownBy");
+            Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
             Scribe_Collections.Look(ref savedNames, "savedNames", LookMode.Value);
             Scribe_Collections.Look(ref savedSums, "savedSums", LookMode.Value);
@@ -5802,6 +5813,52 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // KITTENS ON THE MAP
+        public List<Pawn> kittenPawns = new List<Pawn>();
+        void Kitten()
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+            if (kind == null || !Spawned) return;
+            Pawn k = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, Faction.OfPlayer, fixedBiologicalAge: 0.01f, fixedChronologicalAge: 0.01f));
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomCellNear(InteractionCell, Map, 3, delegate(IntVec3 c) { return c.Standable(Map); }, out at)) at = InteractionCell;
+            GenSpawn.Spawn(k, at, Map);
+            if (kittenPawns == null) kittenPawns = new List<Pawn>();
+            kittenPawns.Add(k);
+        }
+        public bool KittenNear
+        {
+            get
+            {
+                if (kittenPawns == null || !Spawned) return false;
+                for (int i = 0; i < kittenPawns.Count; i++)
+                {
+                    Pawn k = kittenPawns[i];
+                    if (k != null && k.Spawned && !k.Dead && k.Map == Map && k.Position.InHorDistOf(Position, CatRange)) return true;
+                }
+                return false;
+            }
+        }
+        void KittensLost()
+        {
+            if (kittenPawns == null) { kittenPawns = new List<Pawn>(); return; }
+            int lost = kittenPawns.RemoveAll(delegate(Pawn k) { return k == null || k.Dead || k.Destroyed || k.Faction != Faction.OfPlayer; });
+            if (lost > 0) kittens = Mathf.Max(0, kittens - lost);
+        }
+        void KittenGoes(Pawn diner)
+        {
+            KittensLost();
+            for (int i = 0; i < kittenPawns.Count; i++)
+            {
+                Pawn k = kittenPawns[i];
+                if (k == null || !k.Spawned) continue;
+                kittenPawns.RemoveAt(i);
+                k.DeSpawn();
+                if (diner != null && diner.Faction != null && diner.Faction != Faction.OfPlayer) k.SetFaction(diner.Faction);
+                Find.WorldPawns.PassToWorld(k);
+                return;
+            }
+        }
         // THE KITTEN GROWS UP
         public List<string> grownNames = new List<string>();
         public List<int> grownYears = new List<int>();
@@ -8479,6 +8536,8 @@ namespace OpenSeas
                 cat = null;
                 nextCat = now + 15 * GenDate.TicksPerDay;
             }
+            try { KittensLost(); }      // KITTENS ON THE MAP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] kittens lost: " + e, 81223827); }
             int day = GenLocalDate.DayOfYear(Map);
             if (day == catDay || GenLocalDate.HourOfDay(Map) < 6) return;
             catDay = day;
@@ -9758,6 +9817,7 @@ namespace OpenSeas
             if (setDriver != null && setDriver.staffReady > 0) { stars += 0.25f * Math.Min(2, setDriver.staffReady); why += setDriver.staffReady > 1 ? ", the whole staff ready and waiting" : ", someone ready to see to them"; }
             if (signature) stars += 0.5f;
             if (CatNear && Rand.Chance(0.25f)) { stars += 0.5f; why += ", with the bar's cat asleep by the door"; }
+            else if (KittenNear && Rand.Chance(0.25f)) { stars += 0.25f; why += ", a kitten tumbling about under the stools"; }      // KITTENS ON THE MAP
             if (Shining) { shine--; stars += 0.5f; why += ", at a counter wiped down the night before"; }
             if (cleanNow && Rand.Chance(0.2f)) { stars += 0.5f; why += ", under a clean bill of health"; }
             // to their taste, or not
@@ -10975,7 +11035,9 @@ namespace OpenSeas
                 BarWorld kw = BarWorld.Get;
                 if (kittens > 0 && stars >= 4f && kw != null && Regulars.Gold(diner) && !kw.lifers.Contains(diner))
                 {
-                    kittens--;
+                    try { KittenGoes(diner); }      // KITTENS ON THE MAP
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a kitten carried off: " + e, 81223826); }
+                    kittens = Mathf.Max(0, kittens - 1);
                     kw.lifers.Add(diner);
                     if (grownNames != null && grownYears != null && !grownNames.Contains(diner.LabelShort)) { grownNames.Add(diner.LabelShort); grownYears.Add(GenLocalDate.Year(Map)); }      // THE KITTEN GROWS UP: not this year
                     try { if (diner.Faction != null && diner.Faction != Faction.OfPlayer) diner.Faction.TryAffectGoodwillWith(Faction.OfPlayer, 8, false, false); }
