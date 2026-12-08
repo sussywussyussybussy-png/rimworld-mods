@@ -534,6 +534,8 @@ What it means for the build:
 - A rocking horse in the nursery that a diver can ride a little way across the floor and back.
 - A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.
 - Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
+- Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.
+- A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
 
 ## Done
 
@@ -1472,3 +1474,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 686, A rattle
 - A rattle: a butchered rattle crab leaves its shell, pebbles and all (OS_PitRattle, PitKeepsakes; stacks to ten). Shaken (CompUseEffect_PitRattle), every colonist within fourteen cells who is in a mental break that is not violent (wandering sad, hiding, bingeing and the rest; not berserk or the like) snaps out of it: nobody can stay miserable at a baby's rattle. Used up: the pebbles fall out. Can only be used when someone in earshot needs it.
 - Icon: a round lumpy pink shell with shaking lines either side.
+
+### Round 687, A nap under the mobile
+- A nap under the mobile (PitNursery.Mobiles): by day a tired diver (rest below 90%, not drafted) within two and a half cells of a mobile jelly in the drowned nursery watches it turn, slowly, over the cradles, and rests as if dozing: 3% rest each look until rested ("*watches it turn*"). A message the first time (PitMapMemory.toldMobile). A way to rest on a long dive.

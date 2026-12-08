@@ -26,6 +26,9 @@
 //  - A RATTLE (round 686). A butchered rattle crab leaves its shell, pebbles and all (OS_PitRattle, PitKeepsakes).
 //    Shaken (CompUseEffect_PitRattle), every colonist within fourteen cells in a mental break that is not violent
 //    snaps out of it. Used up: the pebbles fall out.
+//  - A NAP UNDER THE MOBILE (round 687, Mobiles). By day a tired diver (rest below 90%) within two and a half cells of
+//    a mobile jelly watches it turn and rests as if dozing, a little each look ("*watches it turn*"); a message the
+//    first time (toldMobile).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -164,6 +167,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Mobiles(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a nap under a mobile jelly: " + e, 81224076); }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CradleDef);
             if (def == null) return;
             List<Thing> cradles = map.listerThings.ThingsOfDef(def);
@@ -278,6 +286,37 @@ namespace OpenSeas
                         mem.toldShy = true;
                         Messages.Message("A bogey shark came out of the dark at " + p.LabelShort + " in the drowned nursery, and stopped short, and turned its head away: " + p.LabelShort + " was in the light of a nightlight. The thing under the bed is afraid of the light. A diver who keeps near a nightlight snail, or carries a nightlight shell, is safe from it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
+                }
+            }
+        }
+
+        // A NAP UNDER THE MOBILE (round 687): by day a tired diver (rest below Tired) who stays under a mobile jelly,
+        // within MobileReach, watches it turn and rests as if dozing: Doze rest each look, until they are rested. A
+        // message the first time (toldMobile).
+        public const string MobileDef = "Fish_Pit_MobileJelly";
+        public const float MobileReach = 2.5f, Tired = 0.9f, Doze = 0.03f;
+
+        static void Mobiles(Map map, PitMapMemory mem)
+        {
+            var mobiles = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == MobileDef) mobiles.Add(f);
+            }
+            if (mobiles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.Drafted || p.needs == null || p.needs.rest == null || p.needs.rest.CurLevel >= Tired) continue;
+                FishPawn m = null;
+                for (int i = 0; i < mobiles.Count; i++) if (mobiles[i].Position.InHorDistOf(p.Position, MobileReach)) { m = mobiles[i]; break; }
+                if (m == null) continue;
+                p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + Doze);
+                if (Rand.Chance(0.25f)) MoteMaker.ThrowText(p.DrawPos, map, "*watches it turn*", 2f);
+                if (!mem.toldMobile)
+                {
+                    mem.toldMobile = true;
+                    Messages.Message(p.LabelShort + " has stopped under a mobile jelly in the drowned nursery, and is watching it turn, slowly, over the cradles, the way you watch the toy over a cot when you are very small. Their eyes are heavy. A tired diver who stays under one rests as if dozing.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
