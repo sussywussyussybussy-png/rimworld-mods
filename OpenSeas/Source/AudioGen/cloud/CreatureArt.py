@@ -1683,6 +1683,16 @@ NIGHTLIGHT_SNAIL = dict(shell=C('f0a040'), foot=C('d8b8a0'), band=C('ffd080'))
 NURSEMAID = dict(fur=C('8a9090'), belly=C('d0d4d0'), spot=C('c0c8c8'))
 SCALE['Fish_Pit_Nursemaid'] = 0.44
 
+# ---- the sea's post office (round 690)
+STAMPFISH = dict(skin=C('c83a32'), belly=C('f0e8d8'), fin=C('f4ece0', 220))
+FRANKING_CRAB = dict(shell=C('1e2438'), leg=C('2a3248'), knobbed=False, mottle=C('3a4460'))
+ENVELOPE_RAY = dict(skin=C('e4d8bc'), belly=C('f4ecdc'), spot=C('c8b898'))
+SEALING_WAX_EEL = dict(body=C('a81e22'), band=C('6a1014'), crest=C('c8383a'), iris=C('201010'))
+DEAD_LETTER_SHARK = dict(skin=C('5a6a7a'), belly=C('d8dce0'))
+INKWELL_SNAIL = dict(shell=C('16161c'), foot=C('6a6a74'), band=C('34343e'))
+POSTMASTER = dict(shell=C('4a5a3a'), skin=C('7a7058'), seam=(220, 214, 180, 255), spot=(200, 196, 160, 200))
+SCALE['Fish_Pit_Postmaster'] = 0.46
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2011,6 +2021,13 @@ ALL = {
     'Fish_Pit_BogeyShark': (lambda p: shark_top(p, **BOGEY_SHARK), lambda p: shark_side(p, **BOGEY_SHARK)),
     'Fish_Pit_NightlightSnail': (lambda p: snail_top(p, **NIGHTLIGHT_SNAIL), None),
     'Fish_Pit_Nursemaid': (lambda p: kelpseal_top(p, **NURSEMAID), lambda p: kelpseal_side(p, **NURSEMAID)),
+    'Fish_Pit_Stampfish': (lambda p: bonyfish_top(p, **STAMPFISH), lambda p: bonyfish_side(p, **STAMPFISH)),
+    'Fish_Pit_FrankingCrab': (lambda p: coralback_top(p, **FRANKING_CRAB), None),
+    'Fish_Pit_EnvelopeRay': (lambda p: ray_top(p, **ENVELOPE_RAY), None),
+    'Fish_Pit_SealingWaxEel': (lambda p: rimeserpent(p, False, **SEALING_WAX_EEL), lambda p: rimeserpent(p, True, **SEALING_WAX_EEL)),
+    'Fish_Pit_DeadLetterShark': (lambda p: shark_top(p, **DEAD_LETTER_SHARK), lambda p: shark_side(p, **DEAD_LETTER_SHARK)),
+    'Fish_Pit_InkwellSnail': (lambda p: snail_top(p, **INKWELL_SNAIL), None),
+    'Fish_Pit_Postmaster': (lambda p: frostshell_top(p, **POSTMASTER), None),
 }
 
 def render(name):

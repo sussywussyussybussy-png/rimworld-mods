@@ -483,6 +483,13 @@ namespace OpenSeas
                 case "Fish_Pit_BogeyShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A dark shark that hides under the drowned nursery's cradles by day and hunts divers at night.");
                 case "Fish_Pit_NightlightSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A snail with a softly glowing orange shell, in the drowned nursery at night.");
                 case "Fish_Pit_Nursemaid": return T(2.0f, 3.2f, 0.5f, 1, 1, false, 0.1f, 6f, FishGrade.Harpoon, "A vast old grey seal who very rarely rocks the drowned nursery's cradles.");
+                case "Fish_Pit_Stampfish": return T(0.1f, 0.4f, 1.4f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A red and cream fish that sticks itself to letters like a stamp, in the sea's post office by day.");
+                case "Fish_Pit_FrankingCrab": return T(0.2f, 0.6f, 1.0f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "An ink-blue crab that stamps every letter it passes, in the sea's post office by day.");
+                case "Fish_Pit_EnvelopeRay": return T(0.8f, 1.6f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A paper-cream ray that lies folded like an envelope, in the sea's post office by day.");
+                case "Fish_Pit_SealingWaxEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A wax-red eel that seals open letters in the sea's post office at night.");
+                case "Fish_Pit_DeadLetterShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A grey-blue shark that guards the undeliverable letters in the sea's post office at night and hunts divers.");
+                case "Fish_Pit_InkwellSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A snail with a glossy black inkwell shell, writing on the sea's post office desks at night.");
+                case "Fish_Pit_Postmaster": return T(2.0f, 3.2f, 0.5f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast old turtle who very rarely sorts the post in the sea's post office.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

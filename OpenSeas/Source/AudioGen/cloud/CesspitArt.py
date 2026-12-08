@@ -908,6 +908,26 @@ def _feature(kind, rnd):
             d.line([(x - 10, y + 8), (x + 10, y - 8)], fill=(120, 90, 40, 255), width=4)
         d.ellipse([cx + 40, cy + 66, cx + 62, cy + 86], fill=(180, 210, 240, 255), outline=OUTLINE, width=3)   # the lens
         d.ellipse([cx - 60, cy - 66, cx - 36, cy - 42], fill=(120, 90, 40, 255), outline=OUTLINE, width=3)     # the eyepiece
+    elif kind == 'Pigeonholes':
+        # round 690: a tall wooden rack of pigeonholes seen from the front, many of them stuffed with pale letters, a
+        # few hanging half out, a brass number plate on top
+        cx, top = 100 + rnd.randint(-6, 6), 22
+        wood = rnd.choice([(120, 84, 54), (140, 100, 62), (104, 74, 50)]); dark = tuple(int(v * 0.6) for v in wood)
+        cols, rows, cw, rh = 5, 6, 26, 24
+        x0, y0 = cx - cols * cw // 2, top + 14
+        d.rectangle([x0 - 8, top, x0 + cols * cw + 8, y0 + rows * rh + 8], fill=wood, outline=OUTLINE, width=4)
+        d.rectangle([cx - 18, top + 2, cx + 18, top + 12], fill=(200, 160, 70, 255), outline=OUTLINE, width=2)   # number plate
+        for r in range(rows):
+            for c in range(cols):
+                x, y = x0 + c * cw, y0 + r * rh
+                d.rectangle([x + 2, y + 2, x + cw - 2, y + rh - 2], fill=dark)
+                k = rnd.random()
+                if k < 0.7:                                                                       # letters in it
+                    paper = rnd.choice([(236, 230, 210), (226, 218, 196), (240, 236, 224)])
+                    d.rectangle([x + 4, y + 8, x + cw - 4, y + rh - 3], fill=paper, outline=OUTLINE)
+                    if rnd.random() < 0.4: d.rectangle([x + cw - 10, y + 10, x + cw - 6, y + 14], fill=(200, 60, 50, 255))   # a stamp
+                if k < 0.12:                                                                      # one hanging out
+                    d.polygon([(x + 6, y + rh - 4), (x + cw, y + rh + 6), (x + cw - 4, y + rh + 14), (x + 2, y + rh + 4)], fill=(240, 236, 224, 255), outline=OUTLINE)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -1780,6 +1800,20 @@ def toyboat():
     im.save(OUT + 'PitToyBoat.png')
 
 
+def drownedletter():
+    # round 690: a cream envelope, a little crumpled, a red wax seal, a red stamp in the corner and a looping address
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(14, 34), (114, 28), (116, 98), (12, 102)], fill=(236, 228, 206, 255), outline=OUTLINE)
+    d.line([(14, 34), (114, 28), (116, 98), (12, 102), (14, 34)], fill=OUTLINE, width=4)
+    d.line([(14, 34), (64, 70), (114, 28)], fill=(196, 186, 160, 255), width=3)                            # the flap
+    d.ellipse([54, 60, 74, 80], fill=(168, 30, 34, 255), outline=OUTLINE, width=2)                       # the wax seal
+    d.rectangle([92, 36, 108, 54], fill=(200, 58, 50, 255), outline=OUTLINE, width=2)                    # the stamp
+    for y in (82, 90):                                                                                   # the address
+        d.line([(30, y), (46, y - 3), (58, y + 1), (72, y - 2), (86, y)], fill=(60, 60, 80, 255), width=2)
+    im.save(OUT + 'PitDrownedLetter.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1797,7 +1831,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes']
 
 def features():
     import os
@@ -1808,5 +1842,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -1366,6 +1366,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_DrownedLetter</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read a letter to the drowned</label>
+        <description>Somebody wrote to someone the sea had taken, and posted it anyway, and it got there, to the bottom. I read it. I shouldn't have, maybe. It was so ordinary. That's what got me.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -7705,6 +7717,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Stampfish</defName>
+    <label>stampfish</label>
+    <description>A small bright red fish with a pale cream belly and pale fins, the colours of an old stamp, that hangs about the sea's post office by day in the pigeonholes, and sticks itself flat to letters as if it meant to be posted.\n\nFound nowhere but the cesspit. Thin and sweet; lick it first, say the clerks. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Stampfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrankingCrab</defName>
+    <label>franking crab</label>
+    <description>A crab the deep blue-black of ink, mottled paler, that walks the sea's post office floor by day and brings its claws down, thump, thump, on every letter it passes, leaving a round dark mark.\n\nFound nowhere but the cesspit. Rich and sweet; the claws are stained, but the meat is white. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrankingCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EnvelopeRay</defName>
+    <label>envelope ray</label>
+    <description>A broad flat ray the cream colour of old paper, spotted faintly, that lies folded over on the sea's post office floor by day like an envelope nobody has opened.\n\nFound nowhere but the cesspit. Pale and tender; it tastes of good news. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EnvelopeRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SealingWaxEel</defName>
+    <label>sealing-wax eel</label>
+    <description>A long eel the deep shining red of sealing wax, with darker bands, that winds through the sea's post office at night and presses itself shut over every letter left open.\n\nFound nowhere but the cesspit. Firm and rich; it melts a little in the pan. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SealingWaxEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DeadLetterShark</defName>
+    <label>dead-letter shark</label>
+    <description>A grey-blue shark, pale beneath, that patrols the sea's post office at night where the letters that could not be delivered are kept. It hunts divers, as if they were something to be returned.\n\nFound nowhere but the cesspit. Grey, firm and strong; return to sender. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DeadLetterShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>125.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_InkwellSnail</defName>
+    <label>inkwell snail</label>
+    <description>A snail with a squat round black shell, glossy as an inkwell, that crawls the sea's post office desks at night leaving a trail that writes, in a looping hand, words nobody can read.\n\nFound nowhere but the cesspit. Dark and rich; it stains the tongue. Found nowhere but the sea's post office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkwellSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Postmaster</defName>
+    <label>postmaster</label>
+    <description>A vast old green-brown turtle, its shell patterned with pale seams like the folds of a map, who very rarely comes to the sea's post office and goes along the pigeonholes, slowly, putting every letter in its right place.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the sea's post office, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Postmaster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -9673,6 +9769,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 690: a letter to the drowned (PitPost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitDrownedLetter</defName>
+    <label>letter to the drowned</label>
+    <description>A letter from the pigeonholes of the sea's post office, soft and pale from the water but still legible: written to somebody the sea had taken, by somebody who posted it anyway.\n\nAny colonist can read it, once. It is not used up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedLetter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>1</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitLetter" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Read the letter</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitLetter</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>
@@ -10986,6 +11118,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 690: the sea's post office's pigeonholes (PitPost) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Pigeonholes</defName>
+    <label>pigeonholes</label>
+    <description>A tall wooden rack of pigeonholes, each stuffed with letters, pale and soft from the water, with stamps from everywhere: letters written to people the sea took, and posted, somehow, here.\n\nA diver who stays by a rack a while, sorting through it by day, finds a letter that can still be read.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Pigeonholes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -11632,6 +11775,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Nursery</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 690: the sea's post office, a stratum below the unbottom (PitPost) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Post</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPostFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Pigeonholes</feature>
+      <features>16</features>
+      <featureCluster>3</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Post</defName>
+    <label>the sea's post office</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>10</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Post</li>
     </genSteps>
   </MapGeneratorDef>
 

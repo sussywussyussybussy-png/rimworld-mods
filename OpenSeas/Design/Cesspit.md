@@ -151,8 +151,7 @@ What it means for the build:
     the drowned bathhouse (640), the drowned theatre (650), the drowned clockworks (660), each with a feature, three
     by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
-    ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). Next, in this order: **the sea's post office** (690:
-    letters to the drowned, and answers), **the salt cathedral** (700: a choir of whales, salt windows lit from
+    ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). Next, in this order: **the salt cathedral** (700: a choir of whales, salt windows lit from
     behind), **the upside-down sea** (710: the floor is a surface, and the divers walk on the underside of it).
     Strike as built and add more.
 
@@ -540,6 +539,8 @@ What it means for the build:
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
 - The sea's post office (690): pigeonholes to the ceiling, letters to the drowned in bottles, a postmaster crab, and answers that come back.
 - Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).
+- Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.
+- The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.
 
 ## Done
 
@@ -1489,3 +1490,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The nursery sleeps (PitNursery.Sleeps), the nursery's last round: once ever (PitLog.nurseryAsleep), when twelve cradles (or all there are) have been rocked in one dive, by the lullaby at night or by rocking cradle fry to sleep by day, every cradle stops, the eels stop humming, and the painted ducks and boats on the ceiling come loose and sail away up into the dark: a letter, "The nursery sleeps". Every colonist on every map: "the drowned nursery sleeps" (+3, three days).
 - The painted toy boat (OS_PitToyBoat), found under the blanket in the last cradle: red and white with a blue stripe and a cloth sail. Once a day a colonist sails it along the floor at home (CompUseEffect_PitToyBoat, CompPitToyBoat), and everyone awake within ten cells gains recreation (+30%). Beauty 8.
 - CookingBacklog.md's state note: the nursery is finished; the sea's post office is next, at round 690.
+
+### Round 690, The sea's post office
+- A new stratum below the unbottom: THE SEA'S POST OFFICE (PitBiome "Post", OS_CesspitLayer9_Post, 10 degrees). Post office floor (OS_PitPostFloor: buckled brown linoleum, old letters stuck flat to it, stamps on everything) and pigeonholes (OS_PitFeature_Pigeonholes: tall wooden racks stuffed with pale letters, some with red stamps, a few hanging out; three variants).
+- Day roster: stampfish (red and cream, sticks itself to letters), franking crab (ink blue-black, thumps every letter), envelope ray (paper cream, lies folded). Night roster: sealing-wax eel (wax red), dead-letter shark (grey-blue, guards the undeliverable letters, hunts divers), inkwell snail (glossy black shell, writes on the desks). Rare visitor: the postmaster, a vast old green-brown turtle with map-fold seams who sorts the post. Stampfish description reworded to match its art.
+- Sorting the post (PitPost.cs): by day a diver who stays by a rack of pigeonholes two looks running finds a letter that can still be read (OS_PitDrownedLetter, one of sixteen letters to the drowned, kept on it by CompPitLetter; the label quotes its first words, the inspect pane the whole letter). One per rack a dive, three a dive at most. At home any colonist can read it once: "read a letter to the drowned" (+1). By night the addresses cannot be read (a message the first time).
+- Cesspit.md: the post office struck. CookingBacklog.md: state at round 690.
