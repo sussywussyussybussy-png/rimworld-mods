@@ -2008,3 +2008,471 @@ def aged_sake():
 
 sake_rack()
 aged_sake()
+
+
+def swallowed_ring():
+    # SWALLOWED WHOLE: a worn gold band, pitted, a little green at one side, lying a touch tilted
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([140, 330, 372, 380], fill=(0, 0, 0, 60))
+    d.ellipse([130, 170, 382, 350], fill=(206, 164, 70, 255))                       # the band
+    d.ellipse([172, 206, 340, 316], fill=(0, 0, 0, 0))                              # the hole
+    d.arc([138, 176, 374, 344], 200, 300, fill=(250, 220, 140, 255), width=10)      # the shine
+    d.arc([138, 176, 374, 344], 20, 80, fill=(110, 150, 110, 255), width=14)        # green with the sea
+    for (x, y) in [(160, 250), (350, 230), (300, 330), (200, 190)]:
+        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(150, 110, 40, 255))            # pits
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SwallowedRing.png')
+
+
+swallowed_ring()
+
+
+def sea_coin():
+    # PEARLS FOR SILVER: sea glass (frosted pebbles of green, brown, blue), a tide shell with a worn hole, a pearl
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for (x, y, c) in [(170, 250, (120, 180, 140)), (280, 210, (150, 110, 70)), (320, 310, (110, 160, 200)), (200, 340, (130, 190, 150)), (250, 280, (170, 210, 190))]:
+        d.rounded_rectangle([x - 50, y - 36, x + 50, y + 36], radius=30, fill=c + (235,))
+        d.ellipse([x - 30, y - 24, x - 6, y - 8], fill=(240, 250, 245, 150))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaGlass.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.pieslice([116, 120, 396, 400], 200, 340, fill=(236, 214, 190, 255))           # the fan of the shell
+    d.polygon([(220, 380), (292, 380), (256, 300)], fill=(220, 196, 170, 255))      # its hinge
+    for k in range(7):
+        a = 205 + k * 21
+        import math
+        d.line([(256, 300), (256 + 140 * math.cos(math.radians(a)), 260 + 140 * math.sin(math.radians(a)))], fill=(196, 160, 130, 255), width=6)
+    d.ellipse([240, 180, 272, 212], fill=(0, 0, 0, 0))                              # the worn hole
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'TideShell.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([170, 330, 342, 370], fill=(0, 0, 0, 60))
+    d.ellipse([166, 160, 346, 340], fill=(236, 232, 226, 255))                      # the pearl
+    d.ellipse([196, 186, 300, 290], fill=(248, 246, 244, 255))
+    d.ellipse([214, 200, 254, 236], fill=(255, 255, 255, 255))                      # the lustre
+    d.arc([170, 164, 342, 336], 20, 110, fill=(214, 200, 220, 255), width=10)       # a pink edge
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaPearl.png')
+
+
+sea_coin()
+
+
+def squid_ink():
+    # INK: a small round clay pot, stoppered with cork, a black drip running down its side
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 400, 362, 460], fill=(0, 0, 0, 70))
+    d.ellipse([140, 200, 372, 440], fill=(150, 110, 84, 255))                       # the pot
+    d.rounded_rectangle([210, 150, 302, 230], radius=16, fill=(150, 110, 84, 255))  # its neck
+    d.rounded_rectangle([216, 120, 296, 168], radius=12, fill=(196, 160, 110, 255)) # the cork
+    d.line([(280, 220), (286, 330)], fill=(12, 12, 18, 255), width=18)              # a black drip
+    d.ellipse([272, 318, 302, 348], fill=(12, 12, 18, 255))
+    d.arc([160, 220, 260, 330], 200, 260, fill=(190, 150, 120, 255), width=10)      # a shine
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SquidInk.png')
+
+
+squid_ink()
+
+
+def strongbox():
+    # THE STRONGBOX: from above and a little to the front, a squat iron box with rivets, a slot and a brass lock
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([90, 400, 422, 470], fill=(0, 0, 0, 70))
+    d.rectangle([100, 220, 412, 430], fill=(70, 74, 80, 255))                       # the front
+    d.polygon([(100, 220), (412, 220), (380, 140), (132, 140)], fill=(96, 100, 108, 255))   # the lid
+    d.rectangle([206, 168, 306, 186], fill=(20, 20, 24, 255))                       # the slot
+    for x in (118, 394):
+        for y in (240, 410):
+            d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(130, 134, 140, 255))      # rivets
+    d.rectangle([100, 300, 412, 316], fill=(56, 58, 64, 255))                       # a band
+    d.rounded_rectangle([226, 280, 286, 350], radius=10, fill=(200, 160, 70, 255))  # the brass lock
+    d.ellipse([248, 300, 264, 316], fill=(30, 26, 20, 255))
+    d.rectangle([253, 312, 259, 332], fill=(30, 26, 20, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Strongbox.png')
+
+
+strongbox()
+
+
+def dead_rat():
+    # A PRESENT FROM THE CAT: from above, a grey rat on its side, legs up, tail curled out behind
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 300, 370, 350], fill=(0, 0, 0, 60))
+    d.line([(160, 300), (110, 280), (90, 240), (110, 210)], fill=(190, 150, 150, 255), width=10)   # the tail
+    d.ellipse([150, 220, 340, 320], fill=(112, 108, 104, 255))                                    # body
+    d.ellipse([310, 235, 390, 300], fill=(120, 116, 112, 255))                                    # head
+    d.polygon([(385, 255), (420, 268), (385, 282)], fill=(130, 124, 118, 255))                    # snout
+    d.ellipse([414, 262, 424, 272], fill=(200, 130, 140, 255))                                    # nose
+    d.ellipse([320, 215, 350, 245], fill=(180, 140, 140, 255))                                    # ear
+    d.line([(352, 258), (366, 266)], fill=(30, 30, 30, 255), width=5)                             # closed eye, an x
+    d.line([(352, 268), (366, 256)], fill=(30, 30, 30, 255), width=5)
+    for x in (200, 240, 280, 310):
+        d.line([(x, 225), (x - 6, 185)], fill=(190, 150, 150, 255), width=8)                      # legs in the air
+    d.ellipse([200, 260, 300, 310], fill=(150, 146, 140, 255))                                    # pale belly
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'DeadRat.png')
+
+
+dead_rat()
+
+
+def framed_first():
+    # WALL OF FIRSTS: a dark wooden frame with a cream paper in it, lines of print and a red seal
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([120, 90, 392, 430], fill=(84, 52, 30, 255))
+    d.rectangle([140, 110, 372, 410], fill=(60, 36, 20, 255))
+    d.rectangle([152, 122, 360, 398], fill=(238, 228, 204, 255))
+    d.rectangle([172, 142, 340, 164], fill=(60, 56, 50, 255))           # headline
+    for y in range(186, 330, 18):
+        d.line([(172, y), (340 - (y % 36), y)], fill=(130, 124, 112, 255), width=6)
+    for k in range(5):                                                    # five stars, as dots
+        d.ellipse([178 + k * 30, 340, 196 + k * 30, 358], fill=(200, 160, 60, 255))
+    d.ellipse([300, 344, 344, 388], fill=(170, 40, 40, 255))             # the seal
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'FramedFirst.png')
+
+
+framed_first()
+
+def sea_salt():
+    # a shallow unglazed clay dish heaped with grey-white crystals of boiled sea salt, a few spilled beside it
+    S = 512; rnd = random.Random(442); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 330, 450, 450], fill=(0, 0, 0, 70))
+    d.ellipse([70, 250, 442, 420], fill=(150, 92, 60, 255))
+    d.ellipse([88, 240, 424, 380], fill=(176, 112, 74, 255))
+    d.ellipse([110, 252, 402, 362], fill=(120, 74, 50, 255))
+    d.pieslice([118, 150, 394, 370], 180, 360, fill=(226, 228, 230, 255))
+    d.ellipse([112, 250, 400, 352], fill=(222, 224, 228, 255))
+    for k in range(260):
+        x, y = rnd.uniform(140, 372), rnd.uniform(170, 340)
+        if ((x - 256) / 125.0) ** 2 + ((y - 280) / 100.0) ** 2 > 1: continue
+        r = rnd.uniform(4, 10); c = rnd.choice([(246, 248, 250), (206, 210, 216), (236, 238, 242), (188, 194, 202)])
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=c + (255,))
+    for k in range(14):
+        x, y = rnd.uniform(380, 470), rnd.uniform(380, 440); r = rnd.uniform(4, 8)
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=(236, 238, 242, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaSalt.png')
+
+sea_salt()
+
+def broom():
+    # a straw broom leaning to the right against nothing, its bound head on the floor; Broom_Shut is the same, mirrored
+    S = 512; rnd = random.Random(444); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([150, 430, 330, 470], fill=(0, 0, 0, 60))
+    d.line([(350, 40), (240, 340)], fill=(120, 78, 44, 255), width=20)
+    d.line([(346, 44), (240, 330)], fill=(156, 106, 64, 255), width=7)
+    for k in range(70):
+        x0 = rnd.uniform(214, 266); x1 = x0 + rnd.uniform(-90, 50); y1 = rnd.uniform(430, 456)
+        c = rnd.choice([(214, 180, 96), (196, 160, 80), (230, 200, 118), (176, 140, 66)])
+        d.line([(x0, 330), (x1, y1)], fill=c + (255,), width=5)
+    d.rounded_rectangle([206, 318, 280, 352], radius=8, fill=(150, 46, 40, 255))
+    d.line([(206, 335), (280, 335)], fill=(110, 30, 28, 255), width=4)
+    small = img.resize((128, 128), Image.LANCZOS)
+    small.save(OUT + 'Broom.png')
+    small.transpose(Image.FLIP_LEFT_RIGHT).save(OUT + 'Broom_Shut.png')
+
+broom()
+
+def back_in_five():
+    # a little hanging slate on a string: a chalk clock face with its hand at five past, and five chalk ticks under it
+    import math
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.line([(256, 30), (150, 120)], fill=(170, 140, 100, 255), width=6)
+    d.line([(256, 30), (362, 120)], fill=(170, 140, 100, 255), width=6)
+    d.ellipse([244, 18, 268, 42], fill=(120, 100, 80, 255))
+    d.rounded_rectangle([96, 110, 416, 440], radius=22, fill=(140, 96, 56, 255))
+    d.rounded_rectangle([116, 130, 396, 420], radius=14, fill=(46, 52, 50, 255))
+    chalk = (232, 232, 222, 255)
+    d.ellipse([176, 150, 336, 310], outline=chalk, width=9)
+    for k in range(12):
+        a = math.radians(k * 30)
+        x0, y0 = 256 + 66 * math.sin(a), 230 - 66 * math.cos(a)
+        x1, y1 = 256 + 76 * math.sin(a), 230 - 76 * math.cos(a)
+        d.line([(x0, y0), (x1, y1)], fill=chalk, width=5)
+    d.line([(256, 230), (256, 175)], fill=chalk, width=9)
+    a = math.radians(30)
+    d.line([(256, 230), (256 + 60 * math.sin(a), 230 - 60 * math.cos(a))], fill=chalk, width=6)
+    for k in range(4): d.line([(176 + k * 34, 340), (176 + k * 34, 395)], fill=chalk, width=8)
+    d.line([(164, 385), (296, 345)], fill=chalk, width=8)
+    d.line([(330, 335), (360, 395)], fill=(230, 200, 120, 255), width=8)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BackInFive.png')
+
+back_in_five()
+
+def noren_folded():
+    # CURTAIN FOLDED. Noren_In: the noren's own rod with nothing hanging from it but the stubs of its loops (cut from
+    # Noren.png, so they match). NorenBundle: the curtain folded in three, indigo with its white stripes and a corner
+    # of the fish showing, lying on the counter (drawn small over the bar).
+    src = Image.open(OUT + 'Noren.png').convert('RGBA')
+    rod = Image.new('RGBA', src.size, (0, 0, 0, 0))
+    rod.paste(src.crop((0, 0, src.size[0], 35)), (0, 0))
+    d = ImageDraw.Draw(rod)
+    d.ellipse([18, 112, 110, 122], fill=(0, 0, 0, 40))
+    rod.save(OUT + 'Noren_In.png')
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([70, 200, 450, 380], radius=24, fill=(0, 0, 0, 70))
+    for k, (dy, shade) in enumerate([(0, 0), (-34, 10), (-68, 20)]):
+        c = (38 + shade, 58 + shade, 120 + shade, 255)
+        d.rounded_rectangle([60, 170 + dy, 440, 330 + dy], radius=22, fill=c, outline=(24, 36, 84, 255), width=6)
+    top = 102
+    d.line([(90, top + 150), (410, top + 150)], fill=(236, 236, 236, 255), width=10)
+    d.line([(90, top + 176), (410, top + 176)], fill=(236, 236, 236, 255), width=10)
+    d.ellipse([280, top + 40, 380, top + 110], fill=(244, 244, 240, 255))
+    d.polygon([(380, top + 75), (420, top + 45), (420, top + 105)], fill=(244, 244, 240, 255))
+    d.ellipse([300, top + 64, 314, top + 78], fill=(30, 40, 80, 255))
+    d.line([(60, top + 200), (440, top + 200)], fill=(24, 36, 84, 255), width=4)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'NorenBundle.png')
+
+def livery_apron():
+    # LIVERY. A plain apron seen from the front, near-white so the house colour tints it (drawn over the host and the
+    # apprentice): a bib with a neck strap, a wider skirt below a waist band, the band's ties hanging at the sides,
+    # and a pocket. Livery_Apron.png.
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    edge = (150, 150, 150, 255); cloth = (246, 246, 246, 255); shade = (222, 222, 222, 255)
+    d.line([(200, 120), (256, 40), (312, 120)], fill=edge, width=14)
+    d.polygon([(196, 110), (316, 110), (330, 236), (182, 236)], fill=cloth, outline=edge)
+    d.polygon([(150, 250), (362, 250), (392, 470), (120, 470)], fill=cloth, outline=edge)
+    d.rectangle([140, 230, 372, 262], fill=shade, outline=edge)
+    d.line([(140, 246), (100, 330)], fill=edge, width=10)
+    d.line([(372, 246), (412, 330)], fill=edge, width=10)
+    d.rounded_rectangle([206, 320, 306, 400], radius=8, fill=shade, outline=edge, width=4)
+    d.line([(128, 452), (384, 452)], fill=shade, width=12)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Livery_Apron.png')
+
+
+def net_torn():
+    # MENDING THE NETS (leviathan round 490): the coiled net, greyed and stained, with ragged holes bitten out of it
+    random.seed(490)
+    src = Image.open('Textures/OpenSeas/Fishing/NetCoiled.png').convert('RGBA')
+    im = src.copy()
+    px = im.load()
+    W, H = im.size
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = px[x, y]
+            if a == 0: continue
+            grey = (r + g + b) // 3
+            px[x, y] = ((r + grey * 2) // 3 - 6, (g + grey * 2) // 3 - 14, (b + grey * 2) // 3 - 16, a)
+    d = ImageDraw.Draw(im)
+    for k in range(5):      # holes: the teeth went through
+        cx, cy = random.randint(28, 100), random.randint(28, 100)
+        pts = [(cx + random.randint(-14, 14), cy + random.randint(-12, 12)) for _ in range(7)]
+        d.polygon(pts, fill=(0, 0, 0, 0))
+    for k in range(9):      # loose strands hanging out of the holes
+        x0, y0 = random.randint(24, 104), random.randint(24, 104)
+        d.line([(x0, y0), (x0 + random.randint(-16, 16), y0 + random.randint(6, 20))], fill=(150, 130, 105, 255), width=2)
+    for k in range(3):      # the dark of the whale on it
+        cx, cy = random.randint(36, 92), random.randint(36, 92)
+        for y in range(cy - 10, cy + 10):
+            for x in range(cx - 14, cx + 14):
+                if 0 <= x < W and 0 <= y < H and ((x - cx) / 14.0) ** 2 + ((y - cy) / 10.0) ** 2 < 1:
+                    r, g, b, a = px[x, y]
+                    if a: px[x, y] = (r * 2 // 3, g * 2 // 3, b * 3 // 4, a)
+    im.save('Textures/OpenSeas/Fishing/NetTorn.png')
+
+
+def net_mended():
+    # MENDING THE NETS: the coiled net with pale new cord knotted across where the whale tore it, and a black tooth tied on
+    random.seed(4901)
+    im = Image.open('Textures/OpenSeas/Fishing/NetCoiled.png').convert('RGBA')
+    d = ImageDraw.Draw(im)
+    for k in range(5):
+        cx, cy = random.randint(30, 98), random.randint(30, 98)
+        for j in range(-2, 3):
+            d.line([(cx - 12, cy + j * 5), (cx + 12, cy + j * 5 + random.randint(-2, 2))], fill=(236, 226, 196, 255), width=2)
+            d.line([(cx + j * 5, cy - 10), (cx + j * 5 + random.randint(-2, 2), cy + 10)], fill=(226, 214, 180, 255), width=2)
+        for j in range(-2, 3):
+            d.ellipse([cx + j * 5 - 2, cy + j * 5 - 2, cx + j * 5 + 2, cy + j * 5 + 2], fill=(200, 180, 140, 255))
+    d.polygon([(92, 22), (104, 24), (96, 48)], fill=(30, 28, 36, 255), outline=(90, 90, 100, 255))     # the tooth
+    d.line([(98, 24), (90, 14)], fill=(236, 226, 196, 255), width=2)
+    im.save('Textures/OpenSeas/Fishing/NetMended.png')
+
+
+def cook_portrait():
+    # TWO MONTHS RUNNING (round 494): a small framed portrait of a cook in a white cap, on a little easel foot
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(64, 100), (48, 122)], fill=(92, 62, 36, 255), width=4)        # easel legs
+    d.line([(64, 100), (80, 122)], fill=(92, 62, 36, 255), width=4)
+    d.rectangle([30, 14, 98, 104], fill=(150, 108, 44, 255), outline=(96, 66, 26, 255), width=3)     # gilt frame
+    d.rectangle([38, 22, 90, 96], fill=(58, 74, 96, 255))                  # the painted ground
+    d.rectangle([40, 24, 88, 94], outline=(196, 160, 80, 255))
+    d.chord([44, 78, 84, 118], 180, 360, fill=(236, 236, 230, 255))        # white coat shoulders, inside the frame
+    d.rectangle([38, 97, 90, 104], fill=(150, 108, 44, 255))
+    d.ellipse([52, 48, 76, 76], fill=(222, 178, 140, 255))                  # face
+    d.ellipse([57, 58, 60, 61], fill=(40, 30, 30, 255)); d.ellipse([67, 58, 70, 61], fill=(40, 30, 30, 255))
+    d.arc([58, 62, 70, 70], 20, 160, fill=(120, 60, 50, 255), width=2)      # a proud little smile
+    d.rectangle([52, 40, 76, 50], fill=(248, 248, 244, 255))                # the cook's cap
+    d.ellipse([48, 26, 80, 46], fill=(248, 248, 244, 255))
+    d.ellipse([60, 8, 68, 16], fill=(214, 172, 66, 255))                    # a gold star on the frame's top
+    im.save(OUT + 'CookPortrait.png')
+
+
+def trophy_ladle():
+    # THE TROPHY LADLE (round 497): a silver ladle hung on a little wooden stand, an engraved brass plate under it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([30, 108, 98, 120], fill=(110, 72, 40, 255), outline=(70, 44, 24, 255))     # the base
+    d.rectangle([60, 18, 68, 110], fill=(124, 82, 46, 255), outline=(80, 52, 28, 255))      # the post
+    d.rectangle([44, 14, 84, 22], fill=(124, 82, 46, 255), outline=(80, 52, 28, 255))       # the arm
+    d.ellipse([70, 20, 76, 26], fill=(150, 150, 150, 255))                                  # the hook
+    d.line([(73, 24), (82, 74)], fill=(200, 204, 210, 255), width=5)                         # the handle
+    d.line([(74, 24), (83, 74)], fill=(240, 242, 246, 255), width=1)
+    d.ellipse([66, 70, 100, 96], fill=(196, 200, 208, 255), outline=(130, 134, 142, 255), width=2)   # the bowl
+    d.ellipse([72, 74, 86, 82], fill=(250, 252, 255, 255))                                  # its shine
+    d.rectangle([36, 94, 60, 106], fill=(204, 160, 64, 255), outline=(150, 110, 40, 255))   # the engraved plate
+    for y in (98, 102):
+        d.line([(40, y), (56, y)], fill=(130, 92, 30, 255), width=1)
+    d.polygon([(44, 40), (47, 48), (56, 48), (49, 53), (52, 61), (44, 56), (36, 61), (39, 53), (32, 48), (41, 48)], fill=(220, 176, 60, 255))     # a star on the post
+    im.save(OUT + 'TrophyLadle.png')
+
+
+def whale_oil():
+    # THE WHALE-OIL LAMP (leviathan round 500): a stoppered clay jar of pale gold oil, a blue-green gleam on its shoulder
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([30, 40, 98, 116], fill=(150, 104, 66, 255), outline=(96, 62, 36, 255), width=3)     # the jar's belly
+    d.rectangle([50, 24, 78, 48], fill=(150, 104, 66, 255), outline=(96, 62, 36, 255), width=3)    # its neck
+    d.rectangle([52, 12, 76, 26], fill=(180, 140, 92, 255), outline=(110, 80, 46, 255), width=2)   # the cork
+    d.ellipse([40, 62, 88, 106], fill=(214, 186, 96, 255))                                        # the oil seen through a glaze window
+    d.ellipse([48, 70, 64, 82], fill=(120, 240, 210, 200))                                        # the cold gleam
+    d.arc([36, 44, 92, 112], 200, 260, fill=(120, 240, 210, 255), width=3)
+    d.line([(44, 36), (84, 36)], fill=(96, 62, 36, 255), width=2)                                 # the cord round the neck
+    d.polygon([(84, 36), (94, 50), (88, 52)], fill=(96, 62, 36, 255))
+    im.save(OUT + 'WhaleOil.png')
+
+
+def scroll_seal():
+    # SIGNED IN GOLD (round 501): a red wax seal with a gold rim and a fish pressed into it, for the scroll's paper
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    random.seed(501)
+    pts = []
+    import math
+    for k in range(18):
+        a = k / 18.0 * 2 * math.pi
+        r = 28 + random.randint(-3, 2)
+        pts.append((32 + r * math.cos(a), 32 + r * math.sin(a)))
+    d.polygon(pts, fill=(160, 24, 28, 255))                              # the spill of wax
+    d.ellipse([10, 10, 54, 54], fill=(186, 34, 36, 255), outline=(216, 176, 74, 255), width=3)     # the gold rim
+    d.ellipse([16, 16, 48, 48], outline=(130, 16, 20, 255), width=2)
+    d.ellipse([22, 26, 40, 38], fill=(120, 14, 18, 255))                 # a fish pressed in
+    d.polygon([(40, 32), (47, 26), (47, 38)], fill=(120, 14, 18, 255))
+    d.ellipse([25, 29, 28, 32], fill=(216, 176, 74, 255))
+    im.save(OUT + 'ScrollSeal.png')
+
+
+def scarred_scale():
+    # THE WHALE'S PLATE, RETURNED (leviathan round 510): a broad grey-blue shard of scale, ridged, with an old
+    # pale scar across it and a wet gleam at the top edge
+    import math
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    random.seed(510)
+    pts = []
+    for k in range(14):
+        a = math.pi * (0.95 + k / 13.0 * 1.1)                  # a fan-shaped shard, round on top, broken below
+        r = 52 + random.randint(-3, 3)
+        pts.append((64 + r * math.cos(a) * 1.05, 84 + r * math.sin(a)))
+    pts += [(112, 92), (94, 104), (82, 98), (66, 112), (50, 100), (34, 108), (16, 92)]
+    d.polygon(pts, fill=(78, 102, 122, 255), outline=(40, 54, 70, 255))
+    for k in range(5):                                       # the growth ridges
+        r = 12 + k * 9
+        d.arc([64 - r * 1.05, 84 - r, 64 + r * 1.05, 84 + r], 200, 340, fill=(54, 74, 92, 255), width=3)
+    d.line([(30, 56), (52, 66), (70, 60), (96, 76)], fill=(206, 214, 214, 255), width=4)   # the old scar
+    d.line([(30, 56), (52, 66), (70, 60), (96, 76)], fill=(150, 160, 166, 255), width=1)
+    d.arc([22, 34, 106, 120], 215, 250, fill=(150, 236, 220, 220), width=4)                # the wet gleam
+    im.save(OUT + 'ScarredScale.png')
+
+
+def birthday_candle():
+    # CANDLES IN STOCK (round 511): a short fat cream candle with a red spiral, a black wick and a small flame
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([18, 50, 46, 58], fill=(0, 0, 0, 60))                                   # shadow
+    d.rectangle([22, 24, 42, 54], fill=(240, 228, 196, 255), outline=(150, 126, 90, 255), width=2)
+    d.ellipse([22, 20, 42, 28], fill=(250, 240, 214, 255), outline=(150, 126, 90, 255), width=2)
+    for k in range(4):                                                                 # the red spiral
+        y = 28 + k * 7
+        d.line([(23, y + 5), (41, y)], fill=(196, 48, 48, 255), width=3)
+    d.line([(32, 24), (32, 16)], fill=(30, 26, 24, 255), width=2)                      # the wick
+    d.ellipse([28, 4, 36, 17], fill=(255, 200, 80, 255))                               # the flame
+    d.ellipse([30, 9, 34, 16], fill=(255, 246, 200, 255))
+    im.save(OUT + 'BirthdayCandle.png')
+
+
+def bar_tally():
+    # TALLY ON THE COUNTER (round 517): one notch cut into the bar's lacquer, a dark groove with a pale worn edge
+    W, H = 16, 64
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(4, 3), (12, 3), (10, 61), (6, 61)], fill=(26, 16, 12, 255))          # the groove
+    d.line([(4, 3), (6, 61)], fill=(222, 196, 140, 255), width=2)                    # the cut edge, catching light
+    d.line([(12, 3), (10, 61)], fill=(120, 80, 52, 255), width=1)
+    im.save(OUT + 'BarTally.png')
+
+
+def whale_relics():
+    # THE TOOTH ON THE NET (leviathan round 520): three things the whale-mended net brings up that are not fish, each
+    # mounted on a dark board to hang behind the counter: a shed tooth, a scrap of scarred hide, a giant barnacle
+    import math
+    def board(d):
+        d.rounded_rectangle([14, 14, 114, 114], radius=10, fill=(52, 36, 28, 255), outline=(30, 20, 14, 255), width=3)
+        for x, y in ((22, 22), (106, 22), (22, 106), (106, 106)):
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(170, 150, 110, 255))
+    # the tooth: a long curved ivory cone, root dark, tip worn
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    pts = []
+    for k in range(21):
+        t = k / 20.0
+        cx = 40 + 50 * t + 14 * math.sin(t * math.pi)
+        cy = 96 - 70 * t
+        w = 14 * (1 - t) + 1.5
+        pts.append((cx, cy, w))
+    left = [(x - w, y) for x, y, w in pts]; right = [(x + w, y) for x, y, w in pts][::-1]
+    d.polygon(left + right, fill=(232, 222, 196, 255), outline=(150, 136, 104, 255))
+    d.polygon([(26, 96), (54, 96), (50, 106), (30, 106)], fill=(140, 104, 76, 255))          # the root
+    for k in range(4, 18, 4):
+        x, y, w = pts[k]; d.line([(x - w + 2, y), (x + w - 2, y - 2)], fill=(196, 184, 150, 255), width=1)
+    im.save(OUT + 'WhaleTooth.png')
+    # the hide: a ragged grey-blue patch with a pale scar, nailed on
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    random.seed(520)
+    pts = []
+    for k in range(16):
+        a = k / 16.0 * 2 * math.pi
+        r = 38 + random.randint(-7, 5)
+        pts.append((64 + r * math.cos(a), 64 + r * 0.85 * math.sin(a)))
+    d.polygon(pts, fill=(70, 88, 104, 255), outline=(36, 46, 58, 255))
+    for k in range(9):
+        x = random.randint(36, 92); y = random.randint(40, 88)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(92, 112, 128, 255))
+    d.line([(38, 50), (60, 66), (74, 60), (94, 80)], fill=(214, 206, 196, 255), width=5)
+    d.line([(38, 50), (60, 66), (74, 60), (94, 80)], fill=(160, 150, 144, 255), width=1)
+    for x, y in pts[::4]:
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(120, 120, 126, 255))                   # the nails
+    im.save(OUT + 'WhaleHide.png')
+    # the barnacle: a rough white-grey volcano of plates with a dark mouth
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    d.ellipse([24, 30, 104, 108], fill=(176, 172, 160, 255), outline=(110, 104, 96, 255), width=3)
+    for k in range(6):
+        a = k / 6.0 * 2 * math.pi
+        x = 64 + 26 * math.cos(a); y = 69 + 24 * math.sin(a)
+        d.polygon([(64, 69), (x - 10 * math.sin(a), y + 10 * math.cos(a)), (x + 10 * math.sin(a), y - 10 * math.cos(a))], fill=(206, 202, 190, 255), outline=(130, 124, 114, 255))
+    d.ellipse([52, 58, 76, 80], fill=(40, 34, 36, 255))
+    d.ellipse([56, 62, 72, 76], fill=(70, 30, 40, 255))
+    im.save(OUT + 'WhaleBarnacle.png')

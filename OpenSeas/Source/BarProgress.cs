@@ -29,6 +29,13 @@
 //
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
 // Every trader buys bottled soy sauce (OS_SoySauce) too: it is the colony's plain export from the bar's garden.
+//
+// THE TROPHY LADLE (ladle; GiveLadle from CookOffEnd; Building_TrophyLadle, OS_TrophyLadle). The winner of a cook-off
+// is given a silver ladle on a little stand, with the score engraved, set down by the bar nearest them (on a free cell
+// within a few steps, else beside it to be installed where one likes). There is one ladle: when the other cook wins
+// a later cook-off, it changes hands, the engraving is redone, and how many times it has changed hands is kept.
+// A ladle that is lost or destroyed is made again at the next win. Its label names the holder. A draw keeps it where
+// it is.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +55,7 @@ namespace OpenSeas
         public ThingDef fishOfDay;
         public ThingDef outingFish;         // STAFF OUTING: what the staff caught on the day off, to be tomorrow's fish of the day
         public int outingDay = -1;          // the day (as fishDay counts) whose fish of the day is the staff's own catch
+        public ThingDef wholeFish;          // WHOLE FISH, WHOLE TABLE: a fish every diner ate of last night, to be tomorrow's fish of the day
         public int fishDay = -1;
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
@@ -100,6 +108,7 @@ namespace OpenSeas
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
+        public string sealName;                                     // SIGNED IN GOLD (FameScroll.cs): the name the scroll's seal is beside
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
         public List<int> noteIds = new List<int>();                // LAPSED REGULARS: those a cook has written to, until they next eat
@@ -117,6 +126,8 @@ namespace OpenSeas
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
+        public List<int> bottlePoured = new List<int>();       // DUSTY BOTTLE: the tick each kept bottle was last poured from
+        public List<int> bottleWord = new List<int>();         // DUSTY BOTTLE: the tick its keeper was sent word (-1: not)
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         // A CARD FROM THE BAR (missed, missedDay, missedBar, cardDue, cardCalled): the regular whose birthday was last
         // missed, the day it was, the bar that missed it, and when they answer the card (-1: none sent).
@@ -124,6 +135,12 @@ namespace OpenSeas
         public int missedDay = -1, cardDue = -1;
         public Building_SushiBar missedBar;
         public bool cardCalled;
+        public Pawn cardTipFor;         // WHAT THE CARD SAID: a fine card was answered; this regular tips half again on that visit
+        public int cardSocial = -1;     // the Social of the host who wrote the card that is out (-1: no card out)
+        public Pawn belated;            // BELATED CANDLE: the regular who came back after a card, owed a candle
+        public Building_SushiBar belatedBar;
+        public int belatedDay = -1;
+        public bool belatedLit;
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
@@ -160,8 +177,22 @@ namespace OpenSeas
             return true;
         }
 
+        // THE SECOND PLATE SIGNS (LateSign, from Building_SushiBar.Finished): a name on the scroll whose first plate was
+        // eaten by an ordinary diner may still be signed by the critic or a magnate who later eats a plate of it for five
+        // stars. The note gains ", signed by X, the critic (or a magnate), on a later plate", worth the same as any
+        // signature (and the gold, and the seal, if it is the first). Once signed, a name is not signed again.
+        public bool LateSign(string name, string signer)
+        {
+            if (name.NullOrEmpty() || famed == null || famedNote == null) return false;
+            int at = famed.LastIndexOf(name);
+            if (at < 0 || at >= famedNote.Count || famedNote[at].NullOrEmpty() || famedNote[at].Contains(SignedMark)) return false;
+            famedNote[at] = famedNote[at] + SignedMark + signer + ", on a later plate";
+            return true;
+        }
+
         // THE DINER SIGNS TOO: how many names on the scroll carry a signature (the note says "signed by").
         public const string SignedMark = ", signed by ";
+        public const string GoldMark = ", the bar's first diner";      // THE FIRST DINER RETURNS: such a note is written in gold
         public int FameSigned()
         {
             if (famedNote == null) return 0;
@@ -285,6 +316,7 @@ namespace OpenSeas
             Pawn a, b; int an, bn;
             if (!CookScore(map, out a, out an, out b, out bn)) return null;
             if (an == bn) return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". Level: neither gives way.";
+            if (Truce(a, b)) return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". But they are talking in the kitchen, not keeping score, for " + ((truceUntil - Find.TickManager.TicksGame) / (float)GenDate.TicksPerDay).ToString("0") + " days more.";      // KITCHEN TALK
             return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". " + a.LabelShort + " is proud to be ahead; " + b.LabelShort + " is driven, and cooks a tenth faster.";
         }
 
@@ -298,6 +330,7 @@ namespace OpenSeas
                 if (!maps[i].IsPlayerHome) continue;
                 Pawn a, b; int an, bn;
                 if (!CookScore(maps[i], out a, out an, out b, out bn) || an == bn) continue;
+                if (Truce(a, b)) continue;      // KITCHEN TALK: no pride, no drive
                 if (pride != null && a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(pride);
                 if (drive != null && b.health != null)
                 {
@@ -314,6 +347,88 @@ namespace OpenSeas
         // trick: a good piece of Cooking experience for the one behind, and each thinks better of the other for
         // ten days. Once a day at most, a map.
         public int teachDay = -1;
+
+        // THE TRICK SHOWS (trickTo, trickFrom; set in Teach; TrickFor and TrickShown from Building_SushiBar.Finished's
+        // scroll note; OS_TrickOnTheScroll). The cook who was shown a trick carries it into their next named dish to be
+        // written on the scroll of names: its line reads "cooked by X after a trick of Y's". The teacher has a small share
+        // of its praise: a good memory, a little Cooking learned from seeing it work, and a note over them. Then the trick
+        // is spent; a new one shown before it is used replaces it. Saved.
+        public string trickTo, trickFrom;
+
+        // KITCHEN TALK (trickPair, trickCount, truceA, truceB, truceUntil; counted in Teach; Truce, in RivalCooks;
+        // KitchenTalk from Dishes' cooking postfix in Cooking.cs). Two rival cooks who have shared three tricks (the
+        // same two, whichever showed which) stop being rivals for a quadrum: the one ahead is not proud and the one
+        // behind is not driven (the drive they had is taken off), and a dish either of them cooks while the other is in
+        // the same room comes out a step finer one time in five, with a note ("kitchen talk"). The count starts again
+        // after. Saved.
+        public string trickPair, truceA, truceB;
+        public int trickCount, truceUntil = -1;
+        static string PairKey(Pawn a, Pawn b)
+        {
+            string x = a.LabelShort, y = b.LabelShort;
+            return string.CompareOrdinal(x, y) < 0 ? x + "|" + y : y + "|" + x;
+        }
+        public bool Truce(Pawn a, Pawn b)
+        {
+            if (a == null || b == null || truceUntil < Find.TickManager.TicksGame) return false;
+            string x = a.LabelShort, y = b.LabelShort;
+            return (x == truceA && y == truceB) || (x == truceB && y == truceA);
+        }
+        void SharedTrick(Pawn a, Pawn b)
+        {
+            string key = PairKey(a, b);
+            if (key != trickPair) { trickPair = key; trickCount = 0; }
+            trickCount++;
+            if (trickCount < 3 || Truce(a, b)) return;
+            trickCount = 0;
+            truceA = a.LabelShort; truceB = b.LabelShort;
+            truceUntil = Find.TickManager.TicksGame + 15 * GenDate.TicksPerDay;
+            HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
+            Pawn[] both = { a, b };
+            for (int i = 0; i < both.Length; i++)
+            {
+                Hediff h = drive == null || both[i].health == null ? null : both[i].health.hediffSet.GetFirstHediffOfDef(drive);
+                if (h != null) both[i].health.RemoveHediff(h);
+            }
+            Find.LetterStack.ReceiveLetter("Kitchen talk", a.LabelShort + " and " + b.LabelShort + " have shown each other three tricks now, and somewhere in it they stopped keeping score. For a quadrum they are not rivals: neither is proud nor driven, and when both are in the kitchen, the talk over the stove now and then lifts a dish a step.", LetterDefOf.PositiveEvent, new LookTargets(new List<Pawn> { a, b }));
+        }
+
+        // KITCHEN TALK: a dish just cooked, by one of the two, with the other in the room.
+        public static void KitchenTalk(Thing dish, Pawn cook)
+        {
+            BarWorld w = Get;
+            if (w == null || dish == null || cook == null || !cook.Spawned || w.truceUntil < Find.TickManager.TicksGame) return;
+            string other = cook.LabelShort == w.truceA ? w.truceB : cook.LabelShort == w.truceB ? w.truceA : null;
+            if (other == null) return;
+            Room room = cook.GetRoom();
+            if (room == null) return;
+            Pawn mate = null;
+            foreach (Pawn c in cook.Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == other) { mate = c; break; }
+            if (mate == null || mate.GetRoom() != room || !Rand.Chance(0.2f)) return;
+            CompQuality cq = dish.TryGetComp<CompQuality>();
+            if (cq == null || cq.Quality >= QualityCategory.Legendary) return;
+            cq.SetQuality(cq.Quality + 1, ArtGenerationContext.Colony);
+            MoteMaker.ThrowText(cook.DrawPos, cook.Map, "Kitchen talk: a step finer", new Color(0.85f, 1f, 0.85f), 4f);
+        }
+        public string TrickFor(string cook)
+        {
+            return !cook.NullOrEmpty() && cook == trickTo && !trickFrom.NullOrEmpty() ? " after a trick of " + trickFrom + "'s" : "";
+        }
+        public void TrickShown(string dish, Map map)
+        {
+            string teacher = trickFrom, pupil = trickTo;
+            trickTo = null; trickFrom = null;
+            Pawn t = null;
+            if (map != null) foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == teacher) { t = c; break; }
+            if (t != null)
+            {
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TrickOnTheScroll");
+                if (th != null && t.needs != null && t.needs.mood != null) t.needs.mood.thoughts.memories.TryGainMemory(th);
+                if (t.skills != null) t.skills.Learn(SkillDefOf.Cooking, 400f, false, false);
+                MoteMaker.ThrowText(t.DrawPos, map, "My trick, on the scroll", new Color(1f, 0.95f, 0.7f), 4f);
+            }
+            Messages.Message("\"" + dish + "\" is on the scroll of names, cooked by " + pupil + " after a trick of " + teacher + "'s. " + teacher + " has a share of the praise.", t != null ? new LookTargets(t) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
 
         static bool AtLooseEnd(Pawn p)
         {
@@ -345,6 +460,9 @@ namespace OpenSeas
                 }
                 if (!kitchen || !Rand.Chance(0.25f)) continue;
                 teachDay = day;
+                trickTo = b.LabelShort; trickFrom = a.LabelShort;      // THE TRICK SHOWS
+                try { SharedTrick(a, b); }       // KITCHEN TALK
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] kitchen talk, the truce: " + e, 81223919); }
                 if (b.skills != null) b.skills.Learn(SkillDefOf.Cooking, 1500f, false, false);
                 ThoughtDef shown = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ShownATrick");
                 if (shown != null)
@@ -367,12 +485,22 @@ namespace OpenSeas
         // higher total wins: the winner is glad of it for ten days and learns from it, the loser is stung and
         // driven (OS_CookOffWon, OS_CookOffLost, OS_CookDrive). A draw honours both. The board shows the running
         // score.
+        public Building_TrophyLadle ladle;          // THE TROPHY LADLE: the one ladle, wherever it is
         public Pawn offA, offB;
         public float offStarsA, offStarsB;
         public int offPlatesA, offPlatesB, offUntil = -1, offQuadrum = -1;
         public const int OffPlates = 3;
 
         public bool CookOffOn { get { return offUntil >= 0 && offA != null && offB != null; } }
+
+        // COOK-OFF CROWD (SushiBar.cs): which of the two cooked it, by name, while one is being judged; null if neither.
+        public Pawn InCookOff(string cook)
+        {
+            if (!CookOffOn || cook.NullOrEmpty()) return null;
+            if (offA.LabelShort == cook) return offA;
+            if (offB.LabelShort == cook) return offB;
+            return null;
+        }
 
         // Why a cook-off cannot be called here now; null if it can.
         public string CookOffBlocked(Map map)
@@ -437,6 +565,49 @@ namespace OpenSeas
             HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
             if (drive != null && l.health != null && !l.Dead && l.health.hediffSet.GetFirstHediffOfDef(drive) == null) l.health.AddHediff(drive);
             Find.LetterStack.ReceiveLetter(w.LabelShort + " wins the cook-off", "The cook-off is judged: " + score + ".\n\n" + w.LabelShort + " has won it, and will be glad of that for some time. " + l.LabelShort + " is stung, and will cook the faster for it.", LetterDefOf.PositiveEvent, new LookTargets(w));
+            try { GiveLadle(w, score); }       // THE TROPHY LADLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy ladle: " + e, 81223918); }
+        }
+
+        // THE TROPHY LADLE: to the winner, new or changing hands.
+        void GiveLadle(Pawn w, string score)
+        {
+            if (ladle != null && !ladle.Destroyed)
+            {
+                string had = ladle.holder;
+                if (had == w.LabelShort) { ladle.score = score; ladle.defended++; Messages.Message(w.LabelShort + " keeps the trophy ladle, and the new score is engraved under the old.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false); return; }
+                ladle.holder = w.LabelShort; ladle.score = score; ladle.changed++; ladle.defended = 0;
+                Thing at = ladle.SpawnedParentOrMe;
+                if (at != null && at.Spawned) MoteMaker.ThrowText(at.DrawPos, at.Map, "The ladle is " + w.LabelShort + "'s now", new Color(1f, 0.9f, 0.6f), 5f);
+                Messages.Message("The trophy ladle changes hands: " + (had ?? "its holder") + " has lost it to " + w.LabelShort + ". The engraving is redone.", at != null && at.Spawned ? new LookTargets(at) : new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_TrophyLadle");
+            if (def == null || w == null || !w.Spawned) return;
+            Building_TrophyLadle made = ThingMaker.MakeThing(def) as Building_TrophyLadle;
+            if (made == null) return;
+            made.holder = w.LabelShort; made.score = score;
+            made.SetFactionDirect(Faction.OfPlayer);
+            Map map = w.Map;
+            Building_SushiBar near = null; float nd = 0f;
+            foreach (Building_SushiBar b in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                float d = b.Position.DistanceToSquared(w.Position);
+                if (near != null && d >= nd) continue;
+                near = b; nd = d;
+            }
+            IntVec3 from = near != null ? near.Position : w.Position, cell = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(from, 4.9f, false))
+            {
+                if (!c.InBounds(map) || (near != null && c == near.InteractionCell) || !c.Standable(map) || c.GetThingList(map).Count > 0) continue;
+                cell = c; break;
+            }
+            Thing put = made;
+            if (cell.IsValid) GenSpawn.Spawn(made, cell, map);
+            else { put = MinifyUtility.MakeMinified(made); if (put == null || !GenPlace.TryPlaceThing(put, from, map, ThingPlaceMode.Near)) return; }
+            ladle = made;
+            MoteMaker.ThrowText(put.DrawPos, map, "The trophy ladle", new Color(1f, 0.9f, 0.6f), 5f);
+            Messages.Message(w.LabelShort + " is given the trophy ladle, with the score engraved" + (near != null ? ", and it is hung by " + near.Label : "") + ". If the other cook wins the next cook-off, it changes hands.", new LookTargets(put), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static void Gain(Pawn p, ThoughtDef th)
@@ -504,6 +675,13 @@ namespace OpenSeas
                     Messages.Message("The fish of the day is " + fishOfDay.label + ", which the bar's own staff caught on their day off. Diners tip double and a quarter for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
+                if (wholeFish != null)
+                {
+                    // WHOLE FISH, WHOLE TABLE: by popular demand
+                    fishOfDay = wholeFish; wholeFish = null;
+                    Messages.Message("The fish of the day is " + fishOfDay.label + ", by popular demand: every diner at the bar ate of it last night. Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
                 Messages.Message("The fish of the day is " + fishOfDay.label + ". Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] picking the fish of the day: " + e, 81223380); }
@@ -517,6 +695,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref fishOfDay, "fishOfDay");
             Scribe_Defs.Look(ref outingFish, "outingFish");
             Scribe_Values.Look(ref outingDay, "outingDay", -1);
+            Scribe_Defs.Look(ref wholeFish, "wholeFish");
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);
@@ -570,6 +749,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref missedDay, "missedDay", -1);
             Scribe_Values.Look(ref cardDue, "cardDue", -1);
             Scribe_Values.Look(ref cardCalled, "cardCalled");
+            Scribe_References.Look(ref cardTipFor, "osCardTipFor");
+            Scribe_Values.Look(ref cardSocial, "osCardSocial", -1);
+            Scribe_References.Look(ref belated, "osBelated");
+            Scribe_References.Look(ref belatedBar, "osBelatedBar");
+            Scribe_Values.Look(ref belatedDay, "osBelatedDay", -1);
+            Scribe_Values.Look(ref belatedLit, "osBelatedLit");
             Scribe_Values.Look(ref rivalName, "rivalName");
             Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);
             Scribe_Collections.Look(ref cardStamps, "cardStamps", LookMode.Value);
@@ -580,11 +765,19 @@ namespace OpenSeas
             Scribe_References.Look(ref offB, "offB");
             Scribe_Values.Look(ref offStarsA, "offStarsA");
             Scribe_Values.Look(ref offStarsB, "offStarsB");
+            Scribe_References.Look(ref ladle, "osLadle");
             Scribe_Values.Look(ref offPlatesA, "offPlatesA");
             Scribe_Values.Look(ref offPlatesB, "offPlatesB");
             Scribe_Values.Look(ref offUntil, "offUntil", -1);
             Scribe_Values.Look(ref offQuadrum, "offQuadrum", -1);
             Scribe_Values.Look(ref teachDay, "teachDay", -1);
+            Scribe_Values.Look(ref trickTo, "osTrickTo");
+            Scribe_Values.Look(ref trickFrom, "osTrickFrom");
+            Scribe_Values.Look(ref trickPair, "osTrickPair");
+            Scribe_Values.Look(ref trickCount, "osTrickCount");
+            Scribe_Values.Look(ref truceA, "osTruceA");
+            Scribe_Values.Look(ref truceB, "osTruceB");
+            Scribe_Values.Look(ref truceUntil, "osTruceUntil", -1);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
@@ -616,6 +809,7 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && threeHouses == null) threeHouses = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
+            Scribe_Values.Look(ref sealName, "osSealName");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
             Scribe_References.Look(ref guestCook, "guestCook");
@@ -656,6 +850,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref poachPrice, "poachPrice");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_Collections.Look(ref bottleLeft, "bottleLeft", LookMode.Value);
+            Scribe_Collections.Look(ref bottlePoured, "osBottlePoured", LookMode.Value);
+            Scribe_Collections.Look(ref bottleWord, "osBottleWord", LookMode.Value);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
             Scribe_Values.Look(ref birthdaysMissed, "birthdaysMissed");
@@ -768,7 +964,53 @@ namespace OpenSeas
         public static string SeasonLine(Map map)
         {
             int style = SeasonStyle(map);
-            return style == Diners.Any ? null : "In season: " + Diners.TasteLabel(style) + " (half a star more)";
+            if (style == Diners.Any) return null;
+            string next = LastDayOfSeason(map) ? NextSeasonName(map) : null;      // THE SEASON'S LAST DAY
+            return "In season: " + Diners.TasteLabel(style) + " (half a star more)" + (next != null ? ". Today only: the last of " + SeasonDishes(style) + " till " + next + ", at a quarter more" : "");
+        }
+        public static string SeasonDishes(int style)
+        {
+            return style == Diners.Raw ? "the raw fish" : style == Diners.Fried ? "the fried fish" : style == Diners.Grilled ? "the grilled fish" : style == Diners.Stew ? "the stews" : "the season's dishes";
+        }
+
+        // SEASONAL REGULAR (SushiBar.cs): true on the first day of a season on this map.
+        public static bool FirstDayOfSeason(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return false;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                return GenDate.Season(Find.TickManager.TicksAbs - 60000L, at) != GenLocalDate.Season(map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's first day: " + e, 81223874); }
+            return false;
+        }
+
+        // THE SEASON'S LAST DAY (SushiBar.cs, the price): true on the last day before the season turns on this map.
+        public static bool LastDayOfSeason(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return false;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                return GenDate.Season(Find.TickManager.TicksAbs + 60000L, at) != GenLocalDate.Season(map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's last day: " + e, 81223872); }
+            return false;
+        }
+        public static string NextSeasonName(Map map)
+        {
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                string s = GenDate.Season(Find.TickManager.TicksAbs + 60000L, at).ToString();
+                if (s.IndexOf("Spring", StringComparison.OrdinalIgnoreCase) >= 0) return "spring";
+                if (s.IndexOf("Summer", StringComparison.OrdinalIgnoreCase) >= 0) return "summer";
+                if (s.IndexOf("Fall", StringComparison.OrdinalIgnoreCase) >= 0) return "autumn";
+                if (s.IndexOf("Winter", StringComparison.OrdinalIgnoreCase) >= 0) return "winter";
+            }
+            catch (Exception) { }
+            return "next year";
         }
 
         static int LockOf(string recipe)
@@ -859,6 +1101,28 @@ namespace OpenSeas
         }
 
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
+
+        // THE TOOTH ON THE NET (FishingNet.cs): a whale relic hung within reach of the bar on the host's side of it,
+        // behind the counter, where the diners face it; or null
+        public static Thing WhaleRelicBehind(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return null;
+            IntVec3 back = bar.InteractionCell - bar.Position;
+            for (int n = 0; n < Building_FishingNet.RelicNames.Length; n++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_FishingNet.RelicNames[n]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Thing t = all[i];
+                    if (!t.Spawned || !t.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                    IntVec3 d = t.Position - bar.Position;
+                    if (d.x * back.x + d.z * back.z > 0) return t;
+                }
+            }
+            return null;
+        }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank") || Near(bar, ShowTankName); }
 
         // THE SHOW TANK (OS_ShowTank): a longer, lit tank. It is a fish tank in every way (TankDefs), and besides:
@@ -879,6 +1143,62 @@ namespace OpenSeas
                 if (b != null) tankDefs.Add(b);
             }
             return tankDefs;
+        }
+
+        // EEL CHOIR (SushiBar.cs): how many glowing fish (luminous, rainbow, stormborn) lie in the show tanks by this
+        // bar, and the tank with most of them.
+        public static int Choir(Building_SushiBar bar, out Thing loudest)
+        {
+            loudest = null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+            if (def == null || bar == null || !bar.Spawned) return 0;
+            int total = 0, best = 0;
+            List<Thing> tanks = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                int here = 0;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> things = c.GetThingList(bar.Map);
+                    for (int k = 0; k < things.Count; k++)
+                    {
+                        Thing t = things[k];
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                        if (g != null && Counterparts.Has(g.look, Counterparts.Glows)) here += t.stackCount;
+                    }
+                }
+                total += here;
+                if (here > best) { best = here; loudest = tank; }
+            }
+            return total;
+        }
+
+        // THE FISH THAT ORDERS (SushiBar.cs): a legendary fish lying in a show tank by this bar, or null.
+        public static Thing LegendaryInShowTank(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> tanks = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> here = c.GetThingList(bar.Map);
+                    for (int k = 0; k < here.Count; k++)
+                    {
+                        Thing t = here[k];
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                        if (g != null && g.grade >= FishGrade.Legendary) return t;
+                    }
+                }
+            }
+            return null;
         }
 
         // A rare fish in a show tank by this bar that nobody has come to see yet; it is marked as seen.
@@ -1012,13 +1332,55 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) n++;
             return n;
         }
+        // SIGN AT THE GATE: a signboard out of doors, beyond the six cells of the bar but within forty, that no bar has
+        // within its own six cells. The nearest such one to the bar.
+        public const float GateReach = 40f;
+        public static Thing GateSign(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            Map map = bar.Map;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            Thing best = null;
+            float bestD = 9999f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing s = all[i];
+                if (s == null || !s.Spawned || s.Position.Roofed(map)) continue;
+                float d = s.Position.DistanceTo(bar.Position);
+                if (d <= DecorRadius || d > GateReach || d >= bestD) continue;
+                bool claimed = false;
+                foreach (Building_SushiBar other in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (other.Position.InHorDistOf(s.Position, DecorRadius)) { claimed = true; break; }
+                if (claimed) continue;
+                best = s; bestD = d;
+            }
+            return best;
+        }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool CakeStandNear(Building_SushiBar bar) { return Near(bar, "OS_CakeStand"); }       // CAKE STAND
         public static bool StandbyStoolNear(Building_SushiBar bar) { return Near(bar, "OS_StandbyStool"); } // STANDBY STOOL
         public static bool RotaBoardNear(Building_SushiBar bar) { return Near(bar, "OS_RotaBoard"); }       // ROTA ON THE DOOR
         public static bool CushionNear(Building_SushiBar bar) { return Near(bar, "OS_CornerCushion"); }     // CORNER CUSHION
         public static bool SnackBowlNear(Building_SushiBar bar) { return Near(bar, "OS_SnackBowl"); }
-        public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }       // COURSE PACING       // SNACK BOWL ON THE COUNTER
+        public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }
+        public static bool StrongboxNear(Building_SushiBar bar) { return Near(bar, "OS_Strongbox"); }      // THE STRONGBOX
+        public static bool BroomNear(Building_SushiBar bar) { return Near(bar, "OS_Broom"); }      // BROOM BY THE DOOR
+        // WALL OF FIRSTS: framed things within six cells of the bar (the coin, the plaque, the framed firsts)
+        public static int Frames(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return 0;
+            string[] names = { "OS_LuckCoin", "OS_FoundingPlaque", "OS_FramedFirst" };
+            int n = 0;
+            for (int k = 0; k < names.Length; k++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(names[k]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) n++;
+            }
+            return n;
+        }       // COURSE PACING       // SNACK BOWL ON THE COUNTER
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
         public static bool ShelfNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName); }
@@ -1036,6 +1398,9 @@ namespace OpenSeas
         }
 
         public const int ScrollNames = 10;
+        // ASKED FOR BY NAME (SushiBar.cs): any scroll of names in the bar's decor reach, however few names are on it.
+        public static bool ScrollInReach(Building_SushiBar bar) { return Near(bar, "OS_FameScroll"); }
+
         public static bool ScrollNear(Building_SushiBar bar)
         {
             BarWorld w = BarWorld.Get;
@@ -1728,7 +2093,7 @@ namespace OpenSeas
         }
 
         // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).
-        static void Keep(Pawn p, bool keep)
+        public static void Keep(Pawn p, bool keep)
         {
             try
             {
@@ -1913,7 +2278,7 @@ namespace OpenSeas
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
             BottleSync(w);
             for (int i = w.bottleKeepers.Count - 1; i >= 0; i--)
-                if (w.bottleKeepers[i] == null || !w.regulars.Contains(w.bottleKeepers[i])) { w.bottleKeepers.RemoveAt(i); w.bottleLeft.RemoveAt(i); }
+                if (w.bottleKeepers[i] == null || !w.regulars.Contains(w.bottleKeepers[i])) DropBottle(w, i);
             return w.bottleKeepers.Contains(p);
         }
 
@@ -1923,11 +2288,11 @@ namespace OpenSeas
             if (w == null || p == null) return;
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
             BottleSync(w);
-            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) { w.bottleKeepers.Add(p); w.bottleLeft.Add(BottlePours); } }
+            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) { w.bottleKeepers.Add(p); w.bottleLeft.Add(BottlePours); w.bottlePoured.Add(Find.TickManager.TicksGame); w.bottleWord.Add(-1); } }
             else
             {
                 int at = w.bottleKeepers.IndexOf(p);
-                if (at >= 0) { w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at); }
+                if (at >= 0) DropBottle(w, at);
             }
         }
 
@@ -1940,6 +2305,73 @@ namespace OpenSeas
             if (w.bottleLeft == null) w.bottleLeft = new List<int>();
             while (w.bottleLeft.Count < w.bottleKeepers.Count) w.bottleLeft.Add(BottlePours / 2);
             while (w.bottleLeft.Count > w.bottleKeepers.Count) w.bottleLeft.RemoveAt(w.bottleLeft.Count - 1);
+            if (w.bottlePoured == null) w.bottlePoured = new List<int>();
+            if (w.bottleWord == null) w.bottleWord = new List<int>();
+            while (w.bottlePoured.Count < w.bottleKeepers.Count) w.bottlePoured.Add(Find.TickManager.TicksGame);       // DUSTY BOTTLE: older bottles count from now
+            while (w.bottlePoured.Count > w.bottleKeepers.Count) w.bottlePoured.RemoveAt(w.bottlePoured.Count - 1);
+            while (w.bottleWord.Count < w.bottleKeepers.Count) w.bottleWord.Add(-1);
+            while (w.bottleWord.Count > w.bottleKeepers.Count) w.bottleWord.RemoveAt(w.bottleWord.Count - 1);
+        }
+
+        static void DropBottle(BarWorld w, int at)
+        {
+            w.bottleKeepers.RemoveAt(at);
+            if (at < w.bottleLeft.Count) w.bottleLeft.RemoveAt(at);
+            if (w.bottlePoured != null && at < w.bottlePoured.Count) w.bottlePoured.RemoveAt(at);
+            if (w.bottleWord != null && at < w.bottleWord.Count) w.bottleWord.RemoveAt(at);
+        }
+
+        // DUSTY BOTTLE: a kept bottle not poured from for a quadrum gathers dust; its keeper is sent word, and comes
+        // within a few days or gives it up to the house (the bar that sent word takes its pours as house cups).
+        public const int DustyDays = 15, DustyAnswerDays = 3;
+
+        public static bool Dusty(int at)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return false;
+            BottleSync(w);
+            return at >= 0 && at < w.bottlePoured.Count && Find.TickManager.TicksGame - w.bottlePoured[at] >= DustyDays * 60000;
+        }
+
+        public static void Dust(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned) return;
+            BottleSync(w);
+            int now = Find.TickManager.TicksGame;
+            for (int i = w.bottleKeepers.Count - 1; i >= 0; i--)
+            {
+                Pawn p = w.bottleKeepers[i];
+                if (p == null) continue;
+                if (now - w.bottlePoured[i] < DustyDays * 60000) continue;
+                if (w.bottleWord[i] < 0)
+                {
+                    w.bottleWord[i] = now;
+                    Messages.Message(p.LabelShort + "'s bottle behind the bar has not been poured from in a quadrum and is gathering dust. Word has been sent to them: they have a few days to come for it, or it goes to the house.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (now - w.bottleWord[i] > DustyAnswerDays * 60000)
+                {
+                    int left = w.bottleLeft[i];
+                    DropBottle(w, i);
+                    bar.houseCups += left;
+                    Messages.Message(p.LabelShort + " never came for their dusty bottle. It has been given up to the house: " + left + (left == 1 ? " cup" : " cups") + " added to " + bar.Label + "'s own bottle.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (!p.Dead && !p.Spawned && bar.open && bar.Hours && Regulars.Bring(bar, p))
+                {
+                    Poured(w, i);       // they came: the dust is wiped off
+                    Messages.Message(p.LabelShort + " has come to " + bar.Label + " for their dusty bottle, and wiped it off.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+        }
+
+        // DUSTY BOTTLE: a pour, or a refill, wipes the dust off
+        static void Poured(BarWorld w, int at)
+        {
+            if (at < 0) return;
+            w.bottlePoured[at] = Find.TickManager.TicksGame;
+            w.bottleWord[at] = -1;
         }
 
         // One pour from this keeper's bottle; true if that was the last of it (the bottle is then gone).
@@ -1951,9 +2383,30 @@ namespace OpenSeas
             int at = w.bottleKeepers.IndexOf(p);
             if (at < 0) return false;
             w.bottleLeft[at]--;
+            Poured(w, at);
             if (w.bottleLeft[at] > 0) return false;
-            w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at);
+            DropBottle(w, at);
             return true;
+        }
+
+        // REFILL (SushiBar.cs): pours left in this keeper's bottle (0: none kept)
+        public static int BottleLeftOf(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return 0;
+            BottleSync(w);
+            int at = w.bottleKeepers.IndexOf(p);
+            return at >= 0 ? w.bottleLeft[at] : 0;
+        }
+
+        // REFILL: the next bottle takes the old one's place on the shelf, full
+        public static void RefillBottle(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            BottleSync(w);
+            int at = w.bottleKeepers.IndexOf(p);
+            if (at >= 0) { w.bottleLeft[at] = BottlePours; Poured(w, at); }
         }
 
         public static int BottleLeft(int at)

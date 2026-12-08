@@ -26,6 +26,14 @@
 // (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
 // good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
+// INK (CompDish.inked; set in Judge when a pot of ink went in; Ink.cs): "ink-black" in the label, a quarter more
+// in price (StatPart_DishQuality), and stacks only with its like.
+//
+// THE MIMIC ON THE PLATE (CompDish.restless; set in Judge; SushiBar.PlatesWalk). A dish made from a fish whose
+// counterpart heals itself (mutant, hardy: Counterparts.Regenerates) or that was a phantom is "restless": its
+// flesh has not understood that it is dead. It is labelled so, stacks only with its like, and at a sushi bar it
+// may get up off the counter (SushiBar.cs).
+//
 // MISO-GLAZED FISH (OS_Dish_Make_GrilledFishMiso; CompDish.glazed; in Judge). At the sushi counter a fish can
 // be grilled brushed with a tub of miso, young or aged. It is grilled fish still, labelled "miso-glazed", and
 // one quality step finer than the same fish grilled plain, as stock makes a stew a step finer (the two do not
@@ -93,7 +101,61 @@ namespace OpenSeas
             return (local ? "swims in " : "swims in the waters of ") + sb;
         }
 
+        // NEAREST WATER (the catch board, CatchBoard.cs): for a fish that does not swim here, the nearest world tile whose
+        // biome lists it, searched outward from this map's tile (up to three thousand tiles), with its distance and the
+        // days' sail at about five tiles a day. Kept for the day, per fish and map. Null when there is none in reach.
+        public const float SailTilesADay = 5f;
+        static Dictionary<string, string> nearestKept = new Dictionary<string, string>();
+        public static string NearestWater(ThingDef d, Map map)
+        {
+            if (d == null || map == null || IsSashimi(d) || SwimsHere(d, map)) return null;
+            Ensure();
+            List<string> names;
+            if (!waters.TryGetValue(d, out names) || names.Count == 0) return null;
+            string key = d.defName + "@" + map.uniqueID + "@" + GenDate.DaysPassed;
+            string kept;
+            if (nearestKept.TryGetValue(key, out kept)) return kept;
+            if (nearestKept.Count > 200) nearestKept.Clear();
+            string found = null;
+            try
+            {
+                RimWorld.Planet.PlanetTile start = map.Tile;
+                var seen = new HashSet<RimWorld.Planet.PlanetTile>();
+                var frontier = new Queue<RimWorld.Planet.PlanetTile>();
+                var near = new List<RimWorld.Planet.PlanetTile>();
+                seen.Add(start); frontier.Enqueue(start);
+                while (frontier.Count > 0 && seen.Count < 3000 && found == null)
+                {
+                    RimWorld.Planet.PlanetTile t = frontier.Dequeue();
+                    BiomeDef b = Find.WorldGrid[t].PrimaryBiome;
+                    if (t != start && b != null && names.Contains(b.label ?? b.defName))
+                    {
+                        float dist = Find.WorldGrid.ApproxDistanceInTiles(start, t);
+                        float days = Mathf.Max(0.5f, Mathf.Round(dist / SailTilesADay * 2f) / 2f);
+                        RimWorld.Planet.Settlement s = Find.WorldObjects.SettlementAt(t);
+                        found = "nearest: " + (s != null ? s.LabelCap + "'s " : "") + b.label + " waters, " + Mathf.RoundToInt(dist) + " tiles off, about " + days.ToString("0.#") + (days == 1f ? " day's" : " days'") + " sail";
+                        break;
+                    }
+                    near.Clear();
+                    Find.WorldGrid.GetTileNeighbors(t, near);
+                    for (int i = 0; i < near.Count; i++) if (seen.Add(near[i])) frontier.Enqueue(near[i]);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nearest water: " + e, 81223903); }
+            nearestKept[key] = found;
+            return found;
+        }
+
         // Do this map's waters list this fish as a catch?
+        // THE WHALE'S PLATE, RETURNED (SushiBar.cs): a fish some biome lists as a catch, but not this map's
+        public static bool FromOtherWaters(ThingDef d, Map map)
+        {
+            if (d == null || IsSashimi(d)) return false;
+            Ensure();
+            List<string> names;
+            return waters.TryGetValue(d, out names) && names.Count > 0 && !SwimsHere(d, map);
+        }
+
         public static bool SwimsHere(ThingDef d, Map map)
         {
             if (d == null || map == null || map.Biome == null) return false;
@@ -239,10 +301,15 @@ namespace OpenSeas
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
         public bool released;           // RESERVED FOR THE BAR: a named dish the colony may eat at home after all
+        public bool straggler;          // STAFF EAT THE STRAGGLERS (SushiBar.cs): released at closing, almost gone; eaten, it is not lost
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
         public bool boat;               // CATCH OF THE HOUR (SushiBar.cs): its fish was landed within the hour of cooking, and was not from a tank
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
+        public bool restless;           // THE MIMIC ON THE PLATE: cut from a fish that heals itself, or a phantom
+        public bool inked;              // INK: made black with squid ink
+        public bool breathed;           // THE SLICK IN THE SOUP (Leviathan.cs): its stock was breathed on by ambergris
+        public string madeOn;           // CARD IN THE CASE (DisplayCase.cs): the day it was cooked, as written on the card; null on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -254,16 +321,24 @@ namespace OpenSeas
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref madeBy, "osMadeBy");
             Scribe_Values.Look(ref released, "osReleased");
+            Scribe_Values.Look(ref straggler, "osStraggler");
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref age, "osAge", -1f);
             Scribe_Values.Look(ref boat, "osBoat");
             Scribe_Values.Look(ref glazed, "osGlazed");
+            Scribe_Values.Look(ref restless, "osRestless");
+            Scribe_Values.Look(ref inked, "osInked");
+            Scribe_Values.Look(ref breathed, "osBreathed");
+            Scribe_Values.Look(ref madeOn, "osMadeOn");
         }
 
         // A named dish says so wherever it is labelled.
         public override string TransformLabel(string label)
         {
             if (glazed) label = "miso-glazed " + label;       // MISO-GLAZED FISH
+            if (restless) label = "restless " + label;        // THE MIMIC ON THE PLATE
+            if (inked) label = "ink-black " + label;          // INK
+            if (breathed) label = "ambergris-breathed " + label;      // THE SLICK IN THE SOUP
             return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
@@ -271,14 +346,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked && o.breathed == breathed && o.straggler == straggler;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.breathed = breathed; o.madeOn = madeOn; o.straggler = straggler; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -342,6 +417,11 @@ namespace OpenSeas
             try
             {
                 BarWorld w = name.NullOrEmpty() ? null : BarWorld.Get;
+                if (straggler && ingester != null && ingester.Faction == Faction.OfPlayer)      // STAFF EAT THE STRAGGLERS: the staff's, not lost
+                {
+                    if (ingester.Spawned) MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "The last of \"" + name + "\"", new Color(0.9f, 0.85f, 0.6f), 3.5f);
+                    w = null;
+                }
                 if (w != null && ingester != null) w.Lost(name, "eaten by " + ingester.LabelShort);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost dish eaten: " + e, 81223469); }
@@ -391,7 +471,7 @@ namespace OpenSeas
         public override void TransformValue(StatRequest req, ref float val)
         {
             CompDish d = Of(req);
-            if (d != null) val *= DishFactor(d) * MeatFactor(d);
+            if (d != null) val *= DishFactor(d) * MeatFactor(d) * (d.inked ? 1.25f : 1f);      // INK: a quarter more
         }
 
         public override string ExplanationPart(StatRequest req)
@@ -401,6 +481,7 @@ namespace OpenSeas
             float a = DishFactor(d), b = MeatFactor(d);
             string s = null;
             if (a != 1f) s = "Dish quality (" + d.Quality.GetLabel() + "): x" + a.ToString("0.##");
+            if (d.inked) s = (s == null ? "" : s + "\n") + "Squid ink: x1.25";
             if (b != 1f) s = (s == null ? "" : s + "\n") + "Meat quality (" + FishGrade.GradeLabel(FishGrade.Clamp(d.grade)) + "): x" + b.ToString("0.##");
             return s;
         }
@@ -459,6 +540,7 @@ namespace OpenSeas
                 if (__0.Faction != Faction.OfPlayer && !__0.IsPrisonerOfColony) return;
                 CompDish d = __1.TryGetComp<CompDish>();
                 if (d != null && d.Reserved) __result = false;
+                else if ((d == null || !d.released) && Building_SushiBar.MasterKept(__1)) __result = false;      // RESERVE THE MASTERWORKS (SushiBar.cs)
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reserved for the bar: " + e, 81223590); }
         }
@@ -529,12 +611,14 @@ namespace OpenSeas
                 }
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) made.madeBy = cook.LabelShort; } }
+                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) { made.madeBy = cook.LabelShort; try { Building_SushiBar.DishCooked(cook); } catch (Exception) { } try { if (cook.MapHeld != null) made.madeOn = "day " + (GenLocalDate.DayOfYear(cook.MapHeld) + 1) + " of the year " + GenLocalDate.Year(cook.MapHeld); } catch (Exception) { } } try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } try { BarWorld.KitchenTalk(t, cook); } catch (Exception ke) { Log.ErrorOnce("[Open Seas] kitchen talk: " + ke, 81223920); } } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                     try { HouseLabel.Mark(t, cook == null ? null : cook.MapHeld); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the house label: " + e, 81223528); }
                     try { if (cook != null && t.def.defName == "OS_StaffMeal") Building_SushiBar.StaffCooked(cook); }       // SECOND HELPING
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a second helping, the cook: " + e, 81223738); }
+                    try { if (cook != null && t.def.defName == Cooking.StockName) LeviathanSea.StockSimmered(t, cook.MapHeld); }      // THE SLICK IN THE SOUP
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick in the soup, the stock: " + e, 81223887); }
                     try { Picked.Carry(t, ingredients); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] picked this morning: " + e, 81223519); }
                 }
@@ -679,6 +763,8 @@ namespace OpenSeas
             AddPart(StatDefOf.Nutrition, false);
             try { StatPart_FameScroll.Add(); }
             catch (Exception e) { Log.Warning("[Open Seas] the scroll of names: " + e.Message); }
+            try { StatPart_RunnerUp.Add(); }        // THE RUNNER-UP (SushiBar.cs)
+            catch (Exception e) { Log.Warning("[Open Seas] the runner-up: " + e.Message); }
             int[] n = new int[4];
             for (int i = 0; i < fish.Count; i++) { int t = FishTiers.Of(fish[i]); if (t >= 0 && t < 4) n[t]++; }
             Log.Message("[Open Seas] cooking: " + fish.Count + " kinds of fish (" + n[0] + " common, " + n[1] + " fine, " + n[2] + " rare, " + n[3] + " legendary) and " + seaMeat.Count + " kinds of sea meat in " + recipes + " recipes.");
@@ -721,6 +807,8 @@ namespace OpenSeas
                 tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
                 if (w > mainW) { mainW = w; main = ing.def; }
                 if (!FishTiers.Live(ing)) allLive = false;
+                CompFishGrade odd = ing.TryGetComp<CompFishGrade>();        // THE MIMIC ON THE PLATE
+                if (odd != null && dish.TryGetComp<CompDish>() != null && (odd.look == FishGrade.Phantom || Counterparts.Has(odd.look, Counterparts.Regenerates))) dish.TryGetComp<CompDish>().restless = true;
                 if (t > best) best = t;
             }
             if (weight <= 0f) return;
@@ -757,8 +845,14 @@ namespace OpenSeas
             {
                 if (ingredients[i] == null) continue;
                 string dn = ingredients[i].def.defName;
+                if (dn == Ink.InkName && dishComp != null) dishComp.inked = true;          // INK
                 bool miso = dn == Building_SushiBar.MisoName || dn == Building_SushiBar.AgedMisoName;      // MISO-GLAZED FISH
                 if (miso && dishComp != null) dishComp.glazed = true;
+                if (dn == Cooking.StockName && map != null)
+                {
+                    try { if (LeviathanSea.Breathe(map)) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); if (dishComp != null) dishComp.breathed = true; } }      // THE SLICK IN THE SOUP
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick in the soup, the stew: " + e, 81223888); }
+                }
                 if (dn == Cooking.StockName || miso) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
             }
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);

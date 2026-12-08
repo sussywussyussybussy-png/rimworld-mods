@@ -19,6 +19,12 @@
 // the name: the note ends "signed by X". A signed name is worth two points of beauty, not one. The inspect
 // pane counts the signatures, and a message says when one is made.
 //
+// SIGNED IN GOLD (CriticSigned; sealName, BarWorld; Seal, Print, Reseal; ScrollSeal.png). In the Read window a name
+// the critic signed is written in gold (a magnate's signature stays in ink). The first signature ever made on the
+// scroll, by the critic or a magnate, earns it a seal: a red wax seal with a gold rim pressed on its paper, drawn on
+// the scroll itself, and named at the head of the reading ("sealed beside ..."). The seal is kept even after that
+// name has scrolled off the last thirty. Saved (BarWorld.sealName).
+//
 // LOST DISHES. Under the names served, the Read button lists in grey the named dishes that were never served: left
 // to rot, or eaten at home (BarWorld.lost, the last twelve). The inspect pane counts them.
 // C# 5.
@@ -39,6 +45,62 @@ namespace OpenSeas
         {
             BarWorld w = BarWorld.Get;
             return w == null || w.famed == null ? new List<string>() : w.famed;
+        }
+
+        // SIGNED IN GOLD: the critic's own signature in a note.
+        public static bool CriticSigned(string note)
+        {
+            if (note.NullOrEmpty()) return false;
+            int at = note.IndexOf(BarWorld.SignedMark);
+            return at >= 0 && note.IndexOf(", the critic", at) > 0;
+        }
+
+        // SIGNED IN GOLD: the name the scroll's seal is pressed beside, or null (older saves: the first signed note).
+        public static string Seal()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return null;
+            if (w.sealName.NullOrEmpty() && w.famed != null)
+                for (int i = 0; i < w.famed.Count; i++)
+                {
+                    string n = w.NoteOf(i);
+                    if (n != null && n.Contains(BarWorld.SignedMark)) { w.sealName = w.famed[i]; break; }
+                }
+            return w.sealName.NullOrEmpty() ? null : w.sealName;
+        }
+
+        // SIGNED IN GOLD: a signature has been made; the first one presses the seal.
+        public static void Signed(string name)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.sealName.NullOrEmpty() || name.NullOrEmpty()) return;
+            w.sealName = name;
+            List<Map> maps = Find.Maps;
+            Thing shown = null;
+            for (int m = 0; m < maps.Count; m++)
+                foreach (Building_FameScroll s in maps[m].listerBuildings.AllBuildingsColonistOfClass<Building_FameScroll>())
+                {
+                    s.Reseal();
+                    if (shown == null) shown = s;
+                }
+            Messages.Message("The first signature on the scroll of names, beside \"" + name + "\", has earned it a seal: red wax with a gold rim, pressed on its paper.", shown != null ? new LookTargets(shown) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public void Reseal() { if (Spawned) Map.mapDrawer.MapMeshDirty(Position, (ulong)MapMeshFlagDefOf.Things); }
+
+        static Material sealMat;
+        public override void Print(SectionLayer layer)
+        {
+            base.Print(layer);
+            try
+            {
+                if (Seal() == null) return;
+                if (sealMat == null) sealMat = MaterialPool.MatFrom("OpenSeas/Cooking/ScrollSeal", ShaderDatabase.Cutout);
+                Vector3 c = this.TrueCenter();
+                c.y += 0.005f; c.x += 0.22f; c.z -= 0.22f;
+                Printer_Plane.PrintPlane(layer, c, new Vector2(0.34f, 0.34f), sealMat, 0f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll's seal: " + e, 81223923); }
         }
 
         public override string GetInspectString()
@@ -88,13 +150,16 @@ namespace OpenSeas
                     List<string> names = Names();
                     var text = new StringBuilder();
                     text.AppendLine("Dishes that have been served at the colony's bars and are still spoken of:");
+                    string seal = Seal();       // SIGNED IN GOLD
+                    if (seal != null) text.AppendLine("<color=#d8b04a>The scroll bears a seal, pressed beside \"" + seal + "\", the first name ever signed on it.</color>");
                     text.AppendLine();
                     if (names.Count == 0) text.AppendLine("None yet.");
                     BarWorld w = BarWorld.Get;
                     for (int i = names.Count - 1; i >= 0; i--)
                     {
                         string note = w == null ? null : w.NoteOf(i);
-                        text.AppendLine((names.Count - i) + ".  \"" + names[i] + "\"" + (note == null ? "" : "  -  " + note));
+                        string line = (names.Count - i) + ".  \"" + names[i] + "\"" + (note == null ? "" : "  -  " + note);
+                        text.AppendLine(CriticSigned(note) || (note != null && note.Contains(BarWorld.GoldMark)) ? "<color=#d8b04a>" + line + "</color>" : line);      // SIGNED IN GOLD
                     }
                     if (w != null && w.lost != null && w.lost.Count > 0)
                     {

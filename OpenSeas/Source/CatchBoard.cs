@@ -55,6 +55,55 @@
 // this season, where each of them swims: the same line the alert's letter uses (FishTiers.Where), this map's
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
+//
+// SLIP TO A BOAT (SlipToBoat, NearestShip, Aboard from TickRare; in SendDiver). When none of the fish on the dive slip
+// swims in this map's waters, a dive here is no use: the slip names the nearest of the colony's ships on this map
+// instead (one with a deck), and the diver is sent to walk to its side. When they get there (within a few seconds'
+// look), they step aboard onto its deck, and a message says so with where the first fish on the slip does swim (the
+// nearest water, as the board reads it), so the ship can be sailed there. With no ship, the slip says so, and names
+// the water all the same. An order not reached within two hours is dropped. Not saved.
+//
+// SLIP REMEMBERED (TickOff: Slip, SlipMet, Surfaced; from SendDiver, Landed and Diving.Cross). The colonist given the
+// dive slip is remembered as holding it for the rest of that day (not saved). When they land one of the fish the dive
+// list asked for, or come up from the sea floor carrying one (in hand or in their pack), they are pleased to have
+// brought up what was asked for (OS_SlipBroughtUp, +4 for a day), a note says so over them, and a message names them
+// and the fish. Once a slip: then it is spent. The fish is still ticked off the board as before.
+//
+// PREP BEFORE A BANQUET (BanquetBooked, from the bar's AcceptBanquet; PrepList with a bar). With prep at dawn on, the
+// board does not wait for five o'clock when a banquet is booked: the moment it is accepted, the board writes that
+// banquet's courses on the bills (the plates per course, less what is in the bar's stock or cooked and lying loose),
+// so the kitchen has the whole notice to cook them. It does this even when other prep bills stand, since none of
+// them can be for a banquet just booked, and it writes nothing else. One board on the map does it, the first with
+// prep at dawn ticked.
+//
+// CARRY IT UP (CarryUp, Carrier; in PrepList). Plates the prep list finds cooked but outside every bar's ring, and
+// that a bar needs (its dish of the house, its request, a style its banquet is short of), are not left for whoever
+// hauls next. The bar's apprentice, when fit and able to reach them, is ordered to carry them up at once; with no
+// apprentice, the host goes, but only while nobody is sitting at the counter. Each plate is set down on a free,
+// standable cell inside that bar's ring (not its own front step), nearest the bar first. A note over the carrier
+// says what for, and the prep list's message counts the plates sent for. A plate no one can fetch stays "waiting".
+//
+// MET IN TIME (toldAt, toldLine; in CookAlert; MetInTime). A line the cook alert wrote a letter about is remembered with
+// the hour it was told (not saved). When it leaves the "to cook" list within three hours (7500 ticks), a quiet message
+// says it was met in time and by whom: the cook named on a plate of that dish now in the bar's stock, when the line
+// names one dish, else "the kitchen". The bar the line was for gains a little reputation (+0.5). Later than that, or
+// for a line no letter told, nothing is said.
+//
+// ALERT TO THE COOK (BestCook, DishOf; in CookAlert). When the cook alert writes its letter, the colony's best free
+// cook (the highest Cooking of those awake, fit and not drafted, who can cook at all) also gets a note over their head
+// naming the first line ("To cook: ..."), and learns of it at once. The letter's look target is the counter or stove
+// that can make the dish when the line names one (a request or a dish of the house, by RecipeMaking), and the cook,
+// rather than the board; a style the banquet is short of has no one dish, so the letter points at the board as before.
+//
+// TICK IT OFF (TickOff: Wanted, Landed, Line; registered in DiveFish, landed from FisherEye.Catches_Post). A fish the
+// dive list asked for today is remembered for the rest of the day. When a colonist lands one, a note over them says
+// so and the board's reading carries it under the dive list as ticked off, "landed by" them; one that came in another
+// way (bought from a trader, found, carried home) is ticked off as "came in". Not saved: a load forgets who.
+//
+// NEAREST WATER (FishTiers.NearestWater, Cooking.cs; in Lines). Beside a fish to dive for that does not swim in this
+// map's waters, the board also names the nearest world tile whose waters do hold it (by its biome; a settlement's name
+// when one stands there), how many tiles off it is, and about how many days' sail (five tiles a day). It is searched
+// outward from the colony's tile, three thousand tiles at most, once a day per fish.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -65,6 +114,83 @@ using Verse.AI;
 
 namespace OpenSeas
 {
+    // TICK IT OFF: the fish the dive list wanted today, and who landed each
+    public static class TickOff
+    {
+        static int day = -1;
+        static readonly List<ThingDef> wanted = new List<ThingDef>();
+        static readonly Dictionary<ThingDef, string> by = new Dictionary<ThingDef, string>();
+        static void Today()
+        {
+            if (day == GenDate.DaysPassed) return;
+            day = GenDate.DaysPassed; wanted.Clear(); by.Clear();
+        }
+        public static void Wanted(ThingDef fish)
+        {
+            if (fish == null) return;
+            Today();
+            if (!wanted.Contains(fish)) wanted.Add(fish);
+        }
+        // SLIP REMEMBERED: who holds the dive slip today.
+        static Pawn slipHolder;
+        static int slipDay = -1;
+        public static void Slip(Pawn p) { slipHolder = p; slipDay = GenDate.DaysPassed; }
+
+        static bool HoldsSlip(Pawn p) { return p != null && p == slipHolder && slipDay == GenDate.DaysPassed; }
+
+        static void SlipMet(Pawn p, ThingDef fish)
+        {
+            slipHolder = null;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_SlipBroughtUp");
+            if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, p.Map, "Brought up what was asked for", new Color(0.8f, 0.95f, 1f), 5f);
+            Messages.Message(p.LabelShort + " took the dive slip and brought up " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label) + ", just as the board asked.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // Up from the sea floor: anything wanted in hand or in the pack.
+        public static void Surfaced(Pawn p)
+        {
+            if (!HoldsSlip(p)) return;
+            Today();
+            Thing held = p.carryTracker == null ? null : p.carryTracker.CarriedThing;
+            if (held != null && wanted.Contains(held.def)) { SlipMet(p, held.def); return; }
+            if (p.inventory == null) return;
+            foreach (Thing t in p.inventory.innerContainer)
+                if (t != null && wanted.Contains(t.def)) { SlipMet(p, t.def); return; }
+        }
+
+        public static void Landed(Pawn who, List<Thing> got)
+        {
+            if (who == null || got == null) return;
+            Today();
+            if (HoldsSlip(who))
+                for (int i = 0; i < got.Count; i++)
+                    if (got[i] != null && wanted.Contains(got[i].def)) { SlipMet(who, got[i].def); break; }
+            for (int i = 0; i < got.Count; i++)
+            {
+                Thing t = got[i];
+                if (t == null || !wanted.Contains(t.def) || by.ContainsKey(t.def)) continue;
+                by[t.def] = who.LabelShortCap;
+                if (who.Spawned) MoteMaker.ThrowText(who.DrawPos, who.Map, "Ticked off the board: " + t.def.label, new Color(0.75f, 1f, 0.75f), 4f);
+            }
+        }
+        // The board's line: the wanted fish now in, and who brought each; null when none.
+        public static string Line(Map map)
+        {
+            Today();
+            List<string> parts = new List<string>();
+            for (int i = 0; i < wanted.Count; i++)
+            {
+                ThingDef f = wanted[i];
+                int live;
+                if (f == null || Building_CatchBoard.Count(map, f, out live) == 0) continue;
+                string who;
+                parts.Add(f.LabelCap + (by.TryGetValue(f, out who) ? " (landed by " + who + ")" : " (came in)"));
+            }
+            return parts.Count == 0 ? null : "TICKED OFF: " + string.Join("; ", parts.ToArray()) + ".";
+        }
+    }
+
     public class Building_CatchBoard : Building
     {
         static Texture2D readIcon;
@@ -73,6 +199,8 @@ namespace OpenSeas
         int dawnDay = -1;
         public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
         List<string> cookSeen = new List<string>();             // that list's lines (less their numbers) at the last look
+        Dictionary<string, int> toldAt = new Dictionary<string, int>();         // MET IN TIME: lines the letter told, and when (not saved)
+        Dictionary<string, string> toldLine = new Dictionary<string, string>();  // ...and each as told
         List<string> alertSeen = new List<string>();            // the defNames on the dive list at the last look
         List<Bill> prepBills = new List<Bill>();                // the bills the prep list wrote and has not yet taken away
         static Texture2D prepIcon;
@@ -103,10 +231,11 @@ namespace OpenSeas
             int live;
             ThingDef today = BarProgress.FishOfDay;
             if (today != null && Count(map, today, out live) == 0) fish.Add(today);
+            for (int i = 0; i < fish.Count; i++) TickOff.Wanted(fish[i]);      // TICK IT OFF
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
             {
                 if (bar == null || !bar.Spawned || bar.banquetStage < 2 || bar.banquetFish == null) continue;
-                if (Count(map, bar.banquetFish, out live) == 0 && !fish.Contains(bar.banquetFish)) fish.Add(bar.banquetFish);
+                if (Count(map, bar.banquetFish, out live) == 0 && !fish.Contains(bar.banquetFish)) { fish.Add(bar.banquetFish); TickOff.Wanted(bar.banquetFish); }
             }
             return fish;
         }
@@ -150,34 +279,60 @@ namespace OpenSeas
             return loose;
         }
 
-        void PrepList() { PrepList(false); }
+        void PrepList() { PrepList(false, null); }
 
-        void PrepList(bool dawn)
+        void PrepList(bool dawn) { PrepList(dawn, null); }
+
+        // PREP BEFORE A BANQUET: a bar has just booked one.
+        public static void BanquetBooked(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return;
+            try
+            {
+                foreach (Building_CatchBoard board in bar.Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+                {
+                    if (board == null || !board.Spawned || !board.dawnPrep || board.Faction != Faction.OfPlayer) continue;
+                    board.PrepList(true, bar);
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] prep before a banquet: " + e, 81223909); }
+        }
+
+        void PrepList(bool dawn, Building_SushiBar only)
         {
             if (prepBills == null) prepBills = new List<Bill>();
             TidyPrep();
-            if (prepBills.Count > 0)
+            if (prepBills.Count > 0 && only == null)
             {
                 if (dawn) return;
                 Messages.Message("The prep list is already on the bills (" + prepBills.Count + " still to cook). It is taken off when the need is met.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
                 return;
             }
-            int plates = 0, cannot = 0, waiting = 0;
+            int plates = 0, cannot = 0, waiting = 0, sentUp = 0;
             try
             {
                 // PREP AT DAWN: what is cooked and not yet carried up is not ordered again
                 int[] looseStyle = new int[6];
                 List<Thing> loose = LoosePlates(looseStyle);
+                var carryBar = new List<Building_SushiBar>();
+                var carryPlate = new List<Thing>();
                 foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
                     if (bar == null || !bar.Spawned) continue;
+                    if (only != null && bar != only) continue;
                     List<Thing> stock = bar.Stock();
                     int[] byStyle = new int[6];
                     bool houseHere = false, askedHere = false;
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        if (bar.house != null && stock[i].def == bar.house) houseHere = true;
+                        if (bar.Wanted(stock[i])) askedHere = true;
+                    }
                     for (int i = 0; i < loose.Count; i++)
                     {
-                        if (bar.house != null && loose[i].def == bar.house && !houseHere) { houseHere = true; waiting++; }
-                        if (bar.Wanted(loose[i]) && !askedHere) { askedHere = true; waiting++; }
+                        if (bar.house != null && loose[i].def == bar.house && !houseHere) { houseHere = true; waiting++; Claim(carryBar, carryPlate, bar, loose[i]); }
+                        if (bar.Wanted(loose[i]) && !askedHere) { askedHere = true; waiting++; Claim(carryBar, carryPlate, bar, loose[i]); }
                     }
                     for (int i = 0; i < stock.Count; i++)
                     {
@@ -187,12 +342,12 @@ namespace OpenSeas
                     }
                     Building_WorkTable table;
                     RecipeDef recipe;
-                    if (bar.wantDef != null && !askedHere)
+                    if (only == null && bar.wantDef != null && !askedHere)
                     {
                         recipe = bar.RecipeMaking(bar.wantDef, out table);
                         if (PrepBill(table, recipe, 1)) plates++; else cannot++;
                     }
-                    if (bar.house != null && !houseHere && bar.house != bar.wantDef)
+                    if (only == null && bar.house != null && !houseHere && bar.house != bar.wantDef)
                     {
                         recipe = bar.RecipeMaking(bar.house, out table);
                         if (PrepBill(table, recipe, 1)) plates++; else cannot++;
@@ -207,19 +362,90 @@ namespace OpenSeas
                             {
                                 int take = Mathf.Min(need - have, looseStyle[style]);
                                 looseStyle[style] -= take; have += take; waiting += take;
+                                int got = 0;
+                                for (int i = 0; i < loose.Count && got < take; i++)
+                                    if (Diners.StyleOf(loose[i].def) == style && !carryPlate.Contains(loose[i])) { Claim(carryBar, carryPlate, bar, loose[i]); got += loose[i].stackCount; }
                             }
                             if (have >= need) continue;
                             recipe = bar.RecipeFor(style, out table);
                             if (PrepBill(table, recipe, need - have)) plates += need - have; else cannot++;
                         }
                 }
+                try { sentUp = CarryUp(carryBar, carryPlate); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] carry it up: " + e, 81223908); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
-            if (plates > 0) Messages.Message((dawn ? "Prep at dawn: the board has put its list on the bills, " : "The prep list is on the bills: ") + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (waiting > 0 ? " (" + waiting + " already cooked and waiting to be carried up were not ordered again)" : "") + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            string carried = sentUp > 0 ? " " + sentUp + (sentUp == 1 ? " plate is" : " plates are") + " being carried up now." : "";
+            if (only != null)
+            {
+                if (plates > 0 || sentUp > 0) Messages.Message("The banquet at " + only.Label + " is booked, and the board has not waited for dawn: " + (plates > 0 ? plates + (plates == 1 ? " plate" : " plates") + " of its courses are on the bills" : "nothing more needs cooking") + (waiting > 0 ? " (" + waiting + " already cooked and waiting)" : "") + (cannot > 0 ? " (" + cannot + " of the courses no counter or stove here can make)" : "") + "." + carried, new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+                return;
+            }
+            if (plates > 0) Messages.Message((dawn ? "Prep at dawn: the board has put its list on the bills, " : "The prep list is on the bills: ") + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (waiting > 0 ? " (" + waiting + " already cooked and waiting to be carried up were not ordered again)" : "") + carried + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             else if (dawn) return;
-            else if (waiting > 0) Messages.Message("Everything on the \"to cook\" list is cooked already and waiting to be carried up to a bar.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+            else if (waiting > 0) Messages.Message("Everything on the \"to cook\" list is cooked already and waiting to be carried up to a bar." + carried, new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else if (cannot > 0) Messages.Message("No counter or stove on this map can make what the board wants cooked.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else Messages.Message("Nothing is on the \"to cook\" list.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // CARRY IT UP: a plate one bar needs, put down once.
+        static void Claim(List<Building_SushiBar> bars, List<Thing> plates, Building_SushiBar bar, Thing plate)
+        {
+            if (plate == null || plates.Contains(plate)) return;
+            bars.Add(bar); plates.Add(plate);
+        }
+
+        static bool Able(Pawn p, Map map)
+        {
+            if (p == null || p.Dead || !p.Spawned || p.Map != map || p.Downed || p.Drafted || p.InMentalState) return false;
+            if (!p.Awake()) return false;
+            if (p.needs != null && p.needs.food != null && p.needs.food.Starving) return false;
+            return true;
+        }
+
+        // The apprentice, else the host while the counter is empty.
+        static Pawn Carrier(Building_SushiBar bar)
+        {
+            Map map = bar.Map;
+            if (Able(bar.apprentice, map)) return bar.apprentice;
+            if (Able(bar.host, map) && !bar.AnySeated) return bar.host;
+            return null;
+        }
+
+        int CarryUp(List<Building_SushiBar> bars, List<Thing> plates)
+        {
+            int sent = 0;
+            var used = new HashSet<IntVec3>();
+            var queued = new Dictionary<Pawn, int>();
+            for (int n = 0; n < plates.Count; n++)
+            {
+                Building_SushiBar bar = bars[n];
+                Thing t = plates[n];
+                if (bar == null || !bar.Spawned || t == null || !t.Spawned || t.Map != Map) continue;
+                Pawn who = Carrier(bar);
+                if (who == null || t.IsForbidden(who) || !who.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
+                IntVec3 to = IntVec3.Invalid;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, Building_SushiBar.StockRadius - 0.5f, false))
+                {
+                    if (!c.InBounds(Map) || used.Contains(c) || c == bar.InteractionCell) continue;
+                    if (!c.Standable(Map) || c.GetFirstItem(Map) != null || c.Fogged(Map)) continue;
+                    if (!who.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    to = c; break;
+                }
+                if (!to.IsValid) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.HaulToCell, t, to);
+                j.count = t.stackCount;
+                j.haulMode = HaulMode.ToCellNonStorage;
+                j.playerForced = true;
+                int already;
+                queued.TryGetValue(who, out already);
+                if (!who.jobs.TryTakeOrderedJob(j, JobTag.Misc, already > 0)) continue;
+                queued[who] = already + 1;
+                used.Add(to);
+                sent++;
+                if (already == 0) MoteMaker.ThrowText(who.DrawPos, Map, "Carrying " + t.LabelNoCount + " up to " + bar.Label, 6f);
+            }
+            return sent;
         }
 
         // Finished bills go; with nothing left to cook, so do the rest.
@@ -268,6 +494,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] prep at dawn: " + e, 81223580); }
+            try { if (Spawned) Aboard(); }       // SLIP TO A BOAT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slip, aboard: " + e, 81223912); }
             try { if (cookAlert && Spawned && Faction == Faction.OfPlayer) CookAlert(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's cook alert: " + e, 81223579); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
@@ -379,7 +607,8 @@ namespace OpenSeas
             try
             {
                 if (p == null || !p.Spawned || p.Map != Map) return;
-                if (Diving.Underwater(Map)) { Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+                if (!Diving.Underwater(Map) && SlipToBoat(p, list)) return;     // SLIP TO A BOAT
+                if (Diving.Underwater(Map)) { TickOff.Slip(p); Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
                 IntVec3 at = IntVec3.Invalid;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(p.Position, 56f, true))
                 {
@@ -391,10 +620,92 @@ namespace OpenSeas
                 Job go = JobMaker.MakeJob(JobDefOf.Goto, at);
                 go.playerForced = true;
                 p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+                TickOff.Slip(p);       // SLIP REMEMBERED
                 MoteMaker.ThrowText(p.DrawPos, Map, "Dive slip: " + list, new Color(0.8f, 0.95f, 1f), 5f);
                 Messages.Message(p.LabelShort + " has the dive slip (" + list + ") and is going to the water. Press Dive when they are in.", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dive slip: " + e, 81223581); }
+        }
+
+        // SLIP TO A BOAT: who is walking to which ship, the cell they walk to, and until when.
+        Dictionary<Pawn, Pawn> boatFor = new Dictionary<Pawn, Pawn>();
+        Dictionary<Pawn, IntVec3> boatCell = new Dictionary<Pawn, IntVec3>();
+        Dictionary<Pawn, int> boatUntil = new Dictionary<Pawn, int>();
+
+        Pawn NearestShip(Pawn p)
+        {
+            Pawn best = null; float bestD = 0f;
+            foreach (Pawn v in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (v == null || v == p || !Mover.IsVehicle(v) || v.Faction != Faction.OfPlayer || Decks.DeckOf(v) == null) continue;
+                float d = v.Position.DistanceToSquared(p.Position);
+                if (best != null && d >= bestD) continue;
+                best = v; bestD = d;
+            }
+            return best;
+        }
+
+        // True when the slip went to a boat (or was told there is none), and no dive is to be ordered here.
+        bool SlipToBoat(Pawn p, string list)
+        {
+            List<ThingDef> fish = DiveFish(Map);
+            if (fish == null || fish.Count == 0) return false;
+            Map root = Decks.Root(Map) ?? Map;
+            for (int i = 0; i < fish.Count; i++) if (FishTiers.SwimsHere(fish[i], root)) return false;
+            string water = null;
+            for (int i = 0; i < fish.Count && water == null; i++) water = FishTiers.NearestWater(fish[i], root);
+            string where = water != null ? " (" + fish[0].label + ", " + water + ")" : "";
+            TickOff.Slip(p);
+            if (Decks.IsDeck(Map))
+            {
+                Pawn own = Decks.ShipOf(Map);
+                Messages.Message("None of " + list + " swims in these waters. " + p.LabelShort + " is aboard " + (own != null ? own.LabelShort : "the ship") + " already, and holds the slip: sail where it swims" + where + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return true;
+            }
+            Pawn ship = NearestShip(p);
+            if (ship == null)
+            {
+                Messages.Message("None of " + list + " swims in these waters, and the colony has no ship here to go after it" + where + ".", new LookTargets(p), MessageTypeDefOf.RejectInput, false);
+                return true;
+            }
+            IntVec3 to = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(ship.Position, 9f, false))
+            {
+                if (!c.InBounds(Map) || !c.Standable(Map) || !p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                to = c; break;
+            }
+            if (!to.IsValid) { Messages.Message("None of " + list + " swims in these waters, and " + p.LabelShort + " cannot reach the side of " + ship.LabelShort + "" + where + ".", new LookTargets(ship), MessageTypeDefOf.RejectInput, false); return true; }
+            Job go = JobMaker.MakeJob(JobDefOf.Goto, to);
+            go.playerForced = true;
+            p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+            boatFor[p] = ship; boatCell[p] = to; boatUntil[p] = Find.TickManager.TicksGame + 5000;
+            MoteMaker.ThrowText(p.DrawPos, Map, "Dive slip: to the " + ship.LabelShort, new Color(0.8f, 0.95f, 1f), 5f);
+            Messages.Message("None of " + list + " swims in these waters, so the slip names a ship: " + p.LabelShort + " is going aboard " + ship.LabelShort + where + ".", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
+            return true;
+        }
+
+        // From TickRare: those who reached the ship's side step aboard.
+        void Aboard()
+        {
+            if (boatFor.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in new List<Pawn>(boatFor.Keys))
+            {
+                Pawn ship = boatFor[p];
+                IntVec3 to = boatCell[p];
+                bool gone = p == null || !p.Spawned || p.Dead || p.Downed || ship == null || !ship.Spawned || p.Map != Map || now > boatUntil[p];
+                if (!gone && p.Position.DistanceToSquared(to) > 2) continue;
+                boatFor.Remove(p); boatCell.Remove(p); boatUntil.Remove(p);
+                if (gone) continue;
+                Map deck = Decks.DeckOf(ship);
+                if (deck == null) continue;
+                IntVec3 mid = Decks.Mid(deck), on = IntVec3.Invalid;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, 12f, true))
+                    if (c.InBounds(deck) && Decks.On(deck, c) && c.Standable(deck)) { on = c; break; }
+                if (!on.IsValid) continue;
+                Decks.StepOnto(p, deck, on);
+                Messages.Message(p.LabelShort + " has gone aboard " + ship.LabelShort + " with the dive slip.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         // COOK ALERT: a letter for each line new to the "to cook" list. A banquet course that is short is known by
@@ -406,6 +717,7 @@ namespace OpenSeas
             Wanted(Map, out dive, out cook);
             var keys = new List<string>();
             var fresh = new List<string>();
+            var freshKeys = new List<string>();
             for (int i = 0; i < cook.Count; i++)
             {
                 string line = cook[i];
@@ -414,8 +726,24 @@ namespace OpenSeas
                 int of = line.IndexOf(" more of ");
                 if (of > 0 && char.IsDigit(line[0])) key = line.Substring(of + 9);
                 keys.Add(key);
-                if (!cookSeen.Contains(key)) fresh.Add(line);
+                if (!cookSeen.Contains(key)) { fresh.Add(line); freshKeys.Add(key); }
             }
+            try
+            {
+                // MET IN TIME: told lines that are off the list now
+                int now = Find.TickManager.TicksGame;
+                var done = new List<string>();
+                foreach (KeyValuePair<string, int> kv in toldAt) if (!keys.Contains(kv.Key)) done.Add(kv.Key);
+                for (int i = 0; i < done.Count; i++)
+                {
+                    int at = toldAt[done[i]];
+                    string told;
+                    toldLine.TryGetValue(done[i], out told);
+                    toldAt.Remove(done[i]); toldLine.Remove(done[i]);
+                    if (now - at <= 7500 && told != null) MetInTime(told);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] met in time: " + e, 81223907); }
             cookSeen = keys;
             if (fresh.Count == 0) return;
             foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
@@ -427,7 +755,76 @@ namespace OpenSeas
             sb.Append("The catch board has something to cook that no bar's stock answers:\n");
             for (int i = 0; i < fresh.Count; i++) sb.Append("\n- " + fresh[i].CapitalizeFirst() + ".");
             sb.Append("\n\nThe board's Prep list writes the bills for these. Untick the board's cook alert to stop these letters.");
-            Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
+            LookTargets look = new LookTargets(this);
+            try
+            {
+                // ALERT TO THE COOK
+                Pawn bestCook = BestCook(Map);
+                Building_WorkTable table = null;
+                ThingDef dish = DishOf(Map, fresh[0]);
+                if (dish != null)
+                    foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                        if (bar != null && bar.Spawned) { bar.RecipeMaking(dish, out table); if (table != null) break; }
+                if (bestCook != null)
+                {
+                    MoteMaker.ThrowText(bestCook.DrawPos, Map, "To cook: " + fresh[0], new Color(1f, 0.9f, 0.6f), 5f);
+                    sb.Append("\n\n" + bestCook.LabelShort + ", the best cook free, has been told.");
+                }
+                var targets = new List<RimWorld.Planet.GlobalTargetInfo>();
+                if (table != null) targets.Add(table);
+                if (bestCook != null) targets.Add(bestCook);
+                if (targets.Count > 0) look = new LookTargets(targets);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the alert to the cook: " + e, 81223906); }
+            Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, look);
+            for (int i = 0; i < freshKeys.Count && i < fresh.Count; i++) { toldAt[freshKeys[i]] = Find.TickManager.TicksGame; toldLine[freshKeys[i]] = fresh[i]; }      // MET IN TIME
+        }
+
+        // MET IN TIME: say who answered a told line, and lift the bar it was for
+        void MetInTime(string line)
+        {
+            string who = null;
+            Building_SushiBar forBar = null;
+            foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar != null && bar.Spawned && line.Contains(bar.Label)) { forBar = bar; break; }
+            ThingDef dish = DishOf(Map, line);
+            if (dish != null && forBar != null)
+            {
+                List<Thing> stock = forBar.Stock();
+                for (int i = 0; i < stock.Count && who == null; i++)
+                {
+                    if (stock[i].def != dish) continue;
+                    CompDish cd = stock[i].TryGetComp<CompDish>();
+                    if (cd != null && !cd.madeBy.NullOrEmpty()) who = cd.madeBy;
+                }
+            }
+            if (forBar != null) forBar.reputation = Mathf.Min(100f, forBar.reputation + 0.5f);
+            Messages.Message("Met in time: " + line + ", answered by " + (who ?? "the kitchen") + " within three hours of the board's letter." + (forBar != null ? " " + forBar.Label + "'s name is a little better for it." : ""), forBar != null ? new LookTargets(forBar) : new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
+
+        // ALERT TO THE COOK: the colony's best free cook on this map, or null
+        static Pawn BestCook(Map map)
+        {
+            Pawn best = null;
+            int lv = -1;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.skills == null || (DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking") != null && p.WorkTypeIsDisabled(DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking")))) continue;
+                int s = p.skills.GetSkill(SkillDefOf.Cooking).Level;
+                if (s > lv) { lv = s; best = p; }
+            }
+            return best;
+        }
+        // ...and the one dish a cook line names, if it names one: a bar's dish of the house, or what was asked for there
+        static ThingDef DishOf(Map map, string line)
+        {
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !line.Contains(bar.Label)) continue;
+                if (bar.house != null && line.StartsWith(bar.house.label) && line.Contains("dish of the house")) return bar.house;
+                if (bar.wantDef != null && line.Contains("asked for")) return bar.wantDef;
+            }
+            return null;
         }
 
         // How many of this fish lie on the map (unforbidden or not: it is what the colony has), and how many are live.
@@ -466,9 +863,11 @@ namespace OpenSeas
                 // WATERS ON THE BOARD: where each fish to dive for swims
                 List<ThingDef> wantedFish = DiveFish(map);
                 for (int i = 0; i < wantedFish.Count && i < 4; i++)
-                    if (wantedFish[i] != null) lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + ".");
+                    if (wantedFish[i] != null) { string nearest = FishTiers.NearestWater(wantedFish[i], map); lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + (nearest != null ? "; " + nearest : "") + "."); }      // NEAREST WATER
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
+            try { string ticked = TickOff.Line(map); if (ticked != null) lines.Add(ticked); }      // TICK IT OFF
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ticked off the board: " + e, 81223904); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
@@ -566,6 +965,8 @@ namespace OpenSeas
                 }
                 string trimmings = Building_SushiBar.TrimmingsLine(map);       // TRIMMINGS ON ORDER
                 if (trimmings != null) lines.Add(trimmings);
+                string grudge = Grudge.Line(map);                 // THE GRUDGE (Grudge.cs)
+                if (grudge != null) lines.Add(grudge);
                 // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate
                 foreach (Building_SushiBar talkBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
@@ -654,6 +1055,7 @@ namespace OpenSeas
                     if (bar.Wanted(stock[i])) askedHere = true;
                 }
                 if (bar.wantDef != null && !askedHere) cook.Add(bar.RequestLabel() + " (asked for at " + bar.Label + ")");
+                if (bar.sakeOut && bar.pourSake) cook.Add("a brew of sake (the last bottle at " + bar.Label + " has been poured)");      // LAST POUR (SushiBar.cs)
                 if (bar.house != null && !houseHere) cook.Add(bar.house.label + " (" + bar.Label + "'s dish of the house, none in its stock)");
                 if (bar.banquetStage >= 2)
                 {
@@ -761,6 +1163,14 @@ namespace OpenSeas
                         if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
                     }
                 };
+                if (hs.HornStalled)       // THE HORN AT THE BOARD'S COST
+                    yield return new Command_Action
+                    {
+                        defaultLabel = "Hand the horn on",
+                        defaultDesc = hs.hornChosen.LabelShort + " has been kept from blowing the horn " + hs.hornMissed + " dusks running. Give the order to whoever is best placed to do it tonight: awake, free, and nearest a shell horn.",
+                        icon = readIcon,
+                        action = delegate { hs.HandHornOn(); }
+                    };
             }
             List<ThingDef> slipFish = null;
             try { slipFish = DiveFish(Map); } catch (Exception) { }

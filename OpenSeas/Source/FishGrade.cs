@@ -609,6 +609,8 @@ namespace OpenSeas
                 CompFishGrade c = made[i] == null ? null : made[i].TryGetComp<CompFishGrade>();
                 if (c != null) { c.grade = q; c.look = Plain; }
             }
+            try { Ink.FromBody(__instance, made); }          // INK (Ink.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ink from a sea creature: " + e, 81223816); }
             return made;
         }
 

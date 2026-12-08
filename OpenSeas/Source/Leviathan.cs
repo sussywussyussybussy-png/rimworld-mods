@@ -65,6 +65,15 @@
 // brings passes calm and calls back to them. If they cannot do it in time it waits for the next dusk. The
 // order is dropped when the word lapses, the horn is blown, or the chosen one dies or leaves the colony.
 //
+// THE HORN AT THE BOARD'S COST (hornMissed, hornMissDay, hornWatchDay, hornWhy; in HornOrder; KinLine;
+// HandHornOn; the catch board's "Hand the horn on"). When dusk passes (by 22h) and the chosen colonist has not
+// blown the horn, that dusk is counted as missed, with the reason last seen in the window (away from this map,
+// drafted, asleep, downed, not in their right mind, no shell horn to be had, no shore to blow it from). Two dusks
+// running and the board says so in the kin line, with the reason, and a message says so once. From then on the
+// catch board offers "Hand the horn on": one click gives the order to the colonist best placed to do it (awake,
+// free, not the one who missed, nearest a shell horn they can reach), and the count starts again. Choosing anyone
+// from "Blow the horn" also starts it again.
+//
 // THE CALL AT SEA (deckCalm, deckUsed; DeckCall, from InPath; OS_CalledFromDeck). A ship of the colony's with
 // somebody aboard who knows the call (callers, THE HORN HANDED ON) is not simply run down. The first time the
 // passing whale finds that ship right in its way, the one who knows the call blows it from the deck: the horn
@@ -81,6 +90,60 @@
 // points of the compass). For the rest of that day the catch board carries a line under the slick's own,
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
+//
+// THE WHALE'S OWN TABLE (passDay, fedAtTable; set in Arrive; read in the omen's odds and LeaveAmbergris; the bar's
+// side in SushiBar.cs). The bar keeps a stool for the whale and, on a day it passes, leaves it a plate. A plate that
+// was taken in the night (fedAtTable) changes the whale's next pass: it comes sooner (its odds on a stormy day are a
+// third better) and, when it goes, it leaves its lump of ambergris for certain, not one time in two, so the next
+// slick (from that ambergris's perfume) is that much nearer. The whale eats once per plate: a pass uses it up.
+//
+// THE SLICK IN THE SOUP (breathedPots, breathedDay; StockSimmered from Cooking.MakeProducts_Post, Breathe from
+// Dishes.Judge; CompDish.breathed; the bar's review). On a day the slick lies on the water, fish stock simmered by a
+// cook on that map, while a sushi bar of the colony stands on the shore there (water within ten cells of it), takes
+// the ghost of it on the sea wind: every pot of that batch is counted "breathed on by ambergris" (a message the first
+// time that day). The pots are not marked (stock is stock in the pantry); the count is the map's. Each stew then
+// made with stock on that map spends one of them: it comes out a step finer again, on top of the stock's own step,
+// and is labelled "ambergris-breathed". At the bar such a plate adds half a star to its review ("the broth breathed
+// on by ambergris"); the critic names it at the first sip and adds three quarters.
+//
+// THE WHALE-OIL LAMP (SushiBar.cs: Building_BarLantern, OilLampNear). The whale's sashimi renders into whale oil
+// (OS_RenderWhaleOil), and a paper lantern filled with it burns a season blue-green, calling diners from far off.
+//
+// MENDING THE NETS (in TearNets; see FishingNet.cs). A net the whale tears leaves its wreck, a whale-torn net, on the
+// deck where it stood; mended by a crafter, it is rigged again as a whale-mended net that holds more and lands bigger.
+//
+// THE HORN THAT WAS NOT BLOWN (silentPass, tornNets; SilentTarget in Arrive; TearNets while passing). If the traders'
+// word of the kin stood (THE TRADER'S OWN TALE) and nobody answered it on the horn before the whale came, the whale
+// remembers the silence. It does not cross wherever it likes: it comes in through the colony's own fishing nets if
+// there are any (one at random), else through the water nearest a colonist, and as it passes it tears any of the
+// colony's nets within four and a half cells of its head (each destroyed; one message says so). A message on
+// arrival says the shore was silent. Not under the sea, not when the scarred whale comes, not for a dev summon
+// through a chosen cell. Answering the word on the horn (by chance or by the board's order) prevents it.
+//
+// THE WAKE'S CATCH AT THE BAR (wakeKinds, wakeKindDay; set in WakeCatch; WakeKindToday, from Building_SushiBar's
+// review). A kind of fish landed double in a spared ship's wake (THE SPARED SHIP'S WAKE) is remembered for the rest of
+// that day. A dish cut from that kind of fish and served the same day at a sushi bar on the map is told of on the
+// plate, "from the wake of the whale": a quarter of a star for any diner, half a star for the critic. The bar cannot
+// tell one fish of a kind from another, so any of that kind counts that day: the story is the same.
+//
+// THE NOSE GOES TO SEA (noseShip, ShipCarrying, NoseGizmos; in Nose and NoseLine; the gizmo from ShipFleet.Gizmos).
+// A colonist with the scraper's nose aboard one of the colony's ships (on its deck, which is a map of its own) smells
+// the slick from the deck at any distance on the map, as if they stood where the ship lies, and the bearing is
+// given from the ship. For the rest of that day the ship has a "Steer for the slick" gizmo: she sails straight to
+// where the slick lies now (or the nearest water her hull fits there). Only while that colonist is still aboard her.
+//
+// THE SPARED SHIP'S WAKE (wakeShips, wakeDay; set in DeckCall; WakeCatch from FisherEye.Catches_Post). A ship the
+// whale passed by for the call at sea (THE CALL AT SEA) is followed by fish for the rest of that day: whatever the
+// whale stirred up as it turned aside trails after the ship. A colonist fishing within eight cells of such a ship
+// (or one of its crew, wherever they fish from) brings up a second fish with one catch in four, the same kind as
+// the first, set down beside them. The first time it happens a message says so; a note over their head each time.
+//
+// FOLLOWING THE NOSE (Following, noseLumps, noseLumpDay; from FisherEye.Catches_Post). The colonist who caught the
+// slick on the wind today (THE SCRAPER'S NOSE) fishes it better than anyone: they know where the smell is
+// thickest. A catch of theirs landed within ten cells of the slick comes up a grade finer again, on top of what
+// the slick itself gives, and one catch in three brings a small lump of ambergris up with it, tangled in the line
+// (twice a day at most). A note over their head says so, and the catch board's nose line says how many lumps
+// they have brought up today. Only that colonist, only on the day they smelt it, only near the slick.
 //
 // WORD SENT AHEAD (WordAhead, from MapComponentTick every 2500 ticks beside CallAcross; KinLine on the catch
 // board). While a told faction's word of the kin stands (kinWord, THE TRADER'S OWN TALE) the catch board says
@@ -352,12 +415,50 @@ namespace OpenSeas
         // THE SCRAPER'S NOSE
         public List<Pawn> scrapers = new List<Pawn>();
         public int noseDay = -1;
+        // THE SLICK IN THE SOUP
+        public int breathedPots, breathedDay = -1;
+        // THE WHALE'S OWN TABLE
+        public int passDay = -1;
+        public bool fedAtTable;
+        static bool OnShore(Building_SushiBar bar)
+        {
+            Map m = bar.Map;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, 10f, true))
+            {
+                if (!c.InBounds(m)) continue;
+                TerrainDef t = c.GetTerrain(m);
+                if (t != null && t.IsWater) return true;
+            }
+            return false;
+        }
+        public static void StockSimmered(Thing pot, Map map)
+        {
+            LeviathanSea sea = For(map);
+            if (pot == null || sea == null || !sea.SlickOn) return;
+            bool shore = false;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar.Spawned && OnShore(bar)) { shore = true; break; }
+            if (!shore) return;
+            sea.breathedPots += Mathf.Max(1, pot.stackCount);
+            if (sea.breathedDay == GenDate.DaysPassed) return;
+            sea.breathedDay = GenDate.DaysPassed;
+            Messages.Message("The stock simmered today took the ghost of the slick on the sea wind: it is breathed on by ambergris. The next stews made with stock will be a step finer again.", new LookTargets(pot), MessageTypeDefOf.PositiveEvent, false);
+        }
+        public static bool Breathe(Map map)
+        {
+            LeviathanSea sea = For(map);
+            if (sea == null || sea.breathedPots <= 0) return false;
+            sea.breathedPots--;
+            return true;
+        }
         public Pawn nosePawn;
         static readonly string[] compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" };
         string Bearing(Pawn p)
         {
             Vector3 to = SlickPos;
-            float dx = to.x - p.Position.x, dz = to.z - p.Position.z;
+            IntVec3 from = p.Position;
+            if (p.Map != map) { Pawn ship = ShipCarrying(p); if (ship != null) from = ship.Position; }       // THE NOSE GOES TO SEA
+            float dx = to.x - from.x, dz = to.z - from.z;
             if (dx * dx + dz * dz < 9f) return null;        // on top of it
             int at = Mathf.RoundToInt(Mathf.Atan2(dz, dx) * Mathf.Rad2Deg / 45f);
             return compass[((at % 8) + 8) % 8];
@@ -370,20 +471,212 @@ namespace OpenSeas
             for (int i = 0; i < scrapers.Count; i++)
             {
                 Pawn p = scrapers[i];
-                if (!p.Spawned || p.Map != map || p.Faction != Faction.OfPlayer || p.Downed || !p.Awake() || p.Position.Roofed(map)) continue;
-                noseDay = GenDate.DaysPassed; nosePawn = p;
+                Pawn ship = null;
+                if (p.Spawned && p.Map != map) ship = ShipCarrying(p);       // THE NOSE GOES TO SEA
+                if (!p.Spawned || (p.Map != map && ship == null) || p.Faction != Faction.OfPlayer || p.Downed || !p.Awake() || p.Position.Roofed(p.Map)) continue;
+                noseDay = GenDate.DaysPassed; nosePawn = p; noseShip = ship;
+                if (ship != null)
+                {
+                    string at = Bearing(p);
+                    MoteMaker.ThrowText(ship.DrawPos, map, at == null ? "Smells ambergris, close" : "Smells ambergris to the " + at, new Color(0.95f, 0.9f, 0.7f), 5f);
+                    Messages.Message(p.LabelShort + " has caught the smell of ambergris from the deck of " + ship.LabelShort + ": there is a slick on the water" + (at == null ? ", close by her." : ", to the " + at + " of her.") + " She can steer straight for it.", new LookTargets(ship), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
                 string way = Bearing(p);
                 MoteMaker.ThrowText(p.DrawPos, map, way == null ? "Smells ambergris, close" : "Smells ambergris to the " + way, new Color(0.95f, 0.9f, 0.7f), 5f);
                 Messages.Message(p.LabelShort + " knows the smell from scraping the sand, and has caught it on the wind: there is a slick of ambergris on the water" + (way == null ? ", close by." : ", to the " + way + " of where they stand."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
+        // THE NOSE GOES TO SEA
+        public Pawn noseShip;
+        // The colony ship on this map whose deck (or hold) has this colonist aboard, or null.
+        Pawn ShipCarrying(Pawn p)
+        {
+            if (p == null) return null;
+            if (noseShip != null && !noseShip.Destroyed && noseShip.Spawned && noseShip.Map == map && ShipSpawner.CrewOf(noseShip).Contains(p)) return noseShip;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn s = all[i];
+                if (s.Faction != Faction.OfPlayer || !Mover.IsVehicle(s)) continue;
+                if (ShipSpawner.CrewOf(s).Contains(p)) return s;
+            }
+            return null;
+        }
+        public static IEnumerable<Gizmo> NoseGizmos(Pawn ship)
+        {
+            if (ship == null || !ship.Spawned || ship.Faction != Faction.OfPlayer) yield break;
+            LeviathanSea sea = For(ship.Map);
+            if (sea == null || !sea.SlickOn || sea.noseDay != GenDate.DaysPassed || sea.nosePawn == null || sea.nosePawn.Dead) yield break;
+            if (!ShipSpawner.CrewOf(ship).Contains(sea.nosePawn)) yield break;
+            ThingDef amber = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            Pawn nose = sea.nosePawn;
+            yield return new Command_Action
+            {
+                defaultLabel = "Steer for the slick",
+                defaultDesc = nose.LabelShort + " has the smell of ambergris from the deck. Sail straight to where the slick lies now, or the nearest water this hull fits there.",
+                icon = amber != null && amber.uiIcon != null ? amber.uiIcon : TexCommand.Install,
+                action = delegate
+                {
+                    if (!sea.SlickOn) { Messages.Message("The smell is gone: the slick has broken up.", MessageTypeDefOf.RejectInput, false); return; }
+                    IntVec3 to = sea.SlickPos.ToIntVec3();
+                    to.y = 0;
+                    PirateShips.Sail(ship, to.ClampInsideMap(ship.Map));
+                    MoteMaker.ThrowText(ship.DrawPos, ship.Map, "Following " + nose.LabelShort + "'s nose", new Color(0.95f, 0.9f, 0.7f), 4f);
+                }
+            };
+        }
         // for the catch board, under the slick's line
         public string NoseLine()
         {
-            if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned || nosePawn.Map != map) return null;
+            if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned) return null;
+            if (nosePawn.Map != map)
+            {
+                Pawn ship = ShipCarrying(nosePawn);
+                if (ship == null) return null;
+                string from = Bearing(nosePawn);
+                return "By " + nosePawn.LabelShort + "'s nose, from the deck of " + ship.LabelShort + ", the slick lies " + (from == null ? "close by her." : "to the " + from + " of her.");
+            }
             string way = Bearing(nosePawn);
-            return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.");
+            return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.")
+                + (noseLumpDay == GenDate.DaysPassed && noseLumps > 0 ? " Following it, they have brought up " + noseLumps + (noseLumps == 1 ? " lump" : " lumps") + " of ambergris on the line today." : "");
+        }
+
+        // THE SPARED SHIP'S WAKE
+        public List<Pawn> wakeShips = new List<Pawn>();
+        public int wakeDay = -1;
+        public bool wakeTold;
+        Pawn WakeShipFor(Pawn p)
+        {
+            if (p == null || wakeShips == null || wakeDay != GenDate.DaysPassed) return null;
+            for (int i = 0; i < wakeShips.Count; i++)
+            {
+                Pawn s = wakeShips[i];
+                if (s == null || s.Destroyed || !s.Spawned || s.Map != map) continue;
+                if (p.Spawned && p.Map == map && p.Position.InHorDistOf(s.Position, 8f)) return s;
+                List<Pawn> crew = ShipSpawner.CrewOf(s);
+                if (crew != null && crew.Contains(p)) return s;
+            }
+            return null;
+        }
+        public void WakeCatch(Pawn p, List<Thing> got)
+        {
+            if (got == null || got.Count == 0 || !p.Spawned) return;
+            Pawn ship = WakeShipFor(p);
+            if (ship == null || !Rand.Chance(0.25f)) return;
+            Thing first = null;
+            for (int i = 0; i < got.Count; i++) if (got[i] != null && got[i].TryGetComp<CompFishGrade>() != null) { first = got[i]; break; }
+            if (first == null) return;
+            Thing more = ThingMaker.MakeThing(first.def, first.Stuff);
+            more.stackCount = Mathf.Max(1, first.stackCount);
+            if (!GenPlace.TryPlaceThing(more, p.Position, map, ThingPlaceMode.Near)) return;
+            MoteMaker.ThrowText(p.DrawPos, map, "Fish in the ship's wake", new Color(0.75f, 0.9f, 1f), 3.5f);
+            if (wakeKindDay != GenDate.DaysPassed) { wakeKindDay = GenDate.DaysPassed; wakeKinds.Clear(); }      // THE WAKE'S CATCH AT THE BAR
+            if (!wakeKinds.Contains(first.def)) wakeKinds.Add(first.def);
+            if (wakeTold) return;
+            wakeTold = true;
+            Messages.Message("The fish the Devil Whale stirred up as it turned aside from " + ship.LabelShort + " are trailing after the ship. " + p.LabelShort + " has brought up a second fish beside the first: fishing near the ship today, one catch in four comes double.", new LookTargets(more), MessageTypeDefOf.PositiveEvent, false);
+        }
+        // THE HORN THAT WAS NOT BLOWN
+        public bool silentPass;
+        public int tornNets;
+        bool SilentTarget(out Vector2 at)
+        {
+            at = Vector2.zero;
+            var nets = new List<Building_FishingNet>();
+            foreach (Building_FishingNet n in map.listerBuildings.AllBuildingsColonistOfClass<Building_FishingNet>()) nets.Add(n);
+            if (nets.Count > 0)
+            {
+                Building_FishingNet pick = nets.RandomElement();
+                at = new Vector2(pick.Position.x + 0.5f, pick.Position.z + 0.5f);
+                return true;
+            }
+            List<Pawn> col = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (col.Count == 0) return false;
+            Pawn p = col.RandomElement();
+            int cells = GenRadial.NumCellsInRadius(Mathf.Min(50f, GenRadial.MaxRadialPatternRadius - 1f));
+            for (int i = 0; i < cells; i++)
+            {
+                IntVec3 c = p.Position + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map)) continue;
+                TerrainDef t = c.GetTerrain(map);
+                if (t == null || !t.IsWater) continue;
+                at = new Vector2(c.x + 0.5f, c.z + 0.5f);
+                return true;
+            }
+            return false;
+        }
+        void TearNets()
+        {
+            var torn = new List<Building_FishingNet>();
+            foreach (Building_FishingNet n in map.listerBuildings.AllBuildingsColonistOfClass<Building_FishingNet>())
+            {
+                float dx = n.Position.x + 0.5f - head.x, dz = n.Position.z + 0.5f - head.z;
+                if (dx * dx + dz * dz <= 4.5f * 4.5f) torn.Add(n);
+            }
+            for (int i = 0; i < torn.Count; i++)
+            {
+                if (torn[i].Destroyed) continue;
+                IntVec3 at = torn[i].Position;
+                Map netMap = torn[i].Map;
+                torn[i].Destroy(DestroyMode.KillFinalize);
+                tornNets++;
+                try         // MENDING THE NETS (FishingNet.cs): the wreck stays, to be mended
+                {
+                    ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail("OS_WhaleTornNet");
+                    if (wreck != null && netMap != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(wreck), at, netMap, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale-torn net: " + e, 81223911); }
+                MoteMaker.ThrowText(at.ToVector3Shifted(), map, "Net torn", new Color(1f, 0.5f, 0.4f), 4f);
+                if (tornNets == 1) Messages.Message("The Devil Whale has torn through the colony's fishing nets on its way in. It remembers the silence. What is left of them can be mended at a crafting spot or a tailoring bench, and a net the whale has torn, once mended, is a better net.", new TargetInfo(at, map), MessageTypeDefOf.NegativeEvent, false);
+            }
+        }
+        // THE WAKE'S CATCH AT THE BAR
+        public List<ThingDef> wakeKinds = new List<ThingDef>();
+        public int wakeKindDay = -1;
+        public bool WakeKindToday(ThingDef fish)
+        {
+            return fish != null && wakeKindDay == GenDate.DaysPassed && wakeKinds != null && wakeKinds.Contains(fish);
+        }
+        // FOLLOWING THE NOSE
+        public int noseLumps;
+        public int noseLumpDay = -1;
+        public const int NoseLumpsADay = 2;
+        public bool Following(Pawn p)
+        {
+            if (p == null || !SlickOn || noseDay != GenDate.DaysPassed || nosePawn != p || !p.Spawned || p.Map != map) return false;
+            Vector3 at = SlickPos;
+            float dx = p.Position.x + 0.5f - at.x, dz = p.Position.z + 0.5f - at.z;
+            return dx * dx + dz * dz <= 100f;
+        }
+        public void FollowedCatch(Pawn p, List<Thing> got)
+        {
+            if (got == null || !Following(p)) return;
+            bool finer = false;
+            for (int i = 0; i < got.Count; i++)
+            {
+                CompFishGrade c = got[i] == null ? null : got[i].TryGetComp<CompFishGrade>();
+                if (c == null || c.grade >= FishGrade.Legendary) continue;
+                c.grade = FishGrade.Clamp(c.grade) + 1;
+                c.look = FishGrade.RollLook(c.grade);
+                finer = true;
+            }
+            if (noseLumpDay != GenDate.DaysPassed) { noseLumpDay = GenDate.DaysPassed; noseLumps = 0; }
+            ThingDef amber = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            if (amber != null && noseLumps < NoseLumpsADay && Rand.Chance(1f / 3f))
+            {
+                Thing lump = ThingMaker.MakeThing(amber);
+                lump.stackCount = 1;
+                if (GenPlace.TryPlaceThing(lump, p.Position, map, ThingPlaceMode.Near))
+                {
+                    noseLumps++;
+                    MoteMaker.ThrowText(p.DrawPos, map, "Ambergris on the line", new Color(0.95f, 0.9f, 0.7f), 5f);
+                    Messages.Message(p.LabelShort + " followed the smell to where the slick is thickest, and a lump of ambergris came up tangled in the line with the catch.", new LookTargets(lump), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+            if (finer) MoteMaker.ThrowText(p.DrawPos, map, "Following the nose", new Color(0.95f, 0.9f, 0.7f), 3f);
         }
 
         // WORD SENT AHEAD
@@ -419,7 +712,8 @@ namespace OpenSeas
         public string KinLine()
         {
             if (!kinWord || WhaleAbout) return null;
-            if (!songAnswered && HornChosenValid) return "The traders' word is that the kin are near. " + hornChosen.LabelShort + " is to blow the shell horn from the shore at dusk.";       // THE HORN AT THE BOARD
+            if (!songAnswered && HornChosenValid) return "The traders' word is that the kin are near. " + hornChosen.LabelShort + " is to blow the shell horn from the shore at dusk."       // THE HORN AT THE BOARD
+                + (hornMissed >= 2 ? " They have been kept from it " + hornMissed + " dusks running (" + (hornWhy.NullOrEmpty() ? "they could not get to the shore" : hornWhy) + "): the order can be handed on." : "");
             return songAnswered ? "The traders' word is that the kin are near. The shell horn has been blown from the shore: the whale that comes will pass calm."
                                 : "The traders' word is that the kin are near. A shell horn blown out of doors at dusk will be heard.";
         }
@@ -431,7 +725,36 @@ namespace OpenSeas
         {
             if (p == null || !CanChooseHorn) return;
             hornChosen = p;
+            hornMissed = 0; hornWhy = null;     // THE HORN AT THE BOARD'S COST
             Messages.Message(p.LabelShort + " is to blow the shell horn out to sea at dusk, from the shore.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+        // THE HORN AT THE BOARD'S COST
+        public int hornMissed, hornMissDay = -1, hornWatchDay = -1;
+        public string hornWhy;
+        public bool HornStalled { get { return CanChooseHorn && HornChosenValid && hornMissed >= 2; } }
+        public void HandHornOn()
+        {
+            if (!HornStalled) return;
+            ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
+            List<Thing> horns = hornDef == null ? new List<Thing>() : map.listerThings.ThingsOfDef(hornDef);
+            Pawn best = null; float bestD = float.MaxValue;
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn c = col[i];
+                if (c == hornChosen || c.Downed || c.Drafted || c.InMentalState) continue;
+                float d = 1e6f;
+                if (c.inventory != null && c.inventory.innerContainer != null && hornDef != null && c.inventory.innerContainer.Contains(hornDef)) d = 0f;
+                else
+                    for (int k = 0; k < horns.Count; k++)
+                        if (horns[k].Spawned && !horns[k].IsForbidden(c) && c.CanReach(horns[k], PathEndMode.Touch, Danger.Some)) d = Mathf.Min(d, horns[k].Position.DistanceToSquared(c.Position));
+                if (!c.Awake()) d += 1e5f;
+                if (d < bestD) { bestD = d; best = c; }
+            }
+            if (best == null) { Messages.Message("There is nobody else free to take the horn.", MessageTypeDefOf.RejectInput, false); return; }
+            Pawn was = hornChosen;
+            ChooseHorn(best);
+            Messages.Message(was.LabelShort + " has handed the horn order on to " + best.LabelShort + ".", new LookTargets(best), MessageTypeDefOf.NeutralEvent, false);
         }
         bool HornChosenValid
         {
@@ -455,10 +778,21 @@ namespace OpenSeas
             if (hornChosen == null) return;
             if (!CanChooseHorn || !HornChosenValid) { hornChosen = null; return; }
             Pawn p = hornChosen;
-            if (!p.Spawned || p.Map != map) return;
             int hour = GenLocalDate.HourOfDay(map);
+            int today = GenDate.DaysPassed;
+            if (hour >= 22 && hornWatchDay == today && hornMissDay != today)      // THE HORN AT THE BOARD'S COST: this dusk went by
+            {
+                hornMissDay = today;
+                hornMissed++;
+                if (hornMissed == 2) Messages.Message(p.LabelShort + " has been kept from blowing the horn two dusks running (" + (hornWhy.NullOrEmpty() ? "they could not get to the shore" : hornWhy) + "). The catch board can hand the order on.", new LookTargets(p), MessageTypeDefOf.CautionInput, false);
+            }
             if (hour < 19 || hour > 21) return;
-            if (p.Downed || !p.Awake() || p.InMentalState || p.Drafted) return;
+            hornWatchDay = today;
+            if (!p.Spawned || p.Map != map) { hornWhy = "away from here"; return; }
+            if (p.Downed) { hornWhy = "downed"; return; }
+            if (p.Drafted) { hornWhy = "drafted"; return; }
+            if (p.InMentalState) { hornWhy = "not in their right mind"; return; }
+            if (!p.Awake()) { hornWhy = "asleep"; return; }
             ThingDef hornDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ShellHorn");
             if (hornDef == null) return;
             bool carried = p.inventory != null && p.inventory.innerContainer != null && p.inventory.innerContainer.Contains(hornDef);
@@ -474,14 +808,14 @@ namespace OpenSeas
                     float d = h.Position.DistanceToSquared(p.Position);
                     if (d < best) { best = d; horn = h; }
                 }
-                if (horn == null) return;
+                if (horn == null) { hornWhy = "no shell horn to be had"; return; }
                 Job take = JobMaker.MakeJob(JobDefOf.TakeInventory, horn);
                 take.count = 1;
                 p.jobs.TryTakeOrderedJob(take, JobTag.Misc);
                 return;
             }
             IntVec3 shore = ShoreNear(p.Position);
-            if (!shore.IsValid) return;
+            if (!shore.IsValid) { hornWhy = "no shore to blow it from"; return; }
             if (!p.Position.InHorDistOf(shore, 2.5f))
             {
                 if (p.CurJobDef == JobDefOf.Goto) return;
@@ -516,6 +850,8 @@ namespace OpenSeas
                 if (crew[i] != null && !crew[i].Dead && !crew[i].Downed && callers.Contains(crew[i])) { blower = crew[i]; break; }
             if (blower == null) return false;
             deckCalm.Add(ship); deckUsed.Add(ship);
+            if (wakeShips == null || wakeDay != GenDate.DaysPassed) { wakeShips = new List<Pawn>(); wakeDay = GenDate.DaysPassed; wakeTold = false; }      // THE SPARED SHIP'S WAKE
+            if (!wakeShips.Contains(ship)) wakeShips.Add(ship);
             Play("OS_Leviathan_Horn");
             MoteMaker.ThrowText(ship.DrawPos, map, blower.LabelShort + " blows the call from the deck", new Color(0.75f, 0.9f, 1f), 5f);
             Messages.Message("The Devil Whale was bearing down on " + ship.LabelShort + " when " + blower.LabelShort + " blew the whale's call from the deck. It has turned its eye from the ship and will pass it by. That will not work twice this voyage.", new LookTargets(ship), MessageTypeDefOf.PositiveEvent, false);
@@ -816,10 +1152,30 @@ namespace OpenSeas
             Scribe_Collections.Look(ref calledAway, "calledAway", LookMode.Reference);
             Scribe_Collections.Look(ref deckCalm, "deckCalm", LookMode.Reference);
             Scribe_References.Look(ref hornChosen, "hornChosen");
+            Scribe_Values.Look(ref hornMissed, "hornMissed");
+            Scribe_Values.Look(ref hornMissDay, "hornMissDay", -1);
+            Scribe_Values.Look(ref hornWatchDay, "hornWatchDay", -1);
+            Scribe_Values.Look(ref hornWhy, "hornWhy");
             Scribe_Collections.Look(ref deckUsed, "deckUsed", LookMode.Reference);
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
+            Scribe_Values.Look(ref breathedPots, "breathedPots");
+            Scribe_Values.Look(ref breathedDay, "breathedDay", -1);
+            Scribe_Values.Look(ref passDay, "passDay", -1);
+            Scribe_Values.Look(ref fedAtTable, "fedAtTable");
             Scribe_References.Look(ref nosePawn, "nosePawn");
+            Scribe_References.Look(ref noseShip, "noseShip");
+            Scribe_Collections.Look(ref wakeKinds, "wakeKinds", LookMode.Def);
+            Scribe_Values.Look(ref wakeKindDay, "wakeKindDay", -1);
+            Scribe_Values.Look(ref silentPass, "silentPass");
+            Scribe_Values.Look(ref tornNets, "tornNets");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && wakeKinds == null) wakeKinds = new List<ThingDef>();
+            Scribe_Values.Look(ref noseLumps, "noseLumps");
+            Scribe_Collections.Look(ref wakeShips, "wakeShips", LookMode.Reference);
+            Scribe_Values.Look(ref wakeDay, "wakeDay", -1);
+            Scribe_Values.Look(ref wakeTold, "wakeTold");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (wakeShips == null) wakeShips = new List<Pawn>(); wakeShips.RemoveAll(delegate(Pawn ws) { return ws == null; }); }
+            Scribe_Values.Look(ref noseLumpDay, "noseLumpDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && scrapers == null) scrapers = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && calledAway == null) calledAway = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && callers == null) callers = new List<Pawn>();
@@ -907,7 +1263,7 @@ namespace OpenSeas
             {
                 OceanWorld ow = OceanWorld.Get;
                 if (tick % 250 == 97 && OpenSeasMod.Settings.leviathan > 0f && (ow == null || !ow.leviathanSlain) && Sea.IsSeaMap(map) && Stormy()
-                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs((kinWord ? 9f : 18f) / OpenSeasMod.Settings.leviathan, 60000f, 250f))      // THE TRADER'S OWN TALE: sooner on their word
+                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs((kinWord ? 9f : 18f) * (fedAtTable ? 0.75f : 1f) / OpenSeasMod.Settings.leviathan, 60000f, 250f))      // THE TRADER'S OWN TALE: sooner on their word
                     Omen(tick);
                 else if (omenAt >= 0 && tick >= omenAt) { omenAt = -1; if (ow == null || !ow.leviathanSlain) Arrive(); }
                 else if (tick % 250 == 97 && Under) DeepArrival(ow);
@@ -941,9 +1297,23 @@ namespace OpenSeas
         public void Arrive(IntVec3? through = null, bool forceScarred = false)
         {
             if (active) return;
+            passDay = GenDate.DaysPassed;      // THE WHALE'S OWN TABLE
             if (through.HasValue) through = Bands.ToSurface(map, through.Value);      // the sea level of a stacked map
             Vector2 c = through.HasValue ? new Vector2(through.Value.x + 0.5f, through.Value.z + 0.5f)
                                          : Bands.SeaCenter(map) + new Vector2(Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Width, Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Height);
+            bool silence = false;       // THE HORN THAT WAS NOT BLOWN
+            try
+            {
+                OceanWorld sw = OceanWorld.Get;
+                bool scarredNow = forceScarred || (sw != null && sw.leviathanScarred && !sw.leviathanSlain);
+                if (kinWord && !songAnswered && !through.HasValue && !Under && !scarredNow)
+                {
+                    silence = true;
+                    Vector2 near;
+                    if (SilentTarget(out near)) c = near;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn that was not blown, the course: " + e, 81223870); }
             float a = Rand.Range(0f, Mathf.PI * 2f);
             if (Under) a = DeepCourse(c, a);          // under the sea: the way across with the least rock on it
             Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
@@ -973,6 +1343,8 @@ namespace OpenSeas
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
             kinWord = false;                                                    // THE TRADER'S OWN TALE: the word is spent
+            silentPass = silence; tornNets = 0;                                 // THE HORN THAT WAS NOT BLOWN
+            if (silence) Messages.Message("The traders' word was that the kin were near, and nobody answered it on the horn. The Devil Whale remembers the silence: it is coming in close to the shore, through whatever is in its way.", MessageTypeDefOf.ThreatSmall, false);
             calmCall = calmPass ? (Voices >= 2 ? 300 : 500) : 0;                // THE WHALE ANSWERS BACK (THE HORN HANDED ON: sooner for two voices)
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
@@ -1282,7 +1654,9 @@ namespace OpenSeas
         void LeaveAmbergris()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
-            if (def == null || Under || !Rand.Chance(0.5f)) return;
+            bool fed = fedAtTable;      // THE WHALE'S OWN TABLE: fed, it leaves its ambergris for certain
+            fedAtTable = false;
+            if (def == null || Under || !Rand.Chance(fed ? 1f : 0.5f)) return;
             IntVec3 cell;
             if (!CellFinder.TryFindRandomCellNear(Bands.SeaCenterCell(map), map, 28, delegate(IntVec3 c) { return c.InBounds(map) && Bands.InSea(map, c) && Sea.IsSeaWater(c, map) && !c.Fogged(map); }, out cell)) return;
             Thing lump = ThingMaker.MakeThing(def);
@@ -1592,6 +1966,11 @@ namespace OpenSeas
                     }
                     surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
                     if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
+                    if (silentPass && modeTick % 15 == 4)
+                    {
+                        try { TearNets(); }      // THE HORN THAT WAS NOT BLOWN
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn that was not blown, the nets: " + e, 81223871); }
+                    }
                     if (modeTick % 30 == 7 && mode == Mode.Passing)
                     {
                         try { PilotCheck(); }

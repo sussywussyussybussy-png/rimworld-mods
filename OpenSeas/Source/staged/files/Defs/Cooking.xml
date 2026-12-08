@@ -1200,8 +1200,8 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarLantern</defName>
     <label>paper lantern</label>
-    <description>A red paper lantern on a short post, with a candle that does not need tending. It lights its corner, and a sushi bar with one within six cells is reviewed half a star better.</description>
-    <thingClass>Building</thingClass>
+    <description>A red paper lantern on a short post, with a candle that does not need tending. It lights its corner, and a sushi bar with one within six cells is reviewed half a star better.\n\nIt can be filled with the Devil Whale's rendered oil, which burns a whole season with a cold blue-green flame.</description>
+    <thingClass>OpenSeas.Building_BarLantern</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarLantern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -1338,7 +1338,7 @@
     <description>Rice wine in a small stoneware bottle, clear and a little sweet. It is drunk as beer is, and does what beer does. Kept within reach of a sushi bar it is poured with the plate: diners pay well for it and tip more freely, and now and then one of them has too much.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Sake</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <rotatable>false</rotatable>
     <stackLimit>25</stackLimit>
@@ -2327,7 +2327,7 @@
     <description>A dark stoneware bottle of soy sauce, salted, pressed and left to work until it is nearly black. It keeps for ever and every trader will take it. A sushi counter makes more condiment sets from a bottle than from the raw beans.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SoySauce</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <stackLimit>50</stackLimit>
     <statBases>
@@ -2432,7 +2432,7 @@
     <description>A pot of clear golden stock, simmered for hours from the trimmings of fine fish and skimmed until nothing clouds it. Nobody eats it as it is. A fish stew made with a pot of it is a step finer than one made with water. It keeps for a few days, longer in the cold.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/FishStock</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <tickerType>Rare</tickerType>
     <stackLimit>25</stackLimit>
@@ -3661,7 +3661,8 @@
     <defName>OS_Noren</defName>
     <label>noren</label>
     <description>A split curtain of indigo cloth on a wooden rod, with the house's mark in white. It hangs across the way in to a sushi bar and is walked through. A diner who sits at a bar with a noren within six cells has left the street behind them: the first five seconds of their wait are not counted, neither against their patience nor in their review.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>OpenSeas.Building_Noren</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/Noren</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -7244,4 +7245,1118 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- SWALLOWED WHOLE (Swallowed.cs, SushiBar.cs): a ring found in a fish, and the regular it is given back to. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SwallowedRing</defName>
+    <label>ring from a fish</label>
+    <description>A plain band, worn thin and pitted by the sea, found in the belly of a fish. Somebody lost it overboard a long time ago. Kept within reach of a sushi bar, the host gives it back to the next regular who sits down: it turns out to be theirs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SwallowedRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_RingReturned</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>gave me back my ring</label>
+        <baseOpinionOffset>30</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- PEARLS FOR SILVER (SeaCoin.cs): the coin the sea's people pay in. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaGlass</defName>
+    <label>sea glass</label>
+    <description>Bits of glass worn smooth and frosted by the sea, green, brown and now and then blue. The sea's people count them out like coppers. To a trader of a sea people they are worth three times what they seem; to land folk they are pretty pebbles, worth a quarter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>500</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TideShell</defName>
+    <label>tide shell</label>
+    <description>A small ridged shell with a hole worn through it, strung or kept in a purse. Among the sea's people five silver's worth each. To a trader of a sea people three times that; to land folk a quarter of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TideShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>200</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaPearl</defName>
+    <label>sea pearl</label>
+    <description>A pearl, lustrous and nearly round, of the kind the sea's people pay with. Sixty silver's worth to them. To a trader of a sea people three times that; to land folk, who do not know what they are looking at, a quarter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaPearl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- EEL CHOIR (SushiBar.cs): sleeping near the humming tank. -->
+  <ThoughtDef>
+    <defName>OS_EelDream</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the drowned bells</label>
+        <description>All night the fish in the tank hummed, and I dreamt of bells ringing under the sea, very far down, for somebody I never met.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt I could breathe water</label>
+        <description>I dreamt I swam down past the tank's glass and kept going, and I was not afraid, and I did not need to breathe.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt of the eyes in the deep</label>
+        <description>The humming went on and on. In the dream something enormous looked up at me through black water, and knew my name.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt of a glowing city</label>
+        <description>The fish sang me down to a city of light on the sea floor. Everybody there was kind. I woke up homesick for a place that is not there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- INK (Ink.cs): squid ink from a butchered squid, octopus or bloated creature, and the black nigiri made with it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SquidInk</defName>
+    <label>squid ink</label>
+    <description>A little stoppered pot of ink from a squid, an octopus or anything else that squirts it, black and briny. At the sushi counter it turns nigiri ink-black: worth a quarter more, and critics either love it or hate it. It keeps twenty days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SquidInk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>20</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_InkNigiri</defName>
+    <label>make ink-black nigiri</label>
+    <description>Press slices of raw fish onto rice dyed black with a pot of squid ink. Ink-black nigiri is worth a quarter more, and critics either love it or hate it.</description>
+    <jobString>Making ink-black nigiri.</jobString>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_SquidInk</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_SquidInk</li>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Nigiri>1</OS_Dish_Nigiri>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- THE STRONGBOX (SushiBar.cs): the takings go in it, not on the floor. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Strongbox</defName>
+    <label>strongbox</label>
+    <description>A squat iron box with a slot in the lid and a heavy lock. Kept within six cells of a sushi bar, the takings go into it as they are paid instead of onto the floor by the counter, and at closing it is emptied beside itself for the haulers. The real tips jar is paid from it first.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Strongbox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- SAVING UP (SushiBar.cs): a hundred silver of real tips spent on something for themselves. -->
+  <ThoughtDef>
+    <defName>OS_BoughtWithTips</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bought it with my tips</label>
+        <description>I put the coins from the jar by, night after night, and spent them on something just for me. Every bit of it was earned at that counter.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A PRESENT FROM THE CAT (SushiBar.cs): what the mousing cat caught, left where people will see it. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>OS_Filth_DeadRat</defName>
+    <label>dead rat</label>
+    <description>A rat, quite dead, laid out neatly on the floor. The bar's cat caught it and wants it known.</description>
+    <statBases>
+      <Beauty>-30</Beauty>
+      <Cleanliness>-15</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/DeadRat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>40</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_CatPresent</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a present from the cat</label>
+        <description>The cat left me a dead rat on the floor, laid out like a gift. It is disgusting. It is also the sweetest thing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- WALL OF FIRSTS (SushiBar.cs: FrameFirst, CompFramedFirst; BarProgress.Frames): framed once each, boxed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FramedFirst</defName>
+    <label>framed first</label>
+    <description>A small frame holding one of a sushi bar's firsts: the clipping of its first five-star review, the card the critic left, or the menu of its first banquet. Three or more framed things within six cells of a sushi bar read as its history, and regulars think the better of their plates for it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FramedFirst</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>150</WorkToBuild>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>0.5</Mass>
+      <MarketValue>40</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompFramedFirst</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- THE CHIME RINGS (SushiBar.cs, ChimeRings): the summer wind chime stirs in the wind. -->
+  <SoundDef>
+    <defName>OS_Bar_WindChime</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/WindChime1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/WindChime2</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>28</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- THE ENVIED PLATE RUNS OUT (SushiBar.cs): asked for the same as the neighbour, and there was none left. -->
+  <ThoughtDef>
+    <defName>OS_EnviedRunOut</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the dish beside me ran out</label>
+        <description>The person beside me had something wonderful, and when I asked for the same there was none left. I ate something else. It was fine. It was not that.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- CARD IN THE CASE (DisplayCase.cs, ThoughtWorker_PlateOnShow): a plate of theirs is on show in a display case. -->
+  <ThoughtDef>
+    <defName>OS_PlateOnShow</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>OpenSeas.ThoughtWorker_PlateOnShow</workerClass>
+    <stages>
+      <li>
+        <label>my plate is on show</label>
+        <description>There is a plate of mine behind the glass by the bar, with my name on the card. Everyone who comes in sees it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- KETTLE ON (SushiBar.cs): the kettle for tea, the whisk for matcha at the ceremony. -->
+  <SoundDef>
+    <defName>OS_Bar_Kettle</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Kettle1</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>18</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_Whisk</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Whisk1</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>20</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- RUNG TOO OFTEN (SushiBar.cs): a cook who rang the dinner bell five times in a day with nobody to share the work. -->
+  <ThoughtDef>
+    <defName>OS_RunOffFeet</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>run off my feet</label>
+        <description>Five times today I rang that bell because a plate was stuck at the far stove. One pair of hands cannot be everywhere.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A REQUEST FROM THE FLOOR (SushiBar.cs, Tune): the slow tune and the bright one, played on request. -->
+  <SoundDef>
+    <defName>OS_Bar_ShamisenSlow</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_ShamisenBright</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen3</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- WEDDING TUNE (SushiBar.cs): the phrase kept for wedding parties. -->
+  <SoundDef>
+    <defName>OS_Bar_ShamisenWedding</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/ShamisenWedding1</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+
+  <!-- SALT AT THE DOOR (round 442). Sea salt boiled down at a stove; a pinch set by the door at opening softens the
+       day's first bad review (SushiBar.cs, SaltAtDoor / SaltSoftens). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaSalt</defName>
+    <label>sea salt</label>
+    <description>Grey-white crystals boiled out of sea water in a shallow pan and dried by the stove. A pinch of it set by a bar's door at opening keeps bad luck out, or so every sushi host believes: the day's first bad review is a little kinder for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaSalt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BoilSeaSalt</defName>
+    <label>boil down sea salt</label>
+    <description>Boil a pan of sea water down to its salt and dry it by the fire. Makes ten pinches of sea salt.</description>
+    <jobString>Boiling down sea salt.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
+    <workAmount>1500</workAmount>
+    <products>
+      <OS_SeaSalt>10</OS_SeaSalt>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- A HUNDRED NIGHTS (round 443; SushiBar.cs GiveKey, KeyOpens). -->
+  <ThoughtDef>
+    <defName>OS_GivenTheKey</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given the key to the bar</label>
+        <description>A hundred nights I have wiped the counter and put the stools up, and tonight I was handed the key. It is only a key. I keep touching my pocket to make sure it is there.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_KeyOpened</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the apprentice opened up for me</label>
+        <description>I was late, and the bar was open anyway: the counter set, the cloths folded the way I fold them. That is what the key was for.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- BROOM BY THE DOOR (round 444; SushiBar.cs Building_Broom, BarProgress.BroomNear; JobDriver_CloseUp). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Broom</defName>
+    <label>broom</label>
+    <description>A straw broom bound with red cloth, stood by the door. Kept within six cells of a sushi bar, closing up is a third quicker. When the bar is shut for the night it is leant the other way, so that anyone passing knows.</description>
+    <thingClass>OpenSeas.Building_Broom</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Broom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <costList>
+      <WoodLog>10</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <Mass>1</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+
+  <!-- OUTING, ACTED OUT (round 448; Building_SushiBar.Outing, JobDriver_StaffFish): the two stand at the water with rods. -->
+  <JobDef>
+    <defName>OS_StaffFish</defName>
+    <driverClass>OpenSeas.JobDriver_StaffFish</driverClass>
+    <reportString>out fishing on the day off.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+
+
+  <!-- INVALID'S BOWL (round 451; Building_SushiBar.InvalidBowl): porridge brought to a colonist in a hospital bed. -->
+  <HediffDef>
+    <defName>OS_InvalidBowl</defName>
+    <label>invalid's bowl</label>
+    <description>A bowl of rice porridge brought to the bedside by the host of a sushi bar before opening. For a day the body mends a little faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <InjuryHealingFactor>1.3</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_InvalidBowlThought</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought porridge in bed</label>
+        <description>Somebody came all the way from the bar before opening, with a bowl of porridge still steaming, and sat with me while I ate it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- WELCOME BACK (round 453; Building_SushiBar.WelcomeBack). -->
+  <ThoughtDef>
+    <defName>OS_WelcomeBack</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>welcomed home at the bar</label>
+        <description>Back from the road, dusty and starving, and the bar had a plate down in front of me before I had my pack off. On the house.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- PAINTED BY HAND (round 466; Building_SushiBar.RepaintSign). -->
+  <ThoughtDef>
+    <defName>OS_PaintedSign</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>painted the bar's sign</label>
+        <description>I repainted the signboard by hand. Every visitor who walks past it sees my letters.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE FOUNDER'S TOAST (round 468; Building_SushiBar.FoundersToast). -->
+  <ThoughtDef>
+    <defName>OS_FoundersToast</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>toasted as the founder</label>
+        <description>The whole room at the bar stood up and raised a glass to me, because I served the very first plate there. I did not know where to look.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- LATE HANG (round 471; Building_SushiBar.SendLateHang, JobDriver_HangNoren): the noren hung after opening. -->
+  <JobDef>
+    <defName>OS_HangNoren</defName>
+    <driverClass>OpenSeas.JobDriver_HangNoren</driverClass>
+    <reportString>hanging the curtain, late.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+
+  <!-- SLIP REMEMBERED (round 489; TickOff.SlipMet in CatchBoard.cs): the dive slip's holder brought up a wanted fish. -->
+  <ThoughtDef>
+    <defName>OS_SlipBroughtUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought up what was asked for</label>
+        <description>The board said what fish it wanted, I took the slip, and I came back with it. It is a small thing, but it is a good feeling to be the one who did it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- APPLAUSE (round 492; Building_SushiBar.Applause, in BowTaken): the cook's bow, stronger for each clap. -->
+  <ThoughtDef>
+    <defName>OS_TookABow</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>took a bow</label>
+        <description>I came out of the kitchen and bowed at the bar. Nobody clapped, but they looked at me, and that was something.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to a clap</label>
+        <description>I came out of the kitchen and bowed at the bar. Someone clapped. Only one, but they meant it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to applause</label>
+        <description>I came out of the kitchen and bowed at the bar. A few of them clapped for my cooking.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to real applause</label>
+        <description>I came out of the kitchen and bowed at the bar. They were clapping for me, really clapping.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to a roomful of applause</label>
+        <description>I came out of the kitchen and bowed at the bar. The whole bar clapped. I will be thinking of it for days.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- TWO MONTHS RUNNING (round 494; Building_SushiBar.HangPortrait, Building_CookPortrait): made by the bar, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CookPortrait</defName>
+    <label>cook's portrait</label>
+    <description>A small framed portrait of a cook in a white cap, painted after they were the bar's cook of the month two quadrums running. Admirers who come asking for their cooking stop in front of it, and tip a little more.</description>
+    <thingClass>OpenSeas.Building_CookPortrait</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CookPortrait</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <MarketValue>180</MarketValue>
+      <Mass>3</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+
+  <!-- THE RUNNER-UP (round 495; Building_SushiBar.RunnerUp): second to the cook of the month by one review. -->
+  <ThoughtDef>
+    <defName>OS_RunnerUpRivalry</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>beat me by one review</label>
+        <baseOpinionOffset>-8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE TROPHY LADLE (round 497; BarWorld.GiveLadle, Building_TrophyLadle): the cook-off's prize; made, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_TrophyLadle</defName>
+    <label>trophy ladle</label>
+    <description>A silver ladle on a little wooden stand, its bowl polished to a mirror and a brass plate under it engraved with the score of the last cook-off. It belongs to whoever won the last one, and changes hands when the other cook wins.</description>
+    <thingClass>OpenSeas.Building_TrophyLadle</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TrophyLadle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>240</MarketValue>
+      <Mass>2</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+
+  <!-- THE TRICK SHOWS (round 498; BarWorld.TrickShown): a dish made after one's trick went on the scroll of names. -->
+  <ThoughtDef>
+    <defName>OS_TrickOnTheScroll</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>my trick, on the scroll</label>
+        <description>I showed them how, and now there is a dish on the scroll of names that would not be there without it. They did the cooking. Still.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE WHALE-OIL LAMP (leviathan round 500; Building_BarLantern in SushiBar.cs): the oil, its rendering, the dream. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_WhaleOil</defName>
+    <label>whale oil</label>
+    <description>A stoppered jar of oil rendered from the Devil Whale's flesh. It is pale gold in the jar, smells of a very deep sea, and burns with a cold blue-green flame that does not seem to use it up. One jar fills a paper lantern by a bar for a whole season.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleOil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>90</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.5</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_RenderWhaleOil</defName>
+    <label>render whale oil</label>
+    <description>Render the Devil Whale's sashimi down slowly over a low fire into a jar of oil that burns blue-green in a bar's lantern for a whole season.</description>
+    <jobString>Rendering whale oil.</jobString>
+    <workAmount>2400</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_WhaleOil>1</OS_WhaleOil>
+    </products>
+    <recipeUsers>
+      <li>Campfire</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_DreamtOfTheDeep</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the deep</label>
+        <description>I ate under that blue-green lamp, and after, I dreamt of water so deep there was no up, and something enormous turning slowly in it, not unkindly. I woke feeling very small and very calm.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_BlewOutTheCandle</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>blew out my birthday candle</label>
+        <description>They lit a candle at my place at the counter and I blew it out when I had finished. Nobody there was a friend, but they all turned to look, which was something.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>blew out my birthday candle, a friend watching</label>
+        <description>A candle at my place, and when I blew it out a friend at the counter put a coin on my bill for it. I will remember that.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>blew out my birthday candle, friends all round</label>
+        <description>The whole counter turned when I blew it out, and my friends each put a coin on top of my bill. A good birthday.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ScarredScale</defName>
+    <label>shard of scarred scale</label>
+    <description>A shard of the scarred whale's scale, as broad as a hand and grey-blue, ridged with old wounds and worn smooth at the edge. It came back from the sea on the plate that was left at the whale's stool. Set out on a shelf it catches the light like still water; a collector would pay well for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ScarredScale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>8</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- CANDLES IN STOCK (SushiBar.cs, Candle): a birthday candle, used one at a time from the bar's stock ring -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_BirthdayCandle</defName>
+    <label>birthday candle</label>
+    <description>A short, fat candle, rolled from tallow or poured from paraffin, with a wick that lights at the first try. Kept in the stock ring of a sushi bar, one is lit at the counter when a regular comes in for their birthday, and blown out when they have eaten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BirthdayCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_Make_BirthdayCandles</defName>
+    <label>make birthday candles</label>
+    <description>Render raw meat down to tallow, or melt a little chemfuel to paraffin, and roll four birthday candles.</description>
+    <jobString>Making birthday candles.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>MeatRaw</li>
+      </categories>
+      <thingDefs>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_BirthdayCandle>4</OS_BirthdayCandle>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_NoBirthdayCandle</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>no candle for my birthday</label>
+        <description>I came to the bar on my birthday and they had no candle. Not one. It is a small thing, I know. I noticed anyway.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE TOOTH ON THE NET (leviathan round 520; FishingNet.cs Relic): what a whale-mended net brings up that is not a fish. Hung behind a bar's counter, diners order the house dish more often. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleTooth</defName>
+    <label>whale's tooth</label>
+    <description>A tooth as long as a forearm, curved and yellow-white, shed by the Devil Whale and brought up in a net it once mended. Someone has screwed it to a dark board. Hung behind a sushi bar's counter, it stares back at the diners, and one in three orders the dish of the house in front of it, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleHide</defName>
+    <label>scrap of scarred hide</label>
+    <description>A ragged scrap of the scarred whale's hide, grey-blue and thick as a boot sole, with a pale old scar across it, nailed to a board. It came up in a whale-mended net. Hung behind a sushi bar's counter, it makes the diners order the dish of the house, one in three of them, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleHide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleBarnacle</defName>
+    <label>giant barnacle</label>
+    <description>A barnacle as big as a head, its plates white and rough, prised off the Devil Whale's flank and brought up in a net the whale once mended. Mounted on a board it looks like a small volcano with a red mouth. Hung behind a sushi bar's counter, one diner in three orders the dish of the house in front of it, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleBarnacle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+
 </Defs>
