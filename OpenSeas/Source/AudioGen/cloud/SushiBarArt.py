@@ -2008,3 +2008,21 @@ def aged_sake():
 
 sake_rack()
 aged_sake()
+
+
+def swallowed_ring():
+    # SWALLOWED WHOLE: a worn gold band, pitted, a little green at one side, lying a touch tilted
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([140, 330, 372, 380], fill=(0, 0, 0, 60))
+    d.ellipse([130, 170, 382, 350], fill=(206, 164, 70, 255))                       # the band
+    d.ellipse([172, 206, 340, 316], fill=(0, 0, 0, 0))                              # the hole
+    d.arc([138, 176, 374, 344], 200, 300, fill=(250, 220, 140, 255), width=10)      # the shine
+    d.arc([138, 176, 374, 344], 20, 80, fill=(110, 150, 110, 255), width=14)        # green with the sea
+    for (x, y) in [(160, 250), (350, 230), (300, 330), (200, 190)]:
+        d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(150, 110, 40, 255))            # pits
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SwallowedRing.png')
+
+
+swallowed_ring()

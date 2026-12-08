@@ -7230,4 +7230,37 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- SWALLOWED WHOLE (Swallowed.cs, SushiBar.cs): a ring found in a fish, and the regular it is given back to. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SwallowedRing</defName>
+    <label>ring from a fish</label>
+    <description>A plain band, worn thin and pitted by the sea, found in the belly of a fish. Somebody lost it overboard a long time ago. Kept within reach of a sushi bar, the host gives it back to the next regular who sits down: it turns out to be theirs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SwallowedRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_RingReturned</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>gave me back my ring</label>
+        <baseOpinionOffset>30</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

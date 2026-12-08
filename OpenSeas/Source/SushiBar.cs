@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SWALLOWED WHOLE, AT THE BAR (RingReturned, in Finished; rings, the ledger's count). A ring found in a fish's belly
+// (Swallowed.cs) and kept in the stock ring is given back to the next regular who sits down: it was theirs, lost at
+// sea long ago. The ring is used up; the review is a whole star better ("and the host gave back a ring a fish had
+// swallowed: it was theirs"), the bar's reputation rises by three, and the regular thinks well of the host for good
+// (OS_RingReturned, an opinion that does not fade for a year).
+//
 // THE COOK'S FOLLOWING (followNames, followN, FollowedToday; counted where a review sends compliments, read in
 // PatienceAt and Finished). Every "compliments to" in a review counts for that cook, for good. At ten the cook
 // has a following, and a message says so. On a day when a cook with a following has had a plate of theirs
@@ -4261,6 +4267,7 @@ namespace OpenSeas
             Scribe_References.Look(ref fiveRegular, "fiveRegular");
             Scribe_Collections.Look(ref praisedTonight, "praisedTonight", LookMode.Value);
             Scribe_Collections.Look(ref followNames, "followNames", LookMode.Value);
+            Scribe_Values.Look(ref ringsReturned, "ringsReturned");
             Scribe_Collections.Look(ref followN, "followN", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && (followNames == null || followN == null)) { followNames = new List<string>(); followN = new List<int>(); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit && praisedTonight == null) praisedTonight = new List<string>();
@@ -5726,6 +5733,26 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // SWALLOWED WHOLE, AT THE BAR
+        public int ringsReturned;
+        void RingReturned(Pawn diner, bool regular, ref float stars, ref string why)
+        {
+            if (!regular || diner == null) return;
+            Thing ring = InReach(Swallowed.RingName);
+            if (ring == null) return;
+            UseNote(ring);
+            Thing one = ring.stackCount > 1 ? ring.SplitOff(1) : ring;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            ringsReturned++;
+            stars += 1f;
+            why += ", and the host gave back a ring a fish had swallowed: it was theirs";
+            reputation = Mathf.Min(100f, reputation + 3f);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_RingReturned");
+            Pawn by = HostAtPost ? host : null;
+            if (th != null && by != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th, by);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Their ring, lost at sea", new Color(1f, 0.85f, 0.4f), 5f);
+            Messages.Message(diner.LabelShort + " sat down at " + Label + " and was handed the ring found inside a fish: it was theirs, lost at sea years ago. They will not forget this house.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // THE COOK'S FOLLOWING
         public const int FollowingAt = 10;
         public List<string> followNames = new List<string>();
@@ -9938,6 +9965,8 @@ namespace OpenSeas
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
+            try { RingReturned(diner, regular, ref stars, ref why); }          // SWALLOWED WHOLE, AT THE BAR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring given back: " + e, 81223807); }
             try
             {
                 // THE COOK'S FOLLOWING

@@ -246,6 +246,8 @@ namespace OpenSeas
                     n -= t.stackCount;
                     made.Add(t);
                 }
+                try { Swallowed.Belly(this, butcher, rarity, made); }        // SWALLOWED WHOLE (Swallowed.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] what a fish had swallowed: " + e, 81223806); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] butchering a fish: " + e, 81223501); }
             return made;
