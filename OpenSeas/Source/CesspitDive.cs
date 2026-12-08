@@ -470,6 +470,8 @@ namespace OpenSeas
             Map surface = CesspitDiving.Surface();
             if (Find.CurrentMap == m && surface != null) Current.Game.CurrentMap = surface;
             int id = m.uniqueID;
+            try { PitLost.Left(m); }        // what is left on a layer goes to the lost property office (round 639)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
             PocketMapUtility.DestroyPocketMap(m);
             Log.Message("[Open Seas] the cesspit: a layer was left empty and is gone (map " + id + ").");
         }
@@ -650,6 +652,8 @@ namespace OpenSeas
                     }
                     d.layer = m; d.depth = up; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
+                    try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
                     PocketMapUtility.DestroyPocketMap(from);
                     if (!d.Entered(up, party)) Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
@@ -712,6 +716,8 @@ namespace OpenSeas
                     }
                     d.layer = m; d.depth = down; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
+                    try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
                     PocketMapUtility.DestroyPocketMap(from);
                     if (down > d.deepest) d.deepest = down;
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);

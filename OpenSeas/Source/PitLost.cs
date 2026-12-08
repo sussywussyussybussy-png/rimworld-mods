@@ -56,6 +56,11 @@
 //    better. And a left-behind thing whose owner will never come back for it (dead, or their people turned hostile) is
 //    gone one night (each day at four, from PitBottles): things nobody calls for go, in the end, to the lost property
 //    office. It is filed (PitLog.filed) and turns up on the shelves with the rest of the colony's filed things.
+//  - LEFT IN THE CESSPIT (round 639, Left; from CesspitDive, as a layer goes). Before, whatever the party left lying on
+//    a layer went with it. Now the best of it (worth fifteen silver or more, eight things at most, the most valuable
+//    first) goes, in the end, to the lost property office, filed with the rest (PitLog.filed) and handed back at the
+//    shelves. And a colonist who fell on a layer and was left there: their weapon is taken off them and filed too
+//    (the body goes with the layer, as before).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -433,6 +438,44 @@ namespace OpenSeas
                 log.filed.Add(go[i]);
                 Messages.Message(what + " is gone from where it was kept. Nobody will be calling for it now, and things nobody calls for go, in the end, to the lost property office. It will be on the shelves.", MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // a layer is going: the best of what was left on it is filed (round 639)
+        public static void Left(Map m)
+        {
+            PitLog log = PitLog.Get;
+            if (m == null || log == null) return;
+            var fallen = new List<string>();
+            var corpses = new List<Corpse>();
+            foreach (Thing t in m.listerThings.AllThings)
+            {
+                Corpse c = t as Corpse;
+                if (c != null && c.Spawned && c.InnerPawn != null && c.InnerPawn.Faction == Faction.OfPlayer && c.InnerPawn.RaceProps.Humanlike) corpses.Add(c);
+            }
+            for (int i = 0; i < corpses.Count && log.filed.Count < FiledMax; i++)
+            {
+                Pawn dead = corpses[i].InnerPawn;
+                if (dead.equipment == null || dead.equipment.Primary == null) continue;
+                ThingWithComps eq = dead.equipment.Primary;
+                dead.equipment.Remove(eq);
+                log.filed.Add(eq);
+                fallen.Add(dead.LabelShort + "'s " + eq.LabelNoCount);
+            }
+            var left = new List<Thing>();
+            foreach (Thing t in m.listerThings.AllThings)
+                if (t.Spawned && t.def.category == ThingCategory.Item && t.def.EverHaulable && !(t is Corpse) && t.MarketValue * t.stackCount >= 15f) left.Add(t);
+            left.Sort((a, b) => (b.MarketValue * b.stackCount).CompareTo(a.MarketValue * a.stackCount));
+            int n = 0;
+            for (int i = 0; i < left.Count && n < 8 && log.filed.Count < FiledMax; i++)
+            {
+                left[i].DeSpawn();
+                log.filed.Add(left[i]);
+                n++;
+            }
+            if (n > 0 || fallen.Count > 0)
+                Messages.Message((n > 0 ? n + (n == 1 ? " thing" : " things") + " left lying on the layer did not go with it. " : "")
+                    + (fallen.Count > 0 ? string.Join(", ", fallen.ToArray()) + (fallen.Count == 1 ? " was" : " were") + " taken gently off the fallen and kept. " : "")
+                    + "Things left in the cesspit go, in the end, to the lost property office: they will be on its shelves.", MessageTypeDefOf.NeutralEvent, false);
         }
 
         public static float CoatTip(Building_SushiBar bar) { return Stub(bar) ? 0.05f : 0f; }

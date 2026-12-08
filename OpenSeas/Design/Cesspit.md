@@ -425,6 +425,9 @@ What it means for the build:
 - Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
 - The lost property office's lost-and-found of the colony's own dead: a fallen colonist's weapon, lost with them on a dive, turns up on the shelves with their name on the tag.
 - A bar sign: "Lost & Found", a little brass plaque a curator's label and a ticket stub together make, raising the bar's beauty.
+- Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
+- A "Lost & Found" bar plaque made from a curator's label and a ticket stub, raising the bar's beauty.
+- The shelves remember the fallen: a fallen colonist's weapon, handed back at the shelves, comes with a letter and a thought for their friends, like the lost thing on a grave.
 
 ## Done
 
@@ -1139,3 +1142,7 @@ Kept in reach of any of the colony's bars, it is handed back the next time they 
 ### Round 638, The attendant, and the uncalled-for
 The attendant (PitLost.CoatStars): with a coat check running and the last exhibit standing in reach of the bar, they attend it, so still beside the coats they might be one: the coat check is worth half a star instead of a quarter.
 The uncalled-for (PitLost.Uncalled, daily at four from PitBottles): a left-behind thing whose owner will never come back for it (dead, gone, or their faction turned hostile) disappears one night with a message: things nobody calls for go to the lost property office. It is filed with the night porter's filings and handed back at the shelves on the next visit.
+
+### Round 639, Left in the cesspit
+Left in the cesspit (PitLost.Left; called from CesspitDive as a layer goes, going down, going up, and when a layer is left empty): before, whatever the party left lying on a layer was gone with it. Now the best of it (worth fifteen silver or more, eight things at most, the most valuable first) is filed with the night porter's filings and handed back at the shelves of the lost property office next time.
+A colonist who fell on a layer and was left there has their weapon taken off them and filed too (the body still goes with the layer). A message lists what was kept.
