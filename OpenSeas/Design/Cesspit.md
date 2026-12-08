@@ -587,6 +587,9 @@ What it means for the build:
 - The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
 - A dance in the evening: two colonists near the organ dance (a social thought between them).
 - The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
+- The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.
+- A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
+- The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
 
 ## Done
 
@@ -1607,3 +1610,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The calliope whale dead: butchered, it gives up its blowhole, a calliope pipe (OS_PitCalliopePipe, PitKeepsakes), a curved bone pipe ringed with brass that plays one note, and three gold.
 - The steam organ (OS_PitSteamOrgan, Building_PitSteamOrgan, in the Joy menu, gated behind the pit bar like the other pit furniture): a calliope pipe, steel and wood make a red and gold fairground organ. From six to nine in the evening it plays: everyone awake within twelve cells gets "the steam organ's playing" (+3, a quarter-day) and a little joy each hour.
 - Art: PitCalliopePipe and PitSteamOrgan.
+
+### Round 705, night at the fair: the ghost train and the hall of mirrors
+- Night at the drowned fairground (PitFair.Ghosts, Mirrors). A ghost-train eel coming within two cells of a diver at night makes them jump ("jumped out of my skin", -1, once a dive each, "*AAH*"). A diver who follows one, within three cells for four looks running, has ridden the ghost train ("rode the ghost train", +4, once a dive), with a message.
+- The hall of mirrors: a diver at night with three or more mirror carp within three cells is in it, once a dive. Seven times in ten they laugh at themselves stretched and squashed ("the hall of mirrors", +2); otherwise one reflection is somebody else ("someone else in the mirror", -2).
+- New memory: ghostFollow, ghostRode, jumped, mirrored.

@@ -64,7 +64,9 @@ namespace OpenSeas
         public Dictionary<int, int> riding = new Dictionary<int, int>();    // the drowned fairground (round 700): diver -> looks on a carousel horse
         public List<int> ridden = new List<int>();                          // carousel horses ridden this dive
         public bool toldFair, toldCalliope;
-        public int tunes;                                                   // round 703: the calliope whale's tunes played this dive
+        public int tunes;
+        public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train eel
+        public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();                                                   // round 703: the calliope whale's tunes played this dive
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla crab
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
@@ -200,6 +202,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldFair, "osToldFair", false);
             Scribe_Values.Look(ref toldCalliope, "osToldCalliope", false);
             Scribe_Values.Look(ref tunes, "osTunes", 0);
+            Scribe_Collections.Look(ref ghostFollow, "osGhostFollow", LookMode.Value, LookMode.Value);
+            if (ghostFollow == null) ghostFollow = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref ghostRode, "osGhostRode", LookMode.Value);
+            if (ghostRode == null) ghostRode = new List<int>();
+            Scribe_Collections.Look(ref jumped, "osJumped", LookMode.Value);
+            if (jumped == null) jumped = new List<int>();
+            Scribe_Collections.Look(ref mirrored, "osMirrored", LookMode.Value);
+            if (mirrored == null) mirrored = new List<int>();
             Scribe_Collections.Look(ref throwing, "osThrowing", LookMode.Value, LookMode.Value);
             if (throwing == null) throwing = new Dictionary<int, int>();
             Scribe_Collections.Look(ref hooplaWon, "osHooplaWon", LookMode.Value);

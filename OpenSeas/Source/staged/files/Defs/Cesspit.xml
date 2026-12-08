@@ -1481,6 +1481,40 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_GhostTrain</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>jumped out of my skin</label>
+        <description>Something pale came out of the dark at me at the drowned fairground, right up to my face plate. It was an eel. I know it was an eel. My heart's still going.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>rode the ghost train</label>
+        <description>I followed a ghost eel all the way round the drowned fairground in the dark, with things coming at me, and I screamed, and I laughed, and I'd go again.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HallOfMirrors</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the hall of mirrors</label>
+        <description>Dozens of fish like mirrors, and me in all of them, tall and thin, short and fat, head like a pumpkin. I couldn't stop laughing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>someone else in the mirror</label>
+        <description>In the hall of mirror fish there was me, and me, and me, and then someone who wasn't me, standing where I was standing. I don't want to talk about it.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

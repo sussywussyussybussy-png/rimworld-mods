@@ -23,6 +23,11 @@
 //    one note when breathed through (OS_PitCalliopePipe); at home it makes a steam organ (OS_PitSteamOrgan, gated
 //    behind the pit bar like the other pit furniture). From six to nine in the evening the organ plays the fairground's
 //    tunes, and every colonist awake within Earshot gets "the steam organ's playing" (+3) and a little joy each hour.
+//  - NIGHT AT THE FAIR (round 705, Ghosts, Mirrors). A ghost-train eel coming within Boo of a diver at night makes
+//    them jump ("jumped out of my skin", -1, once a dive each); a diver who follows one (within Follow) GhostLooks
+//    looks running has ridden the ghost train ("rode the ghost train", +4, once a dive). A diver at night among
+//    MirrorCount or more mirror carp (within MirrorReach) is in the hall of mirrors, once a dive: seven times in ten
+//    they laugh at themselves stretched and squashed (+2); otherwise one of the reflections is not them (-2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +53,11 @@ namespace OpenSeas
             {
                 try { Hoopla(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] hoopla at the drowned fairground: " + e, 81224090); }
+            }
+            if (PitBiomes.NightNow())
+            {
+                try { Ghosts(map, mem); Mirrors(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] night at the drowned fairground: " + e, 81224094); }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HorseDef);
             if (def == null) return;
@@ -129,6 +139,78 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + TuneJoy);
             MoteMaker.ThrowText(whale.DrawPos, map, "*a whole tune*", 4f);
             Messages.Message("The calliope whale breathed out long and slow, and the whole drowned fairground heard " + tune + ", start to finish, on the steam organ. Everybody down here stopped what they were doing for it.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string EelDef = "Fish_Pit_GhostTrainEel", CarpDef = "Fish_Pit_MirrorCarp";
+        public const float Boo = 2f, Follow = 3f, MirrorReach = 3f;
+        public const int GhostLooks = 4, MirrorCount = 3;
+
+        static List<FishPawn> All(Map map, string defName)
+        {
+            var list = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName) list.Add(f);
+            }
+            return list;
+        }
+
+        static FishPawn Within(List<FishPawn> list, IntVec3 at, float r)
+        {
+            for (int i = 0; i < list.Count; i++) if (list[i].Position.InHorDistOf(at, r)) return list[i];
+            return null;
+        }
+
+        static void Ghosts(Map map, PitMapMemory mem)
+        {
+            List<FishPawn> eels = All(map, EelDef);
+            if (eels.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                int id = p.thingIDNumber;
+                FishPawn boo = Within(eels, p.Position, Boo);
+                if (boo != null && !mem.jumped.Contains(id))
+                {
+                    mem.jumped.Add(id);
+                    PitThoughts.Give(p, "OS_PitThought_GhostTrain", 0);
+                    MoteMaker.ThrowText(p.DrawPos, map, "*AAH*", 3f);
+                    MoteMaker.ThrowText(boo.DrawPos, map, "*whoooo*", 2.5f);
+                }
+                if (mem.ghostRode.Contains(id)) continue;
+                FishPawn eel = Within(eels, p.Position, Follow);
+                if (eel == null) { mem.ghostFollow.Remove(id); continue; }
+                int n;
+                mem.ghostFollow.TryGetValue(id, out n);
+                mem.ghostFollow[id] = ++n;
+                if (n < GhostLooks) continue;
+                mem.ghostFollow.Remove(id);
+                mem.ghostRode.Add(id);
+                PitThoughts.Give(p, "OS_PitThought_GhostTrain", 1);
+                Messages.Message(p.LabelShort + " has followed a ghost-train eel through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        static void Mirrors(Map map, PitMapMemory mem)
+        {
+            List<FishPawn> carp = All(map, CarpDef);
+            if (carp.Count < MirrorCount) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.mirrored.Contains(p.thingIDNumber)) continue;
+                int near = 0;
+                for (int i = 0; i < carp.Count; i++) if (carp[i].Position.InHorDistOf(p.Position, MirrorReach)) near++;
+                if (near < MirrorCount) continue;
+                mem.mirrored.Add(p.thingIDNumber);
+                bool laugh = Rand.Chance(0.7f);
+                PitThoughts.Give(p, "OS_PitThought_HallOfMirrors", laugh ? 0 : 1);
+                MoteMaker.ThrowText(p.DrawPos, map, laugh ? "*ha!*" : "*...who's that?*", 3f);
+                Messages.Message(laugh
+                    ? p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
+                    : p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched and squashed. Except one. In one of them there's someone else, standing just where " + p.LabelShort + " is standing, looking back. Then the carp turns, and it's gone.",
+                    new LookTargets(p), laugh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         public const string JellyDef = "Fish_Pit_CandyflossJelly";
