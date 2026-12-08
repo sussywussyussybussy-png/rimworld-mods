@@ -55,6 +55,11 @@
 // this season, where each of them swims: the same line the alert's letter uses (FishTiers.Where), this map's
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
+//
+// NEAREST WATER (FishTiers.NearestWater, Cooking.cs; in Lines). Beside a fish to dive for that does not swim in this
+// map's waters, the board also names the nearest world tile whose waters do hold it (by its biome; a settlement's name
+// when one stands there), how many tiles off it is, and about how many days' sail (five tiles a day). It is searched
+// outward from the colony's tile, three thousand tiles at most, once a day per fish.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -466,7 +471,7 @@ namespace OpenSeas
                 // WATERS ON THE BOARD: where each fish to dive for swims
                 List<ThingDef> wantedFish = DiveFish(map);
                 for (int i = 0; i < wantedFish.Count && i < 4; i++)
-                    if (wantedFish[i] != null) lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + ".");
+                    if (wantedFish[i] != null) { string nearest = FishTiers.NearestWater(wantedFish[i], map); lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + (nearest != null ? "; " + nearest : "") + "."); }      // NEAREST WATER
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
             ThingDef today = BarProgress.FishOfDay;

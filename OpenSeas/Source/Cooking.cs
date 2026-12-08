@@ -101,6 +101,51 @@ namespace OpenSeas
             return (local ? "swims in " : "swims in the waters of ") + sb;
         }
 
+        // NEAREST WATER (the catch board, CatchBoard.cs): for a fish that does not swim here, the nearest world tile whose
+        // biome lists it, searched outward from this map's tile (up to three thousand tiles), with its distance and the
+        // days' sail at about five tiles a day. Kept for the day, per fish and map. Null when there is none in reach.
+        public const float SailTilesADay = 5f;
+        static Dictionary<string, string> nearestKept = new Dictionary<string, string>();
+        public static string NearestWater(ThingDef d, Map map)
+        {
+            if (d == null || map == null || IsSashimi(d) || SwimsHere(d, map)) return null;
+            Ensure();
+            List<string> names;
+            if (!waters.TryGetValue(d, out names) || names.Count == 0) return null;
+            string key = d.defName + "@" + map.uniqueID + "@" + GenDate.DaysPassed;
+            string kept;
+            if (nearestKept.TryGetValue(key, out kept)) return kept;
+            if (nearestKept.Count > 200) nearestKept.Clear();
+            string found = null;
+            try
+            {
+                RimWorld.Planet.PlanetTile start = map.Tile;
+                var seen = new HashSet<RimWorld.Planet.PlanetTile>();
+                var frontier = new Queue<RimWorld.Planet.PlanetTile>();
+                var near = new List<RimWorld.Planet.PlanetTile>();
+                seen.Add(start); frontier.Enqueue(start);
+                while (frontier.Count > 0 && seen.Count < 3000 && found == null)
+                {
+                    RimWorld.Planet.PlanetTile t = frontier.Dequeue();
+                    BiomeDef b = Find.WorldGrid[t].PrimaryBiome;
+                    if (t != start && b != null && names.Contains(b.label ?? b.defName))
+                    {
+                        float dist = Find.WorldGrid.ApproxDistanceInTiles(start, t);
+                        float days = Mathf.Max(0.5f, Mathf.Round(dist / SailTilesADay * 2f) / 2f);
+                        RimWorld.Planet.Settlement s = Find.WorldObjects.SettlementAt(t);
+                        found = "nearest: " + (s != null ? s.LabelCap + "'s " : "") + b.label + " waters, " + Mathf.RoundToInt(dist) + " tiles off, about " + days.ToString("0.#") + (days == 1f ? " day's" : " days'") + " sail";
+                        break;
+                    }
+                    near.Clear();
+                    Find.WorldGrid.GetTileNeighbors(t, near);
+                    for (int i = 0; i < near.Count; i++) if (seen.Add(near[i])) frontier.Enqueue(near[i]);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nearest water: " + e, 81223903); }
+            nearestKept[key] = found;
+            return found;
+        }
+
         // Do this map's waters list this fish as a catch?
         public static bool SwimsHere(ThingDef d, Map map)
         {
