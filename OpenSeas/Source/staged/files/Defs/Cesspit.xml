@@ -6832,7 +6832,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PlugSnail</defName>
     <label>plug snail</label>
-    <description>A snail with a round black rubbery shell exactly the size of a bath plug, that sits in the plugholes of the bathhouse's empty pools at night. Pull one out and the pool begins, very slowly, to drain, into somewhere.\n\nFound nowhere but the cesspit. Rich and garlicky; pull it out slowly. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <description>A snail with a round black rubbery shell exactly the size of a bath plug, that sits in the plugholes of the bathhouse's empty pools at night. Pull one out (a diver at the pool, next to it, at night) and the pool drains, into somewhere, and shows what has fallen into it over the years.\n\nFound nowhere but the cesspit. Rich and garlicky; pull it out slowly. Found nowhere but the drowned bathhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlugSnail</texPath>
     </graphicData>

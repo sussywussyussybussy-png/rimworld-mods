@@ -440,6 +440,9 @@ What it means for the build:
 - Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
 - A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a joy building that heals a little.
 - A towel ray brought home: a tame one in the bar's show tank, and every diner gets a warm hand towel before the meal (a little comfort, a little better review).
+- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little and gives the bathhouse mood.
+- The pipes knock at night in a pattern: a diver who listens long enough learns it, and it is the way to a hidden boiler room with the bathhouse's furnace still lit (warmth, and a cooking fire at the bottom of the sea).
+- A towel ray brought home: a tame one at the bar hands every diner a warm towel before the meal.
 
 ## Done
 
@@ -1174,3 +1177,6 @@ A colonist at home can take a long soak with a handful (an hour's use): a good d
 
 ### Round 643, The towel ray
 The towel ray (PitBath.Fetch, Towel, TowelNear): while a diver soaks in a hot pool by day, the nearest towel ray within twelve steps comes over and waits by them. When the diver climbs out (within an hour of soaking) with a towel ray within three steps, it wraps itself round them: hypothermia mostly gone (-0.3), "wrapped in a towel ray" (+3 for half a day), and "wrapped up" over them. Once a soak.
+
+### Round 644, Pulling the plug
+Pulling the plug (PitBath.Plug; PitMapMemory.drained): at night, a diver standing at a cold pool within a step of a plug snail sitting in it pulls the snail out, and the pool drains, gurgling, into somewhere far below. On the tiles at the bottom: 15 to 45 silver in coins, one to three gold bathhouse tokens, and one time in three a ring somebody lost in the bath (the same swallowed ring a sushi bar can hand back to a regular). Three pools a dive, each once. The plug snail's description says how.

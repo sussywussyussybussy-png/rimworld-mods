@@ -20,6 +20,11 @@
 //    and waits by the pool. When the diver climbs out (within an hour of soaking, and within three steps of a towel
 //    ray), it wraps itself round them: any cold they had (hypothermia) is mostly gone, and they are wrapped in a warm
 //    towel at the bottom of the sea (+3), once a soak.
+//  - PULLING THE PLUG (round 644, Plug). At night, a diver who comes within a step of a plug snail sitting in a cold
+//    pool's plughole (the snail within two steps of the pool) pulls it out, and the pool drains, gurgling, into
+//    somewhere, and shows what has fallen into it over the years: a little silver, a bathhouse token or two (gold), and,
+//    one time in three, a ring somebody lost in the bath (Swallowed.RingName, the ring a sushi bar can give back to a
+//    regular). Three pools a dive (PitMapMemory.drained).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -79,6 +84,8 @@ namespace OpenSeas
                 }
                 if (night)
                 {
+                    try { Plug(p, pool, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] pulling the plug: " + e, 81224036); }
                     if (!mem.toldColdBath)
                     {
                         mem.toldColdBath = true;
@@ -161,6 +168,38 @@ namespace OpenSeas
             if (cold != null) { cold.Severity -= 0.3f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
             PitThoughts.Give(p, "OS_PitThought_Towelled");
             MoteMaker.ThrowText(p.DrawPos, map, "wrapped up", 3f);
+        }
+
+        public const string PlugDef = "Fish_Pit_PlugSnail";
+
+        // at night: a plug snail in a cold pool's plughole, pulled out (round 644)
+        static void Plug(Pawn p, Thing pool, Map map, PitMapMemory mem)
+        {
+            if (mem.drained.Count >= 3 || mem.drained.Contains(pool.thingIDNumber)) return;
+            FishPawn snail = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == PlugDef && f.Position.InHorDistOf(pool.Position, 2f) && f.Position.InHorDistOf(p.Position, 1.9f)) { snail = f; break; }
+            }
+            if (snail == null) return;
+            mem.drained.Add(pool.thingIDNumber);
+            var found = new List<string>();
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = Rand.RangeInclusive(15, 45);
+            if (GenPlace.TryPlaceThing(silver, pool.Position, map, ThingPlaceMode.Near)) found.Add(silver.LabelNoCount + " in coins");
+            Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
+            gold.stackCount = Rand.RangeInclusive(1, 3);
+            if (GenPlace.TryPlaceThing(gold, pool.Position, map, ThingPlaceMode.Near)) found.Add(gold.stackCount == 1 ? "a gold bathhouse token" : gold.stackCount + " gold bathhouse tokens");
+            ThingDef ringDef = DefDatabase<ThingDef>.GetNamedSilentFail(Swallowed.RingName);
+            if (ringDef != null && Rand.Chance(0.33f))
+            {
+                Thing ring = ThingMaker.MakeThing(ringDef);
+                if (GenPlace.TryPlaceThing(ring, pool.Position, map, ThingPlaceMode.Near)) found.Add("a ring somebody lost in the bath, a long time ago");
+            }
+            FleckMaker.WaterSplash(pool.DrawPos, map, 2.5f, 4f);
+            MoteMaker.ThrowText(pool.DrawPos, map, "glug", 3f);
+            Messages.Message(p.LabelShort + " has pulled a plug snail out of a cold pool's plughole, and the pool has drained, gurgling, into somewhere far below. On the tiles at the bottom: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // anything hunting gives it up while she is here
