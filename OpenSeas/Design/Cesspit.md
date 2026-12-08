@@ -152,9 +152,10 @@ What it means for the build:
     by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
-    ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). Next, in this order: **the drowned menagerie** (710:
-    empty cages, a keeper's round, animals of the sea kept in them, and the doors open at night), **the drowned
-    railway station** (720: platforms, a timetable board that turns over, and a train that comes in once a dive).
+    ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
+    `PitMenagerie.cs`). Next, in this order: **the drowned railway station** (720: platforms, a timetable board that
+    turns over, and a train that comes in once a dive), **the drowned lighthouse** (730: a spiral stair going down,
+    not up, and a lamp at the bottom that still turns).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -602,6 +603,11 @@ What it means for the build:
 - The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
 - A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
 - The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.
+- The keeper's round: a keeper wrasse followed by day leads a diver to the one cage that has something worth having (a menagerie keepsake).
+- The escapologist octopus at night opens cages for you, and shuts divers in them as a joke.
+- Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
+- A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.
+- Peanut crabs at the sushi bar as bar snacks, salted.
 
 ## Done
 
@@ -1646,3 +1652,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The big wheel, the drowned fairground's finale (PitFair.BigWheel): every go now records what it was (Ticket(p, go); PitLog.fairGone), and once ever (PitLog.fairDone), when the colony has had a go at all five (carousel, hoopla, ghost train, hall of mirrors, dodgems), the big wheel stops for the diver who had the last go and takes them to the top. Everyone in the colony gets "we did the whole fair" (+5, three days), a letter tells it, and a carousel horse comes home.
 - The carousel horse (OS_PitCarouselHorse, minified at the diver's feet; won, not built): Beauty 25, worth 700, drawn with the galloper's art. Within earshot of a steam organ that is playing, it turns ("*round and round*") and the organ's listeners get twice the joy (Building_PitSteamOrgan).
 - CookingBacklog's state note stands at round 709: the drowned menagerie next at 710, then the railway station at 720, with a reminder to check PitBiomes.cs for a key before planning a stratum.
+
+### Round 710, the drowned menagerie, a new stratum, and opening the cages
+- A new stratum below the unbottom, the drowned menagerie (key Menagerie): a travelling menagerie sunk with all its wagons, iron cages on wooden wheels in a ring, painted boards over them (THE SEA SERPENT, THE MERMAID (GENUINE), THE MAN-EATER). Floor OS_PitMenagerieFloor (sawdust and straw over cobbles, new terrain), 12 degrees, 16 cages (new feature OS_PitFeature_Cage, three variants of board colour and iron).
+- By day: keeper wrasse, peanut crab, sawdust flounder. At night: escapologist octopus, bars eel, menagerie tiger shark (hunts divers, 3 to 7). The rare visitor is old jumbo, a vast old grey seal. All seven with art, map sprites and tasting notes (three descriptions reworded to match the art).
+- New PitMenagerie.cs: by day a diver who works at a cage's lock three looks gets it open, each cage once a dive. About half the time something small is inside, not what the board says, and it swims away ("let something out of its cage", +3, stacking to three at half); about one time in eight it is the man-eater, a tiger shark, out in daylight and hunting (a letter); otherwise only straw. At night the locks can't be worked.
+- Cesspit.md's strata plan: the menagerie struck; next the drowned railway station (720), then the drowned lighthouse (730).

@@ -70,6 +70,9 @@ namespace OpenSeas
         public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem ray this dive                                                   // round 703: the calliope whale's tunes played this dive
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla crab
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
+        public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
+        public List<int> opened = new List<int>();                          // cages opened this dive
+        public bool toldMenagerie;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -217,6 +220,11 @@ namespace OpenSeas
             if (throwing == null) throwing = new Dictionary<int, int>();
             Scribe_Collections.Look(ref hooplaWon, "osHooplaWon", LookMode.Value);
             if (hooplaWon == null) hooplaWon = new List<int>();
+            Scribe_Collections.Look(ref unlocking, "osUnlocking", LookMode.Value, LookMode.Value);
+            if (unlocking == null) unlocking = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref opened, "osOpened", LookMode.Value);
+            if (opened == null) opened = new List<int>();
+            Scribe_Values.Look(ref toldMenagerie, "osToldMenagerie", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

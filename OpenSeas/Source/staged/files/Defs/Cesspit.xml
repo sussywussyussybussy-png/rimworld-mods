@@ -1539,6 +1539,19 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SetFree</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>let something out of its cage</label>
+        <description>I got the lock off a cage in the drowned menagerie, and whatever was in there came out, slowly, and looked at me, and went. Nobody should be in a cage that long.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8215,6 +8228,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KeeperWrasse</defName>
+    <label>keeper wrasse</label>
+    <description>A small fish, bright blue, paler beneath, that slips in and out between the bars of the drowned menagerie's cages by day and cleans whatever is inside, whatever it is.\n\nFound nowhere but the cesspit. Delicate and sweet; it has seen things. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeeperWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PeanutCrab</defName>
+    <label>peanut crab</label>
+    <description>A little pale tan crab, knobbly as a monkey nut and crusted with tiny coloured bobbles like sugared peanuts, that comes out in dozens by day in the drowned menagerie's sawdust, where somebody used to sell bags of them to throw to the animals.\n\nFound nowhere but the cesspit. Nutty and sweet, honestly; nobody believes it until they try it. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PeanutCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SawdustFlounder</defName>
+    <label>sawdust flounder</label>
+    <description>A broad flat fish the speckled tan of sawdust, that lies on the drowned menagerie's floor by day so well hidden that divers tread on it, and it doesn't mind.\n\nFound nowhere but the cesspit. Mild and flaky; sweep it first. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SawdustFlounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Escapologist</defName>
+    <label>escapologist octopus</label>
+    <description>A soft dun-orange octopus that gets out of every cage in the drowned menagerie at night, one after another, and back into a different one before morning, so nobody ever knows which cage it is in.\n\nFound nowhere but the cesspit. Tender, if you can keep it on the plate. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Escapologist</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TigerShark</defName>
+    <label>menagerie tiger shark</label>
+    <description>A heavy brown-grey shark, pale beneath, that was the menagerie's man-eater: kept at the back, fed at seven. At night in the drowned menagerie it is out of its cage, and it hunts divers.\n\nFound nowhere but the cesspit. Strong and coarse; fed at seven. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TigerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>130.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarsEel</defName>
+    <label>bars eel</label>
+    <description>A long thin eel banded black and dull silver, that lies along the bars of the drowned menagerie's cages at night, so still it looks like one of them, until a diver puts a hand on it.\n\nFound nowhere but the cesspit. Firm and iron-sweet. Found nowhere but the drowned menagerie, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarsEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaElephant</defName>
+    <label>old jumbo</label>
+    <description>A vast grey seal, mottled darker, long-whiskered and very old, who very rarely comes back to the drowned menagerie and lies down in front of the biggest cage, whose door is open, as if waiting to be let in.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned menagerie, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaElephant</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -11768,6 +11865,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 710: the drowned menagerie's cages (PitMenagerie) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cage</defName>
+    <label>menagerie cage</label>
+    <description>An iron cage on big wooden wagon wheels, the bars rusted brown, straw on its floor, and over it a painted board with a name on it in curly letters, faded: THE SEA SERPENT, or THE MERMAID (GENUINE), or THE MAN-EATER. The door is shut with a padlock gone green.\n\nA diver who works at the lock a while, by day, can get the door open. Most cages are empty. Not all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cage</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -12476,6 +12584,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Fair</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 710: the drowned menagerie, a stratum below the unbottom (PitMenagerie) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Menagerie</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitMenagerieFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Cage</feature>
+      <features>16</features>
+      <featureCluster>2</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Menagerie</defName>
+    <label>the drowned menagerie</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Menagerie</li>
     </genSteps>
   </MapGeneratorDef>
 

@@ -183,6 +183,8 @@ namespace OpenSeas
                 A("Fish_Pit_Stampfish", "Fish_Pit_FrankingCrab", "Fish_Pit_EnvelopeRay"), A("Fish_Pit_SealingWaxEel", "Fish_Pit_DeadLetterShark", "Fish_Pit_InkwellSnail")),
             new PitBiome(9, -1, "Fair", "the drowned fairground", "A fairground, sunk whole, the lights still on: a carousel of painted horses on twisted brass poles, stalls with striped canopies and prizes still on the shelves, a big wheel turning very slowly in the current with nobody in its seats, and a steam organ somewhere playing three notes over and over.",
                 A("Fish_Pit_CandyflossJelly", "Fish_Pit_HooplaCrab", "Fish_Pit_DodgemRay"), A("Fish_Pit_GhostTrainEel", "Fish_Pit_BarkerShark", "Fish_Pit_MirrorCarp")),
+            new PitBiome(9, -1, "Menagerie", "the drowned menagerie", "A travelling menagerie, sunk with all its wagons: iron cages on great wooden wheels drawn up in a ring, each with a painted board over it, THE SEA SERPENT, THE MERMAID (GENUINE), THE MAN-EATER, and straw on the floor of every one. Most of the doors are shut. Something is in some of them.",
+                A("Fish_Pit_KeeperWrasse", "Fish_Pit_PeanutCrab", "Fish_Pit_SawdustFlounder"), A("Fish_Pit_Escapologist", "Fish_Pit_TigerShark", "Fish_Pit_BarsEel")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -350,6 +352,7 @@ namespace OpenSeas
             { "Nursery", "Fish_Pit_Nursemaid" },
             { "Post", "Fish_Pit_Postmaster" },
             { "Fair", "Fish_Pit_CalliopeWhale" },
+            { "Menagerie", "Fish_Pit_SeaElephant" },
         };
 
         // The rare visitor of this place, or null.

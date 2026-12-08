@@ -958,6 +958,33 @@ def _feature(kind, rnd):
         d.chord([cx - 20, cy - 30, cx + 22, cy + 10], 180, 360, fill=saddle + (255,), outline=OUTLINE, width=3)   # the saddle
         d.line([(cx - 20, cy - 10), (cx + 22, cy - 10)], fill=gold, width=4)
         d.line([(cx + 56, cy - 40), (cx + 10, cy - 14)], fill=gold, width=3)                            # the reins
+    elif kind == 'Cage':
+        # round 710: an iron cage on two big wooden wagon wheels, side-on, rusty brown bars, straw on its floor, a padlock
+        # on the door, and over it a painted board with a curly name in faded letters (dashes for the letters)
+        cx, cy = 100 + rnd.randint(-6, 6), 96 + rnd.randint(-4, 4)
+        iron = rnd.choice([(120, 76, 50), (104, 70, 52), (90, 84, 78)]); board = rnd.choice([(196, 52, 48), (52, 90, 150), (60, 120, 80)])
+        x0, x1, y0, y1 = cx - 72, cx + 72, cy - 46, cy + 42
+        d.rectangle([x0, y1 - 14, x1, y1], fill=(232, 200, 110, 255))                                   # straw
+        for k in range(14):
+            sx = x0 + 6 + k * 10
+            d.line([(sx, y1 - 2), (sx + rnd.randint(-6, 6), y1 - 14)], fill=(200, 168, 80, 255), width=2)
+        for x in range(x0, x1 + 1, 16):                                                                 # the bars
+            d.line([(x, y0), (x, y1)], fill=OUTLINE, width=6); d.line([(x, y0), (x, y1)], fill=iron + (255,), width=3)
+        d.rectangle([x0 - 4, y0 - 6, x1 + 4, y0 + 4], fill=iron + (255,), outline=OUTLINE, width=3)    # top rail
+        d.rectangle([x0 - 4, y1, x1 + 4, y1 + 10], fill=(120, 86, 56, 255), outline=OUTLINE, width=3)   # the wagon bed
+        d.rectangle([cx + 20, cy - 4, cx + 32, cy + 10], fill=(110, 150, 110, 255), outline=OUTLINE, width=2)   # the padlock
+        d.arc([cx + 20, cy - 12, cx + 32, cy + 2], 180, 360, fill=OUTLINE, width=3)
+        for wx in (cx - 44, cx + 44):                                                                   # the wheels
+            d.ellipse([wx - 24, y1 - 6, wx + 24, y1 + 42], fill=(150, 104, 64, 255), outline=OUTLINE, width=4)
+            d.ellipse([wx - 6, y1 + 12, wx + 6, y1 + 24], fill=(90, 62, 40, 255), outline=OUTLINE, width=2)
+            for a in range(0, 360, 45):
+                import math
+                d.line([(wx, y1 + 18), (wx + 20 * math.cos(math.radians(a)), y1 + 18 + 20 * math.sin(math.radians(a)))], fill=(90, 62, 40, 255), width=3)
+        d.rectangle([cx - 60, y0 - 34, cx + 60, y0 - 8], fill=board + (255,), outline=OUTLINE, width=3)   # the painted board
+        d.rectangle([cx - 54, y0 - 30, cx + 54, y0 - 12], outline=(222, 184, 80, 255), width=2)
+        for k in range(rnd.randint(7, 11)):
+            lx = cx - 46 + k * 9
+            d.line([(lx, y0 - 24), (lx + 5, y0 - 18)], fill=(244, 232, 200, 255), width=3)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2063,7 +2090,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage']
 
 def features():
     import os

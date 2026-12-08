@@ -1703,6 +1703,16 @@ MIRROR_CARP = dict(skin=C('c8ccd4'), belly=C('eef0f4'), fin=C('dce0e8', 220), li
 CALLIOPE_WHALE = dict(skin=C('e8dcc0'), belly=C('faf4e4'), patch=C('d8a838'))
 SCALE['Fish_Pit_CalliopeWhale'] = 0.48
 
+# ---- the drowned menagerie (round 710)
+KEEPER_WRASSE = dict(skin=C('2a7ad8'), belly=C('8ac0f0'), fin=C('5aa0e8', 220), stripes=C('101418'))
+PEANUT_CRAB = dict(shell=C('c8a878'), leg=C('a88a60'), knobbed=True, mottle=C('e0c898'))
+SAWDUST_FLOUNDER = dict(skin=C('b89a70'), belly=C('e8dcc4'), spot=C('8a7050'))
+ESCAPOLOGIST = dict(skin=C('c88a54'), light=C('f0c8a0'), glow=False)
+TIGER_SHARK = dict(skin=C('6a6458'), belly=C('dcd8cc'))
+BARS_EEL = dict(body=C('8a9098'), band=C('16181c'), crest=C('a8b0b8'), iris=C('101214'))
+SEA_ELEPHANT = dict(fur=C('7a7a78'), belly=C('a8a8a4'), spot=C('5a5a58'))
+SCALE['Fish_Pit_SeaElephant'] = 0.46
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2045,6 +2055,13 @@ ALL = {
     'Fish_Pit_BarkerShark': (lambda p: shark_top(p, **BARKER_SHARK), lambda p: shark_side(p, **BARKER_SHARK)),
     'Fish_Pit_MirrorCarp': (lambda p: bonyfish_top(p, **MIRROR_CARP), lambda p: bonyfish_side(p, **MIRROR_CARP)),
     'Fish_Pit_CalliopeWhale': (lambda p: mourningwhale_top(p, **CALLIOPE_WHALE), lambda p: mourningwhale_side(p, **CALLIOPE_WHALE)),
+    'Fish_Pit_KeeperWrasse': (lambda p: bonyfish_top(p, **KEEPER_WRASSE), lambda p: bonyfish_side(p, **KEEPER_WRASSE)),
+    'Fish_Pit_PeanutCrab': (lambda p: coralback_top(p, **PEANUT_CRAB), None),
+    'Fish_Pit_SawdustFlounder': (lambda p: ray_top(p, **SAWDUST_FLOUNDER), None),
+    'Fish_Pit_Escapologist': (lambda p: lamplighter_top(p, **ESCAPOLOGIST), None),
+    'Fish_Pit_TigerShark': (lambda p: shark_top(p, **TIGER_SHARK), lambda p: shark_side(p, **TIGER_SHARK)),
+    'Fish_Pit_BarsEel': (lambda p: rimeserpent(p, False, **BARS_EEL), lambda p: rimeserpent(p, True, **BARS_EEL)),
+    'Fish_Pit_SeaElephant': (lambda p: kelpseal_top(p, **SEA_ELEPHANT), lambda p: kelpseal_side(p, **SEA_ELEPHANT)),
 }
 
 def render(name):
