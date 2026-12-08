@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SWORN OFF (lockDays, swornUntil; in LockIn; the menu's lock-in tick). A host locked in three nights in a week
+// (seven days) swears off it for a season (fifteen days): the menu's "Lock the door for a regular" tick turns itself
+// off, a message says why, and the tick's own text says so until the season is out. Ticking it again meanwhile does
+// nothing: the host will not lock the door.
+//
 // THE REGULAR'S MORNING (morningGuest, morningDay, morningCalled; set in LockIn; MorningCall in BarTick; in
 // Finished). The regular who was locked in comes back the next day at opening, pale, for a stew too: if they are not
 // on the map at the opening hour they are brought (as a regular is), with a message. Served a stew that day, they
@@ -4439,6 +4444,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref ringCount, "ringCount");
             Scribe_Values.Look(ref songDay, "songDay", -1);
             Scribe_Values.Look(ref hadSake, "hadSake");
+            Scribe_Collections.Look(ref lockDays, "lockDays", LookMode.Value);
+            Scribe_Values.Look(ref swornUntil, "swornUntil", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && lockDays == null) lockDays = new List<int>();
             Scribe_References.Look(ref morningGuest, "morningGuest");
             Scribe_Values.Look(ref morningDay, "morningDay", -1);
             Scribe_Values.Look(ref morningCalled, "morningCalled");
@@ -6586,6 +6594,22 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // SWORN OFF
+        public List<int> lockDays = new List<int>();
+        public int swornUntil = -1;
+        public bool Sworn { get { return swornUntil > GenDate.DaysPassed; } }
+        void SwearOff()
+        {
+            int today = GenDate.DaysPassed;
+            if (lockDays == null) lockDays = new List<int>();
+            lockDays.Add(today);
+            lockDays.RemoveAll(delegate(int d) { return today - d >= 7; });
+            if (lockDays.Count < 3) return;
+            lockDays.Clear();
+            swornUntil = today + 15;
+            lockIn = false;
+            Messages.Message(host.LabelShort + " has been locked in at " + Label + " three nights this week, and has sworn off it for a season: the door will not be locked for anyone for fifteen days.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
         // THE REGULAR'S MORNING
         public Pawn morningGuest;
         public int morningDay = -1;
@@ -6632,6 +6656,7 @@ namespace OpenSeas
         void LockIn(Pawn regular)
         {
             if (!lockIn || regular == null || host == null || covering || BanquetOn || WeddingNow || !LastOrdersNow) return;
+            if (Sworn) return;      // SWORN OFF
             int day = GenLocalDate.DayOfYear(Map);
             if (lockDay == day) return;
             Thing sake = InReach("OS_Sake");
@@ -6640,6 +6665,8 @@ namespace OpenSeas
             lockIns++;
             hangPawn = host; hangDay = GenDate.DaysPassed + 1;       // HANGOVER BREAKFAST
             morningGuest = regular; morningDay = GenDate.DaysPassed + 1; morningCalled = false;       // THE REGULAR'S MORNING
+            try { SwearOff(); }      // SWORN OFF
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] sworn off: " + e, 81223846); }
             if (!HasStew()) Messages.Message(host.LabelShort + " will want a fish stew in the morning, and there is none in reach of " + Label + ".", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
             lockGuest = regular; lockSeat = regular.Position; lockUntil = Find.TickManager.TicksGame + 2500 + 300; lockStaged = false;      // THE LOCK-IN, SHOWN
             int bottles = Math.Min(2, sake.stackCount);
@@ -13278,7 +13305,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (sisters.Count == 0) sisters.Add(new FloatMenuOption("There is no other bar on this map", null));
                 Find.WindowStack.Add(new FloatMenu(sisters));
             }
-            l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : ""));
+            l.CheckboxLabeled("Lock the door for a regular at closing", ref bar.lockIn, "Once an evening, a regular who finishes a plate of four stars or better in the last hour is let stay after the door is shut. Two bottles of sake go, off the books. Their tab is waved away (reputation +1.5) or doubled, on a toss; one who owes nothing may leave some silver. Host and regular know each other from then on, the host remembers it gladly, and is tired next morning." + (bar.lockIns > 0 ? "\n\nLock-ins so far: " + bar.lockIns + "." : "") + (bar.Sworn ? "\n\nThe host has sworn off lock-ins for " + (bar.swornUntil - GenDate.DaysPassed) + " more days, after three in one week: ticking this does nothing until then." : ""));
             MenuHead(l, "Bookings and occasions");
             l.CheckboxLabeled("Take bookings", ref bar.takeBookings, "Some mornings a seat or two is booked for the evening, from 17h. Those who booked are seated first and tip a third more. A booking the bar cannot seat by closing is a bad review.");
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
