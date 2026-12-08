@@ -296,7 +296,6 @@ What it means for the build:
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
-- Bank's bounty streak: three bounties in a row without a miss and Bank teaches the colony's cook something (a skill boost, or a dish of the next tier imagined free).
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
@@ -308,7 +307,6 @@ What it means for the build:
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
-- A reviewer who writes ahead for a rare visitor's dish: they want the golden manta, and the colony has a week to find one.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
@@ -316,6 +314,8 @@ What it means for the build:
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
+- Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).
+- A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 
 ## Done
 
@@ -822,3 +822,7 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - Hatchlings grow up (PitOrchard.cs): a hatchling that has been on the layer for a quarter of a day turns, all at once, into some other creature from any layer of the cesspit, never a rare. At most four do so on a dive. Divers within 20 cells are told what it became. The grown creature is not on the orchard's list, so it slips away like any stray once no one is watching.
 - The egg mother lays: while she is on the layer, about once an hour, one to three hatchlings come out beside her, as long as there are fewer than 20 already.
 - The state is saved with the layer (PitMapMemory: osHatched, osGrown).
+
+### Round 596, Reviewers ask for the rare ones; Bank's bounty streak
+- A reviewer asks for a rare dish (PitFeast.RareAsk, called from Reviewers.PickDish). When a reviewer writes ahead to a bar whose map has the meat of a cesspit rare in store, half the time they ask for that rare's sea specialty instead of what their paper usually asks for. It is never the drifting eye's dish, and only ever something the reviewer would eat. The booking letter says word has got about. Served it, they score it the usual half star for getting what they wrote ahead for, plus the rare dish's star from round 592.
+- Bank's bounty streak (PitBounty): each ordinary bounty brought in one after another pays 10% more than the last, up to 50% more at six in a row. From three in a row, Bank asks for the next one after a day instead of three. A bounty Bank gives up on ends the streak, and the letter says how long it was. Rare bounties neither count towards it nor break it. The Pit Log's window shows the streak and the pay with the streak included, and the bounty letter gives both prices.

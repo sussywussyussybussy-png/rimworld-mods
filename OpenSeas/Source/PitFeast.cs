@@ -14,7 +14,9 @@
 //
 // THE PUMICE PUFFER (round 593): only for a skilled cook. A dish of it below excellent may poison whoever eats it
 // (35%: food poisoning). Excellent or better, it is a thrill: "ate the pumice puffer and lived" (+5, round 594). From the bar's review (SushiBar.cs, beside the reviewers' judgement)
-// and its tip. Not tested in the game. C# 5.
+// and its tip.
+//
+// A REVIEWER ASKS FOR A RARE ONE (round 596): see RareAsk. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -55,6 +57,36 @@ namespace OpenSeas
             if (c.defName == "Fish_Pit_DriftingEye") { why += ", though the dish of the drifting eye looked back at them all through it"; return -0.5f; }
             why += ", a dish of the " + c.label + ", which hardly anybody alive has eaten";
             return 1f;
+        }
+
+        // A REVIEWER ASKS FOR A RARE ONE (round 596): word gets about. When a reviewer writes ahead to a bar whose map
+        // has the meat of one of the cesspit's rare visitors in store, half the time they ask for its sea specialty
+        // instead of what they would have asked for (never the drifting eye's, and only what they would eat). From
+        // Reviewers.PickDish; the booking letter says why.
+        public const float AskRareChance = 0.5f;
+
+        public static ThingDef RareAsk(Pawn reviewer, Map map, ThingDef last)
+        {
+            if (map == null || !Rand.Chance(AskRareChance)) return null;
+            var pool = new List<ThingDef>();
+            List<ThingDef> all = DefDatabase<ThingDef>.AllDefsListForReading;
+            for (int i = 0; i < all.Count; i++)
+            {
+                ThingDef d = all[i];
+                if (!Specialties.Is(d) || d == last) continue;
+                ThingDef c = Specialties.IngredientOf(d);
+                if (c == null || !PitBiomes.IsRare(c.defName) || c.defName == "Fish_Pit_DriftingEye") continue;
+                if (Specialties.Stocked(d, map)) pool.Add(d);
+            }
+            if (reviewer != null) BarMenu.DietPool(reviewer, pool);
+            return pool.Count == 0 ? null : pool.RandomElement();
+        }
+
+        public static string AskedWhy(ThingDef dish)
+        {
+            ThingDef c = CreatureOf(dish);
+            if (c == null || !PitBiomes.IsRare(c.defName)) return null;
+            return "Word has got about that there is " + Find.ActiveLanguageWorker.WithIndefiniteArticle(c.label) + " from the cesspit in the bar's stores, and they mean to be one of the very few alive who have eaten it.";
         }
 
         public static float Tip(ThingDef dish)

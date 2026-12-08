@@ -12,6 +12,9 @@
 // 5h), leave puddles of sea water where they stand, and never pay ("paid in nothing but sea water"). A night of
 // five stars from them and the sea owes the colony a favour: the next rain or storm to start on a home map is
 // turned aside at once (a letter says so).
+//
+// A RARE ONE (round 596, PitFeast.RareAsk): when the bar's map has the meat of a cesspit rare in store, half the
+// time a reviewer asks for its sea specialty instead, and the booking letter says they have heard of it.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -364,6 +367,8 @@ namespace OpenSeas
         {
             Preset s = PresetOf(r);
             List<ThingDef> all = AllDishes();
+            ThingDef rare = PitFeast.RareAsk(r.pawn, bar.Map, r.wants);       // A REVIEWER ASKS FOR A RARE ONE (PitFeast.cs, round 596)
+            if (rare != null) return rare;
             var pool = new List<ThingDef>();
             if (s.asks == Special)
             {
@@ -405,7 +410,8 @@ namespace OpenSeas
             string when = days < 0.2f ? "within the hour" : days < 1f ? "later today" : "in about " + days.ToString("0.#") + " days";
             string dish = r.wants == null ? "whatever is best" : "the " + r.wants.label;
             Find.LetterStack.ReceiveLetter("A reviewer is coming: " + Name(r),
-                Name(r) + ", " + s.title + " of " + s.paper + ", writes that they mean to eat at " + bar.Label + " " + when + ", and will ask for " + dish + ".\n\n" + s.about
+                Name(r) + ", " + s.title + " of " + s.paper + ", writes that they mean to eat at " + bar.Label + " " + when + ", and will ask for " + dish + "."
+                + (PitFeast.AskedWhy(r.wants) != null ? " " + PitFeast.AskedWhy(r.wants) : "") + "\n\n" + s.about
                 + "\n\nTheir review counts as " + s.weight + " ordinary ones, and they are harder to please than most. They come while the bar is open and a host is free.",
                 LetterDefOf.NeutralEvent, new LookTargets(bar));
         }

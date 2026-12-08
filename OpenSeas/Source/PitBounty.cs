@@ -9,6 +9,10 @@
 // Round 584: harder ones pay more (a creature that hunts divers, double; one that is only out at night, half again).
 // And THE RARE VISITOR'S BOUNTY: when a dive's layer has its rare visitor (PitBiomes.Rares), Bank hears of it at
 // once (nobody knows how) and offers a great deal for it, beside the ordinary bounty, for as long as that layer lasts.
+//
+// Round 596, A STREAK: ordinary bounties brought in one after another make Bank giddy. Each in a row past the first
+// pays a tenth more (up to half again, at six in a row), and from three in a row Bank cannot wait the usual three days
+// to ask for the next one: one day. One given up on ends the streak. Rare bounties neither count nor break it.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -27,6 +31,8 @@ namespace OpenSeas
         public int until, next = -1, reward, paid;
         public string rareWant;                      // the rare visitor Bank wants, this dive only (round 584)
         public int rareReward;
+        public int streak;                           // ordinary bounties paid in a row (round 596)
+        public const int StreakHurry = 3, StreakGap = 60000;
 
         public PitBounty(Game g) { }
         public static PitBounty Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBounty>(); } }
@@ -40,6 +46,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref paid, "osBountyPaid", 0);
             Scribe_Values.Look(ref rareWant, "osBountyRareWant");
             Scribe_Values.Look(ref rareReward, "osBountyRareReward", 0);
+            Scribe_Values.Look(ref streak, "osBountyStreak", 0);
         }
 
         static Pawn Bank()
@@ -67,9 +74,10 @@ namespace OpenSeas
             {
                 if (now < until) return;
                 ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(want);
-                Find.LetterStack.ReceiveLetter("Bank gives up", "Nobody brought Bank the " + (d == null ? want : d.label) + ". Bank shrugs: there will be other fish. They will think of something else to ask for in a few days.",
+                Find.LetterStack.ReceiveLetter("Bank gives up", "Nobody brought Bank the " + (d == null ? want : d.label) + ". Bank shrugs: there will be other fish. They will think of something else to ask for in a few days." + (streak >= 2 ? " (That is the end of a streak of " + streak + ".)" : ""),
                     LetterDefOf.NeutralEvent, bank);
                 want = null;
+                streak = 0;
                 next = now + Gap;
                 return;
             }
@@ -108,7 +116,7 @@ namespace OpenSeas
             until = now + Wait;
             Find.LetterStack.ReceiveLetter("Bank wants " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label),
                 "Bank has been thinking about " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label) + ". They will not say why. They want one, killed by the colony, within seven days, and will pay "
-                + reward + " silver for it" + (hard > 1f ? " (more than usual: " + (hunts ? "it is dangerous" : "") + (hunts && nightOnly ? ", and " : "") + (nightOnly ? "it is only out at night" : "") + ")" : "") + ".\n\nIt lives " + PitBiomes.WhereWords(home, pick) + "." + (hunts ? " It hunts divers: go armed." : "")
+                + reward + " silver for it" + (streak >= 1 ? " (" + Mathf.RoundToInt(reward * StreakBonus(streak + 1)) + " with the streak)" : "") + (hard > 1f ? " (more than usual: " + (hunts ? "it is dangerous" : "") + (hunts && nightOnly ? ", and " : "") + (nightOnly ? "it is only out at night" : "") + ")" : "") + ".\n\nIt lives " + PitBiomes.WhereWords(home, pick) + "." + (hunts ? " It hunts divers: go armed." : "")
                 + "\n\n" + fish.description, LetterDefOf.PositiveEvent, bank);
         }
 
@@ -144,6 +152,7 @@ namespace OpenSeas
             Pawn bank = Bank();
             if (bank == null) return;
             int pay = rare ? rareReward : reward;
+            if (!rare) { streak++; pay = Mathf.RoundToInt(pay * StreakBonus(streak)); }
             Thing at = bank.Spawned ? (Thing)bank : by.Spawned ? by : null;
             if (at != null)
             {
@@ -155,12 +164,14 @@ namespace OpenSeas
             if (im != null) im.readyAt = Find.TickManager.TicksGame;
             paid++;
             Find.LetterStack.ReceiveLetter("Bank is delighted", (by is Pawn ? ((Pawn)by).LabelShort : "The colony") + " has killed the " + f.Fish.label + " Bank wanted. Bank pays " + pay
-                + " silver" + (at == null ? " (or would, but there is nobody about to hand it to)" : "") + ", and is so pleased they can Imagine again at once." + (paid > 1 ? " (Bounties paid so far: " + paid + ".)" : ""),
+                + " silver" + (at == null ? " (or would, but there is nobody about to hand it to)" : "") + ", and is so pleased they can Imagine again at once." + (!rare && streak >= 2 ? " That is " + streak + " in a row: Bank pays " + Mathf.RoundToInt((StreakBonus(streak) - 1f) * 100f) + "% more for it" + (streak >= StreakHurry ? ", and cannot wait to ask for the next one" : "") + "." : "") + (paid > 1 ? " (Bounties paid so far: " + paid + ".)" : ""),
                 LetterDefOf.PositiveEvent, at == null ? new LookTargets(f) : new LookTargets(at));
             if (rare) { rareWant = null; return; }
             want = null;
-            next = Find.TickManager.TicksGame + Gap;
+            next = Find.TickManager.TicksGame + (streak >= StreakHurry ? StreakGap : Gap);
         }
+
+        public static float StreakBonus(int inRow) { return 1f + Mathf.Clamp(inRow - 1, 0, 5) * 0.1f; }
 
         // a line for the Pit Log's window
         public string Line()
@@ -171,10 +182,11 @@ namespace OpenSeas
                 ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(rareWant);
                 r = "Bank wants the " + (rd == null ? rareWant : rd.label) + " that is down there now: " + rareReward + " silver, this dive only.";
             }
+            if (streak >= 2) r = (r == null ? "" : r + "\n") + "Bounties in a row: " + streak + " (the next pays " + Mathf.RoundToInt((StreakBonus(streak + 1) - 1f) * 100f) + "% more).";
             if (want == null) return r;
             ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(want);
             int left = until - Find.TickManager.TicksGame;
-            return (r == null ? "" : r + "\n") + "Bank wants " + (d == null ? want : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ": " + reward + " silver, " + Mathf.Max(0, left).ToStringTicksToPeriod() + " left.";
+            return (r == null ? "" : r + "\n") + "Bank wants " + (d == null ? want : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ": " + Mathf.RoundToInt(reward * StreakBonus(streak + 1)) + " silver, " + Mathf.Max(0, left).ToStringTicksToPeriod() + " left.";
         }
     }
 }
