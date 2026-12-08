@@ -43,6 +43,7 @@ namespace OpenSeas
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
         public List<string> posted = new List<string>();                            // letters posted to the colony's dead, "dead|writer|deadName|writerName" (PitPost, round 691)
         public List<string> written = new List<string>();                           // "writer|dead": who has written to whom
+        public int sortedLetters;                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
         public bool matronUp;                                                      // she has come up the pipes to the beach spring
         public List<Thing> filed = new List<Thing>();                              // filed by the night porter, to be handed back (round 632)
@@ -92,6 +93,7 @@ namespace OpenSeas
             if (posted == null) posted = new List<string>();
             Scribe_Collections.Look(ref written, "osPitLogWritten", LookMode.Value);
             if (written == null) written = new List<string>();
+            Scribe_Values.Look(ref sortedLetters, "osPitLogSortedLetters", 0);
             Scribe_Values.Look(ref springHotUntil, "osPitLogSpringHot", 0);
             Scribe_Values.Look(ref springTipped, "osPitLogSpringTipped", false);
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);

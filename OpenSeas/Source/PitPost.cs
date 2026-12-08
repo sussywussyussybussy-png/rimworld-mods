@@ -29,10 +29,13 @@
 //  - BY NIGHT (round 696). A sealing-wax eel within four cells of a diver posting the colony's letter at night seals
 //    it and takes it express: the answer comes back at once. An inkwell snail followed three looks writes the diver's
 //    fortune (Inkwells; once a dive each): good seven times in ten (+3), else ominous (-1).
+//  - THE MAILBAG (round 697). Every twentieth letter sorted, ever (PitLog.sortedLetters), turns up instead a sodden
+//    mailbag from a back room behind the racks: opened, it spills four letters, the postage in silver and one parcel.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -549,8 +552,41 @@ namespace OpenSeas
                 mem.sorting.Remove(p.thingIDNumber);
                 mem.sortedHoles.Add(rack.thingIDNumber);
                 if (Answer(p, map, mem)) continue;
+                PitLog log = PitLog.Get;
+                if (log != null && ++log.sortedLetters % BagEvery == 0)
+                {
+                    try { Bag(p, map, log.sortedLetters); continue; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the post office's mailbag: " + e, 81224086); }
+                }
                 Letter(p, map);
             }
+        }
+
+        // THE MAILBAG (round 697). Every BagEvery-th letter ever sorted (PitLog.sortedLetters), the diver's hand goes
+        // through the back of the rack into a little back room, and comes out with a sodden canvas mailbag that never
+        // went out. Opened (CompUseEffect_PitMailbag) it spills BagLetters drowned letters, some silver that was
+        // postage, and one parcel, whatever someone was sending to someone: one of Parcels.
+        public const string BagDef = "OS_PitMailbag";
+        public const int BagEvery = 20, BagLetters = 4;
+        public static readonly string[] Parcels = { "Chocolate", "MedicineIndustrial", "ComponentIndustrial", "Gold", "Jade", "Pemmican", "Cloth", "Beer" };
+
+        static void Bag(Pawn p, Map map, int count)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BagDef);
+            if (def == null) { Letter(p, map); return; }
+            GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(p.DrawPos, map, "*a mailbag*", 4f);
+            Messages.Message(p.LabelShort + " has reached to the back of a rack of pigeonholes in the sea's post office, and the back of the rack wasn't there. Behind it is a little back room, and in it, slumped against the wall, a canvas mailbag still buckled shut, that never went out. That's " + count + " letters sorted, all told.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static Thing MakeLetter()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
+            if (def == null) return null;
+            Thing t = ThingMaker.MakeThing(def);
+            CompPitLetter c = t.TryGetComp<CompPitLetter>();
+            if (c != null) c.which = Rand.Range(0, Letters.Length);
+            return t;
         }
 
         static void Letter(Pawn p, Map map)
@@ -564,6 +600,39 @@ namespace OpenSeas
             GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(p.DrawPos, map, "*a letter*", 3f);
             Messages.Message(p.LabelShort + " has sorted through a rack of pigeonholes in the sea's post office and found a letter that can still be read: \"" + Letters[which] + "\"", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+
+    public class CompUseEffect_PitMailbag : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                IntVec3 at = usedBy.PositionHeld;
+                for (int i = 0; i < PitPost.BagLetters; i++)
+                {
+                    Thing l = PitPost.MakeLetter();
+                    if (l != null) GenPlace.TryPlaceThing(l, at, map, ThingPlaceMode.Near);
+                }
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = Rand.Range(20, 61);
+                GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near);
+                string parcel = null;
+                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.Parcels[Rand.Range(0, PitPost.Parcels.Length)]);
+                if (pd != null)
+                {
+                    Thing t = ThingMaker.MakeThing(pd, pd.MadeFromStuff ? GenStuff.DefaultStuffFor(pd) : null);
+                    t.stackCount = Mathf.Max(1, Mathf.Min(pd.stackLimit, Rand.Range(3, 11)));
+                    GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near);
+                    parcel = t.LabelNoCount;
+                }
+                Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening the mailbag: " + e, 81224087); }
         }
     }
 }

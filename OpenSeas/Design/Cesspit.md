@@ -555,6 +555,10 @@ What it means for the build:
 - The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.
 - A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.
 - A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
+- The back room itself as a place: a door behind the racks that opens after the first mailbag, with a sorting table and a dead-letter shelf.
+- Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.
+- Mailbags sold to a trader for more than the contents, because collectors want them sealed.
+- A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.
 
 ## Done
 
@@ -1535,3 +1539,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The post office by night: a sealing-wax eel within four cells of a diver posting the colony's letter at the pigeonholes after dark seals it and sends it express, and the answer comes back at once, on the same dive (PitPost.Tick; postedHere cleared, Answer called).
 - Inkwell snail fortunes: a diver who stays within two cells of a living inkwell snail for three looks running watches it write their name and a fortune under it ("you will eat well tomorrow", "mind the stairs"). Once a dive per diver (PitMapMemory.inkFollow, fortuned). Seven times in ten a good one, thought OS_PitThought_Fortune stage 0 (+3), else stage 1 (-1). "*scritch*" motes while it writes.
 - The drowned letter's description mentions the night express.
+
+### Round 697, the mailbag from the post office's back room
+- The mailbag: every twentieth letter sorted in the drowned post office, ever (PitLog.sortedLetters), the diver's hand goes through the back of the rack into a little back room and comes out with a drowned mailbag (OS_PitMailbag) instead of a letter.
+- Opening the mailbag (CompUseEffect_PitMailbag, destroys itself) spills four drowned letters (PitPost.MakeLetter), 20 to 60 silver that was the postage, and one parcel from PitPost.Parcels (chocolate, medicine, components, gold, jade, pemmican, cloth or beer).
+- Art: PitMailbag, a slumped grey-green canvas sack, wet at the bottom, with a leather strap and brass buckle and an envelope corner sticking out.
