@@ -401,6 +401,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SawRare</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a rare visitor</label>
+        <description>Most dives it isn't there at all. Today it was, and I saw it. Nobody can take that away from me.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4945,7 +4957,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostWhale</defName>
     <label>ghost whale</label>
-    <description>A whale you can see through: pale, cold, the size of the bones it swims over. Now and then it comes to the whale fall and circles it slowly, as if it were looking for something it lost. It is not dangerous, and it is very sad.\n\nFound nowhere but the cesspit. The meat is real enough, pale and cold all through; cooks say it never quite warms on the plate.</description>
+    <description>A whale you can see through: pale, cold, the size of the bones it swims over. Now and then it comes to the whale fall and circles it slowly, as if it were looking for something it lost. It is not dangerous, and it is very sad. Killed, its carcass fades away within a few hours unless it is butchered first.\n\nFound nowhere but the cesspit. The meat is real enough, pale and cold all through; cooks say it never quite warms on the plate.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostWhale</texPath>
     </graphicData>
@@ -4987,6 +4999,102 @@
     </graphicData>
     <statBases>
       <MarketValue>200.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StellerSeaCow</defName>
+    <label>Steller's sea cow</label>
+    <description>A sea cow as long as a boat and as heavy as ten oxen, dark and rough-skinned like old bark, that comes now and then into the kelp cathedral to tear down whole kelp trunks and eat them. They were hunted out of the world above long ago. Down here nobody told them.\n\nFound nowhere but the cesspit. Tastes like the best beef there is, and there is a great deal of it; the fat keeps for months.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StellerSeaCow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>320.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassStag</defName>
+    <label>glass stag crab</label>
+    <description>A tall pale crab with two branching antlers of clear glass on its head, like a stag's, that walks now and then through the glass forest. The forest's spires ring faintly where it brushes them, and the other crabs bow their claws as it passes.\n\nFound nowhere but the cesspit. Sweet, clean meat; the antlers are kept, and ring when tapped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassStag</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>210.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WhiteWaterBear</defName>
+    <label>white water bear</label>
+    <description>A water bear as big as a dog, fat, eight-legged and soft, pale blue as the brinicles. It lies frozen solid in the ice for years at a time, and now and then it thaws, climbs out and wanders the brinicle field as if nothing had happened.\n\nFound nowhere but the cesspit. Chewy and mild; it can be frozen and thawed again any number of times without spoiling, like the creature itself.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhiteWaterBear</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>190.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlueWhale</defName>
+    <label>blue whale</label>
+    <description>The biggest thing that ever lived, blue-grey and mottled, longer than the twilight shelf is wide, that comes now and then down the shelf with its mouth open, sieving the cold water for krill. Its voice is so low that divers feel it in their chests before they hear it.\n\nFound nowhere but the cesspit. Dark, rich meat with no end to it; a single one feeds a colony for a season.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlueWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>350.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Titanichthys</defName>
+    <label>titanichthys</label>
+    <description>A huge armoured fish from before the world had trees, its head and shoulders cased in plates of bone, that swims now and then down the amber trench with its great jaw hanging open. It has no teeth at all: it eats only the tiniest things in the water, and it is no danger to anyone.\n\nFound nowhere but the cesspit. Meat like a sturgeon's, but older; the bone plates are kept, and look like old shields.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Titanichthys</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AuroraSiren</defName>
+    <label>aurora siren</label>
+    <description>A long, pale, seal-like creature spotted with green lights that move like the aurora's. Now and then it comes to the aurora shelf and sings, a high slow song with no end, and divers who hear it stop where they are and listen, and for a long while afterwards they are very happy.\n\nFound nowhere but the cesspit. Delicate and sweet; but whoever cooks it cannot stop humming for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraSiren</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KettleOctopus</defName>
+    <label>kettle octopus</label>
+    <description>A great purple octopus that comes now and then to the brine vents to lay her eggs in the hottest crack, and then sits over them, never eating, never leaving, for years, until they hatch. The water around her is as hot as a kettle and she does not seem to mind.\n\nFound nowhere but the cesspit. Tender as if it had been simmered for hours, which in a way it has.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KettleOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>230.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AsphaltSturgeon</defName>
+    <label>asphalt sturgeon</label>
+    <description>A huge, black, very old sturgeon armoured in rows of bony plates, that swims slowly up out of the tar pits now and then and lies at the bottom of the water, coated in pitch. It may be centuries old. Its eggs are the blackest caviar there is.\n\nFound nowhere but the cesspit. Firm, smoky meat; and the roe is black caviar, worth more than the rest of the fish together.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AsphaltSturgeon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>270.0</MarketValue>
     </statBases>
   </ThingDef>
 

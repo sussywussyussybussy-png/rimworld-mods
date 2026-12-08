@@ -51,6 +51,7 @@ namespace OpenSeas
             "Fish_Pit_CloudWhale", "Fish_Pit_Owlfish", "Fish_Pit_Corpuscle", "Fish_Pit_WhiteCell", "Fish_Pit_Batfish", "Fish_Pit_Sexton",
             "Fish_Pit_Archivist", "Fish_Pit_CandleJelly", "Fish_Pit_Jewelfish", "Fish_Pit_GlassEel", "Fish_Pit_Clapper", "Fish_Pit_PortholeOctopus",
             "Fish_Pit_BloombackDugong", "Fish_Pit_GoldenManta", "Fish_Pit_SnowballSunfish", "Fish_Pit_CrownedCrab", "Fish_Pit_GhostWhale", "Fish_Pit_ImmortalJelly", "Fish_Pit_PhoenixFish", "Fish_Pit_PhantomJelly",
+            "Fish_Pit_StellerSeaCow", "Fish_Pit_GlassStag", "Fish_Pit_WhiteWaterBear", "Fish_Pit_BlueWhale", "Fish_Pit_Titanichthys", "Fish_Pit_AuroraSiren", "Fish_Pit_KettleOctopus", "Fish_Pit_AsphaltSturgeon",
         };
 
         // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
@@ -291,6 +292,14 @@ namespace OpenSeas
                 case "Fish_Pit_ImmortalJelly": return i == 0 ? "threads" : "bell";
                 case "Fish_Pit_PhoenixFish": return i == 0 ? "mouth" : "burning fins";
                 case "Fish_Pit_PhantomJelly": return i == 0 ? "arms" : "bell";
+                case "Fish_Pit_StellerSeaCow": return i == 0 ? "mouth" : "tail";
+                case "Fish_Pit_GlassStag": return i == 0 ? "claws" : "antlers";
+                case "Fish_Pit_WhiteWaterBear": return i == 0 ? "mouth" : "claws";
+                case "Fish_Pit_BlueWhale": return i == 0 ? "baleen" : "flukes";
+                case "Fish_Pit_Titanichthys": return i == 0 ? "jaw plates" : "tail";
+                case "Fish_Pit_AuroraSiren": return i == 0 ? "mouth" : "flippers";
+                case "Fish_Pit_KettleOctopus": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_AsphaltSturgeon": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";

@@ -131,6 +131,8 @@ namespace OpenSeas
         public override void MapComponentTick()
         {
             if (Find.TickManager.TicksGame % 1250 != 611) return;
+            try { Fade(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghost whale's carcass fading: " + e, 81223980); }
             try { Restock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] stocking the cesspit with fish: " + e, 81223945); }
         }
@@ -211,6 +213,24 @@ namespace OpenSeas
                     GenSpawn.Spawn(p, c, map, Rot4.Random);
                     have++;
                 }
+            }
+        }
+
+        // THE GHOST WHALE (round 579): its carcass fades away if nobody has butchered it within a quarter of a day, on any map.
+        public const int FadeTicks = 15000;
+        void Fade()
+        {
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = corpses.Count - 1; i >= 0; i--)
+            {
+                Corpse c = corpses[i] as Corpse;
+                if (c == null || c.Destroyed || c.InnerPawn == null || c.InnerPawn.def == null) continue;
+                FishInfo info = FishKinds.OfRace(c.InnerPawn.def);
+                if (info == null || info.fish == null || info.fish.defName != "Fish_Pit_GhostWhale" || c.Age < FadeTicks) continue;
+                IntVec3 at = c.PositionHeld;
+                bool seen = c.Spawned;
+                c.Destroy(DestroyMode.Vanish);
+                if (seen) Messages.Message("The ghost whale's carcass has faded away, as if it had never been there.", new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 

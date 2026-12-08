@@ -91,6 +91,14 @@ namespace OpenSeas
             PitBiome home = PitBiomes.HomeOf(f.Fish.defName);
             Messages.Message("New in the pit log: " + f.Fish.label + (home == null ? "" : ", " + PitBiomes.WhereWords(home, f.Fish.defName)) + ", seen by " + by.LabelShort + ". "
                 + n + " of " + total + ".", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            // a rare visitor (round 579): the one who saw it, and everyone near, is glad of it
+            if (PitBiomes.IsRare(f.Fish.defName))
+            {
+                PitThoughts.Give(by, "OS_PitThought_SawRare");
+                PitThoughts.Near(f.Map, f.Position, PitThoughts.SeeRange, "OS_PitThought_SawRare");
+                Find.LetterStack.ReceiveLetter("A rare visitor: " + f.Fish.label, by.LabelShort + " has seen " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.Fish.label) + ", " + (home == null ? "in the cesspit" : PitBiomes.WhereWords(home, f.Fish.defName)) + ". It is not often there; most dives it is not there at all.\n\n" + f.Fish.description,
+                    LetterDefOf.PositiveEvent, new LookTargets(f));
+            }
             int mark = -1;
             for (int i = 0; i < Marks.Length; i++) if (n == Marks[i]) mark = i;
             bool everything = n >= total && total > 0;

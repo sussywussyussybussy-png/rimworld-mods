@@ -363,6 +363,14 @@ namespace OpenSeas
                 case "Fish_Pit_ImmortalJelly": return T(0.02f, 0.25f, 0.5f, 1, 1, false, 0f, 1f, FishGrade.Blade, "A tiny clear jelly with a red heart that turns young again when it grows old, drifting now and then through the jellyfish bloom.");
                 case "Fish_Pit_PhoenixFish": return T(0.6f, 1.2f, 4.0f, 1, 1, false, 0.2f, 5f, FishGrade.Blade, "A long red-and-gold fish whose fins burn at the edges, seen now and then in the lava gardens' hottest cracks.");
                 case "Fish_Pit_PhantomJelly": return T(3.0f, 5.0f, 1.0f, 1, 1, false, 0f, 4f, FishGrade.Harpoon, "A huge dark red jelly with four curtain-like arms, drifting up out of the pressing dark now and then.");
+                case "Fish_Pit_StellerSeaCow": return T(4.0f, 5.2f, 1.0f, 1, 1, false, 0f, 12f, FishGrade.Harpoon, "A giant bark-skinned sea cow, hunted out of the world above, that comes now and then to graze the kelp cathedral.");
+                case "Fish_Pit_GlassStag": return T(0.9f, 1.4f, 1.2f, 1, 1, false, 0.3f, 8f, FishGrade.Harpoon, "A tall pale crab with branching antlers of clear glass, seen walking through the glass forest now and then.");
+                case "Fish_Pit_WhiteWaterBear": return T(0.9f, 1.3f, 0.6f, 1, 1, false, 0.1f, 4f, FishGrade.Harpoon, "A dog-sized pale blue water bear that thaws out of the brinicles now and then and wanders off.");
+                case "Fish_Pit_BlueWhale": return T(8.0f, 9.0f, 2.4f, 1, 1, false, 0f, 20f, FishGrade.Harpoon, "The biggest thing that ever lived, blue-grey and mottled, sieving the twilight shelf for krill now and then.");
+                case "Fish_Pit_Titanichthys": return T(3.5f, 4.6f, 1.8f, 1, 1, false, 0f, 8f, FishGrade.Harpoon, "A huge armoured prehistoric fish with no teeth, swimming now and then down the amber trench, jaw hanging open.");
+                case "Fish_Pit_AuroraSiren": return T(1.6f, 2.4f, 2.8f, 1, 1, false, 0f, 6f, FishGrade.Harpoon, "A long pale seal-like creature with green lights like the aurora's, that comes now and then to sing on the aurora shelf.");
+                case "Fish_Pit_KettleOctopus": return T(1.2f, 1.8f, 1.2f, 1, 1, false, 0.6f, 9f, FishGrade.Blade, "A great purple octopus that comes now and then to brood her eggs on the brine vents, for years.");
+                case "Fish_Pit_AsphaltSturgeon": return T(2.4f, 3.4f, 1.4f, 1, 1, false, 0f, 6f, FishGrade.Harpoon, "A huge black centuries-old sturgeon coated in pitch, that comes up out of the tar pits now and then.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

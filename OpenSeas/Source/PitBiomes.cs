@@ -256,6 +256,15 @@ namespace OpenSeas
             { "Bloom", "Fish_Pit_ImmortalJelly" },
             { "Lava", "Fish_Pit_PhoenixFish" },
             { "Dark", "Fish_Pit_PhantomJelly" },
+            // round 579
+            { "Kelp", "Fish_Pit_StellerSeaCow" },
+            { "Glass", "Fish_Pit_GlassStag" },
+            { "Brinicle", "Fish_Pit_WhiteWaterBear" },
+            { "Twilight", "Fish_Pit_BlueWhale" },
+            { "Amber", "Fish_Pit_Titanichthys" },
+            { "Aurora", "Fish_Pit_AuroraSiren" },
+            { "Vents", "Fish_Pit_KettleOctopus" },
+            { "Tar", "Fish_Pit_AsphaltSturgeon" },
         };
 
         // The rare visitor of this place, or null.

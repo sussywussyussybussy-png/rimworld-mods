@@ -309,9 +309,13 @@ What it means for the build:
 - Rare visitors for the other thirty places, a few a round (the kelp cathedral, the glass forest, the brinicle field, the strata...).
 - The phoenix fish rises again: its corpse burns to ash after a day, and a new one swims in the lava gardens on the next dive.
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
-- The ghost whale's carcass fades away if nobody butchers it by morning.
 - The crowned crab's shell butchers into a little gold.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
+- The aurora siren's song: divers within range stop and listen (a short wait) and gain a mood boost.
+- The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
+- Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
+- The blue whale's voice: a deep sound everyone on the layer hears when it arrives.
+- Rare visitors for the strata below the unbottom, which change every dive anyway, so theirs could be rarer still (one in twenty).
 
 ## Done
 
@@ -737,3 +741,8 @@ The field of bells: clapper fish (heavy round bronze fish living inside a bell w
 Every place keeps to its own life now: PitBiomes.Full is 3, so no seasonal biome borrows its layer's spring creatures any more (every place has three by day and three by night).
 Rare visitors (PitBiomes.Rares, RareChance 0.1). Some places have a creature that is there only now and then: when a layer is made, about one dive in ten its rare visitor is down there too (saved on the dive as osPitRare / osPitRareCome). It comes once, out of sight, one of it (CesspitLife.Visitor), stays by day and by night (it never slips away at dusk or dawn), and a message says something rare is in the place this time. The Pit Log counts rares and lists them under each place as "now and then:", hinted like the rest once the place has been visited; their descriptions say where they are seen, "rarely".
 The first eight, with art: the bloomback dugong (a gentle sea cow with a flower bed on its back; the drowned garden), the golden manta (a manta the colour of old gold, wider than a boat; the blazing reef), the snowball sunfish (a round sunfish so frosted it looks like a snowball with fins; the ice grotto), the crowned crab (an old red crab whose shell has grown lumps of real gold; the sunken city), the ghost whale (a pale see-through whale circling the whale fall as if looking for something; the whale fall), the immortal jelly (a fingernail-sized jelly with a red heart that turns young again; the jellyfish bloom), the phoenix fish (red and gold with burning fins, said to swim out of its own ash; the lava gardens) and the phantom jelly (a dark red jelly as big as a cart with four curtain arms; the pressing dark). All are worth far more than their neighbours (150 to 400).
+
+### Round 579, more rare visitors, and how it feels to see one
+Rare visitors for eight more places, with art (16 of 38 places now have one): Steller's sea cow (a giant bark-skinned sea cow, hunted out of the world above, grazing the kelp cathedral), the glass stag crab (a pale crab with branching antlers of glass; the glass forest), the white water bear (a dog-sized pale blue water bear that thaws out of the brinicles), the blue whale (the biggest thing that ever lived; the twilight shelf), titanichthys (a huge toothless armoured prehistoric fish; the amber trench), the aurora siren (a pale seal-like singer with aurora lights; the aurora shelf), the kettle octopus (a purple octopus brooding her eggs on the brine vents for years) and the asphalt sturgeon (a black centuries-old sturgeon coated in pitch, with the blackest caviar; the tar pits).
+Seeing a rare visitor for the first time now sends a letter with its description, and the colonist who saw it, and everyone in sight of it, gets "saw a rare visitor" (+6 mood, 3 days).
+The ghost whale's carcass fades away a quarter of a day after it dies, on any map, unless it has been butchered (CesspitLife.Fade); its description says so.

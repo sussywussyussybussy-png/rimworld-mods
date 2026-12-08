@@ -1509,6 +1509,26 @@ PHOENIX = dict(skin=C('c83018'), belly=C('f0a030'), fin=C('ffd040'), spots=C('ff
 PHANTOM_JELLY = dict(bell=C('6a1a20', 220), thread=(120, 30, 40, 120), arm=C('5a1218', 230), canal=(160, 50, 60, 200), gonad=(90, 10, 20, 230), core=C('a03040'))
 SCALE['Fish_Pit_GhostWhale'] = 0.34
 
+# ---- rare visitors, part two (round 579)
+STELLER = dict(fur=C('4a3e34'), belly=C('6a5c50'), spot=C('3a3028'))
+def glassstag_top(p):
+    coralback_top(p, C('dce6ec', 235), C('c4d0d8', 235), False, C('eef6fb', 220))
+    glass = C('bfe8ff')
+    for s in (-1, 1):
+        p.part(tube([(s * 0.08, 0.3), (s * 0.26, 0.44), (s * 0.55, 0.58), (s * 0.82, 0.64)], [0.075, 0.065, 0.05, 0.025]), glass, rim=0.05)
+        p.part(tube([(s * 0.3, 0.46), (s * 0.42, 0.34), (s * 0.48, 0.22)], [0.05, 0.035, 0.018]), glass, rim=0.05)
+        p.part(tube([(s * 0.55, 0.58), (s * 0.62, 0.74), (s * 0.6, 0.86)], [0.045, 0.032, 0.016]), glass, rim=0.05)
+        p.part(tube([(s * 0.68, 0.61), (s * 0.78, 0.48)], [0.035, 0.016]), glass, rim=0.05)
+def whitewaterbear_top(p): tardigrade_top(p, C('cfe6f4', 235), C('6a8aa0'))
+def whitewaterbear_side(p): tardigrade_side(p, C('cfe6f4', 235), C('6a8aa0'))
+BLUE_WHALE = dict(skin=C('5a7890'), belly=C('9ab0c0'), mottle=C('8aa4b8'), plain=True)
+TITANICHTHYS = dict(skin=C('6a6a5a'), belly=C('b0aa94'), fin=C('5a5a4a'), dome=C('8a826a'))
+AURORA_SIREN = dict(fur=C('dfe8e4'), belly=C('f2f6f4'), spot=C('60ffb0'))
+def kettleoct_top(p): lamplighter_top(p, C('7a3a8a'), C('c080d0'), False)
+ASPHALT_STURGEON = dict(skin=C('1e1e22'), belly=C('4a4a50'), fin=C('2a2a30'), spots=C('5a5a64'))
+SCALE['Fish_Pit_BlueWhale'] = 0.3
+SCALE['Fish_Pit_StellerSeaCow'] = 0.38
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1717,6 +1737,14 @@ ALL = {
     'Fish_Pit_ImmortalJelly': (lambda p: lanternjelly_top(p, **IMMORTAL_JELLY), lambda p: lanternjelly_side(p, **IMMORTAL_JELLY)),
     'Fish_Pit_PhoenixFish': (lambda p: bonyfish_top(p, **PHOENIX), lambda p: bonyfish_side(p, **PHOENIX)),
     'Fish_Pit_PhantomJelly': (lambda p: lanternjelly_top(p, **PHANTOM_JELLY), lambda p: lanternjelly_side(p, **PHANTOM_JELLY)),
+    'Fish_Pit_StellerSeaCow': (lambda p: kelpseal_top(p, **STELLER), lambda p: kelpseal_side(p, **STELLER)),
+    'Fish_Pit_GlassStag': (glassstag_top, None),
+    'Fish_Pit_WhiteWaterBear': (whitewaterbear_top, whitewaterbear_side),
+    'Fish_Pit_BlueWhale': (lambda p: mourningwhale_top(p, **BLUE_WHALE), lambda p: mourningwhale_side(p, **BLUE_WHALE)),
+    'Fish_Pit_Titanichthys': (lambda p: bonyfish_top(p, **TITANICHTHYS), lambda p: bonyfish_side(p, **TITANICHTHYS)),
+    'Fish_Pit_AuroraSiren': (lambda p: kelpseal_top(p, **AURORA_SIREN), lambda p: kelpseal_side(p, **AURORA_SIREN)),
+    'Fish_Pit_KettleOctopus': (kettleoct_top, None),
+    'Fish_Pit_AsphaltSturgeon': (lambda p: bonyfish_top(p, **ASPHALT_STURGEON), lambda p: bonyfish_side(p, **ASPHALT_STURGEON)),
 }
 
 def render(name):
