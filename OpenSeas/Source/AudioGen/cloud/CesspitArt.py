@@ -444,6 +444,99 @@ def _feature(kind, rnd):
             for j in range(3):
                 x, y = cx + rnd.uniform(-0.4, 0.4) * L * ca, cy + rnd.uniform(-0.4, 0.4) * L * sa
                 d.ellipse([x - 6, y - 4, x + 6, y + 4], fill=(70, 120, 70, 200))
+    elif kind == 'Siphon':
+        # a living chain hung down from above: beads of violet light on a thread
+        for k in range(rnd.randint(2, 3)):
+            x0 = rnd.randint(60, 140); sway = rnd.uniform(8, 22); ph = rnd.uniform(0, 6)
+            pts = [(x0 + sway * math.sin(ph + y / 30.0), y) for y in range(10, 196, 6)]
+            d.line(pts, fill=(120, 100, 200, 200), width=3)
+            for j in range(0, len(pts), 3):
+                x, y = pts[j]; r = rnd.randint(5, 9)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(176, 150, 255, 230), outline=OUTLINE, width=2)
+                d.ellipse([x - r * 0.4, y - r * 0.5, x + r * 0.1, y], fill=(240, 230, 255, 220))
+    elif kind == 'GlassSponge':
+        # a tall vase of lattice, pale and see-through
+        for k in range(rnd.randint(1, 2)):
+            cx = 100 + (k * 50 - 25 if k else rnd.randint(-15, 15)); top = rnd.randint(18, 50); w = rnd.randint(28, 40)
+            body = [(cx - w * 0.6, 190), (cx - w, 120), (cx - w * 0.8, top), (cx + w * 0.8, top), (cx + w, 120), (cx + w * 0.6, 190)]
+            d.polygon(body, fill=(226, 236, 228, 170), outline=OUTLINE, width=4)
+            for y in range(top + 12, 188, 14):
+                d.line([(cx - w * 0.85, y), (cx + w * 0.85, y)], fill=(170, 190, 180, 200), width=2)
+            for x in range(int(cx - w * 0.8), int(cx + w * 0.8), 12):
+                d.line([(x, top + 4), (x + (x - cx) * 0.1, 186)], fill=(170, 190, 180, 200), width=2)
+            d.ellipse([cx - w * 0.8, top - 8, cx + w * 0.8, top + 8], fill=(60, 70, 66, 255), outline=OUTLINE, width=4)
+    elif kind == 'Tentacle':
+        # a huge tentacle curling up out of the floor, suckers on its inside
+        x0 = rnd.randint(70, 130); turn = rnd.choice((-1, 1))
+        pts = []
+        for i in range(40):
+            t = i / 39.0
+            a = -math.pi / 2 + turn * t * 3.6
+            r = 70 * (1 - t) + 14
+            pts.append((x0 + turn * 40 * t + math.cos(a) * r * t * 0.9, 186 - 150 * t + math.sin(a) * r * t * 0.3, 26 * (1 - t) + 5))
+        for x, y, r in pts:
+            d.ellipse([x - r - 4, y - r - 4, x + r + 4, y + r + 4], fill=OUTLINE)
+        for x, y, r in pts:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(150, 70, 90, 255))
+        for i, (x, y, r) in enumerate(pts):
+            if i % 3 == 0 and r > 9:
+                d.ellipse([x - r * 0.35, y + r * 0.1, x + r * 0.35, y + r * 0.6], fill=(236, 190, 190, 255), outline=(90, 40, 50, 255), width=2)
+    elif kind == 'Clam':
+        # a giant clam, half open, a pearl inside
+        cx, cy, w = 100, 120, rnd.randint(70, 84)
+        d.ellipse([cx - w, cy - 40, cx + w, cy + 60], fill=(214, 206, 190, 255), outline=OUTLINE, width=5)
+        for k in range(-3, 4):
+            d.line([(cx + k * w / 4.0, cy + 56), (cx + k * w / 3.2, cy - 32)], fill=(170, 160, 140, 255), width=4)
+        d.ellipse([cx - w * 0.8, cy - 18, cx + w * 0.8, cy + 22], fill=(90, 170, 170, 255), outline=OUTLINE, width=4)
+        for k in range(10):
+            x = cx - w * 0.7 + k * w * 0.155
+            d.polygon([(x, cy - 10), (x + 6, cy + 6), (x + 12, cy - 10)], fill=(214, 206, 190, 255))
+        if rnd.random() < 0.7:
+            d.ellipse([cx - 11, cy - 6, cx + 11, cy + 16], fill=(248, 244, 236, 255), outline=OUTLINE, width=3)
+            d.ellipse([cx - 6, cy - 2, cx, cy + 4], fill=(255, 255, 255, 255))
+    elif kind == 'Prism':
+        # clear crystals that split the light into colours
+        cols = [(255, 120, 120), (255, 210, 110), (140, 240, 150), (120, 200, 255), (200, 140, 255)]
+        for k in range(rnd.randint(3, 5)):
+            x = rnd.randint(50, 150); h = rnd.randint(70, 160); w = rnd.randint(14, 22); lean = rnd.uniform(-0.35, 0.35)
+            tip = (x + lean * h, 190 - h)
+            body = [(x - w, 190), (x - w + lean * h * 0.8, 190 - h * 0.8), tip, (x + w + lean * h * 0.8, 190 - h * 0.8), (x + w, 190)]
+            d.polygon(body, fill=(236, 246, 255, 200), outline=OUTLINE, width=4)
+            c = cols[k % len(cols)]
+            d.polygon([(x - w * 0.3, 186), (x - w * 0.3 + lean * h * 0.7, 190 - h * 0.75), (x + w * 0.4 + lean * h * 0.7, 190 - h * 0.75), (x + w * 0.4, 186)], fill=c + (150,))
+    elif kind == 'Fossil':
+        # a slab of stone with a coiled shell and a fish's skeleton in it
+        d.polygon([(20, 150), (40, 70), (110, 50), (178, 80), (184, 160), (120, 186), (50, 182)], fill=(176, 150, 112, 255), outline=OUTLINE, width=5)
+        cx, cy = rnd.randint(70, 90), rnd.randint(100, 120)
+        pts = [(cx + 3 * th * math.cos(th), cy + 3 * th * math.sin(th)) for th in [i * 0.2 for i in range(60)]]
+        d.line(pts, fill=(96, 74, 50, 255), width=4)
+        x0, y0 = cx + 40, cy + rnd.randint(-30, 10)
+        d.line([(x0, y0), (x0 + 60, y0 + 10)], fill=(240, 230, 210, 255), width=4)
+        for k in range(7):
+            x = x0 + 8 + k * 7
+            d.line([(x, y0 - 10 + k * 0.5), (x + 2, y0 + 20 + k * 0.5)], fill=(240, 230, 210, 255), width=3)
+        d.ellipse([x0 - 10, y0 - 8, x0 + 4, y0 + 8], outline=(240, 230, 210, 255), width=3)
+    elif kind == 'Starstone':
+        # a stone that fell from the sky a long time ago, still faintly lit
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        g.ellipse([30, 50, 170, 190], fill=(255, 230, 150, 120))
+        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
+        d = ImageDraw.Draw(im)
+        pts = [(100 + math.cos(a) * rnd.randint(44, 62), 128 + math.sin(a) * rnd.randint(36, 50)) for a in [i * 0.7 for i in range(9)]]
+        d.polygon(pts, fill=(60, 54, 70, 255), outline=OUTLINE, width=5)
+        for k in range(rnd.randint(5, 8)):
+            x, y = rnd.randint(70, 130), rnd.randint(100, 156)
+            d.line([(x, y), (x + rnd.randint(-14, 14), y + rnd.randint(-12, 12))], fill=(255, 220, 120, 255), width=3)
+        for k in range(rnd.randint(3, 5)):
+            x, y = rnd.randint(72, 128), rnd.randint(104, 150)
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 250, 200, 255))
+    elif kind == 'Tooth':
+        # a tooth bigger than a person, standing out of the floor
+        x = rnd.randint(80, 120); h = rnd.randint(130, 170); w = rnd.randint(30, 40); lean = rnd.uniform(-0.25, 0.25)
+        body = [(x - w, 192), (x - w * 0.8 + lean * h * 0.5, 192 - h * 0.5), (x + lean * h, 192 - h), (x + w * 0.7 + lean * h * 0.5, 192 - h * 0.5), (x + w, 192)]
+        d.polygon(body, fill=(236, 226, 200, 255), outline=OUTLINE, width=5)
+        d.polygon([(x - w * 0.5, 190), (x - w * 0.4 + lean * h * 0.5, 192 - h * 0.45), (x - w * 0.1 + lean * h * 0.8, 192 - h * 0.8), (x - w * 0.1, 190)], fill=(255, 250, 236, 255))
+        d.line([(x - w * 0.6, 182), (x + w * 0.6, 186)], fill=(150, 130, 100, 255), width=4)
     return im
 
 def eggs():
@@ -459,7 +552,7 @@ def eggs():
         d.ellipse([x + r * 0.1, y - r * 0.2, x + r * 0.3, y], fill=(30, 20, 20, 255))
     im.save(OUT + 'PitEggs.png')
 
-FEATURES = ['Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
 
 def features():
     import os

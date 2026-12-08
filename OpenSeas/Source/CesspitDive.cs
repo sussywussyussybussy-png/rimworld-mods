@@ -132,6 +132,8 @@ namespace OpenSeas
             Clone("Gravel", "OS_PitEmberCrack", "ember cracks", "Cracks in the black glass that glow orange with the heat underneath.", new Color(0.96f, 0.42f, 0.16f));
             Clone("Mud", "OS_PitTar", "tar", "Black tar that seeps up from below and holds on.", new Color(0.09f, 0.08f, 0.08f));
             Clone("Sand", PitLandmarks.AirFloor, "air pocket", "A bubble of air trapped under the rock. A diver standing here can take off their mask and breathe.", new Color(0.82f, 0.96f, 1f));
+            Clone("Mud", "OS_PitBrine", "brine pool", "Brine so heavy it lies on the sea floor like a lake of its own, with a shining surface. Wading in it is slow, and it pickles what it touches.", new Color(0.42f, 0.55f, 0.6f));
+            Clone("Sand", "OS_PitMoondust", "moon dust", "Fine pale grey dust, pitted with little craters, that floats up at a step and hangs.", new Color(0.74f, 0.74f, 0.78f));
             Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
         }
 

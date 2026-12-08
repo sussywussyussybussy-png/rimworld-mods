@@ -3,7 +3,8 @@
 // The light comes down through the crystal water from the sky over the cesspit, so it follows the cesspit's day
 // (PitBiomes.Clock): full by day, fading from 19 to 21, dark at night, coming back from 5 to 7. Deeper is darker by
 // day as well (a little less light at each layer), and the deep water tints it blue-green. Some biomes glow on their
-// own (the aurora shelf, the lava gardens, the jellyfish bloom), so their nights are never quite black. What glows
+// own (the aurora shelf, the lava gardens, the jellyfish bloom, the glowing curtain, the prism caves, the fallen
+// stars), so their nights are never quite black. What glows
 // on a layer (aurora crystals, black glass, sulphur chimneys, brinicles, deep lanterns, the hole) is in
 // Defs/Cesspit.xml; at night it is most of what there is to see by.
 //
@@ -48,7 +49,7 @@ namespace OpenSeas
             float day = Mathf.Max(0.14f, 0.92f - 0.1f * (depth - 1));
             float night = day * 0.16f;
             PitBiome b = PitBiomes.Of(depth);
-            if (b != null && (b.key == "Aurora" || b.key == "Lava" || b.key == "Bloom")) night += 0.1f;     // they light themselves
+            if (b != null && (b.key == "Aurora" || b.key == "Lava" || b.key == "Bloom" || b.key == "Curtain" || b.key == "Prism" || b.key == "Starfall")) night += 0.1f;     // they light themselves
             return Mathf.Lerp(night, day, Daylight());
         }
 

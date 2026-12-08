@@ -120,7 +120,9 @@ What it means for the build:
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
     is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
     dusk and dawn is quick (most of a layer changes within an hour or two of game time, still out of sight).
-21. **Seasons for layers 5 to 7 and the unbottom**, then **more layers**.
+21. ~~**Seasons for layers 5 to 7 and the unbottom**~~ Done in round 539 (twelve biomes, their life still borrowed), then **more layers**.
+22. **Life of their own for the twelve deep biomes**, day and night (curtain, brine lake, sponges; graveyard, kraken,
+    pearls; prism, fossil (the prehistoric), starfall; leviathan, hollow moon, maw).
 
 ## Ideas (add to this every round)
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
@@ -205,6 +207,10 @@ What it means for the build:
 - A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
 - Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.
 - Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
+- The pearl beds' clams can be opened (a job, with a chance of a pearl, a valuable).
+- The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
+- The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.
+- The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.
 
 ## Done
 
@@ -379,3 +385,6 @@ Landmarks per visit (PitLandmarks.cs): one or two rolled fresh every time a laye
 
 ### Round 538, night below
 Night below (PitLight.cs). A layer's light now follows the cesspit's day: full by day, fading from 19 to 21, dark at night, back from 5 to 7. Deeper is darker by day too (a little less light each layer) and tinted blue-green. The aurora shelf, the lava gardens and the jellyfish bloom glow on their own, so their nights are never black. Things glow: aurora crystals (green), black glass (orange), sulphur chimneys (yellow), brinicles (pale blue), deep lanterns (teal) and the hole itself (so divers can find their way back in the dark). Divers on a layer get a message when night comes down (the day's life slips away and the night's comes up, some of it hunting) and when it lifts.
+
+### Round 539, seasons for the deep layers
+Seasons for the deep layers. Layers 5 to 8 now change with the seasons like the first four: their old biomes are spring's, and each has three more, none like the others. Layer 5: the glowing curtain (living chains of violet light), the brine lake (a lake of heavy brine on the sea floor) and the sponge cathedral (glass sponges like pillars). Layer 6: the ship graveyard (wrecks in heaps and rows), the kraken's garden (great tentacles out of the floor) and the pearl beds (giant clams). Layer 7: the prism caves (crystals that split the light), the fossil bed (slabs of shells and bones) and the fallen stars (glowing meteor stones on silver dust). The unbottom: the leviathan's road (a worn trench and bones), the hollow moon (cratered grey dust) and the black maw (great teeth, warm water, tar). Eight new features with art (three of them glow), two new floors (brine pool, moon dust), and the three glowing biomes are never black at night. Their life is borrowed from spring's until their own comes (To-build 22).

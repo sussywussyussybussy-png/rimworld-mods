@@ -92,15 +92,28 @@ namespace OpenSeas
                 A("Fish_Pit_TarBeetle"), A("Fish_Pit_TarCroc")),
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
                 A("Fish_Pit_BrimstoneShrimp"), A("Fish_Pit_SulphurBell")),
-            // ---- the deeper layers, all year (for now)
-            new PitBiome(5, -1, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
+            // ---- the deeper layers (spring; their summer, autumn and winter follow below)
+            new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw")),
-            new PitBiome(6, -1, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
+            new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider")),
-            new PitBiome(7, -1, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
+            new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
                 A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar")),
-            new PitBiome(8, -1, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
+            new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm")),
+            // ---- the deeper layers' summer, autumn and winter (round 539); their life borrows spring's until its own comes
+            new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.", null, null),
+            new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.", null, null),
+            new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.", null, null),
+            new PitBiome(6, 1, "Graveyard", "the ship graveyard", "Wrecks. Every boat that ever went down the cesspit seems to have ended here, in heaps and in rows, with the weed growing through them.", null, null),
+            new PitBiome(6, 2, "Kraken", "the kraken's garden", "Tentacles as thick as trees curl up out of the floor, and none of them seems to belong to anything that can be seen.", null, null),
+            new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.", null, null),
+            new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.", null, null),
+            new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.", null, null),
+            new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.", null, null),
+            new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.", null, null),
+            new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.", null, null),
+            new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.", null, null),
         };
 
         // ---- now, at the cesspit

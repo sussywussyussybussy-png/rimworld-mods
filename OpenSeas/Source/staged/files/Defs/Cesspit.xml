@@ -3112,4 +3112,522 @@
     </genSteps>
   </MapGeneratorDef>
 
+
+  <!-- ============================================================ the deep layers' seasonal biomes' features (round 539) -->
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Siphon</defName>
+    <label>living chain</label>
+    <description>A chain of small glowing animals strung together on one thread, hung from somewhere far above, swaying.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Siphon</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(170,140,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSponge</defName>
+    <label>glass sponge</label>
+    <description>A sponge as tall as a person, a vase of pale lattice like spun glass. Water moves through it, and it hums.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSponge</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Tentacle</defName>
+    <label>great tentacle</label>
+    <description>A tentacle as thick as a tree, curling up out of the floor. Nobody has seen what it belongs to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Tentacle</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Clam</defName>
+    <label>giant clam</label>
+    <description>A clam wider than a person's arms, half open. Some of them have a pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Clam</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Prism</defName>
+    <label>prism crystal</label>
+    <description>Clear crystals that split the light into colours.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Prism</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(230,240,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Fossil</defName>
+    <label>fossil slab</label>
+    <description>A slab of old stone with a coiled shell and a fish's bones in it, from seas older than any.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Fossil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Starstone</defName>
+    <label>fallen star</label>
+    <description>A stone that fell out of the sky a very long time ago, still faintly lit from inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Starstone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,220,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Tooth</defName>
+    <label>great tooth</label>
+    <description>A tooth bigger than a person, standing out of the floor and curving inwards.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Tooth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============================================================ the deep layers' seasonal biomes (PitBiomes.cs): summer, autumn and winter for layers 5 to 8 -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer5_Curtain</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>5</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitDarkSilt</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <wall>6</wall>
+      <boulders>5</boulders>
+      <feature>OS_PitFeature_Siphon</feature>
+      <features>45</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_DeepLantern</plant>
+      <plantPatches>6</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer5_Curtain</defName>
+    <label>the glowing curtain</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>4</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer5_Curtain</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer5_BrineLake</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>5</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitSaltFlat</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Marble</rock>
+      <wall>7</wall>
+      <boulders>5</boulders>
+      <pools>9</pools>
+      <poolFloor>OS_PitBrine</poolFloor>
+      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer5_BrineLake</defName>
+    <label>the brine lake</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>-2</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer5_BrineLake</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer5_Sponges</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>5</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitGlassSand</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Granite</rock>
+      <wall>6</wall>
+      <boulders>3</boulders>
+      <feature>OS_PitFeature_GlassSponge</feature>
+      <features>55</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_GlassKelp</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer5_Sponges</defName>
+    <label>the sponge cathedral</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>3</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer5_Sponges</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer6_Graveyard</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>6</depth>
+      <floor>OS_PitSilt</floor>
+      <driftHigh>OS_PitShingle</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>3</boulders>
+      <ruins>4</ruins>
+      <feature>OS_PitFeature_Wreck</feature>
+      <features>70</features>
+      <featureCluster>5</featureCluster>
+      <plant>OS_PitPlant_BellKelp</plant>
+      <plantPatches>6</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer6_Graveyard</defName>
+    <label>the ship graveyard</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer6_Graveyard</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer6_Kraken</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>6</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitBoneSand</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <boulders>4</boulders>
+      <feature>OS_PitFeature_Tentacle</feature>
+      <features>30</features>
+      <featureCluster>2</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>6</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer6_Kraken</defName>
+    <label>the kraken's garden</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>9</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer6_Kraken</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer6_Pearl</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>6</depth>
+      <floor>OS_PitBoneSand</floor>
+      <driftHigh>OS_PitSilt</driftHigh>
+      <driftLow>OS_PitGlassSand</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <feature>OS_PitFeature_Clam</feature>
+      <features>40</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plantPatches>6</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer6_Pearl</defName>
+    <label>the pearl beds</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>5</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer6_Pearl</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer7_Prism</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>7</depth>
+      <floor>OS_PitGlassSand</floor>
+      <driftHigh>OS_PitMirror</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Marble</rock>
+      <wall>7</wall>
+      <boulders>4</boulders>
+      <feature>OS_PitFeature_Prism</feature>
+      <features>60</features>
+      <featureCluster>4</featureCluster>
+      <plant>OS_PitPlant_GlassKelp</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer7_Prism</defName>
+    <label>the prism caves</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer7_Prism</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer7_Fossil</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>7</depth>
+      <floor>OS_PitAmberSilt</floor>
+      <driftHigh>OS_PitShingle</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>4</boulders>
+      <trench>OS_PitDarkSilt</trench>
+      <feature>OS_PitFeature_Fossil</feature>
+      <features>40</features>
+      <featureCluster>2</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>6</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer7_Fossil</defName>
+    <label>the fossil bed</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer7_Fossil</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer7_Starfall</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>7</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitMoondust</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <boulders>4</boulders>
+      <feature>OS_PitFeature_Starstone</feature>
+      <features>25</features>
+      <featureCluster>2</featureCluster>
+      <plant>OS_PitPlant_DeepLantern</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer7_Starfall</defName>
+    <label>the fallen stars</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>-4</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer7_Starfall</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer8_Leviathan</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>8</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitBoneSand</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <boulders>4</boulders>
+      <trench>OS_PitBoneSand</trench>
+      <ribcage>true</ribcage>
+      <feature>OS_PitFeature_Rib</feature>
+      <features>20</features>
+      <featureCluster>2</featureCluster>
+      <plant>OS_PitPlant_DeepLantern</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer8_Leviathan</defName>
+    <label>the leviathan's road</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>2</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer8_Leviathan</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer8_Hollow</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>8</depth>
+      <floor>OS_PitMoondust</floor>
+      <driftHigh>OS_PitSilt</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <pools>8</pools>
+      <poolFloor>OS_PitAbyss</poolFloor>
+      <feature>OS_PitFeature_Starstone</feature>
+      <features>10</features>
+      <featureCluster>1</featureCluster>
+      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer8_Hollow</defName>
+    <label>the hollow moon</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>-6</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer8_Hollow</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer8_Maw</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>8</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitBlackGlass</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <vents>6</vents>
+      <boulders>3</boulders>
+      <pools>6</pools>
+      <poolFloor>OS_PitTar</poolFloor>
+      <feature>OS_PitFeature_Tooth</feature>
+      <features>35</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_SmokeFern</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer8_Maw</defName>
+    <label>the black maw</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer8_Maw</li>
+    </genSteps>
+  </MapGeneratorDef>
+
 </Defs>
