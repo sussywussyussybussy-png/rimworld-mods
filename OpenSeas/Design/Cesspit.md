@@ -115,7 +115,7 @@ What it means for the build:
     hunt the other life.
 18. **The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
-19. **Landmarks per visit**: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
+19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. **Night below**: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
     is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
@@ -199,6 +199,9 @@ What it means for the build:
 - The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
 - Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.
 - The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
+- More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
+- A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
+- A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
 
 ## Done
 
@@ -367,3 +370,6 @@ Night life replaces day life (the user's confirmation, 8 Dec). Every biome's day
 
 ### Round 536, life for the lava gardens, the tar pits and the sulphur springs
 The lava gardens, the tar pits and the sulphur springs have life of their own, by day and by night (three new body plans: a newt, a diving beetle, a sea crocodile). Lava: the cinder crab by day; the lava newt at night (hunts divers from 5 cells, 7 at night). Tar: the tar diving beetle by day; the tar crocodile at night, a sea crocodile from older seas (hunts divers from 7 cells, 10 at night). Sulphur: the brimstone shrimp by day; the sulphur bell, a stinging jellyfish, at night. Every one of the twelve new biomes now has at least one creature of its own by day and one by night.
+
+### Round 537, landmarks per visit
+Landmarks per visit (PitLandmarks.cs): one or two rolled fresh every time a layer is made (three possible from layer 5), away from the hole and each other. A wreck (a broken hull of timbers, planked inside, with salvage: silver, steel, components, medicine, sometimes gold); an air pocket (a diver standing in it breathes again, their air comes back and drowning eases; likelier deeper); a nest (clutches of pit eggs, a new egg ingredient, guarded by two or three of the biome's own predators, who turn on anyone within five cells); a lair (from layer 2: a ring of rock round a floor of bones with a rare or epic hunter of divers in it, the biome's own if it has one, with gold, silver and sometimes a pit charm). Each is found when a colonist first comes within ten cells of it, with a message saying what it is.

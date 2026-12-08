@@ -2640,6 +2640,36 @@
     </graphicData>
   </ThingDef>
 
+  <!-- ============================================================ landmarks (PitLandmarks.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wreck</defName>
+    <label>wreck timbers</label>
+    <description>Broken planks of a boat that went down the cesspit, weedy and nailed. Whatever it was carrying may still be inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wreck</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitEggs</defName>
+    <label>pit eggs</label>
+    <description>A clutch of eggs from a nest in the cesspit, soft-shelled and translucent, each with something curled up inside. Whatever laid them guards them.\n\nThey cook like any eggs, and better: rich and faintly salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitEggs</texPath>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>EggsUnfertilized</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+    </ingestible>
+    <statBases>
+      <MarketValue>4.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ the seasonal biomes (PitBiomes.cs): summer, autumn and winter for layers 1 to 4 -->
   <GenStepDef>
     <defName>OS_CesspitLayer1_Reef</defName>

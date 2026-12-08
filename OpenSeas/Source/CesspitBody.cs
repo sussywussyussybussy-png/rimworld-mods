@@ -230,7 +230,15 @@ namespace OpenSeas
 
         static void One(Pawn p, float use, float pressure)
         {
-            if (!Breathes(p))
+            if (!Breathes(p) && PitLandmarks.IsAir(p))
+            {
+                // an air pocket (PitLandmarks): breathing again, the air comes back and drowning eases
+                Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
+                if (b != null) { b.Severity -= 0.08f; if (b.Severity <= 0.001f) p.health.RemoveHediff(b); }
+                Hediff dr = p.health.hediffSet.GetFirstHediffOfDef(drownDef);
+                if (dr != null) { dr.Severity -= DrownPerStep * 2f; if (dr.Severity <= 0.001f) p.health.RemoveHediff(dr); }
+            }
+            else if (!Breathes(p))
             {
                 Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
                 if (b == null) { b = HediffMaker.MakeHediff(breathDef, p); b.Severity = 0.001f; p.health.AddHediff(b); }

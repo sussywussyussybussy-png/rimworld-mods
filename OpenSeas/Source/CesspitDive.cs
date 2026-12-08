@@ -131,6 +131,7 @@ namespace OpenSeas
             Clone("Gravel", "OS_PitBlackGlass", "black glass", "Black volcanic glass, sharp-edged.", new Color(0.14f, 0.12f, 0.15f));
             Clone("Gravel", "OS_PitEmberCrack", "ember cracks", "Cracks in the black glass that glow orange with the heat underneath.", new Color(0.96f, 0.42f, 0.16f));
             Clone("Mud", "OS_PitTar", "tar", "Black tar that seeps up from below and holds on.", new Color(0.09f, 0.08f, 0.08f));
+            Clone("Sand", PitLandmarks.AirFloor, "air pocket", "A bubble of air trapped under the rock. A diver standing here can take off their mask and breathe.", new Color(0.82f, 0.96f, 1f));
             Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
         }
 
@@ -250,6 +251,9 @@ namespace OpenSeas
                         if (pl != null) pl.Growth = 1f;
                     }
                 }
+            // a landmark or two, different every visit (PitLandmarks.cs)
+            try { PitLandmarks.Place(map, depth, wallRock); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's landmarks: " + e, 81223957); }
             // the middle: open, and the hole
             foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, 5.9f, true))
             {

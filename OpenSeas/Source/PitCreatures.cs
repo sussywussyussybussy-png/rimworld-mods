@@ -25,6 +25,13 @@ namespace OpenSeas
             "Fish_Pit_CinderCrab", "Fish_Pit_LavaNewt", "Fish_Pit_TarBeetle", "Fish_Pit_TarCroc", "Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurBell",
         };
 
+        // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
+        public static readonly string[] Hunters =
+        {
+            "Fish_Pit_RimeSerpent", "Fish_Pit_UnbottomWyrm", "Fish_Pit_TarCroc", "Fish_Pit_LavaNewt", "Fish_Pit_IronclawScorpion",
+            "Fish_Pit_LampJaw", "Fish_Pit_Glassjaw", "Fish_Pit_BlindMaw", "Fish_Pit_VentEel",
+        };
+
         public static bool Drawn(string defName) { return defName != null && drawn.Contains(defName); }
 
         // How far it sees a diver before it turns on them, in cells (0: it does not hunt divers). Night hunters see

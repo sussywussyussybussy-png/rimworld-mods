@@ -424,9 +424,42 @@ def _feature(kind, rnd):
             x2, y2 = x + math.sin(a) * 70, 150 - math.cos(a) * 90
             d.line([(x, 160), (x2, y2)], fill=OUTLINE, width=16); d.line([(x, 160), (x2, y2)], fill=(226, 214, 190, 255), width=10)
             d.ellipse([x2 - 10, y2 - 10, x2 + 10, y2 + 10], fill=(226, 214, 190, 255), outline=OUTLINE, width=3)
+    elif kind == 'Wreck':
+        # broken planks of a hull, weedy, with nails
+        for k in range(rnd.randint(3, 4)):
+            cx, cy = rnd.randint(60, 140), rnd.randint(60, 140)
+            ang = rnd.uniform(-0.9, 0.9) + (0 if k % 2 else 1.57)
+            L, Wd = rnd.randint(110, 160), rnd.randint(22, 30)
+            ca, sa = math.cos(ang), math.sin(ang)
+            pts = []
+            for (u, v) in ((-L / 2, -Wd / 2), (L / 2 - rnd.randint(0, 20), -Wd / 2), (L / 2, Wd / 2 - rnd.randint(0, 8)), (-L / 2 + rnd.randint(0, 18), Wd / 2)):
+                pts.append((cx + u * ca - v * sa, cy + u * sa + v * ca))
+            base = rnd.choice([(120, 88, 58), (104, 76, 50), (132, 98, 66)])
+            d.polygon(pts, fill=base + (255,), outline=OUTLINE, width=4)
+            for j in (-0.25, 0.25):
+                d.line([(cx - L / 2 * 0.9 * ca - j * Wd * sa, cy - L / 2 * 0.9 * sa + j * Wd * ca), (cx + L / 2 * 0.8 * ca - j * Wd * sa, cy + L / 2 * 0.8 * sa + j * Wd * ca)], fill=tuple(int(v * 0.7) for v in base) + (255,), width=3)
+            for j in (-0.35, 0.35):
+                x, y = cx + j * L * ca, cy + j * L * sa
+                d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(60, 60, 64, 255))
+            for j in range(3):
+                x, y = cx + rnd.uniform(-0.4, 0.4) * L * ca, cy + rnd.uniform(-0.4, 0.4) * L * sa
+                d.ellipse([x - 6, y - 4, x + 6, y + 4], fill=(70, 120, 70, 200))
     return im
 
-FEATURES = ['CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
+def eggs():
+    # a clutch of pit eggs: translucent, each with a dark curl inside
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(4242)
+    for k in range(9):
+        x, y, r = rnd.randint(30, 98), rnd.randint(34, 98), rnd.randint(13, 18)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(236, 214, 170, 230), outline=OUTLINE, width=3)
+        d.ellipse([x - r * 0.6, y - r * 0.6, x + r * 0.2, y + r * 0.2], fill=(250, 240, 214, 200))
+        d.arc([x - r * 0.5, y - r * 0.3, x + r * 0.5, y + r * 0.6], 200, 520, fill=(90, 60, 50, 255), width=3)
+        d.ellipse([x + r * 0.1, y - r * 0.2, x + r * 0.3, y], fill=(30, 20, 20, 255))
+    im.save(OUT + 'PitEggs.png')
+
+FEATURES = ['Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
 
 def features():
     import os
@@ -437,5 +470,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs')]
     for n in names: globals()[n]()
