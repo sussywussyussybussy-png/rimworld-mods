@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE SEASON'S LAST DAY (BarProgress.LastDayOfSeason, NextSeasonName, SeasonLine; in Finished's price). On the last
+// day before the season turns, a dish of the style now in season (grilled in spring, raw in summer, fried in autumn,
+// stew in winter) sells at a quarter more: "the last of the grilled fish till summer", the review says. The catch
+// board's season line says so all that day. Not at a feast. (THE LAST OF THE SEASON, the fish's own farewell plate
+// in the last three days, is separate and still applies.)
+//
 // LEMON ON THE SIDE (lemons; in Finished). A fried dish (tempura, karaage, any dish of the fried style) served while
 // a cut citron garnish (OS_Garnish_Citron) is in the bar's reach has it squeezed over at the bar: the garnish is used
 // up, the plate is judged one grade better than it came out (a grade fresher, crisp as it left the oil), and the
@@ -11713,6 +11719,16 @@ namespace OpenSeas
                 if (BarProgress.PlaqueNear(this)) { stars += 0.5f; why += ", under the bar's plaque"; }
             }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
+            try       // THE SEASON'S LAST DAY
+            {
+                int lastStyle = BarProgress.SeasonStyle(Map);
+                if (!feast && lastStyle != Diners.Any && Diners.StyleOf(def) == lastStyle && BarProgress.LastDayOfSeason(Map))
+                {
+                    price *= 1.25f;
+                    why += ", the last of " + BarProgress.SeasonDishes(lastStyle) + " till " + BarProgress.NextSeasonName(Map);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's last day, the price: " + e, 81223873); }
             try { if (!feast && NoteHoped(def)) { price *= 1.25f; why += ", the dish somebody hoped for in a note under the door"; } }      // READ THE NOTES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] read the notes, the price: " + e, 81223855); }
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;

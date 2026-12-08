@@ -777,7 +777,40 @@ namespace OpenSeas
         public static string SeasonLine(Map map)
         {
             int style = SeasonStyle(map);
-            return style == Diners.Any ? null : "In season: " + Diners.TasteLabel(style) + " (half a star more)";
+            if (style == Diners.Any) return null;
+            string next = LastDayOfSeason(map) ? NextSeasonName(map) : null;      // THE SEASON'S LAST DAY
+            return "In season: " + Diners.TasteLabel(style) + " (half a star more)" + (next != null ? ". Today only: the last of " + SeasonDishes(style) + " till " + next + ", at a quarter more" : "");
+        }
+        public static string SeasonDishes(int style)
+        {
+            return style == Diners.Raw ? "the raw fish" : style == Diners.Fried ? "the fried fish" : style == Diners.Grilled ? "the grilled fish" : style == Diners.Stew ? "the stews" : "the season's dishes";
+        }
+
+        // THE SEASON'S LAST DAY (SushiBar.cs, the price): true on the last day before the season turns on this map.
+        public static bool LastDayOfSeason(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return false;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                return GenDate.Season(Find.TickManager.TicksAbs + 60000L, at) != GenLocalDate.Season(map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's last day: " + e, 81223872); }
+            return false;
+        }
+        public static string NextSeasonName(Map map)
+        {
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                string s = GenDate.Season(Find.TickManager.TicksAbs + 60000L, at).ToString();
+                if (s.IndexOf("Spring", StringComparison.OrdinalIgnoreCase) >= 0) return "spring";
+                if (s.IndexOf("Summer", StringComparison.OrdinalIgnoreCase) >= 0) return "summer";
+                if (s.IndexOf("Fall", StringComparison.OrdinalIgnoreCase) >= 0) return "autumn";
+                if (s.IndexOf("Winter", StringComparison.OrdinalIgnoreCase) >= 0) return "winter";
+            }
+            catch (Exception) { }
+            return "next year";
         }
 
         static int LockOf(string recipe)
