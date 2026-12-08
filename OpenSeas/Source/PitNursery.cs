@@ -12,6 +12,8 @@
 //  - A DROWNED BLANKET (round 681). By day, a diver by a cradle now and then (one look in four) lifts its blanket out,
 //    once a dive (blanketTaken): OS_PitDrownedBlanket, still warm. Laid down at home indoors, everyone asleep in its
 //    room at night sleeps soundly (CompPitBlanket; "slept under a drowned blanket", +3).
+//  - THE NURSEMAID, ALIVE (round 682). At night, while she is on the layer and up, the bogey sharks stay asleep
+//    (kept stunned) and a cradle rocks in one look, not three. A letter the first time (toldNursemaid).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +62,9 @@ namespace OpenSeas
             List<Thing> cradles = map.listerThings.ThingsOfDef(def);
             if (cradles.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            FishPawn maid = null;
+            if (night) { maid = Nursemaid(map); if (maid != null) Rounds(map, mem, maid); }
+            int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -81,11 +86,44 @@ namespace OpenSeas
                 int n;
                 mem.rocking.TryGetValue(p.thingIDNumber, out n);
                 mem.rocking[p.thingIDNumber] = ++n;
-                if (n < Looks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
+                if (n < looks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
                 mem.rocking.Remove(p.thingIDNumber);
                 mem.rocked.Add(cradle.thingIDNumber);
                 Lullaby(p, cradle, map);
             }
+        }
+
+        // THE NURSEMAID, ALIVE (round 682): at night, while she is on the layer, she goes from cradle to cradle nudging
+        // them so they rock, and the bogey sharks stay asleep under them (kept stunned, a little at a time, while she is
+        // there), and a diver rocking a cradle needs only one look, she is humming the tune already. A letter the first
+        // time (toldNursemaid).
+        public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark";
+        public const int Hush = 400;
+
+        static FishPawn Nursemaid(Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == NursemaidDef) return f;
+            }
+            return null;
+        }
+
+        static void Rounds(Map map, PitMapMemory mem, FishPawn maid)
+        {
+            int hushed = 0;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Fish == null || f.Fish.defName != BogeyDef || f.stances == null || f.stances.stunner == null) continue;
+                f.stances.stunner.StunFor(Hush, null, false, false, false);
+                hushed++;
+            }
+            if (Rand.Chance(0.2f)) MoteMaker.ThrowText(maid.DrawPos, map, "*hmm, hmm-hmm*", 2.5f);
+            if (mem.toldNursemaid) return;
+            mem.toldNursemaid = true;
+            Find.LetterStack.ReceiveLetter("The nursemaid", "The nursemaid has come to the drowned nursery: a vast old grey seal, whiskered and slow, going from cradle to cradle in the dark and nudging each one with her nose, so that it rocks, and humming, very low, the lullaby the eels hum.\n\nWhile she is here at night, " + (hushed > 0 ? "the bogey sharks stay asleep under the cradles, " : "nothing that hunts will wake, ") + "and a diver who puts a hand to a cradle need only rock it once: she is humming the tune already.", LetterDefOf.PositiveEvent, new LookTargets(maid));
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive

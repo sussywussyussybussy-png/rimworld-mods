@@ -524,6 +524,8 @@ What it means for the build:
 - The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.
 - A rattle from a rattle crab's shell: a baby at home given one stops crying at once.
 - The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.
+- The nursemaid, dead: her whiskers, which make a brush that soothes any animal at home it is used on.
+- A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.
 
 ## Done
 
@@ -1442,3 +1444,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - A drowned blanket (PitNursery.cs): by day, a diver by one of the drowned nursery's cradles now and then (one look in four) lifts its blanket out, once a dive (PitMapMemory.blanketTaken): OS_PitDrownedBlanket, faded milky cream with a border of stitched ducks, still warm. The cradle stops rocking.
 - At home, laid down indoors (CompPitBlanket, ticks rarely), everyone asleep in its room at night "slept under a drowned blanket" (+3 for a day). Icon: a folded blanket with yellow ducks round the border.
 - CookingBacklog.md's state note says round 681 (it still said 679).
+
+### Round 682, The nursemaid
+- The nursemaid, alive (PitNursery.Rounds): at night, while the nursemaid is on the drowned nursery's layer and up, she goes from cradle to cradle humming ("*hmm, hmm-hmm*"), the bogey sharks stay asleep under the cradles (kept stunned a little at a time while she is there), and a diver rocking a cradle needs only one look, not three. A letter the first time ("The nursemaid"; PitMapMemory.toldNursemaid).
