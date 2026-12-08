@@ -318,6 +318,8 @@ What it means for the build:
 - Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
 - Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
+- The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
+- A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
 
 ## Done
 
@@ -843,3 +845,10 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - At night, a brood eel within 8 cells sees the eggs fall and goes manhunter on the thief, with a warning message.
 - Eggs left lying hatch: pit eggs on the orchard's floor at night hatch now and then (2.5% per stack every 250 ticks), one egg at a time, into hatchlings, which can then grow up into anything (round 595). A message tells you the first time, if a diver is near. Stop at 20 hatchlings on the layer.
 - The egg tree's description says all of this. Which trees have dropped their eggs, and the first-time messages, are saved with the layer.
+
+### Round 599, The choirmaster conducts: the bone choir sings, and nothing hunts
+- The choirmaster conducts (PitChoir.cs). When the choirmaster angler, the bone choir's rare, is on the layer and a diver is within 30 cells, it raises its bone baton about every three hours. Every chorister within 40 cells swims over and gathers round it, and for an hour the choir sings. A message announces it and says how many choristers are coming.
+- Divers within 20 cells get "the bone choir sang" (+6 for a day).
+- Nothing on the layer hunts during the concert (PitHunt.Watch checks PitChoir.Hushed). Anything already hunting within 25 cells of the choir stops and listens.
+- A diver with a passion for art who hears it has one chance in four of an inspiration, once a dive.
+- The choirmaster's description says so. The concert times, and who has heard one, are saved with the layer.

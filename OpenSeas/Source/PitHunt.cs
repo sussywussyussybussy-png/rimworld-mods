@@ -79,6 +79,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the egg orchard: " + e, 81223993); }
             try { PitUnderside.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the upside-down sea: " + e, 81223994); }
+            try { PitChoir.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bone choir's concert: " + e, 81223995); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }
@@ -127,6 +129,7 @@ namespace OpenSeas
                 FishPawn pm = all[i] as FishPawn;
                 if (pm != null && !pm.Dead && pm.Spawned && pm.Fish != null && pm.Fish.defName == "Fish_Pit_PacemakerJelly") return;
             }
+            if (PitChoir.Hushed(map)) return;        // the bone choir is singing (round 599)
             bool night = PitBiomes.NightNow();
             var turned = new List<Pawn>();
             for (int i = 0; i < all.Count; i++)

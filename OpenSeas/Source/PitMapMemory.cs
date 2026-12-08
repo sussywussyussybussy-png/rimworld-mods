@@ -5,7 +5,8 @@
 // snow crabs march to tonight (PitMarch), whether the triggerfish have been explained (PitScars), and the egg orchard's
 // hatchlings, how long each has been about and how many have grown up (PitOrchard, round 595); and on the upside-down sea, how long
 // each diver has gazed with the moon-gazers and whether the falling bubbles have been explained (PitUnderside, 597);
-// and which egg trees have dropped their eggs (PitOrchard, 598). C# 5.
+// which egg trees have dropped their eggs (PitOrchard, 598); and the bone choir's
+// concerts, and who has heard one (PitChoir, 599). C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -27,6 +28,8 @@ namespace OpenSeas
         public bool toldBubbles;
         public List<int> picked = new List<int>();                          // egg trees that have dropped their ripe eggs (round 598)
         public bool toldEggs, toldHatch;
+        public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
+        public List<int> inspired = new List<int>();                        // divers who have heard one this dive
         public int grown;                                                   // how many of them have grown up this dive
 
         public PitMapMemory(Map map) : base(map) { }
@@ -51,6 +54,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref picked, "osPicked", LookMode.Value);
             Scribe_Values.Look(ref toldEggs, "osToldEggs", false);
             Scribe_Values.Look(ref toldHatch, "osToldHatch", false);
+            Scribe_Values.Look(ref concertUntil, "osConcertUntil", -1);
+            Scribe_Values.Look(ref nextConcert, "osNextConcert", 0);
+            Scribe_Collections.Look(ref inspired, "osInspired", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
@@ -59,6 +65,7 @@ namespace OpenSeas
                 if (hatched == null) hatched = new Dictionary<int, int>();
                 if (gazed == null) gazed = new Dictionary<int, int>();
                 if (picked == null) picked = new List<int>();
+                if (inspired == null) inspired = new List<int>();
             }
         }
     }

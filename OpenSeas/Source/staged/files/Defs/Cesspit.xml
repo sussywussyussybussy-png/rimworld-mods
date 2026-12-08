@@ -680,6 +680,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ChoirSang</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bone choir sang</label>
+        <description>The big pale angler lifted its bone baton, and the tall white fish all came and sang to it, in parts, for an hour. Down there, in the dark, under all that water. Nothing hunted while they sang.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5380,7 +5392,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChoirmasterAngler</defName>
     <label>choirmaster angler</label>
-    <description>A big pale anglerfish whose lure is a little white bone held up like a baton. When it comes to the bone choir, now and then, it hangs in front of the bones and waves its lure, and every fish in the choir turns to watch it, and the bones' humming changes.\n\nFound nowhere but the cesspit. Soft, sweet and rich like lobster; the baton is kept and hung over the bar.</description>
+    <description>A big pale anglerfish whose lure is a little white bone held up like a baton. When it comes to the bone choir, now and then, it hangs in front of the bones and waves its lure, and every fish in the choir turns to watch it, and the bones' humming changes. Every few hours it conducts in earnest: the choristers gather to it and sing, for an hour, and while they sing nothing on the layer hunts.\n\nFound nowhere but the cesspit. Soft, sweet and rich like lobster; the baton is kept and hung over the bar.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirmasterAngler</texPath>
     </graphicData>
