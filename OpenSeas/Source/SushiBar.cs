@@ -1206,6 +1206,14 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// BELATED CANDLE (BelatedCandle from Candle; BarWorld.belated, belatedBar, belatedDay, belatedLit; in CardAnswer and
+// Finished). A regular who comes back after the bar's card is owed their candle. Once they are seated at the
+// counter of the bar that missed their birthday, a candle is taken from its stock and lit for them, a day (or a
+// week) late: "A candle, a day late" over them and the glow at their place. When they finish their plate it is
+// blown out as on the day itself (the counter turns, friends leave a coin), and their review is a quarter of a star
+// better and says they laughed about it. With no candle in stock there is no fuss: they simply do not get one.
+// The debt lapses if they have not eaten at that bar within three days of coming back.
+//
 // WHAT THE CARD SAID (CardWriter, CardLine; BarWorld.cardSocial, cardTipFor; in SendCard, CardAnswer and Finished).
 // The card sent after a missed birthday is written by the host (or, with no host, the colonist with the best
 // Social), and what it says depends on their Social: under 5, a few stiff lines; 5 to 9, a kind card; 10 or more, a
@@ -10122,6 +10130,7 @@ namespace OpenSeas
             bool fineCard = w.cardSocial >= CardFineSocial;
             if (fineCard) w.cardTipFor = w.missed;
             Messages.Message(w.missed.LabelShort + " has come back to " + Label + " after the bar's card. The missed birthday is forgiven (reputation +1)." + (fineCard ? " They have the card in their pocket, and mean to tip well." : ""), new LookTargets(w.missed), MessageTypeDefOf.PositiveEvent, false);
+            w.belated = w.missed; w.belatedBar = this; w.belatedDay = GenDate.DaysPassed; w.belatedLit = false;      // BELATED CANDLE
             w.missed = null; w.cardDue = -1; w.cardSocial = -1;
         }
 
@@ -10133,7 +10142,10 @@ namespace OpenSeas
         void Candle()
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || w.birthday == null || w.birthdayBar != this) return;
+            if (w == null) return;
+            try { BelatedCandle(w); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the belated candle: " + e, 81223932); }
+            if (w.birthday == null || w.birthdayBar != this) return;
             Pawn guest = w.birthday;
             if (!guest.Spawned || guest.Map != Map || !seats.Contains(guest) || !(guest.jobs.curDriver is JobDriver_DineAtBar)) return;
             if (!guest.Position.InHorDistOf(Position, 3.9f)) return;       // not at the counter yet
@@ -10154,6 +10166,26 @@ namespace OpenSeas
                 if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                 candleDay = GenDate.DaysPassed;
                 MoteMaker.ThrowText(guest.DrawPos, Map, "A candle for the birthday", new Color(1f, 0.9f, 0.55f), 4f);
+            }
+            FleckMaker.ThrowFireGlow(guest.DrawPos + new Vector3(0f, 0f, 0.35f), Map, 0.35f);
+        }
+
+        // BELATED CANDLE: the regular back after a card has their candle after all
+        void BelatedCandle(BarWorld w)
+        {
+            if (w.belated == null || w.belatedBar != this) return;
+            if (w.belated.Dead || w.belated.Destroyed || GenDate.DaysPassed - w.belatedDay > 3) { w.belated = null; w.belatedBar = null; w.belatedLit = false; return; }
+            Pawn guest = w.belated;
+            if (!guest.Spawned || guest.Map != Map || !seats.Contains(guest) || !(guest.jobs.curDriver is JobDriver_DineAtBar)) return;
+            if (!guest.Position.InHorDistOf(Position, 3.9f)) return;
+            if (!w.belatedLit)
+            {
+                Thing c = InReach(CandleName);
+                if (c == null) return;
+                Thing one = c.stackCount > 1 ? c.SplitOff(1) : c;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                w.belatedLit = true;
+                MoteMaker.ThrowText(guest.DrawPos, Map, "A candle, a day late", new Color(1f, 0.9f, 0.55f), 4f);
             }
             FleckMaker.ThrowFireGlow(guest.DrawPos + new Vector3(0f, 0f, 0.35f), Map, 0.35f);
         }
@@ -12240,6 +12272,16 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday plate: " + e, 81223411); }
+            try
+            {
+                BarWorld bw = BarWorld.Get;         // BELATED CANDLE: blown out a day late, and laughed about
+                if (bw != null && bw.belated == diner && bw.belatedBar == this)
+                {
+                    if (bw.belatedLit) { stars += 0.25f; why += ", laughing about a birthday candle a day late"; BlowOut(diner); }
+                    bw.belated = null; bw.belatedBar = null; bw.belatedLit = false;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the belated candle, blown out: " + e, 81223933); }
             try { if (!birthdayGuest) BirthdayGift(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a birthday gift: " + e, 81223471); }
             try

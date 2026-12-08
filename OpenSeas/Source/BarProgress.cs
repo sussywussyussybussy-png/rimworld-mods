@@ -135,6 +135,10 @@ namespace OpenSeas
         public bool cardCalled;
         public Pawn cardTipFor;         // WHAT THE CARD SAID: a fine card was answered; this regular tips half again on that visit
         public int cardSocial = -1;     // the Social of the host who wrote the card that is out (-1: no card out)
+        public Pawn belated;            // BELATED CANDLE: the regular who came back after a card, owed a candle
+        public Building_SushiBar belatedBar;
+        public int belatedDay = -1;
+        public bool belatedLit;
         public Pawn birthday;           // the regular whose birthday it is today, until they have eaten or the day is over
         public Building_SushiBar birthdayBar;   // the bar they booked
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
@@ -744,6 +748,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref cardCalled, "cardCalled");
             Scribe_References.Look(ref cardTipFor, "osCardTipFor");
             Scribe_Values.Look(ref cardSocial, "osCardSocial", -1);
+            Scribe_References.Look(ref belated, "osBelated");
+            Scribe_References.Look(ref belatedBar, "osBelatedBar");
+            Scribe_Values.Look(ref belatedDay, "osBelatedDay", -1);
+            Scribe_Values.Look(ref belatedLit, "osBelatedLit");
             Scribe_Values.Look(ref rivalName, "rivalName");
             Scribe_Collections.Look(ref cardOf, "cardOf", LookMode.Reference);
             Scribe_Collections.Look(ref cardStamps, "cardStamps", LookMode.Value);
