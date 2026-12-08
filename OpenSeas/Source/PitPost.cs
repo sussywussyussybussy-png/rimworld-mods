@@ -14,6 +14,9 @@
 //    longest-dead colonist they have not written to (OS_PitOwnLetter; PitLog.written). A diver carrying it to the
 //    pigeonholes by day, or setting it down on the floor beside a rack, posts it (PitLog.posted, postedHere). On a later dive the first letter sorted is the answer, in
 //    the dead colonist's voice: a letter, "an answer from" them (+6) for the writer, and their grief wears off faster.
+//  - THE POSTMASTER, ALIVE (round 692, Hands). While he is on the layer, up, a rack takes one look to sort, and every
+//    diver who comes within three cells of him is handed a letter from home, from the colonist at home who thinks best
+//    of them: "a letter from home" (+4 for a day). Once a dive for each diver (postmasterGave).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -154,6 +157,55 @@ namespace OpenSeas
             Messages.Message(reader.LabelShort + " has put down the letter to the drowned and sat a while, and then written one of their own: to " + to.LabelShort + ". A diver can post it in the sea's post office.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE POSTMASTER, ALIVE (round 692): while he is on the layer, up, he knows where everything is, so a rack takes
+        // one look to sort; and every diver who comes within MasterReach of him is handed a letter addressed to them,
+        // from home: from the colonist at home who thinks best of them ("a letter from home", +4 for a day). Once a dive
+        // for each diver (postmasterGave).
+        public const string MasterDef = "Fish_Pit_Postmaster";
+        public const float MasterReach = 3f;
+        static readonly string[] FromHome =
+        {
+            "Dear {D}, come home safe. Don't do anything brave. {H}",
+            "{D}, I'm keeping your dinner warm. It will be ruined. Come home anyway. {H}",
+            "Dear {D}, the place is too quiet without you. Bring back something shiny. {H}",
+            "{D}, if you see anything with too many teeth, swim the other way. That's all. Love, {H}",
+            "Dear {D}, I didn't say goodbye properly. So: goodbye properly, and hello again soon. {H}"
+        };
+
+        static FishPawn Postmaster(Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == MasterDef) return f;
+            }
+            return null;
+        }
+
+        static void Hands(Map map, PitMapMemory mem, FishPawn master)
+        {
+            Map home = CesspitDiving.Surface();
+            if (home == null) home = Find.AnyPlayerHomeMap;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.postmasterGave.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(master.Position, MasterReach)) continue;
+                mem.postmasterGave.Add(p.thingIDNumber);
+                Pawn from = null; int best = int.MinValue;
+                if (home != null && home != map)
+                    foreach (Pawn h in home.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (h == p || h.relations == null) continue;
+                        int o = h.relations.OpinionOf(p);
+                        if (o > best) { best = o; from = h; }
+                    }
+                string sender = from != null ? from.LabelShort : "everyone at home";
+                string text = FromHome[Rand.Range(0, FromHome.Length)].Replace("{D}", p.LabelShort).Replace("{H}", sender);
+                PitThoughts.Give(p, "OS_PitThought_FromHome");
+                MoteMaker.ThrowText(master.DrawPos, map, "*post!*", 3f);
+                Messages.Message("The postmaster, the vast old turtle of the sea's post office, has looked " + p.LabelShort + " up and down, and reached into the pigeonholes without looking, and handed them a letter addressed to them: \"" + text + "\"", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // a diver at the pigeonholes with a letter of the colony's own in their pocket posts it
         static bool Post(Pawn p, Map map, PitMapMemory mem)
         {
@@ -253,6 +305,13 @@ namespace OpenSeas
             if (holes.Count == 0) return;
             bool night = PitBiomes.NightNow();
             if (!night) Dropped(map, mem, holes);
+            FishPawn master = Postmaster(map);
+            if (master != null)
+            {
+                try { Hands(map, mem, master); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the postmaster: " + e, 81224082); }
+            }
+            int looks = master != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -278,7 +337,7 @@ namespace OpenSeas
                 int n;
                 mem.sorting.TryGetValue(p.thingIDNumber, out n);
                 mem.sorting[p.thingIDNumber] = ++n;
-                if (n < Looks) { MoteMaker.ThrowText(rack.DrawPos, map, "*sorting*", 2f); continue; }
+                if (n < looks) { MoteMaker.ThrowText(rack.DrawPos, map, "*sorting*", 2f); continue; }
                 mem.sorting.Remove(p.thingIDNumber);
                 mem.sortedHoles.Add(rack.thingIDNumber);
                 if (Answer(p, map, mem)) continue;

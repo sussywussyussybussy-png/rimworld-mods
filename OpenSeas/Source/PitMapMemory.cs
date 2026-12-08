@@ -58,6 +58,7 @@ namespace OpenSeas
         public Dictionary<int, int> sorting = new Dictionary<int, int>();   // the sea's post office (round 690): diver -> looks at the pigeonholes
         public List<int> sortedHoles = new List<int>();                     // pigeonhole racks a letter has been taken from this dive
         public bool toldPost, postedHere;
+        public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -178,6 +179,8 @@ namespace OpenSeas
             if (sortedHoles == null) sortedHoles = new List<int>();
             Scribe_Values.Look(ref toldPost, "osToldPost", false);
             Scribe_Values.Look(ref postedHere, "osPostedHere", false);
+            Scribe_Collections.Look(ref postmasterGave, "osPostmasterGave", LookMode.Value);
+            if (postmasterGave == null) postmasterGave = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

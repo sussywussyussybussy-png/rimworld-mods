@@ -543,6 +543,8 @@ What it means for the build:
 - The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.
 - The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.
 - Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.
+- The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.
+- The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.
 
 ## Done
 
@@ -1503,3 +1505,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Writing back (PitPost.cs): a colonist who reads a letter to the drowned, when the colony has dead colonists they have not yet written to, writes one of their own to the one longest gone (OS_PitOwnLetter, "letter to <them>", white with a black border; PitLog.written).
 - Posting: a diver carrying it to a rack of pigeonholes in the sea's post office by day, or anyone setting it down on the floor beside a rack, posts it (PitLog.posted; PitMapMemory.postedHere). It goes in among the thousands.
 - The answer: on a later dive (not the one it was posted on), the first letter sorted out of the pigeonholes is the answer, in the dead colonist's voice (five answers): a letter, "An answer from <them>"; the writer gets "an answer from the dead" (+6, four days), and their grief for that colonist wears off faster (PitLost.Soften).
+
+### Round 692, The postmaster
+- The postmaster, alive (PitPost.Hands): while the postmaster is on the sea's post office layer and up, he knows where everything is, so a rack of pigeonholes takes one look to sort, not two; and every diver who comes within three cells of him is handed a letter addressed to them, from home: from the colonist at home who thinks best of them (five letters; "*post!*"), and "a letter from home" (+4 for a day). Once a dive for each diver (PitMapMemory.postmasterGave).
