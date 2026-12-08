@@ -91,6 +91,12 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE WAKE'S CATCH AT THE BAR (wakeKinds, wakeKindDay; set in WakeCatch; WakeKindToday, from Building_SushiBar's
+// review). A kind of fish landed double in a spared ship's wake (THE SPARED SHIP'S WAKE) is remembered for the rest of
+// that day. A dish cut from that kind of fish and served the same day at a sushi bar on the map is told of on the
+// plate, "from the wake of the whale": a quarter of a star for any diner, half a star for the critic. The bar cannot
+// tell one fish of a kind from another, so any of that kind counts that day: the story is the same.
+//
 // THE NOSE GOES TO SEA (noseShip, ShipCarrying, NoseGizmos; in Nose and NoseLine; the gizmo from ShipFleet.Gizmos).
 // A colonist with the scraper's nose aboard one of the colony's ships (on its deck, which is a map of its own) smells
 // the slick from the deck at any distance on the map, as if they stood where the ship lies, and the bearing is
@@ -501,9 +507,18 @@ namespace OpenSeas
             more.stackCount = Mathf.Max(1, first.stackCount);
             if (!GenPlace.TryPlaceThing(more, p.Position, map, ThingPlaceMode.Near)) return;
             MoteMaker.ThrowText(p.DrawPos, map, "Fish in the ship's wake", new Color(0.75f, 0.9f, 1f), 3.5f);
+            if (wakeKindDay != GenDate.DaysPassed) { wakeKindDay = GenDate.DaysPassed; wakeKinds.Clear(); }      // THE WAKE'S CATCH AT THE BAR
+            if (!wakeKinds.Contains(first.def)) wakeKinds.Add(first.def);
             if (wakeTold) return;
             wakeTold = true;
             Messages.Message("The fish the Devil Whale stirred up as it turned aside from " + ship.LabelShort + " are trailing after the ship. " + p.LabelShort + " has brought up a second fish beside the first: fishing near the ship today, one catch in four comes double.", new LookTargets(more), MessageTypeDefOf.PositiveEvent, false);
+        }
+        // THE WAKE'S CATCH AT THE BAR
+        public List<ThingDef> wakeKinds = new List<ThingDef>();
+        public int wakeKindDay = -1;
+        public bool WakeKindToday(ThingDef fish)
+        {
+            return fish != null && wakeKindDay == GenDate.DaysPassed && wakeKinds != null && wakeKinds.Contains(fish);
         }
         // FOLLOWING THE NOSE
         public int noseLumps;
@@ -1027,6 +1042,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
             Scribe_References.Look(ref noseShip, "noseShip");
+            Scribe_Collections.Look(ref wakeKinds, "wakeKinds", LookMode.Def);
+            Scribe_Values.Look(ref wakeKindDay, "wakeKindDay", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && wakeKinds == null) wakeKinds = new List<ThingDef>();
             Scribe_Values.Look(ref noseLumps, "noseLumps");
             Scribe_Collections.Look(ref wakeShips, "wakeShips", LookMode.Reference);
             Scribe_Values.Look(ref wakeDay, "wakeDay", -1);

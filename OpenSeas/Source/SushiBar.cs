@@ -11184,6 +11184,17 @@ namespace OpenSeas
             try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
             if (snapDay == GenDate.DaysPassed && !feast && Rand.Chance(1f / 3f)) why += snapStopped ? ", laughing about the shamisen string that snapped and ended the music" : ", laughing about the snapped string and the musician who restrung it with a rag";      // A STRING BREAKS
+            try       // THE WAKE'S CATCH AT THE BAR (Leviathan.cs)
+            {
+                LeviathanSea sea = feast ? null : LeviathanSea.For(Map);
+                if (sea != null && sea.WakeKindToday(fish))
+                {
+                    bool judge = Critic.Is(diner);
+                    stars += judge ? 0.5f : 0.25f;
+                    why += ", of " + fish.label + " from the wake of the whale" + (judge ? ", which the critic wrote down" : "");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake's catch at the bar: " + e, 81223860); }
             if (StoryOn && !feast && HostAtPost && Rand.Chance(0.25f)) why += ", told the story of the " + storyFish + " that got away (" + storySizes.RandomElement() + ")";      // THE ONE THAT GOT AWAY
             try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door: " + e, 81223848); }
