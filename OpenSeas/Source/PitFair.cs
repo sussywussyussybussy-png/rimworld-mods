@@ -31,6 +31,10 @@
 //  - THE GOLDFISH GROWS (round 706). A goldfish won at hoopla has a name (Names) from the day it is won. After
 //    Outgrow days it has outgrown its bag, and somebody puts it in a bowl: it becomes a goldfish bowl
 //    (OS_PitGoldfishBowl, minified where it was), named and remembering who won it, Beauty 15, blowing bubbles.
+//  - THE DODGEMS (round 707, Dodgems). By day a dodgem ray within BumpReach of a diver bumps them, one time in
+//    BumpOdds a look: they are knocked a cell sideways ("*bonk!*", BumpJoy), and the first bump of a dive gives
+//    "bumped by a dodgem ray" (+2). And a dodgem ray within BumpReach of a barker shark bumps it too, knocking it
+//    still (SharkBonk ticks): the dodgem rays keep the sharks off the divers, mostly by accident.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,7 +58,7 @@ namespace OpenSeas
             if (mem == null) return;
             if (!PitBiomes.NightNow())
             {
-                try { Hoopla(map, mem); }
+                try { Hoopla(map, mem); Dodgems(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] hoopla at the drowned fairground: " + e, 81224090); }
             }
             if (PitBiomes.NightNow())
@@ -213,6 +217,47 @@ namespace OpenSeas
                     ? p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
                     : p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched and squashed. Except one. In one of them there's someone else, standing just where " + p.LabelShort + " is standing, looking back. Then the carp turns, and it's gone.",
                     new LookTargets(p), laugh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        public const string RayDef = "Fish_Pit_DodgemRay";
+        public const float BumpReach = 1.5f, BumpOdds = 3f, BumpJoy = 0.05f;
+        public const int SharkBonk = 300;
+
+        static void Knock(Pawn p, IntVec3 from, Map map)
+        {
+            IntVec3 away = p.Position + new IntVec3(Math.Sign(p.Position.x - from.x), 0, Math.Sign(p.Position.z - from.z));
+            if (away == p.Position) away = p.Position + GenAdj.CardinalDirections[Rand.Range(0, 4)];
+            if (!away.InBounds(map) || !away.Standable(map)) return;
+            if (p.pather != null) p.pather.StopDead();
+            p.Position = away;
+            p.Notify_Teleported(false, false);
+        }
+
+        static void Dodgems(Map map, PitMapMemory mem)
+        {
+            List<FishPawn> rays = All(map, RayDef);
+            if (rays.Count == 0) return;
+            List<FishPawn> sharks = All(map, BarkerDef);
+            for (int i = 0; i < sharks.Count; i++)
+            {
+                FishPawn r = Within(rays, sharks[i].Position, BumpReach);
+                if (r == null || sharks[i].stances == null || sharks[i].stances.stunner == null || sharks[i].stances.stunner.Stunned) continue;
+                sharks[i].stances.stunner.StunFor(SharkBonk, null, false, false, false);
+                MoteMaker.ThrowText(sharks[i].DrawPos, map, "*BONK*", 2.5f);
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                FishPawn r = Within(rays, p.Position, BumpReach);
+                if (r == null || !Rand.Chance(1f / BumpOdds)) continue;
+                Knock(p, r.Position, map);
+                MoteMaker.ThrowText(p.DrawPos, map, "*bonk!*", 2f);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + BumpJoy);
+                if (mem.bumped.Contains(p.thingIDNumber)) continue;
+                mem.bumped.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Dodgem");
+                Messages.Message("A dodgem ray has slid up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and slid off, and come back round for another go. The dodgem rays bump everything: divers, each other, and, now and then, a barker shark, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

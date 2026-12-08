@@ -593,6 +593,9 @@ What it means for the build:
 - The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.
 - A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".
 - Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.
+- A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.
+- Dodgem ray leather at home: red and chrome-spotted, makes a jacket that looks like a fairground car.
+- At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
 
 ## Done
 
@@ -1623,3 +1626,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The goldfish grows: a goldfish won at hoopla now has a name from the day it is won (Captain, Goldie, Mr Bubbles, Big Steve, Marmalade...), shown in its label. Its inspect line says when it is getting big for the bag.
 - After thirty days lying somewhere (the item now ticks rarely, CompPitGoldfish.CompTickRare), it has outgrown its bag: it becomes a goldfish bowl (OS_PitGoldfishBowl, Building_PitGoldfishBowl), minified where it was, keeping its name, who won it and when. Beauty 15, worth 120, blows bubbles ("*blub*").
 - Art: PitGoldfishBowl, a round bowl on a wooden stand with weed, pebbles, a bigger goldfish and bubbles.
+
+### Round 707, the dodgems
+- The dodgems (PitFair.Dodgems): by day a dodgem ray within one and a half cells of a diver bumps them, one time in three a look: knocked a cell away from the ray ("*bonk!*", +0.05 joy), and the first bump of a dive gives "bumped by a dodgem ray" (+2) and a message.
+- A dodgem ray beside a barker shark bumps it still for a few seconds ("*BONK*"). The sharks come by night and the rays by day, so this only happens when both are about, around dusk and dawn.
+- New memory: bumped.

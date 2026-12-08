@@ -66,7 +66,8 @@ namespace OpenSeas
         public bool toldFair, toldCalliope;
         public int tunes;
         public Dictionary<int, int> ghostFollow = new Dictionary<int, int>();   // round 705: diver -> looks following a ghost-train eel
-        public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();                                                   // round 703: the calliope whale's tunes played this dive
+        public List<int> ghostRode = new List<int>(), jumped = new List<int>(), mirrored = new List<int>();
+        public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem ray this dive                                                   // round 703: the calliope whale's tunes played this dive
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla crab
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
@@ -210,6 +211,8 @@ namespace OpenSeas
             if (jumped == null) jumped = new List<int>();
             Scribe_Collections.Look(ref mirrored, "osMirrored", LookMode.Value);
             if (mirrored == null) mirrored = new List<int>();
+            Scribe_Collections.Look(ref bumped, "osBumped", LookMode.Value);
+            if (bumped == null) bumped = new List<int>();
             Scribe_Collections.Look(ref throwing, "osThrowing", LookMode.Value, LookMode.Value);
             if (throwing == null) throwing = new Dictionary<int, int>();
             Scribe_Collections.Look(ref hooplaWon, "osHooplaWon", LookMode.Value);
