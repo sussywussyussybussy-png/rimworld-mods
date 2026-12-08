@@ -749,6 +749,31 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(14, 22)):                                                           # coins on the floor under it
             x, y = rnd.randint(30, 170), rnd.randint(176, 196)
             d.ellipse([x - 5, y - 3, x + 5, y + 3], fill=rnd.choice([(220, 180, 70, 255), (150, 110, 60, 255), (110, 160, 130, 255), (190, 190, 200, 255)]), outline=(60, 50, 30, 255))
+    elif kind == 'DryTank':
+        # round 623: a tank of thick old glass on a stand, and inside it a dry little room: rug, chair, lamp, and a painted
+        # town on the back wall; a brass rail in front, a label, and a crack low in the glass
+        x0, y0 = rnd.randint(18, 30), rnd.randint(40, 56); w, h = 150, 110
+        d.rectangle([x0, y0 + h, x0 + w, y0 + h + 22], fill=(70, 60, 50, 255), outline=OUTLINE, width=4)           # stand
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=(236, 226, 200, 255), outline=OUTLINE, width=5)                 # the dry room
+        sky = rnd.choice([(170, 200, 230), (230, 190, 160), (190, 210, 180)])
+        d.rectangle([x0 + 6, y0 + 6, x0 + w - 6, y0 + 56], fill=sky + (255,))                                       # the painted back wall
+        for k in range(5):
+            hx = x0 + 14 + k * 26; hh = rnd.randint(16, 30)
+            d.rectangle([hx, y0 + 56 - hh, hx + 18, y0 + 56], fill=(210, 190, 160, 255), outline=(120, 100, 80, 255))
+            d.polygon([(hx - 2, y0 + 56 - hh), (hx + 9, y0 + 46 - hh), (hx + 20, y0 + 56 - hh)], fill=(170, 80, 60, 255))
+        d.rectangle([x0 + 30, y0 + 90, x0 + 110, y0 + h - 6], fill=(160, 60, 60, 255))                             # rug
+        cx = x0 + 50
+        d.rectangle([cx, y0 + 64, cx + 20, y0 + 92], fill=(120, 80, 50, 255), outline=OUTLINE, width=2)            # chair
+        lx = x0 + 112
+        d.line([(lx, y0 + 66), (lx, y0 + 100)], fill=OUTLINE, width=3)
+        d.polygon([(lx - 10, y0 + 70), (lx + 10, y0 + 70), (lx + 6, y0 + 58), (lx - 6, y0 + 58)], fill=(250, 220, 140, 255), outline=OUTLINE)   # lamp
+        glass = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glass)
+        g.rectangle([x0, y0, x0 + w, y0 + h], fill=(180, 230, 230, 60))
+        g.line([(x0 + 14, y0 + 8), (x0 + 40, y0 + 34)], fill=(255, 255, 255, 120), width=4)
+        im.alpha_composite(glass)
+        d.line([(x0 + 100, y0 + h - 4), (x0 + 112, y0 + h - 20), (x0 + 106, y0 + h - 30)], fill=(255, 255, 255, 230), width=2)   # the crack
+        d.rectangle([x0 + 8, y0 + h + 4, x0 + 40, y0 + h + 14], fill=(236, 222, 186, 255), outline=(120, 90, 60, 255))           # the label
+        d.line([(x0 - 6, y0 + h - 6), (x0 + w + 6, y0 + h - 6)], fill=(200, 160, 70, 255), width=5)                              # brass rail
     return im
 
 
@@ -1027,6 +1052,21 @@ def wishcoin():
     im.save(OUT + 'PitWishCoin.png')
 
 
+def flakes():
+    # round 623: a little heap of fish flakes, red and green and brown
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(623)
+    for k in range(40):
+        x, y = rnd.randint(32, 96), rnd.randint(56, 100)
+        if abs(x - 64) > (y - 44) * 0.9: continue
+        c = rnd.choice([(200, 70, 60), (110, 160, 80), (150, 110, 70), (220, 170, 80)])
+        a = rnd.uniform(0, 6.28); r = rnd.randint(6, 10)
+        pts = [(x + math.cos(a + q * 2.1) * r, y + math.sin(a + q * 2.1) * r * 0.6) for q in range(3)]
+        d.polygon(pts, fill=c + (255,), outline=OUTLINE)
+    im.save(OUT + 'PitFlakes.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1044,7 +1084,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank']
 
 def features():
     import os
@@ -1055,5 +1095,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

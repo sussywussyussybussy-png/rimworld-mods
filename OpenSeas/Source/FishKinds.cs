@@ -434,6 +434,13 @@ namespace OpenSeas
                 case "Fish_Pit_PennyShark": return T(1.1f, 1.9f, 3.2f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A verdigris-green shark that swallows coins and hunts divers on the wishing floor at night.");
                 case "Fish_Pit_Grubber": return T(0.3f, 0.8f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A long-legged grey crab that turns the wishing floor's coins over at night and keeps some.");
                 case "Fish_Pit_PennyTurtle": return T(2.0f, 3.0f, 0.5f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A huge turtle whose shell is paved with coins, very rarely on the wishing floor.");
+                case "Fish_Pit_Gawper": return T(0.1f, 0.45f, 1.8f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A silver fish with staring eyes that crowds the upturned aquarium's glass by day, staring.");
+                case "Fish_Pit_GlassLicker": return T(0.15f, 0.5f, 1.2f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A speckled brown sucker-mouthed fish that cleans the upturned aquarium's glass by day.");
+                case "Fish_Pit_Docent": return T(0.4f, 1.0f, 1.6f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A solemn slate-blue fish that leads shoals from tank to tank in the upturned aquarium by day.");
+                case "Fish_Pit_TankJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A clear jelly that presses itself flat against the upturned aquarium's glass at night.");
+                case "Fish_Pit_Turnkey": return T(0.6f, 1.2f, 2.4f, 1, 2, true, 0.9f, 13f, FishGrade.Harpoon, "A long-legged iron-grey crab, knobbed like a ring of keys, that hunts divers in the upturned aquarium at night.");
+                case "Fish_Pit_Snorer": return T(0.8f, 1.6f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A fat speckled grouper that sleeps all night on the upturned aquarium's floor, snoring.");
+                case "Fish_Pit_CuratorRay": return T(2.2f, 3.2f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great pale horned ray that very rarely inspects the upturned aquarium, tank by tank.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

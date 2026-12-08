@@ -1613,6 +1613,16 @@ PENNY_SHARK = dict(skin=C('5a9a84'), belly=C('a8d0c0'), scars=C('c88a50'))
 GRUBBER = dict(shell=C('8a8a90'), leg=C('a0a0a8'), spot=C('e8c050'))
 PENNY_TURTLE = dict(shell=C('b07a3a'), skin=C('6a7a5a'), seam=(240, 200, 90, 255), spot=(250, 220, 120, 230))
 
+# ---- the upturned aquarium (round 623)
+GAWPER = dict(skin=C('c8ccd4'), belly=C('eef0f4'), fin=C('a8b0bc'), eye=C('101418'))
+GLASS_LICKER = dict(skin=C('7a5a3a'), belly=C('a88a64'), fin=C('5a4028'), spots=C('3a2818'))
+DOCENT = dict(skin=C('5a7090'), belly=C('a8b8cc'), fin=C('4a5c78'), stripes=[C('e8ecf0')])
+TANK_JELLY = dict(bell=C('e4f0f8', 130), thread=(230, 240, 248, 120), arm=C('dceaf4', 140), canal=(200, 230, 255, 180), gonad=(210, 230, 250, 180), core=C('f4fbff'))
+TURNKEY = dict(shell=C('5a5e66'), leg=C('70747c'), spot=C('a8a090'))
+SNORER = dict(skin=C('8a7a5a'), belly=C('c8b890'), fin=C('6a5a40'), spots=C('4a3c28'))
+CURATOR = dict(skin=C('d8d4cc'), belly=C('f4f0e8'), spot=C('a8a090'), horns=C('8a8478'))
+SCALE['Fish_Pit_CuratorRay'] = 0.4
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1892,6 +1902,13 @@ ALL = {
     'Fish_Pit_PennyShark': (lambda p: shark_top(p, **PENNY_SHARK), lambda p: shark_side(p, **PENNY_SHARK)),
     'Fish_Pit_Grubber': (lambda p: spidercrab_top(p, **GRUBBER), None),
     'Fish_Pit_PennyTurtle': (lambda p: frostshell_top(p, **PENNY_TURTLE), None),
+    'Fish_Pit_Gawper': (lambda p: bonyfish_top(p, **GAWPER), lambda p: bonyfish_side(p, **GAWPER)),
+    'Fish_Pit_GlassLicker': (lambda p: bonyfish_top(p, **GLASS_LICKER), lambda p: bonyfish_side(p, **GLASS_LICKER)),
+    'Fish_Pit_Docent': (lambda p: bonyfish_top(p, **DOCENT), lambda p: bonyfish_side(p, **DOCENT)),
+    'Fish_Pit_TankJelly': (lambda p: lanternjelly_top(p, **TANK_JELLY), lambda p: lanternjelly_side(p, **TANK_JELLY)),
+    'Fish_Pit_Turnkey': (lambda p: spidercrab_top(p, **TURNKEY), None),
+    'Fish_Pit_Snorer': (lambda p: bonyfish_top(p, **SNORER), lambda p: bonyfish_side(p, **SNORER)),
+    'Fish_Pit_CuratorRay': (lambda p: ray_top(p, **CURATOR), None),
 }
 
 def render(name):

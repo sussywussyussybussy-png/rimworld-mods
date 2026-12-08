@@ -852,6 +852,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_OnShow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>on show</label>
+        <description>The fish crowded round and looked at me, close, all of them at once, the way people look into a tank. One of them tapped the water in front of my face, as if it were glass.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6397,6 +6409,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Gawper</defName>
+    <label>gawper</label>
+    <description>A plain silver fish with round, dark, staring eyes, that drifts along the upturned aquarium's glass by day in crowds, looking in at the empty dry rooms. When a diver comes, every one of them turns to look at the diver instead.\n\nFound nowhere but the cesspit. Mild and sweet; the eyes are thought a treat by people who think that. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Gawper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassLicker</defName>
+    <label>glass-licker</label>
+    <description>A speckled brown fish with a sucker for a mouth that spends its days in the upturned aquarium cleaning the outsides of the tanks, round and round, very seriously, as if somebody would check.\n\nFound nowhere but the cesspit. Earthy and firm; good in a stew. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassLicker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Docent</defName>
+    <label>docent</label>
+    <description>A long, solemn fish, slate-blue above and white below, with a thin dark line down its back like the ribbon of a badge, that leads little shoals of other fish from tank to tank by day and hovers in front of each one while they look. Nobody knows what it tells them.\n\nFound nowhere but the cesspit. Lean and clean-tasting; it was clearly well looked after. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Docent</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TankJelly</defName>
+    <label>tank jelly</label>
+    <description>A square-ish clear jelly that drifts along the upturned aquarium's glass at night, pressing itself flat against it as if trying to get into the dry rooms. Now and then one gets in, and lies on the floor of the room, and goes out like a lamp.\n\nFound nowhere but the cesspit. Crisp, cold, and faintly of glass cleaner. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TankJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Turnkey</defName>
+    <label>turnkey crab</label>
+    <description>A long-legged iron-grey crab, its legs knobbed at every joint like a ring of old keys, that walks the upturned aquarium at night trying the tanks, and catches whatever is outside one after closing. It hunts divers.\n\nFound nowhere but the cesspit. Rich and sweet, if you can get it out of the legs. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Turnkey</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Snorer</defName>
+    <label>snorer</label>
+    <description>A fat speckled grouper that sleeps all night on the upturned aquarium's floor with its mouth open, making a deep slow noise through its gills that carries through the glass. The dry rooms hum with it.\n\nFound nowhere but the cesspit. Thick, white, sweet flakes; worth waking it for. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Snorer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>60.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CuratorRay</defName>
+    <label>curator ray</label>
+    <description>A great pale ray with two short horns like the arms of a pair of spectacles, that very rarely glides the length of the upturned aquarium, slowly, stopping at every tank. Every fish in the place goes still for it. When it reaches a diver, it stops, and looks for a long time.\n\nFound nowhere but the cesspit. Delicate, sweet, and very old; it tastes of somewhere careful. Found nowhere but the upturned aquarium, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CuratorRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7626,6 +7722,30 @@
     </comps>
   </ThingDef>
 
+  <!-- round 623: fish flakes, shaken down at feeding time in the upturned aquarium (PitAquarium) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitFlakes</defName>
+    <label>fish flakes</label>
+    <description>Thin dry flakes, red and green and brown, that came drifting down at feeding time in the upturned aquarium when something far above shook a tin. They are food for fish. They are, technically, food.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFlakes</texPath>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>AnimalProductRaw</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>RawBad</preferability>
+    </ingestible>
+    <statBases>
+      <MarketValue>0.6</MarketValue>
+      <Nutrition>0.03</Nutrition>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>
@@ -8766,6 +8886,23 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DryTank</defName>
+    <label>dry tank</label>
+    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall. A label on the glass in no language. Nobody is in it.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DryTank</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -9193,6 +9330,38 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Wishes</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 623: the upturned aquarium -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Aquarium</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitAquariumTile</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_DryTank</feature>
+      <features>24</features>
+      <featureCluster>4</featureCluster>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Aquarium</defName>
+    <label>the upturned aquarium</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>20</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Aquarium</li>
     </genSteps>
   </MapGeneratorDef>
 

@@ -91,6 +91,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt cathedral: " + e, 81224003); }
             try { PitWishes.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wishing floor: " + e, 81224010); }
+            try { PitAquarium.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the upturned aquarium: " + e, 81224013); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

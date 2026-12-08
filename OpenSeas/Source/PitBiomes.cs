@@ -159,6 +159,9 @@ namespace OpenSeas
             // ---- round 618
             new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",
                 A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber")),
+            // ---- round 623
+            new PitBiome(9, -1, "Aquarium", "the upturned aquarium", "Here the fish keep the tanks. Long walls of glass run off into the dark, and behind the glass are dry rooms full of air, with chairs and lamps and a little painted town on the back wall, all empty, each with a label in no language. Crowds of fish drift along the glass, looking in. When a diver comes, they look at the diver instead.",
+                A("Fish_Pit_Gawper", "Fish_Pit_GlassLicker", "Fish_Pit_Docent"), A("Fish_Pit_TankJelly", "Fish_Pit_Turnkey", "Fish_Pit_Snorer")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -317,6 +320,7 @@ namespace OpenSeas
             { "Kitchen", "Fish_Pit_StockpotTurtle" },
             { "Salt", "Fish_Pit_RoseRay" },
             { "Wishes", "Fish_Pit_PennyTurtle" },
+            { "Aquarium", "Fish_Pit_CuratorRay" },
         };
 
         // The rare visitor of this place, or null.

@@ -377,6 +377,9 @@ What it means for the build:
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
 - A diver who stands still while a penny shark rattles past is not seen.
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).
+- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 
 ## Done
 
@@ -1024,3 +1027,8 @@ The penny shark rattles (PitWishes.Rattle): its stomach is full of swallowed coi
 
 ### Round 622, Curtain calls
 Curtain calls (Reviewers.CurtainCall, hooked into the sushi bar's review after the lantern supper): for a day after the impresario books an encore, any diner at that bar served a show (a salt crust cracked, a live cut, a glowing plate, the light-eater's dark one) applauds: +0.25 star, ", and the encore crowd applauded". The bar's host takes a bow ("takes a bow" over them, +3 for a day), at most once an hour. Which bar and until when are kept in ReviewerWorld (encoreBar, encoreUntil). Header note in Reviewers.cs.
+
+### Round 623, The upturned aquarium
+A new stratum below the unbottom, the upturned aquarium (key Aquarium): here the fish keep the tanks. Pale green aisle tiles (new terrain OS_PitAquariumTile), 20 degrees, and 24 dry tanks in rows (new feature OS_PitFeature_DryTank, lamplit, with art: a dry little room behind glass, a chair, a lamp, a painted town, a label, a brass rail, a crack).
+By day: gawper, glass-licker, docent. At night: tank jelly, turnkey crab (hunts divers, 2 to 6), snorer. The rare visitor is the curator ray. All seven with art, map sprites and tasting notes.
+New PitAquarium.cs: by day the layer's fish that do not hunt swim up to look at the divers, two at a time; a diver with three or more close round them is on show (-1). A diver standing against a dry tank breathes the air through its crack (CesspitBody.Gulp), and the first time a message says so. Once a day at noon it is feeding time: something far above shakes a tin and fish flakes (new item OS_PitFlakes, technically food) drift down over a diver.
