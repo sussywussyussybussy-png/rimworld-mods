@@ -4438,6 +4438,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrineCrab</defName>
+    <label>brine crab</label>
+    <description>A pale pink crab that walks the brine lake's shore by day, along the line where the heavy brine meets the sea, picking up what the brine has pickled. It never goes in; what goes in does not come out.\n\nFound nowhere but the cesspit. Already salted through; cooks boil it in fresh water to take some out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrineSkater</defName>
+    <label>brine skater</label>
+    <description>A flat grey ray that skims across the brine lake's surface at night as if it were ice, its wing tips making long ripples on the heavy water. It is the only thing that can touch the brine and not be pickled.\n\nFound nowhere but the cesspit. Firm, white and salty; grilled in thick slices.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineSkater</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BasketShrimp</defName>
+    <label>basket shrimp</label>
+    <description>A pair of little clear shrimp, one male and one female, that went into a glass sponge when they were small and grew too big to get out. They live in it together all their lives. The sponge cathedral is full of them by day, two to a sponge.\n\nFound nowhere but the cesspit. Sweet, and never eaten at a wedding; they are given, still in their sponge, as a gift.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BasketShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Rockfish</defName>
+    <label>glass rockfish</label>
+    <description>A spiny red-orange rockfish that lives among the sponge cathedral's glass pillars and comes out at night to hunt the shrimp between them. Rockfish live longer than people; this one might be two hundred years old.\n\nFound nowhere but the cesspit. Sweet white flakes; the spines are venomous, so it is skinned with care.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Rockfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Shipworm</defName>
+    <label>shipworm</label>
+    <description>Not a worm but a clam with a long pale body and two little shells at its head that it bores through wood with. It is why the ship graveyard's wrecks are falling apart. By day the wood is full of holes and every hole has one.\n\nFound nowhere but the cesspit. An old sailor's food, raw with lime; it tastes of oysters.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Shipworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostNet</defName>
+    <label>ghost net</label>
+    <description>A grey-green jelly that looks like a lost fishing net drifting at night through the ship graveyard, and catches like one. What swims into it is tangled, and stung, and slowly eaten. Divers caught in one have to be cut out.\n\nFound nowhere but the cesspit. Not for eating. Dried, it makes a pretty net for the pit bar's wall.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostNet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

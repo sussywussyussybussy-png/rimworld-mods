@@ -1452,6 +1452,14 @@ EELPOUT = dict(body=C('e8a8b0'), band=C('d890a0'), crest=C('f0c0c8'), iris=C('30
 LANTERNFISH = dict(skin=C('8a98b0'), belly=C('d8e0ec'), fin=C('6a7890'), lights=C('80d0ff'))
 LOOSEJAW = dict(skin=C('141218'), belly=C('1e1c24'), jaws=True, eye=C('ff2a2a'), lights=C('ff3030'))
 
+# ---- thirds for the deep seasons, part one (round 571)
+def brinecrab_top(p): coralback_top(p, C('f0c0c0'), C('e0a8a8'), False, C('f8dcdc'))
+BRINE_SKATER = dict(skin=C('8a9098'), belly=C('d8dce0'), spot=C('b8c0c8'))
+BASKET_SHRIMP = dict(body=C('f0f4ff', 150), gut=C('ffb0a0'), glow=None)
+ROCKFISH = dict(skin=C('d8602a'), belly=C('f0a070'), fin=C('c04a20'), spots=C('f0d0b0'))
+SHIPWORM = dict(body=C('f0e8d8'), band=C('e0d4c0'), crest=C('d8c8a8'), iris=C('202020'))
+GHOST_NET = dict(bell=C('8a9a80', 170), thread=(170, 190, 160, 170), arm=C('6a7a60', 190), canal=(200, 215, 190, 200), gonad=(120, 140, 110, 200), core=C('c8d8b8'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1618,6 +1626,12 @@ ALL = {
     'Fish_Pit_Eelpout': (lambda p: rimeserpent(p, False, **EELPOUT), lambda p: rimeserpent(p, True, **EELPOUT)),
     'Fish_Pit_Lanternfish': (lambda p: bonyfish_top(p, **LANTERNFISH), lambda p: bonyfish_side(p, **LANTERNFISH)),
     'Fish_Pit_Loosejaw': (lambda p: bonyfish_top(p, **LOOSEJAW), lambda p: bonyfish_side(p, **LOOSEJAW)),
+    'Fish_Pit_BrineCrab': (brinecrab_top, None),
+    'Fish_Pit_BrineSkater': (lambda p: ray_top(p, **BRINE_SKATER), None),
+    'Fish_Pit_BasketShrimp': (lambda p: shrimp_top(p, **BASKET_SHRIMP), lambda p: shrimp_side(p, **BASKET_SHRIMP)),
+    'Fish_Pit_Rockfish': (lambda p: bonyfish_top(p, **ROCKFISH), lambda p: bonyfish_side(p, **ROCKFISH)),
+    'Fish_Pit_Shipworm': (lambda p: rimeserpent(p, False, **SHIPWORM), lambda p: rimeserpent(p, True, **SHIPWORM)),
+    'Fish_Pit_GhostNet': (lambda p: lanternjelly_top(p, **GHOST_NET), lambda p: lanternjelly_side(p, **GHOST_NET)),
 }
 
 def render(name):

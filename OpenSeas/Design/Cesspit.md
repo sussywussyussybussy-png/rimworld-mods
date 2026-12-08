@@ -129,6 +129,7 @@ What it means for the build:
     Round 567: the ice grotto, the brinicle field and the aurora shelf (winter) too.
     Round 569: the whale fall, the sulphur springs and the glowing curtain too; layers 1 to 4 are all done. Left: the
     deep seasons (brine lake, sponges, graveyard, kraken, pearl, prism, fossil, starfall, leviathan, hollow, maw) and the strata.
+    Round 571: the brine lake, the sponge cathedral and the ship graveyard done.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -286,6 +287,8 @@ What it means for the build:
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - A bounty board at the pit bar: Bank asks for a creature not yet in the Pit Log, and pays when a diver logs it.
+- Ghost nets really tangle: a diver who touches one is held (a short stun, longer than an ambush) and stung, unless another diver is next to them to cut them out.
+- Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 
 ## Done
 
@@ -663,3 +666,9 @@ The Pit Log knows more (PitLog.cs, Window_PitLog):
 Hints: in a place where at least one creature has been seen, each one not yet seen is shown as a hint instead of a bare "???": "??? (something small)", "??? (something)", "??? (something big)", "??? (something huge)", with ", and it hunts" for the hunters.
 Notes: a seen creature's entry says what it does: what it eats (diets: "eats jellies", "hunts belugas", "cracks shells", "hunts squid", "eats small fish"), "lies in wait" (the ambushers), "hunts divers", "comes to carcasses" (the scavengers).
 Knows the deep (PitThoughts.cs): once the Pit Log is half filled in, every diver on a layer has "knows the deep" (+3), refreshed every game hour.
+
+### Round 571, Thirds: the brine lake, the sponge cathedral and the ship graveyard
+Thirds for three deep seasonal biomes: each now has three creatures by day and three by night.
+The brine lake (layer 5, autumn): brine crabs (pale pink crabs that walk the shore picking up what the brine has pickled, by day) and brine skaters (flat grey rays skimming across the brine's surface as if it were ice, at night).
+The sponge cathedral (layer 5, winter): basket shrimp (pairs of little clear shrimp living their whole lives together inside a glass sponge, by day) and glass rockfish (spiny red-orange rockfish, maybe two hundred years old, hunting shrimp among the pillars at night).
+The ship graveyard (layer 6, summer): shipworms (long pale clams boring through the wrecks by day) and ghost nets (grey-green jellies like lost fishing nets, drifting and tangling at night).
