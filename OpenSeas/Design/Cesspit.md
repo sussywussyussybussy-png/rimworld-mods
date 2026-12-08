@@ -725,6 +725,9 @@ What it means for the build:
 - A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
 - A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish
 - The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
+- A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen
+- Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story
+- The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while
 
 ## Done
 
@@ -2020,3 +2023,8 @@ Seven creatures: by day the usher crab, dome jelly and orrery fish; by night the
 ### Round 761, Wishing on meteor eels
 Wishing on meteor eels in the drowned planetarium: the first time in a dive a diver sees a meteor eel shoot across (within 9 cells, in line of sight), they make a wish: an inspiration if one is to be had, and either way "wished on a shooting star" (+3 for two days).
 The meteor eel's description says so (and now it is gone "almost" before anyone can wish).
+
+### Round 762, The tip-up seats
+The tip-up seats: a diver who keeps beside an usher crab in the drowned planetarium for two looks is shown to a seat, once a dive, tips back, and naps under the stars of the sky that never was: rest +35%, "a nap under the stars" (+2).
+At home, a dome jelly in stock by the sushi bar hangs over the dining room like a night sky (a new review hook, +0.1 stars).
+Both creatures' descriptions say so.

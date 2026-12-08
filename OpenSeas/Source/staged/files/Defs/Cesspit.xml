@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_StarNap</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a nap under the stars</label>
+        <description>A crab showed me to my seat in a drowned planetarium and the seat tipped back and I fell asleep under stars that don't exist. Best sleep I've had in years.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WishedOnStar</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
@@ -9289,7 +9301,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UsherCrab</defName>
     <label>usher crab</label>
-    <description>A neat little crab in navy blue with gold flecks like buttons, that shows divers along the drowned planetarium's rows of tip-up seats by day, waving one claw like a torch, and is very particular about where you sit.\n\nFound nowhere but the cesspit. Sweet and neat; please keep to the aisles. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A neat little crab in navy blue with gold flecks like buttons, that shows divers along the drowned planetarium's rows of tip-up seats by day, waving one claw like a torch, and is very particular about where you sit. Follow one and it shows you to a seat, which tips back, and you sleep.\n\nFound nowhere but the cesspit. Sweet and neat; please keep to the aisles. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsherCrab</texPath>
     </graphicData>
@@ -9301,7 +9313,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DomeJelly</defName>
     <label>dome jelly</label>
-    <description>A deep blue jelly, round as the dome it lives under, with white threads trailing like the lines that join stars on a chart, that drifts under the drowned planetarium's ceiling by day.\n\nFound nowhere but the cesspit. Cool and faintly fizzy, like night air. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A deep blue jelly, round as the dome it lives under, with white threads trailing like the lines that join stars on a chart, that drifts under the drowned planetarium's ceiling by day. In stock by a sushi bar, it hangs over the dining room like a night sky.\n\nFound nowhere but the cesspit. Cool and faintly fizzy, like night air. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DomeJelly</texPath>
     </graphicData>

@@ -12,6 +12,10 @@
 //  - WISHING (round 761). The first time in a dive (wished) a diver sees a meteor eel go across (within WishSight, in
 //    the line of sight), they make a wish: an inspiration, if one is to be had ("wished on a shooting star"), and if
 //    not, "wished on a shooting star" (+3) anyway, because it might still come true.
+//  - THE TIP-UP SEATS (round 762). A diver who keeps beside an usher crab (within Reach + 1) UsherLooks looks is shown
+//    to a seat, once a dive each (seated): they tip back, look up, and doze under the stars of the sky that never was
+//    (rest + SeatRest), "a nap under the stars" (+2). At home, a dome jelly in stock by the sushi bar hangs over the
+//    dining room like a night sky (Dome, a review hook): DomeStars.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,6 +31,9 @@ namespace OpenSeas
         public const int LookLooks = 2;
         public const string MeteorDef = "Fish_Pit_MeteorEel";
         public const float WishSight = 9f;
+        public const string UsherDef = "Fish_Pit_UsherCrab", DomeJellyDef = "Fish_Pit_DomeJelly";
+        public const int UsherLooks = 2;
+        public const float SeatRest = 0.35f, DomeStars = 0.1f;
 
         // The constellations of the sky that never was: a name, and what it is said to mean.
         public static readonly string[] Constellations =
@@ -68,6 +75,8 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
             if (def == null) return;
+            try { Seats(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an usher crab: " + e, 81224146); }
             try { Wishes(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] wishing on a meteor eel: " + e, 81224145); }
             List<Thing> projectors = map.listerThings.ThingsOfDef(def);
@@ -100,6 +109,50 @@ namespace OpenSeas
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the tip-up seats (round 762)
+        static void Seats(Map map, PitMapMemory mem)
+        {
+            var ushers = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == UsherDef) ushers.Add(f);
+            }
+            if (ushers.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.seated.Contains(p.thingIDNumber)) continue;
+                Pawn u = null;
+                for (int i = 0; i < ushers.Count; i++) if (ushers[i].Position.InHorDistOf(p.Position, Reach + 1f)) { u = ushers[i]; break; }
+                if (u == null) { mem.usherNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.usherNear.TryGetValue(p.thingIDNumber, out n);
+                mem.usherNear[p.thingIDNumber] = ++n;
+                if (n < UsherLooks) { MoteMaker.ThrowText(u.DrawPos, map, "*this way*", 2f); continue; }
+                mem.usherNear.Remove(p.thingIDNumber);
+                mem.seated.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SeatRest);
+                PitThoughts.Give(p, "OS_PitThought_StarNap");
+                MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 3f);
+                Messages.Message("An usher crab in the drowned planetarium waved its claw at " + p.LabelShort + " like a little torch and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static float Dome(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DomeJellyDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and a dome jelly from the drowned planetarium was hung over the dining room, deep blue, its white threads joining up the lamps like stars on a chart, so that they ate under a night sky";
+                return DomeStars;
+            }
+            return 0f;
         }
 
         // ---------------------------------------------------------------- wishing (round 761)
