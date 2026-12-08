@@ -29,6 +29,9 @@
 //    who come by: anybody within six steps, in sight, who did not think ill of them, is glad of it (+4), and the first
 //    time each does, their grief for that colonist ("my friend died") wears off half again as fast as it was going to
 //    (PitLog-free: the thing remembers who it has comforted).
+//  - LOST RECIPES (round 634). One find in eight on the shelves is a recipe card somebody lost (tagged "lost overboard
+//    by the ship's cook", and so on): the pit sushi counter learns a creature's next dish from it, as the drowned
+//    kitchen's cards teach it (PitImagine.FromCard). If there is nothing left to learn, it is an ordinary find.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -86,6 +89,13 @@ namespace OpenSeas
         // something somebody else lost
         static void Found(Pawn p, Map map)
         {
+            if (Rand.Chance(0.125f) && PitImagine.Get != null)
+            {
+                ThingDef learnt = null;
+                try { learnt = PitImagine.Get.FromCard(p, "a recipe card from the shelves of the lost property office, tagged \"Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + "\""); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost recipe: " + e, 81224025); }
+                if (learnt != null) return;
+            }
             Thing t = null;
             float r = Rand.Value;
             if (r < 0.2f) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(20, 60); }

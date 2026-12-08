@@ -161,7 +161,8 @@ namespace OpenSeas
         // RECIPE CARDS (round 607, PitKitchen): an old card from the drowned kitchen teaches the counter the next dish of a
         // creature, as if Bank had imagined it, without Bank and without waiting. The creature is one the colony has seen
         // (the Pit Log), one of those imagined least; failing that, any creature of the cesspit.
-        public ThingDef FromCard(Pawn by)
+        // (round 634: from, what the card was and where it was found, for cards found elsewhere than the drowned kitchen)
+        public ThingDef FromCard(Pawn by, string from = null)
         {
             PitLog log = PitLog.Get;
             var pool = new List<ThingDef>();
@@ -182,7 +183,7 @@ namespace OpenSeas
             ThingDef dish = PitDishes.DishOf(fish, tier);
             string what = dish == null ? "a dish" : dish.label;
             Find.LetterStack.ReceiveLetter("An old recipe: " + what,
-                (by != null ? by.LabelShort : "Someone") + " has read the recipe card from the drowned kitchen. It is in faded brown ink, in an old hand, with a little drawing of a " + fish.label + ", and it is for " + what + ".\n\n"
+                (by != null ? by.LabelShort : "Someone") + " has read " + (from ?? "the recipe card from the drowned kitchen") + ". It is in faded brown ink, in an old hand, with a little drawing of a " + fish.label + ", and it is for " + what + ".\n\n"
                 + (dish == null ? "" : dish.description + "\n\n")
                 + "The pit sushi counter can now cook it: \"" + PitDishes.BillLabel(tier) + "\", with " + fish.label + " as the creature, just as if Bank had imagined it.\n\nDishes imagined: " + Dishes() + ".",
                 LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);

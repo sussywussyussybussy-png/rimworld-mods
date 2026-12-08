@@ -42,6 +42,9 @@
 //    whoever had the meal on them). If nobody does, a hint says what might. After that, on about half the days at noon,
 //    the last exhibit cooks instead: a simple meal, left by the door for whoever is waiting there, and a little cooking
 //    learned (unless they cannot cook, in which case they only lay a place).
+//  - ALREADY TAGGED (round 634). A diver who woke up tagged in the lost property office (the night porter's brown paper
+//    tag round the ankle, PitLost) is, as far as the curator ray is concerned, already catalogued: it labels them as soon
+//    as it comes near, without the long look.
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -377,7 +380,7 @@ namespace OpenSeas
                 int n;
                 inspecting.TryGetValue(p.thingIDNumber, out n);
                 n++;
-                if (n < Inspection) { inspecting[p.thingIDNumber] = n; continue; }
+                if (n < (Tagged(p) ? 1 : Inspection)) { inspecting[p.thingIDNumber] = n; continue; }
                 inspecting.Clear();
                 mem.labelled = p.thingIDNumber;
                 PitThoughts.Give(p, "OS_PitThought_Labelled");
@@ -390,12 +393,20 @@ namespace OpenSeas
                     GenPlace.TryPlaceThing(plaque, p.Position, map, ThingPlaceMode.Near);
                 }
                 Find.LetterStack.ReceiveLetter("Inspected by the curator",
-                    "The curator ray has stopped in front of " + p.LabelShort + " and looked for a long time, the way it looks into the tanks, and when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
+                    (Tagged(p) ? "The curator ray came up to " + p.LabelShort + ", saw the brown paper tag the night porter had tied round their ankle, and nodded, as if it had been expecting them: already catalogued. And then" : "The curator ray has stopped in front of " + p.LabelShort + " and looked for a long time, the way it looks into the tanks, and") + " when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
                     + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    Habitat: " + Habitat(p) + "\n    Feeds on: " + Feeds(p) + "\n    Not to be tapped on.\n\n"
                     + "For the rest of the dive the aquarium's fish come to look at " + p.LabelShort + " before anybody else, and " + p.LabelShort + " finds they do not mind.",
                     LetterDefOf.PositiveEvent, new LookTargets(p));
                 return;
             }
+        }
+
+        // woke up tagged in the lost property office (round 634)
+        static bool Tagged(Pawn p)
+        {
+            if (p.needs == null || p.needs.mood == null) return false;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_WokeTagged");
+            return t != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(t) != null;
         }
 
         static string Kind(Pawn p)

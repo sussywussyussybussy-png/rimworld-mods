@@ -410,6 +410,9 @@ What it means for the build:
 - A tagged diver (woke up tagged) taken for an exhibit by the curator ray on the aquarium: labelled at once.
 - The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.
 - Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.
+- The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.
+- A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).
+- The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).
 
 ## Done
 
@@ -1105,3 +1108,7 @@ Filed things are kept (forty at most), and the next time a diver stands at a she
 ### Round 633, On their grave
 On their grave (PitLost.Graves, GraveOf, Soften; hourly from PitBottles; CompLostThing.dead, comforted): a dead colonist's lost thing, claimed with a ticket, set down on or beside their grave or sarcophagus comforts the colonists who come by. Anybody awake within six steps, in sight of the grave, who did not think ill of the dead, is glad of it (+4 for a day).
 The first time each colonist sees it, a message, and their grief for that colonist (friend died, and the family deaths) wears off faster: what is left of it is halved. The lost thing's description says to set it on the grave.
+
+### Round 634, Lost recipes, and already tagged
+Lost recipes (PitLost.Found; PitImagine.FromCard now takes where the card came from): one find in eight on the lost property office's shelves is a recipe card somebody lost, tagged with who and where; the pit sushi counter learns a seen creature's next dish from it, as from the drowned kitchen's cards (the letter says where it was found). If there is nothing left to learn, it is an ordinary find.
+Already tagged (PitAquarium.Tagged, Inspect): a diver who woke up tagged in the lost property office (the night porter's tag) is labelled by the curator ray as soon as it comes near, without the long look; the letter says it saw the tag and nodded.
