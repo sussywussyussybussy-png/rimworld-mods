@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_RoofTea</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tea in the roof garden</label>
+        <description>The lift went all the way up, to the roof garden of a department store at the bottom of the sea, and there was a table laid, and the tea was hot. I had a little pink cake. I used the tongs.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Escalator</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9089,7 +9101,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LiftAngler</defName>
     <label>lift-operator angler</label>
-    <description>A deep-water angler in maroon, with a gold-braided look to its fins and a lure like a little brass lamp, that rides the drowned department store's lift shaft at night, up and down, and calls the floors in a voice like bubbles.\n\nFound nowhere but the cesspit. Rich and dark; going down. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A deep-water angler in maroon, with a gold-braided look to its fins and a lure like a little brass lamp, that rides the drowned department store's lift shaft at night, up and down, and calls the floors in a voice like bubbles. It is the only way up in the store: come close and it takes you in, and up a floor, and from the ground floor to the roof garden.\n\nFound nowhere but the cesspit. Rich and dark; going down. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LiftAngler</texPath>
     </graphicData>

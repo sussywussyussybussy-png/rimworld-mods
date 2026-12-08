@@ -689,6 +689,9 @@ What it means for the build:
 - Mannequin crabs that copy a diver's pose, and a diver who stands still beside one long enough is mistaken for a mannequin by hunters
 - The floorwalker shark's "can I help you?": it follows a diver without attacking unless they pick something up
 - Things for sale on the deep floors, paid for in silver at a till that rings itself up
+- The lift stuck between floors now and then: a diver and the angler trapped for an hour, and they become friends (the angler follows them for the rest of the dive)
+- Lift music: while a diver is in the store at night a faint tune plays and calms the floorwalker shark for a while
+- A roof garden feature with potted kelp and a sundial that tells the time of the surface, not the sea
 
 ## Done
 
@@ -1933,3 +1936,8 @@ A new stratum, the drowned department store (key "Store", PitStore.cs): a great 
 Down only: a diver who stands at an escalator for two looks is carried to another escalator on the layer, a floor further down each time, and a voice calls what is on the floor (ground floor perfumery, haberdashery, kitchenware, hardware, the bargain basement, the bargain basement under the bargain basement, odd gloves and single shoes, things nobody wanted, returns, and "there is no bottom floor", then only numbers). "Went down the escalator" (+2); once an hour per diver; the deepest floor ever reached is remembered and a new record is noted.
 Seven creatures: by day the mannequin crab, hatbox snail and price-tag squid; by night the lift-operator angler, fur-coat cuttle and the floorwalker shark (a hunter); and very rarely the grotto seal. Descriptions were reworded to match the art.
 Fix: round 749's diving gala mood shared its def name with the drowned theatre's gala mood (OS_PitThought_Gala); the lido's is now OS_PitThought_DivingGala. A check found no other duplicate def names in Cesspit.xml.
+
+### Round 751, The lift
+The lift in the drowned department store: the lift-operator angler is the only way up. A diver who comes within 2 of one alive is taken in (CLANG, "going up") and set down by another escalator one floor higher, and the voice calls that floor.
+From the ground floor it goes to the top: the restaurant and the roof garden, where once a dive there is a table laid under the water and hot tea and little cakes, "tea in the roof garden" (+3), and the floors count again from the ground.
+It shares the once-an-hour limit with the escalators; the angler's description says so.

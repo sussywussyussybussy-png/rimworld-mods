@@ -10,6 +10,11 @@
 //    down one more floor (storeFloor, this dive), and a voice calls what is on it (Floors, and past the end of the
 //    list, only the number). The diver "went down the escalator" (+2). The deepest floor the colony has ever reached
 //    is kept (PitLog.storeDeepest), and a ride below it says so.
+//  - THE LIFT (round 751). The only way up in the store is the lift, and the lift-operator angler is the lift, or
+//    runs it: a diver who comes within LiftReach of one alive is taken in, the brass gate clangs, "Going up", and they
+//    are set down by another escalator a floor higher (storeFloor goes back one; the same RideGap as the escalators).
+//    From the ground floor it goes to the top: the restaurant and the roof garden, where, once a dive (roofTea), there
+//    is tea, "tea in the roof garden" (+3), and the floors start again from the ground.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +28,8 @@ namespace OpenSeas
         public const string Key = "Store", EscalatorDef = "OS_PitFeature_Escalator", Carpet = "OS_PitStoreCarpet", SealDef = "Fish_Pit_GrottoSeal";
         public const float Reach = 1.5f;
         public const int StepLooks = 2, RideGap = 2500;
+        public const string LiftDef = "Fish_Pit_LiftAngler";
+        public const float LiftReach = 2f;
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -56,6 +63,14 @@ namespace OpenSeas
                 if (p.Downed) continue;
                 int last;
                 if (mem.rode.TryGetValue(p.thingIDNumber, out last) && now - last < RideGap) continue;
+                Pawn lift = LiftNear(map, p.Position);
+                if (lift != null)
+                {
+                    mem.stepOn.Remove(p.thingIDNumber);
+                    mem.rode[p.thingIDNumber] = now;
+                    Up(p, map, mem, lift, escalators);
+                    continue;
+                }
                 Thing on = Near(escalators, p.Position, Reach);
                 if (on == null) { mem.stepOn.Remove(p.thingIDNumber); continue; }
                 int n;
@@ -86,6 +101,43 @@ namespace OpenSeas
             bool deeper = false;
             if (log != null && floor + 1 > log.storeDeepest) { deeper = log.storeDeepest > 0; log.storeDeepest = floor + 1; }
             Messages.Message(p.LabelShort + " stepped onto an escalator in the drowned department store, and it carried them down, clattering, through the dark, and set them off on another floor, and a voice from nowhere, bubbling, said: \"" + called + ".\"" + (deeper ? " Nobody from the colony has been this far down the store before." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the lift (round 751)
+        static Pawn LiftNear(Map map, IntVec3 at)
+        {
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == LiftDef && f.Position.InHorDistOf(at, LiftReach)) return f;
+            }
+            return null;
+        }
+
+        static void Up(Pawn p, Map map, PitMapMemory mem, Pawn lift, List<Thing> escalators)
+        {
+            Thing to = escalators.RandomElement();
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomCellNear(to.Position, map, 2, c => c.Standable(map) && !c.Fogged(map), out at)) return;
+            MoteMaker.ThrowText(lift.DrawPos, map, "*CLANG* going up", 3f);
+            if (p.pather != null) p.pather.StopDead();
+            p.Position = at;
+            p.Notify_Teleported(false, false);
+            string called;
+            bool tea = false;
+            if (mem.storeFloor >= 2)
+            {
+                mem.storeFloor--;
+                called = Floors[Math.Min(mem.storeFloor - 1, Floors.Length - 1)];
+                if (mem.storeFloor - 1 >= Floors.Length) called = "Floor " + mem.storeFloor + " below the ground";
+            }
+            else
+            {
+                mem.storeFloor = 0;
+                called = "Top floor: the restaurant, and the roof garden";
+                if (!mem.roofTea) { mem.roofTea = true; tea = true; PitThoughts.Give(p, "OS_PitThought_RoofTea"); }
+            }
+            Messages.Message("The lift-operator angler in the drowned department store slid open its brass gate for " + p.LabelShort + ", CLANG, and shut it, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
