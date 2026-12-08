@@ -559,6 +559,10 @@ What it means for the build:
 - Parcels addressed to someone: a parcel for a colonist with the same name as one of the colony's, which they get a strange thought about.
 - Mailbags sold to a trader for more than the contents, because collectors want them sealed.
 - A franking crab that follows a diver carrying a mailbag and stamps it, raising its value.
+- The full album (round 699): all twelve stamps make the album itself an item, a framed sheet for a wall that the sushi bar's diners admire.
+- The misprinted Shark's Shadow sells for ten times the others to the right trader.
+- A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.
+- Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.
 
 ## Done
 
@@ -1544,3 +1548,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The mailbag: every twentieth letter sorted in the drowned post office, ever (PitLog.sortedLetters), the diver's hand goes through the back of the rack into a little back room and comes out with a drowned mailbag (OS_PitMailbag) instead of a letter.
 - Opening the mailbag (CompUseEffect_PitMailbag, destroys itself) spills four drowned letters (PitPost.MakeLetter), 20 to 60 silver that was the postage, and one parcel from PitPost.Parcels (chocolate, medicine, components, gold, jade, pemmican, cloth or beer).
 - Art: PitMailbag, a slumped grey-green canvas sack, wet at the bottom, with a leather strap and brass buckle and an envelope corner sticking out.
+
+### Round 698, the stamp album
+- The stamp album: a stampfish butchered peels off as a drowned stamp (OS_PitStamp, PitKeepsakes -> PitPost.Peel), printed with one of twelve designs (PitPost.Stamps, CompPitStamp.design; stacks only with its own design). The twelfth, the Last Letter, never issued, comes one time in twenty.
+- "Stick it in the album" (CompUseEffect_PitStamp): if the colony's album (PitLog.stamps) hasn't got that design, it goes in, the sticker gets "a new stamp for the album" (+2, stacks to three at half), and a message counts the album out of twelve. Duplicates are refused and are for selling.
+- The stamp's label shows its design; its inspect line says whether the album has it and the album's count.
+- Art: PitStamp, a perforated cream stamp with a red field and a little cream fish.

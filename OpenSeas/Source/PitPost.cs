@@ -31,6 +31,8 @@
 //    fortune (Inkwells; once a dive each): good seven times in ten (+3), else ominous (-1).
 //  - THE MAILBAG (round 697). Every twentieth letter sorted, ever (PitLog.sortedLetters), turns up instead a sodden
 //    mailbag from a back room behind the racks: opened, it spills four letters, the postage in silver and one parcel.
+//  - THE STAMP ALBUM (round 698). A stampfish butchered peels off as a drowned stamp, one of twelve designs (the Last
+//    Letter rare); stuck into the colony's album (PitLog.stamps, each once) for "a new stamp for the album" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -579,6 +581,37 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has reached to the back of a rack of pigeonholes in the sea's post office, and the back of the rack wasn't there. Behind it is a little back room, and in it, slumped against the wall, a canvas mailbag still buckled shut, that never went out. That's " + count + " letters sorted, all told.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE STAMP ALBUM (round 698). A stampfish butchered peels off flat as a drowned stamp (OS_PitStamp), one of the
+        // twelve Stamps, a design each (CompPitStamp.design). Stuck into the colony's album (CompUseEffect_PitStamp;
+        // PitLog.stamps, each design once; a duplicate won't go in and is only worth selling), a new one gives the
+        // sticker "a new stamp for the album" (+2) and says how many of the twelve the album has.
+        public const string StampDef = "OS_PitStamp";
+        public static readonly string[] Stamps =
+        {
+            "the Drowned Queen, violet, one halfpenny",
+            "the Lighthouse, green, one penny",
+            "the Whale's Eye, black, twopence",
+            "the Bell Under the Sea, blue, threepence",
+            "the Post Office by Night, grey, fourpence",
+            "the Kelp Forest, olive, fivepence",
+            "the Sunken Bandstand, gold, sixpence",
+            "the Postmaster, sepia, ninepence",
+            "the Great Cradle, pink, one shilling",
+            "the Twelve Constellations, indigo, two shillings",
+            "the Shark's Shadow, red, misprinted upside down, five shillings",
+            "the Last Letter, white, no value printed, never issued"
+        };
+
+        public static void Peel(List<Thing> made)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StampDef);
+            if (def == null) return;
+            Thing t = ThingMaker.MakeThing(def);
+            CompPitStamp c = t.TryGetComp<CompPitStamp>();
+            if (c != null) c.design = Rand.Chance(0.05f) ? Stamps.Length - 1 : Rand.Range(0, Stamps.Length - 1);   // the Last Letter is rare
+            made.Add(t);
+        }
+
         public static Thing MakeLetter()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
@@ -633,6 +666,68 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has unbuckled the drowned mailbag. Out slide " + PitPost.BagLetters + " letters, a slither of coins that was the postage, and " + (parcel != null ? "a parcel done up in string, with " + parcel + " inside, sent by somebody to somebody, and never got there." : "a parcel done up in string, empty."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening the mailbag: " + e, 81224087); }
+        }
+    }
+
+    // a drowned stamp, one of PitPost.Stamps (round 698)
+    public class CompPitStamp : ThingComp
+    {
+        public int design = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref design, "osStampDesign", -1);
+        }
+
+        public string Name { get { return design >= 0 && design < PitPost.Stamps.Length ? PitPost.Stamps[design] : null; } }
+
+        public override bool AllowStackWith(Thing other)
+        {
+            CompPitStamp o = other.TryGetComp<CompPitStamp>();
+            return o != null && o.design == design && base.AllowStackWith(other);
+        }
+
+        public override string TransformLabel(string label)
+        {
+            if (Name == null) return label;
+            int comma = Name.IndexOf(',');
+            return label + ": " + (comma > 0 ? Name.Substring(0, comma) : Name);
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (Name == null) return null;
+            PitLog log = PitLog.Get;
+            bool has = log != null && log.stamps.Contains(design);
+            return "Design: " + Name + ".\n" + (has ? "The colony's album already has this one." : "The colony's album hasn't got this one.") + (log != null ? " The album: " + log.stamps.Count + " of " + PitPost.Stamps.Length + "." : "");
+        }
+    }
+
+    public class CompUseEffect_PitStamp : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitStamp c = parent.TryGetComp<CompPitStamp>();
+            PitLog log = PitLog.Get;
+            if (c == null || c.Name == null || log == null) return "This stamp has been licked once too often.";
+            if (log.stamps.Contains(c.design)) return "The album already has " + c.Name + ".";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitStamp c = parent.TryGetComp<CompPitStamp>();
+                PitLog log = PitLog.Get;
+                if (c == null || log == null || log.stamps.Contains(c.design)) return;
+                log.stamps.Add(c.design);
+                PitThoughts.Give(usedBy, "OS_PitThought_Stamp");
+                Messages.Message(usedBy.LabelShort + " has licked the back of a drowned stamp, " + c.Name + ", and stuck it in the colony's album, in its own little square. That's " + log.stamps.Count + " of the " + PitPost.Stamps.Length + ".", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] sticking a stamp in the album: " + e, 81224088); }
         }
     }
 }

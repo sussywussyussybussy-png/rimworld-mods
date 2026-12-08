@@ -1431,6 +1431,19 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Stamp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>a new stamp for the album</label>
+        <description>I stuck a new stamp in the album today, one we hadn't got, from the bottom of the sea. I lined it up in its little square very carefully. It's the small things.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9945,6 +9958,44 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 698: a stampfish, peeled off flat as a stamp, for the album (PitPost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitStamp</defName>
+    <label>drowned stamp</label>
+    <description>A stamp from the bottom of the sea: what a stampfish becomes when it is butchered, peeling off flat and paper-thin, red and cream, still faintly sticky on the back. Each is printed with one of twelve designs, from the Drowned Queen to the Shark's Shadow, and one, the Last Letter, that was never issued.\n\nLicked and stuck into the colony's album, if the album hasn't got that one, it gives a small lift. A collector will buy duplicates.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPitStamp</compClass>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Stick it in the album</useLabel>
+        <useDuration>60</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitStamp</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
   </ThingDef>
 
   <!-- round 697: a mailbag from the back room of the drowned post office (PitPost) -->
