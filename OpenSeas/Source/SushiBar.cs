@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// ANNIVERSARY MENU CARD (AnnivYears; in BarMap.MapComponentOnGUI's chalked price). On the bar's anniversary each
+// signboard by it chalks "N years" in gold under the price, and the fish of the day gives its line up to the first
+// dish the bar ever sold: "since day one: <dish>" (the dish of the house, for a bar from before the first dish was
+// remembered). Hover the bar on that day and the inspect pane says the sign has been chalked for it.
+//
 // THE FIRST DINER RETURNS (firstDiner, firstDinerYear, firstDinerAte; in Finished, Anniversary). The bar remembers
 // who ate its first plate (from now on: a bar that served its first plate before this has nobody to remember), and
 // the world is asked to keep them. On each anniversary evening, if they are alive and not already here, they are
@@ -3154,6 +3159,7 @@ namespace OpenSeas
         public ThingDef firstDish;                  // ANNIVERSARY PLATE: the first dish the bar ever sold
         public int annivPlateYear = -1;             // the year its anniversary plate was last served
         public ThingDef AnnivDish { get { return firstDish ?? house; } }
+        public int AnnivYears { get { return AnniversaryOn ? GenLocalDate.Year(Map) - firstYear : 0; } }      // ANNIVERSARY MENU CARD
         public int firstDoy = -1, firstYear = -1;   // the day of the year and the year of the bar's first plate
         public int annivYear = -1;                  // the year whose anniversary has been announced
         public bool annivCalled;                    // and its visitors sent for
@@ -13885,6 +13891,8 @@ namespace OpenSeas
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
             if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");
+            try { if (AnnivYears > 0 && BarProgress.SignNear(this)) sb.AppendLine("The sign is chalked for the anniversary: " + AnnivYears + (AnnivYears == 1 ? " year" : " years") + (AnnivDish != null ? ", and the first dish, " + AnnivDish.label + ", in place of the fish of the day." : ".")); }      // ANNIVERSARY MENU CARD
+            catch (Exception) { }
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
@@ -16630,6 +16638,14 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         GenMapUI.DrawThingLabel(atOut, "sold out", new Color(1f, 0.5f, 0.4f));
                         under.z -= 0.25f;
                     }
+                    int annivYears = near.AnnivYears;      // ANNIVERSARY MENU CARD
+                    if (annivYears > 0)
+                    {
+                        under.z -= 0.3f;
+                        Vector2 atYears = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                        atYears.y = UI.screenHeight - atYears.y;
+                        GenMapUI.DrawThingLabel(atYears, annivYears + (annivYears == 1 ? " year" : " years"), new Color(0.85f, 0.69f, 0.29f));
+                    }
                     int streak = near.StreakRunning;      // STREAK ON THE SIGN
                     if (streak >= 2)
                     {
@@ -16639,7 +16655,15 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         atStreak.y = UI.screenHeight - atStreak.y;
                         GenMapUI.DrawThingLabel(atStreak, "sold out " + streak + " days running", new Color(1f, 0.85f, 0.55f));
                     }
-                    if (near.dayInStock && BarProgress.FishOfDay != null)
+                    if (annivYears > 0 && near.AnnivDish != null)
+                    {
+                        // ANNIVERSARY MENU CARD: the first dish in place of the fish of the day
+                        under.z -= 0.3f;
+                        Vector2 atFirst = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                        atFirst.y = UI.screenHeight - atFirst.y;
+                        GenMapUI.DrawThingLabel(atFirst, "since day one: " + near.AnnivDish.label, new Color(1f, 0.9f, 0.6f));
+                    }
+                    else if (near.dayInStock && BarProgress.FishOfDay != null)
                     {
                         // CHALK THE DAY'S CATCH
                         under.z -= 0.3f;
