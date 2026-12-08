@@ -728,6 +728,9 @@ What it means for the build:
 - A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen
 - Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story
 - The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while
+- Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it
+- The finale at all 24 seen: the projector shows a 25th constellation, new, in the shape of one of the colonists, and the dome names it
+- The crater whale alive giving the layer moonlight, and the blackout shark staying away while it hangs there
 
 ## Done
 
@@ -2028,3 +2031,7 @@ The meteor eel's description says so (and now it is gone "almost" before anyone 
 The tip-up seats: a diver who keeps beside an usher crab in the drowned planetarium for two looks is shown to a seat, once a dive, tips back, and naps under the stars of the sky that never was: rest +35%, "a nap under the stars" (+2).
 At home, a dome jelly in stock by the sushi bar hangs over the dining room like a night sky (a new review hook, +0.1 stars).
 Both creatures' descriptions say so.
+
+### Round 763, The celestial globe
+The celestial globe of the sky that never was: once the colony has seen six of the planetarium's constellations, the next diver to look up is given, once ever, a celestial globe (a new minified art building with its own icon, dark blue with gold stars on a brass stand), with a letter.
+At home it shows, on inspection, how many of the 24 constellations the colony has seen and their names; near a sushi bar it adds 0.01 stars per constellation seen, up to 0.2 (a new review hook).

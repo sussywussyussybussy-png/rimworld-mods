@@ -16,6 +16,11 @@
 //    to a seat, once a dive each (seated): they tip back, look up, and doze under the stars of the sky that never was
 //    (rest + SeatRest), "a nap under the stars" (+2). At home, a dome jelly in stock by the sushi bar hangs over the
 //    dining room like a night sky (Dome, a review hook): DomeStars.
+//  - THE CELESTIAL GLOBE (round 763). When the colony has seen GlobeAt of the constellations, the next diver to look
+//    up is given, once ever (PitLog.neverGlobe), the planetarium's celestial globe of the sky that never was
+//    (OS_PitNeverGlobe, minified, Building_PitNeverGlobe): dark blue, gold stars, on a brass stand. At home it shows the
+//    constellations the colony has seen, gold, and the rest are blank; set near a sushi bar it adds GlobeStarEach stars
+//    a constellation seen (Globe, a review hook), up to GlobeStarMax.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -34,6 +39,9 @@ namespace OpenSeas
         public const string UsherDef = "Fish_Pit_UsherCrab", DomeJellyDef = "Fish_Pit_DomeJelly";
         public const int UsherLooks = 2;
         public const float SeatRest = 0.35f, DomeStars = 0.1f;
+        public const string GlobeDef = "OS_PitNeverGlobe";
+        public const int GlobeAt = 6;
+        public const float GlobeStarEach = 0.01f, GlobeStarMax = 0.2f;
 
         // The constellations of the sky that never was: a name, and what it is said to mean.
         public static readonly string[] Constellations =
@@ -106,6 +114,18 @@ namespace OpenSeas
             bool fresh = log != null && !log.skySeen.Contains(Name(c));
             if (fresh) log.skySeen.Add(Name(c));
             if (fresh) PitThoughts.Give(p, "OS_PitThought_NeverSky");
+            if (log != null && !log.neverGlobe && log.skySeen.Count >= GlobeAt)
+            {
+                log.neverGlobe = true;
+                ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
+                if (gd != null)
+                {
+                    Thing g = ThingMaker.MakeThing(gd, gd.MadeFromStuff ? GenStuff.DefaultStuffFor(gd) : null);
+                    Thing mini = gd.Minifiable ? MinifyUtility.MakeMinified(g) : g;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                    Find.LetterStack.ReceiveLetter("The celestial globe", "When " + p.LabelShort + " looked down again from the dome of the drowned planetarium there was an usher crab at their feet, and behind it, on a little trolley, a globe: dark blue, on a brass stand, a globe not of a world but of a sky, the sky that never was, with its constellations drawn on it in gold. Some of them. The ones the colony has seen. The rest are blank, waiting.\n\n" + p.LabelShort + " has it. At home, it fills in as the colony sees more of the sky; and near a sushi bar it is a thing to dine by.", LetterDefOf.PositiveEvent, new LookTargets(p));
+                }
+            }
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
@@ -138,6 +158,23 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 3f);
                 Messages.Message("An usher crab in the drowned planetarium waved its claw at " + p.LabelShort + " like a little torch and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public static float Globe(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            PitLog log = PitLog.Get;
+            if (log == null || log.skySeen.Count == 0) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and by the window stood a celestial globe of a sky that never was, " + log.skySeen.Count + " of its constellations picked out in gold, which the diners turned and turned between courses";
+                return Math.Min(GlobeStarMax, GlobeStarEach * log.skySeen.Count);
+            }
+            return 0f;
         }
 
         public static float Dome(Building_SushiBar bar, ref string why)
@@ -189,6 +226,20 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // The celestial globe of the sky that never was (round 763): shows the constellations the colony has seen.
+    public class Building_PitNeverGlobe : Building
+    {
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            int n = log != null ? log.skySeen.Count : 0;
+            string mine = "Constellations in gold: " + n + " of " + PitPlanetarium.Constellations.Length;
+            if (n > 0 && log != null) mine += "\n" + string.Join(", ", log.skySeen.ToArray());
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

@@ -13143,6 +13143,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] nightlights at the bar: " + e, 81224073); }
             try { stars += PitFair.Afters(this, ref why); }        // CANDYFLOSS FOR AFTERS (PitFair.cs, round 702)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] candyfloss at the bar: " + e, 81224091); }
+            try { stars += PitPlanetarium.Globe(this, ref why); }        // THE SKY THAT NEVER WAS, ON A GLOBE (PitPlanetarium.cs, round 763)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the never-globe by the bar: " + e, 81224148); }
             try { stars += PitPlanetarium.Dome(this, ref why); }        // A NIGHT SKY OVER THE BAR (PitPlanetarium.cs, round 762)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a dome jelly over the bar: " + e, 81224147); }
             try { stars += PitStore.Specials(this, ref why); }        // MARKED DOWN (PitStore.cs, round 754)
