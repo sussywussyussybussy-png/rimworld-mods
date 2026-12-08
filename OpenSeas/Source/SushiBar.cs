@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LOST TICKET (ticketLost, ticketsLost; in QueueTidy and the seating). When a ticket holder's number is called
+// (NUMBERED TICKETS), one in twenty does not come back: they have lost the ticket, or forgotten what it was for. A note
+// says so ("Number up! ...nobody comes") and they wander off. The seat waits for them a minute (3600 ticks), then the
+// place passes on to the next in line, with no reputation lost and no review: nobody is the worse for it. The
+// inspect pane counts the tickets lost, all told.
+//
 // TICKET IN THE POCKET (ticketShopped, ShopNear; in LookRound and Finished). A ticket holder who looks round (TAKE A
 // NUMBER) may instead, one time in four, wander over to whatever is for sale within twenty-five cells of the bar: a
 // visiting trader who can trade now, or the colony's orbital trade beacon. They look over the wares and buy nothing
@@ -4011,6 +4017,8 @@ namespace OpenSeas
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
         List<int> ticketCalled = new List<int>();           // ids of those whose number has been called (not saved)
+        Dictionary<int, int> ticketLost = new Dictionary<int, int>();     // LOST TICKET: ids of those who did not come back, and when (not saved)
+        public int ticketsLost;
         List<int> queueSnack = new List<int>();             // SNACK BOWL ON THE COUNTER: ids of queuers who have had a portion (not saved)
         public int bowlOffers;
         List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
@@ -4821,6 +4829,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref seats, "seats", LookMode.Reference);
             Scribe_Collections.Look(ref lastReviews, "lastReviews", LookMode.Value);
             Scribe_Collections.Look(ref lastCrests, "lastCrests", LookMode.Value);
+            Scribe_Values.Look(ref ticketsLost, "ticketsLost");
             Scribe_Values.Look(ref nextDiners, "nextDiners");
             Scribe_Values.Look(ref nextRequest, "nextRequest");
             Scribe_Defs.Look(ref wantDef, "wantDef");
@@ -8525,6 +8534,7 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
                     }
                     Pawn first = queue[at];
+                    if (first != null && ticketLost.ContainsKey(first.thingIDNumber)) { full = false; continue; }      // LOST TICKET: the seat waits a minute for them
                     // SEATS FOR TWO
                     Pawn pairHalf = null; int pairAt = -1; bool pairWaits = false;
                     try
@@ -8725,6 +8735,16 @@ namespace OpenSeas
             {
                 Pawn p = queue[i];
                 if (p == null || !BarMap.IsGuest(p) || p.Map != Map || p.jobs.curDriver is JobDriver_DineAtBar) { queue.RemoveAt(i); queued.RemoveAt(i); continue; }
+                int lostAt;
+                if (ticketLost.TryGetValue(p.thingIDNumber, out lostAt))      // LOST TICKET
+                {
+                    if (now - lostAt < 3600) continue;
+                    ticketLost.Remove(p.thingIDNumber);
+                    queue.RemoveAt(i); queued.RemoveAt(i);
+                    ticketsLost++;
+                    MoteMaker.ThrowText(DrawPos, Map, "The place passes on", new Color(0.85f, 0.85f, 0.85f), 3.5f);
+                    continue;
+                }
                 if (bench != null && !queueTea.Contains(p.thingIDNumber) && p.Position.InHorDistOf(bench.Position, 2.9f) && HostAvailable && host.CurJobDef == TendDef && Rand.Chance(0.3f))
                 {
                     Thing pot = Tea();
@@ -8780,6 +8800,22 @@ namespace OpenSeas
                 if (tickets && bench != null && !ticketCalled.Contains(p.thingIDNumber))
                 {
                     ticketCalled.Add(p.thingIDNumber);
+                    if (!BanquetOn && Rand.Chance(0.05f))      // LOST TICKET
+                    {
+                        try
+                        {
+                            if (ticketLost.Count > 40) ticketLost.Clear();
+                            ticketLost[p.thingIDNumber] = now;
+                            MoteMaker.ThrowText(DrawPos, Map, "Number up! ...nobody comes", new Color(1f, 0.9f, 0.5f), 4f);
+                            Sound("OS_Bar_HandBell");
+                            IntVec3 off;
+                            Map m = Map;
+                            if (CellFinder.TryFindRandomCellNear(Position, m, 18, delegate(IntVec3 c) { return c.Standable(m) && !c.Fogged(m) && !c.InHorDistOf(Position, 10f) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out off))
+                                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, off), JobCondition.InterruptForced, null, false, true);
+                        }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the lost ticket: " + e, 81223893); }
+                        continue;
+                    }
                     if (!p.Position.InHorDistOf(bench.Position, 2.9f)) { MoteMaker.ThrowText(p.DrawPos, Map, "Number up!", new Color(1f, 0.9f, 0.5f), 3.5f); Sound("OS_Bar_HandBell"); }
                 }
                 if (p.CurJobDef == JobDefOf.Goto) continue;
@@ -13050,6 +13086,7 @@ if (BarProgress.FishOfDay != null)
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
+            if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
         }
