@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE RUNNER-UP (runnerUp, runnerUntil, runnerTable; in MonthRoll; RunnerUp, RunnerAt; StatPart_RunnerUp on
+// CookSpeed, added at startup; OS_RunnerUpRivalry). When the month is rolled and a cook came second to the cook of the
+// month by a single five-star mention, the runner-up takes it to heart: a rivalry memory towards the winner (an
+// opinion of -8 for fifteen days), and for the next quadrum they cook a step faster (+15%) at the bar's nearest
+// cooking counter or stove, chosen then, as if to prove a point. The stat's explanation says why. Saved.
+//
 // TWO MONTHS RUNNING (portraits; in MonthRoll; HangPortrait; Building_CookPortrait, OS_CookPortrait; in Finished's
 // admirer tip). A cook who is the bar's cook of the month two quadrums in a row has their portrait hung by the bar:
 // a small framed picture (beauty), set on a free cell within a few steps of the bar, or left beside it to be moved
@@ -3045,6 +3051,9 @@ namespace OpenSeas
         public int monthOf = -1, cookOfMonthFives;              // the quadrum being counted (days passed / 15)
         public string cookOfMonth;                              // last quadrum's winner, or null
         public List<string> portraits = new List<string>();     // TWO MONTHS RUNNING: the cooks whose portrait hangs here
+        public string runnerUp;                                 // THE RUNNER-UP: second by one, and where they cook faster, until when
+        public int runnerUntil = -1;
+        public Building_WorkTable runnerTable;
         public List<string> praiseNames = new List<string>();   // cooks named in five-star reviews
         public List<int> praiseFives = new List<int>();         // and how many such reviews each has
         public string fanOf;                        // an admirer is coming for anything by this cook
@@ -4975,6 +4984,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookOfMonth, "cookOfMonth");
             Scribe_Values.Look(ref cookOfMonthFives, "cookOfMonthFives");
             Scribe_Collections.Look(ref portraits, "osPortraits", LookMode.Value);
+            Scribe_Values.Look(ref runnerUp, "osRunnerUp");
+            Scribe_Values.Look(ref runnerUntil, "osRunnerUntil", -1);
+            Scribe_References.Look(ref runnerTable, "osRunnerTable");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && portraits == null) portraits = new List<string>();
             Scribe_Values.Look(ref fanOf, "fanOf");
             Scribe_Values.Look(ref fanUntil, "fanUntil");
@@ -7811,6 +7823,10 @@ namespace OpenSeas
             string best = null; int most = 0;
             for (int i = 0; i < monthNames.Count && i < monthFives.Count; i++)
                 if (monthFives[i] > most) { most = monthFives[i]; best = monthNames[i]; }
+            string second = null; int secondMost = 0;      // THE RUNNER-UP
+            for (int i = 0; i < monthNames.Count && i < monthFives.Count; i++)
+                if (monthNames[i] != best && monthFives[i] > secondMost) { secondMost = monthFives[i]; second = monthNames[i]; }
+            if (secondMost != most - 1 || secondMost <= 0) second = null;
             monthNames.Clear(); monthFives.Clear();
             string was = cookOfMonth;       // TWO MONTHS RUNNING
             cookOfMonth = next ? best : null;
@@ -7821,8 +7837,41 @@ namespace OpenSeas
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookOfTheMonth");
             if (cook != null && th != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(th);
             Messages.Message(cookOfMonth + " is " + Label + "'s cook of the month, named in " + most + (most == 1 ? " five-star review" : " five-star reviews") + " last quadrum. Their name is chalked on the sign.", cook != null ? new LookTargets(cook) : new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            try { if (second != null) RunnerUp(second, cook); }      // THE RUNNER-UP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner-up: " + e, 81223916); }
             try { if (was != null && was == cookOfMonth) HangPortrait(cookOfMonth); }      // TWO MONTHS RUNNING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the portrait by the bar: " + e, 81223915); }
+        }
+
+        // THE RUNNER-UP: second by one. A grudge, and a stove to prove it at.
+        void RunnerUp(string name, Pawn winner)
+        {
+            Pawn p = null;
+            foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == name) { p = c; break; }
+            Building_WorkTable best = null; float bestD = 40f * 40f;
+            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            {
+                Building_WorkTable wt = b as Building_WorkTable;
+                if (wt == null || wt.def.AllRecipes == null) continue;
+                bool cooks = false;
+                for (int i = 0; i < wt.def.AllRecipes.Count && !cooks; i++) cooks = wt.def.AllRecipes[i].workSkill == SkillDefOf.Cooking;
+                if (!cooks) continue;
+                float d = wt.Position.DistanceToSquared(Position);
+                if (d >= bestD) continue;
+                best = wt; bestD = d;
+            }
+            runnerUp = name; runnerTable = best;
+            runnerUntil = Find.TickManager.TicksGame + 15 * Day;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_RunnerUpRivalry");
+            if (p != null && winner != null && th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th, winner);
+            if (p != null) MoteMaker.ThrowText(p.DrawPos, Map, "Second, by one", new Color(1f, 0.7f, 0.5f), 5f);
+            Messages.Message(name + " came second to " + cookOfMonth + " by a single review, and has taken it hard" + (best != null ? ": for the next quadrum they cook faster at " + best.LabelShort + ", to prove a point." : "."), p != null ? new LookTargets(p) : new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // THE RUNNER-UP: is this cook at this counter, in their quadrum?
+        public bool RunnerAt(Pawn p, Thing table)
+        {
+            return p != null && table != null && table == runnerTable && runnerUntil > Find.TickManager.TicksGame && p.LabelShort == runnerUp;
         }
 
         // TWO MONTHS RUNNING: the cook's portrait, once.
@@ -16726,6 +16775,34 @@ if (!DrawStars(bar, screen))
     }
 
     // OPENING UP: go to the post and set out the counter.
+    // THE RUNNER-UP: a step faster at the bar's nearest counter (CookSpeed).
+    public class StatPart_RunnerUp : StatPart
+    {
+        public const float Factor = 1.15f;
+        static bool Applies(StatRequest req)
+        {
+            Pawn p = req.HasThing ? req.Thing as Pawn : null;
+            if (p == null || !p.Spawned || p.CurJob == null || p.Map == null) return false;
+            Thing table = p.CurJob.targetA.Thing;
+            if (!(table is Building_WorkTable)) return false;
+            foreach (Building_SushiBar bar in p.Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar != null && bar.RunnerAt(p, table)) return true;
+            return false;
+        }
+        public override void TransformValue(StatRequest req, ref float val) { if (Applies(req)) val *= Factor; }
+        public override string ExplanationPart(StatRequest req) { return Applies(req) ? "Second by one, and proving a point: x" + Factor.ToStringPercent() : null; }
+        public static void Add()
+        {
+            StatDef stat = DefDatabase<StatDef>.GetNamedSilentFail("CookSpeed");
+            if (stat == null) return;
+            if (stat.parts == null) stat.parts = new List<StatPart>();
+            for (int i = 0; i < stat.parts.Count; i++) if (stat.parts[i] is StatPart_RunnerUp) return;
+            var part = new StatPart_RunnerUp();
+            part.parentStat = stat;
+            stat.parts.Add(part);
+        }
+    }
+
     // TWO MONTHS RUNNING: the portrait of a cook who was cook of the month twice in a row.
     public class Building_CookPortrait : Building
     {

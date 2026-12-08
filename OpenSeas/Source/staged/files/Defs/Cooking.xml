@@ -8008,4 +8008,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     <passability>PassThroughOnly</passability>
   </ThingDef>
 
+
+  <!-- THE RUNNER-UP (round 495; Building_SushiBar.RunnerUp): second to the cook of the month by one review. -->
+  <ThoughtDef>
+    <defName>OS_RunnerUpRivalry</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>beat me by one review</label>
+        <baseOpinionOffset>-8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
