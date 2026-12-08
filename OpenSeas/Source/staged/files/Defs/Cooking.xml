@@ -1338,7 +1338,7 @@
     <description>Rice wine in a small stoneware bottle, clear and a little sweet. It is drunk as beer is, and does what beer does. Kept within reach of a sushi bar it is poured with the plate: diners pay well for it and tip more freely, and now and then one of them has too much.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/Sake</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <rotatable>false</rotatable>
     <stackLimit>25</stackLimit>
@@ -2327,7 +2327,7 @@
     <description>A dark stoneware bottle of soy sauce, salted, pressed and left to work until it is nearly black. It keeps for ever and every trader will take it. A sushi counter makes more condiment sets from a bottle than from the raw beans.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SoySauce</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <stackLimit>50</stackLimit>
     <statBases>
@@ -2432,7 +2432,7 @@
     <description>A pot of clear golden stock, simmered for hours from the trimmings of fine fish and skimmed until nothing clouds it. Nobody eats it as it is. A fish stew made with a pot of it is a step finer than one made with water. It keeps for a few days, longer in the cold.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/FishStock</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <tickerType>Rare</tickerType>
     <stackLimit>25</stackLimit>
