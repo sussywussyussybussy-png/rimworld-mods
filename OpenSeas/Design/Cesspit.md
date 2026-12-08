@@ -596,6 +596,9 @@ What it means for the build:
 - A diver who bumps back: a diver with high melee and a dodgem ray have a proper go, a bumping contest, and the loser is knocked down laughing.
 - Dodgem ray leather at home: red and chrome-spotted, makes a jacket that looks like a fairground car.
 - At the sushi bar, a dodgem ray plate that slides about the table (a joke dish).
+- A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
+- Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.
+- A ticket with a lucky number: one in fifty is golden and wins the top prize at once.
 
 ## Done
 
@@ -1631,3 +1634,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The dodgems (PitFair.Dodgems): by day a dodgem ray within one and a half cells of a diver bumps them, one time in three a look: knocked a cell away from the ray ("*bonk!*", +0.05 joy), and the first bump of a dive gives "bumped by a dodgem ray" (+2) and a message.
 - A dodgem ray beside a barker shark bumps it still for a few seconds ("*BONK*"). The sharks come by night and the rays by day, so this only happens when both are about, around dusk and dawn.
 - New memory: bumped.
+
+### Round 708, fair tickets and prizes
+- Fair tickets (OS_PitFairTicket, stacks to 50, Graphic_StackCount art for one, a few, a pile): every go at the drowned fairground drops one at the diver's feet (PitFair.Ticket): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems.
+- At home, ten tickets in one stack cash in for a prize (CompUseEffect_PitTickets): a named goldfish in a bag, a drowned stamp (a random design, for the album), chocolate, beer, or candyfloss jelly.

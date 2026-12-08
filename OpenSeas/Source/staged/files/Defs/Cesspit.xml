@@ -10356,6 +10356,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- round 708: a ticket from the drowned fairground (PitFair) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFairTicket</defName>
+    <label>fair ticket</label>
+    <description>A little red paper ticket from the drowned fairground, soft from the water, printed ADMIT ONE and numbered. One comes out for every go at the fair: a ride on the carousel, a ring over a hoopla crab, the ghost train, the hall of mirrors, the dodgems.\n\nTen in one stack can be cashed in, at home, for a prize off the top shelf.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFairTicket</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Cash in ten tickets</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitTickets</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

@@ -35,6 +35,10 @@
 //    BumpOdds a look: they are knocked a cell sideways ("*bonk!*", BumpJoy), and the first bump of a dive gives
 //    "bumped by a dodgem ray" (+2). And a dodgem ray within BumpReach of a barker shark bumps it too, knocking it
 //    still (SharkBonk ticks): the dodgem rays keep the sharks off the divers, mostly by accident.
+//  - TICKETS (round 708, Ticket). Every go at the fair pays out a ticket (OS_PitFairTicket, dropped at the diver's
+//    feet): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems. At home,
+//    PrizeCost tickets are cashed in at once for a prize off the drowned fair's top shelf (CompUseEffect_PitTickets):
+//    a goldfish in a bag, a drowned stamp, chocolate, beer, or candyfloss jelly.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -103,6 +107,7 @@ namespace OpenSeas
                 mem.ridden.Add(horse.thingIDNumber);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Ride);
                 PitThoughts.Give(p, "OS_PitThought_Carousel");
+                Ticket(p);
                 MoteMaker.ThrowText(horse.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " has climbed onto a painted horse in the drowned fairground and ridden it, round and up and down, holding the brass pole, to the steam organ's three notes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -195,6 +200,7 @@ namespace OpenSeas
                 mem.ghostFollow.Remove(id);
                 mem.ghostRode.Add(id);
                 PitThoughts.Give(p, "OS_PitThought_GhostTrain", 1);
+                Ticket(p);
                 Messages.Message(p.LabelShort + " has followed a ghost-train eel through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -212,6 +218,7 @@ namespace OpenSeas
                 mem.mirrored.Add(p.thingIDNumber);
                 bool laugh = Rand.Chance(0.7f);
                 PitThoughts.Give(p, "OS_PitThought_HallOfMirrors", laugh ? 0 : 1);
+                Ticket(p);
                 MoteMaker.ThrowText(p.DrawPos, map, laugh ? "*ha!*" : "*...who's that?*", 3f);
                 Messages.Message(laugh
                     ? p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
@@ -257,8 +264,24 @@ namespace OpenSeas
                 if (mem.bumped.Contains(p.thingIDNumber)) continue;
                 mem.bumped.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Dodgem");
+                Ticket(p);
                 Messages.Message("A dodgem ray has slid up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and slid off, and come back round for another go. The dodgem rays bump everything: divers, each other, and, now and then, a barker shark, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const string TicketDef = "OS_PitFairTicket";
+        public const int PrizeCost = 10;
+
+        public static void Ticket(Pawn p)
+        {
+            try
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TicketDef);
+                if (def == null || p.MapHeld == null) return;
+                GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*a ticket*", 2f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a fair ticket: " + e, 81224096); }
         }
 
         public const string JellyDef = "Fish_Pit_CandyflossJelly";
@@ -329,6 +352,7 @@ namespace OpenSeas
                 CompPitGoldfish c = fish.TryGetComp<CompPitGoldfish>();
                 if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; c.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
                 GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
+                Ticket(p);
                 Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -455,6 +479,58 @@ namespace OpenSeas
             if (wonTick < 0) return null;
             int days = (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay;
             return "Won at hoopla" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", " + (days == 0 ? "today" : days == 1 ? "a day ago" : days + " days ago") + ". It is still going round its bag" + (days >= Outgrow - 5 ? ", and it is getting rather big for it." : ".");
+        }
+    }
+
+    // cashing in the drowned fair's tickets for a prize (round 708)
+    public class CompUseEffect_PitTickets : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (parent.stackCount < PitFair.PrizeCost) return "It takes " + PitFair.PrizeCost + " tickets in one stack for a prize.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null || parent.stackCount < PitFair.PrizeCost) return;
+                IntVec3 at = usedBy.PositionHeld;
+                if (parent.stackCount == PitFair.PrizeCost) parent.Destroy(DestroyMode.Vanish); else parent.SplitOff(PitFair.PrizeCost).Destroy(DestroyMode.Vanish);
+                Thing prize = null; string what;
+                int k = Rand.Range(0, 5);
+                if (k == 0)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.GoldfishDef);
+                    prize = d != null ? ThingMaker.MakeThing(d) : null;
+                    CompPitGoldfish c = prize != null ? prize.TryGetComp<CompPitGoldfish>() : null;
+                    if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = usedBy.LabelShort; c.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
+                    what = "a goldfish in a bag" + (c != null ? ", which " + usedBy.LabelShort + " has called " + c.name : "");
+                }
+                else if (k == 1)
+                {
+                    var made = new List<Thing>();
+                    PitPost.Peel(made);
+                    prize = made.Count > 0 ? made[0] : null;
+                    CompPitStamp s = prize != null ? prize.TryGetComp<CompPitStamp>() : null;
+                    what = "a drowned stamp" + (s != null && s.Name != null ? ", " + s.Name : "");
+                }
+                else
+                {
+                    string[] defs = { "Chocolate", "Beer", PitFair.JellyDef };
+                    string[] words = { "a box of chocolates", "a crate of beer", "a stick of candyfloss jelly" };
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defs[k - 2]);
+                    if (d != null) { prize = ThingMaker.MakeThing(d); prize.stackCount = Math.Min(d.stackLimit, k == 4 ? 4 : 6); }
+                    what = words[k - 2];
+                }
+                if (prize != null) GenPlace.TryPlaceThing(prize, at, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*a prize!*", 3f);
+                Messages.Message(usedBy.LabelShort + " has counted out " + PitFair.PrizeCost + " tickets from the drowned fairground, damp and stuck together, and handed them over to nobody, and there on the table is the prize: " + what + ".", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cashing in fair tickets: " + e, 81224097); }
         }
     }
 }
