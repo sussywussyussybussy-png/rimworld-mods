@@ -7567,4 +7567,23 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </comps>
   </ThingDef>
+
+  <!-- THE CHIME RINGS (SushiBar.cs, ChimeRings): the summer wind chime stirs in the wind. -->
+  <SoundDef>
+    <defName>OS_Bar_WindChime</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/WindChime1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/WindChime2</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>28</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.03</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

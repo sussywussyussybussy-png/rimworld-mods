@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE CHIME RINGS (chimeUntil; ChimeRings from BarTick; OS_Bar_WindChime; in PatienceAt). The wind chime the bar
+// wears in summer (SEASONAL DRESS FOR THE BAR) rings when there is wind. In summer, while the bar is open, once an
+// hour, if the wind on the map is up (the game's wind speed 0.6 or more), one hour in three the chime stirs: a soft
+// sound of thin tubes, a note over the bar, and for that hour diners waiting at the bar are a fifth more patient.
+//
 // STOLEN LUCK (stolenCoin; Pocket from Finished for the rival's diner; CoinForSale from BarTick). The rival's
 // paid diner (A RIVAL'S DINER) now and then (one visit in two) tries to pocket the framed coin hanging within six
 // cells of the bar. A host at their post may catch them at it: more likely the better their eyes and the higher
@@ -4353,6 +4358,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref grownBy, "grownBy");
             Scribe_Values.Look(ref framedFirsts, "framedFirsts");
             Scribe_Deep.Look(ref stolenCoin, "stolenCoin");
+            Scribe_Values.Look(ref chimeUntil, "chimeUntil", -1);
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
@@ -5025,6 +5031,8 @@ namespace OpenSeas
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
             if (FishGlowing) p = p * 4 / 3;       // THE FISH THAT ORDERS
             try { if (ChoirOn) p = p * 5 / 4; }        // EEL CHOIR
+            catch (Exception) { }
+            try { if (ChimeOn) p = p * 6 / 5; }        // THE CHIME RINGS
             catch (Exception) { }
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
@@ -5831,6 +5839,17 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE CHIME RINGS
+        public int chimeUntil = -1;
+        public bool ChimeOn { get { return chimeUntil > Find.TickManager.TicksGame; } }
+        void ChimeRings(int now)
+        {
+            if (now % 2500 >= 250 || !open || !Hours || BarProgress.SeasonIndex(Map) != 1) return;
+            if (Map.windManager == null || Map.windManager.WindSpeed < 0.6f || !Rand.Chance(1f / 3f)) return;
+            chimeUntil = now + 2500;
+            Sound("OS_Bar_WindChime");
+            MoteMaker.ThrowText(DrawPos, Map, "The chime rings in the wind", new Color(0.8f, 0.95f, 1f), 3f);
+        }
         // STOLEN LUCK
         public Thing stolenCoin;
         void Pocket(Pawn diner)
@@ -7171,6 +7190,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { ChimeRings(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the chime rings: " + e, 81223832); }
             try { CoinForSale(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stolen coin for sale: " + e, 81223831); }
             try { CatGift(now); }
@@ -11454,6 +11475,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (ChimeOn) sb.AppendLine("The wind chime is ringing: diners waiting are a fifth more patient this hour.");
             if (stolenCoin != null) sb.AppendLine("The framed coin was stolen: it will turn up with the next trader to come here.");
             if (GrownHere) sb.AppendLine(grownBy + "'s grown cat is in a basket on the counter: a quarter star on every plate tonight.");
             if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
