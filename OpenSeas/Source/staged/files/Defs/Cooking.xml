@@ -7901,4 +7901,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE FOUNDER'S TOAST (round 468; Building_SushiBar.FoundersToast). -->
+  <ThoughtDef>
+    <defName>OS_FoundersToast</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>toasted as the founder</label>
+        <description>The whole room at the bar stood up and raised a glass to me, because I served the very first plate there. I did not know where to look.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

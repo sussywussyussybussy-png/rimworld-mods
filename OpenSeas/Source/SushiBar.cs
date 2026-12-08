@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE FOUNDER'S TOAST (founder, toastYear; FoundersToast in Anniversary; OS_FoundersToast). The bar remembers which
+// host served its first plate (from now on; older bars do not know). On every anniversary evening, from the party hour,
+// the room raises a glass to them once: if the founder is still of the colony and at the bar's map, awake, they are
+// toasted to their face and carry it for a week (+12, and nobody else gets anything). If they are away, the room
+// toasts their empty stool; if they are dead, a glass is poured out for them on the counter. A mote and a message
+// either way. The inspect pane names the founder.
+//
 // YEAR PLATES (CompPlaque.years, PostPrintOnto; PlaqueYears, AddYearPlate in Anniversary; Institution; after the
 // review's clamp). Every anniversary after the first, the bar's founding plaque (within six cells, cut with its name)
 // gets one more year plate: a brass stud in a row under it, up to ten drawn. The plaque says how many years it has.
@@ -4660,6 +4667,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
             Scribe_Values.Look(ref paintKey, "paintKey", -1);
             Scribe_References.Look(ref painter, "painter");
+            Scribe_References.Look(ref founder, "founder", true);
+            Scribe_Values.Look(ref toastYear, "toastYear", -1);
             Scribe_Values.Look(ref priceWarDay, "priceWarDay", -1);
             Scribe_Values.Look(ref priceWarDays, "priceWarDays");
             Scribe_Collections.Look(ref seasonRegs, "seasonRegs", LookMode.Reference);
@@ -8755,6 +8764,33 @@ namespace OpenSeas
         public int ironDay = -1;                    // THE IRON AT THE BAR: the day its story was last told
         List<int> annivFed = new List<int>();       // regulars who have had their plate on the house this anniversary (not saved)
 
+        // THE FOUNDER'S TOAST
+        public Pawn founder;
+        public int toastYear = -1;
+        void FoundersToast(int year)
+        {
+            if (toastYear == year || founder == null) return;
+            toastYear = year;
+            int years = year - firstYear;
+            string yrs = years + (years == 1 ? " year" : " years");
+            if (founder.Dead)
+            {
+                MoteMaker.ThrowText(DrawPos, Map, "To absent friends", new Color(0.85f, 0.85f, 0.95f), 6f);
+                Messages.Message("At " + Label + " a glass is poured out on the counter for " + founder.LabelShort + ", who served its first plate " + yrs + " ago and did not live to see this one.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (founder.Faction != Faction.OfPlayer) return;
+            if (!founder.Spawned || founder.Map != Map || !founder.Awake())
+            {
+                MoteMaker.ThrowText(DrawPos, Map, "To the empty stool", new Color(1f, 0.9f, 0.7f), 6f);
+                Messages.Message("The room at " + Label + " toasts the empty stool of " + founder.LabelShort + ", who served its first plate " + yrs + " ago and is not here tonight.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_FoundersToast");
+            if (t != null && founder.needs != null && founder.needs.mood != null) founder.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(founder.DrawPos, Map, "To the founder!", new Color(1f, 0.85f, 0.45f), 6f);
+            Messages.Message("The whole room at " + Label + " raises a glass to " + founder.LabelShort + ", who served its very first plate " + yrs + " ago.", new LookTargets(founder), MessageTypeDefOf.PositiveEvent, false);
+        }
         // YEAR PLATES
         CompPlaque OwnPlaque()
         {
@@ -8845,6 +8881,8 @@ namespace OpenSeas
                 if (Regulars.Bring(this, r)) came++;
             }
             if (came > 0) Messages.Message(came + (came == 1 ? " regular has" : " regulars have") + " come to " + Label + " for its anniversary.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            try { FoundersToast(GenLocalDate.Year(Map)); }      // THE FOUNDER'S TOAST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the founder's toast: " + e, 81223884); }
         }
 
         // ---- a regular's birthday
@@ -12296,7 +12334,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plates milestone: " + e, 81223596); }
             try { FirstCoin(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin: " + e, 81223555); }
-            if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; }
+            if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; founder = host; }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
             try { if (!feast && quality >= (int)QualityCategory.Masterwork) Ringed(); }      // RING OF THE HOUSE
@@ -12828,6 +12866,7 @@ if (BarProgress.FishOfDay != null)
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
+            if (founder != null) sb.AppendLine("Founder: " + founder.LabelShort + " served the first plate" + (founder.Dead ? " (gone now)." : "."));      // THE FOUNDER'S TOAST
             if (PlaqueYears > 0) sb.AppendLine("Year plates under the plaque: " + PlaqueYears + (Institution ? " (an institution: walk-ins never leave less than two stars)." : "."));      // YEAR PLATES
             if (Painted) sb.AppendLine("The signboard was repainted by hand this season" + (painter != null ? " by " + painter.LabelShort : "") + " (3% more).");      // PAINTED BY HAND
             if (lemons > 0) sb.AppendLine("Fried plates with citron squeezed over at the bar: " + lemons + ".");      // LEMON ON THE SIDE
