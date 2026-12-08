@@ -16,6 +16,9 @@
 //    shark within Cowed of him stops, and no cage opened has the man-eater in it); and a diver who stays beside him
 //    (within PatReach) PatLooks looks pats him: "patted old jumbo" (+4), once a dive each, and he leans on them. A
 //    letter the first time.
+//  - JUMBO'S BROOM (round 713). Old jumbo butchered leaves his long grey whiskers, already bound to a stick as if he
+//    knew (OS_PitJumboBroom). Once a day a colonist sweeps with it (CompUseEffect_PitJumboBroom): every bit of filth
+//    within SweepRadius is gone, and some sawdust nobody can see besides.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -103,7 +106,8 @@ namespace OpenSeas
             return 0f;
         }
 
-        public const float Cowed = 8f, PatReach = 2f;
+        public const string BroomDef = "OS_PitJumboBroom";
+        public const float Cowed = 8f, PatReach = 2f, SweepRadius = 9f;
         public const int CowedTicks = 400, PatLooks = 3;
         static FishPawn jumbo;
 
@@ -202,5 +206,56 @@ namespace OpenSeas
         }
 
         public override string LabelNoCount { get { return words.NullOrEmpty() ? base.LabelNoCount : base.LabelNoCount + ": " + words; } }
+    }
+
+    // old jumbo's whisker broom (round 713): once a day it sweeps everything near clean
+    public class CompPitJumboBroom : ThingComp
+    {
+        public int last = -999999;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref last, "osBroomLast", -999999);
+        }
+
+        public bool Ready { get { return Find.TickManager.TicksGame - last >= GenDate.TicksPerDay; } }
+
+        public override string CompInspectStringExtra() { return Ready ? "Ready to sweep." : "It has swept today."; }
+    }
+
+    public class CompProperties_PitJumboBroom : CompProperties { public CompProperties_PitJumboBroom() { compClass = typeof(CompPitJumboBroom); } }
+
+    public class CompUseEffect_PitJumboBroom : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitJumboBroom b = parent.TryGetComp<CompPitJumboBroom>();
+            if (b != null && !b.Ready) return "It has swept already today.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitJumboBroom b = parent.TryGetComp<CompPitJumboBroom>();
+                if (b != null) b.last = Find.TickManager.TicksGame;
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                var filth = new List<Thing>();
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(usedBy.PositionHeld, PitMenagerie.SweepRadius, true))
+                {
+                    if (!c.InBounds(map)) continue;
+                    List<Thing> here = c.GetThingList(map);
+                    for (int i = 0; i < here.Count; i++) if (here[i] is Filth) filth.Add(here[i]);
+                }
+                for (int i = 0; i < filth.Count; i++) filth[i].Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*swish, swish*", 3f);
+                Messages.Message(usedBy.LabelShort + " has swept round with old jumbo's whisker broom, and " + (filth.Count == 0 ? "there was nothing to sweep, but it swept anyway, and something nobody could see went out of the door in a little cloud." : "it's all gone, " + filth.Count + " lots of it, and some sawdust nobody could see besides, out of the door in a little cloud."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's broom: " + e, 81224103); }
+        }
     }
 }

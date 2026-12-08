@@ -10573,6 +10573,41 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 713: old jumbo's whisker broom (PitKeepsakes, PitMenagerie) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitJumboBroom</defName>
+    <label>jumbo's broom</label>
+    <description>Old jumbo's whiskers, long and grey and stiff as wire, bound with twine to a short wooden stick, as if he had known what they would be for. It belonged to the drowned menagerie's sweeper once, maybe; or he did.\n\nOnce a day a colonist can sweep round with it, and every bit of mess within nine cells is gone.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitJumboBroom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitJumboBroom" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Sweep with it</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitJumboBroom</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

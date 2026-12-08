@@ -614,6 +614,9 @@ What it means for the build:
 - Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.
 - Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
 - Patting him on three separate dives makes him follow that diver about the layer.
+- The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
+- The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.
+- A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.
 
 ## Done
 
@@ -1673,3 +1676,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 712, old jumbo alive
 - Old jumbo alive (PitMenagerie.Jumbo): while the rare visitor is on the drowned menagerie, any menagerie tiger shark within eight cells of him is held still (cowed), and no cage opened has the man-eater in it. A letter the first time (toldJumbo).
 - A diver who stays within two cells of him three looks pats him: "patted old jumbo" (+4, two days), once a dive each (patting, patted), and he leans on them ("*leans*").
+
+### Round 713, jumbo's whisker broom
+- Old jumbo dead: butchered, he leaves jumbo's broom (OS_PitJumboBroom, PitKeepsakes), his long grey whiskers bound to a stick. Once a day a colonist sweeps round with it (CompUseEffect_PitJumboBroom, CompPitJumboBroom for the day's wait): every bit of filth within nine cells is gone ("*swish, swish*"), with a message counting it.
+- Art: PitJumboBroom, a wooden stick bound with twine and a fan of grey whiskers.
