@@ -4208,6 +4208,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HarpSeal</defName>
+    <label>harp seal</label>
+    <description>A silver-grey seal with a black mark across its back like a harp. In the ice grotto by day they haul out on the ice ledges in rows, and their white-furred pups lie between them like snow that has eyes.\n\nFound nowhere but the cesspit. Dark, rich meat and a good deal of fat; the oil burns clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HarpSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SnowCrab</defName>
+    <label>snow crab</label>
+    <description>A pale orange crab with long thin legs, that comes out across the ice grotto's floor at night in thousands, walking slowly in the cold, all the same way, as if it were going somewhere.\n\nFound nowhere but the cesspit. Sweet white meat in long legs; the best crab in the pit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SnowCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Icefish</defName>
+    <label>crocodile icefish</label>
+    <description>A pale, see-through fish with a long flat snout like a crocodile's and no red in its blood at all: it runs clear. It lies on the brinicle field's salt by day, so still and so cold that the brine does not freeze it.\n\nFound nowhere but the cesspit. White, clean and delicate; the blood, when it is bled, is clear as water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Icefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GiantSeaSpider</defName>
+    <label>giant sea spider</label>
+    <description>A sea spider with legs as wide as a table, pale and knobbed, so thin it has no room for a stomach: its gut runs down its legs. It picks its way over the brinicle field at night and sucks what it finds through a straw of a mouth.\n\nFound nowhere but the cesspit. There is almost nothing to eat; it is caught to be looked at.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GiantSeaSpider</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bowhead</defName>
+    <label>bowhead whale</label>
+    <description>A great black whale with no fin on its back and a white chin, and a skull like an arch that it breaks ice with from below. It sings in the aurora shelf by day, low long songs that go through a diver's chest, and it is two hundred years old.\n\nFound nowhere but the cesspit. A whale's worth of dark meat, and the old way to eat it is the skin and fat raw, which cooks still call a feast.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bowhead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlimmerSquid</defName>
+    <label>glimmer squid</label>
+    <description>A squid as clear as water with lights all through it that change colour, green to blue to violet, in the same moving curtains as the floor of the aurora shelf. At night a shoal of them is a little aurora of its own.\n\nFound nowhere but the cesspit. Sweet and tender; the lights fade on the plate from green to violet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlimmerSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

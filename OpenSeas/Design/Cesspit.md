@@ -126,6 +126,7 @@ What it means for the build:
     each; the blazing reef (summer) has three of each as well. The other summer, autumn and winter biomes are next.
     Round 563: the sunken city, the jellyfish bloom and the lava gardens (summer) have three of each.
     Round 565: the kelp cathedral, the amber trench and the tar pits (autumn) too.
+    Round 567: the ice grotto, the brinicle field and the aurora shelf (winter) too.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -279,6 +280,9 @@ What it means for the build:
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
 - A cookiecutter bite leaves a round scar: a permanent cosmetic hediff ("cookiecutter scar") and a small "survived the pit" mood once.
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
+- The bowhead's song: by day on the aurora shelf, a low whale song now and then that gives divers who hear it a small good mood.
+- Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
+- A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 
 ## Done
 
@@ -630,3 +634,10 @@ Scratchpad tool addc.py finds a roster by any unique member now.
 The pitch lamprey fastens on (PitLamprey.cs): a pitch lamprey hunting a diver, once beside them, has a 35% chance each check (every 250 ticks) to fasten onto their suit. It leaves the water and the diver gets OS_PitLamprey ("pitch lamprey attached"): a little pain, and blood loss every 600 ticks (about 0.1 an hour).
 It is tendable: a doctor, or the diver themself, tending it cuts it off, and the lamprey drops beside them as a fish. Out of the cesspit's water it lets go by itself. A diver carries only one at a time.
 ErrorOnce ids 81223975 and 81223976.
+
+### Round 567, Thirds: the ice grotto, the brinicle field and the aurora shelf fill out
+Thirds for three winter biomes: each now has three creatures by day and three by night.
+The ice grotto: harp seals (silver-grey with a black harp mark, hauled out on the ledges with their white pups, by day) and snow crabs (long-legged pale orange crabs walking across the floor in thousands at night).
+The brinicle field: crocodile icefish (see-through fish with clear blood and a crocodile snout, lying on the salt by day) and giant sea spiders (table-wide, their gut running down their legs, picking over the field at night).
+The aurora shelf: bowhead whales (great black finless whales, two hundred years old, singing by day) and glimmer squid (clear squid whose lights ripple green to violet like the floor, in shoals at night).
+Art: the sea spider drawer takes a leg thickness now; the giant sea spider and the moon spider (re-rendered) no longer have legs that read as black lines.

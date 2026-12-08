@@ -65,7 +65,7 @@ namespace OpenSeas
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
                 A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion", "Fish_Pit_Garibaldi"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel", "Fish_Pit_HornShark")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
-                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus")),
+                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale", "Fish_Pit_HarpSeal"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus", "Fish_Pit_SnowCrab")),
             // ---- layer 2
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
                 A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish")),
@@ -74,7 +74,7 @@ namespace OpenSeas
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
                 A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon")),
             new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
-                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal")),
+                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
                 A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Hatchetfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_SixgillShark")),
@@ -83,7 +83,7 @@ namespace OpenSeas
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
                 A("Fish_Pit_AmberAmmonite", "Fish_Pit_Anomalocaris", "Fish_Pit_Orthocone"), A("Fish_Pit_IronclawScorpion", "Fish_Pit_Ichthyosaur", "Fish_Pit_Liopleurodon")),
             new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
-                A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca")),
+                A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga", "Fish_Pit_Bowhead"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca", "Fish_Pit_GlimmerSquid")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
                 A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab")),

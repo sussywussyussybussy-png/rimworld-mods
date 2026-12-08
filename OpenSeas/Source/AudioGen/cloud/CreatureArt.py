@@ -534,15 +534,15 @@ def krill_side(p): shrimp_side(p, C('f4c8d4', 170), C('ff7070'), C('8fe8ff'))
 def krill_top(p): shrimp_top(p, C('f4c8d4', 170), C('ff7070'), C('8fe8ff'))
 
 # ---- the choir sea spider: a thin body and eight very long jointed legs
-def seaspider_top(p, body=C('e8e0cc'), joint=C('a89878')):
+def seaspider_top(p, body=C('e8e0cc'), joint=C('a89878'), thick=1.0):
     for s in (-1, 1):
         for k in range(4):
             y = 0.18 - k * 0.12
             a = math.radians(-35 + k * 28) if s > 0 else math.pi - math.radians(-35 + k * 28)
             knee = (s * 0.08 + math.cos(a) * 0.45, y + math.sin(a) * 0.45 - 0.18)
             foot = (knee[0] + math.cos(a) * 0.38, knee[1] + 0.42)
-            p.part(tube([(s * 0.06, y), knee], [0.026, 0.022]), body, rim=0.05)
-            p.part(tube([knee, ((knee[0] + foot[0]) / 2, (knee[1] + foot[1]) / 2 - 0.04), foot], [0.022, 0.018, 0.008]), body, rim=0.05)
+            p.part(tube([(s * 0.06, y), knee], [0.026 * thick, 0.022 * thick]), body, rim=0.05)
+            p.part(tube([knee, ((knee[0] + foot[0]) / 2, (knee[1] + foot[1]) / 2 - 0.04), foot], [0.022 * thick, 0.018 * thick, 0.008 * thick]), body, rim=0.05)
             p.dot(knee[0], knee[1], 0.03, joint, ol=OL)
     for k in range(4):
         p.part(ell(0, 0.18 - k * 0.12, 0.07, 0.07), body)
@@ -857,7 +857,7 @@ def comet_top(p): coralback_top(p, C('2a2840'), C('1e1c2e'), False, C('e8c860'))
 def starwhale_side(p): mourningwhale_side(p, C('1a2448'), C('3a4a78'), C('fff0b0'))
 def starwhale_top(p): mourningwhale_top(p, C('1a2448'), C('3a4a78'), C('fff0b0'))
 def bonescorp_top(p): seascorpion_top(p, C('d8ccb0'), C('a89878'))
-def moonspider_top(p): seaspider_top(p, C('c8ccd8'), C('8a90a8'))
+def moonspider_top(p): seaspider_top(p, C('c8ccd8'), C('8a90a8'), 2.0)
 def mawnewt_top(p): newt_top(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
 def mawnewt_side(p): newt_side(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
 
@@ -1436,6 +1436,14 @@ LIOPLEURODON = dict(skin=C('3a4a5a'), belly=C('a8b0b8'), scute=C('2a3440'))
 SPIKE_SALMON = dict(skin=C('6a7a8a'), belly=C('e8a0a0'), fin=C('5a6a7a'), spots=C('2a3038'), jaws=True)
 PITCH_LAMPREY = dict(body=C('1e1a16'), band=C('3a2e22'), crest=C('2a2218'), iris=C('d8a040'), spots=True)
 
+# ---- thirds for the winter layers (round 567)
+HARP_SEAL = dict(fur=C('b8bcc4'), belly=C('e8eaee'), spot=C('1e2024'))
+def snowcrab_top(p): coralback_top(p, C('e8a070'), C('e0905a'), False, C('f4c8a0'))
+ICEFISH = dict(skin=C('dce8f0', 200), belly=C('f4f8fc', 220), fin=C('e8f4ff', 160), jaws=True)
+def giantseaspider_top(p): seaspider_top(p, C('f0e4d0'), C('c8a888'), 2.4)
+BOWHEAD = dict(skin=C('1e2228'), belly=C('3a3e46'), plain=True)
+GLIMMER_SQUID = dict(mantle=C('c8f0e8', 120), arm=C('b0e0e0', 130), glow=C('60ffb0'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1590,6 +1598,12 @@ ALL = {
     'Fish_Pit_Liopleurodon': (lambda p: croc_top(p, **LIOPLEURODON), lambda p: croc_side(p, **LIOPLEURODON)),
     'Fish_Pit_SpikeSalmon': (lambda p: bonyfish_top(p, **SPIKE_SALMON), lambda p: bonyfish_side(p, **SPIKE_SALMON)),
     'Fish_Pit_PitchLamprey': (lambda p: rimeserpent(p, False, **PITCH_LAMPREY), lambda p: rimeserpent(p, True, **PITCH_LAMPREY)),
+    'Fish_Pit_HarpSeal': (lambda p: kelpseal_top(p, **HARP_SEAL), lambda p: kelpseal_side(p, **HARP_SEAL)),
+    'Fish_Pit_SnowCrab': (snowcrab_top, None),
+    'Fish_Pit_Icefish': (lambda p: bonyfish_top(p, **ICEFISH), lambda p: bonyfish_side(p, **ICEFISH)),
+    'Fish_Pit_GiantSeaSpider': (giantseaspider_top, None),
+    'Fish_Pit_Bowhead': (lambda p: mourningwhale_top(p, **BOWHEAD), lambda p: mourningwhale_side(p, **BOWHEAD)),
+    'Fish_Pit_GlimmerSquid': (lambda p: squid_top(p, **GLIMMER_SQUID), lambda p: squid_side(p, **GLIMMER_SQUID)),
 }
 
 def render(name):
