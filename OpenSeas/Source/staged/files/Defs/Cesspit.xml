@@ -3840,6 +3840,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hatchetfish</defName>
+    <label>hatchetfish</label>
+    <description>A little fish shaped like the blade of a hatchet, mirror-silver, with lights all along its belly that match the blue from above, so that from below it is not there at all. They hang in shoals over the twilight shelf by day.\n\nFound nowhere but the cesspit. Eaten by the handful, crisp, and the belly lights stay lit a while in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hatchetfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SixgillShark</defName>
+    <label>sixgill shark</label>
+    <description>A big, slow, grey-brown shark with six gill slits where others have five and pale green eyes that catch any light. It lies deep by day and comes up onto the twilight shelf at night to feed, and a diver is food.\n\nFound nowhere but the cesspit. Dark, strong meat, best smoked; an old fish's taste.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SixgillShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PompeiiWorm</defName>
+    <label>pompeii worm</label>
+    <description>A pale worm with a red plume, living in a tube on the side of a brine vent, in water hot enough to cook a fish. Its back is grey with a fleece of something living on it that keeps the heat off.\n\nFound nowhere but the cesspit. Crisp and faintly smoky, eaten in a broth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PompeiiWorm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_YetiCrab</defName>
+    <label>yeti crab</label>
+    <description>A white crab with long arms covered in pale hair, that comes out round the brine vents at night and waves its arms slowly over them, farming what grows in the hair. It eats its own crop.\n\nFound nowhere but the cesspit. Sweet white meat, once the hair is singed off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_YetiCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Fangtooth</defName>
+    <label>fangtooth</label>
+    <description>A small black fish that is mostly head, and the head is mostly teeth: two of them so long it has sockets in its skull to keep them in when it shuts its mouth. It drifts in the pressing dark by day and bites whatever brushes it.\n\nFound nowhere but the cesspit. Little meat, all of it dark; the skull is kept as a curiosity.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Fangtooth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Dragonfish</defName>
+    <label>dragonfish</label>
+    <description>A long black fish without scales, with a glowing barbel at its chin and a red light under each eye that nothing else in the deep can see. It hunts by that red light at night in the pressing dark, and it can see a diver long before the diver can see it.\n\nFound nowhere but the cesspit. Soft black flesh; the red lights are cut out and kept, and glow for days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Dragonfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

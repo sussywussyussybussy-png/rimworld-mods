@@ -120,6 +120,7 @@ What it means for the build:
     Round 556: the drowned sky, the beating heart and the drowned hall now have two by day and two by night; the
     library, the glass garden and the field of bells are next, then the layers' thinnest biomes.
     Round 557: the library, the glass garden and the field of bells too. Every stratum now has two of each.
+    Round 558: the twilight shelf, the brine vents and the pressing dark have three of each now (real deep-sea life).
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -259,6 +260,9 @@ What it means for the build:
 - Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
 - Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
+- Dragonfish red light: a diver hunted by one gets no warning; the dragonfish could be invisible on the map until it is within 3 cells at night.
+- Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
+- Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
 
 ## Done
 
@@ -552,3 +556,10 @@ The drowned library: quillfish (thin dark fish with a pen-nib beak that trim the
 The glass garden: glass snails (clear-shelled snails that polish the flowers by day) and light-eaters (dark slugs with gold fronds that drink the light out of the flowers at night).
 The field of bells: rust stars (starfish that eat the rust off the bells by day) and bell ringers (huge bronze-green groupers that knock on the bells with their heads at night; they leave divers alone).
 Scratchpad tool addc.py now adds a batch of creatures to every file in one go, for the rounds to come.
+
+### Round 558, Thirds: the twilight shelf, the brine vents and the pressing dark fill out
+Thirds for three spring biomes on the layers, all real deep-sea life: each now has three creatures by day and three by night.
+The twilight shelf: hatchetfish (mirror-silver shoals with belly lights, by day) and sixgill sharks (big green-eyed sharks that come up at night and hunt divers).
+The brine vents: pompeii worms (red-plumed worms in tubes on the hot vents, by day) and yeti crabs (white hairy-armed crabs that farm their own hair round the vents at night).
+The pressing dark: fangtooths (small black fish that are mostly teeth, by day) and dragonfish (scaleless black hunters with red eye lights that see divers first, at night).
+Each has a tasting note, like the older pit fish.

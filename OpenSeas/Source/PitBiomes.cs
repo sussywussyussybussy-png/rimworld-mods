@@ -77,7 +77,7 @@ namespace OpenSeas
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
-                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish")),
+                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Hatchetfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_SixgillShark")),
             new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.",
                 A("Fish_Pit_LanternJelly", "Fish_Pit_Mola"), A("Fish_Pit_LionsMane", "Fish_Pit_BoxJelly")),
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
@@ -86,7 +86,7 @@ namespace OpenSeas
                 A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
-                A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby")),
+                A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab")),
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
                 A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm")),
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
@@ -95,7 +95,7 @@ namespace OpenSeas
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
-                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw")),
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider")),
             new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
