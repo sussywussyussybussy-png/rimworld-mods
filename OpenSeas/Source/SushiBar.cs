@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LAMP TURNED DOWN (LockedIn; BarMap.DrawLockDim, in DrawDress and DrawLateLanterns). While a lock-in is going on
+// (THE LOCK-IN, SHOWN: the regular kept on after the door is shut), every bar lantern within the bar's six cells is
+// drawn turned down (a dark veil of its own shape over it, and no late-shift glow), and the bar's seasonal ornament
+// is not drawn, so from outside the room reads as closed. Pictures only.
+//
 // WEDDING TUNE (OS_Bar_ShamisenWedding, ShamisenWedding1.wav from BarAudio.py's wedding_tune(); weddingTuneDay; in
 // Finished and Tune). A fourth phrase kept for wedding parties: slow, stately, rising to a held close. When the first
 // plate of a wedding party is served (the couple have sat down) the musician, if playing, plays it at once, with a
@@ -6545,6 +6550,7 @@ namespace OpenSeas
         public int lockUntil;
         bool lockStaged;
         static JobDef lockSitDef;
+        public bool LockedIn { get { return lockGuest != null && Find.TickManager.TicksGame < lockUntil; } }      // LAMP TURNED DOWN
 
         void StageLockIn()
         {
@@ -13783,7 +13789,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             CellRect view = Find.CameraDriver.CurrentViewRect;
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
             {
-                if (bar == null || !bar.Spawned || !bar.lateOn) continue;
+                if (bar == null || !bar.Spawned || !bar.lateOn || bar.LockedIn) continue;      // LAMP TURNED DOWN: no glow at a lock-in
                 if (lanterns == null) lanterns = map.listerThings.ThingsOfDef(def);
                 for (int i = 0; i < lanterns.Count; i++)
                 {
@@ -14024,6 +14030,30 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             }
         }
 
+        // LAMP TURNED DOWN: the lanterns by a bar where a lock-in is going on, veiled dark in their own shape
+        static Material lockDimMat;
+        void DrawLockDim()
+        {
+            ThingDef def = null;
+            List<Thing> lanterns = null;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || !bar.LockedIn) continue;
+                if (def == null) def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+                if (def == null) return;
+                if (lanterns == null) lanterns = map.listerThings.ThingsOfDef(def);
+                if (lockDimMat == null) lockDimMat = MaterialPool.MatFrom("OpenSeas/Cooking/BarLantern", ShaderDatabase.Transparent, new Color(0.02f, 0.02f, 0.06f, 0.6f));
+                for (int i = 0; i < lanterns.Count; i++)
+                {
+                    Thing t = lanterns[i];
+                    if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map) || !t.Position.InHorDistOf(bar.Position, BarProgress.DecorRadius)) continue;
+                    Vector3 at = t.DrawPos; at.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.01f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(1f, 1f, 1f)), lockDimMat, 0);
+                }
+            }
+        }
         void DrawDress()
         {
             if (dressMats == null)
@@ -14040,7 +14070,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             for (int b = 0; b < bars.Count; b++)
             {
                 Building_SushiBar bar = bars[b];
-                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map)) continue;
+                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map) || bar.LockedIn) continue;      // LAMP TURNED DOWN: the ornament is not lit
                 IntVec2 sz = bar.RotatedSize;
                 Vector3 at = bar.DrawPos;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + sz.x * 0.5f - 0.25f, y, at.z + sz.z * 0.5f + 0.2f), Quaternion.identity, new Vector3(0.8f, 1f, 0.8f)), dressMats[k], 0);
@@ -14167,6 +14197,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the brass plates: " + e, 81223631); }
             try { DrawClosed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
+            try { DrawLockDim(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp turned down: " + e, 81223842); }
             try { DrawDress(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bar's seasonal dress: " + e, 81223557); }
             try { DrawTickets(); }
