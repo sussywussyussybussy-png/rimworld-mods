@@ -10,6 +10,9 @@
 // FISHING THE SLICK (Cells_Post; see Leviathan.cs). The game's fishing work giver lists the cells a colonist may
 // fish from. While a slick lies on that map, and the list has cells within it, only those are offered.
 //
+// FOLLOWING THE NOSE (Catches_Post; see Leviathan.cs): the colonist who smelt the slick today, fishing near it,
+// lands a grade finer and now and then a lump of ambergris.
+//
 // The game's method is found by name; if it is not there the note in the log says so and nothing changes. The
 // patch reads its arguments by position, not by name, so a renamed parameter does not break it.
 // Not tested in the game. C# 5.
@@ -90,6 +93,8 @@ namespace OpenSeas
             {
                 List<Thing> got = __result as List<Thing>;
                 if (who == null || got == null || !who.IsColonist) return;
+                try { LeviathanSea sea = who.Map == null ? null : LeviathanSea.For(who.Map); if (sea != null) sea.FollowedCatch(who, got); }      // FOLLOWING THE NOSE
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] following the nose: " + e, 81223819); }
                 for (int i = 0; i < got.Count; i++)
                 {
                     Thing t = got[i];

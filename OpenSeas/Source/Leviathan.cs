@@ -82,6 +82,13 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// FOLLOWING THE NOSE (Following, noseLumps, noseLumpDay; from FisherEye.Catches_Post). The colonist who caught the
+// slick on the wind today (THE SCRAPER'S NOSE) fishes it better than anyone: they know where the smell is
+// thickest. A catch of theirs landed within ten cells of the slick comes up a grade finer again, on top of what
+// the slick itself gives, and one catch in three brings a small lump of ambergris up with it, tangled in the line
+// (twice a day at most). A note over their head says so, and the catch board's nose line says how many lumps
+// they have brought up today. Only that colonist, only on the day they smelt it, only near the slick.
+//
 // WORD SENT AHEAD (WordAhead, from MapComponentTick every 2500 ticks beside CallAcross; KinLine on the catch
 // board). While a told faction's word of the kin stands (kinWord, THE TRADER'S OWN TALE) the catch board says
 // so. At dusk (19h to 21h) on such a day, a colonist awake out of doors with a shell horn to hand (carried,
@@ -383,7 +390,48 @@ namespace OpenSeas
         {
             if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned || nosePawn.Map != map) return null;
             string way = Bearing(nosePawn);
-            return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.");
+            return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.")
+                + (noseLumpDay == GenDate.DaysPassed && noseLumps > 0 ? " Following it, they have brought up " + noseLumps + (noseLumps == 1 ? " lump" : " lumps") + " of ambergris on the line today." : "");
+        }
+
+        // FOLLOWING THE NOSE
+        public int noseLumps;
+        public int noseLumpDay = -1;
+        public const int NoseLumpsADay = 2;
+        public bool Following(Pawn p)
+        {
+            if (p == null || !SlickOn || noseDay != GenDate.DaysPassed || nosePawn != p || !p.Spawned || p.Map != map) return false;
+            Vector3 at = SlickPos;
+            float dx = p.Position.x + 0.5f - at.x, dz = p.Position.z + 0.5f - at.z;
+            return dx * dx + dz * dz <= 100f;
+        }
+        public void FollowedCatch(Pawn p, List<Thing> got)
+        {
+            if (got == null || !Following(p)) return;
+            bool finer = false;
+            for (int i = 0; i < got.Count; i++)
+            {
+                CompFishGrade c = got[i] == null ? null : got[i].TryGetComp<CompFishGrade>();
+                if (c == null || c.grade >= FishGrade.Legendary) continue;
+                c.grade = FishGrade.Clamp(c.grade) + 1;
+                c.look = FishGrade.RollLook(c.grade);
+                finer = true;
+            }
+            if (noseLumpDay != GenDate.DaysPassed) { noseLumpDay = GenDate.DaysPassed; noseLumps = 0; }
+            ThingDef amber = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            if (amber != null && noseLumps < NoseLumpsADay && Rand.Chance(1f / 3f))
+            {
+                Thing lump = ThingMaker.MakeThing(amber);
+                lump.stackCount = 1;
+                if (GenPlace.TryPlaceThing(lump, p.Position, map, ThingPlaceMode.Near))
+                {
+                    noseLumps++;
+                    MoteMaker.ThrowText(p.DrawPos, map, "Ambergris on the line", new Color(0.95f, 0.9f, 0.7f), 5f);
+                    Messages.Message(p.LabelShort + " followed the smell to where the slick is thickest, and a lump of ambergris came up tangled in the line with the catch.", new LookTargets(lump), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+            if (finer) MoteMaker.ThrowText(p.DrawPos, map, "Following the nose", new Color(0.95f, 0.9f, 0.7f), 3f);
         }
 
         // WORD SENT AHEAD
@@ -820,6 +868,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
+            Scribe_Values.Look(ref noseLumps, "noseLumps");
+            Scribe_Values.Look(ref noseLumpDay, "noseLumpDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && scrapers == null) scrapers = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && calledAway == null) calledAway = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && callers == null) callers = new List<Pawn>();
