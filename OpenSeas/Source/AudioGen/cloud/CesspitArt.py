@@ -1749,6 +1749,20 @@ def nightlightshell():
     im.save(OUT + 'PitNightlightShell.png')
 
 
+def rattle():
+    # round 686: a round lumpy pink crab shell, mottled paler, little motion lines either side as if just shaken
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([28, 28, 100, 100], fill=(240, 184, 192, 255), outline=OUTLINE, width=4)
+    for x, y, r in ((50, 48, 9), (76, 56, 8), (58, 76, 10), (82, 82, 6), (42, 70, 6)):              # the lumps
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(248, 208, 216, 255))
+    d.arc([36, 36, 92, 92], 200, 260, fill=(255, 240, 244, 255), width=3)                                # the shine
+    for k in (0, 1, 2):                                                                                  # shaking lines
+        d.arc([8 + k * 6, 40, 40 + k * 6, 88], 120, 240, fill=(200, 200, 210, 255), width=3)
+        d.arc([88 - k * 6, 40, 120 - k * 6, 88], 300, 60, fill=(200, 200, 210, 255), width=3)
+    im.save(OUT + 'PitRattle.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1777,5 +1791,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

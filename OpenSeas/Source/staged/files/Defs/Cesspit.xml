@@ -9590,6 +9590,41 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 686: a rattle crab's shell, a rattle (PitKeepsakes, PitNursery) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitRattle</defName>
+    <label>rattle crab shell</label>
+    <description>The round lumpy pink shell of a rattle crab from the drowned nursery, empty but for the pebbles it carried inside, which rattle when it is moved.\n\nShaken near someone in a mental break that is not violent (wandering sad, hiding, bingeing), it brings them back to themselves, everyone in earshot at once; nobody can stay miserable at a baby's rattle. Then the pebbles fall out, and it is only a shell.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRattle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Shake the rattle</useLabel>
+        <useDuration>60</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitRattle</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

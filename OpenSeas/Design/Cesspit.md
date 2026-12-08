@@ -532,6 +532,8 @@ What it means for the build:
 - Rattle crab shells as rattles: a baby at home given one is happy all day.
 - Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.
 - A rocking horse in the nursery that a diver can ride a little way across the floor and back.
+- A rocking horse in the nursery: a diver who climbs on rocks a little way across the floor and back, and every cradle in the room rocks with it.
+- Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
 
 ## Done
 
@@ -1466,3 +1468,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 685, Afraid of the light
 - Afraid of the light (PitNursery.Nightlights): the bogey shark is the thing under the bed, and it is afraid of the light. At night, one that comes within five cells of a lit diver (within four cells of a living nightlight snail, or carrying a nightlight shell from round 684) stops short and turns away ("*shies from the light*", stunned a moment, so it does not bite). A message the first time (PitMapMemory.toldShy). A reason to carry a nightlight shell down; the shell's description says so.
+
+### Round 686, A rattle
+- A rattle: a butchered rattle crab leaves its shell, pebbles and all (OS_PitRattle, PitKeepsakes; stacks to ten). Shaken (CompUseEffect_PitRattle), every colonist within fourteen cells who is in a mental break that is not violent (wandering sad, hiding, bingeing and the rest; not berserk or the like) snaps out of it: nobody can stay miserable at a baby's rattle. Used up: the pebbles fall out. Can only be used when someone in earshot needs it.
+- Icon: a round lumpy pink shell with shaking lines either side.

@@ -23,6 +23,9 @@
 //  - AFRAID OF THE LIGHT (round 685, Nightlights). At night a bogey shark that comes within five cells of a lit diver
 //    (within four of a living nightlight snail, or carrying a nightlight shell) shies away and does not bite (stunned a
 //    moment, "*shies from the light*"); a message the first time (toldShy). Bring a shell down.
+//  - A RATTLE (round 686). A butchered rattle crab leaves its shell, pebbles and all (OS_PitRattle, PitKeepsakes).
+//    Shaken (CompUseEffect_PitRattle), every colonist within fourteen cells in a mental break that is not violent
+//    snaps out of it. Used up: the pebbles fall out.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -111,6 +114,44 @@ namespace OpenSeas
         }
     }
 
+    // a rattle crab's shell, a rattle (round 686): shaken, every colonist within Earshot who is in a mental break that is
+    // not violent (sad wandering, hiding in their room, binges, and the rest) snaps out of it, the way a crying grown
+    // person stops for a baby's rattle; the pebbles fall out and it is spent
+    public class CompUseEffect_PitRattle : CompUseEffect
+    {
+        public const float Earshot = 14f;
+
+        static List<Pawn> Broken(Pawn by)
+        {
+            var list = new List<Pawn>();
+            Map map = by.MapHeld;
+            if (map == null) return list;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (p != by && p.InMentalState && p.MentalStateDef != null && !p.MentalStateDef.IsAggro && p.Position.InHorDistOf(by.Position, Earshot)) list.Add(p);
+            return list;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (Broken(p).Count == 0) return "Nobody within earshot is in a quiet mental break.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                List<Pawn> broken = Broken(usedBy);
+                for (int i = 0; i < broken.Count; i++) if (broken[i].MentalState != null) broken[i].MentalState.RecoverFromState();
+                if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*rattle rattle*", 3.5f);
+                string who = broken.Count == 1 ? broken[0].LabelShort : broken.Count + " colonists";
+                Messages.Message(usedBy.LabelShort + " has shaken a rattle crab's shell, and " + who + (broken.Count == 1 ? " has" : " have") + " stopped what they were doing and looked round, and laughed, a little, despite themselves, and come back to themselves. The pebbles have fallen out of the shell.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a rattle crab's rattle: " + e, 81224075); }
+        }
+    }
+
     public static class PitNursery
     {
         public const string Key = "Nursery", CradleDef = "OS_PitFeature_Cradle";
@@ -168,7 +209,7 @@ namespace OpenSeas
         // them so they rock, and the bogey sharks stay asleep under them (kept stunned, a little at a time, while she is
         // there), and a diver rocking a cradle needs only one look, she is humming the tune already. A letter the first
         // time (toldNursemaid).
-        public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark", WhiskersDef = "OS_PitNursemaidWhiskers";
+        public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark", WhiskersDef = "OS_PitNursemaidWhiskers", RattleDef = "OS_PitRattle";
         public const int Hush = 400;
 
         static FishPawn Nursemaid(Map map)

@@ -53,6 +53,8 @@ namespace OpenSeas
                 case "Fish_Pit_Nursemaid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.WhiskersDef), 1); break;
                 // round 684: the nightlight snail's shell, still glowing
                 case "Fish_Pit_NightlightSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.NightlightDef), 1); break;
+                // round 686: the rattle crab's shell, a rattle
+                case "Fish_Pit_RattleCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.RattleDef), 1); break;
                 case "Fish_Pit_MoonSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.MoonShellDef), 1); break;
                 case "Fish_Pit_Astronomer": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.EyeDef), 1); break;
                 case "Fish_Pit_Grandfather": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.WatchDef), 1); Add(made, ThingDefOf.Gold, 4); break;
