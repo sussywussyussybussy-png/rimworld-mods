@@ -10,6 +10,7 @@
 // silver) and the brass crab's helmet scrap (steel).
 // Round 602, roe: the asphalt sturgeon gives six jars of pitch caviar, and the egg mother ten of mother's roe: luxury
 // food eaten raw (a treat, and worth a great deal to traders).
+// Round 606: the stockpot turtle gives what was simmering in its shell: four fine meals and two lavish ones.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,8 @@ namespace OpenSeas
                 // round 602: roe
                 case "Fish_Pit_AsphaltSturgeon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCaviar"), 6); break;
                 case "Fish_Pit_EggMother": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitGoldRoe"), 10); break;
+                // round 606: what was simmering in the stockpot turtle's shell, a hundred years, still good
+                case "Fish_Pit_StockpotTurtle": Add(made, ThingDefOf.MealFine, 4); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish"), 2); break;
             }
         }
 

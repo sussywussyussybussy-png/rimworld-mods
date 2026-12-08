@@ -83,6 +83,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bone choir's concert: " + e, 81223995); }
             try { PitEye.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the open eye: " + e, 81223996); }
+            try { PitKitchen.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned kitchen: " + e, 81224000); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

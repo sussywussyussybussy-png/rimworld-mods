@@ -30,6 +30,7 @@ namespace OpenSeas
         public bool toldEggs, toldHatch;
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
+        public int plateNight = -1;                                         // the drowned kitchen's night shift (round 606)
         public List<int> lookedInto = new List<int>();                      // divers the open eye has looked into (round 602)
         public int grown;                                                   // how many of them have grown up this dive
 
@@ -59,6 +60,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextConcert, "osNextConcert", 0);
             Scribe_Collections.Look(ref inspired, "osInspired", LookMode.Value);
             Scribe_Collections.Look(ref lookedInto, "osLookedInto", LookMode.Value);
+            Scribe_Values.Look(ref plateNight, "osPlateNight", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();

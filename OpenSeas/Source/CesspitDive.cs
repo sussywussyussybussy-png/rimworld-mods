@@ -142,6 +142,7 @@ namespace OpenSeas
             Clone("Mud", "OS_PitFlesh", "warm red floor", "A red floor, warm, that gives underfoot and swells and settles every few seconds.", new Color(0.62f, 0.16f, 0.2f));
             Clone("Sand", "OS_PitMoondust", "moon dust", "Fine pale grey dust, pitted with little craters, that floats up at a step and hangs.", new Color(0.74f, 0.74f, 0.78f));
             Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
+            Clone("Gravel", "OS_PitKitchenTile", "kitchen tiles", "Cream tiles, cracked and greasy, from a kitchen bigger than a town.", new Color(0.86f, 0.82f, 0.72f));     // round 606
             Clone("Sand", "OS_PitEyeFloor", "the eye", "A floor that is wet and faintly warm, ringed in brown and gold, and that looks back.", new Color(0.56f, 0.4f, 0.22f));     // round 601
             Clone("Sand", "OS_PitUnderside", "underside of the sea", "The sea's own surface, seen from underneath: bright, rippling, and solid enough to walk on, head-down to the world. Foam drifts across it.", new Color(0.6f, 0.82f, 0.94f));     // round 597
         }

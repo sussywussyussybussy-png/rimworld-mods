@@ -150,6 +150,9 @@ namespace OpenSeas
             // ---- round 597
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
                 A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
+            // ---- round 606
+            new PitBiome(9, -1, "Kitchen", "the drowned kitchen", "A kitchen bigger than a town: cream tiles going on into the dark, shelves of jars, copper pots as big as houses, and black iron stoves in rows with their fires still lit. It smells of something cooking, always, and nobody is cooking it.",
+                A("Fish_Pit_PotHermit", "Fish_Pit_Sugarfish", "Fish_Pit_LadleEel"), A("Fish_Pit_Scullion", "Fish_Pit_CleaverPrawn", "Fish_Pit_SteamJelly")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -305,6 +308,7 @@ namespace OpenSeas
             { "BellField", "Fish_Pit_ClockworkSnail" },
             { "Orchard", "Fish_Pit_EggMother" },
             { "Underside", "Fish_Pit_EveningRay" },
+            { "Kitchen", "Fish_Pit_StockpotTurtle" },
         };
 
         // The rare visitor of this place, or null.

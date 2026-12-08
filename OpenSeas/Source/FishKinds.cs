@@ -413,6 +413,13 @@ namespace OpenSeas
                 case "Fish_Pit_CataractJelly": return T(0.2f, 0.8f, 0.4f, 2, 6, false, 0f, 2f, FishGrade.Blade, "A milky plate-sized jelly that settles on the open eye at night and clouds it.");
                 case "Fish_Pit_LidCrab": return T(0.9f, 1.4f, 3.2f, 1, 3, true, 0.9f, 12f, FishGrade.Harpoon, "A pink crab blotched red like a sore eye that lies among the open eye's lashes at night and hunts divers.");
                 case "Fish_Pit_Sandmonger": return T(0.08f, 0.4f, 1.8f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A small grey pouched fish that leaves grit at the roots of the open eye's lashes at night.");
+                case "Fish_Pit_PotHermit": return T(0.3f, 0.8f, 0.8f, 2, 5, false, 0.1f, 4f, FishGrade.Blade, "A crab with a copper saucepan of a shell, clanking over the drowned kitchen by day.");
+                case "Fish_Pit_Sugarfish": return T(0.08f, 0.4f, 2.2f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A plump pink white-speckled fish that eats the old sugar off the drowned kitchen's shelves by day.");
+                case "Fish_Pit_LadleEel": return T(0.6f, 1.6f, 1.6f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A pale mottled eel that stirs the drowned kitchen's empty pots by day.");
+                case "Fish_Pit_Scullion": return T(0.05f, 0.35f, 3.0f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A thin grey whiskered fish that cleans the drowned kitchen's floor of scraps at night, in dozens.");
+                case "Fish_Pit_CleaverPrawn": return T(0.6f, 1.2f, 3.4f, 1, 2, true, 0.9f, 13f, FishGrade.Harpoon, "An arm-long steel-grey prawn with cleaver-sharp forelegs that hunts divers in the drowned kitchen at night.");
+                case "Fish_Pit_SteamJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A white warm jelly that rises off the drowned kitchen's stoves at night like steam.");
+                case "Fish_Pit_StockpotTurtle": return T(2.0f, 3.0f, 0.5f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A huge turtle with a simmering iron stockpot for a shell, very rarely in the drowned kitchen.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

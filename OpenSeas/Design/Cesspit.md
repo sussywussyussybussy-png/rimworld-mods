@@ -327,6 +327,8 @@ What it means for the build:
 - The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.
 - After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.
 - A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
+- The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.
+- Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.
 
 ## Done
 
@@ -890,3 +892,12 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - Writing back (PitBottles): a bottle that has been read leaves an empty bottle where it was opened (a new item, with an icon). On the cesspit's beach, within three cells of the crystal water, a colonist can "write a note and throw it into the crystal water". It sinks at once. The item says why when it cannot be used: not on the beach, too far from the water, or a note already out.
 - Two to four days later a bottle with a red-sealed cork washes up (a new item, with its own icon), addressed by name to whoever wrote. Breaking the seal gives a letter with a reply from somewhere below, eight in order and then any: the field of bells, the drowned library, the drowned hall, the egg orchard, the upside-down sea, the pressing dark, the open eye (or "something below the strata" if the colony has not been), and the unbottom.
 - There is always something wrapped in the reply: 30 to 80 old silver coins, one or two sea pearls, or a pressure charm. Each reply leaves an empty bottle again, so the correspondence can go on. One letter out at a time. All of it is saved.
+
+### Round 606, The drowned kitchen: a ninth stratum, where the stoves are still lit
+- A ninth stratum below the unbottom: **the drowned kitchen**. A kitchen bigger than a town: cream kitchen tiles (a new terrain) with drowned paving and dark silt, and rows of black iron stoves with their fires still lit and copper pots steaming (a new feature, three art variants, glowing orange). It is 24°C.
+- By day: pot hermits (crabs with a dented copper saucepan of a shell), sugarfish (pink and speckled like sugared almonds) and ladle eels (stirring the empty pots).
+- By night: scullions (grey whiskered fish that clean the floor in dozens), cleaver prawns (arm-long, with cleaver-sharp forelegs; they hunt divers, seeing 2 cells by day and 6 by night) and steam jellies (rising off the stoves like steam).
+- The rare is **the stockpot turtle**: a huge turtle whose shell is an iron stockpot that has been simmering for a hundred years.
+- Lessons at the stove (PitKitchen.cs): a diver standing by a drowned stove learns cooking, as if somebody were showing them.
+- The night shift: once a night after 22:00, while the colony is down there, somebody leaves a plate on one of the stoves: a fine meal, or now and then a lavish one, still warm. A message says where.
+- The stockpot turtle's smell: divers within 8 cells get "the smell of the stockpot" (+5). Butchered, it gives what was simmering in its shell: four fine meals and two lavish ones (PitKeepsakes).

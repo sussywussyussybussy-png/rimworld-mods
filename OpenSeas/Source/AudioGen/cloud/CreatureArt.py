@@ -1585,6 +1585,15 @@ CATARACT = dict(bell=C('f0f0ec', 200), thread=(230, 230, 220, 150), arm=C('e0e0d
 LID_CRAB = dict(shell=C('c08870'), leg=C('a06a58'), knobbed=False, mottle=C('d02838'))
 SANDMONGER = dict(skin=C('8a8a90'), belly=C('b8b8bc'), fin=C('76767c'), spots=C('c8c0a8'))
 
+# ---- the drowned kitchen (round 606)
+POT_HERMIT = dict(shell=C('c46e3c'), leg=C('d88a5a'), knobbed=False, mottle=C('e8a070'))
+SUGARFISH = dict(skin=C('f0a0b8'), belly=C('ffe0ea'), fin=C('e888a4'), spots=C('ffffff'))
+LADLE_EEL = dict(body=C('e0dcd0'), band=C('c0b8a8'), crest=C('d8d0c0'), iris=C('302820'))
+SCULLION = dict(skin=C('6a6c70'), belly=C('9a9ca0'), fin=C('5a5c60'))
+CLEAVER = dict(body=C('8a9098', 230), gut=C('5a6068'))
+STEAM_JELLY = dict(bell=C('f4f6f8', 190), thread=(240, 244, 248, 140), arm=C('e8ecf0', 180), canal=(255, 255, 255, 200), gonad=(220, 226, 232, 200), core=C('ffffff'))
+STOCKPOT = dict(shell=C('2a2826'), skin=C('6a7a5a'), seam=(150, 110, 70, 255), spot=(220, 160, 80, 220))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1843,6 +1852,13 @@ ALL = {
     'Fish_Pit_CataractJelly': (lambda p: lanternjelly_top(p, **CATARACT), lambda p: lanternjelly_side(p, **CATARACT)),
     'Fish_Pit_LidCrab': (lambda p: coralback_top(p, **LID_CRAB), None),
     'Fish_Pit_Sandmonger': (lambda p: bonyfish_top(p, **SANDMONGER), lambda p: bonyfish_side(p, **SANDMONGER)),
+    'Fish_Pit_PotHermit': (lambda p: coralback_top(p, **POT_HERMIT), None),
+    'Fish_Pit_Sugarfish': (lambda p: bonyfish_top(p, **SUGARFISH), lambda p: bonyfish_side(p, **SUGARFISH)),
+    'Fish_Pit_LadleEel': (lambda p: rimeserpent(p, False, **LADLE_EEL), lambda p: rimeserpent(p, True, **LADLE_EEL)),
+    'Fish_Pit_Scullion': (lambda p: bonyfish_top(p, **SCULLION), lambda p: bonyfish_side(p, **SCULLION)),
+    'Fish_Pit_CleaverPrawn': (lambda p: shrimp_top(p, **CLEAVER), lambda p: shrimp_side(p, **CLEAVER)),
+    'Fish_Pit_SteamJelly': (lambda p: lanternjelly_top(p, **STEAM_JELLY), lambda p: lanternjelly_side(p, **STEAM_JELLY)),
+    'Fish_Pit_StockpotTurtle': (lambda p: frostshell_top(p, **STOCKPOT), None),
 }
 
 def render(name):

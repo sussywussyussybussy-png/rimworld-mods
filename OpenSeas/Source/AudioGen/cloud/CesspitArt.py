@@ -650,6 +650,24 @@ def _feature(kind, rnd):
             d.line(pts, fill=OUTLINE, width=11); d.line(pts, fill=(26, 22, 28, 255), width=7)
             d.line(pts[2:7], fill=(110, 100, 120, 255), width=2)
         d.ellipse([base - 40, 180, base + 40, 196], fill=(120, 70, 60, 200), outline=OUTLINE, width=3)
+    elif kind == 'Stove':
+        # an old black iron kitchen range, big as a cart, with a fire still glowing in its box and a copper pot on top
+        x0, y0 = rnd.randint(34, 46), rnd.randint(70, 84); w, h = 120, 96
+        iron = rnd.choice([(46, 44, 48), (58, 52, 50), (40, 46, 52)])
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=iron + (255,), outline=OUTLINE, width=5)
+        d.rectangle([x0 - 6, y0 - 10, x0 + w + 6, y0 + 4], fill=tuple(v + 20 for v in iron) + (255,), outline=OUTLINE, width=4)   # the top
+        fx = x0 + 14
+        d.rectangle([fx, y0 + 30, fx + 44, y0 + 70], fill=(24, 20, 20, 255), outline=OUTLINE, width=4)           # fire box
+        for k in range(5):
+            cx = fx + 8 + k * 7; d.polygon([(cx - 5, y0 + 66), (cx, y0 + 40 + rnd.randint(0, 10)), (cx + 5, y0 + 66)], fill=(255, 140 + rnd.randint(0, 60), 40, 255))
+        d.rectangle([fx + 56, y0 + 30, fx + 96, y0 + 70], fill=tuple(v + 10 for v in iron) + (255,), outline=OUTLINE, width=4)    # oven door
+        d.ellipse([fx + 70, y0 + 44, fx + 82, y0 + 56], fill=(190, 170, 110, 255), outline=OUTLINE, width=2)
+        px = x0 + rnd.randint(50, 80)
+        copper = (196, 110, 60)
+        d.rounded_rectangle([px, y0 - 44, px + 44, y0 - 8], 8, fill=copper + (255,), outline=OUTLINE, width=4)    # the pot
+        d.line([(px + 44, y0 - 34), (px + 66, y0 - 38)], fill=OUTLINE, width=7); d.line([(px + 44, y0 - 34), (px + 64, y0 - 38)], fill=copper + (255,), width=3)
+        for k in range(3):
+            sx = px + 10 + k * 12; d.arc([sx - 6, y0 - 70, sx + 6, y0 - 48], 90, 270, fill=(230, 236, 240, 180), width=3)   # steam
     return im
 
 
@@ -878,7 +896,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove']
 
 def features():
     import os

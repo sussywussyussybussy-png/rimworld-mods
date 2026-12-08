@@ -704,6 +704,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Stockpot</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the smell of the stockpot</label>
+        <description>The turtle with the pot on its back went by, and the smell came through the water and the suit and all. I have never smelled anything so good. I am starving now, and I do not mind.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5997,6 +6009,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PotHermit</defName>
+    <label>pot hermit</label>
+    <description>A crab whose shell has grown round, coppery and dented as an old saucepan, that clanks across the drowned kitchen's tiles by day, knocking things off the low shelves. Cooks who have seen it say the shell would take a good polish.\n\nFound nowhere but the cesspit. Sweet claw meat, best boiled in its own shell. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PotHermit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sugarfish</defName>
+    <label>sugarfish</label>
+    <description>A plump pink fish speckled white, like a sugared almond, that nibbles at the old sugar crusted on the drowned kitchen's shelves by day. The water around a shoal of them tastes faintly sweet.\n\nFound nowhere but the cesspit. Sweet all through; it makes a strange, good dessert. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sugarfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LadleEel</defName>
+    <label>ladle eel</label>
+    <description>A long pale eel, mottled like old enamel, with a small round head, that lies in the drowned kitchen's pots by day with only its head showing, stirring, slowly, though there is nothing in the pots.\n\nFound nowhere but the cesspit. Mild and firm; it holds a sauce well. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LadleEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Scullion</defName>
+    <label>scullion</label>
+    <description>A grey whiskered fish, quick and thin, that comes out at night in the drowned kitchen in dozens and cleans up every crumb and scrap off the floor before morning. It is very nervous of cooks.\n\nFound nowhere but the cesspit. Thin and bony; good for stock and nothing else. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Scullion</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CleaverPrawn</defName>
+    <label>cleaver prawn</label>
+    <description>A prawn as long as an arm, steel-grey, with a front pair of legs as sharp and heavy as cleavers, that comes out at night in the drowned kitchen and chops at whatever moves. It hunts divers. The marks on the old chopping blocks are its.\n\nFound nowhere but the cesspit. Rich, sweet meat; mind the claws even when it is cooked. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CleaverPrawn</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SteamJelly</defName>
+    <label>steam jelly</label>
+    <description>A white jelly that rises off the drowned kitchen's stoves at night like steam off a pot and drifts up and away, faintly warm. A diver who walks through a cloud of them smells soup for an hour.\n\nFound nowhere but the cesspit. Tastes exactly like soup; nobody can say which. Found nowhere but the drowned kitchen, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteamJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StockpotTurtle</defName>
+    <label>stockpot turtle</label>
+    <description>A huge old turtle whose shell is a great black iron stockpot, bubbling, with something rich simmering inside that has been simmering for a hundred years. Very rarely it comes lumbering through the drowned kitchen, and every stove it passes flares up. The smell is unbearable, because it is so good.\n\nFound nowhere but the cesspit. The stock from its shell is the best anyone has tasted; the turtle itself is almost as good. Found nowhere but the drowned kitchen, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StockpotTurtle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>320.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -8138,6 +8234,23 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Stove</defName>
+    <label>drowned stove</label>
+    <description>A black iron kitchen range as big as a cart, with a fire still burning in its box under all that water, and a copper pot on top, steaming. A diver who stands by one long enough finds they have learned something about cooking, as if somebody had been showing them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Stove</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -8468,6 +8581,39 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Eye</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Kitchen</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitKitchenTile</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Stove</feature>
+      <features>24</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>2</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Kitchen</defName>
+    <label>the drowned kitchen</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>24</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Kitchen</li>
     </genSteps>
   </MapGeneratorDef>
 
