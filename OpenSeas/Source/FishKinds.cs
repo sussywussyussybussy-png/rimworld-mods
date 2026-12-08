@@ -119,6 +119,20 @@ namespace OpenSeas
                 case "Fish_Dogfish": return T(0.8f, 1.4f, 5.0f, 1, 3, true, 0.5f, 10f, FishGrade.Harpoon, "A small shark. It will take a swimmer's leg if it is hungry or hurt.");
                 case "Fish_Marlin": return T(1.6f, 2.3f, 6.6f, 1, 2, true, 0.65f, 14f, FishGrade.Harpoon, "A great fish with a spear for a nose, among the fastest things in the sea. It turns on whatever hurts it.");
                 case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
+                // the cesspit's layers 5 to 7 and the unbottom (CesspitFish.cs)
+                case "Fish_Pit_BlindMaw": return T(0.5f, 1.2f, 2.0f, 1, 1, true, 0.6f, 8f, FishGrade.Harpoon, "Pale, eyeless and wide-mouthed; it finds a diver by the push of their swimming.");
+                case "Fish_Pit_NeedleAngler": return T(0.25f, 1.1f, 3.0f, 1, 2, true, 0.4f, 5f, FishGrade.Blade, "A thin black fish trailing one long glittering thread from its chin; what touches the thread is eaten.");
+                case "Fish_Pit_Inkwing": return T(0.3f, 1.1f, 3.4f, 2, 4, false, 0.1f, 3f, FishGrade.Harpoon, "An ink-black fish with wing-wide fins freckled violet; it flies through the dark and leaves ink behind.");
+                case "Fish_Pit_HushRay": return T(0.45f, 1.2f, 2.4f, 1, 1, false, 0.2f, 4f, FishGrade.Harpoon, "A great black ray that makes no sound at all, even its wings; divers feel the water move as it passes.");
+                case "Fish_Pit_Chorister": return T(0.35f, 1.1f, 2.6f, 3, 6, false, 0f, 2f, FishGrade.Harpoon, "Tall and ivory, in choirs that hum; the bone choir's low note is theirs.");
+                case "Fish_Pit_BoneCarp": return T(0.45f, 1.15f, 2.4f, 1, 3, false, 0f, 3f, FishGrade.Harpoon, "A pale carp whose dark bars lie just where its ribs are, so it looks like its own skeleton.");
+                case "Fish_Pit_MarrowEel": return T(0.35f, 1.3f, 3.0f, 1, 2, true, 0.4f, 6f, FishGrade.Blade, "A pink-cream eel that lives inside the great white stones of the bone choir; it bites if found.");
+                case "Fish_Pit_Twinfish": return T(0.3f, 1.0f, 3.2f, 2, 2, false, 0f, 2f, FishGrade.Harpoon, "A silver fish shaped the same above and below, always found in pairs, as if one were the other's reflection.");
+                case "Fish_Pit_Glassjaw": return T(0.4f, 1.2f, 3.4f, 1, 1, true, 0.5f, 7f, FishGrade.Harpoon, "A clear predator with a jaw like a glass trap; on the mirror floor it is two of everything, teeth included.");
+                case "Fish_Pit_PaleSole": return T(0.3f, 0.95f, 2.4f, 1, 2, false, 0f, 2f, FishGrade.Harpoon, "A sole so pale it lies on the mirror floor as a white shape with no reflection.");
+                case "Fish_Pit_StarlessEel": return T(0.4f, 1.4f, 3.0f, 1, 2, true, 0.5f, 7f, FishGrade.Blade, "A black eel with a few white specks, like a night with most of its stars gone out.");
+                case "Fish_Pit_Crownfish": return T(0.5f, 1.2f, 2.6f, 1, 1, false, 0.3f, 5f, FishGrade.Harpoon, "A deep purple fish with a crown of gold-tipped spines; it is said to be the queen of the unbottom.");
+                case "Fish_Pit_Drifter": return T(0.45f, 1.2f, 1.8f, 1, 1, false, 0f, 2f, FishGrade.Harpoon, "A slow flat drifter mottled with glowing teal; it seems to come up from further down than anything.");
                 // the cesspit's layers 1 to 4 (CesspitFish.cs)
                 case "Fish_Pit_VelvetRay": return T(0.4f, 1.1f, 2.6f, 1, 2, false, 0.1f, 3f, FishGrade.Harpoon, "A soft plum ray, like a cushion with a tail, that settles on the weedbeds and lets the silt cover it.");
                 case "Fish_Pit_CoralEyeSnapper": return T(0.3f, 0.95f, 3.4f, 2, 4, true, 0.15f, 4f, FishGrade.Harpoon, "A coral-red snapper with a great gold eye; it sees a diver long before the diver sees it.");

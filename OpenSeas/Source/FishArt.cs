@@ -631,6 +631,80 @@ namespace OpenSeas
             FishSpec s = new FishSpec { key = defName, seed = Seed(defName) };
             switch (defName)
             {
+                // THE CESSPIT (CesspitFish.cs): layers 5 to 7 and the unbottom
+                case "Fish_Pit_BlindMaw":        // layer 5: blind maw
+                    s.back = C(150, 136, 140); s.side = C(190, 176, 178); s.belly = C(226, 214, 212); s.fin = C(170, 152, 156); s.accent = C(110, 92, 98);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.3f; s.bodyLen = 1.05f; s.height = 0.3f; s.peak = 0.66f; s.blunt = 0.3f; s.ped = 0.28f;
+                    s.tail = FishSpec.Round; s.tailLen = 0.22f; s.tailH = 0.2f; s.dorsal = FishSpec.Low; s.d0 = 0.3f; s.d1 = 0.58f; s.dh = 0.07f; s.teeth = 0.035f;
+                    s.jaw = 0.55f; s.eye = 0.012f; s.topW = 0.18f; s.headW = 1.5f;
+                    return s;
+                case "Fish_Pit_NeedleAngler":        // layer 5: needle angler
+                    s.back = C(28, 30, 40); s.side = C(46, 50, 64); s.belly = C(84, 88, 104); s.fin = C(36, 40, 52); s.accent = C(200, 240, 255);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.35f; s.bodyLen = 1.5f; s.height = 0.1f; s.peak = 0.62f; s.blunt = 0.75f; s.tail = FishSpec.Forked;
+                    s.tailLen = 0.24f; s.tailH = 0.18f; s.dorsal = FishSpec.Spiky; s.d0 = 0.2f; s.d1 = 0.6f; s.dh = 0.1f; s.barbels = 0.16f; s.teeth = 0.025f;
+                    s.jaw = 0.2f; s.eye = 0.05f; s.topW = 0.07f;
+                    return s;
+                case "Fish_Pit_Inkwing":        // layer 5: inkwing
+                    s.back = C(20, 18, 30); s.side = C(38, 34, 54); s.belly = C(70, 64, 92); s.fin = C(44, 36, 70); s.accent = C(170, 110, 230);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.55f; s.bodyLen = 1.0f; s.height = 0.24f; s.peak = 0.6f; s.tail = FishSpec.Fan; s.tailLen = 0.4f;
+                    s.tailH = 0.34f; s.dorsal = FishSpec.Sail; s.d0 = 0.25f; s.d1 = 0.7f; s.dh = 0.24f; s.ah = 0.16f; s.pec = 0.34f; s.eye = 0.065f; s.topW = 0.1f;
+                    return s;
+                case "Fish_Pit_HushRay":        // layer 5: hush ray
+                    s.back = C(30, 34, 40); s.side = C(48, 52, 60); s.belly = C(170, 170, 176); s.fin = C(36, 40, 48); s.accent = C(90, 96, 108);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.4f; s.flat = true; s.bodyLen = 1.0f; s.topW = 0.52f; s.height = 0.3f; s.tail = FishSpec.Eel;
+                    s.tailLen = 0.6f; s.tailH = 0.045f; s.eye = 0.03f; s.dh = 0f; s.ah = 0f;
+                    return s;
+                case "Fish_Pit_Chorister":        // layer 6: chorister
+                    s.back = C(214, 206, 186); s.side = C(236, 230, 214); s.belly = C(250, 248, 240); s.fin = C(226, 218, 198); s.accent = C(160, 150, 132);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.45f; s.bodyLen = 0.95f; s.height = 0.38f; s.peak = 0.5f; s.blunt = 0.5f; s.ped = 0.16f;
+                    s.tail = FishSpec.Crescent; s.tailLen = 0.3f; s.tailH = 0.32f; s.dorsal = FishSpec.Sail; s.d0 = 0.2f; s.d1 = 0.75f; s.dh = 0.32f; s.a0 = 0.2f;
+                    s.a1 = 0.55f; s.ah = 0.24f; s.jaw = 0.1f; s.eye = 0.055f; s.topW = 0.09f;
+                    return s;
+                case "Fish_Pit_BoneCarp":        // layer 6: bone carp
+                    s.back = C(200, 190, 170); s.side = C(228, 220, 202); s.belly = C(246, 242, 232); s.fin = C(212, 202, 182); s.accent = C(120, 110, 96);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.8f; s.bodyLen = 1.15f; s.height = 0.3f; s.peak = 0.55f; s.blunt = 0.5f; s.ped = 0.22f;
+                    s.tail = FishSpec.Forked; s.tailLen = 0.32f; s.tailH = 0.28f; s.dorsal = FishSpec.Tri; s.d0 = 0.3f; s.d1 = 0.65f; s.dh = 0.14f; s.barbels = 0.07f;
+                    s.eye = 0.05f; s.topW = 0.14f;
+                    return s;
+                case "Fish_Pit_MarrowEel":        // layer 6: marrow eel
+                    s.back = C(200, 120, 118); s.side = C(232, 168, 156); s.belly = C(250, 228, 214); s.fin = C(214, 140, 134); s.accent = C(250, 240, 224);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.6f; s.bodyLen = 1.75f; s.height = 0.08f; s.peak = 0.7f; s.ped = 0.55f; s.tail = FishSpec.Eel;
+                    s.tailLen = 0.16f; s.tailH = 0.07f; s.dorsal = FishSpec.Low; s.d0 = 0.02f; s.d1 = 0.85f; s.dh = 0.06f; s.a0 = 0.02f; s.a1 = 0.65f; s.ah = 0.05f;
+                    s.pelvic = 0f; s.pec = 0.06f; s.teeth = 0.02f; s.eye = 0.03f; s.topW = 0.05f;
+                    return s;
+                case "Fish_Pit_Twinfish":        // layer 7: twinfish
+                    s.back = C(176, 184, 198); s.side = C(226, 232, 242); s.belly = C(250, 252, 255); s.fin = C(196, 204, 218); s.accent = C(120, 128, 146);
+                    s.pattern = FishSpec.Stripe; s.patternAmt = 0.9f; s.bodyLen = 1.1f; s.height = 0.26f; s.peak = 0.5f; s.blunt = 0.7f; s.tail = FishSpec.Forked;
+                    s.tailLen = 0.32f; s.tailH = 0.28f; s.dorsal = FishSpec.Tri; s.d0 = 0.35f; s.d1 = 0.65f; s.dh = 0.15f; s.a0 = 0.35f; s.a1 = 0.65f; s.ah = 0.15f;
+                    s.eye = 0.05f; s.topW = 0.1f;
+                    return s;
+                case "Fish_Pit_Glassjaw":        // layer 7: glassjaw
+                    s.back = C(190, 220, 226); s.side = C(222, 240, 244); s.belly = C(246, 252, 252); s.fin = C(206, 232, 236); s.accent = C(150, 190, 200);
+                    s.pattern = FishSpec.None; s.bodyLen = 1.2f; s.height = 0.24f; s.peak = 0.62f; s.blunt = 0.5f; s.tail = FishSpec.Square; s.tailLen = 0.26f;
+                    s.tailH = 0.24f; s.dorsal = FishSpec.Spiky; s.d0 = 0.25f; s.d1 = 0.6f; s.dh = 0.12f; s.teeth = 0.03f; s.jaw = 0.45f; s.eye = 0.045f; s.topW = 0.12f;
+                    return s;
+                case "Fish_Pit_PaleSole":        // layer 7: pale sole
+                    s.back = C(232, 236, 244); s.side = C(244, 246, 250); s.belly = C(252, 252, 254); s.fin = C(220, 226, 236); s.accent = C(190, 198, 214);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.3f; s.flat = true; s.bodyLen = 1.0f; s.topW = 0.38f; s.height = 0.3f; s.tail = FishSpec.Round;
+                    s.tailLen = 0.16f; s.tailH = 0.14f; s.eye = 0.035f; s.dh = 0f; s.ah = 0f;
+                    return s;
+                case "Fish_Pit_StarlessEel":        // layer 8: starless eel
+                    s.back = C(10, 12, 20); s.side = C(20, 24, 36); s.belly = C(40, 44, 60); s.fin = C(16, 18, 30); s.accent = C(240, 244, 255);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.35f; s.bodyLen = 1.8f; s.height = 0.075f; s.peak = 0.7f; s.ped = 0.55f; s.tail = FishSpec.Eel;
+                    s.tailLen = 0.16f; s.tailH = 0.06f; s.dorsal = FishSpec.Low; s.d0 = 0.02f; s.d1 = 0.85f; s.dh = 0.05f; s.a0 = 0.02f; s.a1 = 0.65f; s.ah = 0.04f;
+                    s.pelvic = 0f; s.pec = 0.05f; s.teeth = 0.02f; s.eye = 0.035f; s.topW = 0.05f;
+                    return s;
+                case "Fish_Pit_Crownfish":        // layer 8: crownfish
+                    s.back = C(60, 30, 70); s.side = C(96, 52, 108); s.belly = C(170, 130, 170); s.fin = C(120, 70, 130); s.accent = C(240, 200, 90);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.5f; s.bodyLen = 1.0f; s.height = 0.36f; s.peak = 0.52f; s.blunt = 0.5f; s.ped = 0.16f;
+                    s.tail = FishSpec.Fan; s.tailLen = 0.36f; s.tailH = 0.34f; s.dorsal = FishSpec.Spiky; s.d0 = 0.3f; s.d1 = 0.7f; s.dh = 0.26f; s.a0 = 0.2f;
+                    s.a1 = 0.5f; s.ah = 0.16f; s.spines = 0.6f; s.eye = 0.05f; s.topW = 0.11f;
+                    return s;
+                case "Fish_Pit_Drifter":        // layer 8: unbottom drifter
+                    s.back = C(20, 70, 80); s.side = C(30, 110, 120); s.belly = C(120, 210, 210); s.fin = C(40, 130, 140); s.accent = C(160, 255, 240);
+                    s.pattern = FishSpec.Mottle; s.patternAmt = 0.7f; s.flat = true; s.bodyLen = 1.0f; s.topW = 0.46f; s.height = 0.3f; s.tail = FishSpec.Fan;
+                    s.tailLen = 0.3f; s.tailH = 0.26f; s.eye = 0.03f; s.dh = 0f; s.ah = 0f;
+                    return s;
                 // THE CESSPIT (CesspitFish.cs): layers 1 to 4
                 case "Fish_Pit_VelvetRay":        // layer 1: velvet ray
                     s.back = C(96, 52, 110); s.side = C(132, 82, 148); s.belly = C(230, 214, 236); s.fin = C(110, 62, 128); s.accent = C(214, 176, 230);

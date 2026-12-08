@@ -63,7 +63,7 @@ before every commit, nothing tested in the game until it is built locally. New d
 6. ~~**Temperature by layer**~~ Done in round 526., and what it does to a diver.
 7. ~~**Pit suits and countermeasures**~~ Done in round 527.: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
-8. **The cesspit's fish, ~~part 2~~** (done in round 528: the fish of layers 1 to 4). **Part 3**: layers 5 to 7 and the unbottom.
+8. ~~**The cesspit's fish, parts 2 and 3.**~~ Done in rounds 528 and 529: the fish of layers 1 to 7 and the unbottom.
 9. **The cesspit's plants**, layer by layer: harvested, worth something, cooked with.
 10. **The pit sushi bar unlocked**: the message when the ordinary bar is far enough along; the pit sushi bar and the
     pit sushi counter, only on the cesspit's beach.
@@ -117,6 +117,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.
 - Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).
 - Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
+- Inkwing ink: hunted, an inkwing leaves a cloud (smoke-like filth) that blocks sight for a few seconds.
+- Twinfish come in pairs: kill one and the other flees fast; catch both within an hour for a "pair" bonus (a dish).
+- The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.
+- Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.
+- A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
 
 ## Done
 
@@ -233,3 +238,13 @@ The cesspit has its own way down (`CesspitDive.cs`):
 - **4, the brine vents**: ember goby (18.2, black with glowing orange specks), vent eel (22.4, rust red saddled with yellow, bites), ash tetra (19.0, grey with one red line, in big shoals), boiling bream (24.6, red as if cooked, beaded with bubbles).
 
 Each layer is stocked with its own four as soon as it is made (about eighteen, on the open floor, out of sight of the divers), cheaper ones commoner (`CesspitFish.Layers`, `For`, `Swims`). Value rises with depth. Rarity is by price: under 4.5 fine, under 14 rare, 14 and up legendary, so the twilight shelf's and the vents' fish are the first legendary fish a colony can catch on purpose. The catch board says which layer each swims in.
+
+### Round 529, the cesspit's fish, part 3
+**The fish of layers 5 to 7 and the unbottom**: thirteen more, drawn and checked like the rest (`FishArt.Known`, `FishKinds.TraitOf`, items in `Defs/Cesspit.xml`). Every one is legendary by price.
+
+- **5, the pressing dark**: blind maw (30.4, pale, eyeless, a mouth wider than itself), needle angler (34.2, thin and black with glittering chin threads), inkwing (32.0, ink-black, wing-wide fins freckled violet), hush ray (36.0, a great silent black ray).
+- **6, the bone choir**: chorister (42.0, tall and ivory, humming in choirs), bone carp (40.0, barred where its ribs are, like its own skeleton), marrow eel (46.0, pink and cream, lives inside the white stones).
+- **7, the mirror floor**: twinfish (52.0, the same above and below, always in pairs), glassjaw (58.0, a clear predator with a glass-trap jaw), pale sole (55.0, the one thing there with no reflection).
+- **The unbottom**, every layer past the seventh: starless eel (76.0, black with a few white specks), crownfish (86.0, deep purple with a crown of gold-tipped spines), unbottom drifter (96.0, a slow flat fish mottled with glowing teal, the dearest fish of the cesspit).
+
+`CesspitFish.Layers` now covers all seven layers and `Unbottom` every layer past them. The catch board says "the unbottom (below layer 7)" for those three. With this, every layer of the cesspit has life of its own: 5 fish in the shallows and 29 below, 34 in all.

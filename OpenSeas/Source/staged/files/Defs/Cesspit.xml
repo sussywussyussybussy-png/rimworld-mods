@@ -1523,4 +1523,162 @@
     </statBases>
   </ThingDef>
 
+
+  <!-- ============================================================ the fish of layers 5 to 7 and the unbottom (CesspitFish.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlindMaw</defName>
+    <label>blind maw</label>
+    <description>A pale grey fish with no eyes at all and a mouth that opens wider than its body. In the pressing dark there is nothing to see, so it feels for the push of anything moving in the water and opens.\n\nFound only in the cesspit's fifth layer. Its flesh is soft, clean and strangely sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlindMaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.4</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NeedleAngler</defName>
+    <label>needle angler</label>
+    <description>A thin black fish with a single long thread trailing from its chin that glitters faintly. In the pressing dark it hangs still and lets the thread drift; what touches it is eaten.\n\nFound only in the cesspit's fifth layer. Lean, dense and full of flavour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeedleAngler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Inkwing</defName>
+    <label>inkwing</label>
+    <description>An ink-black fish with fins as wide as wings, freckled with violet, that flies rather than swims through the pressing dark. Frightened, it leaves a cloud of ink and is gone.\n\nFound only in the cesspit's fifth layer. Its ink, cooked into anything, turns it black and rich.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Inkwing</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>32.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HushRay</defName>
+    <label>hush ray</label>
+    <description>A great ray almost as black as the pressing dark, that makes no sound at all. Divers do not see it pass; they feel the water move against their suits, and turn, and it is gone.\n\nFound only in the cesspit's fifth layer, and the dearest fish of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HushRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Chorister</defName>
+    <label>chorister</label>
+    <description>A tall ivory fish banded with pale grey, that gathers in choirs over the bone sand and hums, very low, all together. The note never stops. Divers come up from the bone choir still hearing it.\n\nFound only in the cesspit's sixth layer. Delicate, sweet and very white.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Chorister</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>42.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoneCarp</defName>
+    <label>bone carp</label>
+    <description>A pale carp barred with grey exactly where its ribs lie, so that it looks like its own skeleton swimming. It grubs in the bone sand with its whiskers for what is buried there.\n\nFound only in the cesspit's sixth layer. Rich, gelatinous and prized for broth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneCarp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MarrowEel</defName>
+    <label>marrow eel</label>
+    <description>A soft pink-and-cream eel, freckled pale, that lives inside the hollow white stones of the bone choir and is the colour of what is in them. It bites if found.\n\nFound only in the cesspit's sixth layer, and the dearest fish of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarrowEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>46.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Twinfish</defName>
+    <label>twinfish</label>
+    <description>A silver fish shaped the same above as below, with a dark line down the middle where they would meet. On the mirror floor it is always found in pairs, and nobody has ever been sure which of the two is the reflection.\n\nFound only in the cesspit's seventh layer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Twinfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>52.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Glassjaw</defName>
+    <label>glassjaw</label>
+    <description>A predator almost as clear as the water, with a jaw that shuts like a glass trap. On the mirror floor it strikes from its own reflection, and a diver does not know which way to turn.\n\nFound only in the cesspit's seventh layer, and the dearest fish of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Glassjaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>58.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PaleSole</defName>
+    <label>pale sole</label>
+    <description>A sole almost white, lying on the mirror floor. Everything else there has its reflection; it has none, and that is how it is found.\n\nFound only in the cesspit's seventh layer. Its fillets are said to be the finest of any flatfish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaleSole</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>55.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarlessEel</defName>
+    <label>starless eel</label>
+    <description>A long black eel with a few white specks along it, like a night sky with most of its stars gone out. It is found only below the seventh layer, where every hole opens on another.\n\nFound only in the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarlessEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>76.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Crownfish</defName>
+    <label>crownfish</label>
+    <description>A deep purple fish with a tall crown of spines tipped in gold, moving slowly through the unbottom as if everything there belonged to it. Divers who have seen one say it looked at them.\n\nFound only in the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Crownfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>86.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Drifter</defName>
+    <label>unbottom drifter</label>
+    <description>A slow, flat fish mottled with glowing teal, drifting up out of each hole in the unbottom as if from further down than anywhere. Nobody has followed one to where it comes from.\n\nFound only in the unbottom, and the dearest fish of the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Drifter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>96.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
 </Defs>

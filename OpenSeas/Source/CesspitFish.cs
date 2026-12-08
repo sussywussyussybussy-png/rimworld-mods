@@ -8,7 +8,7 @@
 // They swim in the cesspit and nowhere else: FishSwim.PickFor leaves them out of every other map, and here a
 // map component on the cesspit's surface keeps the crystal water stocked (about eighteen of them, a shoal or a
 // pair at a time, never in sight of a colonist). Each layer below has four fish of its own (Layers; the fish of
-// layers 5 and on are still to come), stocked the same way on its floor; For(map) says which.
+// the unbottom, three more), stocked the same way on its floor; For(map) says which.
 
 using System;
 using System.Collections.Generic;
@@ -34,7 +34,13 @@ namespace OpenSeas
             new[] { "Fish_Pit_ShardPike", "Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod" },                    // the glass forest
             new[] { "Fish_Pit_Lumenfish", "Fish_Pit_LampJaw", "Fish_Pit_FrostHake", "Fish_Pit_GhostSole" },                     // the twilight shelf
             new[] { "Fish_Pit_EmberGoby", "Fish_Pit_VentEel", "Fish_Pit_AshTetra", "Fish_Pit_BoilingBream" },                   // the brine vents
+            new[] { "Fish_Pit_BlindMaw", "Fish_Pit_NeedleAngler", "Fish_Pit_Inkwing", "Fish_Pit_HushRay" },                     // the pressing dark
+            new[] { "Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_MarrowEel" },                                          // the bone choir
+            new[] { "Fish_Pit_Twinfish", "Fish_Pit_Glassjaw", "Fish_Pit_PaleSole" },                                            // the mirror floor
         };
+
+        // every layer past the seventh
+        public static readonly string[] Unbottom = { "Fish_Pit_StarlessEel", "Fish_Pit_Crownfish", "Fish_Pit_Drifter" };
 
         public static bool IsPitFish(ThingDef d)
         {
@@ -52,6 +58,7 @@ namespace OpenSeas
         public static string Where(ThingDef d)
         {
             int layer = LayerOf(d);
+            if (layer > Layers.Length) return "swims only in the cesspit, in the unbottom (below layer " + Layers.Length + ")";
             return layer <= 0 ? "swims only in the crystal water of the cesspit" : "swims only in the cesspit, in " + CesspitLayers.Label(layer);
         }
 
@@ -61,6 +68,7 @@ namespace OpenSeas
             if (d == null) return -1;
             if (Array.IndexOf(Shallows, d.defName) >= 0) return 0;
             for (int i = 0; i < Layers.Length; i++) if (Array.IndexOf(Layers[i], d.defName) >= 0) return i + 1;
+            if (Array.IndexOf(Unbottom, d.defName) >= 0) return Layers.Length + 1;
             return -1;
         }
 
@@ -85,6 +93,7 @@ namespace OpenSeas
             if (Cesspit.IsSurface(map)) return Shallows;
             int depth = CesspitLayers.DepthOf(map);
             if (depth >= 1 && depth <= Layers.Length) return Layers[depth - 1];
+            if (depth > Layers.Length) return Unbottom;
             return null;
         }
 
