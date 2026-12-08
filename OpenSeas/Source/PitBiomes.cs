@@ -59,16 +59,16 @@ namespace OpenSeas
         {
             // ---- layer 1
             new PitBiome(1, 0, "Garden", "the drowned garden", "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
-                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_MoonCuttle")),
+                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_MoonCuttle", "Fish_Pit_FireflySquid")),
             new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
-                A("Fish_Pit_CoralbackCrab", "Fish_Pit_MimicOctopus"), A("Fish_Pit_NightMoray", "Fish_Pit_ReefProwler")),
+                A("Fish_Pit_CoralbackCrab", "Fish_Pit_MimicOctopus", "Fish_Pit_ClownTrigger"), A("Fish_Pit_NightMoray", "Fish_Pit_ReefProwler", "Fish_Pit_BobbitWorm")),
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
                 A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus")),
             // ---- layer 2
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
-                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp")),
+                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish")),
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
                 A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay")),
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",

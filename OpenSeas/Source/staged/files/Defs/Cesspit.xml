@@ -4000,6 +4000,54 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FireflySquid</defName>
+    <label>firefly squid</label>
+    <description>A squid no longer than a finger, covered in tiny blue lights it can flash in patterns. At night in the drowned garden they come up out of the weed by the thousand and the whole floor sparkles blue.\n\nFound nowhere but the cesspit. Eaten whole, boiled, by the bowl; they still glow a little on the plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FireflySquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Flashlightfish</defName>
+    <label>flashlightfish</label>
+    <description>A small black fish with a light under each eye like a lamp, that it covers and uncovers with a lid of skin. In the glass forest at night a shoal of them blinks among the spires like a code.\n\nFound nowhere but the cesspit. Sweet and soft; the lights are cut out and float in a glass for an evening.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Flashlightfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClownTrigger</defName>
+    <label>clown triggerfish</label>
+    <description>A black triggerfish with big white spots on its belly, a yellow mesh on its back and a bright orange mouth, as if a child had painted it. It guards its patch of the blazing reef by day and bites anything that comes too close, divers' fins included.\n\nFound nowhere but the cesspit. Firm and sweet; the skin is too tough to eat and too pretty to throw out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClownTrigger</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BobbitWorm</defName>
+    <label>bobbit worm</label>
+    <description>A worm as long as two people, buried in the blazing reef's pink sand with only its jaws showing, five feelers up like weeds. At night it waits. What touches a feeler is cut in half and pulled down into the sand.\n\nFound nowhere but the cesspit. Nobody wants to; those who have say it is like lobster.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BobbitWorm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

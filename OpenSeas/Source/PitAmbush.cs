@@ -11,6 +11,7 @@
 //    vague word of it ("one of the statues is not a statue"), once per ambusher, so a careful player can pull back.
 //  - MORE (round 561): the tar croc lies in the tar pits as a log; the mimic octopus, harmless, lies as a stone and
 //    only shows itself when a diver comes right up to it (2.5 cells), then swims off and stays seen a while.
+//  - The bobbit worm (round 562) waits buried in the blazing reef's sand at night, still, its feelers up like weed.
 //  - KNOWN (round 561). If the Pit Log already has the creature, the diver knows what to look for: no stun.
 //  - REVEALED for good once it is hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill call Reveal).
 //
@@ -26,13 +27,13 @@ namespace OpenSeas
 {
     public static class PitAmbush
     {
-        public static readonly string[] Ambushers = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_ShelfMoray", "Fish_Pit_Dragonfish", "Fish_Pit_TarCroc", "Fish_Pit_MimicOctopus" };
+        public static readonly string[] Ambushers = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_ShelfMoray", "Fish_Pit_Dragonfish", "Fish_Pit_TarCroc", "Fish_Pit_MimicOctopus", "Fish_Pit_BobbitWorm" };
         // not hunters: these only show themselves when a diver comes right up to them, and swim off
         static readonly string[] Startle = { "Fish_Pit_MimicOctopus" };
         public const float StartleRange = 2.5f;
         public const int ShownTicks = 2500;      // once seen, it stays seen for about an hour
         static readonly Dictionary<int, int> shown = new Dictionary<int, int>();
-        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus" };
+        static readonly string[] Still = { "Fish_Pit_Reflection", "Fish_Pit_PlinthOctopus", "Fish_Pit_BobbitWorm" };
         public const int StunTicks = 90;
 
         static HediffDef def;
@@ -120,6 +121,7 @@ namespace OpenSeas
                     case "Fish_Pit_PlinthOctopus": text = who + " has the feeling that one of the statues nearby is not a statue."; break;
                     case "Fish_Pit_ShelfMoray": text = "Something shifts behind the books near " + who + "."; break;
                     case "Fish_Pit_TarCroc": text = who + " does not like the look of one of the logs in the tar."; break;
+                    case "Fish_Pit_BobbitWorm": text = "Some of the weed near " + who + " is not moving with the water."; break;
                     default: text = who + " has the feeling of being watched from the dark."; break;
                 }
                 Messages.Message(text, new LookTargets(d), MessageTypeDefOf.CautionInput, false);
@@ -156,6 +158,7 @@ namespace OpenSeas
             {
                 case "Fish_Pit_Reflection": return "The floor under " + who + " rises: it was not the floor, it was a reflection." + knew;
                 case "Fish_Pit_PlinthOctopus": return "The statue beside " + who + " moves: it was a plinth octopus." + knew;
+                case "Fish_Pit_BobbitWorm": return "The sand at " + who + "'s feet opens: a bobbit worm, its jaws as wide as a door." + knew;
                 case "Fish_Pit_TarCroc": return "A log in the tar beside " + who + " opens its jaws: it was a tar croc." + knew;
                 case "Fish_Pit_ShelfMoray": return "A shelf moray comes out of the books beside " + who + "." + knew;
                 case "Fish_Pit_Dragonfish": return "Two red lights in the dark: a dragonfish has been watching " + who + ", and it is coming.";

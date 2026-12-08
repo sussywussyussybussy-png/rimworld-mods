@@ -1414,6 +1414,12 @@ REFLECTION = dict(skin=C('c8d0d8'), belly=C('f0f4f8'), spot=C('ffffff'))
 COOKIECUTTER = dict(skin=C('6a5a48'), belly=C('a8c8a0'), tips=None)
 VAMPIRE_SQUID = dict(mantle=C('5a1a24'), arm=C('3a1018'), eye=C('a0c8ff'), glow=C('80c0ff'))
 
+# ---- night thirds for the shallow layers (round 562)
+FIREFLY_SQUID = dict(mantle=C('3a4a8a'), arm=C('2a3a7a'), eye=C('e0f0ff'), glow=C('60b0ff'))
+FLASHLIGHTFISH = dict(skin=C('1a1c24'), belly=C('2a2c34'), eye=C('d0ffe8'), lights=C('a0fff0'))
+CLOWN_TRIGGER = dict(skin=C('1a1a1e'), belly=C('f4f4f0'), fin=C('f0c830'), spots=C('f4f4f0'), beak=C('f07a2a'))
+BOBBIT_WORM = dict(body=C('8a5a3a'), band=C('c8a040'), crest=C('a0703a'), iris=C('101010'), spots=True)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1552,6 +1558,10 @@ ALL = {
     'Fish_Pit_Reflection': (lambda p: ray_top(p, **REFLECTION), None),
     'Fish_Pit_Cookiecutter': (lambda p: shark_top(p, **COOKIECUTTER), lambda p: shark_side(p, **COOKIECUTTER)),
     'Fish_Pit_VampireSquid': (lambda p: squid_top(p, **VAMPIRE_SQUID), lambda p: squid_side(p, **VAMPIRE_SQUID)),
+    'Fish_Pit_FireflySquid': (lambda p: squid_top(p, **FIREFLY_SQUID), lambda p: squid_side(p, **FIREFLY_SQUID)),
+    'Fish_Pit_Flashlightfish': (lambda p: bonyfish_top(p, **FLASHLIGHTFISH), lambda p: bonyfish_side(p, **FLASHLIGHTFISH)),
+    'Fish_Pit_ClownTrigger': (lambda p: bonyfish_top(p, **CLOWN_TRIGGER), lambda p: bonyfish_side(p, **CLOWN_TRIGGER)),
+    'Fish_Pit_BobbitWorm': (lambda p: rimeserpent(p, False, **BOBBIT_WORM), lambda p: rimeserpent(p, True, **BOBBIT_WORM)),
 }
 
 def render(name):

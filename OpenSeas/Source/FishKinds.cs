@@ -293,6 +293,10 @@ namespace OpenSeas
                 case "Fish_Pit_Reflection": return T(1.0f, 2.4f, 3.0f, 1, 1, true, 0.9f, 10f, FishGrade.Harpoon, "A mirror-skinned ray that lies flat on the mirror floor at night and rises under divers who walk over it.");
                 case "Fish_Pit_Cookiecutter": return T(0.2f, 0.5f, 3.0f, 2, 5, false, 0.6f, 2f, FishGrade.Blade, "A small glowing-bellied shark that clamps onto something bigger and twists out a round plug of it, divers included.");
                 case "Fish_Pit_VampireSquid": return T(0.1f, 0.5f, 1.4f, 1, 3, false, 0.05f, 2f, FishGrade.Blade, "A small red-black squid with a webbed cloak it turns inside out when frightened, lighting its arm tips; on the unbottom at night.");
+                case "Fish_Pit_FireflySquid": return T(0.02f, 0.2f, 2.2f, 5, 14, false, 0f, 1f, FishGrade.Blade, "A finger-long squid covered in blue lights; the drowned garden sparkles with them at night.");
+                case "Fish_Pit_Flashlightfish": return T(0.1f, 0.4f, 2.6f, 3, 9, false, 0f, 1f, FishGrade.Blade, "A small black fish with a lidded light under each eye; shoals blink among the glass forest's spires at night.");
+                case "Fish_Pit_ClownTrigger": return T(0.3f, 1.0f, 2.4f, 1, 3, false, 0.5f, 3f, FishGrade.Blade, "A black triggerfish with white spots and an orange mouth that guards its patch of the blazing reef by day and bites.");
+                case "Fish_Pit_BobbitWorm": return T(0.8f, 3.0f, 1.2f, 1, 1, true, 0.9f, 6f, FishGrade.Harpoon, "A worm two people long, buried in the reef's sand with its jaws up; at night it cuts what touches its feelers.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen
