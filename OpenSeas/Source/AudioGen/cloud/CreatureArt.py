@@ -1382,6 +1382,14 @@ HELMET_EEL = dict(body=C('4a6a4a'), band=C('b08840'), crest=C('8aa070'), iris=C(
 def pagelouse_top(p): isopod_top(p, C('d8d4c8'), C('b8b4a8'), C('9a968a'), None)
 def brasscrab_top(p): coralback_top(p, C('b08840'), C('8a6a30'), True, C('d8b060'))
 
+# ---- thirds for the strata (round 556)
+FEATHERFIN = dict(skin=C('6ab4e8'), belly=C('f4faff'), fin=C('e0f0ff', 200), lobes=True)
+RAIN_JELLY = dict(bell=C('8a94a8', 170), thread=(190, 220, 255, 170), arm=C('6a7488', 190), canal=(220, 235, 255, 200), gonad=(90, 100, 130, 200), core=C('d8f0ff'))
+VEIN_EEL = dict(body=C('1e2440'), band=C('c02a3a'), crest=C('3a4470'), iris=C('ff6070'))
+MOSAIC_FISH = dict(skin=C('2a5a8a'), belly=C('e8d8b0'), fin=C('c0602a'), stripes=[C('2a5a8a'), C('d8a840'), C('c0602a'), C('2a5a8a'), C('d8a840'), C('c0602a'), C('2a5a8a')])
+def pulsecrab_top(p): coralback_top(p, C('c83a4a'), C('8a1a2a'), False, C('f07a8a'))
+def plinthoct_top(p): lamplighter_top(p, C('9a968e'), C('c8c4bc'), False)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1496,6 +1504,12 @@ ALL = {
     'Fish_Pit_ShardMantis': (lambda p: shrimp_top(p, **SHARD_MANTIS), lambda p: shrimp_side(p, **SHARD_MANTIS)),
     'Fish_Pit_BrassCrab': (brasscrab_top, None),
     'Fish_Pit_HelmetEel': (lambda p: rimeserpent(p, False, **HELMET_EEL), lambda p: rimeserpent(p, True, **HELMET_EEL)),
+    'Fish_Pit_Featherfin': (lambda p: bonyfish_top(p, **FEATHERFIN), lambda p: bonyfish_side(p, **FEATHERFIN)),
+    'Fish_Pit_RainJelly': (lambda p: lanternjelly_top(p, **RAIN_JELLY), lambda p: lanternjelly_side(p, **RAIN_JELLY)),
+    'Fish_Pit_PulseCrab': (pulsecrab_top, None),
+    'Fish_Pit_VeinEel': (lambda p: rimeserpent(p, False, **VEIN_EEL), lambda p: rimeserpent(p, True, **VEIN_EEL)),
+    'Fish_Pit_MosaicFish': (lambda p: bonyfish_top(p, **MOSAIC_FISH), lambda p: bonyfish_side(p, **MOSAIC_FISH)),
+    'Fish_Pit_PlinthOctopus': (plinthoct_top, None),
 }
 
 def render(name):

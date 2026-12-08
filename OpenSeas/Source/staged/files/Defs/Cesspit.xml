@@ -3696,6 +3696,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Featherfin</defName>
+    <label>featherfin</label>
+    <description>A flying fish as blue and white as a summer sky, with fins like wings. In the drowned sky they glide over the cloud floor in flocks by day, the way birds would, and settle on it at dusk.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Featherfin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RainJelly</defName>
+    <label>rain jelly</label>
+    <description>A grey jellyfish like a small cloud, with long glowing threads that hang straight down under it, so that a drift of them at night looks like rain falling with nothing to fall from. The threads sting a little.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PulseCrab</defName>
+    <label>pulse crab</label>
+    <description>A red crab that only moves on the beat: every time the beating heart's floor swells, all the pulse crabs take one step, together, and then stop. Between beats they could be stones.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PulseCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VeinEel</defName>
+    <label>vein eel</label>
+    <description>A blue-black eel with red bands, as thick as an arm, that comes up out of the beating heart's floor at night as if it had been inside it. It goes for divers, and it does not let go.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeinEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MosaicFish</defName>
+    <label>mosaic fish</label>
+    <description>A little fish tiled in old blue, rust and gold like a mosaic floor, that nibbles the drowned hall's floor by day. Where they have been, the floor is clean, and the old pictures in it show.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MosaicFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PlinthOctopus</defName>
+    <label>plinth octopus</label>
+    <description>A grey octopus that climbs onto the drowned hall's empty plinths at night and stands there, still, as a statue. When a diver walks past it, it is not a statue any more.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlinthOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

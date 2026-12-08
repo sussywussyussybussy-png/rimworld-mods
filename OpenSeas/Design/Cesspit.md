@@ -117,6 +117,8 @@ What it means for the build:
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.~~ Done in rounds 536 and 544 to 547 (two by day and two by night in each).
 23. ~~**Second creatures for the twelve deep biomes** (layers 5 to 8), day and night, a few rounds.~~ Done in rounds 548 to 551.
 24. **Thirds**: a third creature by day and by night for the biomes that feel thinnest, and the spring biomes' own extra life.
+    Round 556: the drowned sky, the beating heart and the drowned hall now have two by day and two by night; the
+    library, the glass garden and the field of bells are next, then the layers' thinnest biomes.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -247,9 +249,12 @@ What it means for the build:
 - Scavengers come to a fight's loser: the sleeper shark, the grave hag and the spider crab make for a fresh giant corpse on their layer.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
-- - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
-- - Brass crabs could drop old helmet scrap when killed.
-- - Item 24 "Thirds" is still open.
+- The ink squid's marks could be read with the Pit Log if enough of them have been seen.
+- Brass crabs could drop old helmet scrap when killed.
+- Item 24 "Thirds" is still open.
+- Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
+- Plinth octopuses really hide: by night, one stands still beside a statue until a diver comes within two cells.
+- Mosaic fish uncover pictures: a floor cell they have cleaned shows an old mosaic, and a colonist who sees enough of them gets an inspiration.
 
 ## Done
 
@@ -530,3 +535,9 @@ The pit log has a "Below the unbottom" section, and pit-log messages say "below 
 - Three more strata below the unbottom: the drowned library (page lice by day, ink squid writing on the floor by night), the glass garden (petal angels by day, glass shard mantises by night) and the field of bells (brass crabs living in old diving helmets by day, helmet eels hunting from the bells' portholes by night).
 - Six new creatures with art and stats; the shard mantis and the helmet eel hunt divers.
 - Four new floor features: drowned bookshelves, old diving bells, glowing glass flowers and statues of divers (the hall's columns are now statues).
+
+### Round 556, Thirds: the drowned sky, the beating heart and the drowned hall fill out
+Thirds for the first three strata: each now has two creatures by day and two by night.
+The drowned sky: featherfins (sky-blue flying fish that glide in flocks by day) and rain jellies (grey jellies whose glowing threads hang down like rain at night).
+The beating heart: pulse crabs (red crabs that only take a step when the floor beats) and vein eels (blue-black eels that come up out of the floor at night and hunt divers).
+The drowned hall: mosaic fish (tiled little fish that nibble the floor clean by day) and plinth octopuses (grey octopuses that stand on empty plinths as statues at night and grab divers who walk past).
