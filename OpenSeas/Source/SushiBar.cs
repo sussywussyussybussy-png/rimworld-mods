@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// RELEASE AT CLOSING (releaseAtClose; ReleaseFading in ClosedUp; a tick on the menu). With it ticked, when the bar is
+// closed up for the night, every named plate in its stock ring that is still reserved for the bar and has less than
+// a day before it spoils is released by itself (CompDish.released, as its own "Reserved for the bar" toggle does), so
+// the staff eat it at home rather than lose it to rot. (Eaten at home, its name still goes under "never served" on
+// the scroll, as any released plate's does.) A message counts them. Saved.
+//
 // SCROLL IN THE QUEUE (queueRead, ScrollsInSight, ReadsScroll; in QueueTidy). Those queueing within eight cells of a
 // scroll of names, with a clear line of sight to it, read it while they wait: a note the first time ("reading the
 // scroll"), and they wait half as long again before giving up, on top of what a bench or a ticket gives. A scroll
@@ -4116,6 +4122,7 @@ namespace OpenSeas
         List<int> greeted = new List<int>();                // ids of regulars met at the door, until their plate (not saved)
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
+        public bool releaseAtClose;                         // RELEASE AT CLOSING: fading named plates go to the staff
         List<int> ticketCalled = new List<int>();           // ids of those whose number has been called (not saved)
         Dictionary<int, int> ticketLost = new Dictionary<int, int>();     // LOST TICKET: ids of those who did not come back, and when (not saved)
         public int ticketsLost;
@@ -5059,6 +5066,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
+            Scribe_Values.Look(ref releaseAtClose, "osReleaseAtClose");
             Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
             Scribe_Values.Look(ref norenNight, "norenNight", -1);
@@ -7322,6 +7330,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] whole fish, whole table: " + e, 81223864); }
             try { CountLeftovers(); }      // LEFTOVER LIMITED PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover limited plates, counted: " + e, 81223901); }
+            try { if (releaseAtClose) ReleaseFading(); }      // RELEASE AT CLOSING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] release at closing: " + e, 81223926); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -8330,6 +8340,31 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
                 if (all[i] != null && all[i].Spawned && all[i].Position.InHorDistOf(Position, StockRadius)) found.Add(all[i]);
             return found;
+        }
+
+        // RELEASE AT CLOSING: named plates with less than a day left, released to the colony's table.
+        void ReleaseFading()
+        {
+            int n = 0;
+            var names = new List<string>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    CompDish d = t == null ? null : t.TryGetComp<CompDish>();
+                    if (d == null || !d.Reserved) continue;
+                    CompRottable rot = t.TryGetComp<CompRottable>();
+                    if (rot == null || rot.TicksUntilRotAtCurrentTemp >= Day) continue;
+                    d.released = true;
+                    n += t.stackCount;
+                    if (!names.Contains(d.name)) names.Add(d.name);
+                }
+            }
+            if (n == 0) return;
+            Messages.Message(Label + " is closed for the night, and " + n + (n == 1 ? " named plate" : " named plates") + " that would not last another day " + (n == 1 ? "is" : "are") + " released to the staff's table: \"" + string.Join("\", \"", names.ToArray()) + "\".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // SCROLL IN THE QUEUE: the scrolls of names on this map with anything written on them, near the bar.
@@ -15046,6 +15081,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
             if (l.ButtonText("House colour: " + Building_SushiBar.HouseColourNames[bar.HouseColourNow] + "  (click to change; a crest on the noren and lantern, and the name over the door)")) bar.houseColour = (bar.HouseColourNow + 1) % Building_SushiBar.HouseColours.Length;
+            l.CheckboxLabeled("Release fading named plates at closing", ref bar.releaseAtClose, "When the bar is closed up for the night, every named plate in its stock that is still reserved for the bar and would spoil within a day is released to the colony's table, so the staff eat it rather than lose it to rot. Its name still goes on the scroll as never served.");      // RELEASE AT CLOSING
             l.CheckboxLabeled("Numbered tickets for the queue (needs a waiting bench)", ref bar.tickets, "Only the first two in the line wait at the bench. The rest hold a numbered ticket: they wander, keep their place, wait three times as long before giving up, and are called back when they are second in line.");
             l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");
             l.CheckboxLabeled("The host eats before service", ref bar.hostPlate, "Once a day, when the bar is open and the host is at it, the host eats the plainest plate in the stock. They are then fed by the house (a third faster at serving) and in a better mood for a day, more so for a better plate. It costs the bar that plate. A host who has had a staff meal does not take one.");
