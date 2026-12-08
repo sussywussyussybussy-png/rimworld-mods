@@ -960,6 +960,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_TheirLostThing</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>somebody called for their lost thing</label>
+        <description>They lost it when they were small and never got it back, and they are gone now, but somebody went to the bottom of the sea with a ticket and called for it. It is here. That is something.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6616,7 +6628,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ClerkCrab</defName>
     <label>clerk crab</label>
-    <description>A neat grey crab that walks up and down the lost property office's long counter by day, very slowly, tapping things with one claw as if checking them off a list. If you wait at the counter long enough, it comes.\n\nFound nowhere but the cesspit. Sweet and orderly; the meat comes out of the shell in neat pieces. Found nowhere but the lost property office, below the unbottom.</description>
+    <description>A neat grey crab that walks up and down the lost property office's long counter by day, very slowly, tapping things with one claw as if checking them off a list. If you wait by it long enough, it takes down what you have lost, and punches you a claim ticket.\n\nFound nowhere but the cesspit. Sweet and orderly; the meat comes out of the shell in neat pieces. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClerkCrab</texPath>
     </graphicData>
@@ -7988,6 +8000,32 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <compClass>OpenSeas.CompUseEffect_PitTankKey</compClass>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 631: a claim ticket from the clerk crab (PitLost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitClaimTicket</defName>
+    <label>claim ticket</label>
+    <description>A stiff little card ticket, buff-coloured, punched with a hole and stamped with a number, given by the clerk crab of the lost property office to a diver who reported something lost. On the back, in no language, is what for.\n\nThe shelves have to be told, which takes time. Brought down to the lost property office on another dive and held out at the shelves, it is claimed.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitClaimTicket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_ClaimTicket" />
     </comps>
   </ThingDef>
 

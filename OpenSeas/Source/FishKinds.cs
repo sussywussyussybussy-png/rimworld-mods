@@ -443,7 +443,7 @@ namespace OpenSeas
                 case "Fish_Pit_CuratorRay": return T(2.2f, 3.2f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great pale horned ray that very rarely inspects the upturned aquarium, tank by tank.");
                 case "Fish_Pit_Tagfish": return T(0.1f, 0.4f, 1.6f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A paper-brown, hole-spotted fish that nibbles the tags in the lost property office by day.");
                 case "Fish_Pit_SockEel": return T(0.3f, 0.8f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A sock-striped eel that coils in the lost property office's heaps of odd socks by day.");
-                case "Fish_Pit_ClerkCrab": return T(0.3f, 0.7f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A neat grey crab that walks the lost property office's counter by day, checking things off.");
+                case "Fish_Pit_ClerkCrab": return T(0.3f, 0.7f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A neat grey crab that walks the lost property office's counter by day, and punches claim tickets.");
                 case "Fish_Pit_MothJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A dusty grey jelly that eats the lost woollens in the lost property office at night.");
                 case "Fish_Pit_NightPorter": return T(1.1f, 1.9f, 3.2f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A dark, braid-marked shark that keeps the lost property office at night and hunts divers.");
                 case "Fish_Pit_WatchSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A brass-shelled snail that ticks, on the lost property office's shelves at night.");

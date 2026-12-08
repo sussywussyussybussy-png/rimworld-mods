@@ -1157,6 +1157,19 @@ def lostthing():
     im.save(OUT + 'PitLostThing.png')
 
 
+def claimticket():
+    # round 631: a stiff buff card ticket, a punched hole, a stamped number
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(26, 92), (110, 80), (110, 86), (27, 98)], fill=(180, 156, 108, 255), outline=OUTLINE)       # its thickness
+    d.polygon([(22, 44), (106, 34), (110, 80), (26, 92)], fill=(222, 200, 150, 255), outline=OUTLINE)
+    d.ellipse([32, 58, 44, 70], fill=(40, 34, 30, 255), outline=OUTLINE, width=2)                             # the punched hole
+    for k, x in enumerate(range(56, 98, 9)):                                                                   # the stamped number
+        d.rectangle([x, 54 - k, x + 6, 68 - k], outline=(150, 40, 40, 255), width=2)
+    d.line([(52, 78), (100, 72)], fill=(120, 96, 60, 255), width=2)
+    im.save(OUT + 'PitClaimTicket.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1185,5 +1198,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

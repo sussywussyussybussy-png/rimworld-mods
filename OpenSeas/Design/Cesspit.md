@@ -401,6 +401,9 @@ What it means for the build:
 - Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.
 - The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.
 - A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.
+- The night porter takes unclaimed things: anything left on the lost property office's floor at night is gone by morning, and a diver who falls asleep there wakes up tagged.
+- A dead colonist's lost thing set on their grave: their friends who visit the grave are comforted.
+- A ticket for "something not lost yet" that the colony later does lose (a colonist dies): claimed afterwards, it gives their lost thing at once, as if the shelves had known.
 
 ## Done
 
@@ -1084,3 +1087,7 @@ A new stratum below the unbottom, the lost property office (key Lost): shelves g
 By day: tagfish, odd-sock eel, clerk crab. At night: moth jelly, night porter (a braid-marked shark that hunts divers, 2 to 6), pocket-watch snail. The rare visitor is the unclaimed whale. All seven with art, map sprites and tasting notes.
 New PitLost.cs: a diver standing at a shelf now and then finds something (six finds a dive): silver, medicine, components, cloth, an old poor-quality coat or hat, or an old blade, with a tag saying who lost it, where and how long ago.
 Once in their life (PitLog.lostOwn) a diver may instead find the thing they lost when they were small (a tin soldier, a blue marble, a rag rabbit with one ear...), tagged with their name, "to be called for": a letter, +10 for ten days, and a new item OS_PitLostThing (with art, a brown paper parcel; CompLostThing remembers whose, what, and their childhood), named "(name)'s (thing)", pretty to have about.
+
+### Round 631, The clerk crab and the claim ticket
+The clerk crab and the claim ticket (PitLost.Report, Claim, Redeem, Missed; CompClaimTicket; PitLog.reported; PitMapMemory.reported): a diver who stays within two steps of the clerk crab for six looks reports something lost, and gets a claim ticket (new item OS_PitClaimTicket, numbered, with art), once a dive. What they report is a colonist who has died (the longest gone first, each only once), or else "something not lost yet".
+The ticket is no good on the dive it was punched. Brought down to the lost property office another time (carried, in a pocket, or lying near a diver standing at a shelf) it is claimed: for a dead colonist, their own lost thing from childhood, in their name, and everybody living who thought well of them (opinion 20 or more) is glad of it (+6); for something not lost yet, a good-quality coat, hat or blade in full repair (or 120 silver).
