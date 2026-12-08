@@ -64,7 +64,7 @@ before every commit, nothing tested in the game until it is built locally. New d
 7. ~~**Pit suits and countermeasures**~~ Done in round 527.: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
 8. ~~**The cesspit's fish, parts 2 and 3.**~~ Done in rounds 528 and 529: the fish of layers 1 to 7 and the unbottom.
-9. **The cesspit's plants**, layer by layer: harvested, worth something, cooked with.
+9. ~~**The cesspit's plants**~~ Done in round 530., layer by layer: harvested, worth something, cooked with.
 10. **The pit sushi bar unlocked**: the message when the ordinary bar is far enough along; the pit sushi bar and the
     pit sushi counter, only on the cesspit's beach.
 11. **Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).
@@ -122,6 +122,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - The chorister's hum: a mood thought on the bone choir that turns from eerie to soothing the longer a diver stays.
 - Crownfish "looks at" a diver: a one-time inspiration-like buff (or a scare) the first time each diver meets one.
 - A drifter followed: if the party leaves a drifter alive and goes down the hole, the next layer has two (a breadcrumb toward the deepest catches).
+- Deep lantern light: the plant gives off a small teal glow (a CompGlower), so the unbottom has pools of light around it.
+- Smoke fern burns: walking through a smoke fern patch on the brine vents adds a little scald (a reason to path around).
+- Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.
+- Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.
+- A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
 
 ## Done
 
@@ -248,3 +253,21 @@ Each layer is stocked with its own four as soon as it is made (about eighteen, o
 - **The unbottom**, every layer past the seventh: starless eel (76.0, black with a few white specks), crownfish (86.0, deep purple with a crown of gold-tipped spines), unbottom drifter (96.0, a slow flat fish mottled with glowing teal, the dearest fish of the cesspit).
 
 `CesspitFish.Layers` now covers all seven layers and `Unbottom` every layer past them. The catch board says "the unbottom (below layer 7)" for those three. With this, every layer of the cesspit has life of its own: 5 fish in the shallows and 29 below, 34 in all.
+
+### Round 530, the cesspit's plants
+**The cesspit's plants**, one to a layer (`Defs/Cesspit.xml`; laid out by `GenStep_CesspitLayer`, art in `CesspitArt.py` `plants`):
+
+| layer | plant | harvest (value, per plant) |
+|---|---|---|
+| 1 drowned garden | bell kelp: olive kelp hung with golden bell floats | bell kelp (5, 6) |
+| 2 glass forest | glass kelp: clear cyan ribbons | glass kelp ribbon (8, 6) |
+| 3 twilight shelf | snow anemone: white, ice-blue tips, closes like a fist | snow anemone (12, 4) |
+| 4 brine vents | smoke fern: grey fronds with glowing orange tips | smoke fern tips (16, 5) |
+| 5 pressing dark | ink moss: black mounds speckled violet | ink moss (22, 6) |
+| 6 bone choir | choir lily: ivory trumpets that hum | choir lily bulb (28, 3) |
+| 7 mirror floor | mirror pearlweed: silver stems beaded with pearls | mirror pearls (36, 4) |
+| unbottom | deep lantern: a dark stalk with one glowing teal bulb | deep lantern bulb (50, 2) |
+
+- Wild only: there are no sow tags, so they cannot be planted anywhere, and they grow nowhere but their layer. Each layer is made with nine patches of its plant already grown, ready to harvest (the middle round the hole is kept clear). The plants never blight, need no light, and do not die leafless in the cold layers.
+- The harvests are raw plant food (`PlantFoodRaw`, vegetable), so ordinary meals can already use them. They are the ingredients the pit sushi counter's plant recipes will need (item 13: the first fish imagined opens five recipes that use them).
+- Three drawn variants of each plant, and an icon for each harvest.

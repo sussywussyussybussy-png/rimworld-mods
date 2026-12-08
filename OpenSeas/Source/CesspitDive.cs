@@ -130,7 +130,7 @@ namespace OpenSeas
 
     // A layer's floor, laid out from its GenStepDef (Defs/Cesspit.xml): a main floor with drifts of two others, a rough
     // wall of rock all round, boulders, spires (tall thin stacks of rock, many of them in the glass forest), vents (rings
-    // of crust round a hot spot), and the middle left open with the hole down in it (CesspitHole).
+    // of crust round a hot spot), patches of the layer's own plant fully grown, and the middle left open with the hole down in it (CesspitHole).
     public class GenStep_CesspitLayer : GenStep
     {
         public int depth = 1;
@@ -139,6 +139,8 @@ namespace OpenSeas
         public string rock = "Limestone", spireRock;
         public float wall = 3.5f;
         public int boulders = 7, spires = 0, vents = 0;
+        public string plant;                // the layer's own plant (round 530), grown in patches, ready to harvest
+        public int plantPatches = 9;
 
         public override int SeedPart { get { return 0x0C35A100 + depth; } }
 
@@ -176,12 +178,27 @@ namespace OpenSeas
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(2.2f, 3.8f), true))
                     if (c.InBounds(map) && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, crust);
             }
+            ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
+            if (grows != null)
+                for (int k = 0; k < plantPatches; k++)
+                {
+                    IntVec3 c0;
+                    if (!Open(map, mid, out c0)) continue;
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(1.8f, 3.6f), true))
+                    {
+                        if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetPlant(map) != null || !Rand.Chance(0.6f)) continue;
+                        Plant pl = GenSpawn.Spawn(grows, c, map) as Plant;
+                        if (pl != null) pl.Growth = 1f;
+                    }
+                }
             // the middle: open, and the hole
             foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, 5.9f, true))
             {
                 if (!c.InBounds(map)) continue;
                 Building b = c.GetEdifice(map);
                 if (b != null) b.Destroy(DestroyMode.Vanish);
+                Plant pp = c.GetPlant(map);
+                if (pp != null) pp.Destroy(DestroyMode.Vanish);
                 map.terrainGrid.SetTerrain(c, lo);
             }
             ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);

@@ -44,6 +44,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>1</depth>
+      <plant>OS_PitPlant_BellKelp</plant>
       <floor>OS_PitSilt</floor>
       <driftHigh>OS_PitWeedbed</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
@@ -72,6 +73,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>2</depth>
+      <plant>OS_PitPlant_GlassKelp</plant>
       <floor>OS_PitGlassSand</floor>
       <driftHigh>OS_PitSilt</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
@@ -102,6 +104,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>3</depth>
+      <plant>OS_PitPlant_SnowAnemone</plant>
       <floor>OS_PitDarkSilt</floor>
       <driftHigh>OS_PitSilt</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
@@ -131,6 +134,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>4</depth>
+      <plant>OS_PitPlant_SmokeFern</plant>
       <floor>OS_PitDarkSilt</floor>
       <driftHigh>OS_PitVentCrust</driftHigh>
       <driftLow>OS_PitAbyss</driftLow>
@@ -161,6 +165,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>5</depth>
+      <plant>OS_PitPlant_InkMoss</plant>
       <floor>OS_PitAbyss</floor>
       <driftHigh>OS_PitDarkSilt</driftHigh>
       <driftLow>OS_PitAbyss</driftLow>
@@ -190,6 +195,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>6</depth>
+      <plant>OS_PitPlant_ChoirLily</plant>
       <floor>OS_PitBoneSand</floor>
       <driftHigh>OS_PitSilt</driftHigh>
       <driftLow>OS_PitShingle</driftLow>
@@ -220,6 +226,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>7</depth>
+      <plant>OS_PitPlant_MirrorPearlweed</plant>
       <floor>OS_PitMirror</floor>
       <driftHigh>OS_PitMirror</driftHigh>
       <driftLow>OS_PitGlassSand</driftLow>
@@ -250,6 +257,7 @@
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>8</depth>
+      <plant>OS_PitPlant_DeepLantern</plant>
       <floor>OS_PitAbyss</floor>
       <driftHigh>OS_PitDarkSilt</driftHigh>
       <driftLow>OS_PitAbyss</driftLow>
@@ -1678,6 +1686,385 @@
     </graphicData>
     <statBases>
       <MarketValue>96.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+
+  <!-- ============================================================ the plants of the layers (CesspitPlants: wild, fully grown when a
+       layer is made, harvested for what they give; they grow nowhere else and cannot be sown) -->
+  <ThingDef Name="OS_PitHarvestBase" ParentName="OrganicProductBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>PlantFoodRaw</li>
+    </thingCategories>
+    <statBases>
+      <Mass>0.03</Mass>
+    </statBases>
+    <ingestible>
+      <preferability>RawBad</preferability>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_BellKelp</defName>
+    <label>bell kelp</label>
+    <description>Tall olive kelp hung with golden floats shaped like little bells, swaying over the drowned garden's weedbeds.\n\nIt grows only in the cesspit's layer 1, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/BellKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_BellKelp</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_BellKelp</defName>
+    <label>bell kelp</label>
+    <description>The golden bell-shaped floats of bell kelp, crisp and faintly sweet, with a pop when bitten. Eaten raw it is pleasant; cooked into anything it brightens it.\n\nFound only in the cesspit's layer 1.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/BellKelp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_GlassKelp</defName>
+    <label>glass kelp</label>
+    <description>Long clear ribbons of kelp, faintly cyan, standing up between the glass forest's spires like more glass.\n\nIt grows only in the cesspit's layer 2, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/GlassKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_GlassKelp</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_GlassKelp</defName>
+    <label>glass kelp ribbon</label>
+    <description>Clear ribbons of glass kelp, cool and slick, that turn soft and silky when cooked.\n\nFound only in the cesspit's layer 2.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/GlassKelp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SnowAnemone</defName>
+    <label>snow anemone</label>
+    <description>A white anemone on a short grey stalk, its tentacles tipped with ice blue, that closes like a fist when touched.\n\nIt grows only in the cesspit's layer 3, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SnowAnemone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SnowAnemone</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SnowAnemone</defName>
+    <label>snow anemone</label>
+    <description>The white heart of a snow anemone, cold to the hand, salty and rich, with a texture between custard and sea.\n\nFound only in the cesspit's layer 3.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SnowAnemone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SmokeFern</defName>
+    <label>smoke fern</label>
+    <description>A grey fern that grows on the vent crust, its tips glowing orange like the ends of lit sticks. The water over it shimmers.\n\nIt grows only in the cesspit's layer 4, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SmokeFern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SmokeFern</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SmokeFern</defName>
+    <label>smoke fern tips</label>
+    <description>The glowing orange tips of smoke fern. They taste of smoke and pepper and keep a little heat in them for a day.\n\nFound only in the cesspit's layer 4.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SmokeFern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_InkMoss</defName>
+    <label>ink moss</label>
+    <description>Low mounds of near-black moss on the pressing dark's floor, speckled with violet points that brighten as a diver comes near.\n\nIt grows only in the cesspit's layer 5, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/InkMoss</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_InkMoss</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_InkMoss</defName>
+    <label>ink moss</label>
+    <description>Ink moss, black and soft, speckled violet. It stains everything it is cooked with and gives it a deep savoury taste.\n\nFound only in the cesspit's layer 5.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/InkMoss</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_ChoirLily</defName>
+    <label>choir lily</label>
+    <description>Ivory lilies with trumpet flowers turned up on long pale stems. In the bone choir they hum with the choristers.\n\nIt grows only in the cesspit's layer 6, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/ChoirLily</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_ChoirLily</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_ChoirLily</defName>
+    <label>choir lily bulb</label>
+    <description>The pale bulb of a choir lily, starchy and sweet, like a chestnut from under the sea.\n\nFound only in the cesspit's layer 6.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/ChoirLily</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28</MarketValue>
+      <Nutrition>0.06</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MirrorPearlweed</defName>
+    <label>mirror pearlweed</label>
+    <description>Fine silver stems beaded with pearls that reflect the mirror floor and each other, so a clump of it looks endless.\n\nIt grows only in the cesspit's layer 7, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MirrorPearlweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MirrorPearlweed</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MirrorPearlweed</defName>
+    <label>mirror pearls</label>
+    <description>Small silver pearls stripped from mirror pearlweed. They burst on the tongue, salt and then sweet, and look like nothing else on a plate.\n\nFound only in the cesspit's layer 7.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MirrorPearlweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_DeepLantern</defName>
+    <label>deep lantern</label>
+    <description>A dark stalk holding up one glowing teal bulb. In the unbottom it is the only light there is besides the drifters.\n\nIt grows only in the unbottom, and cannot be sown.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/DeepLantern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_DeepLantern</harvestedThingDef>
+      <harvestYield>2</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_DeepLantern</defName>
+    <label>deep lantern bulb</label>
+    <description>The glowing teal bulb of a deep lantern. It still glows on the plate, faintly, and tastes of nothing anyone can name.\n\nFound only in the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/DeepLantern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>50</MarketValue>
+      <Nutrition>0.06</Nutrition>
     </statBases>
   </ThingDef>
 

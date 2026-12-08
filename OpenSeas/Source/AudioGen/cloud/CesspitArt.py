@@ -201,6 +201,111 @@ def gear():
         d.polygon([(x, y - 14), (x + 8, y), (x, y + 12), (x - 8, y)], fill=cols[k] + (255,), outline=(255, 255, 255, 255))
     save(im, 'OS_PitCharm')
 
+# ---------------------------------------------------------------- the plants of the layers (CesspitPlants, round 530)
+def _ol(d, shape, box, fill, outline=(20, 30, 34, 255), w=3):
+    getattr(d, shape)(box, fill=fill, outline=outline, width=w)
+
+def _stalk(d, x0, y0, x1, y1, bend, col, w):
+    pts = []
+    for k in range(21):
+        t = k / 20.0
+        x = x0 + (x1 - x0) * t + math.sin(t * math.pi) * bend
+        y = y0 + (y1 - y0) * t
+        pts.append((x, y))
+    d.line(pts, fill=(20, 30, 34, 255), width=w + 4, joint='curve')
+    d.line(pts, fill=col, width=w, joint='curve')
+    return pts
+
+def plant_art(kind, rnd):
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    base = S - 14
+    if kind == 'BellKelp':
+        for k in range(rnd.randint(3, 4)):
+            x = rnd.randint(80, 176); top = rnd.randint(30, 80)
+            pts = _stalk(d, x, base, x + rnd.randint(-30, 30), top, rnd.randint(-25, 25), (96, 120, 52, 255), 7)
+            for t in (0.45, 0.7, 0.95):
+                px, py = pts[int(t * 20)]
+                _ol(d, 'pieslice', [px - 16, py - 10, px + 16, py + 22], (222, 186, 76, 255)) if False else None
+                d.polygon([(px - 15, py + 14), (px - 9, py - 8), (px + 9, py - 8), (px + 15, py + 14)], fill=(226, 190, 80, 255), outline=(20, 30, 34, 255))
+                d.ellipse([px - 4, py + 10, px + 4, py + 18], fill=(250, 236, 170, 255))
+    elif kind == 'GlassKelp':
+        for k in range(rnd.randint(4, 6)):
+            x = rnd.randint(70, 186)
+            pts = _stalk(d, x, base, x + rnd.randint(-40, 40), rnd.randint(20, 70), rnd.randint(-35, 35), (150, 236, 232, 190), 12)
+            d.line(pts, fill=(240, 255, 255, 200), width=2)
+    elif kind == 'SnowAnemone':
+        _ol(d, 'rounded_rectangle', [104, 170, 152, base], (200, 206, 216, 255))
+        for k in range(46):
+            a = rnd.uniform(math.pi * 1.05, math.pi * 1.95); r = rnd.uniform(40, 78)
+            x, y = 128 + math.cos(a) * r, 176 + math.sin(a) * r
+            d.line([(128, 172), (x, y)], fill=(20, 30, 34, 255), width=9)
+        for k in range(46):
+            a = rnd.uniform(math.pi * 1.05, math.pi * 1.95); r = rnd.uniform(40, 78)
+            x, y = 128 + math.cos(a) * r, 176 + math.sin(a) * r
+            d.line([(128, 172), (x, y)], fill=(246, 250, 255, 255), width=5)
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(190, 228, 255, 255))
+    elif kind == 'SmokeFern':
+        for k in range(rnd.randint(4, 6)):
+            x = rnd.randint(90, 166); tx = x + rnd.randint(-70, 70); ty = rnd.randint(30, 90)
+            pts = _stalk(d, 128, base, tx, ty, rnd.randint(-20, 20), (70, 66, 66, 255), 5)
+            for i in range(4, 20, 2):
+                px, py = pts[i]; L = 6 + i * 1.3; sgn = 1 if i % 4 == 0 else -1
+                d.line([(px, py), (px + sgn * L, py - L * 0.5)], fill=(90, 84, 82, 255), width=5)
+            px, py = pts[-1]
+            d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=(255, 140, 50, 255), outline=(120, 40, 20, 255), width=2)
+    elif kind == 'InkMoss':
+        for k in range(rnd.randint(6, 9)):
+            x = rnd.randint(60, 196); y = rnd.randint(170, 220); r = rnd.randint(18, 34)
+            _ol(d, 'ellipse', [x - r, y - r * 0.7, x + r, y + r * 0.7], (44, 30, 70, 255))
+        for k in range(40):
+            x = rnd.randint(60, 196); y = rnd.randint(160, 230)
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(170, 120, 240, 255))
+    elif kind == 'ChoirLily':
+        for k in range(rnd.randint(3, 5)):
+            x = rnd.randint(80, 176)
+            pts = _stalk(d, x, base, x + rnd.randint(-40, 40), rnd.randint(40, 100), rnd.randint(-20, 20), (150, 160, 120, 255), 6)
+            px, py = pts[-1]
+            d.polygon([(px - 4, py + 8), (px - 22, py - 22), (px + 22, py - 22), (px + 4, py + 8)], fill=(246, 240, 222, 255), outline=(20, 30, 34, 255))
+            d.ellipse([px - 22, py - 28, px + 22, py - 16], fill=(230, 220, 196, 255), outline=(20, 30, 34, 255), width=2)
+            d.ellipse([px - 7, py - 25, px + 7, py - 19], fill=(120, 100, 80, 255))
+    elif kind == 'MirrorPearlweed':
+        for k in range(rnd.randint(4, 6)):
+            x = rnd.randint(80, 176)
+            pts = _stalk(d, x, base, x + rnd.randint(-50, 50), rnd.randint(30, 90), rnd.randint(-25, 25), (176, 186, 204, 255), 4)
+            for i in range(6, 21, 3):
+                px, py = pts[i]; r = 6 + (i % 2) * 2
+                d.ellipse([px - r, py - r, px + r, py + r], fill=(240, 244, 252, 255), outline=(60, 70, 90, 255), width=2)
+                d.ellipse([px - r * 0.5, py - r * 0.6, px, py - r * 0.1], fill=(255, 255, 255, 255))
+    elif kind == 'DeepLantern':
+        x = rnd.randint(110, 146)
+        pts = _stalk(d, 128, base, x, 70, rnd.randint(-20, 20), (40, 50, 60, 255), 8)
+        px, py = pts[-1]
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        gd.ellipse([px - 60, py - 60, px + 60, py + 60], fill=(120, 255, 230, 120))
+        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+        d = ImageDraw.Draw(im)
+        _ol(d, 'ellipse', [px - 28, py - 34, px + 28, py + 22], (150, 255, 236, 255))
+        d.ellipse([px - 14, py - 24, px, py - 8], fill=(240, 255, 252, 255))
+        for s in (-1, 1): d.line([(px, py + 18), (px + s * 30, py + 40)], fill=(40, 50, 60, 255), width=5)
+    return im
+
+PLANTS = ['BellKelp', 'GlassKelp', 'SnowAnemone', 'SmokeFern', 'InkMoss', 'ChoirLily', 'MirrorPearlweed', 'DeepLantern']
+
+def plants():
+    import os
+    for kind in PLANTS:
+        folder = OUT + 'Plants/' + kind + '/'
+        os.makedirs(folder, exist_ok=True)
+        for v in range(3):
+            plant_art(kind, random.Random(sum(map(ord, kind)) + v * 77)).save(folder + kind + chr(ord('A') + v) + '.png')
+        # the harvest: a little heap of what it gives
+        icon = plant_art(kind, random.Random(5)).crop((40, 20, 216, 250))
+        icon.thumbnail((112, 112), Image.LANCZOS)
+        out = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); out.alpha_composite(icon, ((128 - icon.width) // 2, (128 - icon.height) // 2))
+        os.makedirs(OUT + 'Harvest/', exist_ok=True)
+        out.save(OUT + 'Harvest/' + kind + '.png')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants')]
     for n in names: globals()[n]()
