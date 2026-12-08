@@ -996,6 +996,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WhaleBlew</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the whale blew at dawn</label>
+        <description>The whale that nobody ever came for came up in the crystal water at dawn and blew, a great white plume with the sun in it. Somebody came for it in the end. It lives here now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6700,7 +6712,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_UnclaimedWhale</defName>
     <label>unclaimed whale</label>
-    <description>A vast grey whale with a pale patch on its back like an old luggage label, very rarely found lying on the lost property office's bottom shelf, which runs for miles, waiting. It has been there longer than anything else in the place. Nobody has ever come for it.\n\nFound nowhere but the cesspit. Rich, dark and endless; there is enough of it for a town. Found nowhere but the lost property office, very rarely, below the unbottom.</description>
+    <description>A vast grey whale with a pale patch on its back like an old luggage label, very rarely found lying on the lost property office's bottom shelf, which runs for miles, waiting. It has been there longer than anything else in the place. Nobody has ever come for it. (A claim ticket for something not lost yet, held out in front of it, would do.)\n\nFound nowhere but the cesspit. Rich, dark and endless; there is enough of it for a town. Found nowhere but the lost property office, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UnclaimedWhale</texPath>
     </graphicData>

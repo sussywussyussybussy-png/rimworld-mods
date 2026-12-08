@@ -37,6 +37,13 @@
 //    hung up and every diner given a numbered stub, the way the lost property office would do it. The review is a
 //    quarter of a star better ("coats checked properly"), and diners tip a little more on the way out, when they get
 //    their coats back and find them exactly as they left them.
+//  - THE UNCLAIMED WHALE, CLAIMED (round 636, Whale, Dawn). Nobody has ever come for it. A diver who holds out a claim
+//    ticket for "something not lost yet" within three steps of the unclaimed whale (the rare visitor; the ticket may be
+//    one punched this very dive: the whale is not on the shelves, and needs no telling) has claimed it. It gets up off
+//    the bottom shelf, looks at them, and swims up the hole ahead of the party, and is gone from the layer. From then on
+//    (PitLog.whale) it lives in the crystal water of the cesspit's beach: at dawn it comes up and blows, and everybody
+//    awake within twenty steps of the water is glad to see it (+3); and about one dawn in three it has brought something
+//    up from the lost property office's shelves, tag and all, and leaves it at the water's edge.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,6 +74,8 @@ namespace OpenSeas
             if (mem == null) return;
             try { Report(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the clerk crab: " + e, 81224021); }
+            try { ClaimWhale(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the unclaimed whale: " + e, 81224028); }
             try { Claim(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a claim ticket: " + e, 81224022); }
             try { Porter(map, mem); Returned(map); }
@@ -101,6 +110,16 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost recipe: " + e, 81224025); }
                 if (learnt != null) return;
             }
+            Thing t = Gift();
+            if (!GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near)) return;
+            Messages.Message(p.LabelShort + " has found " + t.LabelNoCount + " on the shelves of the lost property office. The tag says: \"" + Tag() + "\" It is claimed now.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string Tag() { return "Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + ", " + Rand.RangeInclusive(3, 400) + " years ago. Unclaimed."; }
+
+        // something off the shelves (round 636: shared with the whale)
+        static Thing Gift()
+        {
             Thing t = null;
             float r = Rand.Value;
             if (r < 0.2f) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(20, 60); }
@@ -110,8 +129,62 @@ namespace OpenSeas
             else if (r < 0.85f) t = Old(d => d.IsApparel && d.techLevel <= TechLevel.Industrial && d.BaseMarketValue < 400f);
             else t = Old(d => d.IsMeleeWeapon && d.techLevel <= TechLevel.Medieval && d.BaseMarketValue < 300f);
             if (t == null) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(20, 60); }
-            if (!GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near)) return;
-            Messages.Message(p.LabelShort + " has found " + t.LabelNoCount + " on the shelves of the lost property office. The tag says: \"Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + ", " + Rand.RangeInclusive(3, 400) + " years ago. Unclaimed.\" It is claimed now.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+            return t;
+        }
+
+        public const string Whale = "Fish_Pit_UnclaimedWhale";
+
+        // a "not lost yet" ticket held out by the unclaimed whale (round 636)
+        static void ClaimWhale(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.whale) return;
+            FishPawn whale = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == Whale) { whale = f; break; }
+            }
+            if (whale == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(whale.Position, 3f)) continue;
+                Thing ticket = TicketOn(p, map);
+                CompClaimTicket ct = ticket == null ? null : ticket.TryGetComp<CompClaimTicket>();
+                if (ct == null || ct.dead >= 0) continue;
+                log.whale = true;
+                ticket.Destroy(DestroyMode.Vanish);
+                ThingDef stub = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
+                if (stub != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(stub), p.Position, map, ThingPlaceMode.Near);
+                FleckMaker.WaterSplash(whale.DrawPos, map, 4f, 6f);
+                whale.Destroy(DestroyMode.Vanish);
+                Find.LetterStack.ReceiveLetter("Claimed: the unclaimed whale",
+                    p.LabelShort + " held out claim ticket number " + ct.number + ", for \"something not lost yet\", in front of the unclaimed whale, not quite meaning to.\n\n"
+                    + "The whale looked at the ticket for a long time. Then it got up off the bottom shelf, where it had lain longer than anything else in the place, and looked at " + p.LabelShort + ", and swam away up the hole, slowly, ahead of the party, and was gone.\n\n"
+                    + "Nobody had ever come for it. It lives in the crystal water of the cesspit's beach now. Look for it at dawn.",
+                    LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
+        // hourly from PitBottles: the claimed whale at dawn, in the crystal water (round 636)
+        public static void Dawn()
+        {
+            PitLog log = PitLog.Get;
+            Map m = CesspitDiving.Surface();
+            if (log == null || !log.whale || m == null || GenLocalDate.HourOfDay(m) != 6) return;
+            IntVec3 c;
+            if (!CellFinder.TryFindRandomCell(m, x => CesspitFish.IsCrystal(x, m), out c)) return;
+            FleckMaker.WaterSplash(c.ToVector3Shifted(), m, 5f, 8f);
+            MoteMaker.ThrowText(c.ToVector3Shifted(), m, "the whale blows", 4f);
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+                if (p.Awake() && p.Position.InHorDistOf(c, 20f)) PitThoughts.Give(p, "OS_PitThought_WhaleBlew");
+            if (!Rand.Chance(0.33f)) return;
+            Thing t = Gift();
+            IntVec3 edge;
+            if (!CellFinder.TryFindRandomCellNear(c, m, 12, x => x.Standable(m) && !CesspitFish.IsCrystal(x, m), out edge)) return;
+            if (GenPlace.TryPlaceThing(t, edge, m, ThingPlaceMode.Near))
+                Messages.Message("The unclaimed whale came up at dawn in the crystal water and blew, and left " + t.LabelNoCount + " at the water's edge: something from the lost property office's shelves, tag and all (\"" + Tag() + "\"). It seems to think the colony should have it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Old(Predicate<ThingDef> ok)

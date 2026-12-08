@@ -75,6 +75,8 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 2500 != 1777) return;
             try { Check(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bottles on the beach: " + e, 81223999); }
+            try { PitLost.Dawn(); }        // the claimed whale at dawn (PitLost.cs, round 636)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale at dawn: " + e, 81224029); }
             try { PitLost.Graves(); }        // a lost thing on its owner's grave (PitLost.cs, round 633)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost thing on a grave: " + e, 81224024); }
             try { PitAquarium.Noon(); }        // the last exhibit at noon (PitAquarium.cs, round 628)

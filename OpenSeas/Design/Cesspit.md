@@ -416,6 +416,9 @@ What it means for the build:
 - A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.
 - The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.
 - A lost umbrella from the shelves, worn as a hat, keeps the rain off.
+- Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.
+- Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.
+- A lost umbrella worn as a hat keeps the rain off.
 
 ## Done
 
@@ -1118,3 +1121,7 @@ Already tagged (PitAquarium.Tagged, Inspect): a diver who woke up tagged in the 
 
 ### Round 635, The coat check
 The coat check (PitLost.CoatStars, CoatTip, Stub; SushiBar's review and tip): a claim ticket, claimed, now leaves its stub (new item OS_PitTicketStub, with art, a torn half-ticket with a perforated edge). A stub set down in reach of a sushi bar and the bar runs a coat check: the review is a quarter of a star better ("coats checked properly, a numbered stub each") and every diner tips a little more (+0.05 before the purse and the rest multiply it).
+
+### Round 636, The unclaimed whale, claimed
+The unclaimed whale, claimed (PitLost.ClaimWhale, Dawn, Gift, Tag; hourly from PitBottles; PitLog.whale): a diver holding out a claim ticket for "something not lost yet" within three steps of the unclaimed whale (the rare visitor of the lost property office; any such ticket, even one punched that same dive) claims it: a letter, the ticket's stub, and the whale leaves the layer up the hole.
+From then on it lives in the crystal water of the cesspit's beach. Every dawn (six o'clock) it comes up and blows (a splash and "the whale blows"), and colonists awake within twenty steps are glad (+3 for a day). About one dawn in three it leaves something from the lost property office's shelves at the water's edge, tag and all. The whale's description hints at how to claim it.
