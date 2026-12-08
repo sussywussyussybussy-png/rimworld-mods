@@ -24,6 +24,8 @@
 //  - THE MOON (round 764). While the crater whale (the rare visitor) is alive on the layer it is the moon: the first
 //    time in a dive (moonRose) every diver is "a moon under the sea" (+3), and while it hangs there no blackout shark
 //    hunts anyone (Moonlit, from PitHunt): a hole in the sky is no use with the moon up.
+//  - A PIECE OF THE MOON (round 765). The crater whale, butchered (PitKeepsakes), leaves a piece of the moon
+//    (OS_PitMoonPiece): a pale pocked stone that gives off moonlight, wherever it is set down, and is beautiful.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,7 +44,7 @@ namespace OpenSeas
         public const string UsherDef = "Fish_Pit_UsherCrab", DomeJellyDef = "Fish_Pit_DomeJelly";
         public const int UsherLooks = 2;
         public const float SeatRest = 0.35f, DomeStars = 0.1f;
-        public const string GlobeDef = "OS_PitNeverGlobe", BlackoutDef = "Fish_Pit_BlackoutShark";
+        public const string GlobeDef = "OS_PitNeverGlobe", BlackoutDef = "Fish_Pit_BlackoutShark", MoonPieceDef = "OS_PitMoonPiece";
         public const int GlobeAt = 6;
         public const float GlobeStarEach = 0.01f, GlobeStarMax = 0.2f;
 

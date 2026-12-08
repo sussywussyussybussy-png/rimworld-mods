@@ -9416,7 +9416,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CraterWhale</defName>
     <label>crater whale</label>
-    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays. While it is there, the blackout sharks do not hunt.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
+    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays. While it is there, the blackout sharks do not hunt. Cut open, there is a piece of the moon in it.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterWhale</texPath>
     </graphicData>
@@ -11873,6 +11873,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_HeatPusher">
         <heatPerSecond>3</heatPerSecond>
         <heatPushMaxTemperature>21</heatPushMaxTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- round 765: a piece of the moon, from the crater whale (PitKeepsakes, PitPlanetarium) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMoonPiece</defName>
+    <label>piece of the moon</label>
+    <description>A round pale stone, grey-white and pocked with little craters, cool to the touch, that was inside the crater whale from the drowned planetarium, which was the moon for as long as it stayed. It gives off a soft white light, like moonlight, all the time, and it is very beautiful to look at.\n\nSet down, it lights the room like a full moon through a window.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMoonPiece</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Mass>2</Mass>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>25</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(200,210,240,0)</glowColor>
       </li>
     </comps>
   </ThingDef>

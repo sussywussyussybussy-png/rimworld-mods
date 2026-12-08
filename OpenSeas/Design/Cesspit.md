@@ -734,6 +734,9 @@ What it means for the build:
 - The crater whale butchered leaving a piece of the moon, a pale stone that glows softly at home and makes night work easier nearby
 - Tides: while the crater whale is up, the cesspit's water moves, and everything not tied down drifts one way across the layer
 - Moon phases: the crater whale shows a different amount of its face each dive, and a full moon brings something out
+- The piece of the moon pulling at water: set beside a well or a fishing spot at home, it brings a "tide" that improves fishing nearby
+- Moonlit gardens: plants within its light at night keep growing as if it were day
+- The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home
 
 ## Done
 
@@ -2042,3 +2045,7 @@ At home it shows, on inspection, how many of the 24 constellations the colony ha
 ### Round 764, The moon
 The moon: while the crater whale (the drowned planetarium's rare visitor) is alive on the layer, it is the moon. The first time in a dive, a message, and every diver is "a moon under the sea" (+3).
 While it hangs there, no blackout shark hunts anyone (a new check in PitHunt). Both creatures' descriptions say so.
+
+### Round 765, A piece of the moon
+A piece of the moon: the crater whale, butchered, leaves a round pale pocked stone (a new item with its own icon, with a soft white glow) that gives off moonlight wherever it is set down (glow radius 5) and is beautiful (Beauty 25, worth 400).
+The crater whale's description says so.
