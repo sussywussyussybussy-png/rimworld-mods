@@ -1330,6 +1330,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_DrownedBlanket</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept under a drowned blanket</label>
+        <description>There's a blanket in our room from the bottom of the sea, from a cradle nobody was in. It's warm. I slept like I haven't since I was very small, and I dreamed somebody was humming.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9468,6 +9480,35 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 681: a drowned blanket from a cradle (PitNursery) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitDrownedBlanket</defName>
+    <label>drowned blanket</label>
+    <description>A small soft blanket from one of the drowned nursery's cradles, faded to the colour of old milk, with a border of little stitched ducks. It has been at the bottom of the sea for longer than anyone knows, and it is soft, and it is warm, which it should not be.\n\nLaid down indoors at home, everyone asleep in its room at night sleeps soundly.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedBlanket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>3</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBlanket" />
+    </comps>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

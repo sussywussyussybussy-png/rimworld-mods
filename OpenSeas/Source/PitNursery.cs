@@ -9,6 +9,9 @@
 //    LullabyRange of the cradle falls asleep where it swims for an hour (stunned; the bogey shark too), "sang a drowned
 //    lullaby" (+3 for a day), and a message. Each cradle once a dive (rocked). Stepping away loses the count. By day
 //    the cradles only rock a little on their own: a message the first time (toldNursery).
+//  - A DROWNED BLANKET (round 681). By day, a diver by a cradle now and then (one look in four) lifts its blanket out,
+//    once a dive (blanketTaken): OS_PitDrownedBlanket, still warm. Laid down at home indoors, everyone asleep in its
+//    room at night sleeps soundly (CompPitBlanket; "slept under a drowned blanket", +3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -17,6 +20,29 @@ using Verse;
 
 namespace OpenSeas
 {
+    // a drowned blanket set out in a bedroom (round 681): at night everyone asleep in that room sleeps soundly
+    public class CompPitBlanket : ThingComp
+    {
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || !PitBiomes.NightNow()) return;
+                Room room = t.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in t.Map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_DrownedBlanket");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a drowned blanket: " + e, 81224071); }
+        }
+
+        public override string CompInspectStringExtra() { return "Everyone asleep in this room at night sleeps soundly."; }
+    }
+
+    public class CompProperties_PitBlanket : CompProperties { public CompProperties_PitBlanket() { compClass = typeof(CompPitBlanket); } }
+
     public static class PitNursery
     {
         public const string Key = "Nursery", CradleDef = "OS_PitFeature_Cradle";
@@ -43,6 +69,7 @@ namespace OpenSeas
                 if (cradle == null) { mem.rocking.Remove(p.thingIDNumber); continue; }
                 if (!night)
                 {
+                    if (!mem.blanketTaken && Rand.Chance(BlanketChance)) { mem.blanketTaken = true; Blanket(p, cradle, map); continue; }
                     if (!mem.toldNursery)
                     {
                         mem.toldNursery = true;
@@ -59,6 +86,19 @@ namespace OpenSeas
                 mem.rocked.Add(cradle.thingIDNumber);
                 Lullaby(p, cradle, map);
             }
+        }
+
+        // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
+        public const string BlanketDef = "OS_PitDrownedBlanket";
+        public const float BlanketChance = 0.25f;
+
+        static void Blanket(Pawn p, Thing cradle, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BlanketDef);
+            if (def == null) return;
+            GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(cradle.DrawPos, map, "*a blanket*", 3f);
+            Messages.Message(p.LabelShort + " has lifted the faded blanket out of one of the drowned nursery's cradles. It is soft, still, after everything, and warm, which it should not be. The cradle stopped rocking.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static void Lullaby(Pawn p, Thing cradle, Map map)

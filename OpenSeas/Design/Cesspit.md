@@ -522,6 +522,8 @@ What it means for the build:
 - The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
 - Blankets from the cradles brought home: a drowned blanket on a bed, and whoever sleeps in it never has nightmares.
 - The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.
+- A rattle from a rattle crab's shell: a baby at home given one stops crying at once.
+- The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.
 
 ## Done
 
@@ -1435,3 +1437,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Day roster: cradle fry (tiny silver fish in clouds), rattle crab (pink, lumpy round shell full of pebbles), mobile jelly (dusky pink, turning over the cots). Night roster: lullaby eel (lilac, humming), bogey shark (dark green-grey, the thing under the bed, hunts divers), nightlight snail (glowing orange shell). Rare visitor: the nursemaid, a vast old grey seal who rocks every cradle.
 - The lullaby (PitNursery.cs): at night a diver who stays by a cradle three looks running rocks it and sings the nursery's lullaby without meaning to; every creature within twelve cells falls asleep for about an hour (the bogey shark too), "sang a drowned lullaby" (+3), a message. Each cradle once a dive. By day the cradles only creak (a message the first time).
 - Cesspit.md's strata plan: the nursery struck; added the salt cathedral (700) and the upside-down sea (710) after the post office (690).
+
+### Round 681, A drowned blanket
+- A drowned blanket (PitNursery.cs): by day, a diver by one of the drowned nursery's cradles now and then (one look in four) lifts its blanket out, once a dive (PitMapMemory.blanketTaken): OS_PitDrownedBlanket, faded milky cream with a border of stitched ducks, still warm. The cradle stops rocking.
+- At home, laid down indoors (CompPitBlanket, ticks rarely), everyone asleep in its room at night "slept under a drowned blanket" (+3 for a day). Icon: a folded blanket with yellow ducks round the border.
+- CookingBacklog.md's state note says round 681 (it still said 679).
