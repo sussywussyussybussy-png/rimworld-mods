@@ -72,7 +72,9 @@ namespace OpenSeas
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
         public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
         public List<int> opened = new List<int>();                          // cages opened this dive
-        public bool toldMenagerie;
+        public bool toldMenagerie, toldJumbo;
+        public Dictionary<int, int> patting = new Dictionary<int, int>();  // round 712: diver -> looks beside old jumbo
+        public List<int> patted = new List<int>();
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -225,6 +227,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref opened, "osOpened", LookMode.Value);
             if (opened == null) opened = new List<int>();
             Scribe_Values.Look(ref toldMenagerie, "osToldMenagerie", false);
+            Scribe_Values.Look(ref toldJumbo, "osToldJumbo", false);
+            Scribe_Collections.Look(ref patting, "osPatting", LookMode.Value, LookMode.Value);
+            if (patting == null) patting = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref patted, "osPatted", LookMode.Value);
+            if (patted == null) patted = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

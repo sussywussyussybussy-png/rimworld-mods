@@ -1552,6 +1552,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Jumbo</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>patted old jumbo</label>
+        <description>There's an old seal the size of a cart at the bottom of the sea, lying in front of an empty cage as if he wants to be let back in. I patted him and he leaned on me. I nearly cried. I don't know why.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

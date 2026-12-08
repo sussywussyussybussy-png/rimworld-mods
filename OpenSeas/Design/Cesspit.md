@@ -611,6 +611,9 @@ What it means for the build:
 - Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.
 - THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.
 - Boards as currency with the drowned company (the theatre): they buy them for scenery.
+- Old jumbo let into the biggest cage: opening it while he's there, he goes in and lies down, content, and leaves something at the door for whoever opened it.
+- Old jumbo dead: his whiskers, a broom for the sushi bar that sweeps sawdust nobody can see.
+- Patting him on three separate dives makes him follow that diver about the layer.
 
 ## Done
 
@@ -1666,3 +1669,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The painted board: a cage opened in the drowned menagerie gives up its painted board about one time in three (PitMenagerie.Board), minified at the cage and keeping its words (THE MERMAID (GENUINE), THE TWO-HEADED COD, THE WORLD'S SMALLEST WHALE...), shown in its label: a menagerie board (OS_PitMenagerieBoard, Building_PitMenagerieBoard, 2x1, Beauty 8; found, not built).
 - At the sushi bar (PitMenagerie.Sign, hooked into SushiBar's review): a menagerie board within the bar's reach brings diners in to see the thing it names (+0.1), and the review says what the board said.
 - Art: PitMenagerieBoard, a long red board on two posts with a gold line and cream curly letters.
+
+### Round 712, old jumbo alive
+- Old jumbo alive (PitMenagerie.Jumbo): while the rare visitor is on the drowned menagerie, any menagerie tiger shark within eight cells of him is held still (cowed), and no cage opened has the man-eater in it. A letter the first time (toldJumbo).
+- A diver who stays within two cells of him three looks pats him: "patted old jumbo" (+4, two days), once a dive each (patting, patted), and he leans on them ("*leans*").

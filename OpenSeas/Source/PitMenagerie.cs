@@ -12,6 +12,10 @@
 //  - THE PAINTED BOARD (round 711, Board, Sign). A cage opened by day gives up its painted board one time in BoardOdds
 //    (OS_PitMenagerieBoard, minified at the cage, keeping its words): Beauty 8 at home; and set up within the sushi
 //    bar's reach it brings diners in (+0.1, from SushiBar's review), to see THE MERMAID (GENUINE), which isn't there.
+//  - OLD JUMBO ALIVE (round 712, Jumbo). While the rare visitor is on the layer: the man-eater keeps away (any tiger
+//    shark within Cowed of him stops, and no cage opened has the man-eater in it); and a diver who stays beside him
+//    (within PatReach) PatLooks looks pats him: "patted old jumbo" (+4), once a dive each, and he leans on them. A
+//    letter the first time.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,6 +43,9 @@ namespace OpenSeas
             List<Thing> cages = map.listerThings.ThingsOfDef(def);
             if (cages.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            jumbo = null;
+            try { Jumbo(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81224102); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -96,6 +103,50 @@ namespace OpenSeas
             return 0f;
         }
 
+        public const float Cowed = 8f, PatReach = 2f;
+        public const int CowedTicks = 400, PatLooks = 3;
+        static FishPawn jumbo;
+
+        static void Jumbo(Map map, PitMapMemory mem)
+        {
+            var sharks = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null) continue;
+                if (f.Fish.defName == JumboDef) jumbo = f;
+                else if (f.Fish.defName == SharkDef) sharks.Add(f);
+            }
+            if (jumbo == null) return;
+            int cowed = 0;
+            for (int i = 0; i < sharks.Count; i++)
+            {
+                if (!sharks[i].Position.InHorDistOf(jumbo.Position, Cowed) || sharks[i].stances == null || sharks[i].stances.stunner == null) continue;
+                sharks[i].stances.stunner.StunFor(CowedTicks, null, false, false, false);
+                cowed++;
+            }
+            if (!mem.toldJumbo)
+            {
+                mem.toldJumbo = true;
+                Find.LetterStack.ReceiveLetter("Old jumbo", "Old jumbo has come back to the drowned menagerie: a vast old grey seal, mottled and long-whiskered, who has gone to the biggest cage, whose door stands open, and lain down in front of it with a sigh that blew the straw about.\n\nWhile he is here the man-eater keeps its distance" + (cowed > 0 ? ", and is keeping it now" : "") + ", and no cage a diver opens will have it inside. He doesn't mind being patted. He seems to have missed it.", LetterDefOf.PositiveEvent, new LookTargets(jumbo));
+            }
+            if (Rand.Chance(0.15f)) MoteMaker.ThrowText(jumbo.DrawPos, map, Rand.Bool ? "*huff*" : "*a long sigh*", 2.5f);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.patted.Contains(p.thingIDNumber)) continue;
+                if (!p.Position.InHorDistOf(jumbo.Position, PatReach)) { mem.patting.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.patting.TryGetValue(p.thingIDNumber, out n);
+                mem.patting[p.thingIDNumber] = ++n;
+                if (n < PatLooks) continue;
+                mem.patting.Remove(p.thingIDNumber);
+                mem.patted.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Jumbo");
+                MoteMaker.ThrowText(jumbo.DrawPos, map, "*leans*", 3f);
+                Messages.Message(p.LabelShort + " has patted old jumbo on his great grey neck, in the drowned menagerie, and he has leaned on " + p.LabelShort + ", very gently, the whole warm weight of him, and shut his eyes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         static FishPawn Spawn(string defName, Map map, IntVec3 at)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -121,7 +172,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a menagerie board: " + e, 81224100); }
             }
             float roll = Rand.Value;
-            if (roll < ManEater)
+            if (roll < ManEater && jumbo == null)
             {
                 FishPawn shark = Spawn(SharkDef, map, cage.Position);
                 if (shark != null && shark.mindState != null) shark.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true);
