@@ -14,6 +14,7 @@
 //  - THE PENNY SHARK RATTLES (round 621, Rattle). Its stomach is full of swallowed coins. Any diver within fourteen
 //    cells of one hears it before it can see them (it sees six at night): "*rattle*" over the diver, and once a shark a
 //    message says which way it is. A manhunting one rattles louder: a diver it is coming for hears it every few seconds.
+// (Round 676: what a wish does at home is Come, so the drowned observatory's comet eel can grant one too.)
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -161,6 +162,16 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + " puts it back.", LetterDefOf.NeutralEvent, new LookTargets(diver));
                 return;
             }
+            string what = Come(home, kind);
+            Pawn thrower = null;
+            foreach (Pawn c in home.mapPawns.FreeColonistsSpawned) if (c.LabelShort == by) { thrower = c; break; }
+            if (thrower != null) PitThoughts.Give(thrower, "OS_PitThought_WishCameTrue");
+            Find.LetterStack.ReceiveLetter("A wish comes true", head + what, LetterDefOf.PositiveEvent, new LookTargets(diver));
+        }
+
+        // a wish of the colony's, coming true at home (round 619; split out in round 676 for the comet eel): says what happened
+        public static string Come(Map home, int kind)
+        {
             string what;
             if (kind == Heal)
             {
@@ -193,10 +204,7 @@ namespace OpenSeas
                 home.weatherManager.TransitionTo(WeatherDefOf.Clear);
                 what = "At home, the clouds broke and went away, all of them, and the sky has been clear since.";
             }
-            Pawn thrower = null;
-            foreach (Pawn c in home.mapPawns.FreeColonistsSpawned) if (c.LabelShort == by) { thrower = c; break; }
-            if (thrower != null) PitThoughts.Give(thrower, "OS_PitThought_WishCameTrue");
-            Find.LetterStack.ReceiveLetter("A wish comes true", head + what, LetterDefOf.PositiveEvent, new LookTargets(diver));
+            return what;
         }
 
         // what comes down in a bucket

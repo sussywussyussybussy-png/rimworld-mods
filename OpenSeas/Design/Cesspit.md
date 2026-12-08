@@ -510,6 +510,8 @@ What it means for the build:
 - Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.
 - A "constellation platter" on the bar's menu: thirteen pieces laid out in the Shark's Shadow, served only on a clear night.
 - The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.
+- A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
+- Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.
 
 ## Done
 
@@ -1399,3 +1401,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 675, Dining under the drowned stars
 - Dining under the drowned stars (PitStars.Dining, hooked into SushiBar's review after the tick crab timer): a star lamp in the bar's room at night adds +0.15 stars (+0.25 once all twelve constellations show), "under little drowned stars thrown on the ceiling by a lamp"; star charts of three or more different constellations set out within the bar's reach add +0.1, and a little more for each beyond three (up to +0.25), "star charts to pore over between courses". Both together make a planetarium: +0.35, or +0.45 with all twelve.
 - CookingBacklog.md's state note: round 675, free ErrorOnce ids from 81224067.
+
+### Round 676, A wish on a comet
+- A wish on a comet (PitStars.Comet): at night, once a dive, the first diver awake to see a comet eel go by in the drowned observatory (within fourteen cells, in sight) shuts their eyes and makes a wish, for what the colony needs most (PitWishes.Choose: the hurt healed, food, silver, or fine weather). Two times in three it comes true at home; either way a letter ("A wish on a comet") and "wished on a comet" (+3 for a day). PitMapMemory.cometWished.
+- PitWishes.Come: what a wish does at home, split out of the wishing floor's Grant (round 619) so the comet can use it too.

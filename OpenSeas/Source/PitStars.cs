@@ -25,6 +25,9 @@
 //    great deal of Intellectual, and its chart. It does not count among the twelve (Charted()).
 //  - DINING UNDER THE DROWNED STARS (round 675, Dining, from SushiBar's review): a star lamp in the bar's room at night,
 //    and three or more different star charts set out within the bar's reach, each add to the stars; both, a planetarium.
+//  - A WISH ON A COMET (round 676, Comet). At night, once a dive, the first diver to see a comet eel go by makes a
+//    wish: what the colony needs most (PitWishes.Choose), coming true at home two times in three (PitWishes.Come).
+//    "wished on a comet" (+3 for a day) either way. Kept in PitMapMemory.cometWished.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +50,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            try { Comet(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish on a comet: " + e, 81224067); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScopeDef);
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
@@ -91,6 +96,46 @@ namespace OpenSeas
                 if (astro != null) Helped(p, astro, map, mem, night);
                 Chart(p, scope, map);
             }
+        }
+
+        // A WISH ON A COMET (round 676): at night, the first time in a dive that a diver sees a comet eel go by (within
+        // CometSight, in sight; one chance in four each look), they make a wish, for what the colony needs most
+        // (PitWishes.Choose), and it comes true at home (PitWishes.Come), two times in three. Either way, the wish.
+        public const string CometDef = "Fish_Pit_CometEel";
+        public const float CometSight = 14f, CometChance = 0.25f, CometTrue = 0.67f;
+
+        static void Comet(Map map, PitMapMemory mem)
+        {
+            if (mem.cometWished || !PitBiomes.NightNow() || !Rand.Chance(CometChance)) return;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != CometDef) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(f.Position, CometSight) || !GenSight.LineOfSight(p.Position, f.Position, map)) continue;
+                    mem.cometWished = true;
+                    Wish(p, f);
+                    return;
+                }
+            }
+        }
+
+        static void Wish(Pawn p, FishPawn comet)
+        {
+            Map home = CesspitDiving.Surface();
+            if (home == null) home = Find.AnyPlayerHomeMap;
+            int kind = PitWishes.Choose(home);
+            PitThoughts.Give(p, "OS_PitThought_CometWish");
+            MoteMaker.ThrowText(comet.DrawPos, comet.Map, "*whoosh*", 3f);
+            MoteMaker.ThrowText(p.DrawPos, p.Map, "*makes a wish*", 3f);
+            string head = "A comet eel went by over the floor of the drowned observatory, white and fast, its blue bands streaming out behind it like a tail, and " + p.LabelShort + " shut their eyes and made a wish on it: " + PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\n\n";
+            if (home == null || !Rand.Chance(CometTrue))
+            {
+                Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only an eel. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
+                return;
+            }
+            Find.LetterStack.ReceiveLetter("A wish on a comet", head + PitWishes.Come(home, kind), LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // DINING UNDER THE DROWNED STARS (round 675), from the sushi bar's review: a star lamp in the bar's room at night

@@ -51,7 +51,7 @@ namespace OpenSeas
         public List<int> mesmerised = new List<int>();
         public Dictionary<int, int> gazing = new Dictionary<int, int>();     // the drowned observatory (round 670): diver -> looks at a telescope
         public List<int> charting = new List<int>();
-        public bool toldStars, toldAstronomer, toldEclipse;
+        public bool toldStars, toldAstronomer, toldEclipse, cometWished;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -154,6 +154,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldStars, "osToldStars", false);
             Scribe_Values.Look(ref toldAstronomer, "osToldAstronomer", false);
             Scribe_Values.Look(ref toldEclipse, "osToldEclipse", false);
+            Scribe_Values.Look(ref cometWished, "osCometWished", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
