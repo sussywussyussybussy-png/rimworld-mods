@@ -522,6 +522,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_MirrorGood</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw myself in the looking-glass ray</label>
+        <description>A silver ray went by under me and there I was, looking back up out of it. Not bad, if I say so myself.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MirrorBad</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw myself in the looking-glass ray</label>
+        <description>A silver ray went by under me and there I was, looking back up out of it. I did not need to see that, down there of all places.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4358,7 +4382,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Leatherback</defName>
     <label>leatherback</label>
-    <description>The biggest turtle there is, with no shell plates but a ridged black leather back spotted white, and a throat lined with spines pointing down. It comes into the jellyfish bloom at night and eats jellyfish all night long, stings and all.\n\nFound nowhere but the cesspit. Dark, oily meat with a taste of the jellies it has eaten.</description>
+    <description>The biggest turtle there is, with no shell plates but a ridged black leather back spotted white, and a throat lined with spines pointing down. It comes into the jellyfish bloom at night and eats jellyfish all night long, stings and all, and the jellies keep away from it: a diver who stays close to one is never stung.\n\nFound nowhere but the cesspit. Dark, oily meat with a taste of the jellies it has eaten.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Leatherback</texPath>
     </graphicData>
@@ -5234,7 +5258,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LookingGlassRay</defName>
     <label>looking-glass ray</label>
-    <description>A ray so smooth and silver that it is a moving mirror: a diver looking down at it sees themselves looking back. It comes to the mirror floor now and then and lies on it, and then there is no telling where the ray ends and the floor begins.\n\nFound nowhere but the cesspit. Mild, firm meat; the skin is polished and hung as a looking glass.</description>
+    <description>A ray so smooth and silver that it is a moving mirror: a diver looking down at it sees themselves looking back, which pleases some more than others. It comes to the mirror floor now and then and lies on it, and then there is no telling where the ray ends and the floor begins.\n\nFound nowhere but the cesspit. Mild, firm meat; the skin is polished and hung as a looking glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LookingGlassRay</texPath>
     </graphicData>

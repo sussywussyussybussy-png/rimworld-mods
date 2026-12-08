@@ -51,6 +51,7 @@ namespace OpenSeas
                 {
                     Pawn d = ours[j];
                     if (d.Dead || !d.Position.InHorDistOf(f.Position, 1.5f)) continue;
+                    if (Shielded(d, all)) continue;     // a leatherback near: the jellies keep away (round 589)
                     long key = ((long)f.thingIDNumber << 32) | (uint)d.thingIDNumber;
                     int at;
                     if (last.TryGetValue(key, out at) && now - at < Again) continue;
@@ -58,6 +59,19 @@ namespace OpenSeas
                     Stung(f, d, how, ours);
                 }
             }
+        }
+
+        // THE LEATHERBACK'S SHADOW (round 589): it eats jellies all night, stings and all, and a diver who keeps within
+        // a few cells of one is never stung.
+        public const float ShadowRange = 4f;
+        static bool Shielded(Pawn d, IReadOnlyList<Pawn> all)
+        {
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn t = all[i] as FishPawn;
+                if (t != null && !t.Dead && t.Spawned && t.Fish != null && t.Fish.defName == "Fish_Pit_Leatherback" && t.Position.InHorDistOf(d.Position, ShadowRange)) return true;
+            }
+            return false;
         }
 
         static void Stung(FishPawn f, Pawn d, float how, IReadOnlyList<Pawn> ours)

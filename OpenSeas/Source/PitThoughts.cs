@@ -58,6 +58,19 @@ namespace OpenSeas
                 Messages.Message(first.LabelShort + " stops to listen: the aurora siren is singing, a high slow song with no end.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE LOOKING-GLASS RAY (round 589): a diver in sight of it sees their own face looking back, and it depends on the face
+        static void Mirror(Map map, FishPawn f)
+        {
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (!p.Position.InHorDistOf(f.Position, SeeRange) || !GenSight.LineOfSight(p.Position, f.Position, map)) continue;
+                float beauty = p.GetStatValue(StatDefOf.PawnBeauty);
+                Give(p, beauty >= 0f ? "OS_PitThought_MirrorGood" : "OS_PitThought_MirrorBad");
+            }
+        }
+
         // every 250 ticks on a cesspit layer, from PitHunt
         public static void Tick(Map map)
         {
@@ -97,6 +110,7 @@ namespace OpenSeas
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null || PitAmbush.Hidden(f)) continue;
                 string n = f.Fish.defName, thought = null;
                 if (n == "Fish_Pit_AuroraSiren") { Song(map, f); continue; }
+                if (n == "Fish_Pit_LookingGlassRay") { Mirror(map, f); continue; }
                 if (n == "Fish_Pit_Bowhead" && !night) thought = "OS_PitThought_WhaleSong";
                 else if (night && Array.IndexOf(Sparkle, n) >= 0) thought = "OS_PitThought_SeaSparkle";
                 else if (Array.IndexOf(Giants, n) >= 0) thought = "OS_PitThought_SawGiant";
