@@ -11,6 +11,9 @@
 //    the colony needs most: somebody hurt (Heal), hunger (Food), or else silver, or fine weather. Dives later, the
 //    first handful a diver scoops off the wishing floor has the colony's own coin in it, and the wish comes true, or,
 //    one time in four, it does not (Grant). Kept in PitBottles (wishBy, wishKind).
+//  - THE PENNY SHARK RATTLES (round 621, Rattle). Its stomach is full of swallowed coins. Any diver within fourteen
+//    cells of one hears it before it can see them (it sees six at night): "*rattle*" over the diver, and once a shark a
+//    message says which way it is. A manhunting one rattles louder: a diver it is coming for hears it every few seconds.
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -78,6 +81,8 @@ namespace OpenSeas
                     }
                 }
             }
+            try { Rattle(map, ours); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the penny shark's rattle: " + e, 81224011); }
             ThingDef bucketDef = DefDatabase<ThingDef>.GetNamedSilentFail(Bucket);
             if (bucketDef == null) return;
             List<Thing> buckets = map.listerThings.ThingsOfDef(bucketDef);
@@ -93,6 +98,40 @@ namespace OpenSeas
                     mem.buckets.Add(b.thingIDNumber);
                     Down(map, b, p);
                     break;
+                }
+            }
+        }
+
+        public const string Shark = "Fish_Pit_PennyShark";
+        public const float Hear = 14f;
+        static readonly HashSet<int> heardShark = new HashSet<int>();      // sharks a message has been given for (not saved)
+        static readonly string[] Compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" };
+
+        static string Way(IntVec3 from, IntVec3 to)
+        {
+            float a = UnityEngine.Mathf.Atan2(to.z - from.z, to.x - from.x) * UnityEngine.Mathf.Rad2Deg;
+            if (a < 0f) a += 360f;
+            return Compass[((int)UnityEngine.Mathf.Round(a / 45f)) % 8];
+        }
+
+        static void Rattle(Map map, IReadOnlyList<Pawn> ours)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || !f.Spawned || f.Fish == null || f.Fish.defName != Shark) continue;
+                bool hunting = f.InMentalState;
+                for (int j = 0; j < ours.Count; j++)
+                {
+                    Pawn p = ours[j];
+                    if (!p.Position.InHorDistOf(f.Position, Hear)) continue;
+                    if (hunting || Rand.Chance(0.25f)) MoteMaker.ThrowText(p.DrawPos, map, hunting ? "*RATTLE*" : "*rattle*", new UnityEngine.Color(0.55f, 0.8f, 0.68f), 2.5f);
+                    if (!heardShark.Contains(f.thingIDNumber))
+                    {
+                        heardShark.Add(f.thingIDNumber);
+                        Messages.Message(p.LabelShort + " hears coins rattling in the dark to the " + Way(p.Position, f.Position) + (hunting ? ": a penny shark, with a stomach full of money, and it is coming." : ": a penny shark, with a stomach full of money, and it has not seen them yet."), new LookTargets(f), MessageTypeDefOf.CautionInput, false);
+                    }
                 }
             }
         }

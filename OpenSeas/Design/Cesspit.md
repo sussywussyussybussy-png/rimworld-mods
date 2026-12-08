@@ -371,6 +371,9 @@ What it means for the build:
 - Curtain calls: during an encore night, each diner served a show (salt crust cracked, a live cut, a glowing plate) applauds, and the cook who made it takes a bow (a small joy and a thought).
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 - The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
+- Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.
+- A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).
+- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 
 ## Done
 
@@ -1012,3 +1015,6 @@ The next handful a diver scoops off the wishing floor holds the colony's own coi
 ### Round 620, The impresario's encore
 The impresario's encore (Reviewers.Verdict, header note): four and a half stars or more from the impresario and The Limelight books the bar for a second night. The dish they were served (carried from Judge to Verdict) becomes the bar's word of mouth for three days (talkDef, talkUntil), the next party called is a large one (talkBig), and it is called within a few hours (nextDiners, a sixth of a day). The verdict letter ends "Encore!" and says which dish to have in stock.
 The bar's own word-of-mouth rules then apply: the first diner who is not a regular wants that dish, half a star for it, half a star off without.
+
+### Round 621, The penny shark rattles
+The penny shark rattles (PitWishes.Rattle): its stomach is full of swallowed coins, so any diver within fourteen cells of one hears it before it can see them (it sees six cells at night). Now and then "*rattle*" floats up over the diver, and once a shark a message says which way it is (by compass: east, north-west, ...) and whether it has seen them yet. A manhunting one rattles loudly ("*RATTLE*") every few seconds over every diver in earshot.
