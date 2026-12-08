@@ -370,6 +370,7 @@ namespace OpenSeas
         public int deepest;                         // the deepest layer the colony has reached
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
         public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
+        public bool calfKilled;                     // the leviathan calf was killed: its mother waits on the leviathan's road (round 585)
         public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
         List<Pawn> keys; List<int> vals;
@@ -386,6 +387,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref biome, "osPitBiome");
             Scribe_Values.Look(ref rare, "osPitRare", false);
             Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
+            Scribe_Values.Look(ref calfKilled, "osPitCalfKilled", false);
             Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });

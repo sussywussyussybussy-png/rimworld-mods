@@ -234,10 +234,32 @@ namespace OpenSeas
             }
         }
 
+        // THE CALF'S MOTHER (round 585): the first time a party comes to the leviathan's road after the colony killed the
+        // leviathan calf, the leviathan is there, by day or by night, and it has been waiting.
+        void Mother(CesspitDive d)
+        {
+            if (d == null || !d.calfKilled || d.layer != map || d.biome != "Leviathan") return;
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail("Fish_Pit_Leviathan");
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) { d.calfKilled = false; return; }
+            IntVec3 at;
+            if (!Spot(out at)) return;
+            Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+            if (p == null) return;
+            int grade = FishGrade.RollGrade();
+            FishGrade.Give(p, grade, FishGrade.RollLook(grade));
+            GenSpawn.Spawn(p, at, map, Rot4.Random);
+            p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            d.calfKilled = false;
+            Find.LetterStack.ReceiveLetter("The calf's mother", "The leviathan is on its road, and it is not passing through. It has been waiting for whoever killed its calf, and it does not care which of you it was.",
+                LetterDefOf.ThreatBig, new LookTargets(p));
+        }
+
         // RARE VISITORS (round 578): if this dive has its place's rare visitor, it comes once, out of sight; one of it.
         void Visitor()
         {
             CesspitDive d = CesspitDive.Get;
+            Mother(d);
             string rare = PitBiomes.RareNow(map);
             if (rare == null || d.rareCome) return;
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(rare);

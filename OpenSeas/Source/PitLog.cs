@@ -23,6 +23,7 @@ namespace OpenSeas
     {
         public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
         public int deepest;
+        public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public const float Range = 10f;
         public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
         static readonly int[] Marks = { 10, 25, 50, 75, 100 };
@@ -36,6 +37,30 @@ namespace OpenSeas
             Scribe_Collections.Look(ref seen, "osPitLogSeen", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref deepest, "osPitLogDeepest", 0);
             if (seen == null) seen = new Dictionary<string, int>();
+            Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
+            if (taken == null) taken = new Dictionary<string, string>();
+        }
+
+        // TAKEN BY (round 585), from FishPawn.Kill: the first colonist to kill each rare visitor is remembered in the
+        // log by name, and is proud of it. And whoever kills the leviathan calf will meet its mother (CesspitDive.calfKilled).
+        public void Killed(FishPawn f, DamageInfo? dinfo)
+        {
+            if (f == null || f.Fish == null) return;
+            string n = f.Fish.defName;
+            Pawn by = dinfo.HasValue ? dinfo.Value.Instigator as Pawn : null;
+            if (n == "Fish_Pit_LeviathanCalf" && by != null && by.Faction == Faction.OfPlayer)
+            {
+                CesspitDive d = CesspitDive.Get;
+                if (d != null && !d.calfKilled)
+                {
+                    d.calfKilled = true;
+                    Messages.Message("Somewhere far below, something very large has stopped, and is listening.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+                }
+            }
+            if (!PitBiomes.IsRare(n) || taken.ContainsKey(n) || by == null || by.Faction != Faction.OfPlayer || by.RaceProps == null || !by.RaceProps.Humanlike) return;
+            taken[n] = by.Name != null ? by.Name.ToStringShort : by.LabelShort;
+            PitThoughts.Give(by, "OS_PitThought_TookRare");
+            Messages.Message(by.LabelShort + " is the first to take " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.Fish.label) + ". The pit log will remember it.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // every creature the cesspit has, by its biomes' day and night lists, in order
@@ -210,6 +235,8 @@ namespace OpenSeas
             if (Array.IndexOf(PitAmbush.Ambushers, defName) >= 0) notes.Add("lies in wait");
             if (hunts) notes.Add("hunts divers");
             if (Array.IndexOf(PitHunt.Scavengers, defName) >= 0) notes.Add("comes to carcasses");
+            string who;
+            if (log.taken.TryGetValue(defName, out who)) notes.Add("first taken by " + who);
             string label = d == null ? defName : d.label;
             return notes.Count == 0 ? label : label + " (" + string.Join(", ", notes.ToArray()) + ")";
         }

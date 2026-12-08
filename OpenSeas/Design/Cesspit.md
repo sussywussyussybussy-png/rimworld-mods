@@ -313,14 +313,14 @@ What it means for the build:
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
 - The looking-glass ray shows a diver their own face: a small mood either way, by their beauty.
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
-- The leviathan calf's mother: kill the calf and the next dive to the leviathan's road always has an enraged leviathan waiting.
 - The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
 - The stone carp turns back into a statue when it stops: if it is not moving it cannot be hurt, and a still one can be hauled out as a sculpture.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
 - Bank's bounty streak: three bounties in a row without a miss and Bank teaches the colony's cook something (a skill boost, or a dish of the next tier imagined free).
-- A diver who has killed a rare visitor gets a title in the Pit Log (the one who took the golden manta).
+- Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
+- The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
 
 ## Done
 
@@ -773,3 +773,7 @@ Bank's bounties (PitBounty.cs, a game component). A day after Bank has come, and
 Bank's bounties, harder ones pay more: a creature that hunts divers pays double, one only out at night half again (both, three times), up to 1800 silver; the letter says why it pays more.
 The rare visitor's bounty: once a dive's rare visitor has come onto its layer, Bank somehow hears of it (a letter) and offers 400 to 1600 silver for it, beside the ordinary bounty, for as long as that layer lasts; when the layer is gone, so is the offer (a message). Both stand in the Pit Log's window.
 The pacemaker jelly calms the beating heart: while one is alive on a layer, no hunter there turns on a diver (those already hunting carry on). Its description says so.
+
+### Round 585, taken by, and the calf's mother
+Taken by: the first colonist to kill each rare visitor is remembered in the Pit Log by name ("first taken by Ana"), gets "took a rare visitor" (+5, 5 days), and a message says so (PitLog.taken, saved as osPitLogTaken; from FishPawn.Kill).
+The calf's mother: when the colony kills the leviathan calf, a message says something far below has stopped and is listening (CesspitDive.calfKilled). The next time a party comes to the leviathan's road, by day or by night, the leviathan is waiting there out of sight, already hunting divers, with a big threat letter (CesspitLife.Mother).
