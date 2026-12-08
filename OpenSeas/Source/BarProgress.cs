@@ -293,6 +293,7 @@ namespace OpenSeas
             Pawn a, b; int an, bn;
             if (!CookScore(map, out a, out an, out b, out bn)) return null;
             if (an == bn) return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". Level: neither gives way.";
+            if (Truce(a, b)) return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". But they are talking in the kitchen, not keeping score, for " + ((truceUntil - Find.TickManager.TicksGame) / (float)GenDate.TicksPerDay).ToString("0") + " days more.";      // KITCHEN TALK
             return "The cooks' score in named dishes: " + a.LabelShort + " " + an + ", " + b.LabelShort + " " + bn + ". " + a.LabelShort + " is proud to be ahead; " + b.LabelShort + " is driven, and cooks a tenth faster.";
         }
 
@@ -306,6 +307,7 @@ namespace OpenSeas
                 if (!maps[i].IsPlayerHome) continue;
                 Pawn a, b; int an, bn;
                 if (!CookScore(maps[i], out a, out an, out b, out bn) || an == bn) continue;
+                if (Truce(a, b)) continue;      // KITCHEN TALK: no pride, no drive
                 if (pride != null && a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(pride);
                 if (drive != null && b.health != null)
                 {
@@ -329,6 +331,62 @@ namespace OpenSeas
         // of its praise: a good memory, a little Cooking learned from seeing it work, and a note over them. Then the trick
         // is spent; a new one shown before it is used replaces it. Saved.
         public string trickTo, trickFrom;
+
+        // KITCHEN TALK (trickPair, trickCount, truceA, truceB, truceUntil; counted in Teach; Truce, in RivalCooks;
+        // KitchenTalk from Dishes' cooking postfix in Cooking.cs). Two rival cooks who have shared three tricks (the
+        // same two, whichever showed which) stop being rivals for a quadrum: the one ahead is not proud and the one
+        // behind is not driven (the drive they had is taken off), and a dish either of them cooks while the other is in
+        // the same room comes out a step finer one time in five, with a note ("kitchen talk"). The count starts again
+        // after. Saved.
+        public string trickPair, truceA, truceB;
+        public int trickCount, truceUntil = -1;
+        static string PairKey(Pawn a, Pawn b)
+        {
+            string x = a.LabelShort, y = b.LabelShort;
+            return string.CompareOrdinal(x, y) < 0 ? x + "|" + y : y + "|" + x;
+        }
+        public bool Truce(Pawn a, Pawn b)
+        {
+            if (a == null || b == null || truceUntil < Find.TickManager.TicksGame) return false;
+            string x = a.LabelShort, y = b.LabelShort;
+            return (x == truceA && y == truceB) || (x == truceB && y == truceA);
+        }
+        void SharedTrick(Pawn a, Pawn b)
+        {
+            string key = PairKey(a, b);
+            if (key != trickPair) { trickPair = key; trickCount = 0; }
+            trickCount++;
+            if (trickCount < 3 || Truce(a, b)) return;
+            trickCount = 0;
+            truceA = a.LabelShort; truceB = b.LabelShort;
+            truceUntil = Find.TickManager.TicksGame + 15 * GenDate.TicksPerDay;
+            HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
+            Pawn[] both = { a, b };
+            for (int i = 0; i < both.Length; i++)
+            {
+                Hediff h = drive == null || both[i].health == null ? null : both[i].health.hediffSet.GetFirstHediffOfDef(drive);
+                if (h != null) both[i].health.RemoveHediff(h);
+            }
+            Find.LetterStack.ReceiveLetter("Kitchen talk", a.LabelShort + " and " + b.LabelShort + " have shown each other three tricks now, and somewhere in it they stopped keeping score. For a quadrum they are not rivals: neither is proud nor driven, and when both are in the kitchen, the talk over the stove now and then lifts a dish a step.", LetterDefOf.PositiveEvent, new LookTargets(new List<Pawn> { a, b }));
+        }
+
+        // KITCHEN TALK: a dish just cooked, by one of the two, with the other in the room.
+        public static void KitchenTalk(Thing dish, Pawn cook)
+        {
+            BarWorld w = Get;
+            if (w == null || dish == null || cook == null || !cook.Spawned || w.truceUntil < Find.TickManager.TicksGame) return;
+            string other = cook.LabelShort == w.truceA ? w.truceB : cook.LabelShort == w.truceB ? w.truceA : null;
+            if (other == null) return;
+            Room room = cook.GetRoom();
+            if (room == null) return;
+            Pawn mate = null;
+            foreach (Pawn c in cook.Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == other) { mate = c; break; }
+            if (mate == null || mate.GetRoom() != room || !Rand.Chance(0.2f)) return;
+            CompQuality cq = dish.TryGetComp<CompQuality>();
+            if (cq == null || cq.Quality >= QualityCategory.Legendary) return;
+            cq.SetQuality(cq.Quality + 1, ArtGenerationContext.Colony);
+            MoteMaker.ThrowText(cook.DrawPos, cook.Map, "Kitchen talk: a step finer", new Color(0.85f, 1f, 0.85f), 4f);
+        }
         public string TrickFor(string cook)
         {
             return !cook.NullOrEmpty() && cook == trickTo && !trickFrom.NullOrEmpty() ? " after a trick of " + trickFrom + "'s" : "";
@@ -380,6 +438,8 @@ namespace OpenSeas
                 if (!kitchen || !Rand.Chance(0.25f)) continue;
                 teachDay = day;
                 trickTo = b.LabelShort; trickFrom = a.LabelShort;      // THE TRICK SHOWS
+                try { SharedTrick(a, b); }       // KITCHEN TALK
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] kitchen talk, the truce: " + e, 81223919); }
                 if (b.skills != null) b.skills.Learn(SkillDefOf.Cooking, 1500f, false, false);
                 ThoughtDef shown = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ShownATrick");
                 if (shown != null)
@@ -684,6 +744,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref teachDay, "teachDay", -1);
             Scribe_Values.Look(ref trickTo, "osTrickTo");
             Scribe_Values.Look(ref trickFrom, "osTrickFrom");
+            Scribe_Values.Look(ref trickPair, "osTrickPair");
+            Scribe_Values.Look(ref trickCount, "osTrickCount");
+            Scribe_Values.Look(ref truceA, "osTruceA");
+            Scribe_Values.Look(ref truceB, "osTruceB");
+            Scribe_Values.Look(ref truceUntil, "osTruceUntil", -1);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
