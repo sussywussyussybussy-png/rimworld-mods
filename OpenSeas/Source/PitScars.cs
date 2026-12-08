@@ -21,7 +21,6 @@ namespace OpenSeas
 
         public const string Trigger = "Fish_Pit_ClownTrigger";
         public const float NipChance = 0.2f, Nip = 3f;
-        static readonly HashSet<int> warned = new HashSet<int>();
 
         public static void Tick(Map map)
         {
@@ -59,8 +58,12 @@ namespace OpenSeas
                     Pawn d = ours[j];
                     if (d.Dead || !f.Position.AdjacentTo8WayOrInside(d.Position) || !Rand.Chance(NipChance)) continue;
                     d.TakeDamage(new DamageInfo(DamageDefOf.Bite, Nip, 0f, -1f, f));
-                    if (warned.Add(map.uniqueID))
+                    PitMapMemory mem = PitMapMemory.Of(map);
+                    if (mem != null && !mem.warnedTrigger)
+                    {
+                        mem.warnedTrigger = true;
                         Messages.Message("A clown triggerfish has bitten " + d.LabelShort + " for coming too near its patch of reef. They guard it all day.", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                    }
                     break;
                 }
             }

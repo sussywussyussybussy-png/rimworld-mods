@@ -13,7 +13,7 @@
 // dish costs half a star, for it looks back.
 //
 // THE PUMICE PUFFER (round 593): only for a skilled cook. A dish of it below excellent may poison whoever eats it
-// (35%: food poisoning). From the bar's review (SushiBar.cs, beside the reviewers' judgement)
+// (35%: food poisoning). Excellent or better, it is a thrill: "ate the pumice puffer and lived" (+5, round 594). From the bar's review (SushiBar.cs, beside the reviewers' judgement)
 // and its tip. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -77,6 +77,7 @@ namespace OpenSeas
                     p.health.AddHediff(HediffDefOf.FoodPoisoning);
                     Messages.Message("The pumice puffer was not cut well enough: " + p.LabelShort + " has been poisoned by it.", p, MessageTypeDefOf.NegativeHealthEvent, false);
                 }
+                else if (cd != null && cd.Quality >= QualityCategory.Excellent) PitThoughts.Give(p, "OS_PitFeast_Puffer");      // round 594: and lived
                 return;
             }
             if (p.needs == null || p.needs.mood == null) return;

@@ -15,25 +15,23 @@ namespace OpenSeas
         public const string Crab = "Fish_Pit_SnowCrab";
         public const float Gone = 3f;
 
-        // the edge each map's crabs are walking to tonight, and which night it was chosen for
-        static readonly Dictionary<int, IntVec3> toward = new Dictionary<int, IntVec3>();
-        static readonly Dictionary<int, int> night = new Dictionary<int, int>();
+        // the edge the crabs are walking to tonight, and which night it was chosen for, are kept on the layer (PitMapMemory)
 
         public static void Tick(Map map)
         {
             CesspitDive d = CesspitDive.Get;
             if (d == null || d.layer != map || d.biome != "Ice" || !PitBiomes.NightNow()) return;
             int tonight = (Find.TickManager.TicksGame + 60000 / 6) / 60000;     // nights, counted so one does not split at midnight
-            IntVec3 to;
-            int was;
-            bool fresh = !night.TryGetValue(map.uniqueID, out was) || was != tonight || !toward.TryGetValue(map.uniqueID, out to);
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            IntVec3 to = mem.marchTo;
+            bool fresh = mem.marchNight != tonight || !to.IsValid;
             if (fresh)
             {
                 if (!CellFinder.TryFindRandomEdgeCellWith(delegate(IntVec3 c) { return CesspitFish.Swims(c, map); }, map, 0f, out to)) return;
-                toward[map.uniqueID] = to;
-                night[map.uniqueID] = tonight;
+                mem.marchTo = to;
+                mem.marchNight = tonight;
             }
-            to = toward[map.uniqueID];
             bool any = false;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = all.Count - 1; i >= 0; i--)

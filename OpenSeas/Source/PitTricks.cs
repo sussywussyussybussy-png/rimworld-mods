@@ -5,8 +5,8 @@
 //    every bell on the field of bells rings at once, and something comes to see what the bells were for: the rare
 //    visitor of another stratum, out of sight somewhere on the layer.
 //  - THE MOSAIC FLOOR (round 593). By day on the drowned hall, a diver who keeps near the mosaic fish (within 6 cells)
-//    long enough (about an hour and a half, all told) sees the old pictures they have cleaned, and is inspired: once each
-//    (until the game is loaded again), if an inspiration is to be had.
+//    long enough (about an hour and a half, all told) sees the old pictures they have cleaned, and is inspired: once a
+//    dive each, if an inspiration is to be had.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,14 +21,14 @@ namespace OpenSeas
         public const float NotChance = 0.1f;
         public const int Countdown = 30000;
 
-        static readonly HashSet<int> tried = new HashSet<int>();         // tooth hermits a diver has been beside
-        static readonly Dictionary<int, int> ticking = new Dictionary<int, int>();   // clockwork snails: first seen tick (or -1, stopped)
-        static readonly Dictionary<int, int> looked = new Dictionary<int, int>();    // divers: how long they have looked at the mosaics (250-tick steps; -1 inspired)
+        // what they remember is kept on the layer (PitMapMemory, round 594)
         public const string Mosaic = "Fish_Pit_MosaicFish";
         public const int LookSteps = 24;
 
         public static void Tick(Map map)
         {
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             int now = Find.TickManager.TicksGame;
@@ -36,13 +36,13 @@ namespace OpenSeas
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null) continue;
-                if (f.Fish.defName == Hermit && !f.Downed && f.Faction == null) NotAHermit(f, ours);
-                else if (f.Fish.defName == Clock) Count(f, now);
+                if (f.Fish.defName == Hermit && !f.Downed && f.Faction == null) NotAHermit(f, ours, mem);
+                else if (f.Fish.defName == Clock) Count(f, now, mem);
             }
-            if (!PitBiomes.NightNow()) Mosaics(map, all, ours);
+            if (!PitBiomes.NightNow()) Mosaics(map, all, ours, mem);
         }
 
-        static void Mosaics(Map map, IReadOnlyList<Pawn> all, IReadOnlyList<Pawn> ours)
+        static void Mosaics(Map map, IReadOnlyList<Pawn> all, IReadOnlyList<Pawn> ours, PitMapMemory mem)
         {
             for (int j = 0; j < ours.Count; j++)
             {
@@ -55,24 +55,24 @@ namespace OpenSeas
                 }
                 if (!near) continue;
                 int n;
-                looked.TryGetValue(d.thingIDNumber, out n);
+                mem.looked.TryGetValue(d.thingIDNumber, out n);
                 if (n < 0) continue;
                 n++;
-                if (n < LookSteps) { looked[d.thingIDNumber] = n; continue; }
-                looked[d.thingIDNumber] = -1;
+                if (n < LookSteps) { mem.looked[d.thingIDNumber] = n; continue; }
+                mem.looked[d.thingIDNumber] = -1;
                 if (d.mindState == null || d.mindState.inspirationHandler == null) continue;
                 InspirationDef insp = d.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
                 if (insp != null) d.mindState.inspirationHandler.TryStartInspiration(insp, d.LabelShort + " has been looking at the old pictures in the drowned hall's floor, where the mosaic fish have cleaned it.");
             }
         }
 
-        static void NotAHermit(FishPawn f, IReadOnlyList<Pawn> ours)
+        static void NotAHermit(FishPawn f, IReadOnlyList<Pawn> ours, PitMapMemory mem)
         {
-            if (tried.Contains(f.thingIDNumber)) return;
+            if (mem.tried.Contains(f.thingIDNumber)) return;
             Pawn by = null;
             for (int j = 0; j < ours.Count; j++) if (!ours[j].Dead && ours[j].Position.AdjacentTo8WayOrInside(f.Position)) { by = ours[j]; break; }
             if (by == null) return;
-            tried.Add(f.thingIDNumber);
+            mem.tried.Add(f.thingIDNumber);
             if (!Rand.Chance(NotChance)) return;
             Pawn v = Make(Inside);
             if (v == null) return;
@@ -84,12 +84,12 @@ namespace OpenSeas
             Messages.Message("That was no tooth hermit: a viperfish was hiding in the tooth, and it has come out at " + by.LabelShort + ".", new LookTargets(v), MessageTypeDefOf.ThreatSmall, false);
         }
 
-        static void Count(FishPawn f, int now)
+        static void Count(FishPawn f, int now, PitMapMemory mem)
         {
             int since;
-            if (!ticking.TryGetValue(f.thingIDNumber, out since)) { ticking[f.thingIDNumber] = now; return; }
+            if (!mem.ticking.TryGetValue(f.thingIDNumber, out since)) { mem.ticking[f.thingIDNumber] = now; return; }
             if (since < 0 || now - since < Countdown) return;
-            ticking[f.thingIDNumber] = -1;
+            mem.ticking[f.thingIDNumber] = -1;
             Map map = f.Map;
             // another stratum's rare visitor comes to see
             List<PitBiome> st = PitBiomes.Strata();

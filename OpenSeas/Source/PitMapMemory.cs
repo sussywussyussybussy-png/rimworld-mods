@@ -1,0 +1,46 @@
+// WHAT A LAYER REMEMBERS (round 594): the little states of the cesspit's habits, kept with the layer's map and saved
+// with it, so a load does not reset them (they were static dictionaries before). A layer is made afresh on every
+// dive, so what is here lasts one dive: the tooth hermits a diver has been beside and the clockwork snails' countdowns
+// (PitTricks), how long each diver has looked at the mosaics (PitTricks), the sextons' heap (PitTidy), the edge the
+// snow crabs march to tonight (PitMarch), and whether the triggerfish have been explained (PitScars). C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitMapMemory : MapComponent
+    {
+        public List<int> tried = new List<int>();                          // tooth hermits a diver has been beside (thing ids)
+        public Dictionary<int, int> ticking = new Dictionary<int, int>();   // clockwork snails: first seen tick, or -1 when stopped
+        public Dictionary<int, int> looked = new Dictionary<int, int>();    // divers: steps spent by the mosaics, or -1 when inspired
+        public IntVec3 heap = IntVec3.Invalid;                              // the sextons' heap
+        public bool toldTidy, warnedTrigger;
+        public IntVec3 marchTo = IntVec3.Invalid;                           // the snow crabs' edge tonight
+        public int marchNight = -1;
+
+        public PitMapMemory(Map map) : base(map) { }
+
+        public static PitMapMemory Of(Map map) { return map == null ? null : map.GetComponent<PitMapMemory>(); }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref tried, "osTried", LookMode.Value);
+            Scribe_Collections.Look(ref ticking, "osTicking", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref looked, "osLooked", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref heap, "osHeap", IntVec3.Invalid);
+            Scribe_Values.Look(ref toldTidy, "osToldTidy", false);
+            Scribe_Values.Look(ref warnedTrigger, "osWarnedTrigger", false);
+            Scribe_Values.Look(ref marchTo, "osMarchTo", IntVec3.Invalid);
+            Scribe_Values.Look(ref marchNight, "osMarchNight", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (tried == null) tried = new List<int>();
+                if (ticking == null) ticking = new Dictionary<int, int>();
+                if (looked == null) looked = new Dictionary<int, int>();
+            }
+        }
+    }
+}

@@ -307,12 +307,11 @@ What it means for the build:
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
-- Save the countdowns (a map component instead of static dictionaries) if the user finds them restarting after a load.
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
 - A reviewer who writes ahead for a rare visitor's dish: they want the golden manta, and the colony has a week to find one.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
-- A legendary pumice puffer dish: cut perfectly, it gives a little thrill ("ate the pumice puffer and lived", +6).
+- The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 
 ## Done
 
@@ -806,3 +805,7 @@ Checked last round's open question: the cesspit's creatures are in FishKinds.All
 The pumice puffer is only for a skilled cook: a dish of it (its specialty or an imagined dish) below excellent quality poisons whoever eats it 35% of the time (food poisoning, and a message). As its tasting note always said.
 The clown triggerfish guards its patch: by day, a diver beside one may be nipped (20% every 250 ticks, 3 damage); a message the first time on a layer (PitScars.cs).
 The mosaic floor: by day on the drowned hall, a diver who keeps within 6 cells of the mosaic fish for about an hour and a half, all told, sees the old pictures they have cleaned and is inspired (a random inspiration, if one is to be had; once each, PitTricks.cs).
+
+### Round 594, what a layer remembers
+What a layer remembers (PitMapMemory.cs, a map component saved with the layer). The small states of the last rounds' habits were static dictionaries that a load would reset; now they are kept on the layer's map and saved: the tooth hermits a diver has been beside and the clockwork snails' countdowns (PitTricks), how long each diver has looked at the mosaics (PitTricks: so the inspiration is once a dive each, as meant), the sextons' heap and its message (PitTidy), the snow crabs' edge for the night (PitMarch), and the triggerfish's message (PitScars).
+And: a pumice puffer dish of excellent quality or better is a thrill: "ate the pumice puffer and lived" (+5, a day).

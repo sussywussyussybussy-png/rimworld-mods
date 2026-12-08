@@ -14,8 +14,6 @@ namespace OpenSeas
         public const string Sexton = "Fish_Pit_Sexton";
         public const float Reach = 8f, Unseen = 16f;
 
-        static readonly Dictionary<int, IntVec3> heap = new Dictionary<int, IntVec3>();
-        static readonly HashSet<int> told = new HashSet<int>();
 
         public static void Tick(Map map)
         {
@@ -26,11 +24,13 @@ namespace OpenSeas
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
             if (corpses.Count == 0) return;
-            IntVec3 pile;
-            if (!heap.TryGetValue(map.uniqueID, out pile))
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            IntVec3 pile = mem.heap;
+            if (!pile.IsValid)
             {
                 if (!CellFinder.TryFindRandomCell(map, delegate(IntVec3 c) { return CesspitFish.Swims(c, map) && c.Standable(map); }, out pile)) return;
-                heap[map.uniqueID] = pile;
+                mem.heap = pile;
             }
             int moved = 0;
             for (int i = 0; i < all.Count; i++)
@@ -52,9 +52,9 @@ namespace OpenSeas
                     break;      // one carcass per sexton at a time
                 }
             }
-            if (moved > 0 && ours.Count > 0 && !told.Contains(map.uniqueID))
+            if (moved > 0 && ours.Count > 0 && !mem.toldTidy)
             {
-                told.Add(map.uniqueID);
+                mem.toldTidy = true;
                 Messages.Message("Something is tidying the drowned hall in the dark: carcasses are gone from where they fell. A diver who went looking might find where they went.", MessageTypeDefOf.NeutralEvent, false);
             }
         }
