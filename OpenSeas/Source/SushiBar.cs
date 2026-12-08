@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// WALL OF FIRSTS (framedFirsts; FrameFirst after the plate is paid; CompFramedFirst on OS_FramedFirst;
+// BarProgress.Frames). Other firsts are framed too, once each for each bar, like the good-luck coin: the first
+// five-star review (a clipping), the first plate eaten by the critic (the critic's card) and the first banquet
+// (its menu). Each comes boxed by the bar with what it is, the bar's name, the diner's and the date written on
+// it. Three or more framed things within six cells of the bar (these, the framed coin, the founding plaque) read
+// as the bar's history, and a regular's plate is half a star better for it ("under the bar's history on the
+// wall").
+//
 // KITTENS ON THE MAP (kittenPawns; Kitten in FeedBowl; KittenNear; in CatCheck, Finished and the kitten for a
 // regular). The kittens in the box behind the bar are real now: when the bar cat has one, a newborn cat of the
 // colony's is set down by the bar. It eats like any animal of the colony's, so it must be fed. While one is
@@ -4335,6 +4343,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref grownYears, "grownYears", LookMode.Value);
             Scribe_Values.Look(ref grownUntil, "grownUntil", -1);
             Scribe_Values.Look(ref grownBy, "grownBy");
+            Scribe_Values.Look(ref framedFirsts, "framedFirsts");
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
@@ -5813,6 +5822,29 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // WALL OF FIRSTS
+        public int framedFirsts;        // bits: 1 the first five stars, 2 the critic's card, 4 the first banquet
+        static readonly string[] firstKinds = { "the first five-star review", "the critic's card", "the menu of the first banquet" };
+        void FrameFirst(int kind, Pawn diner)
+        {
+            int bit = 1 << kind;
+            if ((framedFirsts & bit) != 0 || !Spawned) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FramedFirst");
+            if (def == null) return;
+            framedFirsts |= bit;
+            Thing frame = ThingMaker.MakeThing(def);
+            CompFramedFirst c = frame.TryGetComp<CompFramedFirst>();
+            if (c != null)
+            {
+                c.kind = kind;
+                c.bar = Label;
+                c.diner = diner == null ? "" : diner.LabelShort;
+                c.date = "day " + (GenLocalDate.DayOfYear(Map) + 1) + " of the year " + GenLocalDate.Year(Map);
+            }
+            Thing boxed = def.Minifiable ? (Thing)MinifyUtility.MakeMinified(frame) : frame;
+            GenPlace.TryPlaceThing(boxed, InteractionCell, Map, ThingPlaceMode.Near);
+            Messages.Message(firstKinds[kind].CapitalizeFirst() + " at " + Label + " has been framed. Hang it near the bar: three framed things there read as the bar's history.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // KITTENS ON THE MAP
         public List<Pawn> kittenPawns = new List<Pawn>();
         void Kitten()
@@ -10385,6 +10417,8 @@ namespace OpenSeas
                 }
                 else { stars += 0.25f; why += ", the plate black with squid ink"; }
             }
+            try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitten grows up: " + e, 81223824); }
             try { if (GiftLying() != null) { stars -= 0.5f; why += ", a dead rat on the floor by the counter"; } }      // A PRESENT FROM THE CAT
@@ -10904,6 +10938,8 @@ namespace OpenSeas
             if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
+            try { if (stars >= 5f) FrameFirst(0, diner); if (critic) FrameFirst(1, diner); if (feast) FrameFirst(2, diner); }      // WALL OF FIRSTS
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts: " + e, 81223828); }
             bool wasOnScroll = BarProgress.OnScroll(dishName);      // READING THE SCROLL: before this plate's own name is written
             if (!dishName.NullOrEmpty())
             {
@@ -14758,6 +14794,41 @@ if (!DrawStars(bar, screen))
             }
         }
 
+        public override string CompInspectStringExtra() { return Written; }
+        public override string GetDescriptionPart() { return Written; }
+    }
+
+    // WALL OF FIRSTS: what is written on a framed first.
+    public class CompFramedFirst : ThingComp
+    {
+        public int kind;
+        public string bar = "", diner = "", date = "";
+        static readonly string[] what = { "A newspaper clipping: the first five-star review of ", "A critic's calling card, left on the counter of ", "The handwritten menu of the first banquet at " };
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref kind, "osFirstKind");
+            Scribe_Values.Look(ref bar, "osFirstBar", "");
+            Scribe_Values.Look(ref diner, "osFirstDiner", "");
+            Scribe_Values.Look(ref date, "osFirstDate", "");
+        }
+
+        public string Written
+        {
+            get
+            {
+                if (bar.NullOrEmpty()) return "A frame with nothing in it yet.";
+                int k = kind < 0 || kind >= what.Length ? 0 : kind;
+                return what[k] + bar + (date.NullOrEmpty() ? "" : ", " + date) + (diner.NullOrEmpty() ? "." : (k == 2 ? ", for " : ", by ") + diner + ".");
+            }
+        }
+
+        public override string TransformLabel(string label)
+        {
+            int k = kind < 0 || kind >= what.Length ? 0 : kind;
+            return k == 0 ? "framed review" : k == 1 ? "framed critic's card" : "framed banquet menu";
+        }
         public override string CompInspectStringExtra() { return Written; }
         public override string GetDescriptionPart() { return Written; }
     }

@@ -1075,7 +1075,22 @@ namespace OpenSeas
         public static bool CushionNear(Building_SushiBar bar) { return Near(bar, "OS_CornerCushion"); }     // CORNER CUSHION
         public static bool SnackBowlNear(Building_SushiBar bar) { return Near(bar, "OS_SnackBowl"); }
         public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }
-        public static bool StrongboxNear(Building_SushiBar bar) { return Near(bar, "OS_Strongbox"); }      // THE STRONGBOX       // COURSE PACING       // SNACK BOWL ON THE COUNTER
+        public static bool StrongboxNear(Building_SushiBar bar) { return Near(bar, "OS_Strongbox"); }      // THE STRONGBOX
+        // WALL OF FIRSTS: framed things within six cells of the bar (the coin, the plaque, the framed firsts)
+        public static int Frames(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return 0;
+            string[] names = { "OS_LuckCoin", "OS_FoundingPlaque", "OS_FramedFirst" };
+            int n = 0;
+            for (int k = 0; k < names.Length; k++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(names[k]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) n++;
+            }
+            return n;
+        }       // COURSE PACING       // SNACK BOWL ON THE COUNTER
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
         public static bool ShelfNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName); }

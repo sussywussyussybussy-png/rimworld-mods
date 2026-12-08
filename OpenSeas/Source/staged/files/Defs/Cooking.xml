@@ -7532,4 +7532,39 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- WALL OF FIRSTS (SushiBar.cs: FrameFirst, CompFramedFirst; BarProgress.Frames): framed once each, boxed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FramedFirst</defName>
+    <label>framed first</label>
+    <description>A small frame holding one of a sushi bar's firsts: the clipping of its first five-star review, the card the critic left, or the menu of its first banquet. Three or more framed things within six cells of a sushi bar read as its history, and regulars think the better of their plates for it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FramedFirst</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>150</WorkToBuild>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>0.5</Mass>
+      <MarketValue>40</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompFramedFirst</compClass>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

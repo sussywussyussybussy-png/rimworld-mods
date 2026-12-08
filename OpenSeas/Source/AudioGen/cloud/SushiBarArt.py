@@ -2121,3 +2121,23 @@ def dead_rat():
 
 
 dead_rat()
+
+
+def framed_first():
+    # WALL OF FIRSTS: a dark wooden frame with a cream paper in it, lines of print and a red seal
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([120, 90, 392, 430], fill=(84, 52, 30, 255))
+    d.rectangle([140, 110, 372, 410], fill=(60, 36, 20, 255))
+    d.rectangle([152, 122, 360, 398], fill=(238, 228, 204, 255))
+    d.rectangle([172, 142, 340, 164], fill=(60, 56, 50, 255))           # headline
+    for y in range(186, 330, 18):
+        d.line([(172, y), (340 - (y % 36), y)], fill=(130, 124, 112, 255), width=6)
+    for k in range(5):                                                    # five stars, as dots
+        d.ellipse([178 + k * 30, 340, 196 + k * 30, 358], fill=(200, 160, 60, 255))
+    d.ellipse([300, 344, 344, 388], fill=(170, 40, 40, 255))             # the seal
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'FramedFirst.png')
+
+
+framed_first()
