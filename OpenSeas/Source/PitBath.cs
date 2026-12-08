@@ -31,6 +31,11 @@
 //    once a dive, with a letter). By its fire a diver warms through (hypothermia going, and +3), and raw cesspit fish
 //    left beside it (within two steps) bake: one fish a look turned into a simple meal, twelve a dive. A cooking fire at
 //    the bottom of the sea.
+//  - THE STOKER (round 646, Stoker). At three in the morning whoever keeps the furnace going comes: a huge old eel with a
+//    head like a coal shovel, out of a pipe. If a diver is standing by the furnace then (within three steps), it looks at
+//    them, puts the shovel in their hands, and goes back into the pipe, and they stoke till dawn: a good deal of
+//    Construction learned, "stoked the bathhouse furnace" (+4), and for the next day the pools run hotter: they heal
+//    twice as fast (PitMapMemory.hotUntil). Once a night (stokerNight).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -207,6 +212,8 @@ namespace OpenSeas
             List<Thing> furnaces = map.listerThings.ThingsOfDef(def);
             if (furnaces.Count == 0) return;
             Thing fur = furnaces[0];
+            try { Stoker(map, fur, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stoker: " + e, 81224039); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (!p.Position.InHorDistOf(fur.Position, 3f)) continue;
@@ -232,6 +239,25 @@ namespace OpenSeas
                     return;
                 }
             }
+        }
+
+        // three in the morning: the stoker hands the shovel to a diver at the furnace (round 646)
+        static void Stoker(Map map, Thing fur, PitMapMemory mem)
+        {
+            if (GenLocalDate.HourOfDay(PitBiomes.Clock() ?? map) != 3 || mem.stokerNight == GenDate.DaysPassed) return;
+            Pawn p = null;
+            foreach (Pawn x in map.mapPawns.FreeColonistsSpawned)
+                if (!x.Downed && x.Awake() && x.Position.InHorDistOf(fur.Position, 3f)) { p = x; break; }
+            if (p == null) return;
+            mem.stokerNight = GenDate.DaysPassed;
+            mem.hotUntil = Find.TickManager.TicksGame + 60000;
+            if (p.skills != null) { SkillRecord sk = p.skills.GetSkill(SkillDefOf.Construction); if (sk != null && !sk.TotallyDisabled) sk.Learn(3000f); }
+            PitThoughts.Give(p, "OS_PitThought_Stoked");
+            FleckMaker.ThrowLightningGlow(fur.DrawPos, map, 1.5f);
+            Find.LetterStack.ReceiveLetter("The stoker",
+                "At three in the morning something came out of the biggest pipe in the boiler room: an eel, huge and old and black with soot, with a head like a coal shovel. It looked at " + p.LabelShort + " for a long moment, standing there by its furnace. Then it put the shovel in their hands, which was its head, somehow, and also was not, and went back into the pipe.\n\n"
+                + p.LabelShort + " has stoked the furnace till dawn. Their arms ache, they know a great deal more about fires and flues than they did, and tomorrow the bathhouse's pools will run hotter than they have in years: they will heal twice as fast.",
+                LetterDefOf.PositiveEvent, new LookTargets(fur));
         }
 
         public const string PlugDef = "Fish_Pit_PlugSnail";
@@ -286,6 +312,13 @@ namespace OpenSeas
             }
         }
 
+        // stoked: the pools run hotter for a day (round 646)
+        static bool Hot(Map map)
+        {
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.hotUntil;
+        }
+
         // every open injury heals a little
         static void Soak(Pawn p)
         {
@@ -293,7 +326,7 @@ namespace OpenSeas
             var hurt = new List<Hediff_Injury>();
             p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
             for (int i = 0; i < hurt.Count; i++)
-                if (!hurt[i].IsPermanent() && hurt[i].Severity > 0f) hurt[i].Heal(Heal);
+                if (!hurt[i].IsPermanent() && hurt[i].Severity > 0f) hurt[i].Heal(Hot(p.Map) ? Heal * 2f : Heal);
         }
     }
 

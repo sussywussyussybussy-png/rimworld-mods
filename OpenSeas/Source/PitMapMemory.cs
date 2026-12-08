@@ -33,6 +33,7 @@ namespace OpenSeas
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
         public int fedDay = -1;                                             // the upturned aquarium's feeding time (round 623)
         public bool toldTank;
+        public int stokerNight = -1, hotUntil;                            // the stoker (round 646)
         public int knocks, baked;                                          // the boiler room (round 645)
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
@@ -99,6 +100,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldMatron, "osToldMatron", false);
             Scribe_Values.Look(ref knocks, "osKnocks", 0);
             Scribe_Values.Look(ref baked, "osBaked", 0);
+            Scribe_Values.Look(ref stokerNight, "osStokerNight", -1);
+            Scribe_Values.Look(ref hotUntil, "osHotUntil", 0);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

@@ -1068,6 +1068,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Stoked</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stoked the bathhouse furnace</label>
+        <description>A sooty old eel with a shovel for a head gave me its shovel, at three in the morning, at the bottom of the sea, and I kept its furnace going till dawn. My arms are dead. Tomorrow the pools will be hotter than they have been in years, because of me.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9506,7 +9518,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Furnace</defName>
     <label>bathhouse furnace</label>
-    <description>The furnace that heats the drowned bathhouse's pools: an iron boiler as big as a room, riveted, with pipes going off from it in every direction and a door that glows. It is still lit. Nobody knows who keeps it going.\n\nA diver standing by it warms through. Raw cesspit fish left beside it bake into plain meals.</description>
+    <description>The furnace that heats the drowned bathhouse's pools: an iron boiler as big as a room, riveted, with pipes going off from it in every direction and a door that glows. It is still lit. Nobody knows who keeps it going (be there at three in the morning).\n\nA diver standing by it warms through. Raw cesspit fish left beside it bake into plain meals.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Furnace</texPath>
       <graphicClass>Graphic_Random</graphicClass>

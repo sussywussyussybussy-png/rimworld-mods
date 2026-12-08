@@ -446,6 +446,9 @@ What it means for the build:
 - Whoever keeps the furnace going: at three in the morning a stoker comes, a huge old eel with a shovel-shaped head, and if a diver is there it hands them the shovel and leaves them to it (stoking: a little Construction learned, and the pools hotter next day: heal twice as fast).
 - A hot spring for the colony: dug on the cesspit's beach, bath salts in it.
 - A towel ray brought home to the bar, handing out warm towels.
+- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.
+- A towel ray brought home to the bar, handing out warm towels before the meal.
+- The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
 
 ## Done
 
@@ -1187,3 +1190,6 @@ Pulling the plug (PitBath.Plug; PitMapMemory.drained): at night, a diver standin
 ### Round 645, The boiler room
 The boiler room (PitBath.Knocks, Furnace; PitMapMemory.knocks, baked): the pipes that knock at night knock in a pattern. A diver standing at a cold pool at night for twelve looks in all (about an hour) learns it and follows it to the bathhouse's boiler room: a letter, and the furnace (new feature OS_PitFeature_Furnace, with art, a riveted iron boiler with a glowing door, lit) is spawned near them, once a dive.
 By the furnace (within three steps) a diver warms through (hypothermia going, warm by the bathhouse furnace, +3). Raw cesspit fish left within two steps of it bake, one a look, into simple meals (twelve a dive).
+
+### Round 646, The stoker
+The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three in the morning, if the boiler room has been found and a diver is awake within three steps of the furnace, the stoker comes, a huge sooty eel with a head like a coal shovel, and leaves them to stoke till dawn (a letter): 3000 Construction learned, "stoked the bathhouse furnace" (+4 for two days), and for the next day the pools run hotter and heal twice as fast. Once a night. The furnace's description hints at the hour.
