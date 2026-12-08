@@ -3357,6 +3357,8 @@ namespace OpenSeas
         }
         void UseNote(Thing t)
         {
+            try { MoneyNote(t); }       // RUNNING COSTS (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] costing what the bar used: " + e, 81233001); }
             try
             {
                 if (t == null || t.def == null || !Dialog_CellarBook.Keeps(t.def.defName)) return;
@@ -4931,6 +4933,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref platesFled, "platesFled");
             Scribe_Values.Look(ref choirTold, "choirTold");
             Scribe_Values.Look(ref boxSilver, "boxSilver");
+            try { MoneyExpose(); }      // RUNNING COSTS (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] saving the bar's books: " + e, 81233002); }
             Scribe_Values.Look(ref giftDay, "giftDay", -1);
             Scribe_Values.Look(ref giftAt, "giftAt", IntVec3.Invalid);
             Scribe_Values.Look(ref giftFound, "giftFound");
@@ -8799,6 +8803,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a new star: " + e, 81223644); }
             try { ApologyBack(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host back from the apology: " + e, 81223637); }
+            try { MoneyTick(now); }       // WAGES (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's wages: " + e, 81233009); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             try { LateShift(); }
@@ -10881,7 +10887,7 @@ namespace OpenSeas
             {
                 inspectionWarned = true;
                 int warnDays = Mathf.Max(1, Mathf.RoundToInt((nextInspection - now) / (float)Day));
-                Find.LetterStack.ReceiveLetter(warnDays <= 1 ? "Inspector tomorrow" : "Inspector in " + warnDays + " days", (gilt ? "Ten clean bills earn a house some notice. " : "") + "The health inspector will look over " + Label + (warnDays <= 1 ? " in a day." : " in " + warnDays + " days.") + " What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off. A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter(warnDays <= 1 ? "Inspector tomorrow" : "Inspector in " + warnDays + " days", (gilt ? "Ten clean bills earn a house some notice. " : "") + "The health inspector will look over " + Label + (warnDays <= 1 ? " in a day." : " in " + warnDays + " days.") + " What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off." + HygieneWarn + " A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
             }
             if (now < nextInspection) return;
             nextInspection = now + Rand.Range(13 * Day, 17 * Day);
@@ -10889,7 +10895,10 @@ namespace OpenSeas
             int filth, spoiling;
             Faults(out filth, out spoiling);
             int over = Math.Max(0, filth - 3);
-            if (over == 0 && spoiling == 0)
+            int sick = 0;
+            try { sick = HygieneFine(); }       // KITCHEN HYGIENE (BarMoney.cs): a dirty kitchen and diners taken ill
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector and the kitchen: " + e, 81233010); }
+            if (over == 0 && spoiling == 0 && sick == 0)
             {
                 cleanBills++; cleanNow = true;
                 if (cleanBills == Building_BarCertificate.GiltAt)
@@ -10921,7 +10930,7 @@ namespace OpenSeas
             inspectorDue = false;
             bool halved = cleanRun >= Building_BarCertificate.RunForHalf;
             cleanRun = 0;
-            int fine = Math.Min(400, over * 40 + spoiling * 60);
+            int fine = Math.Min(400, over * 40 + spoiling * 60 + sick);
             if (halved) fine = Math.Max(1, fine / 2);
             int owed = fine;
             List<Thing> silver = Map.listerThings.ThingsOfDef(ThingDefOf.Silver);
@@ -10936,7 +10945,7 @@ namespace OpenSeas
             float lost = 3f + owed / 40f;
             reputation = Mathf.Max(0f, reputation - lost);
             if (halved) Messages.Message("Three clean bills in a row counted for something: the inspector halved the fine at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
-            Find.LetterStack.ReceiveLetter("The inspector's findings", "The health inspector has been over " + Label + " and was not pleased: " + filth + " pieces of filth on the floor" + (spoiling > 0 ? " and " + spoiling + " stacks of food going off" : "") + " within its ring.\n\nThe fine is " + fine + " silver" + (owed > 0 ? ", of which " + owed + " could not be found and is taken out of the bar's good name instead" : ", taken from the colony's silver") + ". The bar's reputation falls by " + lost.ToString("0.#") + ".", LetterDefOf.NegativeEvent, new LookTargets(this));
+            Find.LetterStack.ReceiveLetter("The inspector's findings", "The health inspector has been over " + Label + " and was not pleased: " + InspectFindings(filth, spoiling) + ".\n\nThe fine is " + fine + " silver" + (owed > 0 ? ", of which " + owed + " could not be found and is taken out of the bar's good name instead" : ", taken from the colony's silver") + ". The bar's reputation falls by " + lost.ToString("0.#") + ".", LetterDefOf.NegativeEvent, new LookTargets(this));
         }
 
         // ---- the cat at the back door
@@ -11878,6 +11887,8 @@ namespace OpenSeas
         // is one; and among those, by their purse - a pauper the cheapest, the rich the dearest, the rest as they fancy.
         public bool Serve(Pawn diner, out ThingDef def, out int quality, out float value, out bool request, out ThingDef fish)
         {
+            try { MoneyServeStart(diner); }       // RUNNING COSTS (BarMoney.cs): what goes out now is this diner's plate
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] costing a plate: " + e, 81233005); }
             def = null; quality = 2; value = 0f; request = false; fish = null;
             lastSet = false;
             lastBreakfast = false;
@@ -11999,6 +12010,8 @@ namespace OpenSeas
                     for (int i = 0; i < three.Count; i++)
                     {
                         value += three[i].MarketValue * 0.95f;
+                        try { MoneyNote(three[i]); }       // RUNNING COSTS (BarMoney.cs)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] costing a tasting flight: " + e, 81233006); }
                         Thing one3 = three[i].stackCount > 1 ? three[i].SplitOff(1) : three[i];
                         if (!one3.Destroyed) one3.Destroy(DestroyMode.Vanish);
                     }
@@ -13244,6 +13257,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
+            try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
             try
@@ -13600,6 +13615,8 @@ namespace OpenSeas
                 why += silver >= SeaCoin.PearlWorth ? ", and paid in pearls" : ", and paid in shells and sea glass";
             }      // THE DROWNED REVIEWER (Reviewers.cs)
             else Pay(silver);
+            try { MoneyPlate(diner, def, silver); }       // RUNNING COSTS (BarMoney.cs): the plate's bill against its cost
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] booking a plate: " + e, 81233008); }
             served++;
             try { Milestone(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plates milestone: " + e, 81223596); }
@@ -13967,6 +13984,8 @@ namespace OpenSeas
         void PayInSea(int silver)
         {
             Sound("OS_Bar_Coins");
+            try { MoneyTake(silver); }       // RUNNING COSTS (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] booking the takings in pearls: " + e, 81233003); }
             earned += silver;
             int day = Find.TickManager.TicksGame / Day;
             if (takingsDay < 0 || dayTakings.Count == 0) { takingsDay = day; dayTakings.Clear(); dayTakings.Add(0); }
@@ -13980,6 +13999,8 @@ namespace OpenSeas
         void Pay(int silver)
         {
             Sound("OS_Bar_Coins");
+            try { MoneyTake(silver); }       // RUNNING COSTS (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] booking the takings: " + e, 81233004); }
             earned += silver;
             int day = Find.TickManager.TicksGame / Day;
             if (takingsDay < 0 || dayTakings.Count == 0) { takingsDay = day; dayTakings.Clear(); dayTakings.Add(0); }
@@ -16036,6 +16057,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 l.Label("  Best day of these: " + best + " silver.");
                 GUI.color = headWas;
             }
+            try { MoneySection(l); }       // RUNNING COSTS (BarMoney.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ledger's money: " + e, 81233011); }
 
             BarStyle.Head(l, "Sold, most first");
             if (bar.soldDefs.Count == 0) { GUI.color = BarStyle.Muted; l.Label("  Nothing yet."); GUI.color = headWas; }
