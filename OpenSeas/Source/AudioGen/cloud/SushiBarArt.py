@@ -2180,3 +2180,29 @@ def broom():
     small.transpose(Image.FLIP_LEFT_RIGHT).save(OUT + 'Broom_Shut.png')
 
 broom()
+
+def back_in_five():
+    # a little hanging slate on a string: a chalk clock face with its hand at five past, and five chalk ticks under it
+    import math
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.line([(256, 30), (150, 120)], fill=(170, 140, 100, 255), width=6)
+    d.line([(256, 30), (362, 120)], fill=(170, 140, 100, 255), width=6)
+    d.ellipse([244, 18, 268, 42], fill=(120, 100, 80, 255))
+    d.rounded_rectangle([96, 110, 416, 440], radius=22, fill=(140, 96, 56, 255))
+    d.rounded_rectangle([116, 130, 396, 420], radius=14, fill=(46, 52, 50, 255))
+    chalk = (232, 232, 222, 255)
+    d.ellipse([176, 150, 336, 310], outline=chalk, width=9)
+    for k in range(12):
+        a = math.radians(k * 30)
+        x0, y0 = 256 + 66 * math.sin(a), 230 - 66 * math.cos(a)
+        x1, y1 = 256 + 76 * math.sin(a), 230 - 76 * math.cos(a)
+        d.line([(x0, y0), (x1, y1)], fill=chalk, width=5)
+    d.line([(256, 230), (256, 175)], fill=chalk, width=9)
+    a = math.radians(30)
+    d.line([(256, 230), (256 + 60 * math.sin(a), 230 - 60 * math.cos(a))], fill=chalk, width=6)
+    for k in range(4): d.line([(176 + k * 34, 340), (176 + k * 34, 395)], fill=chalk, width=8)
+    d.line([(164, 385), (296, 345)], fill=chalk, width=8)
+    d.line([(330, 335), (360, 395)], fill=(230, 200, 120, 255), width=8)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'BackInFive.png')
+
+back_in_five()

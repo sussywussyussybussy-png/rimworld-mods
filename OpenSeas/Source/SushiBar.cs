@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// BACK IN FIVE MINUTES (BackInFive; BarMap.DrawBackInFive; in the diner's wait). While the host is away rushing an
+// order (RUSH THE ORDER) with nobody to cover for them, a little chalk slate with a clock on it hangs on the counter
+// in place of the host, and the diners waiting at the bar count their wait at half: they can see somebody means to
+// come back. (This is on top of the knife on the ticket's halving while a cook is at it.) It lasts until the host
+// is back at the post, or three hours at most. The inspect pane says so.
+//
 // READ THE NOTES (noteHopes, noteHours, notesRead, hopeDay; in BarTick's day off, ReadNotes from a gizmo, NoteHoped
 // in the pricing). Each note left under the door on the day off (CLOSED SIGN) now says something: the hour it was
 // left, who left it, and, one in three, a dish the writer hoped for. The next day (while the notes still count) a
@@ -6646,6 +6652,16 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // BACK IN FIVE MINUTES
+        public bool BackInFive
+        {
+            get
+            {
+                if (rusher == null || rusher != host || covering || !open || !Hours || !Spawned) return false;
+                if (Find.TickManager.TicksGame - rushedAt > 7500) return false;
+                return !host.Spawned || host.Map != Map || !host.Position.InHorDistOf(InteractionCell, 2.9f);
+            }
+        }
         // READ THE NOTES
         public List<string> noteHopes = new List<string>(), noteBy = new List<string>();
         public List<int> noteHours = new List<int>();
@@ -12163,6 +12179,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (BackInFive) sb.AppendLine("Back in five minutes: " + host.LabelShort + " is away cooking the rushed order, and the diners count their wait at half.");      // BACK IN FIVE MINUTES
             if (WornNow) sb.AppendLine(wornWho.LabelShort + " is worn out by yesterday's rushing: the first plate will be slow.");
             if (JourneymanOn) sb.AppendLine(journeyman.LabelShort + " is a host in their own right (" + SoloPlates + " plates served alone).");
             else if (soloPlates > 0 && soloFor != null && (soloFor == apprentice || (covering && soloFor == host))) sb.AppendLine(soloFor.LabelShort + " has served " + soloPlates + " of " + SoloPlates + " plates alone.");
@@ -14319,6 +14336,28 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             }
         }
 
+        // BACK IN FIVE MINUTES: the chalk slate on the counter while the host is away rushing an order
+        static Material fiveMat;
+        static bool fiveTried;
+        void DrawBackInFive()
+        {
+            if (!fiveTried)
+            {
+                fiveTried = true;
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BackInFive", false) != null) fiveMat = MaterialPool.MatFrom("OpenSeas/Cooking/BackInFive", ShaderDatabase.Transparent);
+            }
+            if (fiveMat == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.012f;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || !bar.BackInFive) continue;
+                Vector3 at = bar.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.25f, y, at.z + 0.1f), Quaternion.identity, new Vector3(0.5f, 1f, 0.5f)), fiveMat, 0);
+            }
+        }
+
         // LAMP TURNED DOWN: the lanterns by a bar where a lock-in is going on, veiled dark in their own shape
         static Material lockDimMat;
         void DrawLockDim()
@@ -14486,6 +14525,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the brass plates: " + e, 81223631); }
             try { DrawClosed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
+            try { DrawBackInFive(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the back-in-five board: " + e, 81223856); }
             try { DrawLockDim(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp turned down: " + e, 81223842); }
             try { DrawDress(); }
@@ -15051,7 +15092,11 @@ if (!DrawStars(bar, screen))
                     if (!sawShow) { sawShow = true; MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Watching it made", new Color(0.9f, 0.9f, 0.8f), 3.5f); }
                     if (pawn.needs != null && pawn.needs.joy != null) pawn.needs.joy.GainJoy(0.00012f, JoyKindDefOf.Social);
                 }
-                else if (!bar.CookAtWork || pawn.IsHashIntervalTick(2)) waited++;        // THE KNIFE ON THE TICKET: half speed while a cook is at it
+                else
+                {
+                    int every = (bar.CookAtWork ? 2 : 1) * (bar.BackInFive ? 2 : 1);
+                    if (every == 1 || pawn.IsHashIntervalTick(every)) waited++;
+                }        // THE KNIFE ON THE TICKET: half speed while a cook is at it; BACK IN FIVE MINUTES: half again
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
                     bar.Walkout(pawn, false);
