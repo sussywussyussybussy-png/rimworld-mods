@@ -8023,4 +8023,35 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE TROPHY LADLE (round 497; BarWorld.GiveLadle, Building_TrophyLadle): the cook-off's prize; made, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_TrophyLadle</defName>
+    <label>trophy ladle</label>
+    <description>A silver ladle on a little wooden stand, its bowl polished to a mirror and a brass plate under it engraved with the score of the last cook-off. It belongs to whoever won the last one, and changes hands when the other cook wins.</description>
+    <thingClass>OpenSeas.Building_TrophyLadle</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TrophyLadle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>240</MarketValue>
+      <Mass>2</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
 </Defs>

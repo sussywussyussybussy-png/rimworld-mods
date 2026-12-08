@@ -16815,6 +16815,29 @@ if (!DrawStars(bar, screen))
         }
     }
 
+    // THE TROPHY LADLE (BarProgress.cs): the cook-off's prize, engraved, that changes hands.
+    public class Building_TrophyLadle : Building
+    {
+        public string holder, score;
+        public int changed, defended;
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref holder, "osHolder");
+            Scribe_Values.Look(ref score, "osScore");
+            Scribe_Values.Look(ref changed, "osChanged");
+            Scribe_Values.Look(ref defended, "osDefended");
+        }
+        public override string LabelNoCount { get { return holder.NullOrEmpty() ? base.LabelNoCount : "trophy ladle (" + holder + "'s)"; } }
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            if (holder.NullOrEmpty()) return b;
+            string mine = "Held by " + holder + (defended > 0 ? ", kept " + defended + (defended == 1 ? " time" : " times") : "") + ". Engraved: " + (score ?? "") + "." + (changed > 0 ? " It has changed hands " + changed + (changed == 1 ? " time." : " times.") : "");
+            return b.NullOrEmpty() ? mine : b + "\n" + mine;
+        }
+    }
+
     // TWO MONTHS RUNNING: the portrait of a cook who was cook of the month twice in a row.
     public class Building_CookPortrait : Building
     {

@@ -29,6 +29,13 @@
 //
 // SELLING. Every trader buys dishes (a postfix on TraderKindDef.WillTrade); their price already goes by quality.
 // Every trader buys bottled soy sauce (OS_SoySauce) too: it is the colony's plain export from the bar's garden.
+//
+// THE TROPHY LADLE (ladle; GiveLadle from CookOffEnd; Building_TrophyLadle, OS_TrophyLadle). The winner of a cook-off
+// is given a silver ladle on a little stand, with the score engraved, set down by the bar nearest them (on a free cell
+// within a few steps, else beside it to be installed where one likes). There is one ladle: when the other cook wins
+// a later cook-off, it changes hands, the engraving is redone, and how many times it has changed hands is kept.
+// A ladle that is lost or destroyed is made again at the next win. Its label names the holder. A draw keeps it where
+// it is.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -368,6 +375,7 @@ namespace OpenSeas
         // higher total wins: the winner is glad of it for ten days and learns from it, the loser is stung and
         // driven (OS_CookOffWon, OS_CookOffLost, OS_CookDrive). A draw honours both. The board shows the running
         // score.
+        public Building_TrophyLadle ladle;          // THE TROPHY LADLE: the one ladle, wherever it is
         public Pawn offA, offB;
         public float offStarsA, offStarsB;
         public int offPlatesA, offPlatesB, offUntil = -1, offQuadrum = -1;
@@ -447,6 +455,49 @@ namespace OpenSeas
             HediffDef drive = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookDrive");
             if (drive != null && l.health != null && !l.Dead && l.health.hediffSet.GetFirstHediffOfDef(drive) == null) l.health.AddHediff(drive);
             Find.LetterStack.ReceiveLetter(w.LabelShort + " wins the cook-off", "The cook-off is judged: " + score + ".\n\n" + w.LabelShort + " has won it, and will be glad of that for some time. " + l.LabelShort + " is stung, and will cook the faster for it.", LetterDefOf.PositiveEvent, new LookTargets(w));
+            try { GiveLadle(w, score); }       // THE TROPHY LADLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy ladle: " + e, 81223918); }
+        }
+
+        // THE TROPHY LADLE: to the winner, new or changing hands.
+        void GiveLadle(Pawn w, string score)
+        {
+            if (ladle != null && !ladle.Destroyed)
+            {
+                string had = ladle.holder;
+                if (had == w.LabelShort) { ladle.score = score; ladle.defended++; Messages.Message(w.LabelShort + " keeps the trophy ladle, and the new score is engraved under the old.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false); return; }
+                ladle.holder = w.LabelShort; ladle.score = score; ladle.changed++; ladle.defended = 0;
+                Thing at = ladle.SpawnedParentOrMe;
+                if (at != null && at.Spawned) MoteMaker.ThrowText(at.DrawPos, at.Map, "The ladle is " + w.LabelShort + "'s now", new Color(1f, 0.9f, 0.6f), 5f);
+                Messages.Message("The trophy ladle changes hands: " + (had ?? "its holder") + " has lost it to " + w.LabelShort + ". The engraving is redone.", at != null && at.Spawned ? new LookTargets(at) : new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_TrophyLadle");
+            if (def == null || w == null || !w.Spawned) return;
+            Building_TrophyLadle made = ThingMaker.MakeThing(def) as Building_TrophyLadle;
+            if (made == null) return;
+            made.holder = w.LabelShort; made.score = score;
+            made.SetFactionDirect(Faction.OfPlayer);
+            Map map = w.Map;
+            Building_SushiBar near = null; float nd = 0f;
+            foreach (Building_SushiBar b in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                float d = b.Position.DistanceToSquared(w.Position);
+                if (near != null && d >= nd) continue;
+                near = b; nd = d;
+            }
+            IntVec3 from = near != null ? near.Position : w.Position, cell = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(from, 4.9f, false))
+            {
+                if (!c.InBounds(map) || (near != null && c == near.InteractionCell) || !c.Standable(map) || c.GetThingList(map).Count > 0) continue;
+                cell = c; break;
+            }
+            Thing put = made;
+            if (cell.IsValid) GenSpawn.Spawn(made, cell, map);
+            else { put = MinifyUtility.MakeMinified(made); if (put == null || !GenPlace.TryPlaceThing(put, from, map, ThingPlaceMode.Near)) return; }
+            ladle = made;
+            MoteMaker.ThrowText(put.DrawPos, map, "The trophy ladle", new Color(1f, 0.9f, 0.6f), 5f);
+            Messages.Message(w.LabelShort + " is given the trophy ladle, with the score engraved" + (near != null ? ", and it is hung by " + near.Label : "") + ". If the other cook wins the next cook-off, it changes hands.", new LookTargets(put), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static void Gain(Pawn p, ThoughtDef th)
@@ -598,6 +649,7 @@ namespace OpenSeas
             Scribe_References.Look(ref offB, "offB");
             Scribe_Values.Look(ref offStarsA, "offStarsA");
             Scribe_Values.Look(ref offStarsB, "offStarsB");
+            Scribe_References.Look(ref ladle, "osLadle");
             Scribe_Values.Look(ref offPlatesA, "offPlatesA");
             Scribe_Values.Look(ref offPlatesB, "offPlatesB");
             Scribe_Values.Look(ref offUntil, "offUntil", -1);

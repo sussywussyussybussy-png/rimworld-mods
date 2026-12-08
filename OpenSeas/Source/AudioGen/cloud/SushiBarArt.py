@@ -2315,3 +2315,23 @@ def cook_portrait():
     d.ellipse([48, 26, 80, 46], fill=(248, 248, 244, 255))
     d.ellipse([60, 8, 68, 16], fill=(214, 172, 66, 255))                    # a gold star on the frame's top
     im.save(OUT + 'CookPortrait.png')
+
+
+def trophy_ladle():
+    # THE TROPHY LADLE (round 497): a silver ladle hung on a little wooden stand, an engraved brass plate under it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([30, 108, 98, 120], fill=(110, 72, 40, 255), outline=(70, 44, 24, 255))     # the base
+    d.rectangle([60, 18, 68, 110], fill=(124, 82, 46, 255), outline=(80, 52, 28, 255))      # the post
+    d.rectangle([44, 14, 84, 22], fill=(124, 82, 46, 255), outline=(80, 52, 28, 255))       # the arm
+    d.ellipse([70, 20, 76, 26], fill=(150, 150, 150, 255))                                  # the hook
+    d.line([(73, 24), (82, 74)], fill=(200, 204, 210, 255), width=5)                         # the handle
+    d.line([(74, 24), (83, 74)], fill=(240, 242, 246, 255), width=1)
+    d.ellipse([66, 70, 100, 96], fill=(196, 200, 208, 255), outline=(130, 134, 142, 255), width=2)   # the bowl
+    d.ellipse([72, 74, 86, 82], fill=(250, 252, 255, 255))                                  # its shine
+    d.rectangle([36, 94, 60, 106], fill=(204, 160, 64, 255), outline=(150, 110, 40, 255))   # the engraved plate
+    for y in (98, 102):
+        d.line([(40, y), (56, y)], fill=(130, 92, 30, 255), width=1)
+    d.polygon([(44, 40), (47, 48), (56, 48), (49, 53), (52, 61), (44, 56), (36, 61), (39, 53), (32, 48), (41, 48)], fill=(220, 176, 60, 255))     # a star on the post
+    im.save(OUT + 'TrophyLadle.png')
