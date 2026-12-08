@@ -235,19 +235,25 @@ $Dishes.Boiled_Isopod = {
 }
 
 $Dishes.Braised_Otter = {
-    # terracotta dish with lugs, dark glossy braise, meat on the bone, kelp ribbons, peppercorns
+    # terracotta dish with lugs, glossy brown stock; three thick cuts of dark meat, a rind of fat on each, one on the bone;
+    # two knots of kelp, peppercorns, a few slivers of scallion
     T-Bowl -C $terra -In '#6a3c26' -Lugs -Depth 8 -Rx 50 -Ry 46 -RimW 6 -Y 60
-    T-Soup '#6e4024' -C2 '#40220f' -Gloss 0.3
-    St @(28, 56, 42, 44, 58, 50, 74, 38, 94, 46) 7 '#3f6a38' 1.5 1 @{ Clip = 'soup' }
-    St @(34, 86, 52, 80, 66, 90, 86, 82) 6 '#4f7a40' 1.5 1 @{ Clip = 'soup' }
-    St @(80, 62, 106, 44) 5.5 $bone 1.7
-    Fd (P-Blob 108 43 6 5 0 0.25 4 2) $bone 1.7 2
+    T-Soup '#a4622c' -C2 '#5e3016' -Gloss 0.3
+    foreach ($k in @(32, 80, 25), @(92, 84, -35)) {
+        foreach ($s in -1, 1) { $p = Xf @(($s * 7.5), 0) $k[0] $k[1] $k[2]; Fd (P-Almond $p[0] $p[1] 8.5 5 1 ($k[2] + $s * 22)) '#2c5a38' 1.6 2.5 0.4 0.1 }
+        Fd (E $k[0] $k[1] 3.6 4.2 $k[2]) '#3f7448' 1.5 2 0.4 0.2
+    }
+    St @(84, 60, 108, 43) 5.5 $bone 1.7
+    Fd (P-Blob 109 42 6 5 0 0.25 4 2) $bone 1.7 2
     $n = 0
-    foreach ($p in @(46, 62, 18, 14, -15), @(76, 68, 17, 14, 20), @(62, 44, 14, 11, 5)) { $n++
-        Fd (P-Blob $p[0] $p[1] $p[2] $p[3] $p[4] 0.14 5 (7 + $n)) '#a0603e' 2 6 0.65 0.4 @{ Spec = 0.4; Mottle = 0.1; As = "m$n" }
-        Fp (E ($p[0] + 3) ($p[1] + 4) ($p[2] * 0.6) ($p[3] * 0.4) $p[4]) '#5a2c18' 0.5 @{ Clip = "m$n"; Feather = 2 } }
-    Bits 62 64 34 28 9 1.3 1.9 '#17110f' -Seed 8 -Clip soup
-    Shine 40 56 6 2 -25 0.5; Shine 70 62 5 1.8 -25 0.5
+    foreach ($p in @(44, 60, 27, 21, -15), @(78, 68, 26, 20, 20), @(64, 40, 24, 18, 5)) { $n++
+        Fd (P-RoundRect $p[0] $p[1] $p[2] $p[3] 6.5 $p[4]) '#7c3c22' 2 6 0.6 0.3 @{ Spec = 0.45; SpecPower = 14; As = "m$n" }
+        $q = Xf @(0, (- $p[3] / 2 + 2.2)) $p[0] $p[1] $p[4]; Fp (P-RoundRect $q[0] $q[1] $p[2] 5 1 $p[4]) '#d9aa6c' 0.9 @{ Clip = "m$n" }
+        $ln = @(); foreach ($dx in -6, 0, 6) { $a = Xf @($dx, -4, ($dx + 1.5), 7) $p[0] $p[1] $p[4]; $ln += P-Line @($a[0], $a[1], $a[2], $a[3]) }
+        Art-Fill $ln -Stroke 1.3 -Color '#3a180c' -Shade 0 -Opacity 0.6 -Clip "m$n"
+        $h = Xf @(-4, 1) $p[0] $p[1] $p[4]; Shine $h[0] $h[1] 6 1.6 ($p[4] - 10) 0.45 -Clip "m$n" }
+    Sticks 60 58 26 20 5 9 2 '#c4dc94' 1 3 -Jit 180 -Each
+    Bits 62 64 34 28 8 1.3 1.9 '#17110f' -Seed 8 -Clip soup
 }
 
 $Dishes.Broth_Piranha = {
@@ -448,20 +454,22 @@ $Dishes.Fritters_Guppy = {
 }
 
 $Dishes.GrilledWings_Ray = {
-    # dark slate oval, two pale triangular wings: thick at the cut, ribbed with cartilage out to a thin edge, barred by the grill; capers, lemon
+    # dark slate oval; one whole wing, a long triangle: the thick straight cut on the left with the white ends of the
+    # cartilage in it, the ribs fanning out from it to a thin browned edge and a point, the bars of the grill across them
     T-Plate -C $slate -Rx 57 -Ry 48 -Rim 7
-    $k = 0
-    foreach ($w in @(24, 86, -46, 0.98), @(106, 42, 134, 0.8)) { $k++
-        $pts = Xf @(-5, -6, 20, -15, 48, -32, 56, -16, 59, 0, 56, 16, 48, 32, 20, 15, -5, 6) $w[0] $w[1] $w[2] $w[3]
-        Fd (P-Curve $pts 0.2) '#e2cc9c' 2 5 0.5 0.25 @{ As = "w$k"; Mottle = 0.08 }
-        Art-Fill (P-Curve $pts 0.2) -Stroke 8 -Color '#a86c34' -Shade 0 -Opacity 0.6 -Clip "w$k" -Feather 1.5
-        $ry = @(); foreach ($a in -24, -12, 0, 12, 24) { $ca = [Math]::Cos($a * [Math]::PI / 180); $sa = [Math]::Sin($a * [Math]::PI / 180); $ry += P-Line (Xf @(($ca * 4), ($sa * 4), ($ca * 60), ($sa * 60)) $w[0] $w[1] $w[2] $w[3]) }
-        Art-Fill $ry -Stroke 1.5 -Color '#8a6236' -Shade 0 -Opacity 0.9 -Clip "w$k"
-        foreach ($rr in 22, 34, 46) { Art-Fill (P-Arc $w[0] $w[1] ($rr * $w[3]) ($rr * $w[3]) ($w[2] - 36) 72) -Stroke 2.8 -Color '#33200f' -Shade 0 -Opacity 0.75 -Clip "w$k" }
-        $c = Xf @(0, 0) $w[0] $w[1] $w[2] $w[3]; Fd (E $c[0] $c[1] (4 * $w[3]) (6.5 * $w[3]) $w[2]) '#d9a8a0' 1.4 2 0.4 0.2
-    }
-    Bits 36 36 10 7 6 1.8 2.3 '#6f8a3e' 0.8 -Seed 4
-    G-Wedge 96 92 11 20
+    $wing = P-Curve @(24, 34, 30, 30, 58, 31, 88, 40, 112, 56, 113, 60, 90, 64, 64, 76, 40, 94, 33, 93) 0.18
+    Fd $wing '#efdcae' 2.2 6 0.5 0.3 @{ As = 'wing'; Mottle = 0.06 }
+    Art-Fill $wing -Stroke 11 -Color '#b0702e' -Shade 0 -Opacity 0.6 -Clip wing -Feather 2.5
+    GrillMarks -Clip wing -X 74 -Y 60 -R 46 -N 4 -Ang 58 -W 3.6 -C '#3a2412' -Op 0.7
+    $ends = @(54, 31), @(72, 35), @(88, 40), @(101, 48), @(112, 58), @(98, 62), @(84, 67), @(70, 73), @(55, 83)
+    $ry = @(); for ($i = 0; $i -lt 9; $i++) { $t = $i / 8.0; $ry += P-Line @((35 + $t * 6), (36 + $t * 54), $ends[$i][0], $ends[$i][1]) }
+    Art-Fill $ry -Stroke 1.7 -Color '#7c5026' -Shade 0 -Opacity 0.95 -Clip wing
+    # the cut face
+    Fd (P-Poly @(22, 33, 34, 29, 43, 94, 32, 96)) '#e4a696' 1.6 2 0.35 0.1 @{ Clip = 'wing'; As = 'cut' }
+    Art-Fill @((E 30.5 42 2.6 3.4 -8), (E 32 53 2.6 3.4 -8), (E 33.5 64 2.6 3.4 -8), (E 35 75 2.6 3.4 -8), (E 36.5 86 2.6 3.4 -8)) -Color '#f8f2e4' -Outline 0.9 -Shade 0 -Clip cut
+    Shine 66 38 12 1.8 12 0.4 -Clip wing
+    Bits 100 30 7 5 5 1.9 2.4 '#6f8a3e' 0.9 -Seed 4
+    G-Wedge 92 90 11 20
 }
 
 $Dishes.Grilled_Barracuda = {
@@ -598,20 +606,21 @@ $Dishes.MisoSoup_Fangtooth = {
 }
 
 $Dishes.Nabe_Anglerfish = {
-    # earthen donabe with lugs, orange miso stock, cabbage, liver, white flesh, mushroom, the lure hanging over it
+    # earthen donabe with lugs, orange miso stock; only the big things: a cabbage leaf, two rounds of the liver, two blocks
+    # of white flesh with the dark skin on, and the lure hanging out over the rim
     T-Bowl -C '#9a7650' -In '#5a4430' -Lugs -Y 62 -Rx 50 -Ry 45 -Depth 11 -RimW 7
-    Bits 64 62 50 45 0 1 1 '#000000'
-    T-Soup '#b9763a' -C2 '#8f5324'
-    G-Leaf 42 50 16 10 -30 '#cfe0a8'; G-Leaf 34 70 14 9 60 '#b9d08a'
-    foreach ($p in @(62, 44), @(76, 52), @(68, 60)) { Fd (E $p[0] $p[1] 8 6.5) '#dc8c34' 1.5 3 0.5 0.35 @{ Spec = 0.3 } }
-    foreach ($p in @(52, 74, 20), @(70, 80, -15), @(86, 70, 40)) { Fd (P-RoundRect $p[0] $p[1] 14 11 4 $p[2]) '#efe6d6' 1.5 3 0.45 0.3
-        $q = Xf @(0, 4) $p[0] $p[1] $p[2]; St @(($q[0] - 5), $q[1], ($q[0] + 5), $q[1]) 2.2 '#3a3438' 0 0.9 }
-    Fd (E 90 50 8 7) '#7a5638' 1.5 4 0.6 0.4; Art-Fill @((P-Line @(85, 50, 95, 50)), (P-Line @(90, 45, 90, 55))) -Stroke 1.5 -Color '#e6d8b8' -Shade 0
-    St @(40, 88, 54, 92) 4 '#e6ead0' 1.2; St @(48, 86, 60, 88) 3 $scal 1.1
+    T-Soup '#c27c36' -C2 '#8f5324'
+    Fd (P-Blob 40 58 17 15 -30 0.2 7 3) '#a9c878' 1.9 4 0.45 0.2 @{ As = 'napa' }
+    Fp (P-Blob 41 60 9 5.5 -40 0.1 5 4) '#eaeed4' 1 @{ Clip = 'napa' }
+    foreach ($p in @(62, 44), @(80, 52)) { Fd (E $p[0] $p[1] 10.5 9) '#e58a36' 1.9 4 0.5 0.35 @{ Spec = 0.35 }; Fp (E $p[0] $p[1] 5 4) '#f2b070' 0.6 @{ Feather = 1.5 } }
+    $n = 0
+    foreach ($p in @(58, 80, -12), @(84, 74, 38)) { $n++
+        Fd (P-RoundRect $p[0] $p[1] 22 16 5 $p[2]) '#f3ecde' 1.9 4 0.45 0.3 @{ As = "fl$n" }
+        $q = Xf @(0, 6) $p[0] $p[1] $p[2]; Fp (P-RoundRect $q[0] $q[1] 22 5 1 $p[2]) '#3a3438' 0.95 @{ Clip = "fl$n" } }
     # the lure
-    St @(78, 66, 88, 40, 104, 22, 116, 24) 2.6 '#3a3438' 1.2
-    Art-Fill (E 116 26 6.5) -Color '#d9e6b0' -Outline 1.6 -Shade 0.5 -Round 4 -Dome 0.5
-    Art-Glow -X 116 -Y 26 -R 5 -Color '#f6ffd0' -Intensity 0.5 -Atop
+    St @(72, 62, 86, 40, 102, 24, 114, 24) 3 '#3a3438' 1.3
+    Art-Fill (E 115 26 7.5) -Color '#e2f0b4' -Outline 1.8 -Shade 0.5 -Round 4 -Dome 0.5
+    Art-Glow -X 115 -Y 26 -R 6 -Color '#f6ffd0' -Intensity 0.55 -Atop
 }
 
 $Dishes.OnIce_Frostfish = {
@@ -698,35 +707,53 @@ $Dishes.PotRoast_Manatee = {
 }
 
 $Dishes.Roast_Penguin = {
-    # pewter platter, a whole plump dark-skinned bird: long stubby flippers at its sides, paper frills on the legs, roast potatoes
+    # pewter platter; a small whole roast bird lying breast up, neck to the left: plump crackled body, both drumsticks
+    # cocked up to the right with paper frills on the bones, a stubby dark flipper tucked along its side; potatoes, greens
     T-Plate -C '#9aa0a0' -Rx 57 -Ry 49 -Rim 8
-    G-Leaf 30 88 13 7 30 '#6f9a4a'; G-Leaf 98 88 13 7 -30 '#6f9a4a'
-    Art-Fill @((E 24 46 7 6), (E 104 46 7 6), (E 30 34 6 5), (E 98 34 6 5)) -Color '#dcc278' -Outline 1.6 -Shade 0.5 -Round 3
-    $sk = '#84502a'
-    foreach ($s in -1, 1) { St @((64 + $s * 14), 84, (64 + $s * 22), 102) 6 $bone 1.6
-        Fd (P-Blob (64 + $s * 23) 104 6.5 5.5 0 0.25 6 (4 + $s)) '#eee8d8' 1.4 2 0.3 0.2
-        Fd (E (64 + $s * 15) 80 11 15 ($s * -28)) $sk 2 6 0.65 0.4 @{ Spec = 0.3 } }
-    foreach ($s in -1, 1) { Fd (P-Curve (Xf @(0, -20, 9, -8, 10, 10, 4, 32, -4, 14, -7, -6) (64 + $s * 32) 56 ($s * -24) $s 1) 0.5) '#4f2c18' 2 4 0.6 0.3 }
-    Fd (P-Curve @(64, 18, 77, 24, 91, 52, 89, 76, 64, 90, 39, 76, 37, 52, 51, 24) 0.5) $sk 2.2 14 0.7 0.5 @{ As = 'bird'; Spec = 0.35; SpecPower = 14; Mottle = 0.1; MottleScale = 7 }
-    Fp (E 54 40 13 10 -30) '#c0803c' 0.5 @{ Clip = 'bird'; Feather = 5 }
-    Fp (E 64 64 17 20) '#dcbc8c' 0.32 @{ Clip = 'bird'; Feather = 6 }
-    Art-Fill @((P-Line @(52, 56, 60, 68)), (P-Line @(64, 54, 64, 68)), (P-Line @(76, 56, 68, 68))) -Stroke 1.5 -Color '#3a1e10' -Shade 0 -Opacity 0.7 -Clip bird
-    Fp (E 64 20 6 3) '#3a1e10' 0.6 @{ Clip = 'bird'; Feather = 1 }
+    G-Leaf 24 76 14 8 50 '#6f9a4a'; G-Leaf 44 92 15 8 12 '#6f9a4a'; G-Leaf 74 96 13 7 -8 '#6f9a4a'
+    Art-Fill @((E 100 84 8 7), (E 88 94 7 6), (E 30 34 7 6), (E 44 26 6.5 5.5)) -Color '#dcc278' -Outline 1.6 -Shade 0.5 -Round 3
+    $sk = '#9c5a28'
+    # the far leg
+    St @(84, 44, 100, 27) 5 $bone 1.6
+    Fd (P-Blob 102 25 6.5 5.5 0 0.25 6 3) '#eee8d8' 1.4 2 0.3 0.2
+    Fd (E 79 48 15 10.5 -42) (Art-Tone $sk 0.82) 2 6 0.65 0.4
+    # the body
+    Fd (E 22 60 6 7.5) (Art-Tone $sk 0.6) 2 3 0.5 0.2
+    Fd (P-Curve @(22, 60, 30, 43, 52, 35, 76, 39, 92, 53, 91, 69, 76, 82, 52, 86, 30, 78) 0.5) $sk 2.2 14 0.7 0.5 @{ As = 'bird'; Spec = 0.35; SpecPower = 14; Mottle = 0.08; MottleScale = 7 }
+    Fp (E 50 52 20 10 -12) '#dba25a' 0.55 @{ Clip = 'bird'; Feather = 5 }
+    Fp (E 60 80 26 7 -4) '#4a2410' 0.4 @{ Clip = 'bird'; Feather = 4 }
+    Art-Fill @((P-Line @(36, 52, 42, 49)), (P-Line @(46, 44, 53, 43)), (P-Line @(60, 46, 67, 47)), (P-Line @(34, 64, 39, 68))) -Stroke 1.4 -Color '#4a2410' -Shade 0 -Opacity 0.6 -Clip bird
+    # the near leg, over the body
+    St @(92, 66, 112, 50) 5.5 $bone 1.6
+    Fd (P-Blob 114 48 7 6 0 0.25 6 5) '#eee8d8' 1.4 2 0.3 0.2
+    Fd (P-Curve @(62, 68, 78, 57, 95, 60, 99, 70, 88, 80, 70, 81) 0.5) $sk 2 8 0.7 0.45 @{ Spec = 0.4; SpecPower = 14; As = 'leg' }
+    Fp (E 82 64 9 4 -15) '#dba25a' 0.5 @{ Clip = 'leg'; Feather = 3 }
+    # the flipper
+    Fd (P-Curve @(30, 62, 44, 58, 58, 64, 60, 70, 46, 72, 34, 69) 0.4) '#56301a' 1.9 4 0.6 0.3
+    Shine 46 44 8 2 -18 0.5 -Clip bird
 }
 
 $Dishes.Salad_Jellyfish = {
-    # dark round plate, a wide heap of pale amber translucent shreds, cucumber slivers, sesame, chilli rings
+    # dark round plate; a fan of cucumber half-moons at the back, against it a glassy amber heap of wide flat ribbons with
+    # a few loose ends trailing out of it, sesame, rings of chilli
     T-Plate -C $slate -Rim 9
-    $r = New-Object System.Random 8; $col = '#e2cc96'
-    for ($i = 0; $i -lt 34; $i++) {
-        $a = $r.NextDouble() * 6.2832; $d = [Math]::Sqrt($r.NextDouble()) * (1 - $i / 80.0); $cx = 64 + [Math]::Cos($a) * $d * 34; $cy = 62 + [Math]::Sin($a) * $d * 28
-        $rot = $r.Next(0, 360); $pts = Xf @(-15, 0, -6, (-6 + $r.Next(0, 12)), 6, (6 - $r.Next(0, 12)), 15, 0) $cx $cy $rot
-        St $pts 3.6 (Art-Tone $col (0.82 + $r.NextDouble() * 0.3)) 1.2 0.94 @{ Shade = 0.3; Round = 1.5 } }
-    Sticks 64 62 30 24 7 16 2.2 '#6f9a4a' 1 5 -Jit 180 -Each
-    G-Rings 64 60 24 18 5 $chil 4 $null 2.4
-    Bits 64 62 32 26 20 0.9 1.2 '#f6eed6' -Seed 3 -Long 1.5
-    Bits 64 62 32 26 9 0.9 1.2 '#1a1612' -Seed 5 -Long 1.5
-    G-Leaf 104 82 8 5 -30 $green
+    for ($i = 0; $i -lt 6; $i++) { $cx = 26 + $i * 9.5; $cy = 54 - $i * 5.2 + $i * $i * 0.5
+        Fd (E $cx $cy 10 8 -30) '#3f7a3a' 1.5 2 0.3 0.1 @{ As = 'cu' }; Fp (E $cx $cy 7.6 5.8 -30) '#d5e8b0' 1 @{ Clip = 'cu' }; Fp (E $cx $cy 3.2 2.2 -30) '#b9d48a' 0.9 @{ Clip = 'cu' } }
+    $col = '#e9c77c'
+    # loose ends first, so that the heap sits on them
+    foreach ($p in @(46, 76, 36, 84, 30, 82), @(92, 58, 102, 52, 104, 46), @(84, 80, 96, 86, 102, 82)) {
+        St $p 7.4 (Art-Tone $col 0.92) 1.5 0.95 @{ Shade = 0 }; St $p 1.3 '#fff6d8' 0 0.6 }
+    Art-Fill (P-Blob 68 66 31 22 -8 0.2 11 4) -Color $col -Shadow '#9a6c2a' -Outline 1.9 -Shade 0.55 -Round 10 -Dome 0.35 -Spec 0.35 -SpecPower 12 -As heap
+    $r = New-Object System.Random 11
+    for ($i = 0; $i -lt 8; $i++) {
+        $a = $r.NextDouble() * 6.2832; $d = [Math]::Sqrt($r.NextDouble()) * 0.5; $cx = 68 + [Math]::Cos($a) * $d * 22; $cy = 66 + [Math]::Sin($a) * $d * 14
+        $rot = $i * 43 + $r.Next(0, 20); $w1 = 4 + $r.Next(0, 5); $w2 = 4 + $r.Next(0, 5)
+        $pts = Xf @(-30, 3, -16, (- $w1), 0, 2, 15, $w2, 29, -3) $cx $cy $rot 1 0.8
+        St $pts 6.6 (Art-Tone $col (0.9 + $r.NextDouble() * 0.28)) 1 0.85 @{ OutlineOpacity = 0.55; OutlineColor = '#5a3a12'; Clip = 'heap' }
+        St $pts 1.3 '#fff8e0' 0 0.65 @{ Clip = 'heap' } }
+    G-Rings 68 64 22 14 4 $chil 4 heap 3
+    Bits 68 66 26 17 14 1.3 1.7 '#fbf4dc' 0.7 -Seed 3 -Long 1.6 -Clip heap
+    Bits 68 66 26 17 6 1.2 1.5 '#1a1612' -Seed 5 -Long 1.6 -Clip heap
 }
 
 $Dishes.Salad_Siphonophore = {

@@ -394,16 +394,20 @@ $dishes.RicePorridge = {
 
 $dishes.StaffMeal = {
     New-Dish 23
-    Ware-Bowl -X 62 -Y 60 -Rx 53 -Ry 41 -Depth 20 -Color '#6f777c' -RimColor $steel -Inside '#7e868a' -Rim 7
-    # fried rice heaped in a tin bowl
-    Art-Lobes -X 62 -Y 58 -R 36 -Count 8 -LobeSize 0.4 -SquashY 0.76 -Seed 4 -Color '#d6b472' -Outline $L -As heap -Style @{ Shade = 0.55; Round = 12; Dome = 0.4; Mottle = 0.14; MottleScale = 2.5; Shadow = '#8a6534' }
-    Art-Scatter -In heap -Kind Spot -Count 26 -Size 1, 2 -Color '#ecd9a6' -Opacity 0.8 -Seed 6
-    Food-Slice -X 50 -Y 48 -W 15 -H 10 -Rot -20 -Color '#d98a72' -Rad 4
-    Food-Slice -X 76 -Y 54 -W 15 -H 10 -Rot 30 -Color '#d98a72' -Rad 4
-    Food-Slice -X 58 -Y 70 -W 14 -H 9 -Rot 10 -Color '#e3c9b0' -Rad 4
-    Food-Leaf 66 42 6 3.2 20 $scallion
-    Food-Leaf 44 64 6 3.2 -40 $scallion
-    Food-Leaf 80 70 6 3.2 70 $scallion
+    Ware-Bowl -X 62 -Y 60 -Rx 53 -Ry 41 -Depth 20 -Color '#6f777c' -RimColor $steel -Inside '#3f464b' -Rim 7
+    # pale fried rice heaped in a dark tin bowl, so that every scrap on it shows
+    Art-Lobes -X 62 -Y 58 -R 35 -Count 8 -LobeSize 0.4 -SquashY 0.76 -Seed 4 -Color '#ecdcaa' -Outline $L -As heap -Style @{ Shade = 0.5; Round = 12; Dome = 0.4; Mottle = 0.04; MottleScale = 3; Shadow = '#b08c50' }
+    Art-Scatter -In heap -Kind Spot -Count 30 -Size 1, 1.8 -Color '#fdf6dc' -Opacity 0.9 -Seed 6
+    Art-Scatter -In heap -Kind Spot -Count 12 -Size 0.9, 1.5 -Color '#b8935a' -Opacity 0.6 -Seed 9
+    # scrambled egg, trimmings of two fish, carrot, scallion
+    Art-Fill @((P-Blob 40 58 7.5 5.5 20 0.25 5 3), (P-Blob 74 74 7.5 5.5 -30 0.25 5 5), (P-Blob 86 52 6.5 5 60 0.25 5 7)) -Color '#f2c53a' -Outline 1.3 -Round 3 -Shade 0.4
+    Food-Slice -X 52 -Y 46 -W 18 -H 12 -Rot -20 -Color '#e27650' -Rad 4 -Stripes 2
+    Food-Slice -X 74 -Y 56 -W 18 -H 12 -Rot 30 -Color '#e27650' -Rad 4 -Stripes 2
+    Food-Slice -X 56 -Y 70 -W 16 -H 11 -Rot 10 -Color '#f3e6d6' -Rad 4 -Edge '#8c9faa'
+    Art-Fill @((P-RoundRect 68 40 6 6 1.5 20), (P-RoundRect 40 72 6 6 1.5 -15), (P-RoundRect 88 66 6 6 1.5 40)) -Color $carrot -Outline 1.2 -Round 1.5 -Shade 0.4
+    Food-Leaf 64 60 6.5 3.4 20 '#5fa044'
+    Food-Leaf 38 46 6.5 3.4 -40 '#5fa044'
+    Food-Leaf 84 78 6.5 3.4 70 '#5fa044'
     Food-Chopsticks 110 22 70 74
     End-Dish 'StaffMeal'
 }
@@ -460,33 +464,53 @@ $dishes.SignatureWhale = {
 
 $dishes.SignatureFeeder = {
     New-Dish 32
-    # the Feeder: purple flesh set like a jaw round a pool of sauce made of everything it ate
+    # the Feeder: thick slices of its purple flesh leaning in a row, and under them a brushed crescent of the sauce
+    # made of everything it ate, with a bead of each thing in it
     Ware-Round -X 64 -Y 61 -Rx 55 -Ry 48 -Color '#55504c' -Rim 9 -Well '#6a6560' -Ring $gold
-    Art-Fill (P-Ellipse 66 64 25 19) -Color '#74301e' -Shadow '#3a140c' -Outline 1.4 -Round 6 -Shade 0.5 -Dome 0.3 -Spec 0.5 -SpecPower 14 -As pool
-    Art-Fill @((P-Ellipse 56 60 3.4 3), (P-Ellipse 76 72 3.2 2.8), (P-Ellipse 70 54 2.6 2.3)) -Color $carrot -Outline 0.9 -Shade 0.3 -Round 1.5
-    Art-Fill @((P-Ellipse 66 66 3.4 3), (P-Ellipse 82 60 2.8 2.4), (P-Ellipse 52 70 2.6 2.3)) -Color '#86b25a' -Outline 0.9 -Shade 0.3 -Round 1.5
-    Art-Fill @((P-Ellipse 62 74 3 2.6), (P-Ellipse 78 52 2.6 2.2), (P-Ellipse 48 62 2.4 2)) -Color '#eadfbe' -Outline 0.9 -Shade 0.3 -Round 1.5
-    Art-Highlight -X 58 -Y 53 -Rx 7 -Ry 1.6 -Angle -14 -Opacity 0.45 -Clip pool
-    $c = '#9159a3'
+    Art-Fill (P-Arc 64 56 35 31 22 136) -Stroke 12 -Color '#cf8a2c' -Shadow '#8a4c14' -Outline 1.4 -Round 4 -Shade 0.45 -Dome 0 -Spec 0.5 -SpecPower 14 -As sauce
+    Art-Fill (P-Arc 64 56 35 31 40 60) -Stroke 2 -Color '#ffe2a0' -Shade 0 -Opacity 0.45 -Feather 0.8 -Clip sauce
+    $cols = $carrot, '#86b25a', '#f1e6c4', '#b3423c', '#86b25a', $carrot, '#f1e6c4'
     for ($i = 0; $i -lt 7; $i++) {
-        $a = 108 + $i * 41; $x = 65 + 33 * [Math]::Cos($a * [Math]::PI / 180) * 1.08; $y = 62 + 29 * [Math]::Sin($a * [Math]::PI / 180)
-        Food-Slice -X $x -Y $y -W 26 -H 14 -Rot ($a + 90) -Color (Art-Tone $c (0.92 + 0.035 * $i)) -Stripes 2 -StripeColor '#d6b6dc' -Edge '#42244e' -Spec 0.3
+        $a = (34 + $i * 18.5) * [Math]::PI / 180; $rr = 1 + 0.06 * (($i % 2) * 2 - 1)
+        Art-Fill (P-Ellipse (64 + 35 * $rr * [Math]::Cos($a)) (56 + 31 * $rr * [Math]::Sin($a)) 2.9 2.5) -Color $cols[$i] -Outline 1 -Shade 0.4 -Round 1.5 -Spec 0.3
+    }
+    $c = '#9159a3'
+    for ($i = 0; $i -lt 6; $i++) {
+        Food-Slice -X (33 + $i * 12.6) -Y (50 - [Math]::Abs($i - 2.5) * 1.2) -W 33 -H 15 -Rot (100 + $i * 3.5) -Color (Art-Tone $c (0.9 + 0.04 * $i)) -Stripes 3 -StripeColor '#dcc0e2' -Edge '#42244e' -Spec 0.3
     }
     End-Dish 'SignatureFeeder'
 }
 
 $dishes.SignatureDriller = {
     New-Dish 33
-    # the Driller: pale flesh cut thin, laid in a spiral like a bore hole, green oil, one amber bead
-    Ware-Rect -X 64 -Y 61 -W 108 -H 96 -Rad 20 -Color '#6b7074' -Rim 8 -Well '#585d62' -Lip 6 -Ring $gold
-    $n = 17
-    for ($i = 0; $i -lt $n; $i++) {
-        $a = -150 + $i * 43; $r = 37 - $i * 1.75
-        $x = 64 + $r * [Math]::Cos($a * [Math]::PI / 180) * 1.06; $y = 62 + $r * [Math]::Sin($a * [Math]::PI / 180) * 0.92
-        Art-Fill (P-Ellipse $x $y 11.5 10) -Color '#dcdcd4' -Shadow '#8f979c' -Outline 1.3 -OutlineOpacity 0.8 -Round 5 -Shade 0.4 -Opacity 0.86 -Spec 0.25
+    # the Driller: pale flesh cut thin and laid as one spiral winding in like a bore hole, green oil in the groove,
+    # one amber bead where the bit would be
+    Ware-Rect -X 64 -Y 61 -W 108 -H 96 -Rad 20 -Color '#6b7074' -Rim 8 -Well '#33383d' -Lip 6 -Ring $gold
+    $pts = @(); $in = @(); $n = 22
+    for ($i = 0; $i -le $n; $i++) {
+        $a = (-205 + $i * 30) * [Math]::PI / 180; $r = 37.5 - $i * 1.36
+        $pts += (64 + $r * [Math]::Cos($a) * 1.06); $pts += (62 + $r * [Math]::Sin($a) * 0.93)
+        $in += (64 + ($r - 2.6) * [Math]::Cos($a) * 1.06); $in += (62 + ($r - 2.6) * [Math]::Sin($a) * 0.93)
     }
-    Art-Fill @((P-Ellipse 27 40 3.4 2.9), (P-Ellipse 101 84 3.4 2.9), (P-Ellipse 99 36 3 2.5), (P-Ellipse 29 86 3 2.5)) -Color '#86a83e' -Outline 1 -Shade 0.4 -Round 1.5 -Spec 0.5
-    Art-Fill (P-Ellipse 64 62 8 7.4) -Color '#d98f24' -Outline $L -Round 5 -Shade 0.6 -Dome 0.6 -Spec 0.8 -SpecPower 16
+    Art-Fill (P-Tube $pts @(10.5, 10, 9.5, 8.5, 7)) -Color '#e9e6dc' -Shadow '#8d98a2' -Outline 1.5 -Round 4 -Shade 0.45 -Dome 0 -Spec 0.2 -As spiral
+    Art-Fill (P-Line $in) -Stroke 2.4 -Color '#7f8c98' -Shade 0 -Opacity 0.4 -Feather 0.8 -Clip spiral
+    # the cuts between the slices, each a little askew
+    $cut = @()
+    for ($i = 0; $i -lt 44; $i++) {
+        $d = -205 + $i * 15 + 6; $r = 37.5 - ($i * 15 + 6) / 30 * 1.36
+        $a0 = ($d - 5) * [Math]::PI / 180; $a1 = ($d + 5) * [Math]::PI / 180
+        $cut += P-Line @((64 + ($r - 6) * [Math]::Cos($a0) * 1.06), (62 + ($r - 6) * [Math]::Sin($a0) * 0.93), (64 + ($r + 6) * [Math]::Cos($a1) * 1.06), (62 + ($r + 6) * [Math]::Sin($a1) * 0.93))
+    }
+    Art-Fill $cut -Stroke 1.1 -Color '#6f7a86' -Shade 0 -Opacity 0.75 -Clip spiral
+    # green oil: beads in the groove and at the corners
+    $oil = @()
+    for ($i = 0; $i -lt 8; $i++) {
+        $d = -160 + $i * 62; $r = 37.5 - ($d + 205) / 30 * 1.36 - 8.1; if ($r -lt 9) { continue }
+        $a = $d * [Math]::PI / 180; $oil += P-Ellipse (64 + $r * [Math]::Cos($a) * 1.06) (62 + $r * [Math]::Sin($a) * 0.93) 2.1 1.8
+    }
+    $oil += (P-Ellipse 25 30 3.2 2.7); $oil += (P-Ellipse 103 94 3.2 2.7); $oil += (P-Ellipse 104 30 2.6 2.2); $oil += (P-Ellipse 24 93 2.6 2.2)
+    Art-Fill $oil -Color '#8fb53e' -Outline 0.9 -Shade 0.4 -Round 1.5 -Spec 0.5
+    Art-Fill (P-Ellipse 64 62 7.6 7) -Color '#d98f24' -Outline $L -Round 5 -Shade 0.6 -Dome 0.6 -Spec 0.8 -SpecPower 16
     Art-Highlight -X 62 -Y 59 -Rx 2.6 -Ry 1.4 -Opacity 0.8
     End-Dish 'SignatureDriller'
 }
