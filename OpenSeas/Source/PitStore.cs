@@ -26,6 +26,10 @@
 //    still (not walking) within Reach of a fur-coat cuttle, among the coats on the rails, is taken for a coat: nothing
 //    that hunts on the store's layer turns on them (AmongCoats, from PitHunt). The first time it saves a diver in a
 //    dive (coated) there is a message.
+//  - EVERYTHING MUST GO (round 754). The first ride in a dive that lands on the bargain basement or below
+//    (BargainFloor) finds a bargain bin (bargained): one of Bargains, a price tag on it crossed out and crossed out
+//    again, picked up for nothing. At home, a price-tag squid in stock by the sushi bar puts up a specials board,
+//    everything marked down (Specials, a review hook): SpecialStars.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -46,6 +50,11 @@ namespace OpenSeas
         public const int SealLooks = 2;
         public const string MannequinDef = "Fish_Pit_MannequinCrab", CoatDef = "Fish_Pit_FurCuttle";
         public const int PoseLooks = 2;
+        public const int BargainFloor = 4;
+        public const string TagSquidDef = "Fish_Pit_PriceTagSquid";
+        public const float SpecialStars = 0.1f;
+        static readonly string[] Bargains = { "ComponentIndustrial", "MedicineIndustrial", "Cloth", "Chocolate", "Apparel_Parka", "Apparel_CowboyHat" };
+        static readonly int[] BargainCounts = { 2, 2, 25, 8, 1, 1 };
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -116,6 +125,12 @@ namespace OpenSeas
             int floor = mem.storeFloor++;
             string called = floor < Floors.Length ? Floors[floor] : "Floor " + (floor + 1) + " below the ground: nothing for sale, and the escalator goes on down";
             PitThoughts.Give(p, "OS_PitThought_Escalator");
+            if (floor >= BargainFloor && !mem.bargained)
+            {
+                mem.bargained = true;
+                try { Bargain(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bargain bin: " + e, 81224138); }
+            }
             MoteMaker.ThrowText(p.DrawPos, map, "*going down*", 3f);
             PitLog log = PitLog.Get;
             bool deeper = false;
@@ -254,6 +269,35 @@ namespace OpenSeas
                 if (!mem.roofTea) { mem.roofTea = true; tea = true; PitThoughts.Give(p, "OS_PitThought_RoofTea"); }
             }
             Messages.Message("The lift-operator angler in the drowned department store slid open its brass gate for " + p.LabelShort + ", CLANG, and shut it, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- everything must go (round 754)
+        static void Bargain(Pawn p, Map map)
+        {
+            int k = Rand.Range(0, Bargains.Length);
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(Bargains[k]);
+            if (d == null) return;
+            Thing t = ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null);
+            t.stackCount = Math.Min(BargainCounts[k], d.stackLimit);
+            int was = Rand.RangeInclusive(3, 30) * 10;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(p.DrawPos, map, "*bargain*", 3f);
+            Messages.Message("Down in the drowned department store's bargain basement there was a bin, EVERYTHING MUST GO, and in it, under the water, " + p.LabelShort + " found " + (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + " with a price tag on: " + was + ", crossed out, " + (was / 2) + ", crossed out, " + (was / 10) + ", crossed out, and at the bottom, in a different pen, FREE.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static float Specials(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TagSquidDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and there was a specials board up by the door, chalked in the marks off a price-tag squid from the drowned department store: everything reduced, and reduced again";
+                return SpecialStars;
+            }
+            return 0f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

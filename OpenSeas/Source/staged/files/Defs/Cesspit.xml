@@ -9113,7 +9113,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PriceTagSquid</defName>
     <label>price-tag squid</label>
-    <description>A small white squid with neat dark markings along its arms like the figures on a price tag, that drifts between the drowned department store's rails by day, marked down, and down, and down.\n\nFound nowhere but the cesspit. Tender, and a bargain. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A small white squid with neat dark markings along its arms like the figures on a price tag, that drifts between the drowned department store's rails by day, marked down, and down, and down. In stock by a sushi bar, it puts up a specials board.\n\nFound nowhere but the cesspit. Tender, and a bargain. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PriceTagSquid</texPath>
     </graphicData>

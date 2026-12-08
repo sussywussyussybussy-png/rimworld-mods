@@ -698,6 +698,9 @@ What it means for the build:
 - A changing-room cubicle feature: a diver who goes in comes out in different clothes from the store's rails
 - The floorwalker shark following a diver who picks something up from a counter, and only that diver
 - A window-dresser octopus that rearranges whatever a diver leaves on the floor into a display, which then sells for more
+- The floors below the bargain basement having stranger bins each floor down: odd gloves, then lids without jars, then returns brought back by the sea
+- A closing-down sale on the last round of the store: everything on every floor free, for one dive
+- A loyalty card stamped every ride, full at ten, swapped for a store gift at the top
 
 ## Done
 
@@ -1957,3 +1960,7 @@ A diver who is abrasive, a psychopath or a pyromaniac gets a lump of coal instea
 The windows and the rails in the drowned department store. By day a diver who stays beside a mannequin crab for two looks strikes the same pose, once a dive: "posed in the shop window" (+2).
 By night a diver standing still beside a fur-coat cuttle, among the coats, is taken for a coat: nothing that hunts on the store's layer turns on them (a new check in PitHunt, after the lifeguard), with a message the first time each dive.
 I put the hiding on the night creature because the store's only hunter, the floorwalker shark, comes out at night, when the day's mannequin crabs are gone.
+
+### Round 754, Everything must go
+Everything must go: the first escalator ride in a dive that lands on the drowned department store's bargain basement or deeper finds a bargain bin, and the diver picks up one bargain for nothing (2 components, 2 medicine, 25 cloth, 8 chocolate, a parka or a cowboy hat), its price tag crossed out three times down to FREE.
+At home, a price-tag squid in stock by the sushi bar puts up a specials board, everything reduced and reduced again (a new review hook, +0.1 stars). The squid's description says so.
