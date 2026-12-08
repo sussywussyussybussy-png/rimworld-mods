@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Gala</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we won the diving gala</label>
+        <description>Somebody at the drowned lido was keeping count of every dive we made off those boards, and the fish filled the terraces, and there was a band, and we won. We have a cup. A swimming cup. From the bottom of the sea.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WaveMachine</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -4371,6 +4383,37 @@
       <Beauty>28</Beauty>
       <Mass>6</Mass>
       <MarketValue>850</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 749: the drowned lido's diving gala cup (PitLido); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGalaCup</defName>
+    <label>diving gala cup</label>
+    <description>A silver cup with two handles, dented, on a black wooden plinth, engraved with the colony's name and CHAMPIONS, and under that, in older, smaller letters worn almost away, a hundred other names from a hundred other galas. Handed up out of a pool of air at the drowned lido by a sea lion in a high chair.\n\nBeautiful in a room.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGalaCup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>900</MarketValue>
     </statBases>
     <size>(1,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>

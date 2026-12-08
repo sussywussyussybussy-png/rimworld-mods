@@ -154,7 +154,7 @@ What it means for the build:
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
     `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, built,
-    `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, building, `PitLido.cs`: its pools are full of air).
+    `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, built, `PitLido.cs`: its pools are full of air; finished in 749 with the diving gala).
     Next, in this order: **the drowned department store** (750: escalators
     that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement), **the drowned observatory's twin, the drowned planetarium**
     (760: a dome with the stars of a sky that never was painted on it, that turn).
@@ -678,6 +678,10 @@ What it means for the build:
 - A lost-property clerk crab that swaps any keepsake handed in for a different one from the lost-property list
 - Odd socks as a joke item, always one, never a pair, that can be stitched together at a tailoring bench into a pair
 - The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup
+- The gala cup on display at home makes deckchairs in the same room give a better mood
+- A second gala at sixteen dives with a gold cup and a rival team of seals
+- For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
+- For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger
 
 ## Done
 
@@ -1910,3 +1914,9 @@ The costume mullet's description says so.
 ### Round 748, Lost property
 Lost property: the drain shark lives in the drowned lido's drain, where everything dropped in a pool went, and butchered it gives up two gold (wedding rings) and one thing a bather lost, picked from a pocket watch, a rattle, a season ticket, a tank key or a wishing coin from earlier strata.
 A message tells what was in it, and the drain shark's description says so.
+
+### Round 749, The diving gala
+The diving gala, the end of the drowned lido: every dive off a diving board is now counted, ever, and when costume mullets are about they hold up scorecards (three judges and a mean, shown as motes and in the message).
+On the colony's eighth dive off the boards the gala happens: a letter (the terraces packed with fish, a band on the café roof, a banner), every colonist everywhere is "we won the diving gala" (+6 for six days), and the diver is handed the diving gala cup (a new minified art building, Beauty 30, with its own icon).
+From then on the lifeguard keeps the pools for the colony even after closing time.
+The lido is struck in Cesspit.md as built. Next is the drowned department store at 750.

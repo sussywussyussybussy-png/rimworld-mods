@@ -38,6 +38,11 @@
 //  - LOST PROPERTY (round 748). Everything ever dropped in a pool went down the drain, and the drain shark lives in
 //    the drain. Butchered (PitKeepsakes), it gives up the lido's lost property: wedding rings (RingGold gold) and one
 //    thing a bather lost, from LostThings (a pocket watch, a rattle, a season ticket, a tank key or a wishing coin).
+//  - THE DIVING GALA (round 749, the end of the lido). Every dive off a board is counted, ever (PitLog.galaDives),
+//    and a costume mullet alive on the layer holds up a scorecard for it (Scores: three judges, a mean). At GalaDives
+//    dives, the next one is the gala: the stands fill with fish, the band plays, every colonist everywhere is "we won
+//    the diving gala" (+6), the diver is handed the gala cup (OS_PitGalaCup, minified: a silver trophy for a room),
+//    and from then on (PitLog.galaWon) the lifeguard keeps the pools for the colony after closing too.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +71,8 @@ namespace OpenSeas
         public const int WaveHour = 15, WaveShove = 4;
         public const string MulletDef = "Fish_Pit_CostumeMullet";
         public const int RingGold = 2;
+        public const int GalaDives = 8;
+        public const string CupDef = "OS_PitGalaCup";
         static readonly string[] LostThings = { PitClock.WatchDef, PitNursery.RattleDef, PitStation.SeasonDef, PitAquarium.KeyDef, PitWishes.Coin };
         static readonly IntRange Change = new IntRange(12, 40);
 
@@ -163,7 +170,47 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_DiveIntoAir");
             MoteMaker.ThrowText(p.DrawPos, map, "*SPLOSH*", 4f);
-            Messages.Message(p.LabelShort + " has climbed the diving board at the drowned lido, at the bottom of the sea, walked to the end, bounced once, twice, and dived: through the water, and into the pool, which is full of air, and come up gasping, laughing, breathing. A diver in the pool of air breathes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            string cards = Scores(p, map);
+            Messages.Message(p.LabelShort + " has climbed the diving board at the drowned lido, at the bottom of the sea, walked to the end, bounced once, twice, and dived: through the water, and into the pool, which is full of air, and come up gasping, laughing, breathing. A diver in the pool of air breathes." + cards, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            log.galaDives++;
+            if (!log.galaWon && log.galaDives >= GalaDives) Gala(p, map, log);
+        }
+
+        // ---------------------------------------------------------------- the diving gala (round 749)
+        // Three costume mullets hold up scorecards, if there are any about.
+        static string Scores(Pawn p, Map map)
+        {
+            List<Pawn> judges = Alive(map, MulletDef);
+            if (judges.Count == 0) return "";
+            var cards = new List<string>();
+            float sum = 0f;
+            for (int i = 0; i < 3; i++)
+            {
+                float c = Rand.RangeInclusive(10, 20) / 2f;
+                sum += c;
+                cards.Add(c.ToString("0.#"));
+                Pawn j = judges[i % judges.Count];
+                MoteMaker.ThrowText(j.DrawPos + new UnityEngine.Vector3(i * 0.4f - 0.4f, 0f, 0.4f), map, cards[i], 4f);
+            }
+            return " The costume mullets by the pool held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + (sum / 3f).ToString("0.0") + ".";
+        }
+
+        static void Gala(Pawn p, Map map, PitLog log)
+        {
+            log.galaWon = true;
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_Gala");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CupDef);
+            if (def != null)
+            {
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The diving gala", p.LabelShort + " came up out of the pool of air at the drowned lido and the terraces were full. Fish, hundreds of them, packed along the white steps in the dark water, mullets in their bathing costumes, crabs on deckchairs, jellies bobbing in caps; and a band of something playing on the café roof, all brass and bubbles; and a banner strung between two diving boards that had not been there before:\n\nGRAND DIVING GALA\n\nIt was the colony's " + log.galaDives + "th dive off those boards, and it seems somebody had been keeping count. The lifeguard came down from the high chair, slowly, and handed " + p.LabelShort + " a silver cup, dented and engraved: " + col.ToUpper() + ", CHAMPIONS. Then it went back up, and blew its whistle, once, very long.\n\nThe lido is the colony's now. The lifeguard keeps the pools for them even after closing.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the lifeguard (round 741)
@@ -172,7 +219,9 @@ namespace OpenSeas
         {
             if (d == null || f == null || map == null) return false;
             CesspitDive cd = CesspitDive.Get;
-            if (cd != null && cd.layer == map && cd.biome == Key && Open(map) && NearPool(d.Position, map) && GuardOn(map) != null)
+            PitLog log = PitLog.Get;
+            bool kept = Open(map) || (log != null && log.galaWon);
+            if (cd != null && cd.layer == map && cd.biome == Key && kept && NearPool(d.Position, map) && GuardOn(map) != null)
             {
                 if (Rand.Chance(0.2f)) { Pawn g = GuardOn(map); MoteMaker.ThrowText(g.DrawPos, map, "*PHWEEE*", 3f); }
                 return true;
