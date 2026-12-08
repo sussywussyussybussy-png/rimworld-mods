@@ -56,6 +56,13 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// PREP BEFORE A BANQUET (BanquetBooked, from the bar's AcceptBanquet; PrepList with a bar). With prep at dawn on, the
+// board does not wait for five o'clock when a banquet is booked: the moment it is accepted, the board writes that
+// banquet's courses on the bills (the plates per course, less what is in the bar's stock or cooked and lying loose),
+// so the kitchen has the whole notice to cook them. It does this even when other prep bills stand, since none of
+// them can be for a banquet just booked, and it writes nothing else. One board on the map does it, the first with
+// prep at dawn ticked.
+//
 // CARRY IT UP (CarryUp, Carrier; in PrepList). Plates the prep list finds cooked but outside every bar's ring, and
 // that a bar needs (its dish of the house, its request, a style its banquet is short of), are not left for whoever
 // hauls next. The bar's apprentice, when fit and able to reach them, is ordered to carry them up at once; with no
@@ -228,13 +235,31 @@ namespace OpenSeas
             return loose;
         }
 
-        void PrepList() { PrepList(false); }
+        void PrepList() { PrepList(false, null); }
 
-        void PrepList(bool dawn)
+        void PrepList(bool dawn) { PrepList(dawn, null); }
+
+        // PREP BEFORE A BANQUET: a bar has just booked one.
+        public static void BanquetBooked(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return;
+            try
+            {
+                foreach (Building_CatchBoard board in bar.Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+                {
+                    if (board == null || !board.Spawned || !board.dawnPrep || board.Faction != Faction.OfPlayer) continue;
+                    board.PrepList(true, bar);
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] prep before a banquet: " + e, 81223909); }
+        }
+
+        void PrepList(bool dawn, Building_SushiBar only)
         {
             if (prepBills == null) prepBills = new List<Bill>();
             TidyPrep();
-            if (prepBills.Count > 0)
+            if (prepBills.Count > 0 && only == null)
             {
                 if (dawn) return;
                 Messages.Message("The prep list is already on the bills (" + prepBills.Count + " still to cook). It is taken off when the need is met.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
@@ -251,6 +276,7 @@ namespace OpenSeas
                 foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
                     if (bar == null || !bar.Spawned) continue;
+                    if (only != null && bar != only) continue;
                     List<Thing> stock = bar.Stock();
                     int[] byStyle = new int[6];
                     bool houseHere = false, askedHere = false;
@@ -272,12 +298,12 @@ namespace OpenSeas
                     }
                     Building_WorkTable table;
                     RecipeDef recipe;
-                    if (bar.wantDef != null && !askedHere)
+                    if (only == null && bar.wantDef != null && !askedHere)
                     {
                         recipe = bar.RecipeMaking(bar.wantDef, out table);
                         if (PrepBill(table, recipe, 1)) plates++; else cannot++;
                     }
-                    if (bar.house != null && !houseHere && bar.house != bar.wantDef)
+                    if (only == null && bar.house != null && !houseHere && bar.house != bar.wantDef)
                     {
                         recipe = bar.RecipeMaking(bar.house, out table);
                         if (PrepBill(table, recipe, 1)) plates++; else cannot++;
@@ -306,6 +332,11 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
             string carried = sentUp > 0 ? " " + sentUp + (sentUp == 1 ? " plate is" : " plates are") + " being carried up now." : "";
+            if (only != null)
+            {
+                if (plates > 0 || sentUp > 0) Messages.Message("The banquet at " + only.Label + " is booked, and the board has not waited for dawn: " + (plates > 0 ? plates + (plates == 1 ? " plate" : " plates") + " of its courses are on the bills" : "nothing more needs cooking") + (waiting > 0 ? " (" + waiting + " already cooked and waiting)" : "") + (cannot > 0 ? " (" + cannot + " of the courses no counter or stove here can make)" : "") + "." + carried, new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+                return;
+            }
             if (plates > 0) Messages.Message((dawn ? "Prep at dawn: the board has put its list on the bills, " : "The prep list is on the bills: ") + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (waiting > 0 ? " (" + waiting + " already cooked and waiting to be carried up were not ordered again)" : "") + carried + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             else if (dawn) return;
             else if (waiting > 0) Messages.Message("Everything on the \"to cook\" list is cooked already and waiting to be carried up to a bar." + carried, new LookTargets(this), MessageTypeDefOf.RejectInput, false);

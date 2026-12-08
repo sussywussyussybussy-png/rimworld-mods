@@ -10711,6 +10711,7 @@ namespace OpenSeas
             if (hours == 0) hours = 24;
             banquetAt = now + hours * 2500 + Day;
             banquetStage = 2;
+            Building_CatchBoard.BanquetBooked(this);     // PREP BEFORE A BANQUET (CatchBoard.cs)
             Messages.Message("The banquet at " + Label + " is booked. Have " + banquetPer + " plates each of " + BanquetCourses(false) + " in its stock by " + BanquetHour + "h, " + ((banquetAt - now) / (float)Day).ToString("0.#") + " days from now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
