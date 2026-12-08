@@ -11,6 +11,12 @@
 // half for the Tough, plus what their gear gives (PitGear.pressure). Past that, "crushing pressure" grows, faster
 // the further past, and kills at full; it eases over a day or two once the diver is up.
 //
+// Temperature. Each layer's water has its own temperature (CesspitLayers.Temperature: from 48°C at the brine vents
+// to freezing in the pressing dark and the unbottom). In the water, soaked clothes keep out only half what they do
+// in air, and the water takes heat away four degrees sooner than air would (and scalds two degrees sooner); pit
+// gear's warm and cool count in full. Past that, "pit chill" or "scalding water" grows with every degree, kills at
+// full, and passes in most of a day once the diver is out.
+//
 // With the minute's wait at every layer on the way up, the deeper the party goes the more of its air it needs
 // for the way back. CesspitBody.Status gives the numbers for the buttons and the hole.
 //
@@ -65,14 +71,17 @@ namespace OpenSeas
     {
         public const int BaseAir = 10000;
         public const int Step = 250;            // how often (ticks) it is all worked out
-        public const float DrownPerStep = 0.085f, CrushPerStep = 0.012f;
+        public const float DrownPerStep = 0.085f, CrushPerStep = 0.012f, TempPerStep = 0.0015f;
+        public const float WaterDraws = 4f, WaterScalds = 2f;      // degrees: water takes heat out (and puts it in) faster than air
 
-        static HediffDef breathDef, drownDef, crushDef;
+        static HediffDef breathDef, drownDef, crushDef, chillDef, scaldDef;
         static void Defs()
         {
             if (breathDef == null) breathDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitBreath");
             if (drownDef == null) drownDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitDrowning");
             if (crushDef == null) crushDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitCrush");
+            if (chillDef == null) chillDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitChill");
+            if (scaldDef == null) scaldDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitScald");
         }
 
         static IEnumerable<PitGear> Gear(Pawn p)
@@ -115,6 +124,38 @@ namespace OpenSeas
             return a;
         }
 
+        // TEMPERATURE. The range a diver is comfortable in, in the water: clothes soaked through keep out half what they
+        // would in air (the race's own range, and half of what the clothes add), and pit gear's warm and cool count
+        // whole. Water takes heat away four degrees faster than air (and scalds two degrees sooner).
+        public static float WetMin(Pawn p)
+        {
+            float bare = p.def.GetStatValueAbstract(StatDefOf.ComfyTemperatureMin);
+            float worn = p.GetStatValue(StatDefOf.ComfyTemperatureMin);
+            float warm = 0f;
+            foreach (PitGear g in Gear(p)) warm += g.warm;
+            return bare + Mathf.Min(0f, worn - bare) * 0.5f - warm;
+        }
+
+        public static float WetMax(Pawn p)
+        {
+            float bare = p.def.GetStatValueAbstract(StatDefOf.ComfyTemperatureMax);
+            float worn = p.GetStatValue(StatDefOf.ComfyTemperatureMax);
+            float cool = 0f;
+            foreach (PitGear g in Gear(p)) cool += g.cool;
+            return bare + Mathf.Max(0f, worn - bare) * 0.5f + cool;
+        }
+
+        // Degrees past what they can stand in this water: below zero when they are fine; cold is negative
+        // from the other side (returns the larger of the two, signed: minus for cold, plus for heat).
+        public static float Exposure(Pawn p, float water)
+        {
+            float cold = WetMin(p) - water + WaterDraws;
+            float heat = water - WetMax(p) + WaterScalds;
+            if (cold > 0f) return -cold;
+            if (heat > 0f) return heat;
+            return 0f;
+        }
+
         public static float AirUse(int depth)
         {
             return 1f + Mathf.Max(0f, CesspitLayers.Pressure(depth) - 1f) / 6f;
@@ -142,7 +183,9 @@ namespace OpenSeas
         public static string Status(Pawn p, int depth)
         {
             float pr = CesspitLayers.Pressure(depth), r = Rating(p);
-            return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "");
+            float t = CesspitLayers.Temperature(depth), x = Exposure(p, t);
+            return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "")
+                + (x < 0f ? ", chilled by " + t.ToString("0") + "°C water (" + (-x).ToString("0") + "° too cold)" : x > 0f ? ", scalded by " + t.ToString("0") + "°C water (" + x.ToString("0") + "° too hot)" : "");
         }
 
         // Every Step ticks, for everyone of the colony on the layer.
@@ -185,6 +228,7 @@ namespace OpenSeas
                     else dr.Severity += DrownPerStep;
                 }
             }
+            Temp(p);
             float excess = pressure - Rating(p);
             if (excess > 0f)
             {
@@ -198,6 +242,24 @@ namespace OpenSeas
                 }
                 else c.Severity += CrushPerStep * excess;
             }
+        }
+
+        static void Temp(Pawn p)
+        {
+            if (chillDef == null || scaldDef == null || !p.RaceProps.IsFlesh || FishKinds.OfRace(p.def) != null) return;
+            float x = Exposure(p, p.AmbientTemperature);
+            if (x == 0f) return;
+            HediffDef def = x < 0f ? chillDef : scaldDef;
+            Hediff h = p.health.hediffSet.GetFirstHediffOfDef(def);
+            float add = TempPerStep * Mathf.Abs(x);
+            if (h == null)
+            {
+                h = HediffMaker.MakeHediff(def, p);
+                h.Severity = add;
+                p.health.AddHediff(h);
+                if (p.IsColonist) Messages.Message(x < 0f ? "The cold of the water is getting into " + p.LabelShort + "." : "The hot water is scalding " + p.LabelShort + ".", p, MessageTypeDefOf.NegativeEvent, false);
+            }
+            else h.Severity += add;
         }
 
         // Out of the cesspit's layers: breath comes back at once.

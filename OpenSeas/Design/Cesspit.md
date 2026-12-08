@@ -60,7 +60,7 @@ before every commit, nothing tested in the game until it is built locally. New d
    the last. Surfacing from layer N makes layer N-1 again. Layers 2 to 7 with their own terrain and life.
 5. ~~**Pressure.**~~ Done in round 525. Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
    grows), and drowning in the cesspit's water without a way to breathe.
-6. **Temperature by layer**, and what it does to a diver.
+6. ~~**Temperature by layer**~~ Done in round 526., and what it does to a diver.
 7. **Pit suits and countermeasures**: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
 8. **The cesspit's fish, part 2**: the fish of layers 1 to 4. **Part 3**: layers 5 to 7 and the unbottom.
@@ -102,6 +102,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - - The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
 - - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
 - - Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.
+- - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
+- - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
+- - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
+- - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
+- - A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.
 
 ## Done
 
@@ -170,3 +175,15 @@ The cesspit has its own way down (`CesspitDive.cs`):
 - **PitGear**, a mod extension for apparel (`pressure`, `air`, and `warm` and `cool` for the temperature round), is what the pit suits will carry.
 - **The buttons say it.** Dive, Surface and Down the hole now list each colonist's air left and the pressure they can stand. Down the hole also gives the pressure below, how much faster air goes there, and how many minutes of waiting the way back up will take. The arithmetic of a deep dive is in front of the player before they go.
 - Bare, a party can do layer 1 easily and layer 2 just about. Layer 3 needs more air, and layer 4 needs more air and something against the pressure.
+
+### Round 526, temperature by layer
+**The water's temperature** (`CesspitBody.cs`, two hediffs in `Defs/Cesspit.xml`):
+
+- Each layer's water has its own temperature: 22, 14, 4, 48, 1, 6 and 10°C down the named layers, and 0°C in the unbottom. `CesspitLayers.Temperature` reads it from the layer's generator.
+- **In the water, clothes are soaked.** A diver's comfortable range is their race's own, plus only half of what their clothes add. Pit gear's `warm` and `cool` count in full. Water takes heat away four degrees sooner than air, and scalds two degrees sooner.
+- Past that, **pit chill** (shivering, numb, going blue, freezing) or **scalding water** (flushed, scalded, blistering, cooking) grows with every degree, kills at full, and passes in most of a day once the diver is out.
+  - An ordinary colonist in light clothes feels layer 2 a little.
+  - Layer 3 chills them to death in about four hours, which is about their air.
+  - The brine vents (48°C) cook them in about three.
+  - A parka helps in the cold layers; nothing ordinary helps at the vents.
+- Every diver's status line (on Dive, Surface and Down the hole) now says when the water is too cold or too hot for them, and by how many degrees. Down the hole names the water temperature below.

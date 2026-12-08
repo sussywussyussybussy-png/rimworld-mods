@@ -54,6 +54,20 @@ namespace OpenSeas
             "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last."
         };
 
+        static readonly float[] temps = { 0f, 22f, 14f, 4f, 48f, 1f, 6f, 10f, 0f };
+
+        // The water's temperature on a layer: its generator's, or the table's.
+        public static float Temperature(int depth)
+        {
+            try
+            {
+                MapGeneratorDef g = Generator(depth);
+                if (g != null && g.pocketMapProperties != null) return g.pocketMapProperties.temperature;
+            }
+            catch { }
+            return temps[Mathf.Clamp(depth, 0, temps.Length - 1)];
+        }
+
         public static string About(int depth) { return about[Mathf.Clamp(depth, 0, about.Length - 1)]; }
 
         // Layers 1 to 7 each have their own generator; every layer past them is made by the unbottom's.
@@ -530,7 +544,7 @@ namespace OpenSeas
                 }
             };
             int below = d.depth + 1;
-            c.defaultDesc += "\n\nBelow: pressure " + CesspitLayers.Pressure(below).ToString("0.#") + ", air lasts " + Mathf.RoundToInt(100f / CesspitBody.AirUse(below)) + "% as long. The way back up from there is " + below + " minutes of waiting.\n\n" + PartyStatus(m, below);
+            c.defaultDesc += "\n\nBelow: water at " + CesspitLayers.Temperature(below).ToString("0") + "°C, pressure " + CesspitLayers.Pressure(below).ToString("0.#") + ", air lasts " + Mathf.RoundToInt(100f / CesspitBody.AirUse(below)) + "% as long. The way back up from there is " + below + " minutes of waiting.\n\n" + PartyStatus(m, below);
             string why = NotReady(m);
             if (why != null) c.Disable(why);
             return c;
