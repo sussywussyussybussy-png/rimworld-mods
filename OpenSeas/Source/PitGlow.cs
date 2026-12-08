@@ -7,9 +7,17 @@
 // (nothing that glows but the dishes) and there are three or more glowing dishes within the bar's reach, a diner eats
 // by no light but the dishes' own: half a star better, and they remember it (+4). The impresario takes another half
 // star for it. Put the lights out and stock the counter with firefly squid.
+//
+// THE LIGHT-EATER'S DISH (round 616). The light-eater drinks light, and its dishes go on doing it: one in the bar's
+// reach puts a lantern supper out (no supper while it is there). Whoever eats one has eyes as black as the slug's
+// for a day (hediff OS_PitLightEaten): darkness does not slow them and does not trouble them (patched: the glow stat
+// part and the dark thought ignore them). The impresario thinks a plate nobody can see is the most daring thing a
+// kitchen ever sent out (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -61,8 +69,19 @@ namespace OpenSeas
         public static bool Glows(ThingDef fish) { return fish != null && Lights.ContainsKey(fish.defName); }
 
         // called while an imagined dish's def is being made, before the game resolves it
+        public const string LightEater = "Fish_Pit_Lighteater", Eaten = "OS_PitLightEaten";
+
+        public static bool Dark(ThingDef dish)
+        {
+            ThingDef c = null;
+            try { c = PitFeast.CreatureOf(dish); } catch (Exception) { }
+            return c != null && c.defName == LightEater;
+        }
+
         public static void Light(ThingDef dish, ThingDef fish)
         {
+            if (dish != null && fish != null && fish.defName == LightEater)
+                dish.description = (dish.description ?? "") + "\n\nIt drinks the light around it, the way the slug did: a plate of it in the bar's reach puts out a supper lit by glowing dishes. Whoever eats it sees in the dark for a day.";
             ColorInt c;
             if (dish == null || fish == null || !Lights.TryGetValue(fish.defName, out c)) return;
             if (dish.comps == null) dish.comps = new List<CompProperties>();
@@ -100,7 +119,11 @@ namespace OpenSeas
             {
                 if (!c.InBounds(map)) continue;
                 List<Thing> here = c.GetThingList(map);
-                for (int i = 0; i < here.Count; i++) if (Lit(here[i].def)) n++;
+                for (int i = 0; i < here.Count; i++)
+                {
+                    if (Dark(here[i].def)) return 0f;          // the light-eater's dish drinks it all (round 616)
+                    if (Lit(here[i].def)) n++;
+                }
             }
             if (n < SupperDishes) return 0f;
             why += ", by no light but the glowing dishes' own";
@@ -113,6 +136,43 @@ namespace OpenSeas
         public static void Ate(Pawn p, Thing eaten)
         {
             if (p != null && eaten != null && Lit(eaten.def)) PitThoughts.Give(p, "OS_PitThought_GlowDish");
+            if (p != null && eaten != null && Dark(eaten.def) && p.health != null)
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(Eaten);
+                if (h != null)
+                {
+                    Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                    if (had != null) p.health.RemoveHediff(had);
+                    p.health.AddHediff(h);
+                    if (p.Spawned) Messages.Message(p.LabelShort + "'s eyes have gone black as the light-eater's. For a day the dark is nothing to them.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
         }
+
+        // ---------------------------------------------------------------- patches: the light-eater's eyes
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo glow = AccessTools.Method(typeof(StatPart_Glow), "ActiveFor");
+                if (glow != null) h.Patch(glow, null, new HarmonyMethod(typeof(PitGlow), "Glow_Post"));
+                else notes.Add("the light-eater's eyes: the glow stat part was not found, so darkness still slows them");
+                MethodInfo dark = AccessTools.Method(typeof(ThoughtWorker_Dark), "CurrentStateInternal");
+                if (dark != null) h.Patch(dark, null, new HarmonyMethod(typeof(PitGlow), "Dark_Post"));
+                else notes.Add("the light-eater's eyes: the dark thought was not found, so darkness still troubles them");
+            }
+            catch (Exception e) { notes.Add("the light-eater's eyes: NOT made: " + e.Message); }
+        }
+
+        static HediffDef eatenDef;
+        static bool SeesInDark(Pawn p)
+        {
+            if (p == null || p.health == null) return false;
+            if (eatenDef == null) eatenDef = DefDatabase<HediffDef>.GetNamedSilentFail(Eaten);
+            return eatenDef != null && p.health.hediffSet.HasHediff(eatenDef);
+        }
+
+        static void Glow_Post(Thing __0, ref bool __result) { if (__result && SeesInDark(__0 as Pawn)) __result = false; }
+        static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && SeesInDark(__0)) __result = ThoughtState.Inactive; }
     }
 }

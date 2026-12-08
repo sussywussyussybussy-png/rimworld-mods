@@ -20,7 +20,7 @@
 // shows. They ask for whatever the house is known for, and they judge the plate as a performance: a dish cracked open
 // at the table (the salt-baked pit catch, PitSalt) brings the house down; a live cut, music, and a creature from the
 // cesspit (better yet a rare one) and, from round 614, a plate that glows in its creature's own light (PitGlow) all count; a plate on which nothing happens is the worst thing they can say. Older
-// saves get them from Fill, like any missing pen. A lantern supper (PitGlow.Supper, round 615) is half a star more to them.
+// saves get them from Fill, like any missing pen. A lantern supper (PitGlow.Supper, round 615) is half a star more to them; the light-eater's dish, which nobody can see, a whole star (round 616).
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -581,6 +581,7 @@ namespace OpenSeas
                         if (d != null && d.liveCut) { s += 0.75f; any = true; why += ", cut live before their eyes"; }
                         if (bar.MusicNow) { s += 0.25f; any = true; why += ", with music"; }
                         if (PitGlow.Lit(def)) { s += 0.5f; any = true; why += ", glowing on the plate in its own light"; }
+                        if (PitGlow.Dark(def)) { s += 1f; any = true; why += ", a dish that drank the light so that nobody could see it, the most daring thing a kitchen ever sent out"; }
                         ThingDef c = null;
                         try { c = PitFeast.CreatureOf(def); } catch (Exception) { }
                         if (c != null)

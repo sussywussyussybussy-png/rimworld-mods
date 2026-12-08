@@ -799,6 +799,22 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 616: eyes black as the light-eater's, after eating a dish of it (PitGlow) -->
+  <HediffDef>
+    <defName>OS_PitLightEaten</defName>
+    <label>light-eater's eyes</label>
+    <description>Eyes gone black as the light-eater's after a dish of it, pupil to rim. For a day the dark is nothing to them: it neither slows them nor troubles them. Bright light makes them squint.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.5, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
   <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
