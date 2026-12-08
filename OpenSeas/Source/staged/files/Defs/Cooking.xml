@@ -7499,4 +7499,37 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- A PRESENT FROM THE CAT (SushiBar.cs): what the mousing cat caught, left where people will see it. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>OS_Filth_DeadRat</defName>
+    <label>dead rat</label>
+    <description>A rat, quite dead, laid out neatly on the floor. The bar's cat caught it and wants it known.</description>
+    <statBases>
+      <Beauty>-30</Beauty>
+      <Cleanliness>-15</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/DeadRat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>40</cleaningWorkToReduceThickness>
+      <maxThickness>1</maxThickness>
+    </filth>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_CatPresent</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a present from the cat</label>
+        <description>The cat left me a dead rat on the floor, laid out like a gift. It is disgusting. It is also the sweetest thing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

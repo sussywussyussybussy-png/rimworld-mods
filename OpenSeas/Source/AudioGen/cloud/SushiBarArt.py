@@ -2098,3 +2098,26 @@ def strongbox():
 
 
 strongbox()
+
+
+def dead_rat():
+    # A PRESENT FROM THE CAT: from above, a grey rat on its side, legs up, tail curled out behind
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 300, 370, 350], fill=(0, 0, 0, 60))
+    d.line([(160, 300), (110, 280), (90, 240), (110, 210)], fill=(190, 150, 150, 255), width=10)   # the tail
+    d.ellipse([150, 220, 340, 320], fill=(112, 108, 104, 255))                                    # body
+    d.ellipse([310, 235, 390, 300], fill=(120, 116, 112, 255))                                    # head
+    d.polygon([(385, 255), (420, 268), (385, 282)], fill=(130, 124, 118, 255))                    # snout
+    d.ellipse([414, 262, 424, 272], fill=(200, 130, 140, 255))                                    # nose
+    d.ellipse([320, 215, 350, 245], fill=(180, 140, 140, 255))                                    # ear
+    d.line([(352, 258), (366, 266)], fill=(30, 30, 30, 255), width=5)                             # closed eye, an x
+    d.line([(352, 268), (366, 256)], fill=(30, 30, 30, 255), width=5)
+    for x in (200, 240, 280, 310):
+        d.line([(x, 225), (x - 6, 185)], fill=(190, 150, 150, 255), width=8)                      # legs in the air
+    d.ellipse([200, 260, 300, 310], fill=(150, 146, 140, 255))                                    # pale belly
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'DeadRat.png')
+
+
+dead_rat()

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// A PRESENT FROM THE CAT (OS_Filth_DeadRat; giftDay, giftAt, giftFound; CatGift from BarTick; in Finished;
+// OS_CatPresent). A bar cat that is mousing (THE MOUSER) now and then leaves what it caught where people will see
+// it: in the small hours (3h to 6h), one morning in four, a dead rat lies on the floor a few cells from the bar.
+// It is filth like any other (a mop clears it, the inspector counts it), but while it lies there, each plate
+// served loses half a star ("a dead rat on the floor by the counter"). The first colonist to come within two
+// cells of it is touched, in spite of everything: a small memory and a note over their head.
+//
 // SAVING UP (savedNames, savedSums; SaveUp, from JarShare; OS_BoughtWithTips). With the real tips jar on, each
 // member of staff keeps count of the coin the jar has put down by their bed. Once it comes to a hundred silver,
 // they go and spend it: a hundred silver is taken from beside their bed (if the haulers have carried most of it
@@ -4304,6 +4311,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref platesFled, "platesFled");
             Scribe_Values.Look(ref choirTold, "choirTold");
             Scribe_Values.Look(ref boxSilver, "boxSilver");
+            Scribe_Values.Look(ref giftDay, "giftDay", -1);
+            Scribe_Values.Look(ref giftAt, "giftAt", IntVec3.Invalid);
+            Scribe_Values.Look(ref giftFound, "giftFound");
             Scribe_Collections.Look(ref savedNames, "savedNames", LookMode.Value);
             Scribe_Collections.Look(ref savedSums, "savedSums", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (savedNames == null) savedNames = new List<string>(); if (savedSums == null) savedSums = new List<int>(); if (savedSums.Count != savedNames.Count) { savedNames.Clear(); savedSums.Clear(); } }
@@ -5779,6 +5789,49 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // A PRESENT FROM THE CAT
+        public int giftDay = -1;
+        public IntVec3 giftAt = IntVec3.Invalid;
+        public bool giftFound;
+        Thing GiftLying()
+        {
+            if (!giftAt.IsValid || !giftAt.InBounds(Map)) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Filth_DeadRat");
+            if (def == null) return null;
+            List<Thing> here = giftAt.GetThingList(Map);
+            for (int i = 0; i < here.Count; i++) if (here[i].def == def) return here[i];
+            return null;
+        }
+        void CatGift(int now)
+        {
+            if (giftAt.IsValid && GiftLying() == null) { giftAt = IntVec3.Invalid; giftFound = false; }
+            if (giftAt.IsValid && !giftFound)
+            {
+                List<Pawn> col = Map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < col.Count; i++)
+                {
+                    Pawn p = col[i];
+                    if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(giftAt, 2f)) continue;
+                    giftFound = true;
+                    ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CatPresent");
+                    if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                    MoteMaker.ThrowText(p.DrawPos, Map, "A present from " + (cat != null ? cat.LabelShort : "the cat"), new Color(1f, 0.9f, 0.75f), 4f);
+                    break;
+                }
+            }
+            if (!MouserOn || giftDay == GenDate.DaysPassed) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < 3 || h > 6) return;
+            giftDay = GenDate.DaysPassed;
+            if (!Rand.Chance(0.25f)) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Filth_DeadRat");
+            if (def == null) return;
+            IntVec3 cell;
+            if (!CellFinder.TryFindRandomCellNear(InteractionCell, Map, 4, delegate(IntVec3 c) { return c.Standable(Map) && c.GetFirstBuilding(Map) == null && c.GetRoom(Map) == InteractionCell.GetRoom(Map); }, out cell)) return;
+            if (!FilthMaker.TryMakeFilth(cell, Map, def, 1)) return;
+            giftAt = cell; giftFound = false;
+            Messages.Message((cat != null ? cat.LabelShort : "The cat") + " has left a present on the floor of " + Label + ": a dead rat. It will want clearing before the diners see it.", new LookTargets(cell, Map), MessageTypeDefOf.NeutralEvent, false);
+        }
         // SAVING UP
         public List<string> savedNames = new List<string>();
         public List<int> savedSums = new List<int>();
@@ -6937,6 +6990,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { CatGift(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a present from the cat: " + e, 81223821); }
             try { Choir(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the eel choir: " + e, 81223813); }
             try { PlatesWalk(now); }
@@ -10229,6 +10284,8 @@ namespace OpenSeas
                 }
                 else { stars += 0.25f; why += ", the plate black with squid ink"; }
             }
+            try { if (GiftLying() != null) { stars -= 0.5f; why += ", a dead rat on the floor by the counter"; } }      // A PRESENT FROM THE CAT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a present from the cat, the review: " + e, 81223822); }
             try { if (!feast && ChoirOn && Rand.Chance(0.5f)) { stars += 0.25f; why += ", the glowing fish in the tank humming in the dark"; } }      // EEL CHOIR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the eel choir, the review: " + e, 81223814); }
             if (FishGlowing && !feast)
@@ -11191,6 +11248,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
             if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
