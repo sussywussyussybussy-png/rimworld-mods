@@ -1109,7 +1109,7 @@ SCALY_FOOT = dict(shell=C('5a5a62'), foot=C('c8301e'), band=C('8a8a94'), scales=
 
 # ---- a bony fish (round 548), for the cesspit's odder fish: lobed fins (the coelacanth), a lure and a mouth of
 # needles (the angler), a clear dome over its head (the barreleye)
-def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None):
+def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None):
     belly, fin = belly or lit(skin, 0.3), fin or dim(skin, 0.1)
     p.part([(-0.62, 0.0), (-0.98, -0.34), (-0.88, 0.0), (-0.98, 0.34)], fin, rim=0.05)
     if lobes:
@@ -1121,6 +1121,10 @@ def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=F
             p.part(tube([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2), (x1, y1)], [0.045, 0.05, 0.03]), fin, rim=0.05)
     body = spindle(-0.72, 0.82, lambda t: 0.28 * hump(t, 0.55, 0.6) + 0.02, lambda t: 0.26 * hump(t, 0.5, 0.6) + 0.02)
     def deco(d, p):
+        if stripes:
+            for k, c in enumerate(stripes):
+                x = -0.62 + k * (1.3 / len(stripes))
+                d.polygon(p.Q([(x, -0.4), (x + 1.3 / len(stripes), -0.4), (x + 1.3 / len(stripes), 0.4), (x, 0.4)]), fill=c)
         d.polygon(p.Q(spindle(-0.7, 0.8, lambda t: -0.05, lambda t: 0.3 * hump(t, 0.5, 0.6))), fill=belly)
         p.line([(0.4, -0.2), (0.46, 0.0), (0.4, 0.2)], dim(skin, 0.3), 5, d)
         if spots:
@@ -1128,6 +1132,9 @@ def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=F
                 p.dot(x, y, r, spots, d)
     p.part(body, skin, deco)
     p.part(ell(0.28, 0.1, 0.1, 0.05, 0.5), fin, rim=0.05)
+    if beak:
+        p.part([(0.74, -0.06), (0.9, 0.0), (0.74, 0.08)], beak, rim=0.05)
+        p.line([(0.76, 0.01), (0.88, 0.0)], OL, 3)
     if jaws:
         p.part([(0.6, 0.02), (0.98, 0.16), (0.9, 0.24), (0.58, 0.2)], dim(skin, 0.2), rim=0.05)
         for k in range(6):
@@ -1146,7 +1153,7 @@ def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=F
     else:
         p.eye(0.58, -0.08, 0.05, iris=eye or (10, 10, 14, 255))
 
-def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None):
+def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None):
     fin = fin or dim(skin, 0.1)
     p.part([(0, -0.62), (-0.24, -0.98), (0, -0.88), (0.24, -0.98)], fin, rim=0.05)
     for s in (-1, 1):
@@ -1157,6 +1164,10 @@ def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=Fa
             p.part(ell(s * 0.2, 0.22, 0.1, 0.05, s * -0.5), fin, rim=0.05)
     body = swapxy(spindle(-0.72, 0.82, lambda t: 0.17 * hump(t, 0.55, 0.6) + 0.01, lambda t: 0.17 * hump(t, 0.55, 0.6) + 0.01))
     def deco(d, p):
+        if stripes:
+            for k, c in enumerate(stripes):
+                y = -0.62 + k * (1.3 / len(stripes))
+                d.polygon(p.Q([(-0.3, y), (0.3, y), (0.3, y + 1.3 / len(stripes)), (-0.3, y + 1.3 / len(stripes))]), fill=c)
         p.line([(0, -0.5), (0, 0.4)], dim(skin, 0.2), 6, d)
         if spots:
             for x, y, r in ((-0.06, -0.3, 0.03), (0.07, -0.05, 0.03), (-0.05, 0.2, 0.025), (0.04, -0.45, 0.02)):
@@ -1210,7 +1221,7 @@ GOBLIN_SHARK = dict(skin=C('d8a0a0'), belly=C('ecc8c8'), snout=True)
 
 # ---- a squid (round 549): a long mantle with fins at its point, an eye like a plate, eight arms and two longer
 # tentacles with clubs, all trailing forward
-def squid_side(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None):
+def squid_side(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None, glow=None):
     for k in range(4):
         y0 = 0.0 + (k - 1.5) * 0.04
         pts = path(lambda t, k=k, y0=y0: (0.32 + 0.6 * t, y0 + (k - 1.5) * 0.06 * t + 0.05 * math.sin(t * 6 + k)), 16)
@@ -1229,8 +1240,11 @@ def squid_side(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=No
     p.part(spindle(-0.96, 0.2, lambda t: 0.17 * hump(t, 0.7, 0.6) + 0.01, lambda t: 0.17 * hump(t, 0.7, 0.6) + 0.01), mantle, deco)
     p.part(ell(0.26, 0.0, 0.13, 0.15), dim(mantle, 0.05))
     p.eye(0.26, -0.03, 0.09, iris=(20, 20, 40, 255))
+    if glow:
+        for x in (-0.7, -0.45, -0.2, 0.05):
+            p.shine(x, 0.0, 0.02, glow)
 
-def squid_top(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None):
+def squid_top(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None, glow=None):
     for k in range(8):
         a = (k - 3.5) * 0.11
         pts = path(lambda t, a=a: (math.sin(a) * (0.1 + 0.5 * t) + 0.03 * math.sin(t * 6 + a * 10), 0.36 + 0.5 * t), 14)
@@ -1246,6 +1260,9 @@ def squid_top(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=Non
     p.part(swapxy(spindle(-0.96, 0.3, lambda t: 0.16 * hump(t, 0.7, 0.6) + 0.01, lambda t: 0.16 * hump(t, 0.7, 0.6) + 0.01)), mantle, deco)
     for s in (-1, 1):
         p.eye(s * 0.13, 0.34, 0.06, iris=(20, 20, 40, 255))
+    if glow:
+        for y in (-0.7, -0.45, -0.2, 0.05):
+            p.shine(0, y, 0.02, glow)
 
 GOLIATH = dict(skin=C('6a5a3e'), belly=C('9a8a66'), spots=C('3e3426'))
 WRAITH = dict(skin=C('d8e8f0', 120), belly=C('f0f8ff', 100), spot=C('f8ffff', 140), glow=C('a0e0ff'))
@@ -1253,6 +1270,37 @@ SPERM_WHALE = dict(skin=C('4a4a50'), belly=C('6a6a72'), plain=True, scars=C('d8d
 COLOSSAL = dict(mantle=C('a8302a'), arm=C('8a2420'), hooks=C('f4f0e0'))
 SEA_OTTER = dict(fur=C('5a3e2a'), belly=C('c8b090'), spot=C('4a3220'))
 OARFISH = dict(body=C('d8dce4'), band=C('a8aeb8'), crest=C('e83a3a'), iris=C('202020'), spots=False)
+
+# ---- a feather star (round 550): a small cup with ten feathered arms that it rows through the water with
+def featherstar_top(p, arm=C('e0b040'), pinnule=C('f4d880'), cup=C('a07020')):
+    for k in range(10):
+        a = k * math.pi / 5 + 0.15
+        pts = path(lambda t, a=a: (math.cos(a + 0.5 * t) * (0.12 + 0.8 * t), math.sin(a + 0.5 * t) * (0.12 + 0.8 * t)), 18)
+        for i in range(2, 17, 2):
+            x, y = pts[i]
+            nx, ny = -math.sin(a + 0.5 * i / 17.0), math.cos(a + 0.5 * i / 17.0)
+            for sgn in (-1, 1):
+                p.line([(x, y), (x + sgn * nx * 0.09, y + sgn * ny * 0.09)], pinnule, 5)
+        p.part(tube(pts, [0.055 - 0.035 * i / 17.0 for i in range(18)]), arm, rim=0.05)
+    p.part(ell(0, 0, 0.16, 0.16), cup)
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        p.dot(0.08 * math.cos(a), 0.08 * math.sin(a), 0.025, lit(cup, 0.3))
+
+# ---- a sea angel (round 550): a clear little body like a candle flame with two beating wings and an orange heart
+def seaangel_side(p, body=C('e8f4ff', 140), gut=C('ff7a3a'), wing=C('d8ecff', 150)):
+    for s in (-1, 1):
+        p.part([(0.3, 0.0), (0.2 + 0.1 * s, -0.58 * s), (0.04, -0.5 * s), (0.12, -0.04 * s)], wing, rim=0.05)
+    p.part(spindle(-0.8, 0.62, lambda t: 0.2 * hump(t, 0.7, 0.8) + 0.01, lambda t: 0.2 * hump(t, 0.7, 0.8) + 0.01), body, rim=0.05)
+    p.part(ell(0.0, 0.0, 0.2, 0.1), gut, rim=0.05)
+    p.shine(0.0, 0.0, 0.04, gut)
+    p.part(ell(0.5, 0.0, 0.1, 0.12), lit(body, 0.3), rim=0.05)
+
+PARROTFISH = dict(skin=C('3ac0b0'), belly=C('f0c0e0'), fin=C('f07ab0'), stripes=[C('3ac0b0'), C('70e070'), C('f0e060'), C('f09a40'), C('e060a0'), C('8a70e0')], beak=C('f4f0e0'))
+GLASS_SQUID = dict(mantle=C('d8f0ff', 120), arm=C('c0e0ff', 130), glow=C('ff80e0'))
+FEATHERSTAR = dict(arm=C('c86a2a'), pinnule=C('f0b070'), cup=C('8a4018'))
+XIPHACTINUS = dict(skin=C('8a98a8'), belly=C('e0e4ea'), fin=C('6a7888'), jaws=True)
+NEBULA_EEL = dict(body=C('1a1438'), band=C('4a2a7a'), crest=C('8a5ad8'), iris=C('fff0b0'), glow=C('fff0b0'))
 
 # defName: (top view, side view or None)
 ALL = {
@@ -1344,6 +1392,12 @@ ALL = {
     'Fish_Pit_ColossalSquid': (lambda p: squid_top(p, **COLOSSAL), lambda p: squid_side(p, **COLOSSAL)),
     'Fish_Pit_SeaOtter': (lambda p: kelpseal_top(p, **SEA_OTTER), lambda p: kelpseal_side(p, **SEA_OTTER)),
     'Fish_Pit_Oarfish': (lambda p: rimeserpent(p, False, **OARFISH), lambda p: rimeserpent(p, True, **OARFISH)),
+    'Fish_Pit_Parrotfish': (lambda p: bonyfish_top(p, **PARROTFISH), lambda p: bonyfish_side(p, **PARROTFISH)),
+    'Fish_Pit_GlassSquid': (lambda p: squid_top(p, **GLASS_SQUID), lambda p: squid_side(p, **GLASS_SQUID)),
+    'Fish_Pit_FeatherStar': (lambda p: featherstar_top(p, **FEATHERSTAR), None),
+    'Fish_Pit_Xiphactinus': (lambda p: bonyfish_top(p, **XIPHACTINUS), lambda p: bonyfish_side(p, **XIPHACTINUS)),
+    'Fish_Pit_SeaAngel': (None, seaangel_side),
+    'Fish_Pit_NebulaEel': (lambda p: rimeserpent(p, False, **NEBULA_EEL), lambda p: rimeserpent(p, True, **NEBULA_EEL)),
 }
 
 def render(name):

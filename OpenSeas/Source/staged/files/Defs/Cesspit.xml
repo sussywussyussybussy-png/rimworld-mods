@@ -3408,6 +3408,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Parrotfish</defName>
+    <label>prism parrotfish</label>
+    <description>A fish banded in every colour the prism caves split the light into, with a white beak of fused teeth that it uses to bite the crystal. What comes out of the other end is sand, and the caves' floors are made of it.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Parrotfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassSquid</defName>
+    <label>glass squid</label>
+    <description>A squid as clear as the crystal it hides among, with a row of pink lights down its body that it turns off when it is looked at. The prism caves are full of them at night.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FeatherStar</defName>
+    <label>feather star</label>
+    <description>A star with ten feathered orange arms that it rows through the water with, slowly, like a dancer. Its kind is in the fossil bed's stone by the thousand, and it is still here, among them, by day.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FeatherStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Xiphactinus</defName>
+    <label>xiphactinus</label>
+    <description>A silver fish from the age of the great reptiles, as long as a boat, with an underslung jaw full of fangs. It swallowed fish whole that were nearly as big as itself, and it hunts the fossil bed at night, divers too.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Xiphactinus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaAngel</defName>
+    <label>sea angel</label>
+    <description>A tiny clear creature like a candle flame, with two wings it beats to fly through the water and an orange heart that glows through it. They hang over the fallen stars by day like sparks.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaAngel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NebulaEel</defName>
+    <label>nebula eel</label>
+    <description>An eel the deep violet of the night sky, with lights along it like a constellation, that comes out among the fallen stars at night. Divers have followed its lights for a long way before they understood it was hunting them.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NebulaEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

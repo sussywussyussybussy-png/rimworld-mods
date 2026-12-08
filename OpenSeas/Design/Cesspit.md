@@ -234,6 +234,8 @@ What it means for the build:
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 - A sea otter that is killed or tamed sometimes drops the pearl it was keeping.
 - The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
+- Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
+- Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
 
 ## Done
 
@@ -475,3 +477,10 @@ The ship graveyard gets the goliath grouper by day, one to a wreck. By night it 
 The kraken's garden gets the sperm whale by day, which hunts the kraken's young. By night it gets the colossal squid, which hunts divers.
 The pearl beds get the sea otter by day, which keeps the pearls. By night they get the oarfish, a street-long silver ribbon with a red mane.
 Art: a new squid body plan with eight arms, two clubbed tentacles and an option for hooks. The whale can now have round sucker scars.
+
+### Round 550, Second creatures for the prism caves, the fossil bed and the fallen stars
+A second day creature and a second night creature for layer 7's deep biomes, all drawn.
+The prism caves get the prism parrotfish by day, which bites the crystal into sand. By night they get the glass squid.
+The fossil bed gets the feather star by day, alive among the stone ones of its kind. By night it gets the xiphactinus, which hunts divers.
+The fallen stars get the sea angel by day, little winged sparks. By night they get the nebula eel, which hunts divers.
+Art: two new body plans, the feather star and the sea angel. The bony fish can now have colour bands and a beak, and the squid can have lights.
