@@ -7843,7 +7843,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_EggTree</defName>
     <label>egg tree</label>
-    <description>A pale tree with no leaves, smooth as bone, and from every branch an egg hangs in a skin of jelly. Some of them are as small as peas. Some of them are moving.</description>
+    <description>A pale tree with no leaves, smooth as bone, and from every branch an egg hangs in a skin of jelly. Some of them are as small as peas. Some of them are moving.\n\nA diver who stands under one a while will have its ripe eggs fall to them, once: pit eggs, to cook. At night the brood eels do not like it. Eggs left lying on the floor at night hatch.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/EggTree</texPath>
       <graphicClass>Graphic_Random</graphicClass>

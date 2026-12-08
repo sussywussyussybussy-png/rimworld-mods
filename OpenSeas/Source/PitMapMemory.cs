@@ -4,7 +4,8 @@
 // (PitTricks), how long each diver has looked at the mosaics (PitTricks), the sextons' heap (PitTidy), the edge the
 // snow crabs march to tonight (PitMarch), whether the triggerfish have been explained (PitScars), and the egg orchard's
 // hatchlings, how long each has been about and how many have grown up (PitOrchard, round 595); and on the upside-down sea, how long
-// each diver has gazed with the moon-gazers and whether the falling bubbles have been explained (PitUnderside, 597). C# 5.
+// each diver has gazed with the moon-gazers and whether the falling bubbles have been explained (PitUnderside, 597);
+// and which egg trees have dropped their eggs (PitOrchard, 598). C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -24,6 +25,8 @@ namespace OpenSeas
         public Dictionary<int, int> hatched = new Dictionary<int, int>();   // the egg orchard's hatchlings: first seen tick (round 595)
         public Dictionary<int, int> gazed = new Dictionary<int, int>();     // the upside-down sea: steps by the moon-gazers, or -1 (round 597)
         public bool toldBubbles;
+        public List<int> picked = new List<int>();                          // egg trees that have dropped their ripe eggs (round 598)
+        public bool toldEggs, toldHatch;
         public int grown;                                                   // how many of them have grown up this dive
 
         public PitMapMemory(Map map) : base(map) { }
@@ -45,6 +48,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref grown, "osGrown", 0);
             Scribe_Collections.Look(ref gazed, "osGazed", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref toldBubbles, "osToldBubbles", false);
+            Scribe_Collections.Look(ref picked, "osPicked", LookMode.Value);
+            Scribe_Values.Look(ref toldEggs, "osToldEggs", false);
+            Scribe_Values.Look(ref toldHatch, "osToldHatch", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
@@ -52,6 +58,7 @@ namespace OpenSeas
                 if (looked == null) looked = new Dictionary<int, int>();
                 if (hatched == null) hatched = new Dictionary<int, int>();
                 if (gazed == null) gazed = new Dictionary<int, int>();
+                if (picked == null) picked = new List<int>();
             }
         }
     }

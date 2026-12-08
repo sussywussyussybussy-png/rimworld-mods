@@ -5,6 +5,11 @@
 //    nobody's hours: it is not on this layer's list, so it slips away like any stray once nobody is watching.
 //  - THE EGG MOTHER LAYS. While the orchard's rare visitor is on the layer, every hour or so a few new hatchlings come
 //    out beside her, while there are not too many already.
+//  - RIPE EGGS FALL (round 598). A diver standing under an egg tree (beside it) now and then has a clutch of ripe
+//    eggs fall to them: two to five pit eggs, once a tree a dive. By night a brood eel within eight cells sees it
+//    happen and goes for the thief.
+//  - EGGS LEFT LYING HATCH (round 598). Pit eggs left on the orchard's floor at night hatch now and then, one at a
+//    time, into hatchlings (which may grow up into anything, as above). Carry them off or cook them.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -18,6 +23,8 @@ namespace OpenSeas
         public const string Key = "Orchard", Hatchling = "Fish_Pit_Hatchling", Mother = "Fish_Pit_EggMother";
         public const int GrowAfter = 15000, MostGrown = 4, LayEvery = 2500, MostHatchlings = 20;
         public const float Told = 20f;
+        public const string Tree = "OS_PitFeature_EggTree", Eel = "Fish_Pit_BroodEel";
+        public const float FallChance = 0.125f, HatchChance = 0.025f, EelSees = 8f;
 
         public static void Tick(Map map)
         {
@@ -38,6 +45,79 @@ namespace OpenSeas
             }
             for (int i = 0; i < hatchlings.Count; i++) Grow(hatchlings[i], now, mem);
             if (mother != null && now % LayEvery < 250 && hatchlings.Count < MostHatchlings) Lay(mother);
+            Fall(map, mem);
+            if (PitBiomes.NightNow() && hatchlings.Count < MostHatchlings) Hatch(map, mem);
+        }
+
+        static void Fall(Map map, PitMapMemory mem)
+        {
+            ThingDef eggs = DefDatabase<ThingDef>.GetNamedSilentFail(PitLandmarks.Eggs);
+            if (eggs == null) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                if (d.Dead || d.Downed || !Rand.Chance(FallChance)) continue;
+                Thing tree = null;
+                foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(d))
+                {
+                    if (!c.InBounds(map)) continue;
+                    List<Thing> at = c.GetThingList(map);
+                    for (int k = 0; k < at.Count; k++) if (at[k].def.defName == Tree && !mem.picked.Contains(at[k].thingIDNumber)) { tree = at[k]; break; }
+                    if (tree != null) break;
+                }
+                if (tree == null) continue;
+                mem.picked.Add(tree.thingIDNumber);
+                Thing clutch = ThingMaker.MakeThing(eggs);
+                clutch.stackCount = Rand.RangeInclusive(2, 5);
+                GenPlace.TryPlaceThing(clutch, d.Position, map, ThingPlaceMode.Near);
+                Pawn eel = PitBiomes.NightNow() ? Nearest(map, Eel, d.Position, EelSees) : null;
+                if (eel != null && eel.mindState != null && eel.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true))
+                    Messages.Message("A clutch of ripe eggs fell from an egg tree to " + d.LabelShort + ", and a brood eel saw it happen. It is coming for them.", new LookTargets(eel), MessageTypeDefOf.ThreatSmall, false);
+                else if (!mem.toldEggs)
+                    Messages.Message("A clutch of ripe eggs has fallen from an egg tree to " + d.LabelShort + ". Each tree drops its ripe ones once, to whoever stands under it.", new LookTargets(clutch), MessageTypeDefOf.PositiveEvent, false);
+                mem.toldEggs = true;
+            }
+        }
+
+        static Pawn Nearest(Map map, string defName, IntVec3 to, float within)
+        {
+            Pawn best = null; float bd = within * within;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != defName || f.Faction != null) continue;
+                float dd = (f.Position - to).LengthHorizontalSquared;
+                if (dd <= bd) { bd = dd; best = f; }
+            }
+            return best;
+        }
+
+        static void Hatch(Map map, PitMapMemory mem)
+        {
+            ThingDef eggs = DefDatabase<ThingDef>.GetNamedSilentFail(PitLandmarks.Eggs);
+            if (eggs == null) return;
+            List<Thing> lying = map.listerThings.ThingsOfDef(eggs);
+            for (int i = lying.Count - 1; i >= 0; i--)
+            {
+                Thing t = lying[i];
+                if (!t.Spawned || !Rand.Chance(HatchChance)) continue;
+                Pawn h = PitTricks.Make(Hatchling);
+                if (h == null) return;
+                IntVec3 at = t.Position;
+                if (t.stackCount > 1) t.SplitOff(1).Destroy(DestroyMode.Vanish); else t.Destroy(DestroyMode.Vanish);
+                GenSpawn.Spawn(h, at, map, Rot4.Random);
+                if (mem.toldHatch) continue;
+                IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                for (int j = 0; j < ours.Count; j++)
+                    if (ours[j].Position.InHorDistOf(at, Told))
+                    {
+                        mem.toldHatch = true;
+                        Messages.Message("One of the pit eggs left lying on the orchard's floor has hatched. Pit eggs left here at night will.", new LookTargets(h), MessageTypeDefOf.NeutralEvent, false);
+                        break;
+                    }
+            }
         }
 
         static void Grow(FishPawn f, int now, PitMapMemory mem)

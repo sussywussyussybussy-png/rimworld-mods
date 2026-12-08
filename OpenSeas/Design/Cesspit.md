@@ -310,7 +310,6 @@ What it means for the build:
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
-- Egg orchard: pick an egg off a tree as a cooking ingredient (pit caviar), at the risk of a brood eel's bite.
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
@@ -318,7 +317,7 @@ What it means for the build:
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
 - Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
 - Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
-- Egg orchard: picking an egg tree for pit eggs (OS_PitEggs already exists as an ingredient), at the risk of a brood eel's bite.
+- Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 
 ## Done
 
@@ -838,3 +837,9 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - The bubbles fall (PitUnderside.cs): each 250 ticks, each of the colony's pawns on the layer has one chance in twelve of catching a falling bubble, which gives back 3% of their used air (CesspitBody.Gulp, new). A message explains it the first time on a dive. While the evening ray is there, the bubbles fall twice as thick.
 - The moon below: at night, a diver who stays within 3 cells of a moon-gazer for about an hour in total sees a moon down in the dark ("saw the moon below", +5 for a day), once a dive.
 - The blue dragon stings (PitStings), at 0.25, between the man o' war and the lion's mane.
+
+### Round 598, The egg orchard's ripe eggs fall, and eggs left lying hatch
+- Ripe eggs fall (PitOrchard): a diver standing beside an egg tree now and then (one chance in eight every 250 ticks) has a clutch of 2 to 5 pit eggs fall to them, which they can cook. Each tree drops once a dive. A message explains it the first time.
+- At night, a brood eel within 8 cells sees the eggs fall and goes manhunter on the thief, with a warning message.
+- Eggs left lying hatch: pit eggs on the orchard's floor at night hatch now and then (2.5% per stack every 250 ticks), one egg at a time, into hatchlings, which can then grow up into anything (round 595). A message tells you the first time, if a diver is near. Stop at 20 hatchlings on the layer.
+- The egg tree's description says all of this. Which trees have dropped their eggs, and the first-time messages, are saved with the layer.
