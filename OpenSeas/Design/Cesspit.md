@@ -530,6 +530,8 @@ What it means for the build:
 - A rocking horse in the nursery that a diver can ride a little way across the floor.
 - The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark.
 - Rattle crab shells as rattles: a baby at home given one is happy all day.
+- Rattle crab shells as rattles: a baby at home given one is happy all day; shaken at a bogey shark, it scares it off.
+- A rocking horse in the nursery that a diver can ride a little way across the floor and back.
 
 ## Done
 
@@ -1461,3 +1463,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Nightlight shells: a butchered nightlight snail leaves its shell (OS_PitNightlightShell, PitKeepsakes), warm orange and still glowing, which lights a small circle wherever it lies (a glower, radius 3, orange).
 - Nightlights at the bar (PitNursery.Nightlit, hooked into SushiBar's review after the drowned stars): at night, three or more nightlight shells within the bar's reach add +0.1 stars ("by the glow of a few nightlight shells"), six or more +0.2 ("which made everyone at the counter feel about six years old and safe").
 - Icon: a round orange shell with a pale glowing heart and a soft halo.
+
+### Round 685, Afraid of the light
+- Afraid of the light (PitNursery.Nightlights): the bogey shark is the thing under the bed, and it is afraid of the light. At night, one that comes within five cells of a lit diver (within four cells of a living nightlight snail, or carrying a nightlight shell from round 684) stops short and turns away ("*shies from the light*", stunned a moment, so it does not bite). A message the first time (PitMapMemory.toldShy). A reason to carry a nightlight shell down; the shell's description says so.

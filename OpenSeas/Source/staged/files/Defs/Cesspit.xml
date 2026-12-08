@@ -9563,7 +9563,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitNightlightShell</defName>
     <label>nightlight shell</label>
-    <description>The warm orange shell of a nightlight snail from the drowned nursery, empty, and still glowing softly from somewhere inside the whorl, like the little lamp left on by a child's bed.\n\nIt lights a small circle wherever it lies. At night, a few of them set out by a sushi bar make the place feel very safe.</description>
+    <description>The warm orange shell of a nightlight snail from the drowned nursery, empty, and still glowing softly from somewhere inside the whorl, like the little lamp left on by a child's bed.\n\nIt lights a small circle wherever it lies. At night, a few of them set out by a sushi bar make the place feel very safe. A diver who carries one down to the drowned nursery is safe from the bogey shark, which is afraid of the light.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitNightlightShell</texPath>

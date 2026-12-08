@@ -20,6 +20,9 @@
 //  - NIGHTLIGHT SHELLS (round 684). A butchered nightlight snail leaves its shell (OS_PitNightlightShell, PitKeepsakes),
 //    which goes on glowing, soft and orange, wherever it lies (a glower). At night, three or more within a sushi bar's
 //    reach add to its stars, six or more more so (Nightlit, from SushiBar's review).
+//  - AFRAID OF THE LIGHT (round 685, Nightlights). At night a bogey shark that comes within five cells of a lit diver
+//    (within four of a living nightlight snail, or carrying a nightlight shell) shies away and does not bite (stunned a
+//    moment, "*shies from the light*"); a message the first time (toldShy). Bring a shell down.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -127,6 +130,11 @@ namespace OpenSeas
             bool night = PitBiomes.NightNow();
             FishPawn maid = null;
             if (night) { maid = Nursemaid(map); if (maid != null) Rounds(map, mem, maid); }
+            if (night)
+            {
+                try { Nightlights(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey shark and the light: " + e, 81224074); }
+            }
             int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -187,6 +195,50 @@ namespace OpenSeas
             if (mem.toldNursemaid) return;
             mem.toldNursemaid = true;
             Find.LetterStack.ReceiveLetter("The nursemaid", "The nursemaid has come to the drowned nursery: a vast old grey seal, whiskered and slow, going from cradle to cradle in the dark and nudging each one with her nose, so that it rocks, and humming, very low, the lullaby the eels hum.\n\nWhile she is here at night, " + (hushed > 0 ? "the bogey sharks stay asleep under the cradles, " : "nothing that hunts will wake, ") + "and a diver who puts a hand to a cradle need only rock it once: she is humming the tune already.", LetterDefOf.PositiveEvent, new LookTargets(maid));
+        }
+
+        // THE THING UNDER THE BED IS AFRAID OF THE LIGHT (round 685): at night a bogey shark that comes within ShyRange of a
+        // diver who is lit, standing within LitRange of a living nightlight snail or carrying a nightlight shell, shies
+        // from the light: it stops short (stunned a moment) and does not bite. A message the first time (toldShy).
+        public const float ShyRange = 5f, LitRange = 4f;
+        public const int Shy = 300;
+
+        static bool Lit(Pawn p, Map map, List<FishPawn> snails)
+        {
+            for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, LitRange)) return true;
+            if (p.inventory == null) return false;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == NightlightDef) return true;
+            return false;
+        }
+
+        static void Nightlights(Map map, PitMapMemory mem)
+        {
+            var bogeys = new List<FishPawn>(); var snails = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null) continue;
+                if (f.Fish.defName == BogeyDef) bogeys.Add(f);
+                else if (f.Fish.defName == "Fish_Pit_NightlightSnail") snails.Add(f);
+            }
+            if (bogeys.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || !Lit(p, map, snails)) continue;
+                for (int i = 0; i < bogeys.Count; i++)
+                {
+                    FishPawn b = bogeys[i];
+                    if (!b.Position.InHorDistOf(p.Position, ShyRange) || b.stances == null || b.stances.stunner == null || b.stances.stunner.Stunned) continue;
+                    b.stances.stunner.StunFor(Shy, null, false, false, false);
+                    MoteMaker.ThrowText(b.DrawPos, map, "*shies from the light*", 2.5f);
+                    if (!mem.toldShy)
+                    {
+                        mem.toldShy = true;
+                        Messages.Message("A bogey shark came out of the dark at " + p.LabelShort + " in the drowned nursery, and stopped short, and turned its head away: " + p.LabelShort + " was in the light of a nightlight. The thing under the bed is afraid of the light. A diver who keeps near a nightlight snail, or carries a nightlight shell, is safe from it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
         }
 
         // NIGHTLIGHTS AT THE BAR (round 684), from the sushi bar's review: at night, nightlight shells set out within the
