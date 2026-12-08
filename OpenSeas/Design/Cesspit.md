@@ -121,6 +121,7 @@ What it means for the build:
     library, the glass garden and the field of bells are next, then the layers' thinnest biomes.
     Round 557: the library, the glass garden and the field of bells too. Every stratum now has two of each.
     Round 558: the twilight shelf, the brine vents and the pressing dark have three of each now (real deep-sea life).
+    Round 559: the bone choir, the mirror floor and the unbottom too: every spring biome from layer 3 down has three of each.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -263,6 +264,9 @@ What it means for the build:
 - Dragonfish red light: a diver hunted by one gets no warning; the dragonfish could be invisible on the map until it is within 3 cells at night.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
 - Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
+- Cookiecutter bites leave a mark: a small round scar hediff on a diver that one bit, which heals slowly and is a story.
+- Reflection ambush: a reflection is not drawn at night until a diver is within 2 cells, then it rises.
+- Thirds for the drowned garden and the glass forest by night (they have three by day and two by night).
 
 ## Done
 
@@ -563,3 +567,9 @@ The twilight shelf: hatchetfish (mirror-silver shoals with belly lights, by day)
 The brine vents: pompeii worms (red-plumed worms in tubes on the hot vents, by day) and yeti crabs (white hairy-armed crabs that farm their own hair round the vents at night).
 The pressing dark: fangtooths (small black fish that are mostly teeth, by day) and dragonfish (scaleless black hunters with red eye lights that see divers first, at night).
 Each has a tasting note, like the older pit fish.
+
+### Round 559, Thirds: the bone choir, the mirror floor and the unbottom fill out
+Thirds for the rest of the spring layers: the bone choir, the mirror floor and the unbottom each have three creatures by day and three by night now.
+The bone choir: bone-eating worms (red feathery worms growing out of the bones, by day) and chimaeras (pale green-eyed ghost fish with a venomous spine, at night).
+The mirror floor: lookdowns (tall mirror-silver fish that vanish edge-on, by day) and reflections (mirror-skinned rays that lie flat as the floor at night and rise under divers; hunters at short range).
+The unbottom: cookiecutter sharks (small glowing-bellied sharks that twist round plugs out of bigger things, divers included, by day) and vampire squid (red-black squid that turn their cloak inside out and light their arm tips, at night).

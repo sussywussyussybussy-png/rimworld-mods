@@ -1406,6 +1406,14 @@ def yeticrab_top(p): coralback_top(p, C('f0ece0'), C('e4dccc'), False, C('d8d0c0
 FANGTOOTH = dict(skin=C('1e1a1c'), belly=C('2e2a2c'), jaws=True, eye=C('c0c8d0'))
 DRAGONFISH = dict(skin=C('141218'), belly=C('22202a'), lure=C('a0e0ff'), jaws=True, eye=C('ff3030'), lights=C('ff4040'))
 
+# ---- thirds for the spring layers, part two (round 559)
+BONE_WORM = dict(body=C('f0e8dc'), cerata=C('d83040'), tip=C('ff8a90'), edge=C('ffffff'))
+CHIMAERA = dict(skin=C('c8c4d0'), belly=C('e8e4ec'), tips=None)
+LOOKDOWN = dict(skin=C('d8e0e8'), belly=C('f8fbff'), fin=C('b8c4d0', 200), dome=None)
+REFLECTION = dict(skin=C('c8d0d8'), belly=C('f0f4f8'), spot=C('ffffff'))
+COOKIECUTTER = dict(skin=C('6a5a48'), belly=C('a8c8a0'), tips=None)
+VAMPIRE_SQUID = dict(mantle=C('5a1a24'), arm=C('3a1018'), eye=C('a0c8ff'), glow=C('80c0ff'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1538,6 +1546,12 @@ ALL = {
     'Fish_Pit_YetiCrab': (yeticrab_top, None),
     'Fish_Pit_Fangtooth': (lambda p: bonyfish_top(p, **FANGTOOTH), lambda p: bonyfish_side(p, **FANGTOOTH)),
     'Fish_Pit_Dragonfish': (lambda p: bonyfish_top(p, **DRAGONFISH), lambda p: bonyfish_side(p, **DRAGONFISH)),
+    'Fish_Pit_BoneWorm': (lambda p: nudibranch_top(p, **BONE_WORM), None),
+    'Fish_Pit_Chimaera': (lambda p: shark_top(p, **CHIMAERA), lambda p: shark_side(p, **CHIMAERA)),
+    'Fish_Pit_Lookdown': (lambda p: bonyfish_top(p, **LOOKDOWN), lambda p: bonyfish_side(p, **LOOKDOWN)),
+    'Fish_Pit_Reflection': (lambda p: ray_top(p, **REFLECTION), None),
+    'Fish_Pit_Cookiecutter': (lambda p: shark_top(p, **COOKIECUTTER), lambda p: shark_side(p, **COOKIECUTTER)),
+    'Fish_Pit_VampireSquid': (lambda p: squid_top(p, **VAMPIRE_SQUID), lambda p: squid_side(p, **VAMPIRE_SQUID)),
 }
 
 def render(name):

@@ -3912,6 +3912,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoneWorm</defName>
+    <label>bone-eating worm</label>
+    <description>Little red worms like feathers growing straight out of the bone choir's bones, with roots that go into the bone and dissolve it. By day the pale floor is pink with them in patches, and they sway to the hum.\n\nFound nowhere but the cesspit. Hardly a mouthful each; cooks dry them for a red, savoury powder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneWorm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Chimaera</defName>
+    <label>chimaera</label>
+    <description>A pale ghost of a fish with huge green eyes, a rabbit's face and a long whip of a tail, that glides over the bone choir at night like something remembered. It has a venomous spine on its back for whatever grabs it.\n\nFound nowhere but the cesspit. White, sweet and firm once the spine is out; old cooks call it ghost fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Chimaera</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lookdown</defName>
+    <label>lookdown</label>
+    <description>A tall, thin, mirror-silver fish with a forehead so steep it seems to be looking down its own nose. Edge-on, it is gone; on the mirror floor by day a shoal is only a flicker.\n\nFound nowhere but the cesspit. Sweet, flaky and thin; fried whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lookdown</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Reflection</defName>
+    <label>reflection</label>
+    <description>A ray with skin like a mirror, that lies flat on the mirror floor at night and is the floor, until a diver walks over it and sees their own face looking up. Then it rises.\n\nFound nowhere but the cesspit. Clean white meat in thick wings; the skin is tanned for mirrors.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Reflection</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cookiecutter</defName>
+    <label>cookiecutter shark</label>
+    <description>A small brown shark with a glowing belly and lips like a suction cup, that clamps onto something much bigger, spins, and comes away with a neat round plug of it. Whales in the deep are covered in their marks. It does not care if the something is a diver.\n\nFound nowhere but the cesspit. Little meat, firm and strong; a joke dish at the pit bar, served in neat rounds.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cookiecutter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VampireSquid</defName>
+    <label>vampire squid</label>
+    <description>A small red-black squid with eyes like a dog's and a cloak of webbing between its arms. Frightened, it turns the cloak inside out over itself, all spines, and lights its arm tips so nothing can tell where it is. It eats what drifts down, and nothing else.\n\nFound nowhere but the cesspit. Soft and rich, with a little blue ink; it is a rare plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VampireSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
