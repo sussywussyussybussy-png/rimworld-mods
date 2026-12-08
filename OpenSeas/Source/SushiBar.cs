@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// APPLAUSE (starsToday, starsDay; NoteStars after the post-clamp lines in Finished; in BowTaken; OS_TookABow). The
+// bar keeps, for the day, the stars each diner gave (not saved). When a cook takes a bow, everyone seated at the bar
+// turns to face them, and each who gave four stars or more today (the diner the bow is for too, if they are still
+// about) claps, with a mote. The cook comes away pleased (OS_TookABow), the more so for each clap: +2 with none, one
+// more a clap, up to +6.
+//
 // ORDER SHEET (orderDefs, orderWant; filled in StandingOrders beside orderLines; OrderSheet in the inspect pane). From
 // five in the morning, when the standing orders go to the kitchen, until the bar opens, its inspect pane carries the
 // order sheet: each dish ordered that morning, with how many of it are in the stock ring now against how many the
@@ -9316,11 +9322,61 @@ namespace OpenSeas
             cook.jobs.StartJob(go, JobCondition.InterruptForced, null, false, true);
         }
 
+        // APPLAUSE: the stars each diner gave today.
+        Dictionary<Pawn, float> starsToday = new Dictionary<Pawn, float>();
+        int starsDay = -1;
+        void NoteStars(Pawn diner, float stars)
+        {
+            if (diner == null) return;
+            if (starsDay != GenDate.DaysPassed) { starsDay = GenDate.DaysPassed; starsToday.Clear(); }
+            float had;
+            if (!starsToday.TryGetValue(diner, out had) || stars > had) starsToday[diner] = stars;
+        }
+        bool Clapper(Pawn p)
+        {
+            float s;
+            return p != null && starsDay == GenDate.DaysPassed && starsToday.TryGetValue(p, out s) && s >= 4f;
+        }
+
+        // APPLAUSE: the room turns to the cook, and those who liked their plate clap.
+        int Applause(Pawn cook, Pawn diner)
+        {
+            int claps = 0;
+            var seen = new List<Pawn>();
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.Map != Map || p.Dead || p.Downed || seen.Contains(p)) continue;
+                seen.Add(p);
+                if (p.rotationTracker != null) p.rotationTracker.FaceTarget(cook);
+                if (!Clapper(p)) continue;
+                claps++;
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "*clap clap*", new Color(1f, 0.95f, 0.8f), 3f);
+            }
+            if (diner != null && !seen.Contains(diner) && diner.Spawned && diner.Map == Map && !diner.Dead && !diner.Downed && Clapper(diner) && diner.Position.InHorDistOf(cook.Position, 15f))
+            {
+                claps++;
+                if (diner.rotationTracker != null) diner.rotationTracker.FaceTarget(cook);
+                MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "*clap clap*", new Color(1f, 0.95f, 0.8f), 3f);
+            }
+            ThoughtDef took = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TookABow");
+            if (took != null && cook.needs != null && cook.needs.mood != null)
+            {
+                Thought_Memory m = (Thought_Memory)ThoughtMaker.MakeThought(took);
+                m.SetForcedStage(Mathf.Min(claps, took.stages.Count - 1));
+                cook.needs.mood.thoughts.memories.TryGainMemory(m);
+            }
+            if (claps >= 3) Messages.Message(cook.LabelShort + " took a bow at " + Label + " to " + claps + " people clapping.", new LookTargets(cook), MessageTypeDefOf.PositiveEvent, false);
+            return claps;
+        }
+
         // The bow is taken: what comes of it.
         public void BowTaken(Pawn cook, Pawn diner)
         {
             if (cook == null || !Spawned) return;
             MoteMaker.ThrowText(DrawPos, Map, cook.LabelShort + " takes a bow", new Color(1f, 0.95f, 0.7f), 4f);
+            try { Applause(cook, diner); }      // APPLAUSE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] applause: " + e, 81223914); }
             if (cook.skills != null) cook.skills.Learn(SkillDefOf.Social, 150f, false, false);
             ThoughtDef met = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_MetTheCook");
             if (met != null && diner != null && diner.Spawned && diner.Map == Map && !diner.Dead && diner.needs != null && diner.needs.mood != null)
@@ -12260,6 +12316,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt softens: " + e, 81223850); }
             try { if (!rival && !feast && !regular && stars < 2f && Institution) { stars = 2f; why += ", but it is an institution"; } }      // YEAR PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an institution: " + e, 81223882); }
+            try { NoteStars(diner, stars); }      // APPLAUSE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] applause, the stars noted: " + e, 81223913); }
             try { if (!rival && !feast && purse == Diners.Magnate) MagnateBooks(diner, stars); }      // THE MAGNATE'S TABLE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate books the table: " + e, 81223895); }
             if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK

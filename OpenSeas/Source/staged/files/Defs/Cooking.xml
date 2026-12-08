@@ -7941,4 +7941,40 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- APPLAUSE (round 492; Building_SushiBar.Applause, in BowTaken): the cook's bow, stronger for each clap. -->
+  <ThoughtDef>
+    <defName>OS_TookABow</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>took a bow</label>
+        <description>I came out of the kitchen and bowed at the bar. Nobody clapped, but they looked at me, and that was something.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to a clap</label>
+        <description>I came out of the kitchen and bowed at the bar. Someone clapped. Only one, but they meant it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to applause</label>
+        <description>I came out of the kitchen and bowed at the bar. A few of them clapped for my cooking.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to real applause</label>
+        <description>I came out of the kitchen and bowed at the bar. They were clapping for me, really clapping.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>took a bow to a roomful of applause</label>
+        <description>I came out of the kitchen and bowed at the bar. The whole bar clapped. I will be thinking of it for days.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
