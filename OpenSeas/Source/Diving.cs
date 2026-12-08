@@ -424,6 +424,14 @@ namespace OpenSeas
             return null;
         }
 
+        // Can this pawn breathe water (by Ocean Overhaul's reckoning)? False when nobody can say.
+        public static bool BreathesWater(Pawn p)
+        {
+            Init();
+            try { return p != null && rBreath != null && (float)rBreath.Invoke(null, new object[] { p }) >= 1f; }
+            catch { return false; }
+        }
+
         // ---------------------------------------------------------------- who, and from where
         public static bool Diver(Pawn p)
         {

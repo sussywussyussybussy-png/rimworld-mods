@@ -1,0 +1,212 @@
+// THE CESSPIT AND THE BODY: air, and pressure.
+//
+// Air. Under the crystal water nobody breathes (unless they can breathe water). A diver on a layer holds their
+// breath: the "holding breath" hediff fills from nothing to full over their air, about four hours for anyone
+// (10000 ticks) plus what their gear carries (PitGear.air), used faster the deeper they are (a sixth faster for
+// every point of pressure past the first). Full, they start drowning: "drowning" grows to death in about an hour
+// and a half unless they get up out of the cesspit, and goes off in a few hours once they breathe again. Breath
+// comes back at once on the surface.
+//
+// Pressure. Each layer has a pressure (CesspitLayers.Pressure). What a diver can stand is 1 (the first layer), plus
+// half for the Tough, plus what their gear gives (PitGear.pressure). Past that, "crushing pressure" grows, faster
+// the further past, and kills at full; it eases over a day or two once the diver is up.
+//
+// With the minute's wait at every layer on the way up, the deeper the party goes the more of its air it needs
+// for the way back. CesspitBody.Status gives the numbers for the buttons and the hole.
+//
+// PitGear is a mod extension for apparel; the pit suits (next round) carry it.
+// C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitGear : DefModExtension
+    {
+        public float pressure;          // added to what the wearer can stand
+        public int air;                 // ticks of air carried
+        public float warm, cool;        // degrees of shelter from the layers' cold and heat (CesspitBody, the temperature round)
+    }
+
+    public class Hediff_PitBreath : HediffWithComps
+    {
+        // out of the layers (however they got out), it goes
+        public override void PostTick()
+        {
+            base.PostTick();
+            if (pawn == null || !pawn.IsHashIntervalTick(250)) return;
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.layer == null || pawn.MapHeld != d.layer) Severity = 0f;
+        }
+
+        public override string LabelInBrackets
+        {
+            get { return Mathf.RoundToInt((1f - Severity) * 100f) + "% air"; }
+        }
+    }
+
+    public class Hediff_PitCrush : HediffWithComps
+    {
+        public override string LabelInBrackets
+        {
+            get
+            {
+                CesspitDive d = CesspitDive.Get;
+                if (d == null || pawn == null || d.layer == null || pawn.Map != d.layer) return base.LabelInBrackets;
+                return "pressure " + CesspitLayers.Pressure(d.depth).ToString("0.#") + ", stands " + CesspitBody.Rating(pawn).ToString("0.#");
+            }
+        }
+    }
+
+    public static class CesspitBody
+    {
+        public const int BaseAir = 10000;
+        public const int Step = 250;            // how often (ticks) it is all worked out
+        public const float DrownPerStep = 0.085f, CrushPerStep = 0.012f;
+
+        static HediffDef breathDef, drownDef, crushDef;
+        static void Defs()
+        {
+            if (breathDef == null) breathDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitBreath");
+            if (drownDef == null) drownDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitDrowning");
+            if (crushDef == null) crushDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitCrush");
+        }
+
+        static IEnumerable<PitGear> Gear(Pawn p)
+        {
+            if (p.apparel == null) yield break;
+            List<Apparel> worn = p.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                PitGear g = worn[i].def.GetModExtension<PitGear>();
+                if (g != null) yield return g;
+            }
+        }
+
+        public static bool Breathes(Pawn p)
+        {
+            if (p == null || p.RaceProps == null) return true;
+            if (!p.RaceProps.IsFlesh) return true;                  // mechanoids and the like
+            if (FishKinds.OfRace(p.def) != null) return true;       // fish
+            return Diving.BreathesWater(p);
+        }
+
+        static TraitDef tough;
+        public static float Rating(Pawn p)
+        {
+            float r = 1f;
+            try
+            {
+                if (tough == null) tough = DefDatabase<TraitDef>.GetNamedSilentFail("Tough");
+                if (tough != null && p.story != null && p.story.traits != null && p.story.traits.HasTrait(tough)) r += 0.5f;
+            }
+            catch { }
+            foreach (PitGear g in Gear(p)) r += g.pressure;
+            return r;
+        }
+
+        public static int Air(Pawn p)
+        {
+            int a = BaseAir;
+            foreach (PitGear g in Gear(p)) a += g.air;
+            return a;
+        }
+
+        public static float AirUse(int depth)
+        {
+            return 1f + Mathf.Max(0f, CesspitLayers.Pressure(depth) - 1f) / 6f;
+        }
+
+        // Air left, in ticks, at this depth's rate (int.MaxValue for one who breathes water).
+        public static int AirLeft(Pawn p, int depth)
+        {
+            if (Breathes(p)) return int.MaxValue;
+            Defs();
+            Hediff h = breathDef == null ? null : p.health.hediffSet.GetFirstHediffOfDef(breathDef);
+            float used = h == null ? 0f : h.Severity;
+            return Mathf.RoundToInt((1f - used) * Air(p) / AirUse(depth));
+        }
+
+        public static string Time(int ticks)
+        {
+            if (ticks == int.MaxValue) return "breathes water";
+            if (ticks <= 0) return "none";
+            float hours = ticks / 2500f;
+            return hours >= 1f ? hours.ToString("0.#") + " h" : Mathf.CeilToInt(ticks / 60f) + "s";
+        }
+
+        // One line about a diver, for buttons and letters.
+        public static string Status(Pawn p, int depth)
+        {
+            float pr = CesspitLayers.Pressure(depth), r = Rating(p);
+            return p.LabelShort + ": air " + Time(AirLeft(p, depth)) + ", stands pressure " + r.ToString("0.#") + (pr > r ? " (crushing here: " + pr.ToString("0.#") + ")" : "");
+        }
+
+        // Every Step ticks, for everyone of the colony on the layer.
+        public static void Tick(Map layer, int depth)
+        {
+            if (layer == null) return;
+            Defs();
+            if (breathDef == null || drownDef == null || crushDef == null) return;
+            float use = AirUse(depth), pressure = CesspitLayers.Pressure(depth);
+            List<Pawn> pawns = new List<Pawn>(layer.mapPawns.AllPawnsSpawned);
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.health == null) continue;
+                try { One(p, use, pressure); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit, air and pressure: " + e, 81223949); }
+            }
+        }
+
+        static void One(Pawn p, float use, float pressure)
+        {
+            if (!Breathes(p))
+            {
+                Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
+                if (b == null) { b = HediffMaker.MakeHediff(breathDef, p); b.Severity = 0.001f; p.health.AddHediff(b); }
+                float before = b.Severity;
+                b.Severity = Mathf.Min(1f, b.Severity + Step * use / Air(p));
+                if (before < 0.6f && b.Severity >= 0.6f && p.IsColonist)
+                    Messages.Message(p.LabelShort + " is running short of air (" + Time(AirLeft(p, CesspitDive.Get.depth)) + " left).", p, MessageTypeDefOf.NegativeEvent, false);
+                if (b.Severity >= 1f)
+                {
+                    Hediff dr = p.health.hediffSet.GetFirstHediffOfDef(drownDef);
+                    if (dr == null)
+                    {
+                        dr = HediffMaker.MakeHediff(drownDef, p);
+                        dr.Severity = DrownPerStep;
+                        p.health.AddHediff(dr);
+                        if (p.IsColonist) Messages.Message(p.LabelShort + " is out of air and drowning. Get them up!", p, MessageTypeDefOf.ThreatBig, false);
+                    }
+                    else dr.Severity += DrownPerStep;
+                }
+            }
+            float excess = pressure - Rating(p);
+            if (excess > 0f)
+            {
+                Hediff c = p.health.hediffSet.GetFirstHediffOfDef(crushDef);
+                if (c == null)
+                {
+                    c = HediffMaker.MakeHediff(crushDef, p);
+                    c.Severity = CrushPerStep * excess;
+                    p.health.AddHediff(c);
+                    if (p.IsColonist) Messages.Message("The water presses on " + p.LabelShort + ": this layer is past what they can stand (" + pressure.ToString("0.#") + " against " + Rating(p).ToString("0.#") + ").", p, MessageTypeDefOf.NegativeEvent, false);
+                }
+                else c.Severity += CrushPerStep * excess;
+            }
+        }
+
+        // Out of the cesspit's layers: breath comes back at once.
+        public static void Breathe(Pawn p)
+        {
+            Defs();
+            if (p == null || p.health == null || breathDef == null) return;
+            Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
+            if (b != null) p.health.RemoveHediff(b);
+        }
+    }
+}

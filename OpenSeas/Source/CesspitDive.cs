@@ -249,7 +249,9 @@ namespace OpenSeas
 
         public override void GameComponentTick()
         {
-            if (Find.TickManager.TicksGame % 250 != 93) return;
+            if (Find.TickManager.TicksGame % CesspitBody.Step != 93) return;
+            try { if (Layer != null) CesspitBody.Tick(layer, depth); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit, the divers' bodies: " + e, 81223950); }
             try { if (Layer != null && Empty(layer) && Find.CurrentMap != layer) Abandon(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit, letting an empty layer go: " + e, 81223946); }
         }
@@ -334,6 +336,7 @@ namespace OpenSeas
             Decks.StepOnto(p, to, at);
             try { if (Cesspit.IsSurface(was)) FleckMaker.WaterSplash(wasAt, was, 1.6f, 4f); } catch { }
             try { if (Cesspit.IsSurface(to)) FleckMaker.WaterSplash(p.DrawPos, to, 1.6f, 4f); } catch { }
+            if (Cesspit.IsSurface(to)) CesspitBody.Breathe(p);
             try { if (p.Position.Fogged(to)) FloodFillerFog.FloodUnfog(p.Position, to); } catch { }
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }
@@ -526,9 +529,19 @@ namespace OpenSeas
                     Deeper();
                 }
             };
+            int below = d.depth + 1;
+            c.defaultDesc += "\n\nBelow: pressure " + CesspitLayers.Pressure(below).ToString("0.#") + ", air lasts " + Mathf.RoundToInt(100f / CesspitBody.AirUse(below)) + "% as long. The way back up from there is " + below + " minutes of waiting.\n\n" + PartyStatus(m, below);
             string why = NotReady(m);
             if (why != null) c.Disable(why);
             return c;
+        }
+
+        // Each colonist on this layer: air left and what pressure they can stand, reckoned at that depth.
+        public static string PartyStatus(Map m, int depth)
+        {
+            var lines = new List<string>();
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned) lines.Add(CesspitBody.Status(p, depth));
+            return string.Join("\n", lines.ToArray());
         }
 
         // ---- buttons
@@ -581,6 +594,7 @@ namespace OpenSeas
                         SurfaceUp(Chosen(p, delegate(Pawn x) { return Below(x, d); }));
                     }
                 };
+                c.defaultDesc += "\n\n" + PartyStatus(p.Map, d.depth);
                 if (wait > 0) c.Disable(p.LabelShort + " is still getting their breath: " + Mathf.CeilToInt(wait / 60f) + "s.");
                 else if (party)
                     foreach (Pawn o in d.layer.mapPawns.FreeColonistsSpawned)
@@ -591,7 +605,7 @@ namespace OpenSeas
             var dive = new Command_Action
             {
                 defaultLabel = "Dive into the cesspit",
-                defaultDesc = "Go down through the crystal water to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist standing in crystal water goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.",
+                defaultDesc = "Go down through the crystal water to the cesspit's first layer, " + CesspitLayers.Name(1) + ". Every selected colonist standing in crystal water goes too.\n\nNothing down there is kept: the layer is made new on the way down and is gone once nobody is left in it. A diver needs a minute after arriving before they can surface.\n\nNobody breathes down there: a diver has about four hours of air, plus what their gear carries, used faster the deeper they go. Out of air, they drown. Past the pressure they can stand, the water starts to crush them.\n\n" + CesspitBody.Status(p, 1),
                 icon = Icon(true),
                 action = delegate
                 {

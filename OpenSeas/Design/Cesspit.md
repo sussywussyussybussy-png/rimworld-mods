@@ -58,7 +58,7 @@ before every commit, nothing tested in the game until it is built locally. New d
    pocket map made fresh each time; the Surface button goes back up; a one-minute surfacing cooldown.
 4. ~~**The hole.**~~ Done in round 524. In the centre of each layer, a hole down to the next; going down makes the next layer and deletes
    the last. Surfacing from layer N makes layer N-1 again. Layers 2 to 7 with their own terrain and life.
-5. **Pressure.** Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
+5. ~~**Pressure.**~~ Done in round 525. Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
    grows), and drowning in the cesspit's water without a way to breathe.
 6. **Temperature by layer**, and what it does to a diver.
 7. **Pit suits and countermeasures**: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
@@ -97,6 +97,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
 - - Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
 - - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
+- - Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
+- - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
+- - The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
+- - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
+- - Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.
 
 ## Done
 
@@ -155,3 +160,13 @@ The cesspit has its own way down (`CesspitDive.cs`):
   8. and on, **the unbottom**, 0°C: black stone, slate and spires, every hole opening on another, pressure rising by one a layer
 - **A letter for each new deepest layer**, describing it. The colony's deepest layer is saved.
 - Surfacing from any depth already works layer by layer (round 523): the whole party comes up into a new copy of the layer above and waits a minute there.
+
+### Round 525, pressure and drowning
+**Air and pressure** (`CesspitBody.cs`, three hediffs in `Defs/Cesspit.xml`):
+
+- **Air.** On a layer nobody breathes, unless they can breathe water (Ocean Overhaul's reckoning, through a new public `Diving.BreathesWater`); fish and mechanoids are left alone. "Holding breath" fills from 0 to full over the diver's air: 10000 ticks (about four hours) plus what their gear carries. It is used a sixth faster for every point of pressure past 1. Its label shows the air left. At 60% used it warns, and it hurts from 85%.
+- **Drowning.** With no air left, "drowning" grows and kills in about an hour and a half. It passes in a few hours once they breathe. Breath comes back the moment a diver comes up into the crystal water, and the breath hediff takes itself off anyone who is out of the layers some other way.
+- **Pressure.** What a diver can stand is 1, plus 0.5 for the Tough trait, plus their gear's. Past the layer's pressure, "crushing pressure" grows: about ten hours to death at 1 past, under two at 5 past. It goes through ringing ears, pressing, bleeding at the ears and crushed, and eases over a day or two once they are up. Its label shows the pressure here and what they stand.
+- **PitGear**, a mod extension for apparel (`pressure`, `air`, and `warm` and `cool` for the temperature round), is what the pit suits will carry.
+- **The buttons say it.** Dive, Surface and Down the hole now list each colonist's air left and the pressure they can stand. Down the hole also gives the pressure below, how much faster air goes there, and how many minutes of waiting the way back up will take. The arithmetic of a deep dive is in front of the player before they go.
+- Bare, a party can do layer 1 easily and layer 2 just about. Layer 3 needs more air, and layer 4 needs more air and something against the pressure.
