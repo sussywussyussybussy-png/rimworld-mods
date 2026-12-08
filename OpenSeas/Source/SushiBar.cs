@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LATE HANG (LateHangDue, LateHanger, SendLateHang, LateHang; JobDriver_HangNoren, OS_HangNoren; the "Hang the curtain"
+// gizmo). A bar that opened in its hours with its curtain still inside (the host slept through the opening hour, or
+// nobody set the counter out) can hang it late from a gizmo on the bar: the host if fit, else the apprentice, else the
+// nearest free colonist walks to the noren and spends five seconds hanging it. From then on it counts as hung for the
+// day, as if the counter had been set out with it. A note says it went up late. Only while the bar is open and in its
+// hours, with "Set out the counter at opening" ticked and a noren within six cells.
+//
 // CURTAIN FOLDED (Building_Noren; BarMap.DrawNorenBundle; DrawCrests). While a bar's noren is taken in (CURTAIN IN,
 // CURTAIN OUT: from closing until the counter is set out), the noren within six cells of it draws as its bare rod
 // (Noren_In), without the house crest, and the folded curtain lies on the bar's counter (NorenBundle), so the player
@@ -6392,6 +6399,51 @@ namespace OpenSeas
         public bool norenOut = true;
         public int norenNight = -1;
         public bool NorenUp { get { return !setOut || norenOut; } }
+
+        // LATE HANG
+        public bool LateHangDue { get { return setOut && !norenOut && Spawned && open && Hours && BarProgress.NorenNear(this); } }
+        Thing NorenThing()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Noren");
+            if (def == null || !Spawned) return null;
+            Thing best = null;
+            float bestD = 9999f;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+            {
+                float d = t.Position.DistanceTo(Position);
+                if (d <= BarProgress.DecorRadius && d < bestD) { best = t; bestD = d; }
+            }
+            return best;
+        }
+        Pawn LateHanger(Thing noren)
+        {
+            if (noren == null) return null;
+            if (host != null && host.Spawned && host.Map == Map && Fit(host, Map) && host.CanReach(noren, PathEndMode.Touch, Danger.Some)) return host;
+            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && Fit(apprentice, Map) && apprentice.CanReach(noren, PathEndMode.Touch, Danger.Some)) return apprentice;
+            Pawn best = null;
+            float bestD = 9999f;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!Fit(p, Map) || !p.CanReach(noren, PathEndMode.Touch, Danger.Some)) continue;
+                float d = p.Position.DistanceTo(noren.Position);
+                if (d < bestD) { best = p; bestD = d; }
+            }
+            return best;
+        }
+        void SendLateHang()
+        {
+            JobDef def = DefDatabase<JobDef>.GetNamedSilentFail("OS_HangNoren");
+            Thing noren = NorenThing();
+            Pawn p = LateHanger(noren);
+            if (def == null || p == null || !LateHangDue) return;
+            p.jobs.StartJob(JobMaker.MakeJob(def, noren, this), JobCondition.InterruptForced, null, true, true);
+        }
+        public void LateHang(Pawn by)
+        {
+            if (!LateHangDue) return;
+            norenOut = true;
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "Curtain hung (late)", new Color(0.7f, 0.8f, 1f), 3.5f);
+        }
 
         void NorenWatch()
         {
@@ -12969,6 +13021,20 @@ if (BarProgress.FishOfDay != null)
                 if (artist == null) paint.Disable("Needs a free colonist with Artistic 8 or better, fit and on the map.");
                 yield return paint;
             }
+            if (LateHangDue)
+            {
+                // LATE HANG
+                Pawn hanger = LateHanger(NorenThing());
+                Command_Action hang = new Command_Action
+                {
+                    defaultLabel = "Hang the curtain",
+                    defaultDesc = "The bar opened with its noren still inside. Send someone to hang it now: a five second job. From then on it takes the edge off every diner's wait, as if it had gone up at opening." + (hanger != null ? "\n\nWho: " + hanger.LabelShort : ""),
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/Noren", false) ?? BaseContent.BadTex,
+                    action = delegate { SendLateHang(); }
+                };
+                if (hanger == null) hang.Disable("Nobody fit to serve can reach the noren.");
+                yield return hang;
+            }
             if (Spawned && NotesToRead)
             {
                 // READ THE NOTES
@@ -16270,6 +16336,31 @@ if (!DrawStars(bar, screen))
             fish.defaultCompleteMode = ToilCompleteMode.Never;
             fish.handlingFacing = true;
             yield return fish;
+        }
+    }
+
+    // LATE HANG: walk to the noren (target A) and hang it for the bar (target B), five seconds.
+    public class JobDriver_HangNoren : JobDriver
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            this.FailOnDespawnedOrNull(TargetIndex.B);
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+            Toil hang = Toils_General.Wait(300, TargetIndex.A);
+            hang.WithProgressBarToilDelay(TargetIndex.A);
+            yield return hang;
+            Toil done = ToilMaker.MakeToil("OS_HangNoren");
+            done.initAction = delegate
+            {
+                Building_SushiBar bar = job.targetB.Thing as Building_SushiBar;
+                try { if (bar != null) bar.LateHang(pawn); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the late hang: " + e, 81223890); }
+            };
+            done.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return done;
         }
     }
 

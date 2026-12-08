@@ -7917,4 +7917,13 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- LATE HANG (round 471; Building_SushiBar.SendLateHang, JobDriver_HangNoren): the noren hung after opening. -->
+  <JobDef>
+    <defName>OS_HangNoren</defName>
+    <driverClass>OpenSeas.JobDriver_HangNoren</driverClass>
+    <reportString>hanging the curtain, late.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
 </Defs>
