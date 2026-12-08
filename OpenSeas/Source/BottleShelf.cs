@@ -46,7 +46,7 @@ namespace OpenSeas
                         if (w.bottleKeepers[i] == null) continue;
                         if (names.Length > 0) names.Append(", ");
                         int left = Regulars.BottleLeft(i);
-                        names.Append(w.bottleKeepers[i].LabelShort + " (" + left + (left == 1 ? " pour" : " pours") + " left)");
+                        names.Append(w.bottleKeepers[i].LabelShort + " (" + left + (left == 1 ? " pour" : " pours") + " left" + (Regulars.Dusty(i) ? ", dusty" : "") + ")");      // DUSTY BOTTLE
                     }
                     sb.AppendLine("Bottles kept: " + n + (n > Most ? " (" + Most + " shown)" : "") + " (beauty +" + (2 * Mathf.Min(Most, n)) + ")");
                     if (names.Length > 0) sb.AppendLine("For: " + names);

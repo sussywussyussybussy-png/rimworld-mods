@@ -126,6 +126,8 @@ namespace OpenSeas
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
+        public List<int> bottlePoured = new List<int>();       // DUSTY BOTTLE: the tick each kept bottle was last poured from
+        public List<int> bottleWord = new List<int>();         // DUSTY BOTTLE: the tick its keeper was sent word (-1: not)
         public List<Pawn> bottleKeepers = new List<Pawn>();    // regulars with a bottle of sake kept behind the bar
         // A CARD FROM THE BAR (missed, missedDay, missedBar, cardDue, cardCalled): the regular whose birthday was last
         // missed, the day it was, the bar that missed it, and when they answer the card (-1: none sent).
@@ -848,6 +850,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref poachPrice, "poachPrice");
             Scribe_Collections.Look(ref bottleKeepers, "bottleKeepers", LookMode.Reference);
             Scribe_Collections.Look(ref bottleLeft, "bottleLeft", LookMode.Value);
+            Scribe_Collections.Look(ref bottlePoured, "osBottlePoured", LookMode.Value);
+            Scribe_Collections.Look(ref bottleWord, "osBottleWord", LookMode.Value);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
             Scribe_Values.Look(ref birthdaysMissed, "birthdaysMissed");
@@ -2252,7 +2256,7 @@ namespace OpenSeas
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
             BottleSync(w);
             for (int i = w.bottleKeepers.Count - 1; i >= 0; i--)
-                if (w.bottleKeepers[i] == null || !w.regulars.Contains(w.bottleKeepers[i])) { w.bottleKeepers.RemoveAt(i); w.bottleLeft.RemoveAt(i); }
+                if (w.bottleKeepers[i] == null || !w.regulars.Contains(w.bottleKeepers[i])) DropBottle(w, i);
             return w.bottleKeepers.Contains(p);
         }
 
@@ -2262,11 +2266,11 @@ namespace OpenSeas
             if (w == null || p == null) return;
             if (w.bottleKeepers == null) w.bottleKeepers = new List<Pawn>();
             BottleSync(w);
-            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) { w.bottleKeepers.Add(p); w.bottleLeft.Add(BottlePours); } }
+            if (keep) { if (!w.bottleKeepers.Contains(p) && w.regulars.Contains(p)) { w.bottleKeepers.Add(p); w.bottleLeft.Add(BottlePours); w.bottlePoured.Add(Find.TickManager.TicksGame); w.bottleWord.Add(-1); } }
             else
             {
                 int at = w.bottleKeepers.IndexOf(p);
-                if (at >= 0) { w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at); }
+                if (at >= 0) DropBottle(w, at);
             }
         }
 
@@ -2279,6 +2283,73 @@ namespace OpenSeas
             if (w.bottleLeft == null) w.bottleLeft = new List<int>();
             while (w.bottleLeft.Count < w.bottleKeepers.Count) w.bottleLeft.Add(BottlePours / 2);
             while (w.bottleLeft.Count > w.bottleKeepers.Count) w.bottleLeft.RemoveAt(w.bottleLeft.Count - 1);
+            if (w.bottlePoured == null) w.bottlePoured = new List<int>();
+            if (w.bottleWord == null) w.bottleWord = new List<int>();
+            while (w.bottlePoured.Count < w.bottleKeepers.Count) w.bottlePoured.Add(Find.TickManager.TicksGame);       // DUSTY BOTTLE: older bottles count from now
+            while (w.bottlePoured.Count > w.bottleKeepers.Count) w.bottlePoured.RemoveAt(w.bottlePoured.Count - 1);
+            while (w.bottleWord.Count < w.bottleKeepers.Count) w.bottleWord.Add(-1);
+            while (w.bottleWord.Count > w.bottleKeepers.Count) w.bottleWord.RemoveAt(w.bottleWord.Count - 1);
+        }
+
+        static void DropBottle(BarWorld w, int at)
+        {
+            w.bottleKeepers.RemoveAt(at);
+            if (at < w.bottleLeft.Count) w.bottleLeft.RemoveAt(at);
+            if (w.bottlePoured != null && at < w.bottlePoured.Count) w.bottlePoured.RemoveAt(at);
+            if (w.bottleWord != null && at < w.bottleWord.Count) w.bottleWord.RemoveAt(at);
+        }
+
+        // DUSTY BOTTLE: a kept bottle not poured from for a quadrum gathers dust; its keeper is sent word, and comes
+        // within a few days or gives it up to the house (the bar that sent word takes its pours as house cups).
+        public const int DustyDays = 15, DustyAnswerDays = 3;
+
+        public static bool Dusty(int at)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return false;
+            BottleSync(w);
+            return at >= 0 && at < w.bottlePoured.Count && Find.TickManager.TicksGame - w.bottlePoured[at] >= DustyDays * 60000;
+        }
+
+        public static void Dust(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned) return;
+            BottleSync(w);
+            int now = Find.TickManager.TicksGame;
+            for (int i = w.bottleKeepers.Count - 1; i >= 0; i--)
+            {
+                Pawn p = w.bottleKeepers[i];
+                if (p == null) continue;
+                if (now - w.bottlePoured[i] < DustyDays * 60000) continue;
+                if (w.bottleWord[i] < 0)
+                {
+                    w.bottleWord[i] = now;
+                    Messages.Message(p.LabelShort + "'s bottle behind the bar has not been poured from in a quadrum and is gathering dust. Word has been sent to them: they have a few days to come for it, or it goes to the house.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (now - w.bottleWord[i] > DustyAnswerDays * 60000)
+                {
+                    int left = w.bottleLeft[i];
+                    DropBottle(w, i);
+                    bar.houseCups += left;
+                    Messages.Message(p.LabelShort + " never came for their dusty bottle. It has been given up to the house: " + left + (left == 1 ? " cup" : " cups") + " added to " + bar.Label + "'s own bottle.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (!p.Dead && !p.Spawned && bar.open && bar.Hours && Regulars.Bring(bar, p))
+                {
+                    Poured(w, i);       // they came: the dust is wiped off
+                    Messages.Message(p.LabelShort + " has come to " + bar.Label + " for their dusty bottle, and wiped it off.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+        }
+
+        // DUSTY BOTTLE: a pour, or a refill, wipes the dust off
+        static void Poured(BarWorld w, int at)
+        {
+            if (at < 0) return;
+            w.bottlePoured[at] = Find.TickManager.TicksGame;
+            w.bottleWord[at] = -1;
         }
 
         // One pour from this keeper's bottle; true if that was the last of it (the bottle is then gone).
@@ -2290,8 +2361,9 @@ namespace OpenSeas
             int at = w.bottleKeepers.IndexOf(p);
             if (at < 0) return false;
             w.bottleLeft[at]--;
+            Poured(w, at);
             if (w.bottleLeft[at] > 0) return false;
-            w.bottleKeepers.RemoveAt(at); w.bottleLeft.RemoveAt(at);
+            DropBottle(w, at);
             return true;
         }
 
@@ -2312,7 +2384,7 @@ namespace OpenSeas
             if (w == null || p == null) return;
             BottleSync(w);
             int at = w.bottleKeepers.IndexOf(p);
-            if (at >= 0) w.bottleLeft[at] = BottlePours;
+            if (at >= 0) { w.bottleLeft[at] = BottlePours; Poured(w, at); }
         }
 
         public static int BottleLeft(int at)

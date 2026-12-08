@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// DUSTY BOTTLE (Regulars.Dust, Dusty; BarWorld.bottlePoured, bottleWord; Dust from BarTick; BarMap.DrawShelves). A
+// kept bottle not poured from for a quadrum (fifteen days) gathers dust: it is drawn greyer on the shelf and its
+// keeper is sent word (a message). Over the next three days, whenever a bar is open and there are visitors to come
+// with, they are brought to it, and coming wipes the dust off (so does a pour, or a refill). If they have not come in that
+// time the bottle is given up to the house: its pours go into the house's own bottle at the bar that checked, and
+// a message says so. The shelf's inspect pane marks a dusty bottle. Bottles kept before this count from now.
+//
 // REFILL (in Finished, the kept bottle's pour; Regulars.BottleLeftOf, RefillBottle). A regular pouring the last of
 // their kept bottle buys the next one on that visit if there is sake in the bar's stock: one bottle is taken from
 // the stock and charged with the drink at the bottle's price, and the new bottle takes the old one's place on the
@@ -8928,6 +8935,8 @@ namespace OpenSeas
             if (SetOutPending) return;                  // OPENING UP: nobody is seated until the counter is set
             try { SendOff(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the caravan send-off: " + e, 81223568); }
+            try { if (this.IsHashIntervalTick(2500)) Regulars.Dust(this); }      // DUSTY BOTTLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dusty bottle: " + e, 81223940); }
             try { if (this.IsHashIntervalTick(60)) Candle(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the birthday candle: " + e, 81223592); }
             if (AnySeated) CallHost();
@@ -16541,6 +16550,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static Material[] bottleMats;
         static ThingDef shelfDef;
         static bool shelfLooked;
+        static Material[] dustMats;       // DUSTY BOTTLE
+
         void DrawShelves()
         {
             if (!shelfLooked) { shelfLooked = true; shelfDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BottleShelf.DefName); }
@@ -16569,7 +16580,19 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     float z = at.z + (k < 3 ? 0.2f : -0.2f);
                     // NAME TAGS ON THE BOTTLES: a bottle with two pours or fewer left leans
                     Quaternion lean = Regulars.BottleLeft(k) <= 2 ? Quaternion.AngleAxis(24f, Vector3.up) : Quaternion.identity;
-                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bottleMats[k % 3], 0);
+                    Material bm = bottleMats[k % 3];
+                    if (Regulars.Dusty(k))       // DUSTY BOTTLE: drawn greyer
+                    {
+                        if (dustMats == null)
+                            dustMats = new Material[]
+                            {
+                                MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.58f, 0.6f, 0.56f)),
+                                MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.7f, 0.68f, 0.64f)),
+                                MaterialPool.MatFrom("OpenSeas/Cooking/ShelfBottle", ShaderDatabase.Transparent, new Color(0.56f, 0.58f, 0.64f))
+                            };
+                        bm = dustMats[k % 3];
+                    }
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bm, 0);
                 }
             }
         }
