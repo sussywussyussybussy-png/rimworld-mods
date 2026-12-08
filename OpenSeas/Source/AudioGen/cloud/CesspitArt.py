@@ -691,6 +691,28 @@ def _feature(kind, rnd):
                 d.polygon([(cx, cy), (cx + 26, cy - 4), (cx + 28, cy + 16), (cx + 3, cy + 20)], fill=(240, 228, 196, 255), outline=(120, 90, 60, 255))
                 d.line([(cx + 5, cy + 5), (cx + 22, cy + 2)], fill=(130, 80, 50, 255), width=2)
                 d.line([(cx + 6, cy + 11), (cx + 20, cy + 9)], fill=(130, 80, 50, 255), width=1)
+    elif kind == 'PaleCook':
+        # round 608: a tall pale figure seen from behind, in a long apron and a tall white hat, stirring with a ladle;
+        # a little too tall, its arms a little too long, the edges going faint into the water
+        cx = rnd.randint(94, 106); top = rnd.randint(16, 26); pale = (226, 232, 236)
+        fig = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(fig)
+        g.rounded_rectangle([cx - 14, top, cx + 14, top + 34], 10, fill=(250, 250, 252, 255), outline=OUTLINE, width=4)   # the hat
+        g.ellipse([cx - 16, top + 28, cx + 16, top + 58], fill=pale + (255,), outline=OUTLINE, width=4)                     # the back of the head
+        g.polygon([(cx - 26, top + 60), (cx + 26, top + 60), (cx + 34, 196), (cx - 34, 196)], fill=(196, 204, 214, 255), outline=OUTLINE)   # the coat
+        g.polygon([(cx - 22, top + 74), (cx + 22, top + 74), (cx + 28, 196), (cx - 28, 196)], fill=(244, 244, 240, 255), outline=OUTLINE)   # the apron, from behind: its strings
+        g.line([(cx - 20, top + 96), (cx + 20, top + 96)], fill=(180, 180, 176, 255), width=4)
+        g.line([(cx, top + 96), (cx - 8, top + 118)], fill=(180, 180, 176, 255), width=3); g.line([(cx, top + 96), (cx + 9, top + 116)], fill=(180, 180, 176, 255), width=3)
+        side = rnd.choice([-1, 1])
+        arm = [(cx + side * 24, top + 64), (cx + side * 46, top + 110), (cx + side * 52, top + 156)]                      # a long arm, down to the pot
+        g.line(arm, fill=OUTLINE, width=13); g.line(arm, fill=(196, 204, 214, 255), width=8)
+        g.line([(cx + side * 52, top + 150), (cx + side * 60, top + 186)], fill=(150, 150, 160, 255), width=4)            # the ladle
+        g.ellipse([cx + side * 60 - 8, top + 180, cx + side * 60 + 8, top + 192], fill=(150, 150, 160, 255), outline=OUTLINE, width=2)
+        a = fig.split()[3].point(lambda v: int(v * 0.82))
+        fig.putalpha(a)
+        fade = Image.new('L', (S, S), 255); fd = ImageDraw.Draw(fade)
+        for k in range(30): fd.line([(0, 196 - k), (S, 196 - k)], fill=int(255 * k / 30.0))                                 # going faint at the feet
+        fig.putalpha(Image.composite(fig.split()[3], Image.new('L', (S, S), 0), fade))
+        im.alpha_composite(fig)
     return im
 
 
@@ -919,7 +941,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook']
 
 def features():
     import os

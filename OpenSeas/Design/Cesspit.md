@@ -332,6 +332,9 @@ What it means for the build:
 - A recipe card for a dish that does not exist yet: Bank reads it and is upset, and the next imagining is free.
 - The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.
 - A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
+- The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
+- Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
+- A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
 
 ## Done
 
@@ -910,3 +913,9 @@ The drowned kitchen has dressers now: on its first tick the layer puts up four o
 A diver standing at a dresser has a one-in-four chance every few seconds to find an old recipe card in it, one card per dresser.
 The card teaches the pit sushi counter one creature's next dish, as if Bank had imagined it, without Bank and without touching Bank's five-day wait (new PitImagine.FromCard). It picks among creatures the colony has seen in the Pit Log, preferring those imagined least, and runs the usual imagining checkpoints.
 A letter shows the card: the creature, the dish, its description and which counter bill to use.
+
+### Round 608, The pale cook
+The drowned kitchen's night shift now has a cook. Once a night, after ten, a tall pale figure in an apron and a white hat (new feature OS_PitFeature_PaleCook, faint at the feet, with its own art) stands at the stove farthest from the divers, back turned, stirring.
+Whoever walks within seven cells of it meets it. A diver with Cooking 12 or more is let stand beside it: it nods without turning round, leaves a lavish plate, teaches a great deal of cooking (2000 experience) and they are proud of it (+8 for six days, with a letter).
+Anybody else finds nobody there, only the plate, still warm, and the fire turned down (-3 for a day).
+If nobody goes near it by morning it is simply gone and the plate is there, as before. If every stove is near a diver, the plate is left with nobody seen, as in round 606.

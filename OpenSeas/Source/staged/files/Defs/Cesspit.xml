@@ -716,6 +716,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_PaleCookNodded</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the pale cook nodded to me</label>
+        <description>It let me stand beside it at the stove and watch. It never turned round. Then it nodded. I do not know what it was, but it thought I was worth showing, and I will be a better cook for the rest of my life.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PaleCookGone</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>nobody at the stove</label>
+        <description>There was somebody at the far stove, I saw them, stirring. I walked over and there was nobody, only a plate, still warm. Somebody had just turned the fire down.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8259,6 +8283,26 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.8,1.8)</drawSize>
     </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaleCook</defName>
+    <label>pale cook</label>
+    <description>Somebody tall and pale in a long apron and a tall white hat, standing at a drowned stove with their back to you, stirring a pot. They do not turn round. Walk over and see.</description>
+    <destroyable>true</destroyable>
+    <passability>Standable</passability>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaleCook</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(230,240,255,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">

@@ -6,6 +6,7 @@
 //    stoves: a fine meal (now and then a lavish one), still warm. A message says where.
 //  - THE STOCKPOT TURTLE (the rare visitor): divers within eight cells of it smell what is simmering in its shell
 //    (+5). Butchered, it gives the meals that were in it (PitKeepsakes).
+//    Round 608: the plate is left by the pale cook (see NightShift).
 //  - THE RECIPE SHELVES (round 607). The first time the layer ticks, four old kitchen dressers are put up beside
 //    stoves. A diver who stands at one searches it (one chance in four every few seconds) and finds an old recipe card:
 //    the pit sushi counter learns one creature's next dish, as if Bank had imagined it (PitImagine.FromCard). Each
@@ -92,21 +93,92 @@ namespace OpenSeas
             }
         }
 
+        // THE PALE COOK (round 608). The night shift has a cook. Once a night, after ten, a tall pale figure in an apron
+        // stands at the stove farthest from the divers, with its back to them, stirring. Whoever walks within seven cells
+        // of it meets it:
+        //  - a diver who can really cook (Cooking 12 or more) is let stand beside it a moment. It nods, without turning
+        //    round, and leaves them a lavish plate and a great deal of cooking, and they are proud of it (+8);
+        //  - anybody else finds nobody there, only the plate, still warm, and the stove's fire low (-3, unnerved).
+        // If nobody goes near it by morning it is simply gone, and the plate is there (as in round 606).
+        public const string Cook = "OS_PitFeature_PaleCook";
+        public const float Meet = 7f, Lesson2 = 2000f;
+        public const int Worthy = 12;
+
         static void NightShift(Map map, List<Thing> stoves, IReadOnlyList<Pawn> ours, PitMapMemory mem)
         {
-            if (stoves.Count == 0 || ours.Count == 0) return;
+            ThingDef cookDef = DefDatabase<ThingDef>.GetNamedSilentFail(Cook);
             int hour = GenLocalDate.HourOfDay(PitBiomes.Clock() ?? map);      // the layer keeps the surface's hours
-            if (hour < 22 && hour >= 6) return;
+            bool night = hour >= 22 || hour < 6;
+            List<Thing> cooks = cookDef == null ? new List<Thing>() : map.listerThings.ThingsOfDef(cookDef);
+            for (int i = cooks.Count - 1; i >= 0; i--)
+            {
+                Thing c = cooks[i];
+                Pawn met = null;
+                for (int j = 0; j < ours.Count; j++)
+                    if (!ours[j].Downed && ours[j].Position.InHorDistOf(c.Position, Meet)) { met = ours[j]; break; }
+                if (met != null) Met(map, c, met);
+                else if (!night) Gone(map, c);
+            }
+            if (stoves.Count == 0 || ours.Count == 0 || !night) return;
             // the night is named by the day it began on
-            int night = GenDate.DaysPassed - (hour < 6 ? 1 : 0);
-            if (mem.plateNight == night) return;
-            mem.plateNight = night;
-            Thing stove = stoves.RandomElement();
-            ThingDef meal = Rand.Chance(LavishChance) ? DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish") : ThingDefOf.MealFine;
+            int named = GenDate.DaysPassed - (hour < 6 ? 1 : 0);
+            if (mem.plateNight == named) return;
+            mem.plateNight = named;
+            // the stove farthest from anyone
+            Thing far = null; float best = -1f;
+            for (int i = 0; i < stoves.Count; i++)
+            {
+                float near = float.MaxValue;
+                for (int j = 0; j < ours.Count; j++) near = Math.Min(near, stoves[i].Position.DistanceToSquared(ours[j].Position));
+                if (near > best) { best = near; far = stoves[i]; }
+            }
+            IntVec3 at;
+            if (cookDef != null && best > Meet * Meet * 2f
+                && CellFinder.TryFindRandomCellNear(far.Position, map, 2, c => c.Standable(map) && c.GetFirstBuilding(map) == null, out at))
+            {
+                Thing cook = GenSpawn.Spawn(ThingMaker.MakeThing(cookDef), at, map, Rot4.North);
+                Messages.Message("There is somebody at the far stoves of the drowned kitchen: tall, pale, in an apron, with their back to you, stirring.", new LookTargets(cook), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            Plate(map, far.Position, Rand.Chance(LavishChance));
+            Messages.Message("Somebody has left a plate on one of the drowned kitchen's stoves, still warm. Nobody saw who.", new LookTargets(far), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Plate(Map map, IntVec3 at, bool lavish)
+        {
+            ThingDef meal = lavish ? DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish") : ThingDefOf.MealFine;
             if (meal == null) meal = ThingDefOf.MealFine;
             Thing plate = ThingMaker.MakeThing(meal);
-            if (!GenPlace.TryPlaceThing(plate, stove.Position, map, ThingPlaceMode.Near)) return;
-            Messages.Message("Somebody has left a plate on one of the drowned kitchen's stoves: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(meal.label) + ", still warm. Nobody saw who.", new LookTargets(plate), MessageTypeDefOf.PositiveEvent, false);
+            return GenPlace.TryPlaceThing(plate, at, map, ThingPlaceMode.Near) ? plate : null;
+        }
+
+        static void Met(Map map, Thing cook, Pawn p)
+        {
+            IntVec3 at = cook.Position;
+            SkillRecord sk = p.skills == null ? null : p.skills.GetSkill(SkillDefOf.Cooking);
+            bool worthy = sk != null && !sk.TotallyDisabled && sk.Level >= Worthy;
+            cook.Destroy(DestroyMode.Vanish);
+            Thing plate = Plate(map, at, worthy || Rand.Chance(LavishChance));
+            if (worthy)
+            {
+                sk.Learn(Lesson2, true);
+                PitThoughts.Give(p, "OS_PitThought_PaleCookNodded");
+                Find.LetterStack.ReceiveLetter("The pale cook", p.LabelShort + " went up to the far stove, and the pale cook let them stand beside it. It did not turn round. It went on stirring, and " + p.LabelShort + " watched its hands, and understood something about cooking that they will not be able to put into words.\n\nThen it nodded, once, and when " + p.LabelShort + " looked up from the pot it was not there. There is a plate on the stove, and it is for them.",
+                    LetterDefOf.PositiveEvent, plate != null ? new LookTargets(plate) : new LookTargets(p));
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_PaleCookGone");
+                Messages.Message(p.LabelShort + " walks over to the far stove. There is nobody there: only a plate, still warm, and the fire low in the box, as if somebody had just turned it down.", plate != null ? new LookTargets(plate) : new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        static void Gone(Map map, Thing cook)
+        {
+            IntVec3 at = cook.Position;
+            cook.Destroy(DestroyMode.Vanish);
+            Thing plate = Plate(map, at, Rand.Chance(LavishChance));
+            if (plate != null) Messages.Message("Morning in the drowned kitchen. Whoever was at the far stoves has gone, and left a plate: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(plate.def.label) + ", still warm.", new LookTargets(plate), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }
