@@ -1206,6 +1206,10 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// RUNNER (Runner, in DinnerBell). With a dinner bell and an apprentice, the apprentice runs for the plate when the
+// cook rings, if they are awake, free and not already hauling or cooking, so the host stays at the counter and
+// service does not stop. Otherwise the host goes, as before.
+//
 // THE DINNER BELL (OS_DinnerBell; BarProgress.DinnerBellNear; DinnerBell in BarTick; bellAt; OS_Bar_HandBell).
 // A hand bell within six cells of the bar. The bar only serves what lies in its stock ring, so a plate a
 // diner is waiting for that is finished at a far stove sits there until a hauler gets round to it. With the
@@ -12141,12 +12145,25 @@ if (BarProgress.FishOfDay != null)
 
         // THE DINNER BELL: a plate somebody is waiting for lies outside the ring; the host fetches it.
         int bellAt = -99999;
+        // RUNNER: who fetches a plate at the bell. The apprentice, if there is one, awake and free on this map and not
+        // already hauling or cooking; otherwise the host as before (if not already hauling or cooking).
+        Pawn Runner()
+        {
+            Pawn a = apprentice;
+            if (a != null && !a.Dead && a.Spawned && a.Map == Map && !a.Downed && !a.Drafted && !a.InMentalState && a.Awake()
+                && a.CurJobDef != JobDefOf.HaulToCell && a.CurJobDef != JobDefOf.DoBill && !(a.needs != null && a.needs.food != null && a.needs.food.Starving))
+                return a;
+            if (host.CurJobDef == JobDefOf.HaulToCell || host.CurJobDef == JobDefOf.DoBill) return null;
+            return host;
+        }
+
         void DinnerBell()
         {
             if (!Spawned || !open || !HostAvailable) return;
             int now = Find.TickManager.TicksGame;
             if (now - bellAt < 600) return;
-            if (host.CurJobDef == JobDefOf.HaulToCell || host.CurJobDef == JobDefOf.DoBill) return;
+            Pawn runner = Runner();      // RUNNER: the apprentice fetches it if free, so the host stays at the counter
+            if (runner == null) return;
             if (!BarProgress.DinnerBellNear(this)) return;
             List<int> unmet = Unmet();
             if (unmet.Count == 0) return;
@@ -12161,7 +12178,7 @@ if (BarProgress.FishOfDay != null)
                 if (!unmet.Contains(Diners.StyleOf(t.def)) || t.IsForbidden(Faction.OfPlayer)) continue;
                 float d = t.Position.DistanceToSquared(Position);
                 if (d <= StockRadius * StockRadius || d >= bestD) continue;
-                if (!host.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
+                if (!runner.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
                 best = t; bestD = d;
             }
             if (best == null) return;
@@ -12169,7 +12186,7 @@ if (BarProgress.FishOfDay != null)
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, 3.9f, true))
             {
                 if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstItem(map) != null) continue;
-                if (!host.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                if (!runner.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
                 put = c; break;
             }
             if (!put.IsValid) return;
@@ -12177,11 +12194,11 @@ if (BarProgress.FishOfDay != null)
             job.count = 1;
             job.haulMode = HaulMode.ToCellNonStorage;
             job.playerForced = true;
-            if (!host.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return;
+            if (!runner.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return;
             bellAt = now;
             Sound("OS_Bar_HandBell");
             MoteMaker.ThrowText(best.DrawPos, map, "Order up!", new Color(1f, 0.9f, 0.5f), 3.5f);
-            MoteMaker.ThrowText(host.DrawPos, map, "Coming", new Color(0.9f, 0.9f, 0.9f), 3.5f);
+            MoteMaker.ThrowText(runner.DrawPos, map, runner == host ? "Coming" : "Running for it", new Color(0.9f, 0.9f, 0.9f), 3.5f);
         }
 
         void RushOrder()
