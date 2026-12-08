@@ -2255,6 +2255,27 @@ def evercoal():
     im.save(OUT + 'PitEverCoal.png')
 
 
+def losttrunk():
+    # round 727: a steamer trunk three-quarter on, brown canvas body, a darker domed lid, brass corners, two leather
+    # straps over it, and a brown paper label on a string at the handle
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([18, 58, 104, 108], fill=(150, 110, 70, 255), outline=OUTLINE, width=4)                   # body
+    d.polygon([(104, 58), (116, 48), (116, 98), (104, 108)], fill=(118, 84, 52, 255), outline=OUTLINE)     # side
+    d.chord([18, 30, 104, 86], 180, 360, fill=(110, 74, 46, 255), outline=OUTLINE, width=4)                # lid
+    d.polygon([(104, 58), (116, 48), (110, 38), (98, 40)], fill=(92, 62, 38, 255), outline=OUTLINE)
+    d.line([(18, 58), (104, 58)], fill=OUTLINE, width=3)
+    for x in (40, 80):                                                                                   # straps
+        d.rectangle([x - 5, 34, x + 5, 108], fill=(70, 44, 28, 255), outline=OUTLINE, width=2)
+        d.rectangle([x - 6, 62, x + 6, 70], fill=(220, 180, 80, 255), outline=OUTLINE, width=1)
+    for (x, y) in ((18, 108), (104, 108), (18, 58), (104, 58)):                                           # corners
+        d.rectangle([x - 5, y - 5, x + 5, y + 5], fill=(222, 184, 80, 255), outline=OUTLINE, width=1)
+    d.line([(60, 58), (60, 76)], fill=(40, 30, 20, 255), width=2)
+    d.polygon([(56, 76), (70, 74), (72, 92), (58, 94)], fill=(204, 170, 120, 255), outline=OUTLINE)       # label
+    for k in range(3): d.line([(60, 80 + k * 4), (68, 79 + k * 4)], fill=OUTLINE, width=1)
+    im.save(OUT + 'PitLostTrunk.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2283,5 +2304,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

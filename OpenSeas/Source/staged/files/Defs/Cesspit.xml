@@ -10991,6 +10991,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
+  <!-- round 727: the lost luggage, found by following a tail-lamp snail (PitStation, CompUseEffect_PitTrunk) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLostTrunk</defName>
+    <label>lost luggage</label>
+    <description>A steamer trunk from a siding of the drowned railway station, brown canvas over wood with brass corners and two leather straps, and a brown paper label tied to the handle: LEFT LUGGAGE, UNCLAIMED. A tail-lamp snail led a diver to it. It is heavy, and something in it shifts.\n\nOpened at home, it has silver in it, and old clothes, and platform tickets, and sometimes a snow globe.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostTrunk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Mass>8</Mass>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Open the lost luggage</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitTrunk</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

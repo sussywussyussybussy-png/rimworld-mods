@@ -32,6 +32,10 @@
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
+//  - LOST LUGGAGE (round 727). At night, a diver who keeps beside a tail-lamp snail (within Reach) LampLooks looks
+//    follows its little red lamp down the line to the lost luggage, once a dive (trunkFound): a steamer trunk
+//    (OS_PitLostTrunk) set down by the snail. Opened at home (CompUseEffect_PitTrunk): silver, an old coat or hat or
+//    shirt, a platform ticket or two, and sometimes a snow globe from somewhere nobody has heard of.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -45,7 +49,8 @@ namespace OpenSeas
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
-        public const string SignalDef = "Fish_Pit_SignalRay";
+        public const string SignalDef = "Fish_Pit_SignalRay", LampDef = "Fish_Pit_TailLampSnail", TrunkDef = "OS_PitLostTrunk";
+        public const int LampLooks = 3;
         public const int SignalLooks = 2;
         public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe", CoalDef = "OS_PitEverCoal";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
@@ -81,6 +86,7 @@ namespace OpenSeas
             }
             Porters(map, mem);
             if (!mem.signalGreen) Signal(map, mem, boards);
+            if (!mem.trunkFound) Luggage(map, mem);
             if (!mem.teaUp && GenLocalDate.HourOfDay(map) == TeaHour)
             {
                 mem.teaUp = true;
@@ -203,6 +209,38 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- lost luggage (round 727)
+        static void Luggage(Map map, PitMapMemory mem)
+        {
+            ThingDef trunk = DefDatabase<ThingDef>.GetNamedSilentFail(TrunkDef);
+            if (trunk == null) return;
+            var snails = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == LampDef) snails.Add(f);
+            }
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn snail = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, Reach)) { snail = snails[i]; break; }
+                if (snail == null) { mem.lampFollow.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.lampFollow.TryGetValue(p.thingIDNumber, out n);
+                mem.lampFollow[p.thingIDNumber] = ++n;
+                if (n < LampLooks) { if (Rand.Chance(0.5f)) MoteMaker.ThrowText(snail.DrawPos, map, "*a little red light*", 2f); continue; }
+                mem.lampFollow.Clear();
+                mem.trunkFound = true;
+                Thing t = ThingMaker.MakeThing(trunk);
+                GenPlace.TryPlaceThing(t, snail.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(t.DrawPos, map, "*LEFT LUGGAGE*", 4f);
+                Messages.Message(p.LabelShort + " has followed a tail-lamp snail's little red light down the line in the dark, slowly, the way the last carriage's lamp goes away down a line, past the end of the platforms, to a siding, and a heap of drowned luggage, and on top of it a steamer trunk with a brown paper label: LEFT LUGGAGE, UNCLAIMED. Bring it home and open it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         // ---------------------------------------------------------------- the tea room (round 722)
         static void Tea(Map map, List<Thing> boards)
         {
@@ -233,6 +271,8 @@ namespace OpenSeas
             }
             return 0f;
         }
+
+        public static string Place() { return Places[Rand.Range(0, Places.Length)]; }
 
         static string Hour(int h) { return (h < 10 ? "0" : "") + h + ":00"; }
 
@@ -332,6 +372,48 @@ namespace OpenSeas
         {
             if (place.NullOrEmpty()) return null;
             return "A present from " + place + (rider.NullOrEmpty() ? "." : ", brought back on the drowned train by " + rider + ".");
+        }
+    }
+
+    // Opening the lost luggage at home (round 727).
+    public class CompUseEffect_PitTrunk : CompUseEffect
+    {
+        static readonly string[] Clothes = { "Apparel_Duster", "Apparel_CollarShirt", "Apparel_BowlerHat", "Apparel_CowboyHat", "Apparel_Pants" };
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                IntVec3 at = usedBy.PositionHeld;
+                var found = new List<Thing>(); var words = new List<string>();
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver); silver.stackCount = Rand.RangeInclusive(80, 160);
+                found.Add(silver); words.Add(silver.stackCount + " silver in a tobacco tin");
+                ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(Clothes[Rand.Range(0, Clothes.Length)]);
+                if (cd != null)
+                {
+                    Thing c = ThingMaker.MakeThing(cd, cd.MadeFromStuff ? GenStuff.DefaultStuffFor(cd) : null);
+                    CompQuality q = c.TryGetComp<CompQuality>();
+                    if (q != null) q.SetQuality(Rand.Bool ? QualityCategory.Good : QualityCategory.Normal, ArtGenerationContext.Outsider);
+                    found.Add(c); words.Add(Find.ActiveLanguageWorker.WithIndefiniteArticle(c.LabelNoCount) + ", folded, dry, smelling of mothballs");
+                }
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TicketDef);
+                if (td != null) { Thing t = ThingMaker.MakeThing(td); t.stackCount = Rand.RangeInclusive(1, 3); found.Add(t); words.Add(t.stackCount == 1 ? "a platform ticket" : t.stackCount + " platform tickets"); }
+                ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.GlobeDef);
+                if (gd != null && Rand.Chance(0.35f))
+                {
+                    Thing g = ThingMaker.MakeThing(gd);
+                    CompPitSouvenir s = g.TryGetComp<CompPitSouvenir>();
+                    if (s != null) s.place = PitStation.Place();
+                    found.Add(g); words.Add("a snow globe" + (s != null ? " from " + s.place : ""));
+                }
+                for (int i = 0; i < found.Count; i++) GenPlace.TryPlaceThing(found[i], at, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*creak*", 3f);
+                Messages.Message(usedBy.LabelShort + " has undone the straps of the lost luggage from the drowned railway station and lifted the lid, and the inside is quite dry: " + string.Join("; ", words.ToArray()) + ". Whoever it belonged to never came back for it.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening lost luggage: " + e, 81224116); }
         }
     }
 }
