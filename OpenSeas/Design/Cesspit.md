@@ -111,7 +111,7 @@ What it means for the build:
     layers 1 to 4 (floors, features, temperatures), day and night rosters, the slip-away at dusk and dawn.
 16. ~~**Creatures beyond fish, the art**~~ Done in round 533.: a drawing pipeline for other body plans (crab, octopus, jellyfish, turtle,
     seal, whale, long-necked reptile, sea scorpion, ammonite, serpent), and animal defs that are not fish items.
-17. **Hostile life**: hunters that attack divers on sight (permanent manhunters by roster), and carnivores that
+17. ~~**Hostile life**~~ Done in round 534.: hunters that attack divers on sight (permanent manhunters by roster), and carnivores that
     hunt the other life.
 18. **The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
@@ -186,6 +186,10 @@ What it means for the build:
 - The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.
 - A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
 - A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
+- A diver's lamp makes them seen from further at night; going dark (no lamp) lets them slip past the hunters.
+- Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.
+- A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
+- Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.
 
 ## Done
 
@@ -345,3 +349,6 @@ Seasonal biomes and day and night, the frame (PitBiomes.cs). Each of the four la
 
 ### Round 533, creatures beyond fish, the art and the first ten
 Creatures beyond fish, the art and the first ten (PitCreatures.cs, Source/AudioGen/cloud/CreatureArt.py). A drawing script for body plans that are not fish, in the fish's look (flat colour, dark outline, light from the upper left), with a top view and, for long bodies, a side view. Ten creatures, each an item and an animal of its own: the coral-backed crab (the reef, summer), the kelp seal (the kelp cathedral, autumn), the frostshell turtle (the ice grotto, winter; the brinicle field by day), the lamplighter octopus (the sunken city), the mourning whale (the whale fall), the rime serpent (the brinicle field, at night; it bites), the lantern jelly (the jellyfish bloom), the amber ammonite and the ironclaw sea scorpion (the amber trench; the scorpion at night), and the aurora longneck (the aurora shelf, at night). Each attacks with its own claw, sting, beak, flukes or fangs. A biome with fewer than four of its own creatures is filled out with its spring biome's life; the info card says where and when each lives.
+
+### Round 534, hostile life
+Hostile life (PitHunt.cs). Six hunters turn on a diver they see within their sight, with a clear line to them, and hunt that diver until one is dead: the rime serpent (7 cells, 11 at night), the ironclaw sea scorpion (6, 9 at night), the lamp jaw (5, 7 at night), the glassjaw (6), the blind maw (5, by feel) and the vent eel (4). A message names the creature and the diver it saw. The info card says how far each sees. Carnivores: every little while one of a layer's wild predators goes after a smaller creature near it with the game's own predator hunt (kills and eats it), and divers nearby see "hunting".

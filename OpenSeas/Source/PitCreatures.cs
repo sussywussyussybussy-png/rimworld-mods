@@ -25,6 +25,22 @@ namespace OpenSeas
 
         public static bool Drawn(string defName) { return defName != null && drawn.Contains(defName); }
 
+        // How far it sees a diver before it turns on them, in cells (0: it does not hunt divers). Night hunters see
+        // further at night; the rest see a little less.
+        public static float Sight(string defName, bool night)
+        {
+            switch (defName)
+            {
+                case "Fish_Pit_RimeSerpent": return night ? 11f : 7f;
+                case "Fish_Pit_IronclawScorpion": return night ? 9f : 6f;
+                case "Fish_Pit_LampJaw": return night ? 7f : 5f;
+                case "Fish_Pit_Glassjaw": return 6f;
+                case "Fish_Pit_BlindMaw": return 5f;         // it has no eyes: it feels for a diver, day or night
+                case "Fish_Pit_VentEel": return night ? 3f : 4f;
+            }
+            return 0f;
+        }
+
         // What its first and second attacks are called (the pattern's bite and the one after it), or null to keep them.
         public static string ToolLabel(string defName, int i)
         {
