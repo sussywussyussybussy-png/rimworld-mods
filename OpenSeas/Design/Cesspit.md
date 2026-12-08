@@ -293,7 +293,6 @@ What it means for the build:
 - Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
 - Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
@@ -312,6 +311,8 @@ What it means for the build:
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
 - Save the countdowns (a map component instead of static dictionaries) if the user finds them restarting after a load.
+- Diners at the pit bar who are served a rare visitor's dish tip far more, and the reviewers (Reviewers.cs) write about it.
+- A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
 
 ## Done
 
@@ -793,3 +794,6 @@ The looking-glass ray: a diver in sight of it sees their own face; by their beau
 Tricks of the deep (PitTricks.cs). Some tooth hermits are not: the first time a diver comes beside a tooth hermit in the black maw, one in ten is a viperfish hiding in the tooth, and it comes out hunting (a message). The clockwork snail's countdown: half a day after a clockwork snail is first on its layer it stops ticking, every bell on the field rings at once, and the rare visitor of another stratum comes to see, somewhere out of sight on the layer. (Both are remembered only while the game runs: after a load the countdown starts again.)
 The pearl dragon's hoard: when the pearl dragon comes to the pearl beds, a heap of 4 to 8 sea pearls is put somewhere out of sight on the layer for a diver to find.
 The three descriptions say so.
+
+### Round 591, eating the pit's rare ones
+Eating the pit's rare ones (PitFeast.cs, from the user's CompDish.PostIngested in Cooking.cs). A dish made from a rare visitor, whether its sea specialty (Specialties) or one of Bank's imagined dishes (PitImagine), does to whoever eats it what its tasting note promised: the immortal jelly "felt young again" (+10), the wishing star a wish (an inspiration, as when one is butchered), the aurora siren "humming all day" (+4), the drifting eye "it looked back from the plate" (-5), the phoenix fish "fire in the belly" (+4), the pacemaker jelly "a steady heart" (+4), the ghost whale "a cold meal" (-2), the leviathan calf "ate the calf" (-4, the guilt), the bookworm "tasted a story" (+3); any other rare visitor "ate something rare" (+5).

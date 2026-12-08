@@ -388,6 +388,116 @@
     </stages>
   </HediffDef>
 
+  <!-- ============================================================ eating the pit's rare ones (PitFeast.cs, round 591) -->
+  <ThoughtDef>
+    <defName>OS_PitFeast_Young</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>felt young again</label>
+        <description>That clear little jelly, one spoonful. For the rest of the day I felt as I did when I was a child. Everything was new.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Humming</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>humming all day</label>
+        <description>I ate the siren and now I cannot stop humming its song. I don't mind.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Eye</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it looked back from the plate</label>
+        <description>I ate the eye. All the way through the meal, it looked at me.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Fire</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fire in the belly</label>
+        <description>The phoenix fish came off the fire already cooked and stayed hot for hours, and so did I.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Steady</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a steady heart</label>
+        <description>Since I ate the red jelly my heart has been beating slow and steady, and nothing seems worth hurrying for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Cold</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a cold meal</label>
+        <description>The ghost whale never warmed on the plate. It was cold all through, and so am I, a little.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Calf</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate the calf</label>
+        <description>It was the best thing I have ever eaten. It was a calf, looking for its mother.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Story</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted a story</label>
+        <description>The bookworm tasted of old paper and pepper, and while I ate I could almost read the story on it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitFeast_Rare</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate something rare</label>
+        <description>Most dives it is not even down there, and I ate one. Hardly anybody ever will.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ moods from the deep (PitThoughts.cs, round 568) -->
   <ThoughtDef>
     <defName>OS_PitThought_KnowsDeep</defName>

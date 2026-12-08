@@ -415,6 +415,8 @@ namespace OpenSeas
             base.PostIngested(ingester);
             try { Dishes.Ate(ingester, parent, Quality, Props.signature); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] eating a dish: " + e, 81223360); }
+            try { PitFeast.Ate(ingester, parent.def); }       // EATING THE PIT'S RARE ONES (PitFeast.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] eating a rare one of the pit: " + e, 81223989); }
             // LOST DISHES: a named dish eaten at home was never served (a bar does not have its plates eaten: it
             // takes them off the stock itself, so this is only ever somebody's dinner).
             try

@@ -59,7 +59,7 @@ namespace OpenSeas
             made.Add(t);
         }
 
-        static void Wish(Pawn butcher)
+        public static void Wish(Pawn butcher)
         {
             if (butcher == null || butcher.Dead || butcher.mindState == null || butcher.mindState.inspirationHandler == null) return;
             InspirationDef d = butcher.mindState.inspirationHandler.GetRandomAvailableInspirationDef();

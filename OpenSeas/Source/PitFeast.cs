@@ -1,0 +1,53 @@
+// EATING THE PIT'S RARE ONES (round 591). A dish made from one of the cesspit's rare visitors (its sea specialty,
+// Specialties.cs, or one of Bank's imagined dishes, PitImagine) does to whoever eats it what its tasting note says:
+//   the immortal jelly: felt young again (+10)           the wishing star: a wish (an inspiration, PitKeepsakes.Wish)
+//   the aurora siren: humming all day (+4)               the drifting eye: it looked back from the plate (-5)
+//   the phoenix fish: fire in the belly (+4)             the pacemaker jelly: a steady heart (+4)
+//   the ghost whale: a cold meal (-2)                    the leviathan calf: ate the calf (-4, the guilt of it)
+//   the bookworm: tasted a story (+3)
+//   any other rare visitor: ate something rare (+5).
+// From CompDish.PostIngested (Cooking.cs). Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitFeast
+    {
+        static readonly Dictionary<string, string> Thoughts = new Dictionary<string, string>
+        {
+            { "Fish_Pit_ImmortalJelly", "OS_PitFeast_Young" },
+            { "Fish_Pit_AuroraSiren", "OS_PitFeast_Humming" },
+            { "Fish_Pit_DriftingEye", "OS_PitFeast_Eye" },
+            { "Fish_Pit_PhoenixFish", "OS_PitFeast_Fire" },
+            { "Fish_Pit_PacemakerJelly", "OS_PitFeast_Steady" },
+            { "Fish_Pit_GhostWhale", "OS_PitFeast_Cold" },
+            { "Fish_Pit_LeviathanCalf", "OS_PitFeast_Calf" },
+            { "Fish_Pit_Bookworm", "OS_PitFeast_Story" },
+        };
+
+        // the cesspit creature a dish was made from, or null
+        public static ThingDef CreatureOf(ThingDef dish)
+        {
+            if (dish == null) return null;
+            ThingDef i = Specialties.IngredientOf(dish);
+            if (i != null && i.defName.StartsWith("Fish_Pit_")) return i;
+            string n = dish.defName;
+            if (!n.StartsWith(PitImagine.DishPrefix)) return null;
+            int u = n.IndexOf('_', PitImagine.DishPrefix.Length);     // OS_PitDish_<tier>_<creature>
+            return u < 0 ? null : DefDatabase<ThingDef>.GetNamedSilentFail(n.Substring(u + 1));
+        }
+
+        public static void Ate(Pawn p, ThingDef dish)
+        {
+            if (p == null || p.Dead || p.needs == null || p.needs.mood == null) return;
+            ThingDef c = CreatureOf(dish);
+            if (c == null || !PitBiomes.IsRare(c.defName)) return;
+            if (c.defName == "Fish_Pit_WishingStar") { PitKeepsakes.Wish(p); return; }
+            string t;
+            PitThoughts.Give(p, Thoughts.TryGetValue(c.defName, out t) ? t : "OS_PitFeast_Rare");
+        }
+    }
+}
