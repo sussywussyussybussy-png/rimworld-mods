@@ -888,6 +888,26 @@ def _feature(kind, rnd):
         d.ellipse([cx + 2, cy - 98, cx + 26, cy - 62], fill=(200, 160, 70, 255), outline=OUTLINE, width=4)
         d.ellipse([cx - 18, cy - 88, cx - 10, cy - 72], fill=(120, 90, 40, 255))
         d.ellipse([cx + 10, cy - 88, cx + 18, cy - 72], fill=(120, 90, 40, 255))
+    elif kind == 'Telescope':
+        # round 670: a long brass telescope on a tripod, tilted steeply down, a small pool of starlight under its lens
+        cx, cy = 96 + rnd.randint(-6, 6), 70 + rnd.randint(-4, 4)
+        for fx, fy in ((cx - 50, 176), (cx + 46, 176), (cx + 6, 186)):                         # the tripod
+            d.line([(cx, cy + 10), (fx, fy)], fill=(140, 110, 50, 255), width=7)
+            d.line([(cx, cy + 10), (fx, fy)], fill=OUTLINE, width=2)
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        lx, ly = cx + 54, cy + 86
+        g.ellipse([lx - 22, ly - 10, lx + 22, ly + 10], fill=(200, 220, 255, 70))
+        for k in range(5):
+            g.ellipse([lx - 16 + k * 8 - 2, ly - 4 + (k % 2) * 6 - 2, lx - 16 + k * 8 + 2, ly - 4 + (k % 2) * 6 + 2], fill=(240, 246, 255, 255))
+        im.alpha_composite(glow)
+        tube = [(cx - 54, cy - 46), (cx - 40, cy - 60), (cx + 58, cy + 70), (cx + 44, cy + 80)]   # the tube, pointing down
+        d.polygon(tube, fill=(200, 160, 70, 255))
+        d.line(tube + [tube[0]], fill=OUTLINE, width=4)
+        for t in (0.3, 0.6):                                                                   # brass bands
+            x, y = cx - 47 + t * 98, cy - 53 + t * 128
+            d.line([(x - 10, y + 8), (x + 10, y - 8)], fill=(120, 90, 40, 255), width=4)
+        d.ellipse([cx + 40, cy + 66, cx + 62, cy + 86], fill=(180, 210, 240, 255), outline=OUTLINE, width=3)   # the lens
+        d.ellipse([cx - 60, cy - 66, cx - 36, cy - 42], fill=(120, 90, 40, 255), outline=OUTLINE, width=3)     # the eyepiece
     return im
 
 
@@ -1584,7 +1604,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope']
 
 def features():
     import os

@@ -150,9 +150,8 @@ What it means for the build:
 25. **A new stratum every ten rounds** (round 669's plan). Built so far, one each: the lost property office (630),
     the drowned bathhouse (640), the drowned theatre (650), the drowned clockworks (660), each with a feature, three
     by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
-    hook, something for the rare visitor alive and dead, a night thing). Next, in this order: **the drowned
-    observatory** (670: telescopes pointing down at a sky of lights in the seafloor; star-charts; a comet eel),
-    **the drowned nursery** (680: cradles, rocking horses, a lullaby; things that were never grown up), **the
+    hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
+    Next, in this order: **the drowned nursery** (680: cradles, rocking horses, a lullaby; things that were never grown up), **the
     sea's post office** (690: letters to the drowned, and answers). Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -499,6 +498,8 @@ What it means for the build:
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
 - A music box left playing by the cesspit hole calling the cogfish up to the beach.
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
+- A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
+- The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
 
 ## Done
 
@@ -1358,3 +1359,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 669, A tidy round, and the strata plan
 - A tidy round. The drowned stage: a performance now needs eight looks running on the boards; stepping off by day ends the show unfinished ("*exits, pursued*") and the count starts again. Every look shows a line now, and the last one says "*the last scene*", so the player can see it coming.
 - Planning: Cesspit.md "To build" item 25, a new stratum every ten rounds, lists the four built so far and the next three (the drowned observatory at 670, the drowned nursery at 680, the sea's post office at 690). CookingBacklog.md's pick-up note now states where the loop is (round 669, next stratum at 670, free ErrorOnce ids from 81224061).
+
+### Round 670, The drowned observatory
+- A new stratum below the unbottom: THE DROWNED OBSERVATORY (PitBiome "Stars", OS_CesspitLayer9_Stars). Star floor (OS_PitStarFloor: dark slate set with points of light) and telescopes (OS_PitFeature_Telescope: brass, on tripods, pointing down at the floor).
+- Day roster: lensfish (pale, nearly clear), orrery crab (dark blue with coloured planets set in its shell), chart ray (night blue, spotted like a star map). Night roster: comet eel (white, blue-banded), eclipse shark (black, hunts divers), moon snail (pale glowing shell). Rare visitor: the astronomer, a vast grey squid who looks through the biggest telescope.
+- Charting (PitStars.cs): at night a diver at a telescope four looks running charts a constellation in the floor, one of twelve the colony has not charted (PitLog.charted): "the Kettle", "the Little Diver", "the Eel and Ladder"... 2000 Intellectual, "charted a constellation in the floor" (+3), a message with the count. Once a dive per diver. By day the floor is too faint (a message the first time).
+- Cesspit.md's strata plan: the observatory struck.

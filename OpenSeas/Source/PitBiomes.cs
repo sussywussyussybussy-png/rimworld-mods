@@ -174,6 +174,9 @@ namespace OpenSeas
             // ---- round 660
             new PitBiome(9, -1, "Clock", "the drowned clockworks", "The inside of a clock the size of a cathedral: brass wheels taller than a house turning slowly overhead, escapements rocking, mainsprings coiled in rows, and somewhere in the dark a pendulum as long as a street, swinging. It is still going. Nobody knows what time it keeps.",
                 A("Fish_Pit_Cogfish", "Fish_Pit_TickCrab", "Fish_Pit_PendulumRay"), A("Fish_Pit_CuckooEel", "Fish_Pit_RatchetShark", "Fish_Pit_HourglassSnail")),
+            // ---- round 670
+            new PitBiome(9, -1, "Stars", "the drowned observatory", "A great round hall under a dome that opens on nothing, and everywhere brass telescopes on tripods, all of them pointing down, at the floor: dark slate set with points of light, in patterns, like a night sky seen from above. Nobody knows what they were looking for, down there. The lights are brighter at night.",
+                A("Fish_Pit_Lensfish", "Fish_Pit_OrreryCrab", "Fish_Pit_ChartRay"), A("Fish_Pit_CometEel", "Fish_Pit_EclipseShark", "Fish_Pit_MoonSnail")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -337,6 +340,7 @@ namespace OpenSeas
             { "Bath", "Fish_Pit_BathMatron" },
             { "Stage", "Fish_Pit_Diva" },
             { "Clock", "Fish_Pit_Grandfather" },
+            { "Stars", "Fish_Pit_Astronomer" },
         };
 
         // The rare visitor of this place, or null.

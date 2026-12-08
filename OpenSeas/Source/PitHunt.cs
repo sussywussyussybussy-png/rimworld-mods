@@ -103,6 +103,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned theatre: " + e, 81224042); }
             try { PitClock.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned clockworks: " + e, 81224053); }
+            try { PitStars.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned observatory: " + e, 81224061); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }
