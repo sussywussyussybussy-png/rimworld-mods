@@ -35,6 +35,12 @@
 //    (within the bar's stock radius) when a diner reviews, the diner is star-struck: a better review ("the star of the
 //    drowned theatre was at the bar", or "the one who sang with the diva"), and they ask for an autograph: the star signs
 //    a napkin (a little Social, and a mote). The diva's partner counts for more.
+//  - PROGRAMMES (round 655, Usher, Programme, CompPitProgramme). By day, an usherfish that a diver comes near (within
+//    two and a half steps) hands them the programme for the night's show, once a dive (PitMapMemory.programmed): a
+//    printed sheet, damp, named for one of the drowned theatre's plays (OS_PitProgramme, its title in its label; Beauty
+//    3, a nice thing to keep). It goes in their pocket. A diver who performs with a programme on them has read it, and
+//    knows the play by heart: the house counts as three more for the ovation and what is learned, and the message says
+//    so ("knew The Barnacle King by heart").
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +72,11 @@ namespace OpenSeas
             for (int j = 0; j < ours.Count; j++)
             {
                 Pawn p = ours[j];
+                if (!night && !mem.programmed.Contains(p.thingIDNumber))
+                {
+                    try { Usher(p, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] an usherfish's programme: " + e, 81224048); }
+                }
                 Thing stage = null;
                 for (int i = 0; i < stages.Count; i++) if (stages[i].Position.InHorDistOf(p.Position, Reach)) { stage = stages[i]; break; }
                 if (stage == null) continue;
@@ -122,15 +133,18 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, to an empty house. Not even a fish.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
                 return;
             }
-            float scale = Math.Min(3f, house.Count / 3f);
+            string play = Programme(p);
+            int counted = house.Count + (play != null ? 3 : 0);
+            float scale = Math.Min(3f, counted / 3f);
             if (p.skills != null)
             {
-                p.skills.Learn(SkillDefOf.Social, (house.Count >= 3 ? 1500f : 300f) * scale + (prompted ? 1000f : 0f), true);
-                if (house.Count >= 3) p.skills.Learn(SkillDefOf.Artistic, 1500f * scale, true);
+                p.skills.Learn(SkillDefOf.Social, (counted >= 3 ? 1500f : 300f) * scale + (prompted ? 1000f : 0f), true);
+                if (counted >= 3) p.skills.Learn(SkillDefOf.Artistic, 1500f * scale, true);
             }
-            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(house.Count >= 3 ? 0.35f : 0.1f, JoyKindDefOf.Social);
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(counted >= 3 ? 0.35f : 0.1f, JoyKindDefOf.Social);
             string prompt = prompted ? " The prompt crab in its box fed them every line, a little too loudly; they never missed one." : "";
-            if (house.Count < 3)
+            if (play != null) prompt += " They had read the programme, and knew " + play + " by heart.";
+            if (counted < 3)
             {
                 Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, to a polite smattering from " + Names(house) + "." + prompt, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
@@ -225,6 +239,49 @@ namespace OpenSeas
             if (star.skills != null) star.skills.Learn(SkillDefOf.Social, 150f, true);
             why += sang ? ", and " + star.LabelShort + ", who sang with the diva at the bottom of the sea, was right there at the bar, and signed a napkin" : ", and the star of the drowned theatre was at the bar, and signed a napkin";
             return sang ? 0.4f : 0.2f;
+        }
+
+        public const string UsherDef = "Fish_Pit_Usherfish", ProgrammeDef = "OS_PitProgramme";
+        public static readonly string[] Plays = { "The Barnacle King", "Whale Overboard!", "The Kelp Duchess", "Three Sisters and an Eel", "The Last Bath of Lady Gristle",
+            "Dinner for a Hundred Fathoms", "Low Tide at the Opera", "The Lighthouse Keeper's Other Wife", "Salt: a Tragedy", "A Crab in Every Port", "The Drowning of Mr Plum",
+            "Seven Wet Weddings", "The Understudy Goes On", "Night of the Ghost Light" };
+
+        // an usherfish nearby hands a diver tonight's programme (round 655)
+        static void Usher(Pawn p, Map map, PitMapMemory mem)
+        {
+            FishPawn usher = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == UsherDef && f.Position.InHorDistOf(p.Position, 2.5f)) { usher = f; break; }
+            }
+            if (usher == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProgrammeDef);
+            if (def == null) return;
+            mem.programmed.Add(p.thingIDNumber);
+            Thing t = ThingMaker.MakeThing(def);
+            CompPitProgramme c = t.TryGetComp<CompPitProgramme>();
+            if (c != null) c.play = Plays[Rand.Range(0, Plays.Length)];
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(usher.DrawPos, map, "*a programme*", 2.5f);
+            if (!mem.toldProgramme)
+            {
+                mem.toldProgramme = true;
+                Messages.Message("An usherfish has swum up to " + p.LabelShort + " and pressed a damp printed sheet into their hand: the programme for tonight's show, " + (c != null ? c.play : "a play") + ". Somebody performing it on the stage would do well to have read it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // the play on a programme the diver is carrying, or null
+        static string Programme(Pawn p)
+        {
+            if (p.inventory == null) return null;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++)
+            {
+                CompPitProgramme c = inv[i].TryGetComp<CompPitProgramme>();
+                if (c != null && !c.play.NullOrEmpty()) return c.play;
+            }
+            return null;
         }
 
         public const string DivaDef = "Fish_Pit_Diva";
@@ -355,4 +412,25 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a greasepaint show: " + e, 81224046); }
         }
     }
+
+    // a programme from the drowned theatre, and the play on it (round 655)
+    public class CompPitProgramme : ThingComp
+    {
+        public string play;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref play, "osPlay", null);
+        }
+
+        public override string TransformLabel(string label) { return play.NullOrEmpty() ? label : label + ": " + play; }
+
+        public override string CompInspectStringExtra()
+        {
+            return play.NullOrEmpty() ? null : "Tonight: " + play + ", at the drowned theatre.";
+        }
+    }
+
+    public class CompProperties_PitProgramme : CompProperties { public CompProperties_PitProgramme() { compClass = typeof(CompPitProgramme); } }
 }

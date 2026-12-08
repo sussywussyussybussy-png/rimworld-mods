@@ -8626,6 +8626,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 655: a programme from the drowned theatre (PitStage) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitProgramme</defName>
+    <label>theatre programme</label>
+    <description>A folded sheet of thick damp paper, printed in brown ink with gold masks at the corners, handed out by an usherfish at the drowned theatre: the programme for tonight's show, with the cast list (all crossed out and written in again in a different hand), and the plot.\n\nA diver who performs on the drowned stage with it in their pocket knows the play by heart. At home, it is a nice thing to keep.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitProgramme</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Beauty>3</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitProgramme" />
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

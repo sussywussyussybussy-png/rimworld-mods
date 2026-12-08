@@ -469,6 +469,8 @@ What it means for the build:
 - The understudy, applauded enough times over many dives, following a diver home.
 - A signed napkin as an item diners keep, and come back for more.
 - A star's fans following them from the bar to the beach.
+- A full set of all fourteen programmes framed at home.
+- The play on the programme deciding which creatures come to watch.
 
 ## Done
 
@@ -1256,3 +1258,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The star at the bar (PitStage.Star, a sushi bar review hook after the washroom, ErrorOnce 81224047): a colonist with a fresh standing ovation (the applause thought) or who has sung with the diva (the duet thought) is a star.
 - If a star is within the bar's stock radius when a diner reviews, the review is better: +0.2 stars ("the star of the drowned theatre was at the bar, and signed a napkin"), or +0.4 for the diva's partner, named in the review.
 - The star signs a napkin: a mote and a little Social.
+
+### Round 655, Programmes
+- Programmes (PitStage.Usher, CompPitProgramme): by day an usherfish within two and a half steps of a diver hands them tonight's programme, once a dive (PitMapMemory.programmed), into their pocket. A message the first time.
+- OS_PitProgramme (new item and art): a damp printed sheet named for one of fourteen drowned plays ("The Barnacle King", "Whale Overboard!", "The Last Bath of Lady Gristle"...), the title in its label and inspect pane. Beauty 3; stack limit 1 so each keeps its play.
+- Performing with a programme in the pocket: the house counts as three more for the ovation, Social, Artistic and recreation, and the message says they knew the play by heart. So even two fish and a programme make an ovation.
