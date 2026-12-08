@@ -241,6 +241,8 @@ What it means for the build:
 - Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
 - A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
+- A rival fight seen to its end by a colonist gives a thought: "Saw the sperm whale kill the kraken".
+- Scavengers come to a fight's loser: the sleeper shark, the grave hag and the spider crab make for a fresh giant corpse on their layer.
 
 ## Done
 
@@ -503,3 +505,8 @@ The pit log is a bestiary of the cesspit. Any cesspit creature that comes within
 A "Pit log" button on colonists in the cesspit and on every layer's hole opens the book. It lists every layer, every season's biome, and its day life and night life; unseen creatures show as ???. It also keeps the deepest layer reached.
 A collector pays silver at 10, 25, 50, 75 and 100 creatures seen, and 3000 for all of them.
 Art: the pit log's icon.
+
+### Round 553, Packs and rivals
+Packs: when an aurora orca or a reef prowler turns on a diver, every other one of its kind within 30 cells comes too, and the message says how many.
+Rivals: six pairs of giants fight to the death when they meet in sight (14 cells). They are the sperm whale and the kraken, the sperm whale and the colossal squid, the kraken and the colossal squid, the megalodon and the mourning whale, the mosasaur and the xiphactinus, and the aurora orca and the aurora longneck. Divers get a word of it, and the loser is left to be picked over.
+The day and night rivals, like the sperm whale and the kraken, meet in the hour or two when the day's life and the night's overlap at dusk and dawn.

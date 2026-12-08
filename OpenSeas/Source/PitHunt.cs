@@ -6,6 +6,12 @@
 //    hunt that diver until one of them is dead (the game's permanent manhunter).
 //  - CARNIVORES. Every little while, one of the layer's wild predators that is not busy goes after a smaller
 //    creature near it (the game's own predator hunt: it kills and eats). Divers near it see "hunting".
+//  - PACKS (round 553). Some hunters hunt together (the aurora orca, the reef prowler): when one turns on a diver,
+//    every other of its kind within 30 cells comes too.
+//  - RIVALS (round 553). Some of the giants cannot stand each other (the sperm whale and the kraken, the kraken and
+//    the colossal squid, the megalodon and the mourning whale, the mosasaur and the xiphactinus, the aurora orca and
+//    the aurora longneck). When two meet in sight, they fight to the death; divers get a word of it, and the loser is
+//    left for whoever is brave enough to pick it over.
 //
 // Both only on the cesspit's layers and its crystal shallows. Not tested in the game. C# 5.
 using System;
@@ -45,6 +51,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
+            try { Rivals(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's rivals: " + e, 81223969); }
             try { PitLog l = PitLog.Get; if (l != null) l.Look(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log: " + e, 81223968); }
             if (now % 2000 != 1137) return;
@@ -96,11 +104,91 @@ namespace OpenSeas
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
-                        Messages.Message("The " + f.LabelNoCount + " has seen " + d.LabelShort + ", and it is coming.", new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
+                        int pack = Array.IndexOf(Packs, f.Fish.defName) >= 0 ? Pack(f, all) : 0;
+                        Messages.Message("The " + f.LabelNoCount + " has seen " + d.LabelShort + ", and it is coming"
+                            + (pack > 0 ? ", and the rest of its pack with it (" + pack + " more)." : "."), new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
                     }
                     break;
                 }
             }
+        }
+
+        // ---------------------------------------------------------------- packs
+        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler" };
+        public const float PackRange = 30f;
+
+        static int Pack(FishPawn first, IReadOnlyList<Pawn> all)
+        {
+            int n = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn o = all[i] as FishPawn;
+                if (o == first || !Wild(o) || o.Fish != first.Fish || !o.Position.InHorDistOf(first.Position, PackRange)) continue;
+                if (o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) n++;
+            }
+            return n;
+        }
+
+        // ---------------------------------------------------------------- rivals
+        public static readonly string[][] RivalPairs =
+        {
+            new[] { "Fish_Pit_SpermWhale", "Fish_Pit_Kraken" },
+            new[] { "Fish_Pit_SpermWhale", "Fish_Pit_ColossalSquid" },
+            new[] { "Fish_Pit_Kraken", "Fish_Pit_ColossalSquid" },
+            new[] { "Fish_Pit_Megalodon", "Fish_Pit_MourningWhale" },
+            new[] { "Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus" },
+            new[] { "Fish_Pit_AuroraOrca", "Fish_Pit_AuroraLongneck" },
+        };
+        public const float RivalSight = 14f;
+        HashSet<int> fighting = new HashSet<int>();
+
+        static bool Rival(string a, string b)
+        {
+            for (int i = 0; i < RivalPairs.Length; i++)
+                if ((RivalPairs[i][0] == a && RivalPairs[i][1] == b) || (RivalPairs[i][0] == b && RivalPairs[i][1] == a)) return true;
+            return false;
+        }
+
+        void Rivals()
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            var giants = new List<FishPawn>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (!Wild(f) || f.Fish == null) continue;
+                for (int k = 0; k < RivalPairs.Length; k++)
+                    if (RivalPairs[k][0] == f.Fish.defName || RivalPairs[k][1] == f.Fish.defName) { giants.Add(f); break; }
+            }
+            if (giants.Count < 2) return;
+            for (int i = 0; i < giants.Count; i++)
+            {
+                FishPawn a = giants[i];
+                if (fighting.Contains(a.thingIDNumber) && a.CurJob != null && a.CurJob.def == JobDefOf.AttackMelee) continue;
+                for (int j = 0; j < giants.Count; j++)
+                {
+                    FishPawn b = giants[j];
+                    if (a == b || !Rival(a.Fish.defName, b.Fish.defName)) continue;
+                    if (!a.Position.InHorDistOf(b.Position, RivalSight) || !GenSight.LineOfSight(a.Position, b.Position, map)) continue;
+                    Fight(a, b);
+                    Fight(b, a);
+                    bool news = !fighting.Contains(a.thingIDNumber) && !fighting.Contains(b.thingIDNumber);
+                    fighting.Add(a.thingIDNumber); fighting.Add(b.thingIDNumber);
+                    if (news && map.mapPawns.FreeColonistsSpawnedCount > 0)
+                        Messages.Message("The " + a.LabelNoCount + " and the " + b.LabelNoCount + " have found each other. Only one of them will leave.",
+                            new LookTargets(a), MessageTypeDefOf.NeutralEvent, false);
+                    break;
+                }
+            }
+        }
+
+        static void Fight(FishPawn a, FishPawn b)
+        {
+            if (a.CurJob != null && a.CurJob.def == JobDefOf.AttackMelee && a.CurJob.targetA.Thing == b) return;
+            Job j = JobMaker.MakeJob(JobDefOf.AttackMelee, b);
+            j.killIncappedTarget = true;
+            j.expiryInterval = 6000;
+            a.jobs.StartJob(j, JobCondition.InterruptForced);
         }
 
         // a predator goes after something smaller
