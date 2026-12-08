@@ -392,6 +392,9 @@ What it means for the build:
 - The last exhibit misses the glass: sometimes stands very still in a doorway at noon, waiting to be fed, and colonists who see it are unsettled; a sushi bar diner who sees them, though, tips.
 - The painted town on the back wall: a later door that opens on to the painted town itself, a small dry layer of its own, painted streets and one painted shop.
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled.
+- Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.
+- The painted town behind a later painted door, as a small dry layer of its own.
+- The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.
 
 ## Done
 
@@ -1061,3 +1064,7 @@ Except the turnkey crab, which has the key: it alone ignores the glass, and a wa
 The turnkey's key (PitAquarium.Open, Exhibit, CompUseEffect_PitTankKey; PitKeepsakes; PitLog.tanks): the turnkey crab, butchered, gives up its key (OS_PitTankKey, new icon). Brought back down to the upturned aquarium and used beside a dry tank, it opens the little painted door on the tank's back wall.
 The first door in the game has somebody behind it: the last exhibit, a person who joins the colony and is found sitting dry on the cesspit's beach by the hole, with their own curator's label and a few hundred years on their calendar age that their body did not notice (out of the tank, +12; the opener, opened a painted door, +5).
 Every later door has only the furnished room: a standing lamp and an armchair (minified) and the old label of whoever lived there (a lamplighter, a patient widow, the last postman...), and the room's air comes out in a rush that fills every nearby diver's breath. The turnkey crab's and the dry tank's descriptions say so.
+
+### Round 628, The last exhibit, after
+The last exhibit, after (PitAquarium.Noon, Exhibited, LastExhibit; PitBottles' hourly tick; SushiBar; PitLog.exhibit, noonTold): the person out of the tank misses the glass. On the surface, on about half the days at noon, they stop what they are doing, walk to the nearest doorway and stand very still for an hour, waiting to be fed (a message the first time). Colonists in sight of the door find it unsettling (-2).
+At a sushi bar it is the best show in the place: with the last exhibit within reach of the bar, the review is a quarter of a star better, "watching (name), the last exhibit, sit very still at the next table and be looked at" (half a star for the impresario).

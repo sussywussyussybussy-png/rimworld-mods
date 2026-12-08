@@ -30,6 +30,12 @@
 //    with their own label and a few hundred years on their age that their body did not notice. After that (PitLog
 //    keeps count), the rooms behind the doors are only furnished: the lamp, the chair, and the label of whoever lived
 //    there before, all brought out, and the room's air comes out in a rush that every diver near the tank breathes.
+//  - THE LAST EXHIBIT, AFTER (round 628, Noon, Exhibited). The person out of the tank (PitLog.exhibit) misses the glass.
+//    On the surface, on about half the days, at noon, they stop what they are doing, go and stand very still in the
+//    nearest doorway, and wait an hour to be fed, as they were fed for a few hundred years. Colonists near the door
+//    find it unsettling (-2). But at a sushi bar it is the best show in the place: with the last exhibit within reach of
+//    the bar, diners spend the meal watching them sit very still and be looked at, and the review is a quarter of a star
+//    better (half a star for the impresario, who has never seen a better act).
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -132,9 +138,62 @@ namespace OpenSeas
                 LetterDefOf.PositiveEvent, new LookTargets(tank));
         }
 
+        public static Pawn LastExhibit(Map m)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.exhibit < 0 || m == null) return null;
+            IReadOnlyList<Pawn> ps = m.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ps.Count; i++) if (ps[i].thingIDNumber == log.exhibit) return ps[i];
+            return null;
+        }
+
+        // hourly from PitBottles: at noon, on about half the days, the last exhibit waits in a doorway to be fed (round 628)
+        public static void Noon()
+        {
+            Map m = CesspitDiving.Surface();
+            Pawn p = LastExhibit(m);
+            if (p == null || GenLocalDate.HourOfDay(m) != 12 || !Rand.Chance(0.5f)) return;
+            if (p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.InBed()) return;
+            Building_Door door = null;
+            float best = 15f * 15f;
+            foreach (Building_Door d in m.listerBuildings.AllBuildingsColonistOfClass<Building_Door>())
+            {
+                float dist = (d.Position - p.Position).LengthHorizontalSquared;
+                if (dist < best && p.CanReach(d, PathEndMode.OnCell, Danger.None)) { best = dist; door = d; }
+            }
+            IntVec3 at = door != null ? door.Position : p.Position;
+            Job wait = JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture);
+            wait.expiryInterval = 2500;
+            if (at != p.Position)
+            {
+                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, at), JobCondition.InterruptForced);
+                p.jobs.jobQueue.EnqueueLast(wait);
+            }
+            else p.jobs.StartJob(wait, JobCondition.InterruptForced);
+            foreach (Pawn o in m.mapPawns.FreeColonistsSpawned)
+                if (o != p && o.Awake() && o.Position.InHorDistOf(at, 8f) && GenSight.LineOfSight(o.Position, at, m)) PitThoughts.Give(o, "OS_PitThought_ExhibitAtNoon");
+            PitLog log = PitLog.Get;
+            if (log != null && !log.noonTold)
+            {
+                log.noonTold = true;
+                Messages.Message("It is noon, and " + p.LabelShort + " has stopped what they were doing and gone to stand in " + (door != null ? "the doorway" : "one place") + ", very still, hands at their sides, looking out. For a few hundred years somebody fed them at noon through the glass. They will wait an hour, and then remember, and go back to work.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // the last exhibit within reach of a sushi bar: the best show in the place (round 628)
+        public static float Exhibited(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            Pawn p = LastExhibit(bar.Map);
+            if (p == null || p == diner || p.Downed || !p.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return 0f;
+            why += ", watching " + p.LabelShort + ", the last exhibit, sit very still at the next table and be looked at";
+            return Reviewers.Is(diner) && Reviewers.Impresario(diner) ? 0.5f : 0.25f;
+        }
+
         // the first door: somebody behind it
         static bool Exhibit(Pawn by, Thing tank)
         {
+            PitLog log = PitLog.Get;
             Map up = CesspitDiving.Surface();
             if (up == null) return false;
             Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Villager, Faction.OfPlayer, PawnGenerationContext.NonPlayer, -1, true));
@@ -144,6 +203,7 @@ namespace OpenSeas
             IntVec3 at = hole != null ? hole.Position : up.Center, cell;
             if (!CellFinder.TryFindRandomCellNear(at, up, 6, c => c.Standable(up) && !c.Fogged(up), out cell)) cell = CellFinder.RandomClosewalkCellNear(at, up, 8);
             GenSpawn.Spawn(p, cell, up);
+            if (log != null) log.exhibit = p.thingIDNumber;
             PitThoughts.Give(p, "OS_PitThought_OutOfTheTank");
             ThingDef labelDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
             if (labelDef != null)

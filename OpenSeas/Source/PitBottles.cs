@@ -75,6 +75,8 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 2500 != 1777) return;
             try { Check(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bottles on the beach: " + e, 81223999); }
+            try { PitAquarium.Noon(); }        // the last exhibit at noon (PitAquarium.cs, round 628)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last exhibit at noon: " + e, 81224018); }
         }
 
         void Check()
