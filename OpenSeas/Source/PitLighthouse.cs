@@ -22,6 +22,10 @@
 //    (TrueLight, from PitHunt). A diver who has not is warned once a dive (lured) when they first see it within
 //    LureSight. Butchered, it leaves its lure (OS_PitFalseLight, PitKeepsakes): a warm yellow light at home that needs
 //    no fuel, and is honest now.
+//  - TRIMMING THE WICK (round 734). A diver who keeps beside the lightkeeper (the rare visitor, alive) KeeperLooks
+//    looks is led down a stair by it to trim the lamp's wick, once a dive (wickTrimmed): "trimmed the lamp's wick" (+5),
+//    a line in the keeper's log, and from then on the lamp burns brighter and its beam goes round the whole layer every
+//    hour (beamHour) for the rest of the dive, dazzling every hunter each time.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +42,7 @@ namespace OpenSeas
         public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
+        public const int KeeperLooks = 2;
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -55,6 +60,17 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> stairs = map.listerThings.ThingsOfDef(def);
             if (stairs.Count == 0) return;
+            if (!mem.wickTrimmed) Keeper(map, mem);
+            else
+            {
+                int hour = GenLocalDate.HourOfDay(map) + 24 * GenLocalDate.DayOfYear(map);
+                if (hour != mem.beamHour)
+                {
+                    mem.beamHour = hour;
+                    int n = Beam(map);
+                    if (n > 0) Messages.Message("The beam of the drowned lighthouse's lamp, burning brighter since its wick was trimmed, has gone round again, and everything that hunts out there stopped dead in it (" + n + ").", MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.sawLamp.Contains(p.thingIDNumber)) continue;
@@ -105,6 +121,41 @@ namespace OpenSeas
             Thing book = ThingMaker.MakeThing(def);
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(book)) GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("The keeper's log", "At the bottom of the stair in the drowned lighthouse, on a shelf by the lamp, under a brass weight, was a logbook, open, and the ink on the last line still wet:\n\n\"" + entry + "\"\n\n" + p.LabelShort + " has it. Every time anyone goes down to the lamp, there will be another entry, in the same hand, though nobody sees who writes them. It can be read at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- trimming the wick (round 734)
+        static void Keeper(Map map, PitMapMemory mem)
+        {
+            Pawn keeper = null;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == KeeperDef) { keeper = f; break; }
+            }
+            if (keeper == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                if (!keeper.Position.InHorDistOf(p.Position, 3f)) { mem.keeperNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.keeperNear.TryGetValue(p.thingIDNumber, out n);
+                mem.keeperNear[p.thingIDNumber] = ++n;
+                if (n < KeeperLooks) { MoteMaker.ThrowText(keeper.DrawPos, map, "*a slow, patient look*", 3f); continue; }
+                mem.keeperNear.Clear();
+                mem.wickTrimmed = true;
+                mem.beamHour = GenLocalDate.HourOfDay(map) + 24 * GenLocalDate.DayOfYear(map);
+                PitThoughts.Give(p, "OS_PitThought_TrimmedWick");
+                int dazzled = Beam(map);
+                PitLog log = PitLog.Get;
+                if (log != null && log.keeperLog.Count > 0)
+                {
+                    int h = GenLocalDate.HourOfDay(map);
+                    log.keeperLog.Add("Same day, " + (h < 10 ? "0" : "") + h + ":00. Wick trimmed, with help. " + p.LabelShort + " has steady hands. Lamp burning bright.");
+                }
+                MoteMaker.ThrowText(keeper.DrawPos, map, "*snip*", 4f);
+                Find.LetterStack.ReceiveLetter("The lightkeeper", "The lightkeeper, the enormous old grouper that comes up the drowned lighthouse's stair at dusk, looked at " + p.LabelShort + " for a long time with its small patient eyes, and turned, and went down the nearest stair, slowly, and looked back; and " + p.LabelShort + " followed it, round and round, down, to the lamp.\n\nThe wick was long and smoking. There were scissors on a hook. " + p.LabelShort + " trimmed it, and the flame stood up white and steady, and the lamp burned brighter than it has in a long time, and the old fish watched, and seemed satisfied, and went back up.\n\nFor the rest of this dive the beam goes round the whole layer every hour, and everything that hunts stops dead in it" + (dazzled > 0 ? " (" + dazzled + " just now)." : "."), LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the false light (round 733)

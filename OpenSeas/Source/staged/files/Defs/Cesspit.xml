@@ -1701,6 +1701,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_TrimmedWick</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>trimmed the lighthouse's wick</label>
+        <description>An old fish the size of a boat showed me down the stairs of the drowned lighthouse to the lamp, and I trimmed the wick, and the light stood up white and steady. It watched me do it. I think I did it right. I think I'm the assistant keeper now.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8682,7 +8694,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Lightkeeper</defName>
     <label>lightkeeper</label>
-    <description>An enormous old grouper, yellow-brown like an oilskin coat, heavy-lipped, spotted dark all over, with small, patient eyes, that very rarely comes up the drowned lighthouse's stair at dusk, slowly, as if to see to the lamp.\n\nFound nowhere but the cesspit. Rich and white; there is a great deal of it. Found nowhere but the drowned lighthouse, very rarely, below the unbottom.</description>
+    <description>An enormous old grouper, yellow-brown like an oilskin coat, heavy-lipped, spotted dark all over, with small, patient eyes, that very rarely comes up the drowned lighthouse's stair at dusk, slowly, as if to see to the lamp. A diver who keeps beside it a while is shown down to the lamp to trim the wick.\n\nFound nowhere but the cesspit. Rich and white; there is a great deal of it. Found nowhere but the drowned lighthouse, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lightkeeper</texPath>
     </graphicData>

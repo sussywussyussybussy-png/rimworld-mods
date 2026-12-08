@@ -650,6 +650,7 @@ What it means for the build:
 - Round 731 ideas: the log's remarks react to the colony (a raid at home that day, "Saw fires on the shore"); after fifty entries the keeper writes a page to the colony by name; a page torn out, found on a later dive at the bottom of a different stair, with something about the lightkeeper on it; the log read aloud at the sushi bar as a review hook, the diners hushed.
 - Round 732 ideas: twelve pieces of lens glass put together at home make the whole lens, a great glass building that lights a whole room in rainbows; lens glass held up to the sun on a dive day starts a fire, carefully, in a campfire with no fuel needed for the first light; a lens jelly kept alive in the aquarium lights the tank.
 - Round 733 ideas: a false light set at the edge of the colony at night draws wild animals to it, a hunter's bait; the false light and the lens glass together, the lure behind the lens, make a little lighthouse lamp at home that throws a beam round the colony at night and keeps raiders from sneaking; a diver lured by the false light without having seen the lamp walks a few steps toward it before they shake it off.
+- Round 734 ideas: the lightkeeper butchered gives the keeper's scissors, and with them at home a colonist can trim any lamp for a brighter light; a diver who has trimmed the wick three dives running is made assistant keeper, a title that shows in their name; the lightkeeper killed, and the keeper's log has no entry for the next dive, and then entries in a different, shakier hand.
 
 ## Done
 
@@ -1810,3 +1811,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The false light. At night the wrecker angler swings a lure like a lit window on a shore. A diver who has been down to the true lamp this dive knows the difference: the wrecker angler doesn't turn on them (a new check in PitHunt, PitLighthouse.TrueLight), and a message says they aren't fooled.
 - A diver who hasn't been down to the lamp is warned once a dive, as a small threat, when it first shows them its light, and is hunted as before. So going down a stair first is now protection as well as a mood.
 - Butchered, the wrecker angler leaves its lure (OS_PitFalseLight): a warm yellow glowing bulb on a dark stalk that lights a room at home (radius 6), needs no fuel, and is "honest now". The angler's description mentions both.
+
+### Round 734, Trimming the wick: the lightkeeper shows a diver the lamp, and the beam goes round every hour
+- Trimming the wick. A diver who keeps within 3 of the lightkeeper (the rare visitor, alive) for two looks is led down a stair by it to the lamp, once a dive. They trim the smoking wick and get "trimmed the lighthouse's wick" (+5, "I think I'm the assistant keeper now"). There's a letter, and the keeper's log gets a line ("p has steady hands").
+- From then on, for the rest of the dive, the lamp burns brighter: its beam goes round the whole layer every in-game hour, and every hunter on the layer is dazzled each time, with a message when it catches any.
+- The lightkeeper's description mentions it. This makes the rare visitor worth keeping alive rather than only butchering.

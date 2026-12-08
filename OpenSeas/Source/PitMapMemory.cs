@@ -97,7 +97,10 @@ namespace OpenSeas
         public List<int> sawLamp = new List<int>();                          // divers who have been down to the lamp this dive
         public bool lampDazzled;
         public bool lampLogged;
-        public List<int> lured = new List<int>();                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
+        public List<int> lured = new List<int>();
+        public Dictionary<int, int> keeperNear = new Dictionary<int, int>(); // round 734: diver -> looks beside the lightkeeper
+        public bool wickTrimmed;                                              // the wick is trimmed: the beam goes round every hour
+        public int beamHour = -1;                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -288,6 +291,10 @@ namespace OpenSeas
             if (sawLamp == null) sawLamp = new List<int>();
             Scribe_Values.Look(ref lampDazzled, "osLampDazzled", false);
             Scribe_Values.Look(ref lampLogged, "osLampLogged", false);
+            Scribe_Collections.Look(ref keeperNear, "osKeeperNear", LookMode.Value, LookMode.Value);
+            if (keeperNear == null) keeperNear = new Dictionary<int, int>();
+            Scribe_Values.Look(ref wickTrimmed, "osWickTrimmed", false);
+            Scribe_Values.Look(ref beamHour, "osBeamHour", -1);
             Scribe_Collections.Look(ref lured, "osLured", LookMode.Value);
             if (lured == null) lured = new List<int>();
             Scribe_Collections.Look(ref punched, "osPunched", LookMode.Value);
