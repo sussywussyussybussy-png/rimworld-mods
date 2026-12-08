@@ -21,6 +21,9 @@
 // at the table (the salt-baked pit catch, PitSalt) brings the house down; a live cut, music, and a creature from the
 // cesspit (better yet a rare one) and, from round 614, a plate that glows in its creature's own light (PitGlow) all count; a plate on which nothing happens is the worst thing they can say. Older
 // saves get them from Fill, like any missing pen. A lantern supper (PitGlow.Supper, round 615) is half a star more to them; the light-eater's dish, which nobody can see, a whole star (round 616).
+// THE ENCORE (round 620, in Verdict). Four and a half stars or more from the impresario and The Limelight books the
+// bar for a second night: the dish they ate is talked about in town (the bar's own word of mouth: talkDef, talkBig),
+// a larger party of their readers comes within a few hours wanting it, and the letter says so.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -576,6 +579,7 @@ namespace OpenSeas
                     break;
                 case 8:     // the impresario: what happens at the table
                     {
+                        encoreDef = def;
                         bool any = false;
                         if (def != null && def.defName == PitSalt.Baked) { s += 1f; any = true; why += ", cracked open at the table, to a gasp"; }
                         if (d != null && d.liveCut) { s += 0.75f; any = true; why += ", cut live before their eyes"; }
@@ -606,6 +610,8 @@ namespace OpenSeas
             return s;
         }
 
+        static ThingDef encoreDef;          // what the impresario was served, from Judge to Verdict (not saved)
+
         // Their verdict, as a letter. False if this was not one of the reviewers (the ordinary critic's letters then).
         public static bool Verdict(Building_SushiBar bar, Pawn p, float stars, string dish, out bool plaque)
         {
@@ -630,8 +636,18 @@ namespace OpenSeas
             plaque = stars >= 4.5f;
             if (r.preset == DrownedPreset && stars >= 5f) w.stormSpared = true;      // THE DROWNED REVIEWER
             if (stars >= 4f) bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 3);       // the readers come
+            string encore = "";
+            if (r.preset == ImpresarioPreset && stars >= 4.5f && encoreDef != null)        // THE ENCORE (round 620)
+            {
+                bar.talkDef = encoreDef;
+                bar.talkUntil = now + Day * 3;
+                bar.talkBig = true;
+                bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 6);
+                encore = "\n\nEncore! The Limelight has booked a second night: a large party of its readers is coming within a few hours, and they will want the " + encoreDef.label + ". Have one in the stock, and give them a show.";
+            }
+            encoreDef = null;
             Find.LetterStack.ReceiveLetter(s.paper + ": " + bar.Label,
-                Name(r) + ", " + s.title + ", gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + " in " + s.paper + ".\n\n" + quote + "\n\n" + change,
+                Name(r) + ", " + s.title + ", gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + " in " + s.paper + ".\n\n" + quote + "\n\n" + change + encore,
                 stars >= 4f ? LetterDefOf.PositiveEvent : stars >= 3f ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent, new LookTargets(bar));
             return true;
         }

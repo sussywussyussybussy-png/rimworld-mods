@@ -368,6 +368,9 @@ What it means for the build:
 - Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
 - The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- Curtain calls: during an encore night, each diner served a show (salt crust cracked, a live cut, a glowing plate) applauds, and the cook who made it takes a bow (a small joy and a thought).
+- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
 
 ## Done
 
@@ -1005,3 +1008,7 @@ New PitWishes.cs: a diver standing still on the coins now and then scoops up a h
 A wish of the colony's own (PitWishes): blank wishing coins (new item OS_PitWishCoin, with an icon) come one handful in four off the wishing floor, and out of the penny shark (2, with 15 silver) and the penny turtle (3, with 60 silver) when butchered (PitKeepsakes).
 On the surface, within three cells of the crystal water, a colonist can make a wish on one and throw it in (one wish down the well at a time; kept in PitBottles). They wish for what the colony needs most: somebody hurt, hunger, or else silver or fine weather.
 The next handful a diver scoops off the wishing floor holds the colony's own coin. Three times in four the wish comes true: every healable wound at home closes at once; twenty warm meals come down in a pod; three hundred blank silver come down in a pod; or the home sky clears. The thrower is glad of it (+8 for six days). The other time, it is only a coin.
+
+### Round 620, The impresario's encore
+The impresario's encore (Reviewers.Verdict, header note): four and a half stars or more from the impresario and The Limelight books the bar for a second night. The dish they were served (carried from Judge to Verdict) becomes the bar's word of mouth for three days (talkDef, talkUntil), the next party called is a large one (talkBig), and it is called within a few hours (nextDiners, a sixth of a day). The verdict letter ends "Encore!" and says which dish to have in stock.
+The bar's own word-of-mouth rules then apply: the first diner who is not a regular wants that dish, half a star for it, half a star off without.
