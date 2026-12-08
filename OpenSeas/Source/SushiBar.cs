@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// EGG ON TOP (EggInReach; in FinishBreakfast). With an unfertilized egg in reach of the bar (any kind: the game's
+// "unfertilized eggs" category), the host cracks one over a bowl of rice porridge at breakfast: it is used up, the
+// breakfast is half a star better ("with an egg cracked on top"), the diner is fed the egg's nourishment as well,
+// and the egg's worth is added to what they are charged. Porridge only; not the staff meal.
+//
 // OUTING, ACTED OUT (ShoreFor, OS_StaffFish, JobDriver_StaffFish; in Outing). The staff outing is no longer taken
 // as done: the host and the apprentice walk to the nearest spot of shore (a standable cell beside water, within
 // fifty cells of the bar, that both can reach) and stand there side by side, facing the water, until the four hours
@@ -5741,9 +5746,24 @@ namespace OpenSeas
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 8) stars += 0.5f;
             if (def != null && def.defName == PorridgeName) { stars += 1f; why += ", a bowl of rice porridge"; }
+            float eggWorth = 0f;
+            try       // EGG ON TOP
+            {
+                Thing egg = def != null && def.defName == PorridgeName ? EggInReach() : null;
+                if (egg != null)
+                {
+                    eggWorth = egg.MarketValue;
+                    float eggFood = egg.GetStatValue(StatDefOf.Nutrition);
+                    egg.SplitOff(1).Destroy();
+                    stars += 0.5f; why += ", with an egg cracked on top";
+                    if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += eggFood;
+                    if (host != null && host.Spawned) MoteMaker.ThrowText(host.DrawPos, Map, "Crack", new Color(1f, 0.95f, 0.75f), 2.5f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] egg on top: " + e, 81223859); }
             if (waited > 1200) { stars -= 1f; why += ", after a long wait"; }
             else if (waited > 600) { stars -= 0.5f; why += ", after a wait"; }
-            float charged = value * markup;
+            float charged = value * markup + eggWorth;
             Thing pot = Tea();
             if (pot != null)
             {
@@ -5889,6 +5909,21 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the outing, acted out: " + e, 81223858); }
+        }
+
+        // EGG ON TOP: an unfertilized egg in the bar's reach
+        Thing EggInReach()
+        {
+            if (!Spawned) return null;
+            List<Thing> food = Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree);
+            for (int i = 0; i < food.Count; i++)
+            {
+                Thing t = food[i];
+                if (t == null || !t.Spawned || t.def.thingCategories == null || !t.def.IsWithinCategory(ThingCategoryDefOf.EggsUnfertilized)) continue;
+                if (t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                return t;
+            }
+            return null;
         }
 
         // OUTING, ACTED OUT: two shore cells side by side (each beside water) that host and apprentice can both reach
