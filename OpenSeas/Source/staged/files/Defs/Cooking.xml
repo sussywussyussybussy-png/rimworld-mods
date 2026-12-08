@@ -8259,4 +8259,90 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- THE TOOTH ON THE NET (leviathan round 520; FishingNet.cs Relic): what a whale-mended net brings up that is not a fish. Hung behind a bar's counter, diners order the house dish more often. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleTooth</defName>
+    <label>whale's tooth</label>
+    <description>A tooth as long as a forearm, curved and yellow-white, shed by the Devil Whale and brought up in a net it once mended. Someone has screwed it to a dark board. Hung behind a sushi bar's counter, it stares back at the diners, and one in three orders the dish of the house in front of it, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleHide</defName>
+    <label>scrap of scarred hide</label>
+    <description>A ragged scrap of the scarred whale's hide, grey-blue and thick as a boot sole, with a pale old scar across it, nailed to a board. It came up in a whale-mended net. Hung behind a sushi bar's counter, it makes the diners order the dish of the house, one in three of them, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleHide</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WhaleBarnacle</defName>
+    <label>giant barnacle</label>
+    <description>A barnacle as big as a head, its plates white and rough, prised off the Devil Whale's flank and brought up in a net the whale once mended. Mounted on a board it looks like a small volcano with a red mouth. Hung behind a sushi bar's counter, one diner in three orders the dish of the house in front of it, to be brave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleBarnacle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>10</Beauty>
+      <MarketValue>260</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+
 </Defs>

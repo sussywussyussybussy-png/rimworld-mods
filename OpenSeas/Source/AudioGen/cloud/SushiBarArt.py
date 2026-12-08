@@ -2424,3 +2424,55 @@ def bar_tally():
     d.line([(4, 3), (6, 61)], fill=(222, 196, 140, 255), width=2)                    # the cut edge, catching light
     d.line([(12, 3), (10, 61)], fill=(120, 80, 52, 255), width=1)
     im.save(OUT + 'BarTally.png')
+
+
+def whale_relics():
+    # THE TOOTH ON THE NET (leviathan round 520): three things the whale-mended net brings up that are not fish, each
+    # mounted on a dark board to hang behind the counter: a shed tooth, a scrap of scarred hide, a giant barnacle
+    import math
+    def board(d):
+        d.rounded_rectangle([14, 14, 114, 114], radius=10, fill=(52, 36, 28, 255), outline=(30, 20, 14, 255), width=3)
+        for x, y in ((22, 22), (106, 22), (22, 106), (106, 106)):
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(170, 150, 110, 255))
+    # the tooth: a long curved ivory cone, root dark, tip worn
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    pts = []
+    for k in range(21):
+        t = k / 20.0
+        cx = 40 + 50 * t + 14 * math.sin(t * math.pi)
+        cy = 96 - 70 * t
+        w = 14 * (1 - t) + 1.5
+        pts.append((cx, cy, w))
+    left = [(x - w, y) for x, y, w in pts]; right = [(x + w, y) for x, y, w in pts][::-1]
+    d.polygon(left + right, fill=(232, 222, 196, 255), outline=(150, 136, 104, 255))
+    d.polygon([(26, 96), (54, 96), (50, 106), (30, 106)], fill=(140, 104, 76, 255))          # the root
+    for k in range(4, 18, 4):
+        x, y, w = pts[k]; d.line([(x - w + 2, y), (x + w - 2, y - 2)], fill=(196, 184, 150, 255), width=1)
+    im.save(OUT + 'WhaleTooth.png')
+    # the hide: a ragged grey-blue patch with a pale scar, nailed on
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    random.seed(520)
+    pts = []
+    for k in range(16):
+        a = k / 16.0 * 2 * math.pi
+        r = 38 + random.randint(-7, 5)
+        pts.append((64 + r * math.cos(a), 64 + r * 0.85 * math.sin(a)))
+    d.polygon(pts, fill=(70, 88, 104, 255), outline=(36, 46, 58, 255))
+    for k in range(9):
+        x = random.randint(36, 92); y = random.randint(40, 88)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(92, 112, 128, 255))
+    d.line([(38, 50), (60, 66), (74, 60), (94, 80)], fill=(214, 206, 196, 255), width=5)
+    d.line([(38, 50), (60, 66), (74, 60), (94, 80)], fill=(160, 150, 144, 255), width=1)
+    for x, y in pts[::4]:
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(120, 120, 126, 255))                   # the nails
+    im.save(OUT + 'WhaleHide.png')
+    # the barnacle: a rough white-grey volcano of plates with a dark mouth
+    im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im); board(d)
+    d.ellipse([24, 30, 104, 108], fill=(176, 172, 160, 255), outline=(110, 104, 96, 255), width=3)
+    for k in range(6):
+        a = k / 6.0 * 2 * math.pi
+        x = 64 + 26 * math.cos(a); y = 69 + 24 * math.sin(a)
+        d.polygon([(64, 69), (x - 10 * math.sin(a), y + 10 * math.cos(a)), (x + 10 * math.sin(a), y - 10 * math.cos(a))], fill=(206, 202, 190, 255), outline=(130, 124, 114, 255))
+    d.ellipse([52, 58, 76, 80], fill=(40, 34, 36, 255))
+    d.ellipse([56, 62, 72, 76], fill=(70, 30, 40, 255))
+    im.save(OUT + 'WhaleBarnacle.png')

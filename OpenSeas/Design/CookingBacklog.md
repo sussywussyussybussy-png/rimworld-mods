@@ -6405,3 +6405,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     the keeper a week more, and the host, reading the name tag, sends a kind word that brings them sooner.
 **Bottles of the dead.** A keeper who dies leaves their bottle on the shelf, tied with a black ribbon: it is never
     poured, it is worth more beauty, and on the day they died the regulars at the counter raise a cup to it.
+**Brave enough.** A diner who ordered the house dish "to be brave" and liked it (four stars or more) asks for it by
+    name next time, and a timid diner (a pauper, or one with a nervous trait) who did so takes a good memory home.
+**Show and tell.** A child of the colony who sees a whale relic behind the bar spends their next free hour staring at
+    it and learns a little Intellectual, and asks the host where it came from (a note).

@@ -11,6 +11,12 @@
 // tailoring bench (with ten cloth, about a day's work), and the mended net is built at the rail like any other, as a
 // "whale-mended" net. It holds a fifth more (sixty), and every stack hauled out of it comes up a grade bigger (up to
 // prize: the whale's net does not make legends). The caravan's net fishing counts it with the plain ones.
+//
+// THE TOOTH ON THE NET (leviathan round 520; Relic in TakeAll; OS_WhaleTooth, OS_WhaleHide, OS_WhaleBarnacle in
+// Defs\Cooking.xml; BarProgress.WhaleRelicBehind and the bar's choice of dish in SushiBar.cs). Now and then (one haul
+// in eight with ten fish or more in it) a whale-mended net brings up something that is not a fish but the whale's:
+// a shed tooth, a scrap of its scarred hide, or a barnacle as big as a head, already on a board to be hung (it comes
+// up packed, to be installed anywhere). A message says so.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -69,8 +75,23 @@ namespace OpenSeas
                     list.Add(t);
                 }
             }
+            try { Thing relic = Relic(); if (relic != null) list.Add(relic); }        // THE TOOTH ON THE NET
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tooth on the net: " + e, 81223941); }
             defs.Clear(); counts.Clear();
             return list;
+        }
+
+        // THE TOOTH ON THE NET: something of the whale's, packed, or null
+        public static readonly string[] RelicNames = { "OS_WhaleTooth", "OS_WhaleHide", "OS_WhaleBarnacle" };
+        Thing Relic()
+        {
+            if (!WhaleMended || Count < 10 || !Rand.Chance(0.125f)) return null;
+            ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(RelicNames[Rand.Range(0, RelicNames.Length)]);
+            if (rd == null) return null;
+            Thing r = ThingMaker.MakeThing(rd);
+            Thing packed = rd.Minifiable ? MinifyUtility.MakeMinified(r) : r;
+            Messages.Message("The whale-mended net came up with something in it that is not a fish: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(rd.label) + ". Hang it behind a sushi bar's counter.", Spawned ? new LookTargets(this) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+            return packed;
         }
 
         public string Contents()

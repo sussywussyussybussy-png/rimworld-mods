@@ -1101,6 +1101,28 @@ namespace OpenSeas
         }
 
         public static bool LanternNear(Building_SushiBar bar) { return Near(bar, "OS_BarLantern"); }
+
+        // THE TOOTH ON THE NET (FishingNet.cs): a whale relic hung within reach of the bar on the host's side of it,
+        // behind the counter, where the diners face it; or null
+        public static Thing WhaleRelicBehind(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return null;
+            IntVec3 back = bar.InteractionCell - bar.Position;
+            for (int n = 0; n < Building_FishingNet.RelicNames.Length; n++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_FishingNet.RelicNames[n]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Thing t = all[i];
+                    if (!t.Spawned || !t.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                    IntVec3 d = t.Position - bar.Position;
+                    if (d.x * back.x + d.z * back.z > 0) return t;
+                }
+            }
+            return null;
+        }
         public static bool TankNear(Building_SushiBar bar) { return Near(bar, "OS_FishTank") || Near(bar, ShowTankName); }
 
         // THE SHOW TANK (OS_ShowTank): a longer, lit tank. It is a fish tank in every way (TankDefs), and besides:

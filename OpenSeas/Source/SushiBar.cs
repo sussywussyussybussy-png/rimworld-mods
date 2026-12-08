@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE TOOTH ON THE NET (leviathan round 520; BarProgress.WhaleRelicBehind; in the choice of dish). A whale's tooth,
+// hide or barnacle (brought up by a whale-mended net, FishingNet.cs) hung within reach of a bar on the host's side,
+// behind the counter, faces every diner who sits there. One diner in three who has no fading named plate to be
+// served first orders the dish of the house in front of it, if there is one in the stock, "to be brave" (a note).
+// The bar's inspect pane names what hangs behind it.
+//
 // DUSTY BOTTLE (Regulars.Dust, Dusty; BarWorld.bottlePoured, bottleWord; Dust from BarTick; BarMap.DrawShelves). A
 // kept bottle not poured from for a quadrum (fifteen days) gathers dust: it is drawn greyer on the shelf and its
 // keeper is sent word (a message). Over the next three days, whenever a bar is open and there are visitors to come
@@ -12004,6 +12010,22 @@ namespace OpenSeas
                 try { pick = FadingNamed(from); }        // SERVE IT FIRST
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] serve it first: " + e, 81223927); }
                 if (pick != null && diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Served in time: \"" + pick.TryGetComp<CompDish>().name + "\"", new Color(0.9f, 0.85f, 0.6f), 3.5f);
+                try
+                {
+                    if (pick == null && house != null && Rand.Chance(1f / 3f))        // THE TOOTH ON THE NET
+                    {
+                        Thing relic = BarProgress.WhaleRelicBehind(this);
+                        if (relic != null)
+                            for (int i = 0; i < stock.Count; i++)
+                                if (stock[i].def == house)
+                                {
+                                    pick = stock[i];
+                                    if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "The house dish, to be brave", new Color(0.7f, 0.85f, 1f), 3.5f);
+                                    break;
+                                }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the tooth on the net, at the counter: " + e, 81223942); }
                 if (pick == null && purse == Diners.Pauper)
                     for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName == PickledName) { pick = stock[i]; break; }
                 if (pick != null) { }
@@ -13979,6 +14001,8 @@ namespace OpenSeas
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
             if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");
             try { if (AnnivYears > 0 && BarProgress.SignNear(this)) sb.AppendLine("The sign is chalked for the anniversary: " + AnnivYears + (AnnivYears == 1 ? " year" : " years") + (AnnivDish != null ? ", and the first dish, " + AnnivDish.label + ", in place of the fish of the day." : ".")); }      // ANNIVERSARY MENU CARD
+            catch (Exception) { }
+            try { Thing relic = BarProgress.WhaleRelicBehind(this); if (relic != null) sb.AppendLine("Behind the counter hangs " + Find.ActiveLanguageWorker.WithIndefiniteArticle(relic.def.label) + ": a diner in three orders the house dish in front of it, to be brave."); }      // THE TOOTH ON THE NET
             catch (Exception) { }
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
