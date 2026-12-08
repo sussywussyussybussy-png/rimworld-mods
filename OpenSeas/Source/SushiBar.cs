@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// READ THE NOTES (noteHopes, noteHours, notesRead, hopeDay; in BarTick's day off, ReadNotes from a gizmo, NoteHoped
+// in the pricing). Each note left under the door on the day off (CLOSED SIGN) now says something: the hour it was
+// left, who left it, and, one in three, a dish the writer hoped for. The next day (while the notes still count) a
+// "Read the notes" gizmo on the bar shows them. Once they are read, every plate that day of a dish somebody hoped
+// for pays a quarter more ("the dish somebody hoped for in a note under the door"). Unread notes do nothing more
+// than they did. The notes are cleared with the count, when the day after is over.
+//
 // BROOM BY THE DOOR (OS_Broom, Building_Broom; BarProgress.BroomNear; in JobDriver_CloseUp). A broom stood within
 // six cells of the bar makes closing up a third quicker (after the mop and bucket's halving, if both are there).
 // It is drawn leaning to the right while a bar within six cells is in its hours, and the other way (Broom_Shut)
@@ -4472,6 +4479,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref saltDay, "saltDay", -1);
             Scribe_References.Look(ref keyHolder, "keyHolder");
             Scribe_Values.Look(ref keyDay, "keyDay", -1);
+            Scribe_Collections.Look(ref noteHopes, "noteHopes", LookMode.Value);
+            Scribe_Collections.Look(ref noteHours, "noteHours", LookMode.Value);
+            Scribe_Collections.Look(ref noteBy, "noteBy", LookMode.Value);
+            Scribe_Values.Look(ref notesRead, "notesRead");
+            Scribe_Values.Look(ref hopeDay, "hopeDay", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (noteHopes == null) noteHopes = new List<string>(); if (noteHours == null) noteHours = new List<int>(); if (noteBy == null) noteBy = new List<string>(); }
             Scribe_References.Look(ref keyFor, "keyFor");
             Scribe_Values.Look(ref keyNights, "keyNights");
             Scribe_Values.Look(ref saltUsed, "saltUsed");
@@ -6633,6 +6646,58 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // READ THE NOTES
+        public List<string> noteHopes = new List<string>(), noteBy = new List<string>();
+        public List<int> noteHours = new List<int>();
+        public bool notesRead;
+        public int hopeDay = -1;
+        static readonly string[] noteWriters = { "a fisherman off the night boat", "R.", "the woman with the red umbrella", "a hungry stranger", "two students, both signed", "someone who drew a fish instead of a name", "\"a friend of the cat\"", "an old sailor, in pencil", "the caravan guard from last month", "nobody: it is not signed" };
+        static readonly string[] noteMoods = { "Came all this way and found you shut.", "Shut! Of all days.", "Knocked twice. Will try again.", "The sign says closed. My stomach says otherwise.", "Waited a while in case. You did not come.", "Not angry. A little sad." };
+        void WriteNote(int hour)
+        {
+            if (noteHopes == null) noteHopes = new List<string>();
+            if (noteHours == null) noteHours = new List<int>();
+            if (noteBy == null) noteBy = new List<string>();
+            string hope = "";
+            if (Rand.Chance(1f / 3f))
+            {
+                var dishes = new List<ThingDef>();
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                {
+                    if (!Dishes.IsDish(d) || d.defName == CakeName || offMenu.Contains(d)) continue;
+                    CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
+                    if (props != null && props.signature) continue;
+                    dishes.Add(d);
+                }
+                if (dishes.Count > 0) hope = dishes.RandomElement().defName;
+            }
+            noteHopes.Add(hope); noteHours.Add(hour); noteBy.Add(noteWriters.RandomElement());
+        }
+        public bool NotesToRead { get { return doorNotes > 0 && !DayOffToday && missDay == GenLocalDate.DayOfYear(Map) && noteHopes != null && noteHopes.Count > 0; } }
+        void ReadNotes()
+        {
+            var sb = new StringBuilder();
+            int hoped = 0;
+            for (int i = 0; i < noteHopes.Count; i++)
+            {
+                Rand.PushState(thingIDNumber * 31 + i + missDay * 7);
+                string mood = noteMoods.RandomElement();
+                Rand.PopState();
+                ThingDef d = noteHopes[i].NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(noteHopes[i]);
+                sb.AppendLine("Left at " + (i < noteHours.Count ? noteHours[i] : openHour) + "h, by " + (i < noteBy.Count ? noteBy[i] : "somebody") + ":");
+                sb.AppendLine("    \"" + mood + (d != null ? " Was so hoping for " + d.label + "." : "") + "\"");
+                sb.AppendLine();
+                if (d != null) hoped++;
+            }
+            if (hoped > 0) sb.AppendLine("Today, a plate of a dish somebody hoped for pays a quarter more.");
+            else sb.AppendLine("Nobody named a dish.");
+            if (!notesRead) { notesRead = true; hopeDay = GenDate.DaysPassed; }
+            Find.WindowStack.Add(new Dialog_MessageBox(sb.ToString(), null, null, null, null, "Notes under the door of " + Label));
+        }
+        bool NoteHoped(ThingDef def)
+        {
+            return notesRead && hopeDay == GenDate.DaysPassed && def != null && noteHopes != null && noteHopes.Contains(def.defName);
+        }
         // A HUNDRED NIGHTS
         public Pawn keyHolder, keyFor;
         public int keyDay = -1, keyNights;
@@ -7590,11 +7655,13 @@ namespace OpenSeas
                     {
                         doorNotes++;
                         MoteMaker.ThrowText(DrawPos, Map, "A note under the door", new Color(0.95f, 0.95f, 0.85f), 3.5f);
+                        try { WriteNote(nh); }      // READ THE NOTES
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a note under the door: " + e, 81223854); }
                     }
                 }
                 missDay = (GenLocalDate.DayOfYear(Map) + 1) % 60; missLeft = 3 + doorNotes;
             }
-            else if (doorNotes > 0 && missDay != GenLocalDate.DayOfYear(Map)) doorNotes = 0;
+            else if (doorNotes > 0 && missDay != GenLocalDate.DayOfYear(Map)) { doorNotes = 0; noteHopes.Clear(); noteHours.Clear(); noteBy.Clear(); notesRead = false; }
             try { FeedTanks(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { WaterHerbs(); }
@@ -11158,6 +11225,8 @@ namespace OpenSeas
                 if (BarProgress.PlaqueNear(this)) { stars += 0.5f; why += ", under the bar's plaque"; }
             }
             if (FestivalDish(def)) { price *= 1.25f; why += ", the festival's dish (it counts twice toward the fireworks)"; }
+            try { if (!feast && NoteHoped(def)) { price *= 1.25f; why += ", the dish somebody hoped for in a note under the door"; } }      // READ THE NOTES
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] read the notes, the price: " + e, 81223855); }
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
             if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f; else if (cutFrom == FishGrade.Rare) price *= 1.1f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
@@ -12119,6 +12188,17 @@ if (BarProgress.FishOfDay != null)
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (Spawned && NotesToRead)
+            {
+                // READ THE NOTES
+                yield return new Command_Action
+                {
+                    defaultLabel = notesRead ? "Read the notes again" : "Read the notes (" + noteHopes.Count + ")",
+                    defaultDesc = "The notes left under the door on the day off. Some name a dish the writer hoped for: once they are read, a plate of that dish pays a quarter more today.",
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex,
+                    action = delegate { ReadNotes(); }
+                };
+            }
             if (houseCups <= 0 && BarProgress.ShelfNear(this))
             {
                 yield return new Command_Action
