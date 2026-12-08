@@ -641,6 +641,7 @@ What it means for the build:
 - Round 722 ideas: the station buffet's stale bun as a real food that never goes off, because it already has; the tea urn's leaves read by a diver for a fortune, tying back to the post office's inkwells; the stopped clock over the platforms, wound by a diver to a quarter past, after which the train comes an hour early and the tea room opens late; a coal eel that, fed to the bar's stove, keeps it lit all night.
 - Round 723 ideas: the season ticket also lets its holder on to the train when its doors open (a ride, three hours gone, and back with something from a place nobody has heard of); a guard shark that has been shown the season ticket three dives running follows its holder about like an escort; the night mail alive, met on the platform at night, opens a hatch and a letter slides out for the diver, addressed to them.
 - Round 724 ideas: a shelf of snow globes from every place on the list (eight) at home as a collection, with something for the full set; a rider who falls asleep on the train misses their stop and comes back a day later, rested, with two globes; the sleeping man with his hat over his face in the corner of the carriage, met again on a later ride, who wakes once and says something; a diver who rides with a pet carried in their arms.
+- Round 725 ideas: ever-coal fed into a home stove or campfire keeps it lit with no fuel; three ever-coals in one room and it is as warm as a waiting room, with a "cosy as a station waiting room" thought; the tail-lamp snail's red shell as a lamp that warns: it glows brighter when raiders are on the map.
 
 ## Done
 
@@ -1757,3 +1758,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - All aboard. When the drowned train comes in, a diver on a platform carrying a ticket gets on. A platform ticket is used up; a season ticket is only shown. The train sets them down at the far end of the station, by the departures board furthest from where they boarded, with "rode the drowned train" (+6, four days) instead of only seeing it.
 - Each rider brings back a souvenir snow globe (OS_PitSouvenirGlobe, beauty 12): a tiny station under a green roof, snowing, A PRESENT FROM on the base. Its comp (CompPitSouvenir) remembers the place, which is shown in the label, and the rider, which is shown on inspect.
 - The train letter now names who got on and where they were set down.
+
+### Round 725, Ever-coal: a lump still alight from a coal eel, that glows and warms a room at home
+- Ever-coal. A coal eel, butchered, now gives one lump of ever-coal (OS_PitEverCoal), still alight: black, with glowing orange cracks, warm to hold, smelling of trains.
+- Set down at home it glows ember-orange (radius 3) and warms the room gently up to 21C. This uses vanilla glower and heat-pusher comps on an item, so there's no new code.
+- The coal eel's description now mentions the lump of coal that's still alight.

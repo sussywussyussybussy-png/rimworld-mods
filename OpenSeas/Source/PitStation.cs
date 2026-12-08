@@ -25,6 +25,9 @@
 //    the station (the departures board furthest from where they got on), with a souvenir snow globe from a place
 //    nobody has heard of (OS_PitSouvenirGlobe, CompPitSouvenir: the place and the rider) and "rode the drowned train"
 //    (+6) instead of only seeing it.
+//  - EVER-COAL (round 725). A coal eel, butchered, gives a lump of ever-coal (OS_PitEverCoal, PitKeepsakes): an
+//    ember from the station's bunkers that never goes out. Set down at home it glows ember-orange and warms the room
+//    to 21C (vanilla CompGlower and CompHeatPusher on an item; no code).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,7 +41,7 @@ namespace OpenSeas
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
-        public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe";
+        public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe", CoalDef = "OS_PitEverCoal";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
         public const float KettleStars = 0.1f;
         public const float Reach = 2f, Platform = 5f;

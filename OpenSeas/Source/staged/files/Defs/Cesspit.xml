@@ -8495,7 +8495,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CoalEel</defName>
     <label>coal eel</label>
-    <description>A long eel, black as coal and dull with dust, with little ember-orange glowing spots along it, that slides out of the drowned railway station's coal bunkers at night.\n\nFound nowhere but the cesspit. Smoky and rich; it needs no grilling. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <description>A long eel, black as coal and dull with dust, with little ember-orange glowing spots along it, that slides out of the drowned railway station's coal bunkers at night. Butchered, there is always one lump of coal in it that is still alight.\n\nFound nowhere but the cesspit. Smoky and rich; it needs no grilling. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoalEel</texPath>
     </graphicData>
@@ -10954,6 +10954,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li>
         <compClass>OpenSeas.CompPitSouvenir</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- round 725: ever-coal, from a coal eel (PitKeepsakes, PitStation) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitEverCoal</defName>
+    <label>ever-coal</label>
+    <description>A fist-sized lump of black coal from the drowned railway station's bunkers, found alight inside a coal eel, with a deep orange glow in its cracks that does not go out, not in water, not in snow, not ever, and does not burn down either. It is warm to hold and smells of trains.\n\nSet down indoors, it glows like an ember and warms the room, gently, up to about 21C.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitEverCoal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,130,50,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>3</heatPerSecond>
+        <heatPushMaxTemperature>21</heatPushMaxTemperature>
       </li>
     </comps>
   </ThingDef>
