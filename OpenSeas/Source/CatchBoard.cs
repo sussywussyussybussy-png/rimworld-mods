@@ -56,6 +56,13 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// CARRY IT UP (CarryUp, Carrier; in PrepList). Plates the prep list finds cooked but outside every bar's ring, and
+// that a bar needs (its dish of the house, its request, a style its banquet is short of), are not left for whoever
+// hauls next. The bar's apprentice, when fit and able to reach them, is ordered to carry them up at once; with no
+// apprentice, the host goes, but only while nobody is sitting at the counter. Each plate is set down on a free,
+// standable cell inside that bar's ring (not its own front step), nearest the bar first. A note over the carrier
+// says what for, and the prep list's message counts the plates sent for. A plate no one can fetch stays "waiting".
+//
 // MET IN TIME (toldAt, toldLine; in CookAlert; MetInTime). A line the cook alert wrote a letter about is remembered with
 // the hour it was told (not saved). When it leaves the "to cook" list within three hours (7500 ticks), a quiet message
 // says it was met in time and by whom: the cook named on a plate of that dish now in the bar's stock, when the line
@@ -233,22 +240,29 @@ namespace OpenSeas
                 Messages.Message("The prep list is already on the bills (" + prepBills.Count + " still to cook). It is taken off when the need is met.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
                 return;
             }
-            int plates = 0, cannot = 0, waiting = 0;
+            int plates = 0, cannot = 0, waiting = 0, sentUp = 0;
             try
             {
                 // PREP AT DAWN: what is cooked and not yet carried up is not ordered again
                 int[] looseStyle = new int[6];
                 List<Thing> loose = LoosePlates(looseStyle);
+                var carryBar = new List<Building_SushiBar>();
+                var carryPlate = new List<Thing>();
                 foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
                     if (bar == null || !bar.Spawned) continue;
                     List<Thing> stock = bar.Stock();
                     int[] byStyle = new int[6];
                     bool houseHere = false, askedHere = false;
+                    for (int i = 0; i < stock.Count; i++)
+                    {
+                        if (bar.house != null && stock[i].def == bar.house) houseHere = true;
+                        if (bar.Wanted(stock[i])) askedHere = true;
+                    }
                     for (int i = 0; i < loose.Count; i++)
                     {
-                        if (bar.house != null && loose[i].def == bar.house && !houseHere) { houseHere = true; waiting++; }
-                        if (bar.Wanted(loose[i]) && !askedHere) { askedHere = true; waiting++; }
+                        if (bar.house != null && loose[i].def == bar.house && !houseHere) { houseHere = true; waiting++; Claim(carryBar, carryPlate, bar, loose[i]); }
+                        if (bar.Wanted(loose[i]) && !askedHere) { askedHere = true; waiting++; Claim(carryBar, carryPlate, bar, loose[i]); }
                     }
                     for (int i = 0; i < stock.Count; i++)
                     {
@@ -278,19 +292,85 @@ namespace OpenSeas
                             {
                                 int take = Mathf.Min(need - have, looseStyle[style]);
                                 looseStyle[style] -= take; have += take; waiting += take;
+                                int got = 0;
+                                for (int i = 0; i < loose.Count && got < take; i++)
+                                    if (Diners.StyleOf(loose[i].def) == style && !carryPlate.Contains(loose[i])) { Claim(carryBar, carryPlate, bar, loose[i]); got += loose[i].stackCount; }
                             }
                             if (have >= need) continue;
                             recipe = bar.RecipeFor(style, out table);
                             if (PrepBill(table, recipe, need - have)) plates += need - have; else cannot++;
                         }
                 }
+                try { sentUp = CarryUp(carryBar, carryPlate); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] carry it up: " + e, 81223908); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
-            if (plates > 0) Messages.Message((dawn ? "Prep at dawn: the board has put its list on the bills, " : "The prep list is on the bills: ") + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (waiting > 0 ? " (" + waiting + " already cooked and waiting to be carried up were not ordered again)" : "") + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
+            string carried = sentUp > 0 ? " " + sentUp + (sentUp == 1 ? " plate is" : " plates are") + " being carried up now." : "";
+            if (plates > 0) Messages.Message((dawn ? "Prep at dawn: the board has put its list on the bills, " : "The prep list is on the bills: ") + plates + (plates == 1 ? " plate" : " plates") + " to cook" + (waiting > 0 ? " (" + waiting + " already cooked and waiting to be carried up were not ordered again)" : "") + carried + (cannot > 0 ? " (" + cannot + " of the lines no counter or stove here can make)" : "") + ". A requested dish must still come out at the quality asked.", new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
             else if (dawn) return;
-            else if (waiting > 0) Messages.Message("Everything on the \"to cook\" list is cooked already and waiting to be carried up to a bar.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+            else if (waiting > 0) Messages.Message("Everything on the \"to cook\" list is cooked already and waiting to be carried up to a bar." + carried, new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else if (cannot > 0) Messages.Message("No counter or stove on this map can make what the board wants cooked.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else Messages.Message("Nothing is on the \"to cook\" list.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
+        }
+
+        // CARRY IT UP: a plate one bar needs, put down once.
+        static void Claim(List<Building_SushiBar> bars, List<Thing> plates, Building_SushiBar bar, Thing plate)
+        {
+            if (plate == null || plates.Contains(plate)) return;
+            bars.Add(bar); plates.Add(plate);
+        }
+
+        static bool Able(Pawn p, Map map)
+        {
+            if (p == null || p.Dead || !p.Spawned || p.Map != map || p.Downed || p.Drafted || p.InMentalState) return false;
+            if (!p.Awake()) return false;
+            if (p.needs != null && p.needs.food != null && p.needs.food.Starving) return false;
+            return true;
+        }
+
+        // The apprentice, else the host while the counter is empty.
+        static Pawn Carrier(Building_SushiBar bar)
+        {
+            Map map = bar.Map;
+            if (Able(bar.apprentice, map)) return bar.apprentice;
+            if (Able(bar.host, map) && !bar.AnySeated) return bar.host;
+            return null;
+        }
+
+        int CarryUp(List<Building_SushiBar> bars, List<Thing> plates)
+        {
+            int sent = 0;
+            var used = new HashSet<IntVec3>();
+            var queued = new Dictionary<Pawn, int>();
+            for (int n = 0; n < plates.Count; n++)
+            {
+                Building_SushiBar bar = bars[n];
+                Thing t = plates[n];
+                if (bar == null || !bar.Spawned || t == null || !t.Spawned || t.Map != Map) continue;
+                Pawn who = Carrier(bar);
+                if (who == null || t.IsForbidden(who) || !who.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
+                IntVec3 to = IntVec3.Invalid;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, Building_SushiBar.StockRadius - 0.5f, false))
+                {
+                    if (!c.InBounds(Map) || used.Contains(c) || c == bar.InteractionCell) continue;
+                    if (!c.Standable(Map) || c.GetFirstItem(Map) != null || c.Fogged(Map)) continue;
+                    if (!who.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                    to = c; break;
+                }
+                if (!to.IsValid) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.HaulToCell, t, to);
+                j.count = t.stackCount;
+                j.haulMode = HaulMode.ToCellNonStorage;
+                j.playerForced = true;
+                int already;
+                queued.TryGetValue(who, out already);
+                if (!who.jobs.TryTakeOrderedJob(j, JobTag.Misc, already > 0)) continue;
+                queued[who] = already + 1;
+                used.Add(to);
+                sent++;
+                if (already == 0) MoteMaker.ThrowText(who.DrawPos, Map, "Carrying " + t.LabelNoCount + " up to " + bar.Label, 6f);
+            }
+            return sent;
         }
 
         // Finished bills go; with nothing left to cook, so do the rest.
