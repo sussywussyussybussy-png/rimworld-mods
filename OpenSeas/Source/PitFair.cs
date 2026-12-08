@@ -39,6 +39,9 @@
 //    feet): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems. At home,
 //    PrizeCost tickets are cashed in at once for a prize off the drowned fair's top shelf (CompUseEffect_PitTickets):
 //    a goldfish in a bag, a drowned stamp, chocolate, beer, or candyfloss jelly.
+//  - THE BIG WHEEL (round 709), the finale. Once ever, when the colony has had a go at all five things (PitLog.fairGone),
+//    the big wheel stops for the last diver: "we did the whole fair" (+5) for everyone, a letter, and a carousel horse
+//    to take home (OS_PitCarouselHorse), which turns beside a playing steam organ and doubles its listeners' joy.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -107,7 +110,7 @@ namespace OpenSeas
                 mem.ridden.Add(horse.thingIDNumber);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Ride);
                 PitThoughts.Give(p, "OS_PitThought_Carousel");
-                Ticket(p);
+                Ticket(p, "carousel");
                 MoteMaker.ThrowText(horse.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " has climbed onto a painted horse in the drowned fairground and ridden it, round and up and down, holding the brass pole, to the steam organ's three notes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -200,7 +203,7 @@ namespace OpenSeas
                 mem.ghostFollow.Remove(id);
                 mem.ghostRode.Add(id);
                 PitThoughts.Give(p, "OS_PitThought_GhostTrain", 1);
-                Ticket(p);
+                Ticket(p, "ghost train");
                 Messages.Message(p.LabelShort + " has followed a ghost-train eel through the drowned fairground in the dark, round the back of the stalls and under the big wheel, while things loomed and pale faces came at them and went, and came out the other side shrieking with laughter. That's the ghost train ridden.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -218,7 +221,7 @@ namespace OpenSeas
                 mem.mirrored.Add(p.thingIDNumber);
                 bool laugh = Rand.Chance(0.7f);
                 PitThoughts.Give(p, "OS_PitThought_HallOfMirrors", laugh ? 0 : 1);
-                Ticket(p);
+                Ticket(p, "hall of mirrors");
                 MoteMaker.ThrowText(p.DrawPos, map, laugh ? "*ha!*" : "*...who's that?*", 3f);
                 Messages.Message(laugh
                     ? p.LabelShort + " is in among the mirror carp in the drowned fairground, and in every one of them there's " + p.LabelShort + ", stretched tall and thin, or squashed short and wide, or with a head like a pumpkin. " + p.LabelShort + " is laughing so hard the helmet's fogging up."
@@ -264,7 +267,7 @@ namespace OpenSeas
                 if (mem.bumped.Contains(p.thingIDNumber)) continue;
                 mem.bumped.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Dodgem");
-                Ticket(p);
+                Ticket(p, "dodgems");
                 Messages.Message("A dodgem ray has slid up to " + p.LabelShort + " in the drowned fairground and bumped right into them, bonk, on purpose, and slid off, and come back round for another go. The dodgem rays bump everything: divers, each other, and, now and then, a barker shark, which doesn't like it at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -272,7 +275,7 @@ namespace OpenSeas
         public const string TicketDef = "OS_PitFairTicket";
         public const int PrizeCost = 10;
 
-        public static void Ticket(Pawn p)
+        public static void Ticket(Pawn p, string go)
         {
             try
             {
@@ -282,6 +285,36 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*a ticket*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fair ticket: " + e, 81224096); }
+            try
+            {
+                PitLog log = PitLog.Get;
+                if (log == null || log.fairGone.Contains(go)) return;
+                log.fairGone.Add(go);
+                if (log.fairGone.Count >= Goes.Length && !log.fairDone) { log.fairDone = true; BigWheel(p); }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the big wheel: " + e, 81224098); }
+        }
+
+        // THE BIG WHEEL (round 709), the fairground's finale. Once ever (PitLog.fairDone), when the colony's divers have had
+        // a go at everything the drowned fairground has (Goes, counted across all dives in PitLog.fairGone), the big wheel
+        // stops with a car at the bottom for whoever had the last go: everyone in the colony gets "we did the whole fair"
+        // (+5, three days), a letter tells it, and a carousel horse comes home (OS_PitCarouselHorse, minified at the
+        // diver's feet): Beauty 25, and beside a steam organ that's playing it turns, and the organ's listeners get twice
+        // the joy (Building_PitSteamOrgan).
+        public static readonly string[] Goes = { "carousel", "hoopla", "ghost train", "hall of mirrors", "dodgems" };
+        public const string HomeHorseDef = "OS_PitCarouselHorse";
+
+        static void BigWheel(Pawn p)
+        {
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_WholeFair");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HomeHorseDef);
+            if (def != null && p.MapHeld != null)
+            {
+                Thing horse = ThingMaker.MakeThing(def);
+                GenPlace.TryPlaceThing(def.Minifiable ? MinifyUtility.MakeMinified(horse) : horse, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("The big wheel", "The colony's divers have had a go at everything the drowned fairground has: the carousel, the hoopla, the ghost train, the hall of mirrors and the dodgems. And just now, as " + p.LabelShort + " finished the last of them, the big wheel, which has turned in the current with nobody in it for longer than anyone knows, stopped, with a car at the bottom, its little door open.\n\n" + p.LabelShort + " got in, and went up, all the way, slowly, to the top, and looked out over the whole fairground, all its lights, the carousel going round below and the stalls and the dark beyond, and then came down again, and the wheel let them out and went on turning.\n\nWhen " + p.LabelShort + " got out there was a carousel horse standing by the wheel's foot, off its pole, cream and gold, as if someone had left it there for them to take home.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         public const string JellyDef = "Fish_Pit_CandyflossJelly";
@@ -352,7 +385,7 @@ namespace OpenSeas
                 CompPitGoldfish c = fish.TryGetComp<CompPitGoldfish>();
                 if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; c.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
                 GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
-                Ticket(p);
+                Ticket(p, "hoopla");
                 Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -384,6 +417,15 @@ namespace OpenSeas
             {
                 if (!Spawned || !Playing(Map)) return;
                 if (Rand.Chance(0.2f)) MoteMaker.ThrowText(DrawPos, Map, Rand.Bool ? "*oom-pah-pah*" : "*toot, wheeze*", 2f);
+                Thing horse = null;
+                ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.HomeHorseDef);
+                if (hd != null)
+                {
+                    List<Thing> hs = Map.listerThings.ThingsOfDef(hd);
+                    for (int i = 0; i < hs.Count; i++) if (hs[i].Position.InHorDistOf(Position, Earshot)) { horse = hs[i]; break; }
+                }
+                if (horse != null && Rand.Chance(0.2f)) MoteMaker.ThrowText(horse.DrawPos, Map, "*round and round*", 2f);
+                float joyNow = horse != null ? Joy * 2f : Joy;
                 int hour = GenLocalDate.HourOfDay(Map) + 24 * GenLocalDate.DayOfYear(Map);
                 bool joy = hour != lastHour;
                 lastHour = hour;
@@ -391,7 +433,7 @@ namespace OpenSeas
                 {
                     if (!p.Awake() || !p.Position.InHorDistOf(Position, Earshot)) continue;
                     PitThoughts.Give(p, "OS_PitThought_SteamOrgan");
-                    if (joy && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Joy);
+                    if (joy && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + joyNow);
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the steam organ: " + e, 81224093); }

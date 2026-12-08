@@ -1527,6 +1527,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WholeFair</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we did the whole fair</label>
+        <description>Between us we've had a go on everything at the fairground at the bottom of the sea, and the big wheel stopped and let one of us ride it to the top. There's a carousel horse in the colony now. What a thing.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3826,7 +3838,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitSteamOrgan</defName>
     <label>steam organ</label>
-    <description>A fairground organ built round a calliope whale's blowhole: a painted case, red and gold, with a row of brass pipes along the top and two little carved figures that strike bells. From six in the evening until nine it plays the tunes the whale played at the bottom of the sea, wheezing and bright.\n\nEveryone awake within earshot cheers up, and enjoys it.</description>
+    <description>A fairground organ built round a calliope whale's blowhole: a painted case, red and gold, with a row of brass pipes along the top and two little carved figures that strike bells. From six in the evening until nine it plays the tunes the whale played at the bottom of the sea, wheezing and bright.\n\nEveryone awake within earshot cheers up, and enjoys it; twice as much with a carousel horse turning beside it.</description>
     <thingClass>OpenSeas.Building_PitSteamOrgan</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSteamOrgan</texPath>
@@ -3889,6 +3901,37 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 709: a carousel horse, the big wheel's gift (PitFair); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCarouselHorse</defName>
+    <label>carousel horse</label>
+    <description>A painted wooden horse off the drowned fairground's carousel, mid-gallop on its twisted brass pole, cream with a painted saddle and gold reins, left at the foot of the big wheel for the colony the night it rode the wheel to the top.\n\nBeautiful to have in a room. Beside a steam organ that is playing it turns, round and round, and everyone listening enjoys it twice as much.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Galloper/GalloperA</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>25</Beauty>
+      <Mass>15</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
     </thingCategories>
   </ThingDef>
 

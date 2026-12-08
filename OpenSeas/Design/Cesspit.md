@@ -599,6 +599,9 @@ What it means for the build:
 - A prize booth at home: a building where tickets are cashed in, with a top shelf that shows the big prize (a carousel horse, at 100 tickets).
 - Tickets as a currency with the drowned company's actors (theatre stratum) or the post office: postage paid in fair tickets.
 - A ticket with a lucky number: one in fifty is golden and wins the top prize at once.
+- The view from the top of the big wheel shows the whole layer: a diver who rode it knows where the rare visitor is on later fairground dives.
+- A second carousel horse for each time the whole fair is done again, until the colony has a carousel of its own.
+- The fairground closes for winter: in the coldest season the lights are out and the horses still, and only the ghost train runs.
 
 ## Done
 
@@ -1638,3 +1641,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 708, fair tickets and prizes
 - Fair tickets (OS_PitFairTicket, stacks to 50, Graphic_StackCount art for one, a few, a pile): every go at the drowned fairground drops one at the diver's feet (PitFair.Ticket): a carousel ride, a hoopla win, the ghost train, the hall of mirrors, a first bump on the dodgems.
 - At home, ten tickets in one stack cash in for a prize (CompUseEffect_PitTickets): a named goldfish in a bag, a drowned stamp (a random design, for the album), chocolate, beer, or candyfloss jelly.
+
+### Round 709, the big wheel: the fairground's finale
+- The big wheel, the drowned fairground's finale (PitFair.BigWheel): every go now records what it was (Ticket(p, go); PitLog.fairGone), and once ever (PitLog.fairDone), when the colony has had a go at all five (carousel, hoopla, ghost train, hall of mirrors, dodgems), the big wheel stops for the diver who had the last go and takes them to the top. Everyone in the colony gets "we did the whole fair" (+5, three days), a letter tells it, and a carousel horse comes home.
+- The carousel horse (OS_PitCarouselHorse, minified at the diver's feet; won, not built): Beauty 25, worth 700, drawn with the galloper's art. Within earshot of a steam organ that is playing, it turns ("*round and round*") and the organ's listeners get twice the joy (Building_PitSteamOrgan).
+- CookingBacklog's state note stands at round 709: the drowned menagerie next at 710, then the railway station at 720, with a reminder to check PitBiomes.cs for a key before planning a stratum.
