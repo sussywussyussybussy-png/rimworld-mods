@@ -2171,6 +2171,128 @@
   </ThingDef>
 
 
+  <!-- ============================================================ the cesspit's creatures that are not fish (PitCreatures.cs) -->
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CoralbackCrab</defName>
+    <label>coral-backed crab</label>
+    <description>A red crab, bigger than a hand, with a little living reef growing on its back: knobs of pink, violet and yellow coral it never takes off. It comes out on the reef in summer.\n\nFound nowhere but the cesspit. Sweet white meat in the claws, and the coral is crunched off and thrown back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoralbackCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LamplighterOctopus</defName>
+    <label>lamplighter octopus</label>
+    <description>A teal octopus with lights along all eight arms. It lives in the drowned houses of the sunken city, and at night it goes from window to window as if lighting them.\n\nFound nowhere but the cesspit. Tender if it is beaten first; the lights go out when it dies, slowly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LamplighterOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LanternJelly</defName>
+    <label>lantern jelly</label>
+    <description>A pink jellyfish with a warm light in its bell, one of the thousands in the jellyfish bloom. Its threads sting.\n\nFound nowhere but the cesspit. Crisp, cool and almost tasteless; it is eaten for how it feels, and the sting is gone once it is dead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LanternJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrostshellTurtle</defName>
+    <label>frostshell turtle</label>
+    <description>A great sea turtle with a shell like old blue ice, the plates traced in white. It swims under the roof of the ice grotto in winter, very slowly.\n\nFound nowhere but the cesspit. Rich, dark meat, and the shell is worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrostshellTurtle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KelpSeal</defName>
+    <label>kelp seal</label>
+    <description>A gold-brown spotted seal that hunts through the kelp cathedral in autumn. Curious; it will come and look at a diver's mask.\n\nFound nowhere but the cesspit. Dark, rich and oily, it is meat more than fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KelpSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MourningWhale</defName>
+    <label>mourning whale</label>
+    <description>A whale of slate and white, with pale streaks running back from its eyes like tears. It comes to the whale fall to sing over the bones, and stays.\n\nFound nowhere but the cesspit. A great deal of deep red meat and a white fat that keeps; one whale feeds a colony for a season.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MourningWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RimeSerpent</defName>
+    <label>rime serpent</label>
+    <description>A sea serpent as long as a boat, frost-white and banded dark, with a pale crest and red eyes. It hunts among the brinicles at night, and it does not run from divers.\n\nFound nowhere but the cesspit. Its flesh is so cold it numbs the tongue. Cooks know it as something for a great occasion.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RimeSerpent</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AmberAmmonite</defName>
+    <label>amber ammonite</label>
+    <description>A coiled shell striped in amber and brown, with a soft many-armed animal looking out of it. Its kind died out in the oldest seas; in the amber trench they still crawl.\n\nFound nowhere but the cesspit. The meat is like squid's, sweeter; the shell is a curiosity anyone would pay for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AmberAmmonite</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_IronclawScorpion</defName>
+    <label>ironclaw sea scorpion</label>
+    <description>A sea scorpion as long as a person, plated like old iron, with two long claws lined with teeth and a spike for a tail. It hunted in seas before there were fish, and in the amber trench it still does, at night.\n\nFound nowhere but the cesspit. Under the plates the meat is like lobster's, and a great deal of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IronclawScorpion</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AuroraLongneck</defName>
+    <label>aurora longneck</label>
+    <description>A swimming reptile with a long neck, four flippers and stripes along its back that glow green and violet, like the aurora. Its kind was gone before there were people. It comes up the aurora shelf at night.\n\nFound nowhere but the cesspit. Meat like no other: something between a fish and a bird. A dish of it is something told about.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraLongneck</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ the seasonal biomes' features (PitBiomes.cs, GenStep_CesspitLayer) -->
   <ThingDef Name="OS_PitFeatureBase" Abstract="True">
     <thingClass>Building</thingClass>

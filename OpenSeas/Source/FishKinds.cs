@@ -156,6 +156,17 @@ namespace OpenSeas
                 case "Fish_Pit_Sunsucker": return T(0.3f, 0.95f, 2.2f, 1, 2, false, 0f, 2f, FishGrade.Harpoon, "A gold disc that lies on the sand and drinks the sun through its back; it is gigged where it lies.");
                 case "Fish_Pit_CrystalRibbon": return T(0.3f, 1.3f, 3.0f, 1, 2, false, 0.1f, 3f, FishGrade.Blade, "A clear ribbon with a fin the whole way along. Grabbed behind the head, not stabbed.");
                 case "Fish_Pit_BubbleCarp": return T(0.2f, 0.85f, 2.4f, 2, 4, false, 0f, 2f, FishGrade.Blade, "Puffed and pink; it blows a bubble when frightened and hides behind it, which never works.");
+                // the cesspit's creatures that are not fish (PitCreatures.cs; drawn by Source/AudioGen/cloud/CreatureArt.py)
+                case "Fish_Pit_CoralbackCrab": return T(0.35f, 1.0f, 2.4f, 1, 3, false, 0.25f, 6f, FishGrade.Blade, "A red crab with a living reef on its back; it walks sideways, waves the bigger claw, and pinches.");
+                case "Fish_Pit_LamplighterOctopus": return T(0.5f, 1.3f, 3.0f, 1, 1, true, 0.15f, 5f, FishGrade.Blade, "A teal octopus with lights along its arms; it lives in the drowned houses and lights them up at night.");
+                case "Fish_Pit_LanternJelly": return T(0.25f, 1.1f, 1.4f, 3, 7, false, 0f, 4f, FishGrade.Blade, "A pink bell with a lamp inside, trailing threads that sting whatever brushes them.");
+                case "Fish_Pit_FrostshellTurtle": return T(0.9f, 1.6f, 2.2f, 1, 2, false, 0.05f, 7f, FishGrade.Harpoon, "A great sea turtle with a shell like old ice; slow, very old, and it has seen divers before.");
+                case "Fish_Pit_KelpSeal": return T(0.9f, 1.6f, 4.4f, 2, 4, true, 0.1f, 8f, FishGrade.Harpoon, "A gold-brown seal that hunts fish through the kelp, quick and curious; it will come close to look at a diver.");
+                case "Fish_Pit_MourningWhale": return T(4.5f, 5.5f, 3.2f, 1, 2, false, 0.2f, 22f, FishGrade.Harpoon, "A whale of slate and white with pale streaks running from its eyes. It comes to the whale fall and stays there, singing.");
+                case "Fish_Pit_RimeSerpent": return T(1.2f, 2.4f, 4.0f, 1, 1, true, 0.9f, 14f, FishGrade.Harpoon, "A frost-white sea serpent, banded dark, with red eyes. It comes out among the brinicles at night, and it bites.");
+                case "Fish_Pit_AmberAmmonite": return T(0.4f, 1.2f, 2.0f, 1, 3, false, 0f, 4f, FishGrade.Harpoon, "A coiled shell from the oldest seas, striped amber, with a soft many-armed animal looking out of it. It should not be alive.");
+                case "Fish_Pit_IronclawScorpion": return T(1.1f, 2.0f, 3.0f, 1, 2, true, 0.8f, 13f, FishGrade.Blade, "A sea scorpion as long as a person, plated like old iron, with long toothed claws; a hunter from before there were fish.");
+                case "Fish_Pit_AuroraLongneck": return T(2.2f, 3.4f, 3.8f, 1, 2, true, 0.45f, 16f, FishGrade.Harpoon, "A long-necked swimming reptile from a sea that dried up long ago, with stripes along its back that glow like the aurora.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen
@@ -239,7 +250,7 @@ namespace OpenSeas
             string raceName = "OS_FishRace_" + fish.defName, kindName = "OS_FishKind_" + fish.defName;
             if (DefDatabase<ThingDef>.GetNamedSilentFail(raceName) != null) return null;
             Trait t = TraitOf(fish);
-            var info = new FishInfo { fish = fish, size = t.size, draw = t.draw, speed = t.speed, method = t.method, known = FishArt.Known(fish.defName) != null };
+            var info = new FishInfo { fish = fish, size = t.size, draw = t.draw, speed = t.speed, method = t.method, known = FishArt.Known(fish.defName) != null || PitCreatures.Drawn(fish.defName) };
             string label = fish.label ?? fish.defName;
 
             // ---- the race
@@ -275,6 +286,8 @@ namespace OpenSeas
                     else tool.power = Mathf.Max(1f, t.bite * 0.6f);
                     if ((fish.defName == "Fish_Marlin" || fish.defName == "VCEF_RawSwordfish") && i == 1) { tool.label = "bill"; tool.power = 13f; tool.chanceFactor = 1f; }
                     if (fish.defName == "VCEF_RawLobster") tool.label = i == 0 ? "claw" : "pincer";
+                    string own = PitCreatures.ToolLabel(fish.defName, i);
+                    if (own != null) tool.label = own;
                     r.tools.Add(tool);
                 }
             }

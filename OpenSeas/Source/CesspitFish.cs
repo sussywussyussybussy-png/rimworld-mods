@@ -58,6 +58,8 @@ namespace OpenSeas
         public static string Where(ThingDef d)
         {
             int layer = LayerOf(d);
+            PitBiome home = d == null ? null : PitBiomes.HomeOf(d.defName);
+            if (home != null && home.season > 0) return "lives only in the cesspit, " + PitBiomes.WhereWords(home, d.defName);
             if (layer > Layers.Length) return "swims only in the cesspit, in the unbottom (below layer " + Layers.Length + ")";
             return layer <= 0 ? "swims only in the crystal water of the cesspit" : "swims only in the cesspit, in " + CesspitLayers.Label(layer);
         }
@@ -69,7 +71,8 @@ namespace OpenSeas
             if (Array.IndexOf(Shallows, d.defName) >= 0) return 0;
             for (int i = 0; i < Layers.Length; i++) if (Array.IndexOf(Layers[i], d.defName) >= 0) return i + 1;
             if (Array.IndexOf(Unbottom, d.defName) >= 0) return Layers.Length + 1;
-            return -1;
+            PitBiome home = PitBiomes.HomeOf(d.defName);
+            return home != null ? home.depth : -1;
         }
 
         // Where a cesspit fish can be: crystal water on the surface; anywhere open on a layer (it is all under water).

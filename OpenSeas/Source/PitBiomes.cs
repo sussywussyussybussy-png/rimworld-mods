@@ -58,21 +58,30 @@ namespace OpenSeas
             // ---- layer 1
             new PitBiome(1, 0, "Garden", "the drowned garden", "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
                 A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_VelvetRay", "Fish_Pit_CoralEyeSnapper")),
-            new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.", null, null),
-            new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.", null, null),
-            new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.", null, null),
+            new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
+                A("Fish_Pit_CoralbackCrab"), A("Fish_Pit_CoralbackCrab")),
+            new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
+                A("Fish_Pit_KelpSeal"), A("Fish_Pit_KelpSeal")),
+            new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
+                A("Fish_Pit_FrostshellTurtle"), A("Fish_Pit_FrostshellTurtle")),
             // ---- layer 2
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
                 A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_HollowCod", "Fish_Pit_MirrorGar")),
-            new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.", null, null),
-            new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.", null, null),
-            new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.", null, null),
+            new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
+                A("Fish_Pit_LamplighterOctopus"), A("Fish_Pit_LamplighterOctopus")),
+            new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
+                A("Fish_Pit_MourningWhale"), A("Fish_Pit_MourningWhale")),
+            new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
+                A("Fish_Pit_FrostshellTurtle"), A("Fish_Pit_RimeSerpent")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
                 A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Lumenfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole")),
-            new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.", null, null),
-            new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.", null, null),
-            new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.", null, null),
+            new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.",
+                A("Fish_Pit_LanternJelly"), A("Fish_Pit_LanternJelly")),
+            new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
+                A("Fish_Pit_AmberAmmonite"), A("Fish_Pit_AmberAmmonite", "Fish_Pit_IronclawScorpion")),
+            new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
+                null, A("Fish_Pit_AuroraLongneck")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
                 A("Fish_Pit_AshTetra", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream")),
@@ -157,14 +166,34 @@ namespace OpenSeas
 
         // What should be swimming in this biome at this hour (borrowing the layer's first biome's life while its own
         // is still to come).
+        public const int Full = 4;      // a roster this long is the biome's own life only
+
+        // The first biome a creature lives in (by day or by night), or null.
+        public static PitBiome HomeOf(string defName)
+        {
+            for (int i = 0; i < All.Count; i++)
+                if (Array.IndexOf(All[i].day, defName) >= 0 || Array.IndexOf(All[i].night, defName) >= 0) return All[i];
+            return null;
+        }
+
+        // Where it is, in words: "in the blazing reef (layer 1, in summer), at night".
+        public static string WhereWords(PitBiome b, string defName)
+        {
+            bool day = Array.IndexOf(b.day, defName) >= 0, night = Array.IndexOf(b.night, defName) >= 0;
+            return "in " + b.name + " (layer " + b.depth + (b.season < 0 ? "" : ", in " + SeasonName(b.season)) + ")" + (day && !night ? ", by day" : night && !day ? ", at night" : "");
+        }
+
         public static string[] Roster(PitBiome b, bool night)
         {
             if (b == null) return null;
             string[] r = night ? b.night : b.day;
-            if (r.Length > 0) return r;
             PitBiome first = For(b.depth, 0);
-            if (first != null && first != b) return night ? first.night : first.day;
-            return null;
+            if (first == null || first == b || r.Length >= Full) return r.Length > 0 ? r : null;
+            // still few of its own: the layer's first biome's life fills it out
+            string[] borrow = night ? first.night : first.day;
+            var all = new List<string>(r);
+            for (int i = 0; i < borrow.Length; i++) if (!all.Contains(borrow[i])) all.Add(borrow[i]);
+            return all.Count > 0 ? all.ToArray() : null;
         }
     }
 }

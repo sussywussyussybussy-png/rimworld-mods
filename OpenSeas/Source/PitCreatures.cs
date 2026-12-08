@@ -1,0 +1,47 @@
+// THE CESSPIT'S CREATURES THAT ARE NOT FISH: crabs, octopuses, jellyfish, turtles, seals, whales, serpents, and things
+// from seas older than fish (ammonites, sea scorpions, long-necked reptiles).
+//
+// Each is made the same way as a fish (FishKinds.cs): an item, Fish_Pit_<Name>, which is what it butchers into and
+// cooks as, and from it an animal of its own. What is different is only:
+//  - THE PICTURE. Fish are drawn by FishArt; these have body plans of their own and are drawn by
+//    Source/AudioGen/cloud/CreatureArt.py, their three views shipped in Textures/OpenSeas/FishAnimal.
+//  - WHAT THEY HIT WITH: a claw, a sting, a beak, flippers, fangs, not a fish's bite.
+//  - WHERE THEY LIVE: the seasonal biomes' rosters (PitBiomes.cs), by day or by night.
+//
+// Not tested in the game. C# 5.
+using System.Collections.Generic;
+
+namespace OpenSeas
+{
+    public static class PitCreatures
+    {
+        // Every creature whose three views are shipped.
+        static readonly HashSet<string> drawn = new HashSet<string>
+        {
+            "Fish_Pit_CoralbackCrab", "Fish_Pit_LamplighterOctopus", "Fish_Pit_LanternJelly", "Fish_Pit_FrostshellTurtle",
+            "Fish_Pit_KelpSeal", "Fish_Pit_MourningWhale", "Fish_Pit_RimeSerpent", "Fish_Pit_AmberAmmonite",
+            "Fish_Pit_IronclawScorpion", "Fish_Pit_AuroraLongneck",
+        };
+
+        public static bool Drawn(string defName) { return defName != null && drawn.Contains(defName); }
+
+        // What its first and second attacks are called (the pattern's bite and the one after it), or null to keep them.
+        public static string ToolLabel(string defName, int i)
+        {
+            switch (defName)
+            {
+                case "Fish_Pit_CoralbackCrab": return i == 0 ? "big claw" : "small claw";
+                case "Fish_Pit_IronclawScorpion": return i == 0 ? "toothed claw" : "tail spike";
+                case "Fish_Pit_LamplighterOctopus": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_LanternJelly": return "sting";
+                case "Fish_Pit_FrostshellTurtle": return i == 0 ? "beak" : "flipper";
+                case "Fish_Pit_KelpSeal": return i == 0 ? "teeth" : "flipper";
+                case "Fish_Pit_MourningWhale": return i == 0 ? "flukes" : "head";
+                case "Fish_Pit_RimeSerpent": return i == 0 ? "fangs" : "coils";
+                case "Fish_Pit_AmberAmmonite": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_AuroraLongneck": return i == 0 ? "teeth" : "flipper";
+            }
+            return null;
+        }
+    }
+}

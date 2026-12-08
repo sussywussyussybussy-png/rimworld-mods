@@ -109,7 +109,7 @@ What it means for the build:
 14. Then: keep growing it (ideas below, and new ones every round).
 15. ~~**Seasonal biomes and day and night (the second brief), the frame**~~ Done in round 532.: PitBiomes, the twelve new biomes of
     layers 1 to 4 (floors, features, temperatures), day and night rosters, the slip-away at dusk and dawn.
-16. **Creatures beyond fish, the art**: a drawing pipeline for other body plans (crab, octopus, jellyfish, turtle,
+16. ~~**Creatures beyond fish, the art**~~ Done in round 533.: a drawing pipeline for other body plans (crab, octopus, jellyfish, turtle,
     seal, whale, long-necked reptile, sea scorpion, ammonite, serpent), and animal defs that are not fish items.
 17. **Hostile life**: hunters that attack divers on sight (permanent manhunters by roster), and carnivores that
     hunt the other life.
@@ -182,6 +182,10 @@ What it means for the build:
 - A bestiary page listing each biome seen, its season and the creatures met by day and by night.
 - Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
 - A rare out-of-season biome (one visit in 20) that turns up whatever the season.
+- The lamplighter octopus lights the sunken city's windows at night: a soft glow on the ruin tiles near it.
+- The mourning whale sings: a low sound on the whale fall now and then, and a mood for divers who hear it.
+- A whale too big to haul up: butchered where it lies, over several trips, before the layer is lost.
+- A shell or a trophy from the prehistoric ones (ammonite shell, longneck skull) for a display case.
 
 ## Done
 
@@ -338,3 +342,6 @@ Each layer is stocked with its own four as soon as it is made (about eighteen, o
 
 ### Round 532, seasonal biomes and day and night
 Seasonal biomes and day and night, the frame (PitBiomes.cs). Each of the four layers now has a different biome for each season: spring keeps the drowned garden, glass forest, twilight meadow and vent fields; summer, autumn and winter bring the blazing reef, kelp cathedral and ice grotto (layer 1), the sunken city, whale fall and brinicle field (layer 2), the jellyfish bloom, amber trench and aurora shelf (layer 3), and the lava gardens, tar pits and sulphur springs (layer 4). Every biome has its own generator, floors, temperature and features (coral heads, kelp trunks, ice pillars, drowned columns and ruins, a whale ribcage, brinicles, amber stones, aurora crystals, black glass, sulphur chimneys, tar pools with bones), with art. Each biome has a day and a night roster; fish not on the current roster slip away from out of sight. A letter names each biome the first time a party enters it. The 12 new biomes borrow their spring biome's life for now.
+
+### Round 533, creatures beyond fish, the art and the first ten
+Creatures beyond fish, the art and the first ten (PitCreatures.cs, Source/AudioGen/cloud/CreatureArt.py). A drawing script for body plans that are not fish, in the fish's look (flat colour, dark outline, light from the upper left), with a top view and, for long bodies, a side view. Ten creatures, each an item and an animal of its own: the coral-backed crab (the reef, summer), the kelp seal (the kelp cathedral, autumn), the frostshell turtle (the ice grotto, winter; the brinicle field by day), the lamplighter octopus (the sunken city), the mourning whale (the whale fall), the rime serpent (the brinicle field, at night; it bites), the lantern jelly (the jellyfish bloom), the amber ammonite and the ironclaw sea scorpion (the amber trench; the scorpion at night), and the aurora longneck (the aurora shelf, at night). Each attacks with its own claw, sting, beak, flukes or fangs. A biome with fewer than four of its own creatures is filled out with its spring biome's life; the info card says where and when each lives.

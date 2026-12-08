@@ -1,0 +1,555 @@
+# Pictures of the cesspit's creatures that are not fish (crab, octopus, jellyfish, turtle, seal, whale, serpent,
+# ammonite, sea scorpion, long-necked reptile), made in a cloud session with Pillow, in the same look as the fish
+# (FishArt.cs): flat colour, a dark outline, light from the upper left. Run from the mod's root:
+#   python3 Source/AudioGen/cloud/CreatureArt.py                 (every creature)
+#   python3 Source/AudioGen/cloud/CreatureArt.py Fish_Pit_X ...  (some of them, by defName)
+#   python3 Source/AudioGen/cloud/CreatureArt.py sheet           (also a contact sheet in the scratch folder given)
+# Each creature is drawn from above, head down (the south view), and, for the long-bodied ones, from the side, head
+# right (the east view); the north view is the south one turned over, and a creature with no side view shows its
+# top view turned head right. Writes Textures/OpenSeas/FishAnimal/<def>_east/_south/_north.png (224 px) and the
+# item's picture, Textures/OpenSeas/Cesspit/Fish/<def>.png (128 px, the east view).
+import math, os, sys
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+N = 896                       # drawn at four times the size, then made smaller
+OL = (22, 20, 28, 255)
+W = 10
+ANIMAL = 'Textures/OpenSeas/FishAnimal/'
+ITEM = 'Textures/OpenSeas/Cesspit/Fish/'
+
+def C(h, a=255):
+    h = h.lstrip('#')
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+def lit(c, k): return tuple(int(c[i] + (255 - c[i]) * k) for i in range(3)) + (c[3],)
+def dim(c, k): return tuple(int(c[i] * (1 - k)) for i in range(3)) + (c[3],)
+
+# ---- shapes, in units: x and y from -1 to 1, y down
+def ell(cx, cy, rx, ry, a=0.0, n=64, a0=0.0, a1=2 * math.pi, bump=None):
+    pts = []
+    ca, sa = math.cos(a), math.sin(a)
+    for i in range(n):
+        t = a0 + (a1 - a0) * i / float(n if a1 - a0 >= 2 * math.pi - 1e-6 else n - 1)
+        k = 1.0 if bump is None else bump(t)
+        x, y = rx * math.cos(t) * k, ry * math.sin(t) * k
+        pts.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
+    return pts
+
+def tube(spine, radii, caps=True):
+    # an outline round a line of points, as thick as radii says at each
+    L, R = [], []
+    n = len(spine)
+    for i in range(n):
+        a = spine[max(0, i - 1)]; b = spine[min(n - 1, i + 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(tx, ty) or 1.0
+        nx, ny = -ty / m, tx / m
+        r = radii[i]
+        L.append((spine[i][0] + nx * r, spine[i][1] + ny * r))
+        R.append((spine[i][0] - nx * r, spine[i][1] - ny * r))
+    out = list(L)
+    if caps:
+        out += cap(spine[-1], spine[-2], radii[-1])
+    out += R[::-1]
+    if caps:
+        out += cap(spine[0], spine[1], radii[0])
+    return out
+
+def cap(p, q, r):
+    # a half circle round p, facing away from q
+    a = math.atan2(p[1] - q[1], p[0] - q[0])
+    return [(p[0] + r * math.cos(a + math.pi / 2 - math.pi * i / 8.0), p[1] + r * math.sin(a + math.pi / 2 - math.pi * i / 8.0)) for i in range(1, 8)]
+
+def path(f, n=40):
+    return [f(i / float(n - 1)) for i in range(n)]
+
+def taper(n, r0, r1, p=1.0):
+    return [r0 + (r1 - r0) * (i / float(n - 1)) ** p for i in range(n)]
+
+def spindle(x0, x1, top, bot, n=60):
+    # a body along x: top(t) and bot(t) give how far above and below the middle line it goes, t from 0 (x0) to 1
+    up = [(x0 + (x1 - x0) * i / float(n - 1), -top(i / float(n - 1))) for i in range(n)]
+    dn = [(x0 + (x1 - x0) * i / float(n - 1), bot(i / float(n - 1))) for i in range(n)]
+    return up + dn[::-1]
+
+def turn(pts, a, cx=0.0, cy=0.0):
+    ca, sa = math.cos(a), math.sin(a)
+    return [(cx + (x - cx) * ca - (y - cy) * sa, cy + (x - cx) * sa + (y - cy) * ca) for x, y in pts]
+
+def move(pts, dx, dy): return [(x + dx, y + dy) for x, y in pts]
+def flipx(pts): return [(-x, y) for x, y in pts]
+def swapxy(pts): return [(y, x) for x, y in pts]
+
+def hump(t, peak=0.45, blunt=0.6):
+    # 0 at both ends, 1 at peak; blunt rounds the front end
+    if t < peak:
+        u = t / peak
+        return math.pow(max(0.0, math.sin(u * math.pi / 2)), blunt)
+    u = (t - peak) / (1 - peak)
+    return math.cos(u * math.pi / 2)
+
+class Pic:
+    def __init__(self):
+        self.im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+        self.glow = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+
+    def P(self, x, y): return (N / 2.0 + x * N * 0.46, N / 2.0 + y * N * 0.46)
+    def Q(self, pts): return [self.P(x, y) for x, y in pts]
+    def px(self, u): return u * N * 0.46
+
+    def part(self, pts, col, deco=None, ol=True, shade=True, rim=0.1):
+        # one part of a body: its colour, shaded from the upper left, its markings kept inside it, and an outline
+        q = self.Q(pts)
+        mask = Image.new('L', (N, N), 0)
+        ImageDraw.Draw(mask).polygon(q, fill=255)
+        box = mask.getbbox()
+        if box is None: return
+        layer = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        size = min(box[2] - box[0], box[3] - box[1])
+        if shade:
+            d.polygon(q, fill=dim(col, 0.28))
+            s = size * rim
+            d.polygon([(x - s * 0.6, y - s) for x, y in q], fill=col)
+            cx, cy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+            k = 0.55
+            d.polygon([(cx + (x - cx) * k - size * 0.12, cy + (y - cy) * k - size * 0.16) for x, y in q], fill=lit(col, 0.16))
+        else:
+            d.polygon(q, fill=col)
+        if deco: deco(d, self)
+        a = layer.split()[3]
+        layer.putalpha(Image.composite(a, Image.new('L', (N, N), 0), mask))
+        if col[3] < 255:
+            layer.putalpha(layer.split()[3].point(lambda v: v * col[3] // 255))
+        self.im = Image.alpha_composite(self.im, layer)
+        if ol:
+            ImageDraw.Draw(self.im).polygon(q, outline=OL, width=W)
+
+    def line(self, pts, col, w, d=None):
+        (d or ImageDraw.Draw(self.im)).line(self.Q(pts), fill=col, width=int(w), joint='curve')
+
+    def dot(self, x, y, r, col, d=None, ol=None):
+        cx, cy = self.P(x, y); rr = self.px(r)
+        (d or ImageDraw.Draw(self.im)).ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col, outline=ol, width=W // 2 if ol else 0)
+
+    def eye(self, x, y, r, iris=(10, 10, 14, 255), white=True):
+        if white:
+            self.dot(x, y, r, (245, 245, 240, 255), ol=OL)
+            self.dot(x + r * 0.15, y + r * 0.1, r * 0.55, iris)
+        else:
+            self.dot(x, y, r, iris, ol=OL)
+        self.dot(x - r * 0.25, y - r * 0.3, r * 0.22, (255, 255, 255, 230))
+
+    def shine(self, x, y, r, col):
+        # something that gives off light: drawn now, with a soft glow over it at the end
+        self.dot(x, y, r, col)
+        cx, cy = self.P(x, y); rr = self.px(r) * 2.6
+        ImageDraw.Draw(self.glow).ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col[:3] + (150,))
+
+    def done(self):
+        g = self.glow.filter(ImageFilter.GaussianBlur(N / 60.0))
+        g.putalpha(g.split()[3].point(lambda v: v * 6 // 10))
+        im = Image.alpha_composite(self.im, g)
+        return im.resize((224, 224), Image.LANCZOS)
+
+# ======================================================================== the creatures
+
+def coralback_top(p):
+    # the coral-backed crab, from above, claws down
+    shell, leg = C('d9543a'), C('b23f2b')
+    for s in (-1, 1):
+        for i in range(4):
+            ry = -0.16 + i * 0.1
+            knee = (s * (0.66 + 0.04 * i), ry - 0.12 + i * 0.05)
+            tip = (s * (0.88 - 0.03 * i), ry + 0.08 + i * 0.07)
+            sp = [(s * 0.3, ry), ((s * 0.3 + knee[0]) / 2, (ry + knee[1]) / 2 - 0.02), knee, ((knee[0] + tip[0]) / 2 + s * 0.02, (knee[1] + tip[1]) / 2), tip]
+            p.part(tube(sp, [0.05, 0.048, 0.042, 0.03, 0.014]), leg, rim=0.05)
+    for s in (-1, 1):
+        big = 1.25 if s > 0 else 1.0
+        p.part(tube([(s * 0.22, 0.2), (s * 0.42, 0.36), (s * 0.4, 0.52)], [0.06, 0.055, 0.06]), leg, rim=0.05)
+        cx, cy = s * 0.36, 0.62
+        p.part(tube([(cx + s * 0.06, cy + 0.08), (s * 0.43, 0.82), (s * 0.36, 0.95)], taper(3, 0.06 * big, 0.016)), shell, rim=0.06)
+        p.part(tube([(cx - s * 0.04, cy + 0.08), (s * 0.2, 0.82), (s * 0.22, 0.92)], taper(3, 0.05 * big, 0.014)), shell, rim=0.06)
+        p.part(ell(cx, cy, 0.15 * big, 0.12 * big, s * 0.5), shell)
+        p.dot(cx - 0.04 * s, cy - 0.03, 0.025, lit(shell, 0.35))
+    for s in (-1, 1):
+        p.line([(s * 0.09, 0.27), (s * 0.12, 0.38)], OL, W * 1.6)
+        p.dot(s * 0.12, 0.39, 0.035, (12, 12, 16, 255), ol=OL)
+        p.dot(s * 0.13, 0.38, 0.01, (255, 255, 255, 255))
+    knobs = [(-0.2, -0.12, 0.06, 'f07ab8'), (0.05, -0.18, 0.07, 'b06ad8'), (0.22, -0.05, 0.05, 'ffd066'), (-0.05, 0.02, 0.05, 'f07ab8'),
+             (0.18, 0.12, 0.04, '7fd8d0'), (-0.25, 0.08, 0.045, 'ffd066'), (0.3, -0.16, 0.035, '7fd8d0'), (-0.32, -0.04, 0.03, 'b06ad8')]
+    def deco(d, p):
+        for x, y, r, c in knobs:
+            p.dot(x, y, r, dim(C(c), 0.25), d)
+            p.dot(x - r * 0.25, y - r * 0.25, r * 0.6, C(c), d)
+            p.dot(x - r * 0.4, y - r * 0.45, r * 0.22, (255, 255, 255, 200), d)
+    p.part(ell(0, 0, 0.43, 0.31, bump=lambda t: 1 + (0.05 * math.cos(9 * t) if math.sin(t) > 0.2 else 0)), shell, deco)
+
+def lamplighter_top(p):
+    # the lamplighter octopus, from above: mantle at the back, eight arms curling forward, lights along them
+    skin = C('22707a')
+    spots = []
+    angles = [-150, -120, -80, -45, 45, 80, 120, 150]
+    for k, a in enumerate(angles):
+        base = math.radians(90 + a * 0.62)
+        curl = (1 if a > 0 else -1) * (0.9 + 0.15 * (k % 3))
+        def f(t, base=base, curl=curl):
+            ang = base + curl * t * t * 1.4
+            r = 0.12 + 0.66 * t
+            return (math.cos(ang) * r * 0.95, 0.16 + math.sin(ang) * r * 0.85)
+        sp = path(f, 26)
+        p.part(tube(sp, taper(26, 0.105, 0.016, 0.9)), skin, rim=0.04)
+        for j in (8, 14, 19, 23):
+            spots.append(sp[j] + (0.022 - j * 0.0006,))
+    p.part(ell(0, 0.13, 0.25, 0.19), skin)
+    def deco(d, p):
+        for x, y, r in ((-0.1, -0.3, 0.035), (0.08, -0.42, 0.03), (0.12, -0.18, 0.028), (-0.06, -0.55, 0.025), (0.0, -0.08, 0.03)):
+            p.dot(x, y, r * 1.6, dim(skin, 0.3), d)
+    p.part(ell(0, -0.3, 0.27, 0.42, bump=lambda t: 1 + 0.06 * math.cos(2 * t)), skin, deco)
+    for s in (-1, 1):
+        p.eye(s * 0.17, 0.12, 0.065, iris=C('ffcc33'))
+    for x, y, r in spots:
+        p.shine(x, y, r, C('ffe27a'))
+    for x, y in ((-0.1, -0.3), (0.08, -0.42), (0.12, -0.18), (-0.06, -0.55), (0.0, -0.08)):
+        p.shine(x, y, 0.025, C('fff0a0'))
+
+def lanternjelly_top(p):
+    # the lantern jelly, from above: a pink bell with a light inside, frilled rim, threads spread round it
+    bell = C('ffa6d6', 205)
+    d = ImageDraw.Draw(p.im)
+    for i in range(20):
+        a = i * 2 * math.pi / 20 + 0.1
+        sp = path(lambda t, a=a: ((0.5 + 0.42 * t) * math.cos(a + 0.25 * math.sin(t * 7)), (0.5 + 0.42 * t) * math.sin(a + 0.25 * math.sin(t * 7))), 16)
+        p.line(sp, (255, 170, 215, 150), 5)
+    def deco(dd, p):
+        for i in range(8):
+            a = i * math.pi / 4
+            p.line([(0.12 * math.cos(a), 0.12 * math.sin(a)), (0.5 * math.cos(a), 0.5 * math.sin(a))], (255, 210, 235, 200), 6, dd)
+        for i in range(4):
+            a = i * math.pi / 2 + math.pi / 4
+            dd.polygon(p.Q(ell(0.2 * math.cos(a), 0.2 * math.sin(a), 0.1, 0.06, a + math.pi / 2)), fill=(214, 70, 170, 220))
+    p.part(ell(0, 0, 0.58, 0.58, bump=lambda t: 1 + 0.035 * math.cos(16 * t)), bell, deco)
+    p.shine(0, 0, 0.1, C('fff0b0'))
+
+def lanternjelly_side(p):
+    # from the side, drifting right: the bell in front, the threads and frilled arms trailing behind it
+    bell = C('ffa6d6', 205)
+    for i in range(9):
+        y0 = -0.32 + i * 0.08
+        sp = path(lambda t, y0=y0, i=i: (0.02 - 0.98 * t, y0 * (1 + 0.3 * t) + 0.06 * math.sin(t * 9 + i)), 30)
+        p.line(sp, (255, 170, 215, 160), 5)
+    for k in range(3):
+        y0 = -0.12 + k * 0.12
+        sp = path(lambda t, y0=y0, k=k: (0.05 - 0.7 * t, y0 + 0.08 * math.sin(t * 6 + k * 2)), 24)
+        p.part(tube(sp, taper(24, 0.06, 0.02)), C('e861a8', 200), rim=0.05)
+    def deco(d, p):
+        for i in range(5):
+            y = -0.36 + i * 0.18
+            p.line([(0.08, y * 0.9), (0.3, y * 0.5), (0.52, 0.0)], (255, 210, 235, 200), 6, d)
+    top = lambda t: 0.48 * math.pow(math.sin(math.pi * (0.5 * t + 0.5)), 0.6) if t < 0.999 else 0.0
+    pts = ell(0.06, 0, 0.5, 0.48, a0=-math.pi / 2, a1=math.pi / 2, n=48, bump=lambda t: 1 + 0.03 * math.cos(10 * t))
+    pts += [(0.02 + 0.04 * math.sin(i), 0.48 - i * 0.96 / 11.0) for i in range(12)]
+    p.part(pts, bell, deco)
+    p.shine(0.26, 0, 0.09, C('fff0b0'))
+
+def frostshell_top(p):
+    # the frostshell turtle, from above: a pale blue shell of plates, wide front flippers, head down
+    shell, skin = C('9fc6d8'), C('5f8494')
+    for s in (-1, 1):
+        p.part(tube(path(lambda t, s=s: (s * (0.28 + 0.6 * t), 0.22 + 0.1 * t - 0.42 * t * t), 18), [0.1 * math.sin(math.pi * (0.15 + 0.85 * i / 17.0)) + 0.02 for i in range(18)]), skin, rim=0.06,
+               deco=lambda d, p, s=s: [p.dot(s * (0.4 + 0.1 * k), 0.2 - 0.05 * k, 0.018, lit(skin, 0.4), d) for k in range(4)])
+        p.part(tube([(s * 0.24, -0.44), (s * 0.36, -0.56), (s * 0.44, -0.66)], [0.07, 0.07, 0.03]), skin, rim=0.06)
+    p.part(tube([(0, -0.5), (0, -0.66), (0.02, -0.74)], [0.06, 0.04, 0.01]), skin)
+    p.part(tube([(0, 0.4), (0, 0.55), (0, 0.66)], [0.1, 0.12, 0.1]), skin)
+    for s in (-1, 1):
+        p.eye(s * 0.085, 0.62, 0.035, white=False)
+    def deco(d, p):
+        lines = [[(-0.14, -0.38), (-0.14, 0.38)], [(0.14, -0.38), (0.14, 0.38)], [(-0.14, -0.13), (0.14, -0.13)], [(-0.14, 0.13), (0.14, 0.13)],
+                 [(-0.14, -0.13), (-0.4, -0.1)], [(0.14, -0.13), (0.4, -0.1)], [(-0.14, 0.13), (-0.38, 0.18)], [(0.14, 0.13), (0.38, 0.18)]]
+        for l in lines:
+            p.line(l, (228, 244, 252, 255), 9, d)
+        for x, y, r in ((-0.25, -0.3, 0.05), (0.27, 0.0, 0.04), (0.02, 0.0, 0.05), (-0.28, 0.28, 0.035), (0.22, -0.32, 0.03), (0.05, 0.3, 0.03)):
+            p.dot(x, y, r, (240, 250, 255, 200), d)
+    p.part(ell(0, -0.04, 0.42, 0.5, bump=lambda t: 1 + 0.02 * math.cos(12 * t)), shell, deco)
+
+def kelpseal_side(p):
+    # the kelp seal, from the side, swimming right
+    fur, belly = C('8a6a45'), C('dcc58f')
+    p.part(tube([(0.18, 0.14), (0.06, 0.3), (-0.06, 0.42)], [0.07, 0.06, 0.03]), dim(fur, 0.15), rim=0.05)
+    for s in (-1, 1):
+        p.part([(-0.72, 0.03), (-1.0, 0.03 + s * 0.2), (-0.93, 0.03 + s * 0.05), (-0.98, 0.03), (-0.93, 0.03 - s * 0.0)], dim(fur, 0.1), rim=0.05)
+    body = spindle(-0.8, 0.8, lambda t: 0.27 * hump(t, 0.55, 0.9) + 0.01, lambda t: 0.25 * hump(t, 0.5, 0.9) + 0.01)
+    def deco(d, p):
+        d.polygon(p.Q(spindle(-0.75, 0.75, lambda t: -0.06 - 0.02 * t, lambda t: 0.3 * hump(t, 0.5, 0.9))), fill=belly)
+        for x, y, r in ((-0.4, -0.12, 0.035), (-0.15, -0.18, 0.03), (0.1, -0.15, 0.03), (-0.55, -0.05, 0.025), (-0.25, -0.02, 0.025), (0.25, -0.1, 0.022)):
+            p.dot(x, y, r, dim(fur, 0.35), d)
+    p.part(body, fur, deco)
+    p.part(tube([(0.3, 0.1), (0.2, 0.3), (0.1, 0.42)], [0.08, 0.07, 0.03]), fur, rim=0.05)
+    p.eye(0.56, -0.07, 0.05, white=False)
+    p.dot(0.79, 0.0, 0.025, OL)
+    for k in range(4):
+        p.line([(0.72, 0.04 + k * 0.012), (0.9, -0.02 + k * 0.05)], (240, 236, 220, 230), 4)
+
+def kelpseal_top(p):
+    fur, belly = C('8a6a45'), C('dcc58f')
+    for s in (-1, 1):
+        p.part([(s * 0.04, -0.72), (s * 0.24, -1.0), (s * 0.08, -0.92), (s * 0.02, -0.98)], dim(fur, 0.1), rim=0.05)
+        p.part(tube([(s * 0.16, 0.24), (s * 0.32, 0.12), (s * 0.44, -0.02)], [0.07, 0.06, 0.03]), fur, rim=0.05)
+    body = swapxy(spindle(-0.8, 0.82, lambda t: 0.22 * hump(t, 0.5, 0.8) + 0.01, lambda t: 0.22 * hump(t, 0.5, 0.8) + 0.01))
+    def deco(d, p):
+        for x, y, r in ((-0.08, -0.3, 0.03), (0.07, -0.1, 0.03), (-0.05, 0.1, 0.025), (0.05, -0.45, 0.025), (0.0, 0.3, 0.02)):
+            p.dot(x, y, r, dim(fur, 0.35), d)
+    p.part(body, fur, deco)
+    for s in (-1, 1):
+        p.eye(s * 0.08, 0.6, 0.04, white=False)
+        p.line([(s * 0.04, 0.74), (s * 0.18, 0.8)], (240, 236, 220, 230), 4)
+        p.line([(s * 0.04, 0.76), (s * 0.16, 0.86)], (240, 236, 220, 230), 4)
+
+def mourningwhale_side(p):
+    # the mourning whale, from the side: slate and white, a long white fin, pale streaks from its eye like tears
+    skin, belly = C('3f4a5a'), C('c9d0d8')
+    p.part([(-0.76, -0.02), (-0.98, -0.16), (-0.93, -0.03), (-0.99, 0.08), (-0.76, 0.03)], skin, rim=0.05)
+    body = spindle(-0.82, 0.9, lambda t: 0.27 * hump(t, 0.62, 0.45) + 0.012, lambda t: 0.3 * hump(t, 0.6, 0.5) + 0.012)
+    def deco(d, p):
+        d.polygon(p.Q(spindle(-0.6, 0.88, lambda t: -0.08, lambda t: 0.33 * hump(t, 0.6, 0.5))), fill=belly)
+        for k in range(8):
+            x = 0.38 + k * 0.06
+            p.line([(x, 0.13 + k * 0.004), (x - 0.25, 0.22)], dim(belly, 0.25), 5, d)
+        for k in range(3):
+            p.line([(0.52 - k * 0.02, -0.0), (0.4 - k * 0.04, 0.1 + k * 0.02), (0.2 - k * 0.05, 0.14 + k * 0.02)], (215, 225, 235, 200), 6, d)
+        for x, y in ((0.74, -0.12), (0.8, -0.08), (0.7, -0.17), (0.66, -0.1), (-0.3, -0.18)):
+            p.dot(x, y, 0.02, (205, 205, 195, 255), d)
+        p.dot(-0.05, -0.2, 0.045, lit(skin, 0.2), d)
+    p.part(body, skin, deco)
+    p.part(tube(path(lambda t: (0.32 - 0.36 * t, 0.16 + 0.42 * t - 0.05 * t * t), 20), [0.07 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), belly, rim=0.05)
+    p.part([(-0.05, -0.23), (-0.16, -0.36), (-0.2, -0.25)], skin, rim=0.05)
+    p.eye(0.53, 0.02, 0.028, white=False)
+
+def mourningwhale_top(p):
+    skin = C('3f4a5a')
+    p.part([(0, -0.74), (-0.36, -0.98), (-0.1, -0.9), (0, -0.82), (0.1, -0.9), (0.36, -0.98)], skin, rim=0.05)
+    for s in (-1, 1):
+        p.part(tube(path(lambda t, s=s: (s * (0.16 + 0.58 * t), 0.22 - 0.32 * t), 20), [0.055 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), C('c9d0d8'), rim=0.05)
+    body = swapxy(spindle(-0.82, 0.92, lambda t: 0.2 * hump(t, 0.6, 0.45) + 0.01, lambda t: 0.2 * hump(t, 0.6, 0.45) + 0.01))
+    def deco(d, p):
+        for x, y in ((0.03, 0.7), (-0.04, 0.74), (0.06, 0.62), (-0.08, 0.66), (0.0, 0.8)):
+            p.dot(x, y, 0.02, (205, 205, 195, 255), d)
+        p.line([(0, -0.3), (0, 0.2)], lit(skin, 0.12), 8, d)
+        p.dot(0, 0.5, 0.025, dim(skin, 0.5), d)
+    p.part(body, skin, deco)
+    for s in (-1, 1):
+        p.line([(s * 0.13, 0.55), (s * 0.15, 0.4), (s * 0.17, 0.2)], (215, 225, 235, 200), 6)
+
+def _rime_colours(): return C('cfe6f2'), C('2c4d6b'), C('7fd3ff')
+
+def rimeserpent(p, side):
+    # the rime serpent: long and frost-white, dark bands, a pale crest, red eyes; it bites
+    body, band, crest = _rime_colours()
+    if side:
+        sp = path(lambda t: (0.72 - 1.68 * t, 0.26 * math.sin(t * 2.4 * math.pi) * (0.4 + 0.6 * t)), 70)
+    else:
+        sp = path(lambda t: (0.34 * math.sin(t * 2.3 * math.pi) * (0.35 + 0.65 * t), 0.72 - 1.68 * t), 70)
+    rad = [0.1 * (1 - math.pow(i / 69.0, 1.6)) + 0.012 for i in range(70)]
+    def deco(d, p):
+        for i in range(6, 66, 6):
+            a, b = sp[i - 1], sp[i + 1]
+            tx, ty = b[0] - a[0], b[1] - a[1]
+            m = math.hypot(tx, ty)
+            nx, ny = -ty / m, tx / m
+            r = rad[i] * 1.3
+            p.line([(sp[i][0] - nx * r, sp[i][1] - ny * r), (sp[i][0] + nx * r, sp[i][1] + ny * r)], band, 16, d)
+        p.line(sp[3:60], crest, 9, d)
+    p.part(tube(sp, rad), body, deco)
+    for i in range(8, 60, 7):
+        a, b = sp[i - 1], sp[i + 1]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(tx, ty)
+        nx, ny = -ty / m, tx / m
+        if side:
+            if ny > 0: nx, ny = -nx, -ny
+            r = rad[i]
+            p.part([(sp[i][0] + nx * r * 0.8 - tx / m * 0.03, sp[i][1] + ny * r * 0.8 - ty / m * 0.03), (sp[i][0] + nx * (r + 0.07), sp[i][1] + ny * (r + 0.07)), (sp[i][0] + nx * r * 0.8 + tx / m * 0.03, sp[i][1] + ny * r * 0.8 + ty / m * 0.03)], crest, shade=False)
+    hx, hy = sp[0]
+    if side:
+        p.part(ell(hx + 0.05, hy, 0.17, 0.1, 0.1), body)
+        for k in range(3):
+            p.part([(hx + 0.1 + k * 0.035, hy + 0.05), (hx + 0.115 + k * 0.035, hy + 0.11), (hx + 0.13 + k * 0.035, hy + 0.05)], (250, 250, 245, 255), shade=False)
+        p.line([(hx - 0.02, hy + 0.03), (hx + 0.2, hy + 0.04)], OL, 7)
+        p.eye(hx + 0.1, hy - 0.035, 0.03, iris=C('ff3a3a'), white=False)
+    else:
+        p.part(ell(hx, hy + 0.05, 0.12, 0.17), body)
+        for s in (-1, 1):
+            p.part([(hx + s * 0.04, hy + 0.17), (hx + s * 0.03, hy + 0.27), (hx + s * 0.07, hy + 0.17)], (250, 250, 245, 255), shade=False)
+            p.eye(hx + s * 0.075, hy + 0.1, 0.03, iris=C('ff3a3a'), white=False)
+
+def rimeserpent_top(p): rimeserpent(p, False)
+def rimeserpent_side(p): rimeserpent(p, True)
+
+def ammonite_side(p):
+    # the amber ammonite, from the side: a coiled striped shell, the animal looking out of its mouth to the right
+    shell, stripe, flesh = C('d99a3b'), C('8a4f1d'), C('c86b5a')
+    cx, cy, R = -0.18, 0.0, 0.62
+    for k in range(7):
+        a = 0.35 - k * 0.11
+        sp = path(lambda t, a=a: (0.3 + 0.62 * t, 0.1 + a * t + 0.05 * math.sin(t * 6 + k)), 18)
+        p.part(tube(sp, taper(18, 0.035, 0.01)), flesh, rim=0.04)
+    def deco(d, p):
+        b = 0.22
+        th0 = 4 * math.pi
+        spiral = []
+        for i in range(160):
+            th = th0 * i / 159.0
+            r = R * math.exp(-b * (th0 - th))
+            spiral.append((cx + r * math.cos(th), cy + r * math.sin(th)))
+        for i in range(0, 160, 5):
+            th = th0 * i / 159.0
+            r = R * math.exp(-b * (th0 - th))
+            r2 = R * math.exp(-b * (th0 - th + 2 * math.pi))
+            p.line([(cx + r * math.cos(th), cy + r * math.sin(th)), (cx + r2 * math.cos(th), cy + r2 * math.sin(th))], stripe if (i // 5) % 2 == 0 else dim(shell, 0.12), 13, d)
+        p.line(spiral, OL, 9, d)
+        p.dot(cx, cy, 0.05, dim(stripe, 0.3), d)
+    p.part(ell(cx, cy, R, R), shell, deco)
+    p.part(ell(0.38, 0.06, 0.16, 0.2, 0.2), flesh)
+    p.part(ell(0.34, -0.1, 0.17, 0.08, -0.25), dim(flesh, 0.25))
+    p.eye(0.42, -0.01, 0.045, iris=C('2a1a10'))
+
+def ammonite_top(p):
+    shell, stripe, flesh = C('d99a3b'), C('8a4f1d'), C('c86b5a')
+    for k in range(7):
+        x0 = -0.12 + k * 0.04
+        sp = path(lambda t, x0=x0: (x0 * (1 + 2.2 * t) + 0.04 * math.sin(t * 5 + k), 0.42 + 0.5 * t), 18)
+        p.part(tube(sp, taper(18, 0.035, 0.01)), flesh, rim=0.04)
+    p.part(ell(0, 0.38, 0.17, 0.12), flesh)
+    for s in (-1, 1):
+        p.eye(s * 0.13, 0.4, 0.04, iris=C('2a1a10'))
+    def deco(d, p):
+        for k in range(14):
+            y = -0.66 + k * 0.1
+            p.line([(-0.22, y + 0.03), (0, y - 0.02), (0.22, y + 0.03)], stripe if k % 2 == 0 else dim(shell, 0.12), 12, d)
+        p.line([(0, -0.7), (0, 0.42)], lit(shell, 0.3), 8, d)
+    p.part(ell(0, -0.12, 0.22, 0.56), shell, deco)
+
+def seascorpion_top(p):
+    # the ironclaw sea scorpion, from above: plated, tapering to a spike, paddles behind, long toothed claws in front
+    plate, leg = C('7a5a48'), C('5e4436')
+    for s in (-1, 1):
+        for k in range(3):
+            y = 0.44 - k * 0.07
+            p.part(tube([(s * 0.14, y), (s * (0.34 + 0.03 * k), y + 0.08 - k * 0.02), (s * (0.46 + 0.02 * k), y + 0.2 - k * 0.07)], [0.03, 0.026, 0.012]), leg, rim=0.05)
+        p.part(tube([(s * 0.16, 0.3), (s * 0.4, 0.18), (s * 0.55, 0.02)], [0.04, 0.038, 0.035]), leg, rim=0.05)
+        p.part(ell(s * 0.6, -0.08, 0.1, 0.15, s * 0.4), leg)
+    p.part(tube([(0, -0.5), (0, -0.78), (0, -0.98)], [0.05, 0.03, 0.006]), dim(plate, 0.1))
+    segs = 11
+    for k in range(segs, -1, -1):
+        y = 0.28 - k * 0.075
+        w = 0.28 - 0.017 * k if k > 2 else 0.24 + 0.02 * k
+        def deco(d, p, y=y, w=w):
+            p.line([(-w * 0.9, y + 0.03), (w * 0.9, y + 0.03)], lit(plate, 0.25), 7, d)
+        p.part(ell(0, y, w, 0.065), plate, deco, rim=0.06)
+    for s in (-1, 1):
+        big = 1.1 if s > 0 else 1.0
+        sp = [(s * 0.1, 0.6), (s * 0.2, 0.72), (s * 0.24, 0.84)]
+        p.part(tube(sp, [0.035, 0.035 * big, 0.04 * big]), leg, rim=0.05)
+        p.part(tube([(s * 0.22, 0.84), (s * 0.27, 0.93), (s * 0.24, 0.99)], [0.04 * big, 0.03, 0.01]), plate, rim=0.05,
+               deco=lambda d, p, s=s: [p.dot(s * 0.205, 0.87 + 0.03 * j, 0.008, (235, 225, 210, 255), d) for j in range(3)])
+        p.part(tube([(s * 0.2, 0.84), (s * 0.16, 0.92), (s * 0.18, 0.98)], [0.03, 0.022, 0.008]), plate, rim=0.05)
+    def deco(d, p):
+        for s in (-1, 1):
+            d.polygon(p.Q(ell(s * 0.13, 0.5, 0.06, 0.035, s * 0.4)), fill=(18, 16, 20, 255))
+            p.dot(s * 0.115, 0.49, 0.01, (255, 255, 255, 220), d)
+        p.line([(-0.15, 0.42), (0.15, 0.42)], lit(plate, 0.25), 7, d)
+    p.part(ell(0, 0.48, 0.25, 0.16, bump=lambda t: 1 - 0.08 * max(0, math.sin(t))), plate, deco)
+
+def aurora_colours(): return C('2f4b45'), C('b7cdbf'), C('6dffb0'), C('a58cff')
+
+def longneck_side(p):
+    # the aurora longneck, from the side: a long neck, four flippers, glowing stripes along its back
+    skin, belly, g1, g2 = aurora_colours()
+    far = dim(skin, 0.3)
+    p.part(tube(path(lambda t: (0.12 - 0.2 * t, 0.2 + 0.32 * t), 14), [0.06 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), far, rim=0.05)
+    p.part(tube(path(lambda t: (-0.38 - 0.16 * t, 0.22 + 0.28 * t), 14), [0.05 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), far, rim=0.05)
+    p.part(tube(path(lambda t: (-0.4 - 0.5 * t, 0.1 + 0.08 * t), 16), taper(16, 0.1, 0.01)), skin, rim=0.05)
+    neck = path(lambda t: (0.12 + 0.55 * t, 0.02 - 0.5 * math.sin(t * math.pi / 2) + 0.06 * t * t), 30)
+    p.part(tube(neck, taper(30, 0.11, 0.05)), skin, rim=0.05,
+           deco=lambda d, p: [p.dot(neck[i][0] - 0.02, neck[i][1] - 0.035, 0.018, g1 if i % 2 else g2, d) for i in range(3, 28, 4)])
+    def deco(d, p):
+        d.polygon(p.Q(ell(-0.12, 0.22, 0.36, 0.1)), fill=belly)
+        for k in range(6):
+            x = -0.42 + k * 0.1
+            p.line([(x, -0.05 + 0.002 * k), (x + 0.03, -0.14)], g1 if k % 2 else g2, 9, d)
+    p.part(ell(-0.12, 0.08, 0.4, 0.2), skin, deco)
+    p.part(tube(path(lambda t: (0.06 + 0.22 * t, 0.2 + 0.3 * t), 14), [0.065 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
+    p.part(tube(path(lambda t: (-0.32 + 0.14 * t, 0.22 + 0.28 * t), 14), [0.055 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
+    hx, hy = neck[-1]
+    p.part(ell(hx + 0.07, hy + 0.01, 0.12, 0.065, 0.12), skin)
+    for k in range(4):
+        p.part([(hx + 0.06 + k * 0.03, hy + 0.035), (hx + 0.07 + k * 0.03, hy + 0.075), (hx + 0.08 + k * 0.03, hy + 0.035)], (245, 245, 238, 255), shade=False)
+    p.line([(hx + 0.02, hy + 0.03), (hx + 0.18, hy + 0.035)], OL, 6)
+    p.eye(hx + 0.06, hy - 0.015, 0.025, iris=g1, white=False)
+    for k in range(3, 28, 8):
+        p.shine(neck[k][0] - 0.02, neck[k][1] - 0.035, 0.012, g1)
+
+def longneck_top(p):
+    skin, belly, g1, g2 = aurora_colours()
+    for s in (-1, 1):
+        p.part(tube(path(lambda t, s=s: (s * (0.18 + 0.5 * t), 0.08 - 0.12 * t - 0.15 * t * t), 14), [0.07 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
+        p.part(tube(path(lambda t, s=s: (s * (0.16 + 0.42 * t), -0.38 - 0.08 * t - 0.12 * t * t), 14), [0.06 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
+    p.part(tube(path(lambda t: (0.03 * math.sin(t * 3), -0.5 - 0.45 * t), 16), taper(16, 0.1, 0.01)), skin, rim=0.05)
+    neck = path(lambda t: (0.08 * math.sin(t * 2.2), 0.2 + 0.6 * t), 26)
+    p.part(tube(neck, taper(26, 0.11, 0.05)), skin, rim=0.05,
+           deco=lambda d, p: [p.dot(neck[i][0], neck[i][1], 0.02, g1 if i % 2 else g2, d) for i in range(3, 25, 4)])
+    def deco(d, p):
+        for k in range(7):
+            y = -0.45 + k * 0.1
+            p.line([(-0.18, y), (0, y - 0.03), (0.18, y)], g1 if k % 2 else g2, 9, d)
+    p.part(ell(0, -0.12, 0.26, 0.42), skin, deco)
+    hx, hy = neck[-1]
+    p.part(ell(hx, hy + 0.06, 0.07, 0.12), skin)
+    for s in (-1, 1):
+        p.eye(hx + s * 0.045, hy + 0.06, 0.022, iris=g1, white=False)
+    for k in range(3, 25, 8):
+        p.shine(neck[k][0], neck[k][1], 0.013, g1)
+
+# defName: (top view, side view or None)
+ALL = {
+    'Fish_Pit_CoralbackCrab': (coralback_top, None),
+    'Fish_Pit_LamplighterOctopus': (lamplighter_top, None),
+    'Fish_Pit_LanternJelly': (lanternjelly_top, lanternjelly_side),
+    'Fish_Pit_FrostshellTurtle': (frostshell_top, None),
+    'Fish_Pit_KelpSeal': (kelpseal_top, kelpseal_side),
+    'Fish_Pit_MourningWhale': (mourningwhale_top, mourningwhale_side),
+    'Fish_Pit_RimeSerpent': (rimeserpent_top, rimeserpent_side),
+    'Fish_Pit_AmberAmmonite': (ammonite_top, ammonite_side),
+    'Fish_Pit_IronclawScorpion': (seascorpion_top, None),
+    'Fish_Pit_AuroraLongneck': (longneck_top, longneck_side),
+}
+
+def render(name):
+    top, side = ALL[name]
+    p = Pic(); top(p); south = p.done()
+    if side is not None:
+        p = Pic(); side(p); east = p.done()
+    else:
+        east = south.rotate(90)
+    north = ImageOps.flip(south)
+    for v, im in (('east', east), ('south', south), ('north', north)):
+        im.save(ANIMAL + name + '_' + v + '.png')
+    east.resize((128, 128), Image.LANCZOS).save(ITEM + name + '.png')
+    return east, south, north
+
+def sheet(names, out):
+    s = Image.new('RGBA', (224 * 3, 224 * len(names)), (38, 52, 62, 255))
+    for i, n in enumerate(names):
+        for j, im in enumerate(render(n)):
+            s.alpha_composite(im, (224 * j, 224 * i))
+    s.save(out)
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    out = None
+    if args and args[0] == 'sheet':
+        out = args[1]; args = args[2:]
+    names = args or list(ALL)
+    if out: sheet(names, out)
+    else:
+        for n in names: render(n)
