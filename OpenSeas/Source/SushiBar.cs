@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE COOK EXPLAINS (CookExplains; cookCame in Finished). When a flight of one fish (FLIGHT OF ONE FISH) is finished
+// and the colonist who cooked it is on the bar's map, awake, fit and not busy with a bill or an order they were
+// given, they come out to name the cuts: they are sent to stand by the bar a moment, a note over both of them, they
+// learn a little Social, the review says so, and the diner tips a tenth more.
+//
 // WHOLE FISH, WHOLE TABLE (wholeFor; WholeTable in ClosedUp; BarWorld.wholeFish). When the bar closes up after an
 // evening in which every plate cut from a fish was of the same one kind, and at least four were sold, the host
 // announces the fish is finished: "the whole fish, the whole table". The bar's reputation goes up by one, and that
@@ -5961,6 +5966,31 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE COOK EXPLAINS
+        bool CookExplains(Pawn diner, string cookName)
+        {
+            if (cookName.NullOrEmpty() || !Spawned) return false;
+            Pawn cook = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.LabelShort == cookName) { cook = p; break; }
+            if (cook == null || !Fit(cook, Map)) return false;
+            Job cur = cook.CurJob;
+            if (cur != null && (cur.playerForced || cur.def == JobDefOf.DoBill)) return false;
+            if (cook != host && cook != apprentice)
+            {
+                IntVec3 by = IntVec3.Invalid;
+                if (diner != null && diner.Spawned)
+                    for (int k = 0; k < 8; k++)
+                    {
+                        IntVec3 c = diner.Position + GenAdj.AdjacentCells[k];
+                        if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null && cook.CanReach(c, PathEndMode.OnCell, Danger.Some)) { by = c; break; }
+                    }
+                if (by.IsValid) cook.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, by), JobCondition.InterruptForced, null, true, true);
+            }
+            if (cook.skills != null) cook.skills.Learn(SkillDefOf.Social, 200f);
+            MoteMaker.ThrowText(cook.DrawPos, Map, "Names the cuts", new Color(1f, 0.92f, 0.75f), 4f);
+            if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Nose to tail", new Color(1f, 0.92f, 0.75f), 3f);
+            return true;
+        }
         // WHOLE FISH, WHOLE TABLE
         public int wholeFor = -1;
         public const int WholeTablePlates = 4;
@@ -10698,10 +10728,16 @@ namespace OpenSeas
             float stars = starsByQuality[(int)q];
             string why = "";
             JobDriver_DineAtBar setDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            bool cookCame = false;      // THE COOK EXPLAINS
             if (setDriver != null && setDriver.flight)
             {
                 why = ", a tasting flight of three, judged by the best";
                 if (setDriver.flightFish != null) { stars += 1f; why = ", a tasting flight of three, all " + setDriver.flightFish.label + ", nose to tail"; }     // FLIGHT OF ONE FISH
+                try       // THE COOK EXPLAINS
+                {
+                    if (setDriver.flightFish != null && CookExplains(diner, setDriver.cookName)) { cookCame = true; why += ", the cook " + setDriver.cookName + " came out to name the cuts"; }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook explains: " + e, 81223865); }
                 if (diner.needs != null && diner.needs.food != null) diner.needs.food.CurLevel += 2f * def.GetStatValueAbstract(StatDefOf.Nutrition);
             }
             bool tookSet = setDriver != null && setDriver.tookSet && setB != null;
@@ -11826,6 +11862,7 @@ namespace OpenSeas
             if (tea) Sound("OS_Bar_Kettle");              // KETTLE ON: the kettle whistles for the tea
             else if (drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
+            if (cookCame) tip *= 1.1f;      // THE COOK EXPLAINS
             try { if (StoryOn && HostAtPost && !feast) tip *= 1.1f; }      // THE ONE THAT GOT AWAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81223857); }
             if (morningAfter) price *= 2f;      // THE REGULAR'S MORNING: they pay double
