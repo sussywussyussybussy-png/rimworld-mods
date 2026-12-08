@@ -320,6 +320,8 @@ What it means for the build:
 - A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
 - When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
 - The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.
+- The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).
+- Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.
 
 ## Done
 
@@ -857,3 +859,10 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - What the cesspit remembers (PitHistory.cs): the cesspit has a history in 14 pieces, always learned in the same order. It is the story of a town with a well that never ran dry, the first diver, the bells, the library, the statues, the day the water stood above the brim, the egg orchard's gardener, and the last picture.
 - It is learned in two ways. A diver who has looked long enough at the drowned hall's mosaics (the existing inspiration, PitTricks) makes out the next picture. Whoever eats a dish of the bookworm tastes the story on its skin (PitFeast.Ate), which is the next piece.
 - A message gives each piece as it is learned ("2 of 14: ..."). The Pit Log has a new section, "What the cesspit remembers", with every piece learned so far and how many are left, or a hint of where to look before the first. It is saved (PitLog.history).
+
+### Round 601, The open eye: knowing the whole history, the colony is answered
+- The open eye (PitEye.cs): when the colony knows all 14 pieces of the cesspit's history (round 600), something answers. The next layer made below the unbottom is not one of the usual strata but **the open eye**, once and never again. After that the strata are rolled as usual. The stratum roll leaves it out (Strata()), and a forced pick (PitBiomes.Forced) is set for the one layer as it is made.
+- The floor is the eye: wet, warm (30°C) and ringed brown and gold (a new terrain), with fans of black lashes as tall as a diver (a new feature, three art variants) and red drifts. It has its own life, with art: lash mites, tearfish and floaters by day; cataract jellies, lid crabs (they hunt divers, seeing 2 cells by day and 6 by night) and sandmongers at night.
+- A letter, "Something answers", comes as it is made. Its tears are pearls: 12 sea pearls lie near the middle.
+- It blinks: about once an hour (one chance in two each hour), everything on the layer, diver and creature, is thrown off its feet for three seconds, and divers feel watched (-3).
+- Afterwards the Pit Log lists the open eye with the strata. Its creatures are not counted in the log's total or towards the collector, since nobody goes twice; their "new in the log" message says so. Bank never asks for them. The history section says when all of it is known and something has noticed.

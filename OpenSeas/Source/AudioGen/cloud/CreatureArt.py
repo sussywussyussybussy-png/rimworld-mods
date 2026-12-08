@@ -1577,6 +1577,14 @@ KEEL_SHARK = dict(skin=C('e8ecf0'), belly=C('2a3440'))
 MOON_GAZER = dict(skin=C('b8c4cc'), belly=C('e8eef2'), fin=C('98a4ac'), dome=C('e0f4ff', 120), eye=C('f8f0b0'))
 EVENING_RAY = dict(skin=C('e08068'), belly=C('8a5aa0'), spot=C('f8c860'), glow=C('ffb060'))
 
+# ---- the open eye (round 601)
+LASH_MITE = dict(shell=C('e8dcd0'), leg=C('d0c0b0'), spot=C('b09080'))
+TEARFISH = dict(skin=C('cce8fa', 215), belly=C('eef8ff', 225), fin=C('ffffff', 80), eye=C('4080c0'))
+FLOATER = dict(body=C('e0eef4', 215), band=C('b0c8d4', 220), crest=C('eef4f8', 180), iris=C('a0b0b8'))
+CATARACT = dict(bell=C('f0f0ec', 200), thread=(230, 230, 220, 150), arm=C('e0e0d8', 200), canal=(250, 250, 245, 210), gonad=(210, 210, 200, 220), core=C('ffffff'))
+LID_CRAB = dict(shell=C('c08870'), leg=C('a06a58'), knobbed=False, mottle=C('d02838'))
+SANDMONGER = dict(skin=C('8a8a90'), belly=C('b8b8bc'), fin=C('76767c'), spots=C('c8c0a8'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1829,6 +1837,12 @@ ALL = {
     'Fish_Pit_KeelShark': (lambda p: shark_top(p, **KEEL_SHARK), lambda p: shark_side(p, **KEEL_SHARK)),
     'Fish_Pit_MoonGazer': (lambda p: bonyfish_top(p, **MOON_GAZER), lambda p: bonyfish_side(p, **MOON_GAZER)),
     'Fish_Pit_EveningRay': (lambda p: ray_top(p, **EVENING_RAY), None),
+    'Fish_Pit_LashMite': (lambda p: spidercrab_top(p, **LASH_MITE), None),
+    'Fish_Pit_Tearfish': (lambda p: bonyfish_top(p, **TEARFISH), lambda p: bonyfish_side(p, **TEARFISH)),
+    'Fish_Pit_Floater': (lambda p: rimeserpent(p, False, **FLOATER), lambda p: rimeserpent(p, True, **FLOATER)),
+    'Fish_Pit_CataractJelly': (lambda p: lanternjelly_top(p, **CATARACT), lambda p: lanternjelly_side(p, **CATARACT)),
+    'Fish_Pit_LidCrab': (lambda p: coralback_top(p, **LID_CRAB), None),
+    'Fish_Pit_Sandmonger': (lambda p: bonyfish_top(p, **SANDMONGER), lambda p: bonyfish_side(p, **SANDMONGER)),
 }
 
 def render(name):

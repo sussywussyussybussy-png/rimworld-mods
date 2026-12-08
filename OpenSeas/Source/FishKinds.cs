@@ -407,6 +407,12 @@ namespace OpenSeas
                 case "Fish_Pit_KeelShark": return T(1.4f, 2.4f, 3.8f, 1, 2, true, 0.85f, 11f, FishGrade.Harpoon, "A shark that swims belly-up and comes up out of the dark below to hunt divers on the upside-down sea at night.");
                 case "Fish_Pit_MoonGazer": return T(0.3f, 0.8f, 1.6f, 1, 4, false, 0f, 3f, FishGrade.Blade, "A silver fish with great upturned eyes that hangs head-down all night on the upside-down sea, gazing below.");
                 case "Fish_Pit_EveningRay": return T(2.2f, 3.4f, 1.2f, 1, 1, false, 0.1f, 6f, FishGrade.Harpoon, "A great sunset-coloured ray that turns the upside-down sea golden and thickens its falling bubbles, very rarely.");
+                case "Fish_Pit_LashMite": return T(0.1f, 0.5f, 0.8f, 3, 8, false, 0f, 2f, FishGrade.Blade, "A pale long-legged mite, hand-sized, that lives among the open eye's lashes by day.");
+                case "Fish_Pit_Tearfish": return T(0.05f, 0.4f, 1.4f, 3, 7, false, 0f, 1f, FishGrade.Blade, "A clear tear-shaped fish that wells up out of the open eye's floor by day.");
+                case "Fish_Pit_Floater": return T(0.05f, 0.6f, 0.6f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A pale see-through knotted thread that drifts across the open eye by day, always to one side.");
+                case "Fish_Pit_CataractJelly": return T(0.2f, 0.8f, 0.4f, 2, 6, false, 0f, 2f, FishGrade.Blade, "A milky plate-sized jelly that settles on the open eye at night and clouds it.");
+                case "Fish_Pit_LidCrab": return T(0.9f, 1.4f, 3.2f, 1, 3, true, 0.9f, 12f, FishGrade.Harpoon, "A pink crab blotched red like a sore eye that lies among the open eye's lashes at night and hunts divers.");
+                case "Fish_Pit_Sandmonger": return T(0.08f, 0.4f, 1.8f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A small grey pouched fish that leaves grit at the roots of the open eye's lashes at night.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

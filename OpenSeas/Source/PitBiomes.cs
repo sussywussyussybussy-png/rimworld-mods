@@ -150,6 +150,10 @@ namespace OpenSeas
             // ---- round 597
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
                 A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
+            // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
+            // cesspit's history (PitEye). Strata() leaves it out of the roll.
+            new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
+                A("Fish_Pit_LashMite", "Fish_Pit_Tearfish", "Fish_Pit_Floater"), A("Fish_Pit_CataractJelly", "Fish_Pit_LidCrab", "Fish_Pit_Sandmonger")),
         };
 
         // ---- now, at the cesspit
@@ -198,6 +202,8 @@ namespace OpenSeas
         {
             if (depth > CesspitLayers.Unbottom)
             {
+                PitBiome forced = Forced == null ? null : Named(Forced);       // the open eye (PitEye, round 601)
+                if (forced != null) return forced;
                 List<PitBiome> st = Strata();
                 if (st.Count > 0) return st[roll % st.Count];
             }
@@ -216,11 +222,12 @@ namespace OpenSeas
         // ---- below the unbottom (round 554): strange floors, all year, one picked afresh each time a party goes down
         static List<PitBiome> strata;
         static int roll;
+        public static string Forced;          // a stratum the next layer must be, while it is made (PitEye)
         public static List<PitBiome> Strata()
         {
             if (strata != null) return strata;
             var l = new List<PitBiome>();
-            for (int i = 0; i < All.Count; i++) if (All[i].Stratum) l.Add(All[i]);
+            for (int i = 0; i < All.Count; i++) if (All[i].Stratum && All[i].key != PitEye.Key) l.Add(All[i]);
             strata = l;
             return l;
         }

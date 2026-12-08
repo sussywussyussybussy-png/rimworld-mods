@@ -95,7 +95,7 @@ namespace OpenSeas
                 for (int i = 0; i < dive.seen.Count; i++)
                 {
                     PitBiome b = PitBiomes.Named(dive.seen[i]);
-                    if (b == null) continue;
+                    if (b == null || b.key == PitEye.Key) continue;      // nobody goes back to the open eye (round 601)
                     foreach (string[] r in new string[][] { b.day, b.night })
                         for (int j = 0; j < r.Length; j++)
                             if (!can.Contains(r[j]) && DefDatabase<ThingDef>.GetNamedSilentFail(r[j]) != null) { can.Add(r[j]); where[r[j]] = b; }

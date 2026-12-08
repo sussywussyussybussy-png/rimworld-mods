@@ -5809,6 +5809,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LashMite</defName>
+    <label>lash mite</label>
+    <description>A pale round-bodied mite with long jointed legs, its body as big as a hand, that lives in thousands among the open eye's lashes by day and eats what collects at their roots. It is, a diver who has studied such things says, exactly what lives in everyone's eyelashes, only a great deal bigger. That diver no longer studies such things.\n\nFound nowhere but the cesspit. Sweet, like crayfish. Nobody wants to think about it. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LashMite</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tearfish</defName>
+    <label>tearfish</label>
+    <description>A fish as clear as a drop of water, tear-shaped, that wells up out of the floor of the open eye by day and rolls slowly across it before it sinks back in. It tastes of salt.\n\nFound nowhere but the cesspit. Salt and water and nothing else; a squeeze of lemon helps. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tearfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Floater</defName>
+    <label>floater</label>
+    <description>A pale see-through thread of a thing, eel-long, with little knots along its back, like the squiggles that drift across your sight when you look at a bright sky. It drifts across the open eye by day, always a little to one side of where you are looking.\n\nFound nowhere but the cesspit. Hard to catch with chopsticks; it is always a little to one side. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Floater</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CataractJelly</defName>
+    <label>cataract jelly</label>
+    <description>A milky jelly the size of a plate, that settles on the open eye's floor at night and clouds it white where it lies. Where many settle, the eye goes blind in patches until morning.\n\nFound nowhere but the cesspit. Like a milk pudding that tastes of the sea. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CataractJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LidCrab</defName>
+    <label>lid crab</label>
+    <description>A crab the pink of an eyelid, blotched red all over like a sore eye, whose shell closes over its face like a lid, that lies among the lashes at night and snaps open at anything that comes near, and then comes after it, fast and sideways. It blinks when it is hit.\n\nFound nowhere but the cesspit. Rich brown meat; the shell halves make good bowls. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LidCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sandmonger</defName>
+    <label>sandmonger</label>
+    <description>A small grey fish with a fat cheek pouch, that swims along the open eye's lashes at night and leaves a pinch of fine grey grit at the root of every one, like sleep in the corner of an eye in the morning. It is very quiet about it.\n\nFound nowhere but the cesspit. Mild and soft; there is grit in the pouch, so cut it out. Found nowhere but the open eye, below the unbottom, which a colony finds once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sandmonger</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7881,6 +7953,17 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Lash</defName>
+    <label>lashes</label>
+    <description>Eyelashes as tall as a diver, black and glossy, curving up out of the floor in a fan. They are warm, and if you touch one the floor around it twitches.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Lash</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -8177,6 +8260,40 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Underside</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- the open eye (round 601): on no list; the colony comes to it once, when it knows the cesspit's whole history (PitEye.cs) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Eye</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitEyeFloor</floor>
+      <driftHigh>OS_PitFlesh</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <boulders>0</boulders>
+      <feature>OS_PitFeature_Lash</feature>
+      <features>36</features>
+      <featureCluster>6</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>2</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Eye</defName>
+    <label>the open eye</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>30</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Eye</li>
     </genSteps>
   </MapGeneratorDef>
 

@@ -26,6 +26,7 @@ namespace OpenSeas
         public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
         public int deepest;
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
+        public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
         public const float Range = 10f;
         public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
@@ -43,6 +44,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
+            Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
         }
 
         // TAKEN BY (round 585), from FishPawn.Kill: the first colonist to kill each rare visitor is remembered in the
@@ -68,6 +70,15 @@ namespace OpenSeas
         }
 
         // every creature the cesspit has, by its biomes' day and night lists, in order
+        // how many of the counted creatures have been seen (the open eye's are extra)
+        public int Counted()
+        {
+            List<string> a = AllCreatures();
+            int n = 0;
+            for (int i = 0; i < a.Count; i++) if (seen.ContainsKey(a[i])) n++;
+            return n;
+        }
+
         static List<string> all;
         public static List<string> AllCreatures()
         {
@@ -76,6 +87,7 @@ namespace OpenSeas
             for (int i = 0; i < PitBiomes.All.Count; i++)
             {
                 PitBiome b = PitBiomes.All[i];
+                if (b.key == PitEye.Key) continue;        // the open eye is seen once or never, so it is not counted (round 601)
                 foreach (string[] r in new string[][] { b.day, b.night })
                     if (r != null) for (int j = 0; j < r.Length; j++) if (!l.Contains(r[j]) && DefDatabase<ThingDef>.GetNamedSilentFail(r[j]) != null) l.Add(r[j]);
                 string rare = PitBiomes.RareOf(b);        // its rare visitor, if it has one (round 578)
@@ -127,10 +139,10 @@ namespace OpenSeas
         void See(FishPawn f, Pawn by)
         {
             seen[f.Fish.defName] = Find.TickManager.TicksGame;
-            int n = seen.Count, total = AllCreatures().Count;
+            int n = Counted(), total = AllCreatures().Count;
             PitBiome home = PitBiomes.HomeOf(f.Fish.defName);
             Messages.Message("New in the pit log: " + f.Fish.label + (home == null ? "" : ", " + PitBiomes.WhereWords(home, f.Fish.defName)) + ", seen by " + by.LabelShort + ". "
-                + n + " of " + total + ".", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                + (AllCreatures().Contains(f.Fish.defName) ? n + " of " + total + "." : "Not counted: nobody comes to the open eye twice."), new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             // a rare visitor (round 579): the one who saw it, and everyone near, is glad of it
             if (PitBiomes.IsRare(f.Fish.defName))
             {
@@ -139,6 +151,7 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("A rare visitor: " + f.Fish.label, by.LabelShort + " has seen " + Find.ActiveLanguageWorker.WithIndefiniteArticle(f.Fish.label) + ", " + (home == null ? "in the cesspit" : PitBiomes.WhereWords(home, f.Fish.defName)) + ". It is not often there; most dives it is not there at all.\n\n" + f.Fish.description,
                     LetterDefOf.PositiveEvent, new LookTargets(f));
             }
+            if (!AllCreatures().Contains(f.Fish.defName)) return;      // one of the open eye's: not counted, so no collector (round 601)
             int mark = -1;
             for (int i = 0; i < Marks.Length; i++) if (n == Marks[i]) mark = i;
             bool everything = n >= total && total > 0;
@@ -165,7 +178,7 @@ namespace OpenSeas
         {
             if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitLog", false) ?? BaseContent.BadTex;
             PitLog me = Get;
-            int n = me == null ? 0 : me.seen.Count;
+            int n = me == null ? 0 : me.Counted();
             return new Command_Action
             {
                 defaultLabel = "Pit log",
@@ -286,7 +299,9 @@ namespace OpenSeas
                     if (PitBiomes.RareOf(b) != null) sb.AppendLine("      now and then: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
-            List<PitBiome> st = PitBiomes.Strata();
+            List<PitBiome> st = new List<PitBiome>(PitBiomes.Strata());
+            PitBiome eye = PitBiomes.Named(PitEye.Key);
+            if (eye != null && log != null && log.answered) st.Add(eye);           // the open eye, once it has been (round 601)
             if (st.Count > 0)
             {
                 sb.AppendLine();

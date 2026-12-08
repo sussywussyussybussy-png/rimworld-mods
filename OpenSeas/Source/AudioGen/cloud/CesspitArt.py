@@ -638,6 +638,18 @@ def _feature(kind, rnd):
             bx = cx + rnd.randint(-L + 16, L - 16); by = cy + rnd.randint(-W + 10, W - 10)
             d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=(220, 220, 200, 255), outline=OUTLINE)
         d.line([(cx + L - 20, cy + 4), (cx + L - 8, cy + 30)], fill=(80, 140, 80, 255), width=3)
+    elif kind == 'Lash':
+        # eyelashes as tall as a diver, black and glossy, curving up out of the floor in a fan
+        base = rnd.randint(88, 112); n = rnd.randint(5, 8)
+        for k in range(n):
+            a0 = -2.4 + k * (1.7 / max(1, n - 1)) + rnd.uniform(-0.08, 0.08)
+            L = rnd.randint(70, 104); pts = []
+            for t in range(9):
+                f = t / 8.0; a = a0 + f * 0.7
+                pts.append((base + (k - n / 2.0) * 6 + math.cos(a) * L * f, 186 + math.sin(a) * L * f))
+            d.line(pts, fill=OUTLINE, width=11); d.line(pts, fill=(26, 22, 28, 255), width=7)
+            d.line(pts[2:7], fill=(110, 100, 120, 255), width=2)
+        d.ellipse([base - 40, 180, base + 40, 196], fill=(120, 70, 60, 200), outline=OUTLINE, width=3)
     return im
 
 
@@ -831,7 +843,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash']
 
 def features():
     import os

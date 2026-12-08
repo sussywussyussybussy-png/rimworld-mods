@@ -54,6 +54,11 @@ namespace OpenSeas
             if (n == 0) { sb.AppendLine("  Nothing yet. The pictures in the drowned hall's floor might say something, if they were cleaned; and something down there eats stories."); return; }
             for (int i = 0; i < n; i++) sb.AppendLine("  " + Lines[i]);
             if (n < Lines.Length) sb.AppendLine("  (" + (Lines.Length - n) + " more to learn.)");
+            else
+            {
+                PitLog l = PitLog.Get;
+                sb.AppendLine(l != null && l.answered ? "  (All of it is known. The colony has been to the open eye, and it has seen them.)" : "  (All of it is known, and something below the strata has noticed. The next dive past the unbottom will not be to anywhere on the list.)");
+            }
         }
     }
 }
