@@ -652,6 +652,7 @@ What it means for the build:
 - Round 733 ideas: a false light set at the edge of the colony at night draws wild animals to it, a hunter's bait; the false light and the lens glass together, the lure behind the lens, make a little lighthouse lamp at home that throws a beam round the colony at night and keeps raiders from sneaking; a diver lured by the false light without having seen the lamp walks a few steps toward it before they shake it off.
 - Round 734 ideas: the lightkeeper butchered gives the keeper's scissors, and with them at home a colonist can trim any lamp for a brighter light; a diver who has trimmed the wick three dives running is made assistant keeper, a title that shows in their name; the lightkeeper killed, and the keeper's log has no entry for the next dive, and then entries in a different, shakier hand.
 - Round 735 ideas: a foghorn cod brought home alive in the aquarium lows when raiders are coming, a few hours early; a diver lost in the fog who wanders out of it somewhere else on the layer, with a mood; the lamp's beam in fog, a great white bar going round through it, that dazzles twice as long; fog-bottled, a jar of the lighthouse's fog that, opened at home, hides the colony from a raid for an hour.
+- Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one.
 
 ## Done
 
@@ -1822,3 +1823,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Fog on the drowned lighthouse. Once a dive, at its own random hour between 03:00 and 20:00, a thick white fog comes in for three hours, with the game's Fog weather if it has one and Clear again after. A message comes when it comes in and another when it lifts.
 - In the fog every hunter sees half as far (a new line in PitHunt).
 - But the spiral stairs are lost in it too: a diver can't go down a stair in the fog unless a foghorn cod is within 6 of it. The cods low all through the fog (*BWOOOM*), and that is how the stairs are found. The foghorn cod's description says so.
+
+### Round 736, A lighthouse lamp at home: lens glass and a false light, its beam dazzling enemies at night
+- A lighthouse at home (OS_PitLighthouseLamp, Furniture, behind the same cesspit unlock as the other cesspit buildings). It's built from one piece of lens glass, one wrecker's false light and 40 steel: a little red-and-white banded lighthouse, drawn two cells tall on one cell, with a glowing lamp room. It lights its corner (glow radius 9).
+- At night (20:00 to 06:00), once an hour, its beam goes round: every hostile within 18 cells is dazzled (stunned 5 seconds), with a message when it catches any. It's a small night defence earned by doing two of the lighthouse's things.

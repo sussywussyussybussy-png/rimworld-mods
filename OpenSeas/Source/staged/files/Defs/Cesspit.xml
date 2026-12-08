@@ -4046,6 +4046,50 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 736: a little lighthouse at home, from lens glass and a false light (PitLighthouse) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLighthouseLamp</defName>
+    <label>lighthouse lamp</label>
+    <description>A little lighthouse, as tall as a person, banded red and white, with a glass lamp room at the top: a wrecker angler's false light set behind a piece of lens glass from the drowned lighthouse, turned honest. It lights its corner of the colony.\n\nAt night, once an hour, its beam goes round, and every enemy within eighteen cells is caught in it and dazzled for a moment.</description>
+    <thingClass>OpenSeas.Building_PitLighthouseLamp</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLighthouseLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>30</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitLensGlass>1</OS_PitLensGlass>
+      <OS_PitFalseLight>1</OS_PitFalseLight>
+      <Steel>40</Steel>
+    </costList>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(255,236,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 706: the hoopla goldfish's bowl (PitFair); not built, only grown -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitGoldfishBowl</defName>

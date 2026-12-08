@@ -30,6 +30,9 @@
 //    lighthouse for FogHours hours (fogState; Fog weather if the game has it). In it every hunter sees FogSight as far
 //    (PitHunt). But a diver cannot find a spiral stair in it either unless a foghorn cod is lowing by it (within
 //    CodReach): the cods low the whole time, BWOOOM, and that is how the stairs are found.
+//  - A LIGHTHOUSE AT HOME (round 736). Built from a piece of lens glass, a wrecker's false light and steel: a little
+//    red-and-white lighthouse lamp (OS_PitLighthouseLamp, Building_PitLighthouseLamp). It lights its corner, and at
+//    night, once an hour, its beam goes round: every hostile within Sweep is dazzled for HomeDazzle ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,7 +51,7 @@ namespace OpenSeas
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
         public const int KeeperLooks = 2, FogFrom = 3, FogTo = 20, FogHours = 3;
         public const float FogSight = 0.5f, CodReach = 6f;
-        public const string CodDef = "Fish_Pit_FoghornCod";
+        public const string CodDef = "Fish_Pit_FoghornCod", HomeLampDef = "OS_PitLighthouseLamp";
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -307,6 +310,47 @@ namespace OpenSeas
                 if (usedBy.Faction == Faction.OfPlayer) Find.WindowStack.Add(new Dialog_MessageBox(usedBy.LabelShort + " reads the keeper's log:\n\n" + PitLighthouse.LogText(), null, null, null, null, "The keeper's log"));
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the keeper's log: " + e, 81224121); }
+        }
+    }
+
+    // A little lighthouse at home (round 736): at night, once an hour, its beam goes round and dazzles any hostile in reach.
+    public class Building_PitLighthouseLamp : Building
+    {
+        public const float Sweep = 18f;
+        public const int HomeDazzle = 300, DuskHour = 20, DawnHour = 6;
+        int lastHour = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastHour, "osHomeLampHour", -1);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int h = GenLocalDate.HourOfDay(Map);
+                if (h >= DawnHour && h < DuskHour) return;
+                int hour = h + 24 * GenLocalDate.DayOfYear(Map);
+                if (hour == lastHour) return;
+                lastHour = hour;
+                MoteMaker.ThrowText(DrawPos, Map, "*the beam goes round*", 3f);
+                int n = 0;
+                var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Pawn p = all[i];
+                    if (p.Dead || p.Downed || !p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, Sweep)) continue;
+                    p.stances.stunner.StunFor(HomeDazzle, this, false, false, false);
+                    MoteMaker.ThrowText(p.DrawPos, Map, "*dazzled*", 3f);
+                    n++;
+                }
+                if (n > 0) Messages.Message("The lighthouse lamp's beam has gone round in the dark and caught " + n + (n == 1 ? " enemy" : " enemies") + " in it, dazzled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lighthouse lamp at home: " + e, 81224124); }
         }
     }
 }
