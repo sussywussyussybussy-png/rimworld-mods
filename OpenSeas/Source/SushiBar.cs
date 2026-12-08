@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// BLOW IT OUT (BlowOut, from Finished on the birthday plate). When the regular whose birthday it is finishes their
+// plate at a bar where their candle was lit that day, the candle is blown out: a small puff of smoke over their
+// place, everyone else seated turns to look at them, and each of them who is a friend (an opinion of the guest of
+// ten or more, or one of the guest's own people who came with them) leaves a coin on top of their bill, five silver
+// each, paid in with the takings. The guest has a good memory of it, better the more friends there were.
+//
 // STAFF EAT THE STRAGGLERS (Stragglers in ClosedUp; CompDish.straggler, Cooking.cs). Whatever the menu says, when the
 // bar is closed up, a named plate in its stock ring with under a tenth of its freshness left (and still going off) is
 // released by itself and marked a straggler, and it is offered to the host: if they are fit and could eat, they are
@@ -10074,6 +10080,39 @@ namespace OpenSeas
             FleckMaker.ThrowFireGlow(guest.DrawPos + new Vector3(0f, 0f, 0.35f), Map, 0.35f);
         }
 
+        // BLOW IT OUT: the candle is put out, the counter turns, the friends leave a coin each
+        public const int CandleCoin = 5;
+
+        void BlowOut(Pawn guest)
+        {
+            if (guest == null || !guest.Spawned || guest.Map != Map) return;
+            FleckMaker.ThrowSmoke(guest.DrawPos + new Vector3(0f, 0f, 0.35f), Map, 0.6f);
+            MoteMaker.ThrowText(guest.DrawPos, Map, "Blown out!", new Color(1f, 0.9f, 0.55f), 3.5f);
+            int friends = 0;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || p == guest || !p.Spawned || p.Map != Map || p.Dead) continue;
+                if (p.rotationTracker != null) p.rotationTracker.FaceTarget(guest);
+                bool friend = guest.Faction != null && p.Faction == guest.Faction && p.Faction != Faction.OfPlayer;
+                if (!friend && p.relations != null && guest.RaceProps.Humanlike && p.RaceProps.Humanlike && p.relations.OpinionOf(guest) >= 10) friend = true;
+                if (!friend) continue;
+                friends++;
+                Pay(CandleCoin);
+                MoteMaker.ThrowText(p.DrawPos, Map, "A coin for " + guest.LabelShort, new Color(0.95f, 0.85f, 0.45f), 3f);
+            }
+            if (guest.needs != null && guest.needs.mood != null)
+            {
+                ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BlewOutTheCandle");
+                if (td != null)
+                {
+                    Thought_Memory m = ThoughtMaker.MakeThought(td, Mathf.Clamp(friends, 0, 2));
+                    guest.needs.mood.thoughts.memories.TryGainMemory(m);
+                }
+            }
+            Messages.Message(guest.LabelShort + " blew out the birthday candle at " + Label + (friends > 0 ? ": " + friends + (friends == 1 ? " friend left a coin" : " friends each left a coin") + " on the bill (" + (friends * CandleCoin) + " silver)." : "."), new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // ---- the limited run
         // LIMITED ON THE SIGN: the last plate is bid for when there is a sign, company at the counter, and the
         // one who has it is at least wealthy and as rich as anyone seated.
@@ -12060,6 +12099,8 @@ namespace OpenSeas
                     if (theUsual && !bw.giftOwed.Contains(diner)) bw.giftOwed.Add(diner);
                     if (theUsual) Regulars.Befriend(this, diner);
                     bw.birthday = null; bw.birthdayBar = null;
+                    try { if (candleDay == GenDate.DaysPassed) BlowOut(diner); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] blowing out the candle: " + e, 81223929); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday plate: " + e, 81223411); }

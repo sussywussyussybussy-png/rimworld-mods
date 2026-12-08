@@ -8141,4 +8141,27 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_BlewOutTheCandle</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>blew out my birthday candle</label>
+        <description>They lit a candle at my place at the counter and I blew it out when I had finished. Nobody there was a friend, but they all turned to look, which was something.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>blew out my birthday candle, a friend watching</label>
+        <description>A candle at my place, and when I blew it out a friend at the counter put a coin on my bill for it. I will remember that.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>blew out my birthday candle, friends all round</label>
+        <description>The whole counter turned when I blew it out, and my friends each put a coin on top of my bill. A good birthday.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
