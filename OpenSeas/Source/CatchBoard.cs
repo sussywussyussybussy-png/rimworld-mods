@@ -56,6 +56,12 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// ALERT TO THE COOK (BestCook, DishOf; in CookAlert). When the cook alert writes its letter, the colony's best free
+// cook (the highest Cooking of those awake, fit and not drafted, who can cook at all) also gets a note over their head
+// naming the first line ("To cook: ..."), and learns of it at once. The letter's look target is the counter or stove
+// that can make the dish when the line names one (a request or a dish of the house, by RecipeMaking), and the cook,
+// rather than the board; a style the banquet is short of has no one dish, so the letter points at the board as before.
+//
 // TICK IT OFF (TickOff: Wanted, Landed, Line; registered in DiveFish, landed from FisherEye.Catches_Post). A fish the
 // dive list asked for today is remembered for the rest of the day. When a colonist lands one, a note over them says
 // so and the board's reading carries it under the dive list as ticked off, "landed by" them; one that came in another
@@ -484,7 +490,53 @@ namespace OpenSeas
             sb.Append("The catch board has something to cook that no bar's stock answers:\n");
             for (int i = 0; i < fresh.Count; i++) sb.Append("\n- " + fresh[i].CapitalizeFirst() + ".");
             sb.Append("\n\nThe board's Prep list writes the bills for these. Untick the board's cook alert to stop these letters.");
-            Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, new LookTargets(this));
+            LookTargets look = new LookTargets(this);
+            try
+            {
+                // ALERT TO THE COOK
+                Pawn bestCook = BestCook(Map);
+                Building_WorkTable table = null;
+                ThingDef dish = DishOf(Map, fresh[0]);
+                if (dish != null)
+                    foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                        if (bar != null && bar.Spawned) { bar.RecipeMaking(dish, out table); if (table != null) break; }
+                if (bestCook != null)
+                {
+                    MoteMaker.ThrowText(bestCook.DrawPos, Map, "To cook: " + fresh[0], new Color(1f, 0.9f, 0.6f), 5f);
+                    sb.Append("\n\n" + bestCook.LabelShort + ", the best cook free, has been told.");
+                }
+                var targets = new List<RimWorld.Planet.GlobalTargetInfo>();
+                if (table != null) targets.Add(table);
+                if (bestCook != null) targets.Add(bestCook);
+                if (targets.Count > 0) look = new LookTargets(targets);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the alert to the cook: " + e, 81223906); }
+            Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, look);
+        }
+
+        // ALERT TO THE COOK: the colony's best free cook on this map, or null
+        static Pawn BestCook(Map map)
+        {
+            Pawn best = null;
+            int lv = -1;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.skills == null || (DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking") != null && p.WorkTypeIsDisabled(DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking")))) continue;
+                int s = p.skills.GetSkill(SkillDefOf.Cooking).Level;
+                if (s > lv) { lv = s; best = p; }
+            }
+            return best;
+        }
+        // ...and the one dish a cook line names, if it names one: a bar's dish of the house, or what was asked for there
+        static ThingDef DishOf(Map map, string line)
+        {
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (bar == null || !line.Contains(bar.Label)) continue;
+                if (bar.house != null && line.StartsWith(bar.house.label) && line.Contains("dish of the house")) return bar.house;
+                if (bar.wantDef != null && line.Contains("asked for")) return bar.wantDef;
+            }
+            return null;
         }
 
         // How many of this fish lie on the map (unforbidden or not: it is what the colony has), and how many are live.
