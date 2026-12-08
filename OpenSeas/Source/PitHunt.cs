@@ -13,6 +13,11 @@
 //    the aurora longneck). When two meet in sight, they fight to the death; divers get a word of it, and the loser is
 //    left for whoever is brave enough to pick it over.
 //
+//  - DIETS (round 564). Some eat one thing only and go after it, predators or not: the leatherback and the mola eat
+//    jellies, the aurora orca belugas, the sea otter shells, the sperm whale squid, the shelf moray and the sixgill
+//    shark their own layer's small fish.
+//  - SCAVENGERS (round 564). A big creature's fresh carcass draws the sleeper shark, the grave hag, the spider crab
+//    and the other scavengers from across the layer to pick it over.
 //  - AMBUSHERS (round 560, PitAmbush.cs). Some are hidden until they strike.
 //
 // Both only on the cesspit's layers and its crystal shallows. Not tested in the game. C# 5.
@@ -62,6 +67,8 @@ namespace OpenSeas
             if (now % 2000 != 1137) return;
             try { Feed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's carnivores: " + e, 81223954); }
+            try { Scavenge(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's scavengers: " + e, 81223974); }
         }
 
         static bool Wild(Pawn p)
@@ -200,6 +207,73 @@ namespace OpenSeas
         }
 
         // a predator goes after something smaller
+        // ---------------------------------------------------------------- diets (round 564)
+        // What some creatures eat and nothing else: they go after it whether they are predators or not, and leave the
+        // rest alone. Index 0 is what divers see over it while it does.
+        public static readonly Dictionary<string, string[]> Diets = new Dictionary<string, string[]>
+        {
+            { "Fish_Pit_Leatherback", new[] { "eating jellies", "Fish_Pit_LanternJelly", "Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_ManOWar" } },
+            { "Fish_Pit_Mola", new[] { "eating jellies", "Fish_Pit_LanternJelly", "Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_ManOWar" } },
+            { "Fish_Pit_AuroraOrca", new[] { "hunting belugas", "Fish_Pit_Beluga" } },
+            { "Fish_Pit_SeaOtter", new[] { "cracking shells", "Fish_Pit_PearlStar", "Fish_Pit_Nautilus" } },
+            { "Fish_Pit_SpermWhale", new[] { "hunting squid", "Fish_Pit_Krakenling", "Fish_Pit_GlassSquid", "Fish_Pit_CloakSquid" } },
+            { "Fish_Pit_ShelfMoray", new[] { "hunting", "Fish_Pit_PageLouse", "Fish_Pit_Quillfish" } },
+            { "Fish_Pit_SixgillShark", new[] { "hunting", "Fish_Pit_FrostHake", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole" } },
+        };
+
+        // ---------------------------------------------------------------- scavengers (round 564)
+        // A big creature's fresh carcass draws these from across the layer: they come and pick it over.
+        public static readonly string[] Scavengers = { "Fish_Pit_SleeperShark", "Fish_Pit_GraveHag", "Fish_Pit_SpiderCrab", "Fish_Pit_BoneWorm", "Fish_Pit_WreckConger", "Fish_Pit_EmberIsopod" };
+        public const float ScavengeRange = 50f, BigCarcass = 1.5f;
+        public const int FreshTicks = 30000;    // half a day
+        readonly HashSet<int> told = new HashSet<int>();
+
+        void Scavenge()
+        {
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            if (corpses == null || corpses.Count == 0) return;
+            Corpse big = null;
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                Corpse c = corpses[i] as Corpse;
+                if (c == null || !c.Spawned || c.InnerPawn == null || c.Age > FreshTicks) continue;
+                if (!(c.InnerPawn is FishPawn) || c.InnerPawn.BodySize < BigCarcass) continue;
+                if (big == null || c.InnerPawn.BodySize > big.InnerPawn.BodySize) big = c;
+            }
+            if (big == null) return;
+            int came = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (!Wild(f) || f.Fish == null || Array.IndexOf(Scavengers, f.Fish.defName) < 0) continue;
+                if (!f.Position.InHorDistOf(big.Position, ScavengeRange) || f.Position.InHorDistOf(big.Position, 3f)) continue;
+                if (f.CurJob != null && f.CurJob.def == JobDefOf.Goto) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(big.Position, map, 2, TraverseParms.For(f), null, null, out to)) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.Goto, to);
+                j.locomotionUrgency = LocomotionUrgency.Jog;
+                f.jobs.StartJob(j, JobCondition.InterruptForced);
+                came++;
+            }
+            if (came == 0 || told.Contains(big.thingIDNumber)) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+                if (ours[i].Position.InHorDistOf(big.Position, 25f))
+                {
+                    told.Add(big.thingIDNumber);
+                    Messages.Message("Things are coming out of the dark to the " + big.InnerPawn.LabelNoCount + "'s carcass: the scavengers have smelled it.",
+                        new LookTargets(big), MessageTypeDefOf.NeutralEvent, false);
+                    break;
+                }
+        }
+
+        static string[] DietOf(FishPawn f)
+        {
+            string[] d;
+            return f != null && f.Fish != null && Diets.TryGetValue(f.Fish.defName, out d) ? d : null;
+        }
+
         void Feed()
         {
             JobDef hunt = DefDatabase<JobDef>.GetNamedSilentFail("PredatorHunt");
@@ -212,17 +286,20 @@ namespace OpenSeas
                 FishPawn f = all[i] as FishPawn;
                 if (!Wild(f)) continue;
                 prey.Add(f);
-                if (f.RaceProps.predator && (f.CurJob == null || f.CurJob.def != hunt)) hunters.Add(f);
+                if ((f.RaceProps.predator || DietOf(f) != null) && (f.CurJob == null || f.CurJob.def != hunt)) hunters.Add(f);
             }
             if (hunters.Count == 0) return;
             FishPawn h = hunters.RandomElement();
+            string[] diet = DietOf(h);
             float most = Mathf.Max(h.RaceProps.maxPreyBodySize, h.BodySize * 0.9f);
             FishPawn best = null;
-            float bestDist = 196f;
+            float bestDist = diet != null ? 625f : 196f;     // a creature after its own food looks further for it
             for (int i = 0; i < prey.Count; i++)
             {
                 FishPawn q = prey[i];
-                if (q == h || q.def == h.def || q.BodySize > most) continue;
+                if (q == h || q.def == h.def) continue;
+                if (diet != null) { if (q.Fish == null || Array.IndexOf(diet, q.Fish.defName, 1) < 0) continue; }
+                else if (q.BodySize > most) continue;
                 float dist = (q.Position - h.Position).LengthHorizontalSquared;
                 if (dist >= bestDist || !h.CanReach(q, PathEndMode.Touch, Danger.Deadly)) continue;
                 best = q; bestDist = dist;
@@ -235,7 +312,7 @@ namespace OpenSeas
             for (int i = 0; i < seen.Count; i++)
                 if (seen[i].Position.InHorDistOf(h.Position, 20f))
                 {
-                    MoteMaker.ThrowText(h.DrawPos, map, "hunting", new Color(1f, 0.55f, 0.45f), 3f);
+                    MoteMaker.ThrowText(h.DrawPos, map, diet != null ? diet[0] : "hunting", new Color(1f, 0.55f, 0.45f), 3f);
                     break;
                 }
         }

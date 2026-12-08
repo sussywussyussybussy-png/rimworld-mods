@@ -252,7 +252,6 @@ What it means for the build:
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
 - A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
 - A rival fight seen to its end by a colonist gives a thought: "Saw the sperm whale kill the kraken".
-- Scavengers come to a fight's loser: the sleeper shark, the grave hag and the spider crab make for a fresh giant corpse on their layer.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
@@ -271,9 +270,11 @@ What it means for the build:
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
 - Clown triggerfish nests: by day a triggerfish guards a small sand ring; a diver who steps into it is bitten even though it is not a hunter.
-- Leatherbacks really eat jellies: at night a leatherback near a jelly (lantern jelly, lion's mane, box jelly, man o' war) eats it, with the game's own predator hunt.
 - Pumice puffer as a cooking risk: a dish of it made by a cook below skill 10 has a chance of food poisoning for everyone who eats it.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
+- A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
+- Diets in the Pit Log: once a diver has seen a creature eat, its log entry says what it eats.
+- A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 
 ## Done
 
@@ -607,3 +608,8 @@ Thirds for three summer biomes: each now has three creatures by day and three by
 The sunken city: sergeant majors (little barred fish that guard their eggs on the walls by day, darting at divers) and spanish dancers (red sea slugs that dance up and down the streets at night).
 The jellyfish bloom: men o' war (blue-purple floating colonies with ship-long stinging threads, by day) and leatherbacks (the biggest turtles, that come in at night to eat the jellies, stings and all).
 The lava gardens: pumice puffers (rough grey puffers floating over the hot cracks by day; only a skilled cook should cut one) and obsidian rays (black glass rays with glowing orange cracks that slash divers with their tails at night; hunters at 3 cells by day, 6 at night).
+
+### Round 564, Diets and scavengers
+Diets (PitHunt.cs): some creatures eat one thing only and go after it, predators or not, looking further for it (25 cells) than an ordinary carnivore does: the leatherback and the mola eat jellies (lantern jelly, lion's mane, box jelly, man o' war), the aurora orca hunts belugas, the sea otter cracks pearl stars and nautiluses, the sperm whale hunts squid (krakenling, glass squid, cloak squid), the shelf moray eats page lice and quillfish, the sixgill shark eats the twilight shelf's small fish. Divers nearby see what it is doing ("eating jellies", "hunting belugas", "cracking shells", "hunting squid").
+Scavengers: a big creature's fresh carcass (body size 1.5 or more, under half a day old) draws the sleeper shark, the grave hag, the spider crab, the bone-eating worm, the wreck conger and the ember isopod from up to 50 cells to gather round it. Divers within 25 cells get a word of it, once per carcass. Rival fights now leave a carcass the scavengers come to.
+ErrorOnce id 81223974.
