@@ -43,6 +43,10 @@
 //    and lids without jars, lids (steel); things nobody wanted, a fruitcake (a fine meal, still good, it always is);
 //    returns brought back by the sea, one thing the colony has had from an earlier stratum (Returns); and on the floor
 //    with no bottom, nothing at all, and a long way down, "the floor with no bottom" (-1).
+//  - THE TANNOY (round 758). At MusicHour (eleven at night), once a dive (liftMusic), the store's tannoy crackles and
+//    plays its tune, lift music, tinny and slow, through every floor: every wild thing on the layer that has turned
+//    on someone forgets about it (recovers), the floorwalker sharks stop where they are a while (MusicStun), and every
+//    diver is "lift music" (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -64,6 +68,7 @@ namespace OpenSeas
         public const string MannequinDef = "Fish_Pit_MannequinCrab", CoatDef = "Fish_Pit_FurCuttle";
         public const int PoseLooks = 2;
         public const int BargainFloor = 4;
+        public const int MusicHour = 23, MusicStun = 600;
         public const string BadgeDef = "OS_PitFloorwalkerBadge", FloorwalkerDef = "Fish_Pit_FloorwalkerShark";
         public const int SackPresents = 3;
         public const string HatboxDef = "OS_PitHatbox";
@@ -101,6 +106,12 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> escalators = map.listerThings.ThingsOfDef(def);
             if (escalators.Count < 2) return;
+            if (!mem.liftMusic && GenLocalDate.HourOfDay(map) == MusicHour)
+            {
+                mem.liftMusic = true;
+                try { Tannoy(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's tannoy: " + e, 81224141); }
+            }
             try { Poses(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a mannequin crab: " + e, 81224136); }
             try { Grotto(map, mem); }
@@ -309,6 +320,33 @@ namespace OpenSeas
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(p.DrawPos, map, "*bargain*", 3f);
             Messages.Message("Down in the drowned department store's bargain basement there was a bin, EVERYTHING MUST GO, and in it, under the water, " + p.LabelShort + " found " + (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + " with a price tag on: " + was + ", crossed out, " + (was / 2) + ", crossed out, " + (was / 10) + ", crossed out, and at the bottom, in a different pen, FREE.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the tannoy (round 758)
+        static void Tannoy(Map map)
+        {
+            int calmed = 0;
+            var all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Faction != null || f.Fish == null) continue;
+                bool walker = f.Fish.defName == FloorwalkerDef;
+                if (f.InMentalState && f.mindState != null && f.mindState.mentalStateHandler != null && f.mindState.mentalStateHandler.CurState != null)
+                {
+                    f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                    calmed++;
+                }
+                if (walker && f.stances != null && f.stances.stunner != null) f.stances.stunner.StunFor(MusicStun, null, false, false, false);
+                if (walker || Rand.Chance(0.2f)) MoteMaker.ThrowText(f.DrawPos, map, "*bom bom, ba-dah*", 3f);
+            }
+            var heard = new List<string>();
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+            {
+                PitThoughts.Give(d, "OS_PitThought_LiftMusic");
+                heard.Add(d.LabelShort);
+            }
+            Messages.Message("Eleven at night in the drowned department store: the tannoy crackled, on every floor at once, and a tune came out of it, tinny and slow, the sort of tune they play in lifts, with a little xylophone in it. " + (calmed > 0 ? "Everything that was hunting forgot what it was doing and drifted, listening (" + calmed + "). " : "") + "The floorwalker sharks stopped where they were, as if they knew the tune, and swayed. " + (heard.Count > 0 ? string.Join(", ", heard.ToArray()) + (heard.Count == 1 ? " found themself humming it." : " found themselves humming it.") : ""), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the deep floors (round 757)

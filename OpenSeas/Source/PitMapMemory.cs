@@ -121,6 +121,7 @@ namespace OpenSeas
         public List<int> posed = new List<int>();
         public List<int> coated = new List<int>();                              // divers told they passed for a coat
         public List<int> deepFinds = new List<int>();                           // round 757: deep floors searched, this dive
+        public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
         public bool bargained;                                                  // round 754: the bargain bin found, this dive
         public bool roofTea;                                                    // round 751: tea in the roof garden, this dive
         public int storeFloor;                                                  // round 750: floors gone down by escalator, this dive
@@ -340,6 +341,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref storeFloor, "osStoreFloor", 0);
             Scribe_Values.Look(ref roofTea, "osRoofTea", false);
             Scribe_Values.Look(ref bargained, "osBargained", false);
+            Scribe_Values.Look(ref liftMusic, "osLiftMusic", false);
             Scribe_Collections.Look(ref deepFinds, "osDeepFinds", LookMode.Value);
             if (deepFinds == null) deepFinds = new List<int>();
             Scribe_Collections.Look(ref poseNear, "osPoseNear", LookMode.Value, LookMode.Value);

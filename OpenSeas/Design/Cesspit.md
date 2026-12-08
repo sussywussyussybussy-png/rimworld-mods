@@ -710,6 +710,9 @@ What it means for the build:
 - The store's finale: a closing-down sale, the last dive where every floor's bin is full, and the store's great clock stops
 - A customer-complaints desk on the deep floors where a diver can hand in a bad item for a random better one
 - Escalator eels that sometimes run a diver up instead of down, the only time it happens
+- A tannoy announcement at other hours calling a colonist's name to the customer service desk, where something waits for them
+- The lift music as a record at home, played on a gramophone, that calms animals in the room
+- Closing-down sale finale: the store's lights all come on at once, the last dive, everything free, and the grotto seal waves from the window
 
 ## Done
 
@@ -1987,3 +1990,6 @@ The snail's description says so.
 ### Round 757, The deep floors
 The deep floors of the drowned department store: below the bargain basement each floor has its own bin, searched the first time an escalator ride lands there in a dive.
 Under the bargain basement, a till drawer of change (30-70 silver); odd gloves and lids, a bin of tin lids (10-20 steel); things nobody wanted, a fruitcake (a fine meal, still good, it always is); returns, one thing from an earlier stratum (lens glass, ever-coal, a whistle, a calliope pipe, a cog, a moon shell or a platform ticket) with a returns slip; and on the floor with no bottom, a bin with no bottom, "the floor with no bottom" (-1).
+
+### Round 758, Lift music
+The tannoy: at eleven at night, once a dive, the drowned department store's tannoy plays lift music through every floor. Every wild thing on the layer that has turned on someone forgets it (recovers), the floorwalker sharks stop and sway for a while (stunned 600 ticks), and every diver is "lift music" (+1).

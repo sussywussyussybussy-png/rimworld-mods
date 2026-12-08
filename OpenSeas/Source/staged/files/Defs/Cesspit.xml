@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LiftMusic</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lift music</label>
+        <description>A drowned department store played lift music at me at eleven at night and the sharks swayed to it. I can't get it out of my head. Bom bom, ba-dah. Bom bom.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_NoBottom</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
