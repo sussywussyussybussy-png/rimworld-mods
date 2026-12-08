@@ -707,8 +707,8 @@
 // HOT DAY, COLD PLATES (HotDay, hotTold, hotFor; in Serve where a diner chooses for themselves, in Finished,
 // HotNotice in BarTick). Over 30 degrees outdoors nobody wants a stew, a hotpot or anything off the grill. A
 // diner whose taste is for those asks for something raw instead, and whoever chooses for themselves takes a
-// cold plate while there is one in the stock ring. If there are only hot plates left they eat one and mind:
-// half a star off, said in the review. Asked-for dishes, pointed-at fish, sets and flights are served as
+// cold plate while there is one in the stock ring. If there are only hot plates left they eat one, and mind it
+// (half a star off) only if the room is warm too (HotAtCounter). Asked-for dishes, pointed-at fish, sets and flights are served as
 // ordered. The first time each day that an open bar finds it that hot, a message and a note over the bar
 // say that it is a day for sashimi and chirashi, and the bar's own text says so while it lasts.
 //
@@ -3270,12 +3270,23 @@ namespace OpenSeas
         int hotTold = -1;                                   // the day the heat was last announced (not saved)
         List<int> hotFor = new List<int>();                 // diners handed a hot plate on a hot day (not saved)
         static bool HotPlate(ThingDef d) { int st = Diners.StyleOf(d); return st == Diners.Stew || st == Diners.Grilled; }
+        // The heat outside sets the appetite; the room decides the comfort. A hot plate on a hot day is only minded
+        // where the diner is sitting warm: out of doors, or in a room above their own comfortable warmth.
+        bool HotAtCounter(Pawn diner)
+        {
+            if (!Spawned || diner == null) return true;
+            Room room = diner.Spawned ? diner.GetRoom() : Position.GetRoom(Map);
+            if (room == null || room.PsychologicallyOutdoors) return true;
+            float max = 26f;
+            try { max = diner.ComfortableTemperatureRange().max; } catch { }
+            return room.Temperature > max;
+        }
         void HotNotice()
         {
             if (!HotDay || !open || !Hours || hotTold == GenDate.DaysPassed) return;
             hotTold = GenDate.DaysPassed;
             MoteMaker.ThrowText(DrawPos, Map, "Too hot for the grill today", new Color(1f, 0.85f, 0.6f), 4f);
-            Messages.Message("It is over 30C at " + Label + ": the diners will not want stew or anything off the grill today. They will ask for sashimi, chirashi and other cold plates, and mind if there are none.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            Messages.Message("It is over 30C at " + Label + ": the diners will not want stew or anything off the grill today. They will ask for sashimi, chirashi and other cold plates, and mind a hot one unless the bar's room is kept cool.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // SIDES SWITCHBOARD: which extras are held back (a bit each), how often each went out this season, and the season counted
@@ -13030,7 +13041,11 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] shaved ice: " + e, 81223515); }
-            if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+            if (diner != null && hotFor.Remove(diner.thingIDNumber) && !feast && !request)      // HOT DAY: minded only if the room is warm too
+            {
+                if (HotAtCounter(diner)) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
+                else why += ", a hot plate on a hot day, but the room was cool";
+            }
             if (regular && !feast && ReopenNow) { stars += 0.25f; why += ", come to see the new room, " + oldPlaceLines[Mathf.Abs(diner.thingIDNumber) % oldPlaceLines.Length]; }
             if (diner != null && ticketLooked.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", having looked round the place with a number in hand"; }
             if (diner != null && specialFor.Remove(diner.thingIDNumber) && !feast) why += ", the special chalked on the menu stand";
@@ -14158,7 +14173,7 @@ if (BarProgress.FishOfDay != null)
             else if (GateSign) sb.AppendLine("A sign at the gate shows the dish of the house to visitors on their way in (4% more).");      // SIGN AT THE GATE
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
-            if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
+            if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled unless the room is cool.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
