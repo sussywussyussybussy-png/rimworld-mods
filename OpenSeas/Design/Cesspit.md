@@ -103,8 +103,8 @@ What it means for the build:
 9. ~~**The cesspit's plants**~~ Done in round 530., layer by layer: harvested, worth something, cooked with.
 10. ~~**The pit sushi bar unlocked**~~ Done in round 531.: the message when the ordinary bar is far enough along; the pit sushi bar and the
     pit sushi counter, only on the cesspit's beach.
-11. **Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).
-12. **Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.
+11. ~~**Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).~~ Done in round 542.
+12. ~~**Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.~~ Done in round 542.
 13. **Checkpoints**: the first fish imagined opens five plant recipes; every three dishes, a general pit dish.
 14. Then: keep growing it (ideas below, and new ones every round).
 15. ~~**Seasonal biomes and day and night (the second brief), the frame**~~ Done in round 532.: PitBiomes, the twelve new biomes of
@@ -217,6 +217,8 @@ What it means for the build:
 - A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
 - The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
 - The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
+- Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
+- Bank could comment on the dish when one is eaten, with a short thought from him.
 
 ## Done
 
@@ -400,3 +402,11 @@ Life of their own for the six deep biomes of layers 5 and 6, day and night (To-b
 
 ### Round 541, life for the deep biomes of layers 7 and 8
 Life of their own for the six deep biomes of layers 7 and 8, day and night (To-build 22 done; a new body plan, the trilobite). The prism caves: the prism mantis shrimp (it punches, 3 cells) by day, the comb jelly at night. The fossil bed: trilobites by day, the mosasaur at night (a sea reptile as long as a boat; hunts divers from 8 cells, 11 at night). The fallen stars: the comet crab by day, the star whale at night (a whale the colour of the night sky with stars along its back). The leviathan's road: the bone sea scorpion by day (5 and 7 cells), and at night the leviathan itself, black and gold, the biggest thing in the cesspit, which sees divers from 10 cells, 14 at night. The hollow moon: the moon sea spider by day, the moon jelly at night. The black maw: the maw newt by day, the black gulper at night (mostly mouth; 6 and 9 cells). Every one of the cesspit's 32 biomes now has life of its own by day and by night; 51 creatures that are not fish.
+
+### Round 542, Bank and Imagine, imagined dishes
+Bank, a world cook, arrives at the pit's surface once the pit sushi bar is unlocked and built. Bank Tidewell joins as a colonist with Cooking 14 and a burning passion, and a letter announces the arrival.
+Bank's Imagine button targets a cesspit creature's corpse within 10 cells. Each kind can be imagined three times, and the button waits five days between uses.
+Every cesspit creature gets three imagined dishes, made at runtime from three patterns. Each one has its own name, and that name uses a cesspit plant chosen by the creature.
+The pit counter gets three bills: first, second and best. Each stays hidden until something has been imagined to that tier, and only the creatures imagined that far can go in.
+Second dishes also take a pit harvest. Best dishes take a harvest and eggs, and they need Cooking 12.
+Art: three dish plates and the Imagine button.

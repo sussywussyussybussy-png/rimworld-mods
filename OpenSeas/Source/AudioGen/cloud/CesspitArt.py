@@ -552,6 +552,57 @@ def eggs():
         d.ellipse([x + r * 0.1, y - r * 0.2, x + r * 0.3, y], fill=(30, 20, 20, 255))
     im.save(OUT + 'PitEggs.png')
 
+def dishes():
+    # the three imagined dishes' plates: a slate of sashimi, a bowl of broth, a crowned platter
+    import os
+    os.makedirs(OUT + 'Dishes', exist_ok=True)
+    for k in (1, 2, 3):
+        S = 128
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        if k == 1:
+            d.rounded_rectangle([14, 40, 114, 92], 10, fill=(70, 78, 86, 255), outline=OUTLINE, width=4)
+            for j in range(4):
+                x = 26 + j * 21
+                d.ellipse([x, 52, x + 20, 80], fill=(236, 150, 140, 255), outline=OUTLINE, width=3)
+                d.line([(x + 5, 58), (x + 15, 74)], fill=(250, 210, 200, 255), width=3)
+            d.ellipse([90, 46, 104, 58], fill=(140, 220, 160, 255), outline=OUTLINE, width=2)
+        elif k == 2:
+            d.ellipse([16, 30, 112, 110], fill=(232, 228, 214, 255), outline=OUTLINE, width=4)
+            d.ellipse([26, 40, 102, 98], fill=(200, 150, 90, 255))
+            d.ellipse([40, 54, 80, 80], fill=(240, 170, 150, 255), outline=OUTLINE, width=3)
+            for j in range(5):
+                x = 34 + j * 13
+                d.line([(x, 46), (x + 8, 92)], fill=(90, 150, 80, 255), width=4)
+            d.ellipse([70, 50, 84, 64], fill=(250, 240, 200, 255), outline=OUTLINE, width=2)
+        else:
+            d.ellipse([8, 56, 120, 116], fill=(40, 44, 56, 255), outline=OUTLINE, width=4)
+            d.ellipse([18, 62, 110, 108], fill=(60, 66, 82, 255))
+            pts = [(28, 92), (36, 56), (50, 76), (64, 44), (78, 76), (92, 56), (100, 92)]
+            d.polygon(pts, fill=(240, 160, 140, 255), outline=OUTLINE, width=3)
+            for x in (36, 64, 92):
+                y = 56 if x != 64 else 44
+                d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(250, 220, 110, 255), outline=OUTLINE, width=2)
+            for j in range(6):
+                x = 30 + j * 13
+                d.ellipse([x, 96, x + 8, 104], fill=(250, 120, 80, 255))
+            d.line([(24, 92), (104, 92)], fill=(90, 150, 80, 255), width=4)
+        im.save(OUT + 'Dishes/PitDish' + str(k) + '.png')
+
+def imagine_icon():
+    # Bank's button: a thought bubble with a fish in it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([14, 14, 114, 84], fill=(236, 232, 255, 255), outline=OUTLINE, width=5)
+    d.ellipse([30, 88, 48, 104], fill=(236, 232, 255, 255), outline=OUTLINE, width=4)
+    d.ellipse([16, 106, 26, 116], fill=(236, 232, 255, 255), outline=OUTLINE, width=3)
+    d.ellipse([38, 34, 86, 64], fill=(150, 120, 230, 255), outline=OUTLINE, width=4)
+    d.polygon([(84, 49), (102, 34), (102, 64)], fill=(150, 120, 230, 255), outline=OUTLINE)
+    d.ellipse([46, 42, 54, 50], fill=(255, 255, 255, 255))
+    for j in range(3):
+        x = 58 + j * 8
+        d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
+    im.save(OUT + 'Imagine.png')
+
 FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
 
 def features():
@@ -563,5 +614,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon')]
     for n in names: globals()[n]()

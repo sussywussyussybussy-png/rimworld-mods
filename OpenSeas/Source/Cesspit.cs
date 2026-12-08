@@ -261,6 +261,8 @@ namespace OpenSeas
                 if (can != null) h.Patch(can, new HarmonyMethod(typeof(Cesspit), "CanFire_Pre"));
                 CesspitDiving.Patch(h, notes);
                 PitBarPatches.Patch(h, notes);
+                PitImagine.Patch(h, notes);     // Bank and Imagine (PitImagine.cs)
+                PitDishes.Patch(h, notes);
                 notes.Add("the cesspit: on");
             }
             catch (Exception e) { Log.Error("[Open Seas] the cesspit: " + e); notes.Add("the cesspit: FAILED"); }

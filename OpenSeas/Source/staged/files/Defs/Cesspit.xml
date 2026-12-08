@@ -2964,6 +2964,206 @@
     </statBases>
   </ThingDef>
 
+  <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitDish_Pattern_1</defName>
+    <label>imagined dish (first)</label>
+    <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PitDish1</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitDish_Pattern_2</defName>
+    <label>imagined dish (second)</label>
+    <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PitDish2</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Nutrition>1.05</Nutrition>
+      <WorkToMake>1100</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitDish_Pattern_3</defName>
+    <label>imagined dish (best)</label>
+    <description>One of the dishes Bank has imagined. This pattern is never kept: it becomes the dish of the creature it is made of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PitDish3</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>110</MarketValue>
+      <Nutrition>1.25</Nutrition>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitDish_Make_1</defName>
+    <label>cook an imagined dish (first)</label>
+    <description>Cook the first dish Bank imagined for a cesspit creature: the creature alone, cut right. Only the creatures Bank has imagined this far can go in, and whichever one the cook takes decides the dish. A creature imagined after this bill was made needs a new bill.</description>
+    <jobString>Cooking something Bank imagined.</jobString>
+    <workAmount>700</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDish_Pattern_1>1</OS_PitDish_Pattern_1>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitDish_Make_2</defName>
+    <label>cook an imagined dish (second)</label>
+    <description>Cook the second, better dish Bank imagined for a cesspit creature: the creature with something from the cesspit's own floor. Only the creatures Bank has imagined this far can go in, and whichever one the cook takes decides the dish. A creature imagined after this bill was made needs a new bill.</description>
+    <jobString>Cooking something Bank imagined.</jobString>
+    <workAmount>1100</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDish_Pattern_2>1</OS_PitDish_Pattern_2>
+    </products>
+    <skillRequirements>
+      <Cooking>9</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitDish_Make_3</defName>
+    <label>cook an imagined dish (best)</label>
+    <description>Cook the best dish Bank imagined for a cesspit creature: the creature, the cesspit's plants and eggs, everything. Only the creatures Bank has imagined this far can go in, and whichever one the cook takes decides the dish. A creature imagined after this bill was made needs a new bill.</description>
+    <jobString>Cooking something Bank imagined.</jobString>
+    <workAmount>1600</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>EggsUnfertilized</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+      <categories>
+        <li>EggsUnfertilized</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDish_Pattern_3>1</OS_PitDish_Pattern_3>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- ============================================================ landmarks (PitLandmarks.cs) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Wreck</defName>

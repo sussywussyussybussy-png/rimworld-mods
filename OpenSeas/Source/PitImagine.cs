@@ -1,0 +1,398 @@
+// BANK AND IMAGINE (Part 8, the cesspit: the user's first brief, items 11 and 12).
+//
+//  - BANK. Once the pit sushi bar is open and one has been built, a cook called Bank comes to the cesspit's beach and
+//    joins the colony (a letter). Bank is quiet, a very good cook, and sees things in fish that nobody else does.
+//  - IMAGINE. Bank's own button: pick the corpse of one of the cesspit's creatures (fish or not) on the same map,
+//    within ten cells, and Bank imagines what it could become. Five days before Bank can do it again.
+//  - IMAGINED DISHES. Every cesspit creature has three dishes, made at startup (OS_PitDish_<tier>_<creature>). The
+//    first time a kind of creature is imagined its first dish appears; imagining the same kind again gives its second,
+//    then its third, each better than the last. The pit sushi counter has three bills, one per tier (Defs/Cesspit.xml,
+//    OS_PitDish_Make_1 to 3), hidden until something has been imagined at that tier; each takes only the creatures
+//    imagined that far, and whichever creature the cook takes decides the dish (Swap, from Cooking.MakeProducts_Post).
+//    A new bill is needed to take a creature imagined after the bill was made.
+//
+// Checkpoints (the first imagining opens five plant recipes; every three dishes, a general dish) come next.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitImagine : GameComponent
+    {
+        public const int Cooldown = 300000;         // five days
+        public const float Reach = 10f;
+        public const string RecipePrefix = "OS_PitDish_Make_", PatternPrefix = "OS_PitDish_Pattern_", DishPrefix = "OS_PitDish_";
+
+        public Pawn bank;
+        public bool bankCame;
+        public int readyAt;
+        public Dictionary<string, int> imagined = new Dictionary<string, int>();
+
+        public PitImagine(Game g) { }
+        public static PitImagine Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitImagine>(); } }
+
+        public override void ExposeData()
+        {
+            Scribe_References.Look(ref bank, "osBank");
+            Scribe_Values.Look(ref bankCame, "osBankCame", false);
+            Scribe_Values.Look(ref readyAt, "osBankReadyAt", 0);
+            Scribe_Collections.Look(ref imagined, "osImagined", LookMode.Value, LookMode.Value);
+            if (imagined == null) imagined = new Dictionary<string, int>();
+        }
+
+        public override void FinalizeInit() { Refill(); }
+
+        public int TierOf(string fish) { int n; return fish != null && imagined.TryGetValue(fish, out n) ? n : 0; }
+
+        public int Dishes()
+        {
+            int n = 0;
+            foreach (KeyValuePair<string, int> kv in imagined) n += kv.Value;
+            return n;
+        }
+
+        public bool AnyAt(int tier)
+        {
+            foreach (KeyValuePair<string, int> kv in imagined) if (kv.Value >= tier) return true;
+            return false;
+        }
+
+        public override void GameComponentTick()
+        {
+            if (bankCame || Find.TickManager.TicksGame % 2500 != 1777) return;
+            try { if (PitBar.Unlocked && BarBuilt()) Arrive(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's coming: " + e, 81223960); }
+        }
+
+        static bool BarBuilt()
+        {
+            ThingDef bar = DefDatabase<ThingDef>.GetNamedSilentFail(PitBar.BarDef);
+            if (bar == null) return false;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++) if (maps[i].listerThings.ThingsOfDef(bar).Count > 0) return true;
+            return false;
+        }
+
+        // ---------------------------------------------------------------- Bank
+        void Arrive()
+        {
+            Map map = CesspitDiving.Surface() ?? Find.AnyPlayerHomeMap;
+            if (map == null) return;
+            Pawn p = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+            p.Name = new NameTriple("Bank", "Bank", "Tidewell");
+            try
+            {
+                SkillRecord cook = p.skills == null ? null : p.skills.GetSkill(SkillDefOf.Cooking);
+                if (cook != null) { cook.Level = Mathf.Max(cook.Level, 14); cook.passion = Passion.Major; }
+            }
+            catch (Exception) { }
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomEdgeCellWith(delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map); }, map, CellFinder.EdgeRoadChance_Neutral, out at))
+                at = CellFinder.RandomClosewalkCellNear(map.Center, map, 8);
+            GenSpawn.Spawn(p, at, map);
+            bank = p;
+            bankCame = true;
+            Find.LetterStack.ReceiveLetter("Bank",
+                "Someone has walked up the cesspit's beach with a knife roll and nothing else, and asked for the pit sushi bar.\n\n"
+                + "Bank does not say much. Bank looks at the cesspit's fish for a long time, and then says what they could be, and is right. Bank has joined the colony.\n\n"
+                + "IMAGINE: Bank's own button. Bring up the body of one of the cesspit's creatures, fish or not, and have Bank imagine it (within " + Reach.ToString("0") + " cells). Each kind gives a dish for the pit sushi counter the first time, a better one the second, and its best the third. Bank needs five days between imaginings.",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public string NotNow(Pawn p)
+        {
+            if (p.Dead || p.Downed || !p.Spawned) return "Bank is in no state to imagine anything.";
+            if (p.InMentalState) return "Bank is not in their right mind.";
+            int now = Find.TickManager.TicksGame;
+            if (now < readyAt) return "Bank needs time: " + (readyAt - now).ToStringTicksToPeriod() + " more.";
+            return null;
+        }
+
+        public static bool Imaginable(Thing t)
+        {
+            Corpse c = t as Corpse;
+            FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
+            return f != null && f.Fish != null && CesspitFish.IsPitFish(f.Fish);
+        }
+
+        public void Imagine(Pawn by, Corpse c)
+        {
+            FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
+            if (f == null || f.Fish == null) return;
+            if (!by.Position.InHorDistOf(c.PositionHeld, Reach) || c.MapHeld != by.Map)
+            {
+                Messages.Message("Bank needs to be closer to it (within " + Reach.ToString("0") + " cells).", c, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            ThingDef fish = f.Fish;
+            int had = TierOf(fish.defName);
+            if (had >= 3)
+            {
+                Messages.Message("Bank has imagined everything there is in a " + fish.label + " already.", c, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            int tier = had + 1;
+            imagined[fish.defName] = tier;
+            readyAt = Find.TickManager.TicksGame + Cooldown;
+            Allow(fish, tier);
+            ThingDef dish = PitDishes.DishOf(fish, tier);
+            MoteMaker.ThrowText(by.DrawPos, by.Map, "imagining...", new Color(0.85f, 0.8f, 1f), 4f);
+            string what = dish == null ? "a dish" : dish.label;
+            Find.LetterStack.ReceiveLetter("Bank imagined: " + what,
+                "Bank looked at the " + fish.label + " for a long time, turned it over, and then said what it could be: " + what + ".\n\n"
+                + (dish == null ? "" : dish.description + "\n\n")
+                + "The pit sushi counter can now cook it: \"" + PitDishes.BillLabel(tier) + "\", with " + fish.label + " as the creature. "
+                + (tier < 3 ? "Imagined again, a " + fish.label + " will give " + (tier == 1 ? "a better dish" : "its best") + "." : "That is the best a " + fish.label + " can be.")
+                + "\n\nDishes imagined: " + Dishes() + ". Bank can imagine again in five days.",
+                LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        // ---------------------------------------------------------------- the bills' filters follow what is imagined
+        static void Allow(ThingDef fish, int tier)
+        {
+            for (int k = 1; k <= tier; k++)
+            {
+                RecipeDef r = DefDatabase<RecipeDef>.GetNamedSilentFail(RecipePrefix + k);
+                if (r == null) continue;
+                try
+                {
+                    if (r.fixedIngredientFilter != null) r.fixedIngredientFilter.SetAllow(fish, true);
+                    if (r.defaultIngredientFilter != null) r.defaultIngredientFilter.SetAllow(fish, true);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] opening an imagined dish's bill: " + e, 81223961); }
+            }
+        }
+
+        void Refill()
+        {
+            try
+            {
+                foreach (KeyValuePair<string, int> kv in imagined)
+                {
+                    ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(kv.Key);
+                    if (fish != null) Allow(fish, kv.Value);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the imagined dishes after loading: " + e, 81223962); }
+        }
+
+        // ---------------------------------------------------------------- patches: Bank's button, the bills hidden until imagined
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");
+                if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(PitImagine), "Gizmos_Post"));
+                MethodInfo avail = AccessTools.PropertyGetter(typeof(RecipeDef), "AvailableNow");
+                if (avail != null) h.Patch(avail, null, new HarmonyMethod(typeof(PitImagine), "Available_Post"));
+                else notes.Add("imagined dishes: the bills' availability was not found, so they show before anything is imagined");
+            }
+            catch (Exception e) { notes.Add("Bank's imagining: NOT made: " + e.Message); }
+        }
+
+        static void Available_Post(RecipeDef __instance, ref bool __result)
+        {
+            if (!__result || __instance == null || __instance.defName == null || !__instance.defName.StartsWith(RecipePrefix)) return;
+            PitImagine g = Get;
+            int tier;
+            if (g == null || !int.TryParse(__instance.defName.Substring(RecipePrefix.Length), out tier)) { __result = false; return; }
+            __result = g.AnyAt(tier);
+        }
+
+        static Texture2D icon;
+
+        static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            PitImagine me = Get;
+            if (me == null || me.bank == null || __instance != me.bank || __instance.Faction != Faction.OfPlayer) yield break;
+            if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/Imagine", false) ?? BaseContent.BadTex;
+            Pawn bank = __instance;
+            var cmd = new Command_Target
+            {
+                defaultLabel = "Imagine",
+                defaultDesc = "Bank looks at the body of one of the cesspit's creatures and imagines what it could become: a dish for the pit sushi counter, better each time the same kind is imagined (three in all). Within " + Reach.ToString("0") + " cells. Five days between imaginings.\n\nDishes imagined so far: " + me.Dishes() + ".",
+                icon = icon,
+                targetingParams = new TargetingParameters
+                {
+                    canTargetPawns = false,
+                    canTargetItems = true,
+                    canTargetBuildings = false,
+                    mapObjectTargetsMustBeAutoAttackable = false,
+                    validator = delegate(TargetInfo t) { return t.HasThing && Imaginable(t.Thing); }
+                },
+                action = delegate(LocalTargetInfo t)
+                {
+                    try { me.Imagine(bank, t.Thing as Corpse); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank imagining: " + e, 81223963); }
+                }
+            };
+            string why = me.NotNow(bank);
+            if (why != null) cmd.Disable(why);
+            yield return cmd;
+        }
+    }
+
+    // ---------------------------------------------------------------- the dishes themselves, three a creature
+    public static class PitDishes
+    {
+        static readonly Dictionary<string, ThingDef> byKey = new Dictionary<string, ThingDef>();    // "<tier>|<fish>"
+        static readonly Dictionary<ThingDef, ThingDef> fishOf = new Dictionary<ThingDef, ThingDef>();
+        static readonly ThingDef[] patterns = new ThingDef[4];
+        static bool made;
+
+        static readonly string[][] Formats =
+        {
+            null,
+            new[] { "{0} sashimi, pit-cut", "seared {0} on pale rice", "{0} tartare with sea salt", "{0} crudo" },
+            new[] { "{0} in {1} broth", "{0} wrapped in {1}", "{0} and {1} hand roll", "{0} glazed with {1}" },
+            new[] { "{0} crown with {1}", "the whole {0}, as Bank imagined it", "{0} under {1} and roe", "{0} three ways, with {1}" },
+        };
+        static readonly string[] Lines =
+        {
+            null,
+            "Bank's first thought about it, and a good one: plain, cut right, nothing in the way.",
+            "Bank's second thought: something from the cesspit's own floor beside it, and the two together better than either.",
+            "Bank's last word on it, the best it can be: everything the cesspit has to give, on one plate.",
+        };
+        static readonly string[] Plants = { "bell kelp", "glass kelp", "snow anemone", "smoke fern", "ink moss", "choir lily", "mirror pearl", "deep lantern" };
+
+        public static string BillLabel(int tier) { return tier == 1 ? "cook an imagined dish (first)" : tier == 2 ? "cook an imagined dish (second)" : "cook an imagined dish (best)"; }
+
+        public static ThingDef DishOf(ThingDef fish, int tier)
+        {
+            ThingDef d;
+            return fish != null && byKey.TryGetValue(tier + "|" + fish.defName, out d) ? d : null;
+        }
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo pre = AccessTools.Method(typeof(DefGenerator), "GenerateImpliedDefs_PreResolve");
+                if (pre == null) { notes.Add("imagined dishes: NOT made (the game's def generator was not found)"); return; }
+                h.Patch(pre, null, new HarmonyMethod(typeof(PitDishes), "Implied_Post"));
+            }
+            catch (Exception e) { notes.Add("imagined dishes: NOT made: " + e.Message); }
+        }
+
+        static void Implied_Post()
+        {
+            if (made) return;
+            made = true;
+            try { Make(); }
+            catch (Exception e) { Log.Error("[Open Seas] imagined dishes: " + e); }
+        }
+
+        static MethodInfo cloner = AccessTools.Method(typeof(object), "MemberwiseClone");
+        static T Copy<T>(T o) where T : class { return o == null ? null : (T)cloner.Invoke(o, null); }
+
+        static void Make()
+        {
+            for (int k = 1; k <= 3; k++) patterns[k] = DefDatabase<ThingDef>.GetNamedSilentFail(PitImagine.PatternPrefix + k);
+            if (patterns[1] == null || patterns[2] == null || patterns[3] == null) { Log.Error("[Open Seas] imagined dishes: the patterns are missing."); return; }
+            int n = 0;
+            foreach (ThingDef fish in new List<ThingDef>(DefDatabase<ThingDef>.AllDefsListForReading))
+            {
+                if (fish == null || !CesspitFish.IsPitFish(fish) || fish.category != ThingCategory.Item) continue;
+                for (int k = 1; k <= 3; k++)
+                {
+                    try { if (MakeOne(fish, k)) n++; }
+                    catch (Exception e) { Log.Error("[Open Seas] imagined dishes: " + fish.defName + " " + k + ": " + e); }
+                }
+            }
+            // the bills' creature slot counts any cesspit creature; which ones a cook may take is the fixed filter, opened
+            // creature by creature as Bank imagines them (PitImagine.Allow)
+            FieldInfo listField = AccessTools.Field(typeof(ThingFilter), "thingDefs");
+            for (int k = 1; k <= 3; k++)
+            {
+                RecipeDef r = DefDatabase<RecipeDef>.GetNamedSilentFail(PitImagine.RecipePrefix + k);
+                if (r == null || r.ingredients == null || r.ingredients.Count == 0 || listField == null) continue;
+                var l = listField.GetValue(r.ingredients[0].filter) as List<ThingDef>;
+                if (l == null) { l = new List<ThingDef>(); listField.SetValue(r.ingredients[0].filter, l); }
+                foreach (KeyValuePair<ThingDef, ThingDef> kv in fishOf) if (!l.Contains(kv.Value)) l.Add(kv.Value);
+            }
+            Log.Message("[Open Seas] imagined dishes: " + n + " made, three for every creature of the cesspit.");
+        }
+
+        static bool MakeOne(ThingDef fish, int tier)
+        {
+            ThingDef pattern = patterns[tier];
+            string defName = PitImagine.DishPrefix + tier + "_" + fish.defName;
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) != null) return false;
+            int seed = FishArt.Seed(fish.defName);
+            string[] f = Formats[tier];
+            string plant = Plants[(seed / 7) % Plants.Length];
+            ThingDef d = Copy(pattern);
+            d.defName = defName;
+            d.label = string.Format(f[seed % f.Length], fish.label ?? fish.defName, plant);
+            d.description = d.label.CapitalizeFirst() + ": a dish of the pit sushi counter that only Bank could have thought of, made of " + (fish.label ?? fish.defName) + ". " + Lines[tier];
+            d.generated = true;
+            d.shortHash = 0;
+            d.ClearCachedData();
+            float fishValue = 3f;
+            try { fishValue = fish.BaseMarketValue; } catch (Exception) { }
+            float mult = tier == 1 ? 1f : tier == 2 ? 1.7f : 2.6f;
+            d.statBases = new List<StatModifier>();
+            if (pattern.statBases != null)
+                for (int i = 0; i < pattern.statBases.Count; i++)
+                {
+                    StatModifier sm = pattern.statBases[i];
+                    if (sm == null) continue;
+                    float v = sm.value;
+                    if (sm.stat == StatDefOf.MarketValue) v = Mathf.Round((30f + Mathf.Min(fishValue, 40f) * 6f) * mult);
+                    d.statBases.Add(new StatModifier { stat = sm.stat, value = v });
+                }
+            if (pattern.ingestible != null) d.ingestible = Copy(pattern.ingestible);
+            if (pattern.comps != null)
+            {
+                d.comps = new List<CompProperties>();
+                for (int i = 0; i < pattern.comps.Count; i++) d.comps.Add(Copy(pattern.comps[i]));
+            }
+            if (pattern.thingCategories != null) d.thingCategories = new List<ThingCategoryDef>(pattern.thingCategories);
+            if (pattern.modExtensions != null) d.modExtensions = new List<DefModExtension>(pattern.modExtensions);
+            if (pattern.tradeTags != null) d.tradeTags = new List<string>(pattern.tradeTags);
+            d.inspectorTabsResolved = null;
+            var g = new GraphicData();
+            if (pattern.graphicData != null) g.CopyFrom(pattern.graphicData);
+            d.graphicData = g;
+            d.descriptionHyperlinks = new List<DefHyperlink> { new DefHyperlink(fish) };
+            DefGenerator.AddImpliedDef<ThingDef>(d, false);
+            byKey[tier + "|" + fish.defName] = d;
+            fishOf[d] = fish;
+            return true;
+        }
+
+        public static bool IsPattern(ThingDef d) { return d != null && d.defName != null && d.defName.StartsWith(PitImagine.PatternPrefix); }
+
+        // after cooking: the tier's pattern becomes that creature's dish of that tier
+        public static Thing Swap(Thing made, List<Thing> used)
+        {
+            if (made == null || !IsPattern(made.def) || used == null) return null;
+            int tier;
+            if (!int.TryParse(made.def.defName.Substring(PitImagine.PatternPrefix.Length), out tier)) return null;
+            ThingDef dish = null;
+            float most = 0f;
+            for (int i = 0; i < used.Count; i++)
+            {
+                Thing t = used[i];
+                ThingDef d = t == null ? null : DishOf(t.def, tier);
+                if (d == null) continue;
+                float w = Mathf.Max(1, t.stackCount);
+                if (w > most) { most = w; dish = d; }
+            }
+            if (dish == null) return null;
+            Thing s = ThingMaker.MakeThing(dish);
+            s.stackCount = made.stackCount;
+            CompQuality from = made.TryGetComp<CompQuality>(), to = s.TryGetComp<CompQuality>();
+            if (from != null && to != null) to.SetQuality(from.Quality, ArtGenerationContext.Colony);
+            return s;
+        }
+    }
+}

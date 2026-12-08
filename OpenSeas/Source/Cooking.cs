@@ -612,6 +612,12 @@ namespace OpenSeas
                     try { Thing s = Specialties.Swap(t, ingredients); if (s != null) t = s; }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] cooking a sea specialty: " + e, 81223741); }
                 }
+                // IMAGINED DISHES (PitImagine.cs): the tier's pattern becomes the dish of the creature it was made of
+                if (t != null && PitDishes.IsPattern(t.def))
+                {
+                    try { Thing s = PitDishes.Swap(t, ingredients); if (s != null) t = s; }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] cooking an imagined dish: " + e, 81223964); }
+                }
                 if (t != null)
                 {
                     try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) { made.madeBy = cook.LabelShort; try { Building_SushiBar.DishCooked(cook); } catch (Exception) { } try { if (cook.MapHeld != null) made.madeOn = "day " + (GenLocalDate.DayOfYear(cook.MapHeld) + 1) + " of the year " + GenLocalDate.Year(cook.MapHeld); } catch (Exception) { } } try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } try { BarWorld.KitchenTalk(t, cook); } catch (Exception ke) { Log.ErrorOnce("[Open Seas] kitchen talk: " + ke, 81223920); } } }
