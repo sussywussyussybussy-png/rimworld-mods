@@ -45,7 +45,7 @@ namespace OpenSeas
         public List<int> ghosted = new List<int>();                       // divers who saw the ghosts at night (round 659)
         public bool toldGhosts;                          // divers who have performed this dive
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
-        public int wound, strikes, cuckooHour = -1;                        // the drowned clockworks (round 660)
+        public int wound, strikes, cuckooHour = -1, unwound, unwinds;                        // the drowned clockworks (round 660)
         public bool toldWinding, grandfatherGave;
         public Dictionary<int, int> swung = new Dictionary<int, int>();      // diver -> looks under a pendulum ray (round 665)
         public List<int> mesmerised = new List<int>();
@@ -135,6 +135,8 @@ namespace OpenSeas
             if (onStage == null) onStage = new Dictionary<int, int>();
             Scribe_Values.Look(ref wound, "osWound", 0);
             Scribe_Values.Look(ref strikes, "osStrikes", 0);
+            Scribe_Values.Look(ref unwound, "osUnwound", 0);
+            Scribe_Values.Look(ref unwinds, "osUnwinds", 0);
             Scribe_Values.Look(ref cuckooHour, "osCuckooHour", -1);
             Scribe_Values.Look(ref toldWinding, "osToldWinding", false);
             Scribe_Values.Look(ref grandfatherGave, "osGrandfatherGave", false);

@@ -38,6 +38,11 @@
 //    (OS_PitTickTimer, PitKeepsakes): a kitchen timer. One in reach of a sushi bar (its stock radius) and every dish
 //    comes out exactly on time: a little better review. And if the grandfather's watch is there too, still going, the
 //    bar keeps the drowned clockworks' own time: better still.
+//  - WINDING BACKWARDS (round 667, Unwind). By night the ratchet will not hold: a diver at a mainspring winds the
+//    clockworks backwards instead (PitMapMemory.unwound, its own count), and the cuckoo eels call backwards while it
+//    is being done ("!ookcuc"). At eight looks the night runs back to before anything noticed the divers: every creature
+//    on the layer that was hunting forgets it was, and goes about its business (its hunt given up), and the winding
+//    forward is lost too (wound back to nothing). Twice a dive (unwinds). A message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -95,7 +100,9 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather: " + e, 81224055); }
             try { Pendulum(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] under the pendulum: " + e, 81224058); }
-            if (mem.strikes >= MaxStrikes) return;
+            bool night = PitBiomes.NightNow();
+            if (!night && mem.strikes >= MaxStrikes) return;
+            if (night && mem.unwinds >= MaxUnwinds) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
             if (def == null) return;
             List<Thing> springs = map.listerThings.ThingsOfDef(def);
@@ -106,6 +113,13 @@ namespace OpenSeas
                 Thing at = null;
                 for (int i = 0; i < springs.Count; i++) if (springs[i].Position.InHorDistOf(p.Position, Reach)) { at = springs[i]; break; }
                 if (at == null) continue;
+                if (night)
+                {
+                    mem.unwound++;
+                    if (Rand.Chance(0.4f)) MoteMaker.ThrowText(p.DrawPos, map, "*winds back*", 2f);
+                    if (mem.unwound >= Unwinding) { Unwind(map, mem, p); return; }
+                    continue;
+                }
                 mem.wound++;
                 if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, 100f, true);
                 if (Rand.Chance(0.4f)) MoteMaker.ThrowText(p.DrawPos, map, "*winds*", 2f);
@@ -116,6 +130,27 @@ namespace OpenSeas
                 }
                 if (mem.wound >= Wind) { Strike(map, mem, p); return; }
             }
+        }
+
+        public const int Unwinding = 8, MaxUnwinds = 2;
+
+        // the night runs back to before anything noticed the divers (round 667)
+        static void Unwind(Map map, PitMapMemory mem, Pawn winder)
+        {
+            mem.unwound = 0;
+            mem.unwinds++;
+            mem.wound = 0;
+            int calmed = 0;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.mindState == null || f.mindState.mentalStateHandler == null) continue;
+                if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                calmed++;
+            }
+            MoteMaker.ThrowText(winder.DrawPos, map, "*the night runs back*", 4f);
+            Messages.Message(winder.LabelShort + " has wound the drowned clockworks backwards, against the ratchet, and the night has run back to before anything noticed the divers. " + (calmed == 0 ? "Nothing was hunting them; now nothing remembers they came." : calmed + (calmed == 1 ? " thing that was hunting has" : " things that were hunting have") + " forgotten all about it.") + " The clock's winding is gone too." + (mem.unwinds >= MaxUnwinds ? " It will not wind back again this dive." : ""), new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // the clock strikes, and while it strikes nothing else moves
@@ -222,7 +257,7 @@ namespace OpenSeas
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
-                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CuckooDef) MoteMaker.ThrowText(f.DrawPos, map, "cuckoo!", 2.5f);
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CuckooDef) MoteMaker.ThrowText(f.DrawPos, map, mem.unwound > 0 ? "!ookcuc" : "cuckoo!", 2.5f);
             }
         }
     }

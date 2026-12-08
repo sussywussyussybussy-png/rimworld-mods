@@ -489,6 +489,7 @@ What it means for the build:
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
 - A tick crab timer by a cook's stove making them work in time, a little faster.
+- Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
 
 ## Done
 
@@ -1334,3 +1335,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 666, Tick crab timers
 - Tick crab timers (OS_PitTickTimer, new item and art): one from every tick crab butchered (PitKeepsakes); the empty shell goes on clicking once a second.
 - At the bar (PitClock.OnTime, review hook, ErrorOnce 81224059): a timer within a sushi bar's stock radius and the review is +0.15 ("every dish came out exactly on time, to the click of a crab's shell"); with a going grandfather's watch there too, +0.3 ("the bar kept the drowned clockworks' own time"). A stopped watch does not count.
+
+### Round 667, Winding backwards
+- Winding backwards (PitClock.Unwind): by night a diver at a mainspring winds the clockworks backwards instead ("*winds back*"), on its own count (PitMapMemory.unwound); the cuckoo eels call "!ookcuc" while any is wound back.
+- At eight looks the night runs back: every hunting creature on the layer gives up its hunt (manhunter states recovered), the forward winding is reset to nothing, and a message counts what forgot. Twice a dive (unwinds). Forward winding by day still strikes up to three times.
+- The mainspring's description says so.

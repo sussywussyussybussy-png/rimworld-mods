@@ -10273,7 +10273,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Mainspring</defName>
     <label>mainspring</label>
-    <description>A great brass wheel lying on its side in the drowned clockworks, with a coiled spring inside it as thick as an arm and a winding key sticking up out of the middle, as tall as a diver.\n\nA diver standing at a mainspring winds it. Wind the clockworks enough and the clock strikes, and while it strikes, nothing else on the layer moves.</description>
+    <description>A great brass wheel lying on its side in the drowned clockworks, with a coiled spring inside it as thick as an arm and a winding key sticking up out of the middle, as tall as a diver.\n\nA diver standing at a mainspring winds it. Wind the clockworks enough and the clock strikes, and while it strikes, nothing else on the layer moves. By night the ratchet will not hold, and it winds backwards: wind it back far enough and everything hunting forgets it was.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Mainspring</texPath>
       <graphicClass>Graphic_Random</graphicClass>
