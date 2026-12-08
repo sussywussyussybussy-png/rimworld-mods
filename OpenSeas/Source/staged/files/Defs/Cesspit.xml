@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SmallSun</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the sun of a small system</label>
+        <description>I stood still in a drowned planetarium and the little spotted fish started going round me like planets. Near ones fast, far ones slow. For about ten minutes I was the sun.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_CeilingStars</defName>
     <durationDays>0.6</durationDays>
     <stackLimit>1</stackLimit>
@@ -9430,7 +9442,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrreryFish</defName>
     <label>orrery fish</label>
-    <description>A round little fish in dark blue, spotted all over with little pale gold dots like planets, that swims in slow circles round the drowned planetarium's projector by day, as if it were what goes round.\n\nFound nowhere but the cesspit. Mild and round; it goes round and round. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A round little fish in dark blue, spotted all over with little pale gold dots like planets, that swims in slow circles round the drowned planetarium's projector by day, as if it were what goes round. Stand still among a few and they go round you instead.\n\nFound nowhere but the cesspit. Mild and round; it goes round and round. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrreryFish</texPath>
     </graphicData>

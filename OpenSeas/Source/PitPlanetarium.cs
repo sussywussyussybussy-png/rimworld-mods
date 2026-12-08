@@ -33,6 +33,9 @@
 //    on (OS_PitProjectorLens, minified, Building_PitProjectorLens): set down in a room at home it throws the sky that
 //    never was onto the ceiling, a faint blue light, and every colonist asleep in that room is "stars on the ceiling"
 //    (+3).
+//  - THE SUN (round 768). A diver who stands still with OrbitFish or more orrery fish about them (within OrbitReach)
+//    OrbitLooks looks is taken for the projector: the fish go round them instead, and for a while they are the sun of a
+//    small system, once a dive each (sunned): "the sun of a small system" (+2), and recreation (+OrbitJoy).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -48,6 +51,9 @@ namespace OpenSeas
         public const int LookLooks = 2, ShowHour = 19;
         public const string LensDef = "OS_PitProjectorLens";
         public const float LensOdds = 0.5f;
+        public const string OrreryDef = "Fish_Pit_OrreryFish";
+        public const int OrbitFish = 2, OrbitLooks = 2;
+        public const float OrbitReach = 3f, OrbitJoy = 0.3f;
         static readonly string[] Endings =
         {
             "and nobody has ever said what happened after that, and the stars do not say either",
@@ -120,6 +126,8 @@ namespace OpenSeas
                 MoteMaker.ThrowText(w.DrawPos, map, "*the moon*", 4f);
                 Messages.Message("Something vast and pale has come up under the dome of the drowned planetarium and hung there, quite still, round and grey-white and pocked all over: the crater whale. It is the moon, for as long as it stays. Its light lies over all the tip-up seats, and the blackout sharks, which are holes in the sky, are no use at all with the moon up.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
             }
+            try { Orbits(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery fish: " + e, 81224151); }
             try { Seats(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an usher crab: " + e, 81224146); }
             try { Wishes(map, mem); }
@@ -175,6 +183,35 @@ namespace OpenSeas
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             return Whale(map) != null;
+        }
+
+        // ---------------------------------------------------------------- the sun (round 768)
+        static void Orbits(Map map, PitMapMemory mem)
+        {
+            var fish = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == OrreryDef) fish.Add(f);
+            }
+            if (fish.Count < OrbitFish) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sunned.Contains(p.thingIDNumber)) continue;
+                int round = 0;
+                for (int i = 0; i < fish.Count; i++) if (fish[i].Position.InHorDistOf(p.Position, OrbitReach)) round++;
+                if (round < OrbitFish || (p.pather != null && p.pather.Moving)) { mem.orbitNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.orbitNear.TryGetValue(p.thingIDNumber, out n);
+                mem.orbitNear[p.thingIDNumber] = ++n;
+                if (n < OrbitLooks) continue;
+                mem.orbitNear.Remove(p.thingIDNumber);
+                mem.sunned.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + OrbitJoy);
+                PitThoughts.Give(p, "OS_PitThought_SmallSun");
+                MoteMaker.ThrowText(p.DrawPos, map, "*round and round*", 3f);
+                Messages.Message(p.LabelShort + " stood still in the drowned planetarium, and the orrery fish, which go round the projector, went round " + p.LabelShort + " instead, " + round + " of them, slowly, each in its own circle, near ones fast and far ones slow, as if " + p.LabelShort + " were the sun, and for a while they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the tip-up seats (round 762)

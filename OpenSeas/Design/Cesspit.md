@@ -743,6 +743,8 @@ What it means for the build:
 - A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
 - Children (or the youngest colonist) sleeping better under it, a cure for night terrors
 - Several lenses in one room joining their skies into one constellation of the real sky, the colony's own
+- Two divers standing still with orrery fish round both becoming a double star, and the fish going round both in figure eights
+- The finale: when all 24 constellations have been seen the projector shows a 25th, new, in the shape of the colonist who looked up most, and the dome names it after them
 
 ## Done
 
@@ -2063,3 +2065,6 @@ The globe gift was moved into its own method so both the projectors and the show
 ### Round 767, Stars on the ceiling
 Stars on the ceiling: a projector octopus, butchered, leaves the lens it sat on half the time: the star projector lens, a new minified building with its own icon (black iron, a blue lens, a faint beam of stars) that glows faint blue (radius 6).
 Set down in a room at home it throws the sky that never was onto the ceiling, and every colonist asleep in that room is "stars on the ceiling" (+3). The octopus's description says so.
+
+### Round 768, The sun of a small system
+The sun: a diver who stands still in the drowned planetarium with two or more orrery fish within 3 cells for two looks is taken for the projector, and the fish go round them instead, once a dive: "the sun of a small system" (+2) and +30% recreation. The orrery fish's description says so.

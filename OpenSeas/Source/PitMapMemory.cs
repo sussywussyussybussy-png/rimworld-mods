@@ -124,6 +124,8 @@ namespace OpenSeas
         public Dictionary<int, int> skyNear = new Dictionary<int, int>();     // round 760: diver -> looks at a star projector
         public Dictionary<int, int> usherNear = new Dictionary<int, int>();   // round 762: diver -> looks beside an usher crab
         public List<int> seated = new List<int>();
+        public Dictionary<int, int> orbitNear = new Dictionary<int, int>();   // round 768: diver -> looks orbited by orrery fish
+        public List<int> sunned = new List<int>();
         public bool showOn;                                                     // round 766: the planetarium show at seven, this dive
         public bool moonRose;                                                   // round 764: the crater whale seen as the moon, this dive
         public List<int> wished = new List<int>();                              // round 761: divers who have wished on a meteor eel, this dive
@@ -357,6 +359,10 @@ namespace OpenSeas
             if (wished == null) wished = new List<int>();
             Scribe_Values.Look(ref moonRose, "osMoonRose", false);
             Scribe_Values.Look(ref showOn, "osShowOn", false);
+            Scribe_Collections.Look(ref orbitNear, "osOrbitNear", LookMode.Value, LookMode.Value);
+            if (orbitNear == null) orbitNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref sunned, "osSunned", LookMode.Value);
+            if (sunned == null) sunned = new List<int>();
             Scribe_Collections.Look(ref usherNear, "osUsherNear", LookMode.Value, LookMode.Value);
             if (usherNear == null) usherNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref seated, "osSeated", LookMode.Value);
