@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// FIRST THROUGH THE DOOR (freshDay, firstIn, firstInDay, firstInUsed; set in SetOutDone and Seat; FirstIn in
+// Finished). On a day the counter has really been set out (OPENING UP: by the host or apprentice, not skipped), the
+// first diner seated after it finds everything fresh, the rice just made and the board just wiped: their review is
+// half a star better. Once a day; a note over their head as they sit, and the inspect pane names them.
+//
 // SWORN OFF (lockDays, swornUntil; in LockIn; the menu's lock-in tick). A host locked in three nights in a week
 // (seven days) swears off it for a season (fifteen days): the menu's "Lock the door for a regular" tick turns itself
 // off, a message says why, and the tick's own text says so until the season is out. Ticking it again meanwhile does
@@ -4446,6 +4451,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadSake, "hadSake");
             Scribe_Collections.Look(ref lockDays, "lockDays", LookMode.Value);
             Scribe_Values.Look(ref swornUntil, "swornUntil", -1);
+            Scribe_Values.Look(ref freshDay, "freshDay", -1);
+            Scribe_Values.Look(ref firstInDay, "firstInDay", -1);
+            Scribe_Values.Look(ref firstInUsed, "firstInUsed");
+            Scribe_References.Look(ref firstIn, "firstIn");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && lockDays == null) lockDays = new List<int>();
             Scribe_References.Look(ref morningGuest, "morningGuest");
             Scribe_Values.Look(ref morningDay, "morningDay", -1);
@@ -5891,6 +5900,7 @@ namespace OpenSeas
         public void SetOutDone(Pawn by)
         {
             setOutDay = GenDate.DaysPassed;
+            freshDay = GenDate.DaysPassed;          // FIRST THROUGH THE DOOR
             norenOut = true;                        // CURTAIN IN, CURTAIN OUT
             if (!Spawned) return;
             if (BarProgress.NorenNear(this)) MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "Curtain hung", new Color(0.7f, 0.8f, 1f), 3.5f);
@@ -6594,6 +6604,17 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // FIRST THROUGH THE DOOR
+        public int freshDay = -1, firstInDay = -1;
+        public Pawn firstIn;
+        public bool firstInUsed;
+        void FirstIn(Pawn diner, ref float stars, ref string why)
+        {
+            if (diner == null || diner != firstIn || firstInDay != GenDate.DaysPassed || firstInUsed) return;
+            firstInUsed = true;
+            stars += 0.5f;
+            why += ", first through the door with everything fresh";
+        }
         // SWORN OFF
         public List<int> lockDays = new List<int>();
         public int swornUntil = -1;
@@ -7983,6 +8004,15 @@ namespace OpenSeas
         void Seat(Pawn guest, int i)
         {
             if (DineDef == null) return;
+            try       // FIRST THROUGH THE DOOR
+            {
+                if (guest != null && freshDay == GenDate.DaysPassed && firstInDay != GenDate.DaysPassed && !BanquetOn)
+                {
+                    firstIn = guest; firstInDay = GenDate.DaysPassed; firstInUsed = false;
+                    if (guest.Spawned) MoteMaker.ThrowText(guest.DrawPos, guest.Map, "First through the door", new Color(1f, 0.95f, 0.7f), 3.5f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door, seated: " + e, 81223847); }
             // THE PATRON SITS
             IntVec3 sitAt = SeatCell(i);
             bool asPatron = false;
@@ -10876,6 +10906,8 @@ namespace OpenSeas
             try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
             if (snapDay == GenDate.DaysPassed && !feast && Rand.Chance(1f / 3f)) why += snapStopped ? ", laughing about the shamisen string that snapped and ended the music" : ", laughing about the snapped string and the musician who restrung it with a rag";      // A STRING BREAKS
+            try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door: " + e, 81223848); }
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitten grows up: " + e, 81223824); }
             try { if (GiftLying() != null) { stars -= 0.5f; why += ", a dead rat on the floor by the counter"; } }      // A PRESENT FROM THE CAT
@@ -11897,6 +11929,7 @@ if (BarProgress.FishOfDay != null)
             if (GrownHere) sb.AppendLine(grownBy + "'s grown cat is in a basket on the counter: a quarter star on every plate tonight.");
             if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
             if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
+            if (firstIn != null && firstInDay == GenDate.DaysPassed) sb.AppendLine("First through the door today: " + firstIn.LabelShort + (firstInUsed ? " (found everything fresh)." : " (half a star when they finish)."));      // FIRST THROUGH THE DOOR
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
