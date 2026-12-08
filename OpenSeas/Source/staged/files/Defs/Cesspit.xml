@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Posed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>posed in the shop window</label>
+        <description>A crab in a shop window at the bottom of the sea struck a pose and I struck it too. I think I was very good. I think I have been wasted all these years.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Present</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9077,7 +9089,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MannequinCrab</defName>
     <label>mannequin crab</label>
-    <description>A long-legged crab, smooth and pale as plaster, that stands quite still in the drowned department store's window displays by day, posed, one claw raised, as if modelling something.\n\nFound nowhere but the cesspit. Pale and dry; rather stiff. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A long-legged crab, smooth and pale as plaster, that stands quite still in the drowned department store's window displays by day, posed, one claw raised, as if modelling something. Stand beside one a while and you strike the same pose.\n\nFound nowhere but the cesspit. Pale and dry; rather stiff. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MannequinCrab</texPath>
     </graphicData>
@@ -9125,7 +9137,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FurCuttle</defName>
     <label>fur-coat cuttle</label>
-    <description>A cuttlefish in soft browns, its back ridged across in bands like the pelts sewn into an old fur coat, with a fringe of arms like a collar, that hangs on the drowned department store's coat rails at night among the real coats, and is only noticed when it moves.\n\nFound nowhere but the cesspit. Soft and rich; a little musty. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A cuttlefish in soft browns, its back ridged across in bands like the pelts sewn into an old fur coat, with a fringe of arms like a collar, that hangs on the drowned department store's coat rails at night among the real coats, and is only noticed when it moves. A diver standing still beside one among the coats is taken for a coat, and nothing hunts them.\n\nFound nowhere but the cesspit. Soft and rich; a little musty. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FurCuttle</texPath>
     </graphicData>

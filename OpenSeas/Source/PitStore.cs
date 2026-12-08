@@ -21,6 +21,11 @@
 //    home (CompUseEffect_PitPresent): a painted toy boat, a rattle, chocolate, wishing coins, or a cog music box. A
 //    diver who has been naughty (Naughty: abrasive, a psychopath, or a pyromaniac) gets an ever-coal from the drowned
 //    station instead, which, in fairness, never goes out.
+//  - THE WINDOWS AND THE RAILS (round 753). By day a diver who keeps beside a mannequin crab (within Reach) PoseLooks
+//    looks strikes the same pose, once a dive each (posed): "posed in the shop window" (+2). By night a diver standing
+//    still (not walking) within Reach of a fur-coat cuttle, among the coats on the rails, is taken for a coat: nothing
+//    that hunts on the store's layer turns on them (AmongCoats, from PitHunt). The first time it saves a diver in a
+//    dive (coated) there is a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,6 +44,8 @@ namespace OpenSeas
         public const string PresentDef = "OS_PitPresent";
         public const float SealReach = 2f;
         public const int SealLooks = 2;
+        public const string MannequinDef = "Fish_Pit_MannequinCrab", CoatDef = "Fish_Pit_FurCuttle";
+        public const int PoseLooks = 2;
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -65,6 +72,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> escalators = map.listerThings.ThingsOfDef(def);
             if (escalators.Count < 2) return;
+            try { Poses(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a mannequin crab: " + e, 81224136); }
             try { Grotto(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto seal: " + e, 81224134); }
             int now = Find.TickManager.TicksGame;
@@ -112,6 +121,61 @@ namespace OpenSeas
             bool deeper = false;
             if (log != null && floor + 1 > log.storeDeepest) { deeper = log.storeDeepest > 0; log.storeDeepest = floor + 1; }
             Messages.Message(p.LabelShort + " stepped onto an escalator in the drowned department store, and it carried them down, clattering, through the dark, and set them off on another floor, and a voice from nowhere, bubbling, said: \"" + called + ".\"" + (deeper ? " Nobody from the colony has been this far down the store before." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the windows and the rails (round 753)
+        static List<Pawn> Alive(Map map, string defName)
+        {
+            var found = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName) found.Add(f);
+            }
+            return found;
+        }
+
+        static void Poses(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = Alive(map, MannequinDef);
+            if (crabs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.posed.Contains(p.thingIDNumber)) continue;
+                Pawn crab = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, Reach)) { crab = crabs[i]; break; }
+                if (crab == null) { mem.poseNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.poseNear.TryGetValue(p.thingIDNumber, out n);
+                mem.poseNear[p.thingIDNumber] = ++n;
+                if (n < PoseLooks) continue;
+                mem.poseNear.Remove(p.thingIDNumber);
+                mem.posed.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Posed");
+                MoteMaker.ThrowText(p.DrawPos, map, "*strikes a pose*", 3f);
+                Messages.Message(p.LabelShort + " has stood a while beside a mannequin crab in a window of the drowned department store, and the crab raised one claw, and turned its head just so, and " + p.LabelShort + " did the same, and for a moment there were two figures in the window, posed, very elegant, modelling nothing at all for nobody at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // From PitHunt: true if this hunter is not to turn on this diver, who is standing still among the coats.
+        public static bool AmongCoats(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            if (d.pather != null && d.pather.Moving) return false;
+            List<Pawn> coats = Alive(map, CoatDef);
+            Pawn coat = null;
+            for (int i = 0; i < coats.Count; i++) if (coats[i].Position.InHorDistOf(d.Position, Reach)) { coat = coats[i]; break; }
+            if (coat == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && !mem.coated.Contains(d.thingIDNumber))
+            {
+                mem.coated.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(d.DrawPos, map, "*very still*", 3f);
+                Messages.Message("Something that hunts went down the aisle of the drowned department store, slow, looking, and " + d.LabelShort + " stood very still among the coats on the rail, beside a fur-coat cuttle, and was a coat, and it went by.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return true;
         }
 
         // ---------------------------------------------------------------- the grotto seal (round 752)
