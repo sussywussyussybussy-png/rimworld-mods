@@ -7,6 +7,8 @@
 //  - THE COLLECTOR. At 10, 25, 50, 75 and 100 creatures seen, and at all of them, a collector of such things pays
 //    for the colony's notes, in silver, more each time.
 //
+//  - WHAT THE CESSPIT REMEMBERS (round 600): the pieces of its history learned so far (PitHistory).
+//
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +26,7 @@ namespace OpenSeas
         public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
         public int deepest;
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
+        public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
         public const float Range = 10f;
         public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
         static readonly int[] Marks = { 10, 25, 50, 75, 100 };
@@ -39,6 +42,7 @@ namespace OpenSeas
             if (seen == null) seen = new Dictionary<string, int>();
             Scribe_Collections.Look(ref taken, "osPitLogTaken", LookMode.Value, LookMode.Value);
             if (taken == null) taken = new Dictionary<string, string>();
+            Scribe_Values.Look(ref history, "osPitLogHistory", 0);
         }
 
         // TAKEN BY (round 585), from FishPawn.Kill: the first colonist to kill each rare visitor is remembered in the
@@ -301,6 +305,7 @@ namespace OpenSeas
                     if (PitBiomes.RareOf(b) != null) sb.AppendLine("      very rarely: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
+            PitHistory.Write(sb);         // what the cesspit remembers (round 600)
             return sb.ToString();
         }
 

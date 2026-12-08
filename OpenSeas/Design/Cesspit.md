@@ -307,7 +307,6 @@ What it means for the build:
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
-- The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
 - Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
 - A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
@@ -319,6 +318,8 @@ What it means for the build:
 - Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.
 - The choirmaster's baton (its keepsake when butchered) as a bar decoration that makes the bar's music better.
 - A concert on the bone choir could be interrupted by killing a chorister mid-song: the choir scatters and everything hunts at once.
+- When all 14 pieces are known, something answers: a letter, and the next dive below the unbottom finds a stratum that is not on any list (the thing whose eye is open).
+- The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.
 
 ## Done
 
@@ -851,3 +852,8 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - Nothing on the layer hunts during the concert (PitHunt.Watch checks PitChoir.Hushed). Anything already hunting within 25 cells of the choir stops and listens.
 - A diver with a passion for art who hears it has one chance in four of an inspiration, once a dive.
 - The choirmaster's description says so. The concert times, and who has heard one, are saved with the layer.
+
+### Round 600, What the cesspit remembers: its history in the mosaics and the bookworm
+- What the cesspit remembers (PitHistory.cs): the cesspit has a history in 14 pieces, always learned in the same order. It is the story of a town with a well that never ran dry, the first diver, the bells, the library, the statues, the day the water stood above the brim, the egg orchard's gardener, and the last picture.
+- It is learned in two ways. A diver who has looked long enough at the drowned hall's mosaics (the existing inspiration, PitTricks) makes out the next picture. Whoever eats a dish of the bookworm tastes the story on its skin (PitFeast.Ate), which is the next piece.
+- A message gives each piece as it is learned ("2 of 14: ..."). The Pit Log has a new section, "What the cesspit remembers", with every piece learned so far and how many are left, or a hint of where to look before the first. It is saved (PitLog.history).

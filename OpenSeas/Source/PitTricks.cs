@@ -6,7 +6,7 @@
 //    visitor of another stratum, out of sight somewhere on the layer.
 //  - THE MOSAIC FLOOR (round 593). By day on the drowned hall, a diver who keeps near the mosaic fish (within 6 cells)
 //    long enough (about an hour and a half, all told) sees the old pictures they have cleaned, and is inspired: once a
-//    dive each, if an inspiration is to be had.
+//    dive each, if an inspiration is to be had. And they make out the next piece of the cesspit's history (PitHistory).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +60,7 @@ namespace OpenSeas
                 n++;
                 if (n < LookSteps) { mem.looked[d.thingIDNumber] = n; continue; }
                 mem.looked[d.thingIDNumber] = -1;
+                PitHistory.Learn(d, "made out, in the mosaics,");          // round 600
                 if (d.mindState == null || d.mindState.inspirationHandler == null) continue;
                 InspirationDef insp = d.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
                 if (insp != null) d.mindState.inspirationHandler.TryStartInspiration(insp, d.LabelShort + " has been looking at the old pictures in the drowned hall's floor, where the mosaic fish have cleaned it.");

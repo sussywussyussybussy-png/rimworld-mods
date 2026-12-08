@@ -117,6 +117,7 @@ namespace OpenSeas
             if (c.defName == "Fish_Pit_WishingStar") { PitKeepsakes.Wish(p); return; }
             string t;
             PitThoughts.Give(p, Thoughts.TryGetValue(c.defName, out t) ? t : "OS_PitFeast_Rare");
+            if (c.defName == "Fish_Pit_Bookworm") PitHistory.Learn(p, "tasted, in the bookworm,");      // the story on its skin (round 600)
         }
     }
 }
