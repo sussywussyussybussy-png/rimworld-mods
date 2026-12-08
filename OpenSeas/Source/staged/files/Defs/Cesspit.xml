@@ -2425,6 +2425,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CinderCrab</defName>
+    <label>cinder crab</label>
+    <description>A black crab whose shell is blotched with glowing orange, like coals not quite out. By day it walks over the black glass of the lava gardens and picks at the cracks.\n\nFound nowhere but the cesspit. It comes out of the water already half cooked, and smells of it; sweet, smoky meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LavaNewt</defName>
+    <label>lava newt</label>
+    <description>A black newt as long as a dog, its skin cracked all over with glowing orange and its feathery gills red. It lives in the boiling water of the lava gardens and comes out at night to hunt, and it goes for divers on sight.\n\nFound nowhere but the cesspit. Pale, firm, faintly hot to the tongue long after it is cooked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LavaNewt</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TarBeetle</defName>
+    <label>tar diving beetle</label>
+    <description>A glossy blue-black diving beetle as big as a hand. By day it rows over the tar pits with its hairy back legs, quite at home where everything else is stuck.\n\nFound nowhere but the cesspit. A crunch and then something like a nut; roasted, it is a snack.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarBeetle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TarCroc</defName>
+    <label>tar crocodile</label>
+    <description>A crocodile of the sea from long before people, with long toothed jaws, paddles for legs and a fin on its tail. It lies in the tar pits at night with only its eyes showing, and it takes divers who come close.\n\nFound nowhere but the cesspit. Dark, dense meat like a cross between beef and swordfish; the hide is worth almost as much.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarCroc</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrimstoneShrimp</defName>
+    <label>brimstone shrimp</label>
+    <description>A pale yellow shrimp that swarms over the crusts of the sulphur springs by day, eating whatever grows there. It smells of the springs.\n\nFound nowhere but the cesspit. Once it is rinsed, sweet; the smell goes in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrimstoneShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SulphurBell</defName>
+    <label>sulphur bell</label>
+    <description>A yellow-green jellyfish with a light inside it. At night they rise off the sulphur springs in drifts, and their threads sting hard enough to numb a hand through a glove.\n\nFound nowhere but the cesspit. Crisp and sour; cooks pickle it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurBell</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ the seasonal biomes' features (PitBiomes.cs, GenStep_CesspitLayer) -->
   <ThingDef Name="OS_PitFeatureBase" Abstract="True">
     <thingClass>Building</thingClass>

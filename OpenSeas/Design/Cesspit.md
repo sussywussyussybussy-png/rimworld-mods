@@ -196,6 +196,9 @@ What it means for the build:
 - A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
 - Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
 - Night-only dishes: some recipes want a creature that only comes out at night.
+- The tar crocodile drags what it kills into a tar pool; a diver taken there must be pulled out by another.
+- Tar pools hold on: a pawn crossing one is slowed, and a creature stuck in one is easy to take.
+- The lava newt's skin keeps its heat: a hide that warms a pit suit's liner.
 
 ## Done
 
@@ -361,3 +364,6 @@ Hostile life (PitHunt.cs). Six hunters turn on a diver they see within their sig
 
 ### Round 535, night life replaces day life
 Night life replaces day life (the user's confirmation, 8 Dec). Every biome's day and night rosters are now different creatures (only the lantern jelly is out at both), and the layer changes over quickly in the two hours after dusk (20:00) and dawn (06:00): up to nine of the wrong hour's creatures slip away per half hour, out of sight, and three groups of the right hour's come in. Eleven new creatures, with art (new body plans: cuttlefish, shrimp, sea spider, starfish, sea dragon): the moon cuttlefish (garden, night), ghost shrimp (glass forest, night), choir sea spider (bone choir, night), mirror starfish (mirror floor, night), unbottom wyrm (the unbottom, night; hunts divers from 13 cells at night), night moray (reef, night), kelp dragon (kelp cathedral, night), frost krill (ice grotto, night), cobble crab (sunken city, day), grave hagfish (whale fall, night) and aurora starfish (aurora shelf, day).
+
+### Round 536, life for the lava gardens, the tar pits and the sulphur springs
+The lava gardens, the tar pits and the sulphur springs have life of their own, by day and by night (three new body plans: a newt, a diving beetle, a sea crocodile). Lava: the cinder crab by day; the lava newt at night (hunts divers from 5 cells, 7 at night). Tar: the tar diving beetle by day; the tar crocodile at night, a sea crocodile from older seas (hunts divers from 7 cells, 10 at night). Sulphur: the brimstone shrimp by day; the sulphur bell, a stinging jellyfish, at night. Every one of the twelve new biomes now has at least one creature of its own by day and one by night.

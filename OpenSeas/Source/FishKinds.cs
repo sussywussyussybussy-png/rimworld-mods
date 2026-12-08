@@ -178,6 +178,12 @@ namespace OpenSeas
                 case "Fish_Pit_CobbleCrab": return T(0.3f, 0.95f, 2.4f, 2, 4, false, 0.2f, 5f, FishGrade.Blade, "A grey crab mottled like the paving of the sunken city's streets; by day it walks them as if it lived there.");
                 case "Fish_Pit_GraveHag": return T(0.3f, 1.3f, 2.4f, 3, 6, false, 0f, 2f, FishGrade.Blade, "A pink, slimy, eyeless-looking eel that comes at night to the whale fall to eat the bones from inside.");
                 case "Fish_Pit_AuroraStar": return T(0.2f, 0.9f, 0.8f, 2, 4, false, 0f, 1f, FishGrade.Blade, "A dark green starfish dotted with lights, out on the aurora shelf by day; at night it puts its lights out and hides.");
+                case "Fish_Pit_CinderCrab": return T(0.35f, 1.0f, 2.4f, 1, 3, false, 0.3f, 6f, FishGrade.Blade, "A black crab with glowing orange blotches on its shell, that walks over the lava gardens' black glass by day as if it were cool.");
+                case "Fish_Pit_LavaNewt": return T(0.6f, 1.4f, 3.2f, 1, 2, true, 0.6f, 9f, FishGrade.Harpoon, "A black newt as long as a dog, cracked all over with glowing orange, with red feathery gills; it hunts the lava gardens at night and does not like divers.");
+                case "Fish_Pit_TarBeetle": return T(0.2f, 0.9f, 3.4f, 2, 5, true, 0.2f, 4f, FishGrade.Blade, "A glossy black diving beetle as big as a hand that rows through the tar pits by day with its hairy back legs.");
+                case "Fish_Pit_TarCroc": return T(2.4f, 3.6f, 4.0f, 1, 1, true, 0.95f, 18f, FishGrade.Harpoon, "A sea crocodile from long before people: long jaws, paddles for legs and a fin on its tail. It lies in the tar pits at night, and it takes divers.");
+                case "Fish_Pit_BrimstoneShrimp": return T(0.05f, 0.5f, 3.0f, 6, 12, false, 0f, 1f, FishGrade.Blade, "A yellow shrimp that swarms over the sulphur springs by day, where nothing else will go.");
+                case "Fish_Pit_SulphurBell": return T(0.3f, 1.2f, 1.4f, 3, 6, false, 0f, 5f, FishGrade.Blade, "A yellow-green jellyfish that rises off the sulphur springs at night, lit from inside, and stings hard.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

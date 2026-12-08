@@ -217,44 +217,47 @@ def lamplighter_top(p):
     for x, y in ((-0.1, -0.3), (0.08, -0.42), (0.12, -0.18), (-0.06, -0.55), (0.0, -0.08)):
         p.shine(x, y, 0.025, C('fff0a0'))
 
-def lanternjelly_top(p):
+JELLY = dict(bell=C('ffa6d6', 205), thread=(255, 170, 215, 150), arm=C('e861a8', 200), canal=(255, 210, 235, 200), gonad=(214, 70, 170, 220), core=C('fff0b0'))
+SULPHUR_BELL = dict(bell=C('e8e070', 190), thread=(230, 230, 120, 150), arm=C('b8c040', 200), canal=(250, 250, 200, 200), gonad=(150, 170, 40, 220), core=C('f4ff9a'))
+
+def lanternjelly_top(p, bell=None, thread=None, arm=None, canal=None, gonad=None, core=None):
     # the lantern jelly, from above: a pink bell with a light inside, frilled rim, threads spread round it
-    bell = C('ffa6d6', 205)
+    bell = bell or JELLY['bell']; thread = thread or JELLY['thread']; canal = canal or JELLY['canal']; gonad = gonad or JELLY['gonad']; core = core or JELLY['core']
     d = ImageDraw.Draw(p.im)
     for i in range(20):
         a = i * 2 * math.pi / 20 + 0.1
         sp = path(lambda t, a=a: ((0.5 + 0.42 * t) * math.cos(a + 0.25 * math.sin(t * 7)), (0.5 + 0.42 * t) * math.sin(a + 0.25 * math.sin(t * 7))), 16)
-        p.line(sp, (255, 170, 215, 150), 5)
+        p.line(sp, thread, 5)
     def deco(dd, p):
         for i in range(8):
             a = i * math.pi / 4
-            p.line([(0.12 * math.cos(a), 0.12 * math.sin(a)), (0.5 * math.cos(a), 0.5 * math.sin(a))], (255, 210, 235, 200), 6, dd)
+            p.line([(0.12 * math.cos(a), 0.12 * math.sin(a)), (0.5 * math.cos(a), 0.5 * math.sin(a))], canal, 6, dd)
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4
-            dd.polygon(p.Q(ell(0.2 * math.cos(a), 0.2 * math.sin(a), 0.1, 0.06, a + math.pi / 2)), fill=(214, 70, 170, 220))
+            dd.polygon(p.Q(ell(0.2 * math.cos(a), 0.2 * math.sin(a), 0.1, 0.06, a + math.pi / 2)), fill=gonad)
     p.part(ell(0, 0, 0.58, 0.58, bump=lambda t: 1 + 0.035 * math.cos(16 * t)), bell, deco)
-    p.shine(0, 0, 0.1, C('fff0b0'))
+    p.shine(0, 0, 0.1, core)
 
-def lanternjelly_side(p):
+def lanternjelly_side(p, bell=None, thread=None, arm=None, canal=None, gonad=None, core=None):
     # from the side, drifting right: the bell in front, the threads and frilled arms trailing behind it
-    bell = C('ffa6d6', 205)
+    bell = bell or JELLY['bell']; thread = thread or JELLY['thread']; arm = arm or JELLY['arm']; canal = canal or JELLY['canal']; core = core or JELLY['core']
     for i in range(9):
         y0 = -0.32 + i * 0.08
         sp = path(lambda t, y0=y0, i=i: (0.02 - 0.98 * t, y0 * (1 + 0.3 * t) + 0.06 * math.sin(t * 9 + i)), 30)
-        p.line(sp, (255, 170, 215, 160), 5)
+        p.line(sp, thread, 5)
     for k in range(3):
         y0 = -0.12 + k * 0.12
         sp = path(lambda t, y0=y0, k=k: (0.05 - 0.7 * t, y0 + 0.08 * math.sin(t * 6 + k * 2)), 24)
-        p.part(tube(sp, taper(24, 0.06, 0.02)), C('e861a8', 200), rim=0.05)
+        p.part(tube(sp, taper(24, 0.06, 0.02)), arm, rim=0.05)
     def deco(d, p):
         for i in range(5):
             y = -0.36 + i * 0.18
-            p.line([(0.08, y * 0.9), (0.3, y * 0.5), (0.52, 0.0)], (255, 210, 235, 200), 6, d)
+            p.line([(0.08, y * 0.9), (0.3, y * 0.5), (0.52, 0.0)], canal, 6, d)
     top = lambda t: 0.48 * math.pow(math.sin(math.pi * (0.5 * t + 0.5)), 0.6) if t < 0.999 else 0.0
     pts = ell(0.06, 0, 0.5, 0.48, a0=-math.pi / 2, a1=math.pi / 2, n=48, bump=lambda t: 1 + 0.03 * math.cos(10 * t))
     pts += [(0.02 + 0.04 * math.sin(i), 0.48 - i * 0.96 / 11.0) for i in range(12)]
     p.part(pts, bell, deco)
-    p.shine(0.26, 0, 0.09, C('fff0b0'))
+    p.shine(0.26, 0, 0.09, core)
 
 def frostshell_top(p):
     # the frostshell turtle, from above: a pale blue shell of plates, wide front flippers, head down
@@ -661,6 +664,107 @@ def longneck_top(p):
     for k in range(3, 25, 8):
         p.shine(neck[k][0], neck[k][1], 0.013, g1)
 
+# ---- a newt of the lava: black, cracked with glowing orange, feathery gills
+def newt_top(p, skin=C('2a1c18'), glow=C('ff7a2a'), gill=C('ff5a3a')):
+    for s in (-1, 1):
+        p.part(tube([(s * 0.12, 0.2), (s * 0.3, 0.26), (s * 0.36, 0.38)], [0.05, 0.04, 0.03]), skin, rim=0.05)
+        p.part(tube([(s * 0.12, -0.25), (s * 0.3, -0.3), (s * 0.36, -0.18)], [0.055, 0.045, 0.03]), skin, rim=0.05)
+    tail = path(lambda t: (0.12 * math.sin(t * 4), -0.4 - 0.58 * t), 24)
+    p.part(tube(tail, taper(24, 0.1, 0.01)), skin, rim=0.05)
+    def deco(d, p):
+        for x, y, r in ((-0.05, 0.25, 0.025), (0.06, 0.05, 0.03), (-0.07, -0.12, 0.025), (0.04, -0.3, 0.02), (0.0, 0.42, 0.02)):
+            p.line([(x - r * 2, y - r), (x, y + r), (x + r * 2, y - r * 0.5)], glow, 9, d)
+    p.part(swapxy(spindle(-0.45, 0.66, lambda t: 0.16 * hump(t, 0.5, 0.6) + 0.02, lambda t: 0.16 * hump(t, 0.5, 0.6) + 0.02)), skin, deco)
+    for s in (-1, 1):
+        for k in range(3):
+            a = math.radians(-40 + k * 35)
+            p.part(tube([(s * 0.1, 0.46 - k * 0.04), (s * (0.12 + 0.2 * math.cos(a)), 0.46 - k * 0.04 + 0.12 * math.sin(a))], [0.028, 0.012]), gill, rim=0.05)
+    for s in (-1, 1):
+        p.eye(s * 0.09, 0.55, 0.035, iris=glow, white=False)
+    for i in range(3, 22, 5):
+        p.shine(tail[i][0], tail[i][1], 0.015, glow)
+    p.shine(0.06, 0.05, 0.02, glow)
+
+def newt_side(p, skin=C('2a1c18'), glow=C('ff7a2a'), gill=C('ff5a3a')):
+    p.part(tube([(0.32, 0.1), (0.28, 0.24), (0.36, 0.3)], [0.045, 0.035, 0.025]), dim(skin, 0.3), rim=0.05)
+    p.part(tube([(-0.28, 0.1), (-0.34, 0.24), (-0.26, 0.3)], [0.05, 0.04, 0.025]), dim(skin, 0.3), rim=0.05)
+    tail = path(lambda t: (-0.4 - 0.56 * t, 0.02 + 0.06 * math.sin(t * 5)), 24)
+    p.part(tube(tail, taper(24, 0.13, 0.015)), skin, rim=0.05,
+           deco=lambda d, p: p.line(tail[2:20], glow, 7, d))
+    def deco(d, p):
+        for k in range(6):
+            x = -0.35 + k * 0.15
+            p.line([(x, -0.08), (x + 0.04, 0.0), (x + 0.0, 0.06)], glow, 9, d)
+    p.part(spindle(-0.48, 0.7, lambda t: 0.15 * hump(t, 0.55, 0.6) + 0.02, lambda t: 0.12 * hump(t, 0.5, 0.6) + 0.02), skin, deco)
+    for k in range(3):
+        p.part(tube([(0.42, -0.04 + k * 0.05), (0.36 - k * 0.02, -0.18 + k * 0.08 - 0.02)], [0.025, 0.012]), gill, rim=0.05)
+    p.part(tube([(0.22, 0.1), (0.26, 0.24), (0.34, 0.3)], [0.045, 0.035, 0.025]), skin, rim=0.05)
+    p.part(tube([(-0.32, 0.1), (-0.3, 0.24), (-0.2, 0.3)], [0.05, 0.04, 0.025]), skin, rim=0.05)
+    p.eye(0.57, -0.04, 0.035, iris=glow, white=False)
+    for k in range(0, 6, 2):
+        p.shine(-0.35 + k * 0.15 + 0.03, -0.02, 0.015, glow)
+
+# ---- a diving beetle of the tar: glossy black, a hairy hind pair of legs for oars, from above
+def beetle_top(p, shell=C('1d2230'), leg=C('2b2a30'), sheen=C('5a6a9a')):
+    for s in (-1, 1):
+        p.part(tube([(s * 0.16, 0.3), (s * 0.36, 0.4), (s * 0.42, 0.56)], [0.03, 0.025, 0.015]), leg, rim=0.05)
+        p.part(tube([(s * 0.2, 0.12), (s * 0.44, 0.12), (s * 0.56, 0.28)], [0.032, 0.026, 0.015]), leg, rim=0.05)
+        oar = [(s * 0.2, -0.1), (s * 0.5, -0.3), (s * 0.78, -0.5)]
+        p.part(tube(oar, [0.04, 0.045, 0.02]), leg, rim=0.05,
+               deco=lambda d, p, s=s: [p.line([(s * (0.35 + 0.08 * k), -0.2 - 0.06 * k), (s * (0.38 + 0.08 * k), -0.12 - 0.06 * k)], (90, 90, 100, 255), 4, d) for k in range(5)])
+        p.line([(s * 0.06, 0.62), (s * 0.16, 0.76), (s * 0.2, 0.9)], OL, 6)
+    def deco(d, p):
+        p.line([(0, -0.62), (0, 0.18)], OL, 7, d)
+        for s in (-1, 1):
+            d.polygon(p.Q(ell(s * 0.14, -0.15, 0.06, 0.3, s * 0.08)), fill=sheen)
+            p.line([(s * 0.1, -0.5), (s * 0.12, 0.1)], dim(shell, 0.4), 5, d)
+    p.part(ell(0, -0.2, 0.3, 0.44), shell, deco)
+    p.part(ell(0, 0.3, 0.24, 0.12), shell, lambda d, p: d.polygon(p.Q(ell(-0.06, 0.28, 0.1, 0.04)), fill=sheen))
+    p.part(ell(0, 0.5, 0.14, 0.1), shell)
+    for s in (-1, 1):
+        p.dot(s * 0.11, 0.54, 0.035, (120, 40, 30, 255), ol=OL)
+
+# ---- a sea crocodile from older seas: long jaws, paddle legs and a fin on its tail
+def croc_top(p, skin=C('3b3226'), belly=C('8a7a5a'), scute=C('594a36')):
+    for s in (-1, 1):
+        p.part(tube(path(lambda t, s=s: (s * (0.12 + 0.3 * t), 0.3 - 0.1 * t), 10), [0.06 * math.sin(math.pi * (0.2 + 0.8 * i / 9.0)) + 0.015 for i in range(10)]), skin, rim=0.05)
+        p.part(tube(path(lambda t, s=s: (s * (0.1 + 0.26 * t), -0.22 - 0.12 * t), 10), [0.05 * math.sin(math.pi * (0.2 + 0.8 * i / 9.0)) + 0.015 for i in range(10)]), skin, rim=0.05)
+    tail = path(lambda t: (0.1 * math.sin(t * 3.5), -0.3 - 0.58 * t), 24)
+    p.part([(tail[-1][0], tail[-1][1] - 0.02), (tail[-1][0] - 0.16, tail[-1][1] - 0.12), (tail[-1][0] + 0.02, tail[-6][1]), (tail[-1][0] + 0.16, tail[-1][1] - 0.12)], skin, rim=0.05)
+    p.part(tube(tail, taper(24, 0.1, 0.02)), skin, rim=0.05,
+           deco=lambda d, p: [p.dot(tail[i][0], tail[i][1], 0.02, scute, d) for i in range(1, 20, 2)])
+    def deco(d, p):
+        for k in range(8):
+            y = -0.32 + k * 0.1
+            for s in (-1, 1):
+                p.dot(s * 0.06, y, 0.025, scute, d)
+    p.part(swapxy(spindle(-0.38, 0.95, lambda t: (0.15 * hump(t, 0.35, 0.7) + 0.02) if t < 0.6 else (0.06 + 0.04 * (1 - t)), lambda t: (0.15 * hump(t, 0.35, 0.7) + 0.02) if t < 0.6 else (0.06 + 0.04 * (1 - t)))), skin, deco)
+    for s in (-1, 1):
+        p.eye(s * 0.07, 0.48, 0.03, iris=C('d8c040'), white=False)
+        for k in range(4):
+            p.part([(s * 0.05, 0.6 + k * 0.08), (s * 0.085, 0.62 + k * 0.08), (s * 0.05, 0.64 + k * 0.08)], (240, 235, 220, 255), shade=False, ol=False)
+
+def croc_side(p, skin=C('3b3226'), belly=C('8a7a5a'), scute=C('594a36')):
+    p.part(tube(path(lambda t: (0.2 - 0.12 * t, 0.12 + 0.24 * t), 10), [0.05 * math.sin(math.pi * (0.2 + 0.8 * i / 9.0)) + 0.015 for i in range(10)]), dim(skin, 0.3), rim=0.05)
+    tail = path(lambda t: (-0.32 - 0.6 * t, 0.02 + 0.05 * math.sin(t * 4)), 24)
+    p.part([(tail[-1][0] + 0.06, tail[-1][1]), (tail[-1][0] - 0.06, tail[-1][1] - 0.2), (tail[-1][0] - 0.02, tail[-1][1]), (tail[-1][0] - 0.08, tail[-1][1] + 0.14)], skin, rim=0.05)
+    p.part(tube(tail, taper(24, 0.1, 0.02)), skin, rim=0.05)
+    def deco(d, p):
+        d.polygon(p.Q(spindle(-0.4, 0.5, lambda t: -0.04, lambda t: 0.16 * hump(t, 0.4, 0.7))), fill=belly)
+        for k in range(10):
+            p.dot(-0.36 + k * 0.08, -0.12 * hump((k + 0.5) / 10.0, 0.4, 0.7) - 0.03, 0.025, scute, d)
+    p.part(spindle(-0.4, 0.55, lambda t: 0.15 * hump(t, 0.4, 0.7) + 0.02, lambda t: 0.14 * hump(t, 0.4, 0.7) + 0.02), skin, deco)
+    p.part(spindle(0.45, 0.98, lambda t: 0.07 * (1 - t) + 0.02, lambda t: 0.06 * (1 - t) + 0.02), skin)
+    for k in range(6):
+        p.part([(0.55 + k * 0.07, 0.005), (0.57 + k * 0.07, 0.05), (0.59 + k * 0.07, 0.005)], (240, 235, 220, 255), shade=False, ol=False)
+    p.line([(0.5, 0.0), (0.97, 0.0)], OL, 6)
+    p.eye(0.5, -0.06, 0.03, iris=C('d8c040'), white=False)
+    p.part(tube(path(lambda t: (0.28 - 0.14 * t, 0.12 + 0.26 * t), 10), [0.055 * math.sin(math.pi * (0.2 + 0.8 * i / 9.0)) + 0.015 for i in range(10)]), skin, rim=0.05)
+    p.part(tube(path(lambda t: (-0.26 + 0.06 * t, 0.12 + 0.24 * t), 10), [0.05 * math.sin(math.pi * (0.2 + 0.8 * i / 9.0)) + 0.015 for i in range(10)]), skin, rim=0.05)
+
+def cinder_top(p): coralback_top(p, C('2a2422'), C('1e1a18'), False, C('ff6a20'))
+BRIMSTONE = dict(body=C('f2e27a', 190), gut=C('c06020'), glow=C('fff0a0'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -684,6 +788,12 @@ ALL = {
     'Fish_Pit_CobbleCrab': (cobble_top, None),
     'Fish_Pit_GraveHag': (lambda p: rimeserpent(p, False, **HAG), lambda p: rimeserpent(p, True, **HAG)),
     'Fish_Pit_AuroraStar': (aurorastar_top, None),
+    'Fish_Pit_CinderCrab': (cinder_top, None),
+    'Fish_Pit_LavaNewt': (newt_top, newt_side),
+    'Fish_Pit_TarBeetle': (beetle_top, None),
+    'Fish_Pit_TarCroc': (croc_top, croc_side),
+    'Fish_Pit_BrimstoneShrimp': (lambda p: shrimp_top(p, **BRIMSTONE), lambda p: shrimp_side(p, **BRIMSTONE)),
+    'Fish_Pit_SulphurBell': (lambda p: lanternjelly_top(p, **SULPHUR_BELL), lambda p: lanternjelly_side(p, **SULPHUR_BELL)),
 }
 
 def render(name):

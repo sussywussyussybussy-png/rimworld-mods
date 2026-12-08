@@ -86,9 +86,12 @@ namespace OpenSeas
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
                 A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby")),
-            new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.", null, null),
-            new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.", null, null),
-            new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.", null, null),
+            new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
+                A("Fish_Pit_CinderCrab"), A("Fish_Pit_LavaNewt")),
+            new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
+                A("Fish_Pit_TarBeetle"), A("Fish_Pit_TarCroc")),
+            new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
+                A("Fish_Pit_BrimstoneShrimp"), A("Fish_Pit_SulphurBell")),
             // ---- the deeper layers, all year (for now)
             new PitBiome(5, -1, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw")),
