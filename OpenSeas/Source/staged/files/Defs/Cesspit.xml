@@ -5617,6 +5617,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EggThief</defName>
+    <label>egg thief</label>
+    <description>A small yellow wrasse with a black collar behind its head like a robber's scarf, that works through the egg orchard by day in gangs, biting holes in the eggs' jelly skins and sucking out what is inside. The pruner crabs chase them off the trees, and they come straight back.\n\nFound nowhere but the cesspit. Rich and eggy, as you would expect. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggThief</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NursemaidShrimp</defName>
+    <label>nursemaid shrimp</label>
+    <description>A soft pink shrimp that climbs over the egg orchard's eggs by day and licks each one clean with tiny brushes on its legs. The eggs it has tended are clearer than the others, and you can see what is curled up inside.\n\nFound nowhere but the cesspit. Sweet and soft, best raw. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NursemaidShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PrunerCrab</defName>
+    <label>pruner crab</label>
+    <description>A pale long-legged crab with claws like garden shears, that climbs the egg trees by day and snips off the eggs that have gone grey, one by one, and drops them to the silt. It is very careful with the others.\n\nFound nowhere but the cesspit. The leg meat comes out in long white ropes. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrunerCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hatchling</defName>
+    <label>hatchling</label>
+    <description>Tiny pale blue fish, nearly see-through, with big black eyes and a yellow yolk still hanging under each of them, that come out of the egg orchard's eggs at night by the hundred and drift about in clouds, bumping into everything. Nobody can say what they grow up into: the divers who have stayed long enough to watch one say it changes, all at once, and never into the same thing twice.\n\nFound nowhere but the cesspit. Eaten by the spoonful, like whitebait; the yolks pop. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hatchling</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BroodEel</defName>
+    <label>brood eel</label>
+    <description>A pale eel with soft red bands, that coils itself around a branch of eggs at night and keeps them warm, and will not be moved. It bites anyone who touches the eggs, and then it coils back round them as if nothing had happened.\n\nFound nowhere but the cesspit. Fatty and mild, good smoked. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroodEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EggWarden</defName>
+    <label>egg warden</label>
+    <description>A big grey shark with a pale whorl on each cheek like a thumbprint, that patrols the rows of the egg orchard at night and kills whatever is near the eggs. In the morning it is gone, and the eggs it was guarding are bigger.\n\nFound nowhere but the cesspit. Dense meat that needs a long soak; worth it. Found nowhere but the egg orchard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggWarden</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EggMother</defName>
+    <label>egg mother</label>
+    <description>A pale fish as big as a house, round and slow as a sunfish, with gold-brown eggs stuck all over her like beads on a dress. Very rarely she comes drifting down the egg orchard's rows, and wherever she passes, new eggs are hanging from the branches that were bare, and hatchlings are already coming out of them around her. Every creature in the orchard goes quiet for her, even the wardens.\n\nFound nowhere but the cesspit. Mild and pale and enormous; there is enough for a feast, and nobody who eats it feels quite right about it. Found nowhere but the egg orchard, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggMother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7661,6 +7745,23 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggTree</defName>
+    <label>egg tree</label>
+    <description>A pale tree with no leaves, smooth as bone, and from every branch an egg hangs in a skin of jelly. Some of them are as small as peas. Some of them are moving.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggTree</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(220,240,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -7891,6 +7992,39 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_BellField</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Orchard</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPinkSilt</floor>
+      <driftHigh>OS_PitBoneSand</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>2</boulders>
+      <feature>OS_PitFeature_EggTree</feature>
+      <features>40</features>
+      <featureCluster>4</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>4</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Orchard</defName>
+    <label>the egg orchard</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Orchard</li>
     </genSteps>
   </MapGeneratorDef>
 

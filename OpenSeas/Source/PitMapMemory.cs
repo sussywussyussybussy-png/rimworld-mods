@@ -2,7 +2,8 @@
 // with it, so a load does not reset them (they were static dictionaries before). A layer is made afresh on every
 // dive, so what is here lasts one dive: the tooth hermits a diver has been beside and the clockwork snails' countdowns
 // (PitTricks), how long each diver has looked at the mosaics (PitTricks), the sextons' heap (PitTidy), the edge the
-// snow crabs march to tonight (PitMarch), and whether the triggerfish have been explained (PitScars). C# 5.
+// snow crabs march to tonight (PitMarch), whether the triggerfish have been explained (PitScars), and the egg orchard's
+// hatchlings, how long each has been about and how many have grown up (PitOrchard, round 595). C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -19,6 +20,8 @@ namespace OpenSeas
         public bool toldTidy, warnedTrigger;
         public IntVec3 marchTo = IntVec3.Invalid;                           // the snow crabs' edge tonight
         public int marchNight = -1;
+        public Dictionary<int, int> hatched = new Dictionary<int, int>();   // the egg orchard's hatchlings: first seen tick (round 595)
+        public int grown;                                                   // how many of them have grown up this dive
 
         public PitMapMemory(Map map) : base(map) { }
 
@@ -35,11 +38,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref warnedTrigger, "osWarnedTrigger", false);
             Scribe_Values.Look(ref marchTo, "osMarchTo", IntVec3.Invalid);
             Scribe_Values.Look(ref marchNight, "osMarchNight", -1);
+            Scribe_Collections.Look(ref hatched, "osHatched", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref grown, "osGrown", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
                 if (ticking == null) ticking = new Dictionary<int, int>();
                 if (looked == null) looked = new Dictionary<int, int>();
+                if (hatched == null) hatched = new Dictionary<int, int>();
             }
         }
     }

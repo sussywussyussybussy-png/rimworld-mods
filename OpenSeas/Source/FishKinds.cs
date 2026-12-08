@@ -393,6 +393,13 @@ namespace OpenSeas
                 case "Fish_Pit_Bookworm": return T(0.6f, 1.6f, 0.8f, 1, 1, false, 0f, 3f, FishGrade.Blade, "A person-long pale worm with words showing through its skin, eating very rarely through the drowned library.");
                 case "Fish_Pit_Hummingfish": return T(0.02f, 0.2f, 5.0f, 1, 1, false, 0f, 1f, FishGrade.Blade, "A tiny emerald fish hovering on blurring fins in the glass garden, very rarely seen.");
                 case "Fish_Pit_ClockworkSnail": return T(0.5f, 1.0f, 1.0f, 1, 1, false, 0f, 2f, FishGrade.Blade, "A ticking sea snail with a shell of brass, creeping very rarely across the field of bells.");
+                case "Fish_Pit_EggThief": return T(0.08f, 0.4f, 3.0f, 3, 8, false, 0f, 2f, FishGrade.Blade, "A small yellow wrasse with a black collar that robs the egg orchard's eggs by day, in gangs.");
+                case "Fish_Pit_NursemaidShrimp": return T(0.03f, 0.3f, 1.6f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A pink shrimp that licks the egg orchard's eggs clean by day.");
+                case "Fish_Pit_PrunerCrab": return T(0.4f, 0.9f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A pale long-legged crab with shear claws that snips the dead eggs off the egg trees by day.");
+                case "Fish_Pit_Hatchling": return T(0.02f, 0.25f, 2.6f, 6, 14, false, 0f, 1f, FishGrade.Blade, "Tiny pale see-through fish with big black eyes and yolks, hatching from the egg orchard by night in clouds.");
+                case "Fish_Pit_BroodEel": return T(0.8f, 1.8f, 2.0f, 1, 3, false, 0.6f, 6f, FishGrade.Harpoon, "A pale red-banded eel that coils around the egg orchard's eggs by night and bites to keep them.");
+                case "Fish_Pit_EggWarden": return T(1.6f, 2.6f, 3.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A grey shark with whorled cheeks that guards the egg orchard by night and hunts whatever is near the eggs.");
+                case "Fish_Pit_EggMother": return T(3.0f, 4.5f, 0.6f, 1, 1, false, 0f, 6f, FishGrade.Harpoon, "A house-sized pale fish with eggs stuck all over her like beads, drifting very rarely through the egg orchard.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

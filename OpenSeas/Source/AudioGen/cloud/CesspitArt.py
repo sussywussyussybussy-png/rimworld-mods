@@ -596,7 +596,29 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(2, 4)):
             wx = x + rnd.randint(-28, 28)
             d.line([(wx, 172), (wx + rnd.randint(-8, 8), 140)], fill=(80, 130, 70, 255), width=4)
+    elif kind == 'EggTree':
+        # a pale leafless tree, its branches hung with eggs in skins of jelly, some with something dark curled inside
+        x = rnd.randint(88, 112); bark = rnd.choice([(214, 206, 192), (200, 196, 186), (222, 210, 200)])
+        d.polygon([(x - 14, 194), (x - 8, 100), (x + 8, 100), (x + 14, 194)], fill=bark + (255,), outline=OUTLINE)
+        tips = []
+        for k in range(rnd.randint(4, 6)):
+            a = -2.6 + k * (2.2 / 5) + rnd.uniform(-0.15, 0.15); L = rnd.randint(46, 76)
+            bx, by = x + math.cos(a) * L, 104 + math.sin(a) * L
+            d.line([(x, 106), (bx, by)], fill=OUTLINE, width=11); d.line([(x, 106), (bx, by)], fill=bark + (255,), width=7)
+            tips.append((bx, by)); tips.append(((x + bx) / 2, (106 + by) / 2))
+        for (bx, by) in tips:
+            r = rnd.randint(7, 15); ey = by + r + 6
+            d.line([(bx, by), (bx, ey - r)], fill=(190, 200, 190, 220), width=2)
+            jelly = rnd.choice([(230, 240, 210), (240, 220, 200), (210, 236, 236)])
+            d.ellipse([bx - r, ey - r, bx + r, ey + r * 1.15], fill=jelly + (200,), outline=OUTLINE, width=3)
+            if rnd.random() < 0.6:
+                d.arc([bx - r * 0.5, ey - r * 0.4, bx + r * 0.5, ey + r * 0.6], 30, 300, fill=(60, 50, 60, 255), width=3)
+                d.ellipse([bx + r * 0.1, ey - r * 0.3, bx + r * 0.35, ey - r * 0.05], fill=(20, 20, 20, 255))
+        for k in range(rnd.randint(2, 4)):              # a fallen egg or two in the silt
+            fx = rnd.randint(30, 170); r = rnd.randint(5, 9)
+            d.ellipse([fx - r, 182 - r, fx + r, 182 + r], fill=(236, 236, 214, 200), outline=OUTLINE, width=2)
     return im
+
 
 def eggs():
     # a clutch of pit eggs: translucent, each with a dark curl inside
@@ -788,7 +810,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree']
 
 def features():
     import os

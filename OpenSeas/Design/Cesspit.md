@@ -312,6 +312,10 @@ What it means for the build:
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 - The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
 - The ambushers' "shown" times and the stings' last-sting times are still static (short-lived, so harmless); fold them into PitMapMemory too if a load ever shows them misbehaving.
+- Egg orchard: pick an egg off a tree as a cooking ingredient (pit caviar), at the risk of a brood eel's bite.
+- Egg orchard: an egg warden that is killed leaves its row of eggs unguarded, and the egg thieves strip it by morning.
+- A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.
+- More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 
 ## Done
 
@@ -809,3 +813,12 @@ The mosaic floor: by day on the drowned hall, a diver who keeps within 6 cells o
 ### Round 594, what a layer remembers
 What a layer remembers (PitMapMemory.cs, a map component saved with the layer). The small states of the last rounds' habits were static dictionaries that a load would reset; now they are kept on the layer's map and saved: the tooth hermits a diver has been beside and the clockwork snails' countdowns (PitTricks), how long each diver has looked at the mosaics (PitTricks: so the inspiration is once a dive each, as meant), the sextons' heap and its message (PitTidy), the snow crabs' edge for the night (PitMarch), and the triggerfish's message (PitScars).
 And: a pumice puffer dish of excellent quality or better is a thrill: "ate the pumice puffer and lived" (+5, a day).
+
+### Round 595, The egg orchard: a seventh stratum, where the hatchlings grow up into anything
+- A seventh stratum below the unbottom: **the egg orchard**. Pale leafless trees stand in rows on pink silt, and every branch has an egg hanging from it in a skin of jelly, some of them moving. It is warm (14°C), its floor is pink silt with bone sand and dark silt drifts, the rock is marble, and the plant is ink moss. New feature: the egg tree, with three art variants and a faint glow.
+- By day: egg thieves (yellow wrasse with a black collar, robbing eggs in gangs), nursemaid shrimp (licking the eggs clean) and pruner crabs (snipping off the dead grey eggs with shear claws).
+- By night: clouds of hatchlings (pale, see-through, with yolks), brood eels (coiled round the eggs, biting anyone who comes close) and the egg warden, a grey shark with whorled cheeks that hunts divers near the eggs (it sees 3 cells by day and 8 by night).
+- The rare is **the egg mother**, a pale fish as big as a house, covered in gold-brown eggs like beads.
+- Hatchlings grow up (PitOrchard.cs): a hatchling that has been on the layer for a quarter of a day turns, all at once, into some other creature from any layer of the cesspit, never a rare. At most four do so on a dive. Divers within 20 cells are told what it became. The grown creature is not on the orchard's list, so it slips away like any stray once no one is watching.
+- The egg mother lays: while she is on the layer, about once an hour, one to three hatchlings come out beside her, as long as there are fewer than 20 already.
+- The state is saved with the layer (PitMapMemory: osHatched, osGrown).

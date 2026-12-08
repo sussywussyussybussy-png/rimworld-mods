@@ -111,7 +111,7 @@ namespace OpenSeas
                 new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
         }
 
-        static Pawn Make(string defName)
+        internal static Pawn Make(string defName)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             FishInfo info = fish == null ? null : FishKinds.OfFish(fish);

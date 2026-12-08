@@ -75,6 +75,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sextons tidying: " + e, 81223987); }
             try { PitTricks.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tricks of the deep: " + e, 81223988); }
+            try { PitOrchard.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the egg orchard: " + e, 81223993); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

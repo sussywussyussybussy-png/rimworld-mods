@@ -1558,6 +1558,16 @@ BOOKWORM = dict(body=C('ece4d0'), band=C('2a2a30'), crest=C('e0d6bc'), iris=C('2
 HUMMINGFISH = dict(skin=C('20b070'), belly=C('a0f0c0'), fin=C('e0f8f0', 160), spots=C('40e0a0'))
 CLOCKWORK = dict(shell=C('c09040'), foot=C('d8a070'), band=C('8a6020'))
 
+# ---- the egg orchard (round 595)
+EGG_THIEF = dict(skin=C('f0c828'), belly=C('fff0a0'), fin=C('e0a020'), stripes=[C('f0c828'), C('f0c828'), C('f0c828'), C('1a1a1a'), C('f0c828')])
+NURSEMAID = dict(body=C('f4a8b8', 190), gut=C('e06080'))
+PRUNER = dict(shell=C('e4dccc'), leg=C('d0c6b2'), spot=C('8a7a6a'))
+HATCHLING = dict(skin=C('d4ecee', 200), belly=C('f8c838'), fin=C('ffffff', 90), eye=C('101010'))
+BROOD_EEL = dict(body=C('ece0d8'), band=C('c04848'), crest=C('e0c8c0'), iris=C('302020'))
+EGG_WARDEN = dict(skin=C('6a6e72'), belly=C('d8dadc'), whorl=True)
+SCALE['Fish_Pit_EggMother'] = 0.36
+EGG_MOTHER = dict(skin=C('e4dccc'), belly=C('f6f2ea'), spot=C('c0a468'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1796,6 +1806,13 @@ ALL = {
     'Fish_Pit_Bookworm': (lambda p: rimeserpent(p, False, **BOOKWORM), lambda p: rimeserpent(p, True, **BOOKWORM)),
     'Fish_Pit_Hummingfish': (lambda p: bonyfish_top(p, **HUMMINGFISH), lambda p: bonyfish_side(p, **HUMMINGFISH)),
     'Fish_Pit_ClockworkSnail': (lambda p: snail_top(p, **CLOCKWORK), lambda p: snail_side(p, **CLOCKWORK)),
+    'Fish_Pit_EggThief': (lambda p: bonyfish_top(p, **EGG_THIEF), lambda p: bonyfish_side(p, **EGG_THIEF)),
+    'Fish_Pit_NursemaidShrimp': (lambda p: shrimp_top(p, **NURSEMAID), lambda p: shrimp_side(p, **NURSEMAID)),
+    'Fish_Pit_PrunerCrab': (lambda p: spidercrab_top(p, **PRUNER), None),
+    'Fish_Pit_Hatchling': (lambda p: bonyfish_top(p, **HATCHLING), lambda p: bonyfish_side(p, **HATCHLING)),
+    'Fish_Pit_BroodEel': (lambda p: rimeserpent(p, False, **BROOD_EEL), lambda p: rimeserpent(p, True, **BROOD_EEL)),
+    'Fish_Pit_EggWarden': (lambda p: shark_top(p, **EGG_WARDEN), lambda p: shark_side(p, **EGG_WARDEN)),
+    'Fish_Pit_EggMother': (lambda p: mola_top(p, **EGG_MOTHER), lambda p: mola_side(p, **EGG_MOTHER)),
 }
 
 def render(name):

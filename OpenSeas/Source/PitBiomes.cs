@@ -144,6 +144,9 @@ namespace OpenSeas
                 A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
                 A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus")),
+            // ---- round 595
+            new PitBiome(9, -1, "Orchard", "the egg orchard", "Pale trees with no leaves stand in rows on pink silt, and from every branch hangs an egg in a skin of jelly, some as small as peas and some as big as a diver. Some of them are moving. It is warm, like a nest.",
+                A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden")),
         };
 
         // ---- now, at the cesspit
@@ -290,6 +293,7 @@ namespace OpenSeas
             { "Library", "Fish_Pit_Bookworm" },
             { "GlassGarden", "Fish_Pit_Hummingfish" },
             { "BellField", "Fish_Pit_ClockworkSnail" },
+            { "Orchard", "Fish_Pit_EggMother" },
         };
 
         // The rare visitor of this place, or null.
