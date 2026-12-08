@@ -1528,6 +1528,45 @@ def ticktimer():
     im.save(OUT + 'PitTickTimer.png')
 
 
+def cog():
+    # round 668: a little bright brass cog
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy, r = 64, 64, 36
+    pts = []
+    for k in range(24):
+        a = k * math.pi / 12
+        rr = r + (10 if k % 2 == 0 else 0)
+        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    d.polygon(pts, fill=(206, 166, 70, 255))
+    d.line(pts + [pts[0]], fill=OUTLINE, width=4)
+    d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=(0, 0, 0, 0), outline=OUTLINE, width=4)
+    im2 = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    im2.alpha_composite(im)
+    d2 = ImageDraw.Draw(im2)
+    d2.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], fill=(0, 0, 0, 0))
+    d2.arc([cx - 28, cy - 28, cx + 28, cy + 28], 200, 260, fill=(250, 230, 160, 255), width=3)
+    im2.save(OUT + 'PitCog.png')
+
+
+def musicbox():
+    # round 668: a wooden box, lid up, a brass cylinder and cogs inside, a tiny brass fish on top
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(22, 30), (106, 30), (100, 56), (28, 56)], fill=(150, 90, 50, 255), outline=OUTLINE)     # the lid, up
+    d.line([(22, 30), (106, 30), (100, 56), (28, 56), (22, 30)], fill=OUTLINE, width=4)
+    d.rectangle([20, 56, 108, 112], fill=(130, 76, 40, 255), outline=OUTLINE, width=4)                     # the box
+    d.rectangle([28, 62, 100, 86], fill=(90, 52, 28, 255))
+    d.rectangle([34, 66, 80, 80], fill=(200, 160, 70, 255), outline=OUTLINE, width=2)                      # the cylinder
+    for x in range(38, 80, 6):
+        d.ellipse([x - 1, 70, x + 1, 72], fill=OUTLINE)
+    d.ellipse([82, 64, 98, 80], fill=(206, 166, 70, 255), outline=OUTLINE, width=2)                        # a cog
+    d.line([(64, 30), (64, 18)], fill=(200, 160, 70, 255), width=3)                                        # the little fish's stand
+    d.ellipse([54, 8, 74, 20], fill=(206, 166, 70, 255), outline=OUTLINE, width=2)                         # the little fish
+    d.polygon([(74, 14), (82, 8), (82, 20)], fill=(206, 166, 70, 255), outline=OUTLINE)
+    im.save(OUT + 'PitMusicBox.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1556,5 +1595,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

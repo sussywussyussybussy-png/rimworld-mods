@@ -43,6 +43,11 @@
 //    is being done ("!ookcuc"). At eight looks the night runs back to before anything noticed the divers: every creature
 //    on the layer that was hunting forgets it was, and goes about its business (its hunt given up), and the winding
 //    forward is lost too (wound back to nothing). Twice a dive (unwinds). A message.
+//  - THE MUSIC BOX (round 668, Building_PitMusicBox). A cogfish, butchered, leaves two brass cogs (OS_PitCog,
+//    PitKeepsakes). Six cogs, a tick crab timer and some wood build a music box at home (OS_PitMusicBox, Joy, once the
+//    cesspit is known). Its command winds it: it plays for a day (it says how long is left), and every colonist awake
+//    within seven steps hears it ("a music box playing", +2), and if anyone in the colony has sung with the diva
+//    (PitLog.duet), it plays her song instead ("heard the diva's song", +3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,6 +62,7 @@ namespace OpenSeas
         public const string WatchDef = "OS_PitPocketWatch", SandDef = "OS_PitHourglassSand";
         public const int Hour = 2500;
         public const string TimerDef = "OS_PitTickTimer";
+        public const string CogDef = "OS_PitCog", MusicBoxDef = "OS_PitMusicBox";
 
         // a tick crab timer, and perhaps the grandfather's watch, at the sushi bar (round 666)
         public static float OnTime(Building_SushiBar bar, ref string why)
@@ -374,6 +380,63 @@ namespace OpenSeas
                 Messages.Message("The great hourglass has been turned over, and the last hour has unhappened: " + (wounds == 0 ? "nobody had been hurt in it, but the clocks all say an hour earlier for a moment" : wounds + (wounds == 1 ? " wound" : " wounds") + " on " + people + (people == 1 ? " colonist" : " colonists") + " simply not there any more") + ". The sand will take fifteen days to run through.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass: " + e, 81224057); }
+        }
+    }
+
+    // a music box of cogs and a tick crab's shell, wound to play for a day (round 668)
+    public class Building_PitMusicBox : Building
+    {
+        public const int Plays = 60000;
+        int until = -1;
+        static Texture2D icon;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref until, "osPlaysUntil", -1);
+        }
+
+        bool Playing { get { return Find.TickManager.TicksGame < until; } }
+
+        static bool Diva()
+        {
+            PitLog log = PitLog.Get;
+            return log != null && log.duet.Count > 0;
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string add = Playing ? "Playing " + (Diva() ? "the diva's song" : "a little tune") + " for another " + (until - Find.TickManager.TicksGame).ToStringTicksToPeriod() + "." : "Run down. Wind it to play.";
+            return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitCog", false) ?? BaseContent.BadTex;
+            yield return new Command_Action
+            {
+                defaultLabel = "Wind the music box",
+                defaultDesc = "Wind the music box. It plays for a day, and everyone awake nearby hears it.",
+                icon = icon,
+                action = delegate { until = Find.TickManager.TicksGame + Plays; MoteMaker.ThrowText(DrawPos, Map, "*wound*", 2.5f); }
+            };
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || !Playing) return;
+                bool diva = Diva();
+                if (Rand.Chance(0.15f)) MoteMaker.ThrowText(DrawPos, Map, diva ? "*the diva's song*" : "*plink, plink*", 2f);
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (p.Awake() && p.Position.InHorDistOf(Position, 7f)) PitThoughts.Give(p, diva ? "OS_PitThought_HeardDiva" : "OS_PitThought_MusicBox");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the music box: " + e, 81224060); }
         }
     }
 

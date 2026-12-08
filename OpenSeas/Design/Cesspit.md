@@ -490,6 +490,7 @@ What it means for the build:
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
 - A tick crab timer by a cook's stove making them work in time, a little faster.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
+- A music box left playing by the cesspit hole calling the cogfish up to the beach.
 
 ## Done
 
@@ -1340,3 +1341,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Winding backwards (PitClock.Unwind): by night a diver at a mainspring winds the clockworks backwards instead ("*winds back*"), on its own count (PitMapMemory.unwound); the cuckoo eels call "!ookcuc" while any is wound back.
 - At eight looks the night runs back: every hunting creature on the layer gives up its hunt (manhunter states recovered), the forward winding is reset to nothing, and a message counts what forgot. Twice a dive (unwinds). Forward winding by day still strikes up to three times.
 - The mainspring's description says so.
+
+### Round 668, The cog music box
+- Brass cogs (OS_PitCog, new item and art): two from every cogfish butchered (PitKeepsakes).
+- The cog music box (OS_PitMusicBox, new building and art, Joy tab, hidden until the cesspit is unlocked, minifiable): 6 cogs, a tick crab timer and 20 wood; Beauty 6.
+- Its "Wind the music box" command (Building_PitMusicBox, ErrorOnce 81224060): it plays for a day (inspect pane says how long). While playing, every awake colonist within seven steps gets "a music box playing" (+2), or, if anyone in the colony has sung with the diva (PitLog.duet), "heard the diva's song" (+3): it plays her song.

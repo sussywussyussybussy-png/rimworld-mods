@@ -1236,6 +1236,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_MusicBox</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a music box playing</label>
+        <description>Somebody has wound up the little music box made of fish cogs, and it is going plink, plink, plink in the corner, slightly out of tune, and it is lovely.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3410,6 +3422,44 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 668: a music box of cogs (PitClock) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMusicBox</defName>
+    <label>cog music box</label>
+    <description>A little wooden box with its lid up, and inside, a brass cylinder pricked all over, turned by cogs from the drowned clockworks' cogfish and kept in time by a tick crab's shell. On top, a tiny brass fish turns round and round.\n\nWound, it plays for a day, and everyone awake nearby hears it. If anyone in the colony has sung with the diva, it plays her song.</description>
+    <thingClass>OpenSeas.Building_PitMusicBox</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMusicBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <WorkToBuild>1500</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitCog>6</OS_PitCog>
+      <OS_PitTickTimer>1</OS_PitTickTimer>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <designationCategory>Joy</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
     </thingCategories>
   </ThingDef>
 
@@ -8983,6 +9033,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <statBases>
       <MarketValue>18</MarketValue>
       <Mass>0.1</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 668: a cogfish's brass cogs (PitKeepsakes, PitClock) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCog</defName>
+    <label>brass cog</label>
+    <description>A little brass cog, its teeth worn bright, that came away from a cogfish from the drowned clockworks when it was cleaned. Nobody can say whether it grew there or the fish swallowed it.\n\nSix of them, a tick crab timer and some wood make a music box.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.05</Mass>
       <MaxHitPoints>40</MaxHitPoints>
     </statBases>
     <thingCategories Inherit="False">
