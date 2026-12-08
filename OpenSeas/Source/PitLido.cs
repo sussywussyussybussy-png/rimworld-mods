@@ -26,6 +26,11 @@
 //  - CHLORINE (round 745). A diver who keeps beside a chlorine ray (within Reach + 1) RayLooks looks has it glide
 //    over them, once a dive each (chlorinated): every jelly sting and pitch lamprey on them is gone (Cleans), and they
 //    are "smell of swimming baths" (+2).
+//  - THE TURNSTILES (round 746). A turnstile eel lets nobody in without a ticket. The first time a diver comes within
+//    Reach + 1 of one in a dive (turnstiled): with a ticket from the drowned station (PitStation.Board: a season
+//    ticket shown, a platform ticket used up) it clicks round and lets them through, and the coin box under it, rusted
+//    open, spills Change silver (a random amount) at their feet: "let in at the turnstile" (+2). Without one it winds
+//    round their ankle, CLUNK, and holds them for Held ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,6 +54,9 @@ namespace OpenSeas
         public const int RayLooks = 2;
         static readonly string[] Cleans = { "OS_PitSting", "OS_PitLamprey" };
         public const string DrainDef = "Fish_Pit_DrainShark";
+        public const string TurnstileDef = "Fish_Pit_TurnstileEel";
+        public const int Held = 240;
+        static readonly IntRange Change = new IntRange(12, 40);
 
         public static void Tick(Map map)
         {
@@ -78,6 +86,8 @@ namespace OpenSeas
                 }
                 if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
             }
+            try { Turnstiles(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile eel: " + e, 81224131); }
             try { Chlorine(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine ray: " + e, 81224130); }
             if (!mem.lidoClosed && GenLocalDate.HourOfDay(map) == CloseHour)
@@ -166,15 +176,52 @@ namespace OpenSeas
             return false;
         }
 
-        // ---------------------------------------------------------------- chlorine (round 745)
-        static void Chlorine(Map map, PitMapMemory mem)
+        static List<Pawn> Alive(Map map, string defName)
         {
-            var rays = new List<Pawn>();
+            var found = new List<Pawn>();
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
-                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == RayDef) rays.Add(f);
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName) found.Add(f);
             }
+            return found;
+        }
+
+        // ---------------------------------------------------------------- the turnstiles (round 746)
+        static void Turnstiles(Map map, PitMapMemory mem)
+        {
+            List<Pawn> eels = Alive(map, TurnstileDef);
+            if (eels.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.turnstiled.Contains(p.thingIDNumber)) continue;
+                Pawn eel = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, Reach + 1f)) { eel = eels[i]; break; }
+                if (eel == null) continue;
+                mem.turnstiled.Add(p.thingIDNumber);
+                if (PitStation.Board(p))
+                {
+                    int n = Change.RandomInRange;
+                    Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    silver.stackCount = n;
+                    GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
+                    PitThoughts.Give(p, "OS_PitThought_Turnstile");
+                    MoteMaker.ThrowText(eel.DrawPos, map, "*click*", 3f);
+                    Messages.Message("A turnstile eel at the drowned lido looked at " + p.LabelShort + "'s ticket from the drowned station, and clicked round, and let them through. The coin box under it, rusted open these many years, spilled out " + n + " silver at their feet: everybody's change.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(Held, eel, false, false);
+                    MoteMaker.ThrowText(eel.DrawPos, map, "*CLUNK*", 3f);
+                    Messages.Message("A turnstile eel at the drowned lido wound round " + p.LabelShort + "'s ankle, CLUNK, and held on. No ticket, no entry. (A ticket from the drowned station would do.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- chlorine (round 745)
+        static void Chlorine(Map map, PitMapMemory mem)
+        {
+            List<Pawn> rays = Alive(map, RayDef);
             if (rays.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {

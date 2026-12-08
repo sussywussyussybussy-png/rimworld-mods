@@ -112,7 +112,8 @@ namespace OpenSeas
         public bool lidoClosed;
         public bool iceUp;
         public Dictionary<int, int> rayNear = new Dictionary<int, int>();    // round 745: diver -> looks beside a chlorine ray
-        public List<int> chlorinated = new List<int>();                                                    // round 744: the lido café has opened this dive                                              // round 743: the closing bell has rung this dive                         // round 741: divers who have blown the lifeguard's whistle this dive                            // divers who have dived this dive                                                  // 0 not yet, 1 in, 2 lifted                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
+        public List<int> chlorinated = new List<int>();
+        public List<int> turnstiled = new List<int>();    // round 746: divers a turnstile eel has dealt with                                                    // round 744: the lido café has opened this dive                                              // round 743: the closing bell has rung this dive                         // round 741: divers who have blown the lifeguard's whistle this dive                            // divers who have dived this dive                                                  // 0 not yet, 1 in, 2 lifted                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -321,6 +322,8 @@ namespace OpenSeas
             if (rayNear == null) rayNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref chlorinated, "osChlorinated", LookMode.Value);
             if (chlorinated == null) chlorinated = new List<int>();
+            Scribe_Collections.Look(ref turnstiled, "osTurnstiled", LookMode.Value);
+            if (turnstiled == null) turnstiled = new List<int>();
             Scribe_Collections.Look(ref whistled, "osWhistled", LookMode.Value);
             if (whistled == null) whistled = new List<int>();
             Scribe_Collections.Look(ref dived, "osDived", LookMode.Value);

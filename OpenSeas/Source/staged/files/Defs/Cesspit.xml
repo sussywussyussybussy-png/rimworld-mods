@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Turnstile</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>let in at the turnstile</label>
+        <description>I showed my ticket to an eel and it let me in, click, and a whole coin box of change came out. Nobody has paid at that turnstile in a hundred years, and I did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Chlorine</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -8926,7 +8938,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TurnstileEel</defName>
     <label>turnstile eel</label>
-    <description>A steel-grey eel banded in brass, that winds through the drowned lido's turnstiles at night, click, click, click, letting nobody in.\n\nFound nowhere but the cesspit. Firm and metallic-sweet. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A steel-grey eel banded in brass, that winds through the drowned lido's turnstiles at night, click, click, click, letting nobody in without a ticket. Show it a ticket from the drowned station and it clicks round and lets you through; come without one and it winds round your ankle and holds on.\n\nFound nowhere but the cesspit. Firm and metallic-sweet. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TurnstileEel</texPath>
     </graphicData>

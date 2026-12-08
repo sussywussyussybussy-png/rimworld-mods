@@ -386,7 +386,7 @@ namespace OpenSeas
 
         // ---------------------------------------------------------------- all aboard (round 724)
         // A ticket to get on: a season ticket is shown, a platform ticket is used up.
-        static bool Board(Pawn p)
+        public static bool Board(Pawn p)
         {
             if (p.inventory == null) return false;
             ThingOwner held = p.inventory.innerContainer;

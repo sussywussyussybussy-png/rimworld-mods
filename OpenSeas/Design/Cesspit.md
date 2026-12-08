@@ -667,6 +667,10 @@ What it means for the build:
 - A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets
 - A wave machine switched on at three in the afternoon that pushes every creature in the pools one way
 - Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray
+- A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other
+- The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home
+- Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
+- A high-diving championship scoreboard that remembers each colonist's best dive across all dives
 
 ## Done
 
@@ -1885,3 +1889,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 Chlorine rays in the drowned lido: a diver who keeps beside one for two looks has it glide over them, once a dive, and every jelly sting and pitch lamprey on them is removed.
 A new mood, "smell of swimming baths" (+2), and a message counting what was cleaned off.
 The chlorine ray's description says so.
+
+### Round 746, Turnstile eels
+Turnstile eels in the drowned lido: the first time a diver comes beside one in a dive, a ticket from the drowned station (season ticket shown, platform ticket used up) lets them through and the rusted coin box spills 12-40 silver at their feet, with a mood "let in at the turnstile" (+2).
+Without a ticket the eel winds round their ankle and holds them (a short stun).
+PitStation.Board is now public so the lido can check tickets the same way the train does.
