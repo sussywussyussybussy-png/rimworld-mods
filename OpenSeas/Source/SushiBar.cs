@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// TICKET IN THE POCKET (ticketShopped, ShopNear; in LookRound and Finished). A ticket holder who looks round (TAKE A
+// NUMBER) may instead, one time in four, wander over to whatever is for sale within twenty-five cells of the bar: a
+// visiting trader who can trade now, or the colony's orbital trade beacon. They look over the wares and buy nothing
+// (a note says so), but sit down in a better humour: their wait counts at half in the review, and the review says
+// they had a look at what was for sale. Once a sitting; not at a banquet.
+//
 // LIVERY (BarMap.DrawLivery; Livery_Apron.png). A bar with a house colour dresses its staff in it: while the host is
 // at their post (HostAtPost) and while the apprentice tends the second post (SecondAtPost), an apron of the house
 // colour is drawn over them. It is only drawn, not worn: it is no item, has no stats and nothing else sees it. It
@@ -2385,11 +2391,48 @@ namespace OpenSeas
         // TAKE A NUMBER
         List<int> ticketLooked = new List<int>();           // ticket holders who went to look at something (not saved)
         static readonly string[] sightNames = { "OS_FishTank", BarProgress.ShowTankName, "OS_FameScroll", "OS_GuestBook", "OS_TrophyBoard" };
+        // TICKET IN THE POCKET
+        List<int> ticketShopped = new List<int>();          // ticket holders who browsed what was for sale (not saved)
+        Thing ShopNear(out string what)
+        {
+            what = null;
+            foreach (Pawn t in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (t == null || t.Faction == null || t.Faction == Faction.OfPlayer || t.HostileTo(Faction.OfPlayer) || t.trader == null || !t.trader.CanTradeNow) continue;
+                if (!t.Position.InHorDistOf(Position, 25f) || t.Position.Fogged(Map)) continue;
+                what = t.LabelShort + "'s wares";
+                return t;
+            }
+            ThingDef beacon = DefDatabase<ThingDef>.GetNamedSilentFail("OrbitalTradeBeacon");
+            if (beacon != null)
+                foreach (Thing b in Map.listerThings.ThingsOfDef(beacon))
+                    if (b.Faction == Faction.OfPlayer && b.Position.InHorDistOf(Position, 25f)) { what = "the goods stacked by the trade beacon"; return b; }
+            return null;
+        }
         void LookRound(Pawn p)
         {
             if (p.CurJobDef == JobDefOf.Goto) return;
             bool far = !p.Position.InHorDistOf(Position, 12f);
             if (!far && !Rand.Chance(0.2f)) return;
+            if (!far && !BanquetOn && !ticketShopped.Contains(p.thingIDNumber) && Rand.Chance(0.25f))
+            {
+                try
+                {
+                    string what;
+                    Thing shop = ShopNear(out what);
+                    IntVec3 by;
+                    Map m = Map;
+                    if (shop != null && shop != p && CellFinder.TryFindRandomCellNear(shop.Position, m, 2, delegate(IntVec3 c) { return c.Standable(m) && !c.Fogged(m) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out by))
+                    {
+                        p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, by), JobCondition.InterruptForced, null, false, true);
+                        MoteMaker.ThrowText(p.DrawPos, m, "Number in hand: looks over " + what + ", buys nothing", new Color(0.95f, 0.9f, 0.7f), 4f);
+                        if (ticketShopped.Count > 40) ticketShopped.RemoveRange(0, 20);
+                        ticketShopped.Add(p.thingIDNumber);
+                        return;
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] ticket in the pocket: " + e, 81223892); }
+            }
             Thing sight = null; float best = 0f;
             for (int n = 0; n < sightNames.Length; n++)
             {
@@ -11181,6 +11224,7 @@ namespace OpenSeas
             try { hotSake = pourSake && !BanquetOn && HotSake && Sake() != null; }      // HOT SAKE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hot sake: " + e, 81223623); }
             if (hotSake) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
+            if (ticketShopped.Remove(diner.thingIDNumber) && !BanquetOn) { waited /= 2; why += ", having had a look at what was for sale while they waited"; }      // TICKET IN THE POCKET
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
             else if (waited > 1200 && Collected) { collectedUsed = true; why += ", after a long wait that " + (host != null ? host.LabelShort : "the host") + ", collected, carried off without a ripple"; }
