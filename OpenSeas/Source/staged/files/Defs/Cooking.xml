@@ -8054,4 +8054,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     <passability>PassThroughOnly</passability>
   </ThingDef>
 
+
+  <!-- THE TRICK SHOWS (round 498; BarWorld.TrickShown): a dish made after one's trick went on the scroll of names. -->
+  <ThoughtDef>
+    <defName>OS_TrickOnTheScroll</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>my trick, on the scroll</label>
+        <description>I showed them how, and now there is a dish on the scroll of names that would not be there without it. They did the cooking. Still.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

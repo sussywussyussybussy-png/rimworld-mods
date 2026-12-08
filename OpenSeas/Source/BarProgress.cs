@@ -323,6 +323,32 @@ namespace OpenSeas
         // ten days. Once a day at most, a map.
         public int teachDay = -1;
 
+        // THE TRICK SHOWS (trickTo, trickFrom; set in Teach; TrickFor and TrickShown from Building_SushiBar.Finished's
+        // scroll note; OS_TrickOnTheScroll). The cook who was shown a trick carries it into their next named dish to be
+        // written on the scroll of names: its line reads "cooked by X after a trick of Y's". The teacher has a small share
+        // of its praise: a good memory, a little Cooking learned from seeing it work, and a note over them. Then the trick
+        // is spent; a new one shown before it is used replaces it. Saved.
+        public string trickTo, trickFrom;
+        public string TrickFor(string cook)
+        {
+            return !cook.NullOrEmpty() && cook == trickTo && !trickFrom.NullOrEmpty() ? " after a trick of " + trickFrom + "'s" : "";
+        }
+        public void TrickShown(string dish, Map map)
+        {
+            string teacher = trickFrom, pupil = trickTo;
+            trickTo = null; trickFrom = null;
+            Pawn t = null;
+            if (map != null) foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == teacher) { t = c; break; }
+            if (t != null)
+            {
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TrickOnTheScroll");
+                if (th != null && t.needs != null && t.needs.mood != null) t.needs.mood.thoughts.memories.TryGainMemory(th);
+                if (t.skills != null) t.skills.Learn(SkillDefOf.Cooking, 400f, false, false);
+                MoteMaker.ThrowText(t.DrawPos, map, "My trick, on the scroll", new Color(1f, 0.95f, 0.7f), 4f);
+            }
+            Messages.Message("\"" + dish + "\" is on the scroll of names, cooked by " + pupil + " after a trick of " + teacher + "'s. " + teacher + " has a share of the praise.", t != null ? new LookTargets(t) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
+
         static bool AtLooseEnd(Pawn p)
         {
             if (p == null || !p.Spawned || p.Downed || p.Drafted || p.InMentalState || !p.Awake()) return false;
@@ -353,6 +379,7 @@ namespace OpenSeas
                 }
                 if (!kitchen || !Rand.Chance(0.25f)) continue;
                 teachDay = day;
+                trickTo = b.LabelShort; trickFrom = a.LabelShort;      // THE TRICK SHOWS
                 if (b.skills != null) b.skills.Learn(SkillDefOf.Cooking, 1500f, false, false);
                 ThoughtDef shown = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ShownATrick");
                 if (shown != null)
@@ -655,6 +682,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref offUntil, "offUntil", -1);
             Scribe_Values.Look(ref offQuadrum, "offQuadrum", -1);
             Scribe_Values.Look(ref teachDay, "teachDay", -1);
+            Scribe_Values.Look(ref trickTo, "osTrickTo");
+            Scribe_Values.Look(ref trickFrom, "osTrickFrom");
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");

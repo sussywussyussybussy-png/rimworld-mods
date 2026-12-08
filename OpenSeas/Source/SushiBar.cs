@@ -12959,9 +12959,12 @@ namespace OpenSeas
                 string scrollCook = dining == null ? null : dining.cookName;
                 // THE DINER SIGNS TOO (FameScroll.cs): the critic or a magnate who gives five stars signs beside the name
                 bool signs = stars >= 5f && (critic || purse == Diners.Magnate);
+                string trick = scrollWorld == null ? "" : scrollWorld.TrickFor(scrollCook);      // THE TRICK SHOWS (BarProgress.cs)
+                bool noted = false;
                 if (scrollWorld != null && !dishName.NullOrEmpty())
-                    if (scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + (HouseColourNow > 0 ? " under the " + HouseColourNames[HouseColourNow] + " crest" : "") + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : "") + (signs ? BarWorld.SignedMark + diner.LabelShort + (critic ? ", the critic" : ", a magnate") : "")) && signs)
+                    if ((noted = scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + trick + ", ") + "eaten by " + diner.LabelShort + " at " + Label + (HouseColourNow > 0 ? " under the " + HouseColourNames[HouseColourNow] + " crest" : "") + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : "") + (signs ? BarWorld.SignedMark + diner.LabelShort + (critic ? ", the critic" : ", a magnate") : ""))) && signs)
                         Messages.Message(diner.LabelShort + (critic ? ", the critic," : ", a magnate,") + " has signed the scroll of names beside \"" + dishName + "\". A signed name is worth two points of beauty.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                if (noted && trick.Length > 0) scrollWorld.TrickShown(dishName, Map);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             try
