@@ -27,6 +27,10 @@
 //    FollowLooks looks running is led to a cage, the nearest unopened one to the wrasse (keeperCage, once a dive). That
 //    cage, opened, has the keeper's keys in it (OS_PitKeeperKeys), always: a diver carrying the keys opens any cage in
 //    the drowned menagerie in one look, by day or by night.
+//  - FED AT SEVEN (round 716, Feed). At night a menagerie tiger shark that comes within FeedReach of a diver carrying
+//    raw meat (or fish) takes the meat instead of the diver: up to FeedAmount is gone from the diver's pack, and the
+//    shark, fed, drifts off full (stunned Full ticks). "fed the man-eater" (+2), once a dive each; at seven in the
+//    evening exactly it is on time, the way it was always fed, and the thought is the better one (+4).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,6 +66,8 @@ namespace OpenSeas
             }
             if (night)
             {
+                try { Feed(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the man-eater: " + e, 81224106); }
                 try { Bars(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a bars eel: " + e, 81224104); }
             }
@@ -254,6 +260,48 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KeysDef);
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
             Messages.Message(p.LabelShort + " has opened the cage the keeper wrasse led them to, and there's nothing in it but straw and, on a nail at the back, a big iron ring of keys, every one with a little brass tag: the keeper's keys. Whoever carries them can open any cage here at once, day or night.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const float FeedReach = 3f;
+        public const int FeedAmount = 5, Full = 2500, Seven = 19;
+
+        static Thing Meat(Pawn p)
+        {
+            if (p.inventory == null) return null;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++) if (inv[i].def.IsMeat || inv[i].def.defName.StartsWith("Fish_")) return inv[i];
+            return null;
+        }
+
+        static void Feed(Map map, PitMapMemory mem)
+        {
+            var sharks = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == SharkDef && f.stances != null && f.stances.stunner != null && !f.stances.stunner.Stunned) sharks.Add(f);
+            }
+            if (sharks.Count == 0) return;
+            bool onTime = GenLocalDate.HourOfDay(map) == Seven;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                FishPawn shark = null;
+                for (int i = 0; i < sharks.Count; i++) if (!sharks[i].stances.stunner.Stunned && sharks[i].Position.InHorDistOf(p.Position, FeedReach)) { shark = sharks[i]; break; }
+                if (shark == null) continue;
+                Thing meat = Meat(p);
+                if (meat == null) continue;
+                string what = meat.LabelNoCount;
+                int n = Math.Min(FeedAmount, meat.stackCount);
+                if (n >= meat.stackCount) meat.Destroy(DestroyMode.Vanish); else meat.SplitOff(n).Destroy(DestroyMode.Vanish);
+                shark.stances.stunner.StunFor(Full, null, false, false, false);
+                if (shark.mindState != null && shark.mindState.mentalStateHandler != null && shark.InMentalState) shark.mindState.mentalStateHandler.CurState.RecoverFromState();
+                MoteMaker.ThrowText(shark.DrawPos, map, onTime ? "*fed at seven*" : "*gulp*", 3.5f);
+                if (mem.fedShark.Contains(p.thingIDNumber)) continue;
+                mem.fedShark.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_FedManEater", onTime ? 1 : 0);
+                Messages.Message("The man-eater came at " + p.LabelShort + " out of the dark of the drowned menagerie, and " + p.LabelShort + " held out the " + what + " from their pack, and it took that instead, and went off with it, slow and full" + (onTime ? ". It was seven o'clock exactly: feeding time, the way it was always fed, and it seemed to know." : ". It's fed at seven, by the board; it was hungry early."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static FishPawn Spawn(string defName, Map map, IntVec3 at)

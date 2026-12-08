@@ -78,7 +78,8 @@ namespace OpenSeas
         public List<int> grabbedBar = new List<int>();                       // round 714: divers who have grabbed a bars eel by mistake this dive
         public bool toldEscape;
         public Dictionary<int, int> keeperFollow = new Dictionary<int, int>();  // round 715: diver -> looks following a keeper wrasse
-        public int keeperCage = -1;                                              // the cage the keeper led a diver to, this dive
+        public int keeperCage = -1;
+        public List<int> fedShark = new List<int>();                            // round 716: divers who have fed the man-eater this dive                                              // the cage the keeper led a diver to, this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -242,6 +243,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref keeperFollow, "osKeeperFollow", LookMode.Value, LookMode.Value);
             if (keeperFollow == null) keeperFollow = new Dictionary<int, int>();
             Scribe_Values.Look(ref keeperCage, "osKeeperCage", -1);
+            Scribe_Collections.Look(ref fedShark, "osFedShark", LookMode.Value);
+            if (fedShark == null) fedShark = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

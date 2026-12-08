@@ -1576,6 +1576,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_FedManEater</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fed the man-eater</label>
+        <description>The menagerie's man-eater came at me in the dark and I gave it what was in my pack instead of me, and it took it, and went. My hands are still shaking. I'm pleased with myself.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>fed the man-eater at seven</label>
+        <description>Fed at seven, the board said, and it was seven, and I fed it, the way somebody used to every night. It took it from my hand like it remembered. I'll never forget that.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
