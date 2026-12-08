@@ -2073,6 +2073,24 @@ def fairticket():
         im.save(OUT + 'PitFairTicket/PitFairTicket' + suffix + '.png')
 
 
+def menagerieboard():
+    # round 711: a long painted board on two short posts, red with a gold line round it, a row of cream curly letters
+    # (dashes and loops), wide (drawn for a 2x1 building)
+    S = 256
+    im = Image.new('RGBA', (S, 128), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for x in (52, 204):
+        d.rectangle([x - 6, 78, x + 6, 124], fill=(120, 86, 56, 255), outline=OUTLINE, width=3)
+    d.rounded_rectangle([12, 20, 244, 86], radius=10, fill=(190, 48, 44, 255), outline=OUTLINE, width=5)
+    d.rounded_rectangle([22, 28, 234, 78], radius=6, outline=(222, 184, 80, 255), width=3)
+    import random
+    r = random.Random(711)
+    for k in range(13):
+        x = 36 + k * 15
+        if r.random() < 0.4: d.arc([x, 40, x + 12, 66], 0, 330, fill=(244, 232, 200, 255), width=3)
+        else: d.line([(x, 64), (x + 6, 42), (x + 12, 64)], fill=(244, 232, 200, 255), width=3)
+    im.save(OUT + 'PitMenagerieBoard.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2101,5 +2119,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'menagerieboard', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

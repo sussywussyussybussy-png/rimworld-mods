@@ -608,6 +608,9 @@ What it means for the build:
 - Old jumbo alive lies down in front of the biggest cage; opening that cage for it lets it in, and it leaves something behind.
 - A painted board brought home, THE MERMAID (GENUINE), as a sign for the sushi bar.
 - Peanut crabs at the sushi bar as bar snacks, salted.
+- Every board at the bar at once: eight different boards near the bar make it a sideshow, and the bar gets a rush of curious diners.
+- THE MERMAID (GENUINE): a one-in-a-hundred cage that really does have a mermaid in it, who says nothing and goes.
+- Boards as currency with the drowned company (the theatre): they buy them for scenery.
 
 ## Done
 
@@ -1658,3 +1661,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - By day: keeper wrasse, peanut crab, sawdust flounder. At night: escapologist octopus, bars eel, menagerie tiger shark (hunts divers, 3 to 7). The rare visitor is old jumbo, a vast old grey seal. All seven with art, map sprites and tasting notes (three descriptions reworded to match the art).
 - New PitMenagerie.cs: by day a diver who works at a cage's lock three looks gets it open, each cage once a dive. About half the time something small is inside, not what the board says, and it swims away ("let something out of its cage", +3, stacking to three at half); about one time in eight it is the man-eater, a tiger shark, out in daylight and hunting (a letter); otherwise only straw. At night the locks can't be worked.
 - Cesspit.md's strata plan: the menagerie struck; next the drowned railway station (720), then the drowned lighthouse (730).
+
+### Round 711, the painted menagerie board
+- The painted board: a cage opened in the drowned menagerie gives up its painted board about one time in three (PitMenagerie.Board), minified at the cage and keeping its words (THE MERMAID (GENUINE), THE TWO-HEADED COD, THE WORLD'S SMALLEST WHALE...), shown in its label: a menagerie board (OS_PitMenagerieBoard, Building_PitMenagerieBoard, 2x1, Beauty 8; found, not built).
+- At the sushi bar (PitMenagerie.Sign, hooked into SushiBar's review): a menagerie board within the bar's reach brings diners in to see the thing it names (+0.1), and the review says what the board said.
+- Art: PitMenagerieBoard, a long red board on two posts with a gold line and cream curly letters.

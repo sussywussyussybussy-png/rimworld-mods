@@ -9,6 +9,9 @@
 //    menagerie's day creatures, which comes out and swims off ("let something out of its cage", +3, stacking to three
 //    at half); one time in ManEater it is the man-eater, a tiger shark, and it is out, now, in daylight; otherwise the
 //    cage is empty but for straw. At night the locks are too dark to work (toldMenagerie, once a dive).
+//  - THE PAINTED BOARD (round 711, Board, Sign). A cage opened by day gives up its painted board one time in BoardOdds
+//    (OS_PitMenagerieBoard, minified at the cage, keeping its words): Beauty 8 at home; and set up within the sushi
+//    bar's reach it brings diners in (+0.1, from SushiBar's review), to see THE MERMAID (GENUINE), which isn't there.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,6 +65,37 @@ namespace OpenSeas
             }
         }
 
+        public const string BoardDef = "OS_PitMenagerieBoard";
+        public const float BoardOdds = 0.35f, SignStars = 0.1f;
+
+        static void Board(Pawn p, Map map, Thing cage, string words)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (def == null) return;
+            Building_PitMenagerieBoard b = ThingMaker.MakeThing(def) as Building_PitMenagerieBoard;
+            if (b == null) return;
+            b.words = words;
+            GenPlace.TryPlaceThing(def.Minifiable ? MinifyUtility.MakeMinified(b) : (Thing)b, cage.Position, map, ThingPlaceMode.Near);
+            Messages.Message("The painted board over the cage, " + words + ", came away in " + p.LabelShort + "'s hands as the door opened. It could go home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // from SushiBar's review: a menagerie board within the bar's reach
+        public static float Sign(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_PitMenagerieBoard b = all[i] as Building_PitMenagerieBoard;
+                if (b == null || !b.Spawned || !b.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", having come in under a painted board that says " + (b.words ?? "THE SEA SERPENT") + ", to see it; it wasn't there, but the sushi was, and that was nearly as good";
+                return SignStars;
+            }
+            return 0f;
+        }
+
         static FishPawn Spawn(string defName, Map map, IntVec3 at)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -81,6 +115,11 @@ namespace OpenSeas
         {
             string board = Boards[Rand.Range(0, Boards.Length)];
             MoteMaker.ThrowText(cage.DrawPos, map, "*creak*", 3f);
+            if (Rand.Chance(BoardOdds))
+            {
+                try { Board(p, map, cage, board); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a menagerie board: " + e, 81224100); }
+            }
             float roll = Rand.Value;
             if (roll < ManEater)
             {
@@ -98,5 +137,19 @@ namespace OpenSeas
             }
             Messages.Message(p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says " + board + ". Inside there's only straw, and a dent in it, as if something lay there a long time, and got out.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
+    }
+
+    // a painted board off a menagerie cage (round 711)
+    public class Building_PitMenagerieBoard : Building
+    {
+        public string words;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref words, "osBoardWords", null);
+        }
+
+        public override string LabelNoCount { get { return words.NullOrEmpty() ? base.LabelNoCount : base.LabelNoCount + ": " + words; } }
     }
 }
