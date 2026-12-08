@@ -701,6 +701,9 @@ What it means for the build:
 - The floors below the bargain basement having stranger bins each floor down: odd gloves, then lids without jars, then returns brought back by the sea
 - A closing-down sale on the last round of the store: everything on every floor free, for one dive
 - A loyalty card stamped every ride, full at ten, swapped for a store gift at the top
+- A diver wearing the badge being asked for help by the price-tag squids and hatbox snails, and finding things for them (small finds)
+- After the grotto seal is killed, the grotto stays empty for a season and the presents stop
+- A "staff room" behind a door in the store where badge-carriers can rest and recover air
 
 ## Done
 
@@ -1964,3 +1967,8 @@ I put the hiding on the night creature because the store's only hunter, the floo
 ### Round 754, Everything must go
 Everything must go: the first escalator ride in a dive that lands on the drowned department store's bargain basement or deeper finds a bargain bin, and the diver picks up one bargain for nothing (2 components, 2 medicine, 25 cloth, 8 chocolate, a parka or a cowboy hat), its price tag crossed out three times down to FREE.
 At home, a price-tag squid in stock by the sushi bar puts up a specials board, everything reduced and reduced again (a new review hook, +0.1 stars). The squid's description says so.
+
+### Round 755, Staff only
+Staff only: a floorwalker shark, butchered, leaves its name badge (a new item with its own icon: FLOORWALKER, MAY I HELP YOU?). A diver carrying it, on any layer, is staff, and no floorwalker shark turns on them (a new check in PitHunt).
+The grotto seal, butchered, leaves its sack: three grotto presents, none with the butcher's name on, and every colonist but psychopaths is "the grotto seal is dead" (-3 for four days), with a message.
+Both creatures' descriptions say so.

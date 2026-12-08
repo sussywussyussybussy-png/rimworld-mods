@@ -190,6 +190,7 @@ namespace OpenSeas
                     if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)
                     if (PitLido.Guarded(d, f, map)) continue;               // the lifeguard, and the lifeguard's whistle (round 741)
                     if (PitStore.AmongCoats(d, f, map)) continue;           // standing still among the fur coats (round 753)
+                    if (PitStore.Staff(d, f, map)) continue;                // the floorwalker's badge (round 755)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

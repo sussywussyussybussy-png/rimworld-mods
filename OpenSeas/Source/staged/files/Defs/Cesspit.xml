@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SealDead</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the grotto seal is dead</label>
+        <description>Somebody killed the seal in the grotto at the bottom of the department store, the one that asked you what you wanted. There was a sack of presents in it, with names on. I feel about seven years old and very sad.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Posed</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9149,7 +9161,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FloorwalkerShark</defName>
     <label>floorwalker shark</label>
-    <description>A long dark shark, charcoal-grey, with pale tips to its fins like a floorwalker's shirt cuffs, that patrols the drowned department store's aisles at night in long slow lines, and does not care for anyone in the shop after hours.\n\nFound nowhere but the cesspit. Dark and strong; staff only. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A long dark shark, charcoal-grey, with pale tips to its fins like a floorwalker's shirt cuffs, that patrols the drowned department store's aisles at night in long slow lines, and does not care for anyone in the shop after hours. Its name badge, carried, makes a diver staff.\n\nFound nowhere but the cesspit. Dark and strong; staff only. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FloorwalkerShark</texPath>
     </graphicData>
@@ -9161,7 +9173,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GrottoSeal</defName>
     <label>grotto seal</label>
-    <description>A vast old seal, deep red, flecked all over with white like snow, with a white chest and long white whiskers, that very rarely sits in the drowned department store's grotto at the back of the toy floor, among the paper snow, as if waiting for someone to come and tell it what they want. Sit by it a while and it asks you what you want, and gives you a present, unless you have been naughty.\n\nFound nowhere but the cesspit. Rich and warm; tastes of cinnamon, somehow. Found nowhere but the drowned department store, very rarely, below the unbottom.</description>
+    <description>A vast old seal, deep red, flecked all over with white like snow, with a white chest and long white whiskers, that very rarely sits in the drowned department store's grotto at the back of the toy floor, among the paper snow, as if waiting for someone to come and tell it what they want. Sit by it a while and it asks you what you want, and gives you a present, unless you have been naughty. Cut open, it has a sack of presents, with names on.\n\nFound nowhere but the cesspit. Rich and warm; tastes of cinnamon, somehow. Found nowhere but the drowned department store, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrottoSeal</texPath>
     </graphicData>
@@ -11788,6 +11800,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <tradeability>Sellable</tradeability>
     <statBases>
       <MarketValue>120</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <!-- round 755: the floorwalker shark's name badge (PitKeepsakes, PitStore) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFloorwalkerBadge</defName>
+    <label>floorwalker's badge</label>
+    <description>A brass name badge, oval, on a pin, engraved FLOORWALKER and under that MAY I HELP YOU?, found in a floorwalker shark from the drowned department store. There is no name on it. There never was.\n\nA diver carrying it, on any layer of the cesspit, is staff: no floorwalker shark turns on them.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFloorwalkerBadge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
       <Mass>0.05</Mass>
       <MaxHitPoints>60</MaxHitPoints>
       <Flammability>0</Flammability>

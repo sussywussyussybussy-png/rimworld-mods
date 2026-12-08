@@ -30,6 +30,11 @@
 //    (BargainFloor) finds a bargain bin (bargained): one of Bargains, a price tag on it crossed out and crossed out
 //    again, picked up for nothing. At home, a price-tag squid in stock by the sushi bar puts up a specials board,
 //    everything marked down (Specials, a review hook): SpecialStars.
+//  - STAFF ONLY (round 755). A floorwalker shark, butchered (PitKeepsakes), leaves its name badge
+//    (OS_PitFloorwalkerBadge): a diver carrying it, on any layer, is staff, and no floorwalker shark turns on them
+//    (Staff, from PitHunt). The grotto seal, butchered, leaves its sack (Sack): SackPresents grotto presents, every one
+//    with a name on it, none of them the butcher's; and every colonist but the hard-hearted is "the grotto seal is
+//    dead" (-3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -51,6 +56,8 @@ namespace OpenSeas
         public const string MannequinDef = "Fish_Pit_MannequinCrab", CoatDef = "Fish_Pit_FurCuttle";
         public const int PoseLooks = 2;
         public const int BargainFloor = 4;
+        public const string BadgeDef = "OS_PitFloorwalkerBadge", FloorwalkerDef = "Fish_Pit_FloorwalkerShark";
+        public const int SackPresents = 3;
         public const string TagSquidDef = "Fish_Pit_PriceTagSquid";
         public const float SpecialStars = 0.1f;
         static readonly string[] Bargains = { "ComponentIndustrial", "MedicineIndustrial", "Cloth", "Chocolate", "Apparel_Parka", "Apparel_CowboyHat" };
@@ -298,6 +305,33 @@ namespace OpenSeas
                 return SpecialStars;
             }
             return 0f;
+        }
+
+        // ---------------------------------------------------------------- staff only (round 755)
+        public static bool Staff(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || f.Fish == null || f.Fish.defName != FloorwalkerDef || d.inventory == null) return false;
+            ThingOwner held = d.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != BadgeDef) continue;
+                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(f.DrawPos, map, "*nods*", 2f);
+                return true;
+            }
+            return false;
+        }
+
+        public static void Sack(Pawn seal, List<Thing> made)
+        {
+            ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PresentDef);
+            if (pd != null) for (int i = 0; i < SackPresents; i++) made.Add(ThingMaker.MakeThing(pd));
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned)
+                {
+                    if (c.story != null && c.story.traits != null && c.story.traits.HasTrait(TraitDefOf.Psychopath)) continue;
+                    PitThoughts.Give(c, "OS_PitThought_SealDead");
+                }
+            Messages.Message("Cut open, the grotto seal from the drowned department store had a sack in it, or under it, red, tied at the neck, and in the sack were presents, wrapped, each with a name on its tag in careful brown ink. None of them is the name of whoever did the cutting. Word has got round the colony, and most of them would rather not have known.", seal != null && seal.Spawned ? new LookTargets(seal) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
