@@ -7484,4 +7484,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       <li>OS_FineDining</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <!-- SAVING UP (SushiBar.cs): a hundred silver of real tips spent on something for themselves. -->
+  <ThoughtDef>
+    <defName>OS_BoughtWithTips</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bought it with my tips</label>
+        <description>I put the coins from the jar by, night after night, and spent them on something just for me. Every bit of it was earned at that counter.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -110,6 +110,13 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// SAVING UP (savedNames, savedSums; SaveUp, from JarShare; OS_BoughtWithTips). With the real tips jar on, each
+// member of staff keeps count of the coin the jar has put down by their bed. Once it comes to a hundred silver,
+// they go and spend it: a hundred silver is taken from beside their bed (if the haulers have carried most of it
+// off, they find they had not saved after all, and the count starts again), and in its place lies something
+// they have bought themselves: a small piece of clothing, or now and then a small sculpture. A message says
+// what, and they are pleased with it for some days. Only coin counts, not the paper shares.
+//
 // THE STRONGBOX (OS_Strongbox; BarProgress.StrongboxNear; boxSilver; in Pay, TakeFromTill and ClosedUp). With a
 // strongbox within six cells of the bar, the takings go into it as they are paid rather than onto the floor by the
 // counter. When the bar is wiped down for the night the box is emptied: its silver is set down beside it for the
@@ -4297,6 +4304,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref platesFled, "platesFled");
             Scribe_Values.Look(ref choirTold, "choirTold");
             Scribe_Values.Look(ref boxSilver, "boxSilver");
+            Scribe_Collections.Look(ref savedNames, "savedNames", LookMode.Value);
+            Scribe_Collections.Look(ref savedSums, "savedSums", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (savedNames == null) savedNames = new List<string>(); if (savedSums == null) savedSums = new List<int>(); if (savedSums.Count != savedNames.Count) { savedNames.Clear(); savedSums.Clear(); } }
             Scribe_Values.Look(ref fishOrderDay, "fishOrderDay", -1);
             Scribe_Values.Look(ref glowUntil, "glowUntil", -1);
             Scribe_Values.Look(ref glowFish, "glowFish");
@@ -5769,6 +5779,73 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // SAVING UP
+        public List<string> savedNames = new List<string>();
+        public List<int> savedSums = new List<int>();
+        public const int SavingFor = 100;
+        void SaveUp(Pawn p, int n, IntVec3 bedAt)
+        {
+            if (p == null || n <= 0) return;
+            if (savedNames == null) savedNames = new List<string>();
+            if (savedSums == null) savedSums = new List<int>();
+            int at = savedNames.IndexOf(p.LabelShort);
+            if (at < 0) { savedNames.Add(p.LabelShort); savedSums.Add(0); at = savedNames.Count - 1; }
+            savedSums[at] += n;
+            if (savedSums[at] < SavingFor) return;
+            savedSums[at] -= SavingFor;
+            // the coin must still be there to be spent
+            int found = 0;
+            List<Thing> lying = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bedAt, 2.9f, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> things = c.GetThingList(Map);
+                for (int i = 0; i < things.Count; i++) if (things[i].def == ThingDefOf.Silver) { lying.Add(things[i]); found += things[i].stackCount; }
+            }
+            if (found < SavingFor / 2) { savedSums[at] = 0; return; }
+            int left = Mathf.Min(SavingFor, found);
+            for (int i = 0; i < lying.Count && left > 0; i++)
+            {
+                int k = Mathf.Min(left, lying[i].stackCount);
+                if (k >= lying[i].stackCount) lying[i].Destroy(DestroyMode.Vanish);
+                else { Thing part = lying[i].SplitOff(k); if (!part.Destroyed) part.Destroy(DestroyMode.Vanish); }
+                left -= k;
+            }
+            Thing bought = Treat();
+            if (bought == null) return;
+            GenPlace.TryPlaceThing(bought, bedAt, Map, ThingPlaceMode.Near);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BoughtWithTips");
+            if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+            Messages.Message(p.LabelShort + " has saved a hundred silver out of the tips jar and spent it on " + Find.ActiveLanguageWorker.WithIndefiniteArticle(bought.LabelNoCount) + ". It is by their bed.", new LookTargets(bought), MessageTypeDefOf.PositiveEvent, false);
+        }
+        static Thing Treat()
+        {
+            ThingDef sculpt = DefDatabase<ThingDef>.GetNamedSilentFail("SculptureSmall");
+            if (sculpt != null && Rand.Chance(0.3f))
+            {
+                Thing s = ThingMaker.MakeThing(sculpt, sculpt.MadeFromStuff ? GenStuff.RandomStuffFor(sculpt) : null);
+                CompQuality q = s.TryGetComp<CompQuality>();
+                if (q != null) q.SetQuality(QualityUtility.GenerateQualityTraderItem(), ArtGenerationContext.Outsider);
+                CompArt art = s.TryGetComp<CompArt>();
+                if (art != null) art.InitializeArt(ArtGenerationContext.Outsider);
+                return s.MakeMinified();
+            }
+            List<ThingDef> pick = new List<ThingDef>();
+            List<ThingDef> all = DefDatabase<ThingDef>.AllDefsListForReading;
+            for (int i = 0; i < all.Count; i++)
+            {
+                ThingDef d = all[i];
+                if (!d.IsApparel || d.tradeability == Tradeability.None || d.techLevel > TechLevel.Industrial) continue;
+                if (d.BaseMarketValue < 30f || d.BaseMarketValue > 200f || d.destroyOnDrop) continue;
+                pick.Add(d);
+            }
+            if (pick.Count == 0) return null;
+            ThingDef def = pick.RandomElement();
+            Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.RandomStuffFor(def) : null);
+            CompQuality cq = t.TryGetComp<CompQuality>();
+            if (cq != null) cq.SetQuality(QualityUtility.GenerateQualityTraderItem(), ArtGenerationContext.Outsider);
+            return t;
+        }
         // THE STRONGBOX
         public int boxSilver;
         void EmptyBox()
@@ -6365,6 +6442,8 @@ namespace OpenSeas
                         Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
                         s.stackCount = n;
                         GenPlace.TryPlaceThing(s, at, Map, ThingPlaceMode.Near);
+                        try { SaveUp(here[i], n, at); }          // SAVING UP
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] saving up: " + e, 81223820); }
                     }
                 }
                 line += (line.Length > 0 ? ", " : "") + here[i].LabelShort + " " + share.ToString("0.#") + " (" + plates[i] + (plates[i] == 1 ? " plate)" : " plates)");
