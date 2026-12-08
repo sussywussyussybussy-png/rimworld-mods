@@ -248,6 +248,8 @@ namespace OpenSeas
                 }
                 try { Swallowed.Belly(this, butcher, rarity, made); }        // SWALLOWED WHOLE (Swallowed.cs)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] what a fish had swallowed: " + e, 81223806); }
+                try { Ink.FromBody(this, made); }                             // INK (Ink.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] ink from a fish: " + e, 81223815); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] butchering a fish: " + e, 81223501); }
             return made;

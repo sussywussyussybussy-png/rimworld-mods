@@ -7356,4 +7356,95 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- INK (Ink.cs): squid ink from a butchered squid, octopus or bloated creature, and the black nigiri made with it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SquidInk</defName>
+    <label>squid ink</label>
+    <description>A little stoppered pot of ink from a squid, an octopus or anything else that squirts it, black and briny. At the sushi counter it turns nigiri ink-black: worth a quarter more, and critics either love it or hate it. It keeps twenty days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SquidInk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>20</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Make_InkNigiri</defName>
+    <label>make ink-black nigiri</label>
+    <description>Press slices of raw fish onto rice dyed black with a pot of squid ink. Ink-black nigiri is worth a quarter more, and critics either love it or hate it.</description>
+    <jobString>Making ink-black nigiri.</jobString>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+            <li>OS_Sashimi_Feeder</li>
+            <li>OS_Sashimi_Driller</li>
+            <li>OS_Sashimi_Envoy</li>
+            <li>OS_Sashimi_Crab</li>
+            <li>OS_Sashimi_God</li>
+            <li>OS_Sashimi_Gull</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_SquidInk</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_SquidInk</li>
+        <li>OS_Sashimi_Whale</li>
+        <li>OS_Sashimi_Feeder</li>
+        <li>OS_Sashimi_Driller</li>
+        <li>OS_Sashimi_Envoy</li>
+        <li>OS_Sashimi_Crab</li>
+        <li>OS_Sashimi_God</li>
+        <li>OS_Sashimi_Gull</li>
+      </thingDefs>
+      <categories>
+        <li>PlantFoodRaw</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Nigiri>1</OS_Dish_Nigiri>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

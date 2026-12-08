@@ -4252,6 +4252,7 @@ namespace OpenSeas
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
         public int shaveLeft;               // SHAVED ICE: bowls left in the block being shaved
         public bool lastLive;               // and whether it was cut from live fish (FRESHNESS ON THE PLATE)
+        public bool lastInked;              // INK (Ink.cs): and whether it was black with squid ink
         public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
@@ -9417,6 +9418,7 @@ namespace OpenSeas
             lastCook = cd == null ? null : cd.madeBy;
             lastGrade = cd == null ? FishGrade.Ordinary : cd.grade;
             lastLive = cd != null && cd.live;
+            lastInked = cd != null && cd.inked;         // INK
             if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             value = pick.MarketValue;
@@ -10105,6 +10107,16 @@ namespace OpenSeas
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
+            if (setDriver != null && setDriver.inked && !feast)
+            {
+                // INK (Ink.cs): a black plate; the reviewers love it or hate it
+                if (Critic.Is(diner) || Reviewers.Is(diner))
+                {
+                    if (Ink.Loves(diner)) { stars += 1f; why += ", and the ink-black plate delighted them"; }
+                    else { stars -= 1f; why += ", and the ink-black plate appalled them"; }
+                }
+                else { stars += 0.25f; why += ", the plate black with squid ink"; }
+            }
             try { if (!feast && ChoirOn && Rand.Chance(0.5f)) { stars += 0.25f; why += ", the glowing fish in the tank humming in the dark"; } }      // EEL CHOIR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the eel choir, the review: " + e, 81223814); }
             if (FishGlowing && !feast)
@@ -13892,6 +13904,7 @@ if (!DrawStars(bar, screen))
         bool menuAsked;
         public bool sawShow;                // THE COUNTER SHOW: they watched the host cook a rushed order
         public bool liveCut;                // their plate was cut from live fish
+        public bool inked;                  // INK: their plate was black with squid ink
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
@@ -13942,6 +13955,7 @@ if (!DrawStars(bar, screen))
             Scribe_Values.Look(ref cookName, "cookName");
             Scribe_Values.Look(ref specimen, "specimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref liveCut, "liveCut");
+            Scribe_Values.Look(ref inked, "inked");
             Scribe_Values.Look(ref tasted, "tasted");
             Scribe_Values.Look(ref readScroll, "readScroll");
             Scribe_Values.Look(ref snacked, "snacked");
@@ -14041,7 +14055,7 @@ if (!DrawStars(bar, screen))
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);

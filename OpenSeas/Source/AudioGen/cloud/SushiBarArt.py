@@ -2058,3 +2058,21 @@ def sea_coin():
 
 
 sea_coin()
+
+
+def squid_ink():
+    # INK: a small round clay pot, stoppered with cork, a black drip running down its side
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([150, 400, 362, 460], fill=(0, 0, 0, 70))
+    d.ellipse([140, 200, 372, 440], fill=(150, 110, 84, 255))                       # the pot
+    d.rounded_rectangle([210, 150, 302, 230], radius=16, fill=(150, 110, 84, 255))  # its neck
+    d.rounded_rectangle([216, 120, 296, 168], radius=12, fill=(196, 160, 110, 255)) # the cork
+    d.line([(280, 220), (286, 330)], fill=(12, 12, 18, 255), width=18)              # a black drip
+    d.ellipse([272, 318, 302, 348], fill=(12, 12, 18, 255))
+    d.arc([160, 220, 260, 330], 200, 260, fill=(190, 150, 120, 255), width=10)      # a shine
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SquidInk.png')
+
+
+squid_ink()

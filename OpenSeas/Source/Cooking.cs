@@ -26,6 +26,9 @@
 // (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
 // good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
+// INK (CompDish.inked; set in Judge when a pot of ink went in; Ink.cs): "ink-black" in the label, a quarter more
+// in price (StatPart_DishQuality), and stacks only with its like.
+//
 // THE MIMIC ON THE PLATE (CompDish.restless; set in Judge; SushiBar.PlatesWalk). A dish made from a fish whose
 // counterpart heals itself (mutant, hardy: Counterparts.Regenerates) or that was a phantom is "restless": its
 // flesh has not understood that it is dead. It is labelled so, stacks only with its like, and at a sushi bar it
@@ -249,6 +252,7 @@ namespace OpenSeas
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
         public bool restless;           // THE MIMIC ON THE PLATE: cut from a fish that heals itself, or a phantom
+        public bool inked;              // INK: made black with squid ink
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -265,6 +269,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref boat, "osBoat");
             Scribe_Values.Look(ref glazed, "osGlazed");
             Scribe_Values.Look(ref restless, "osRestless");
+            Scribe_Values.Look(ref inked, "osInked");
         }
 
         // A named dish says so wherever it is labelled.
@@ -272,6 +277,7 @@ namespace OpenSeas
         {
             if (glazed) label = "miso-glazed " + label;       // MISO-GLAZED FISH
             if (restless) label = "restless " + label;        // THE MIMIC ON THE PLATE
+            if (inked) label = "ink-black " + label;          // INK
             return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
@@ -279,14 +285,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -399,7 +405,7 @@ namespace OpenSeas
         public override void TransformValue(StatRequest req, ref float val)
         {
             CompDish d = Of(req);
-            if (d != null) val *= DishFactor(d) * MeatFactor(d);
+            if (d != null) val *= DishFactor(d) * MeatFactor(d) * (d.inked ? 1.25f : 1f);      // INK: a quarter more
         }
 
         public override string ExplanationPart(StatRequest req)
@@ -409,6 +415,7 @@ namespace OpenSeas
             float a = DishFactor(d), b = MeatFactor(d);
             string s = null;
             if (a != 1f) s = "Dish quality (" + d.Quality.GetLabel() + "): x" + a.ToString("0.##");
+            if (d.inked) s = (s == null ? "" : s + "\n") + "Squid ink: x1.25";
             if (b != 1f) s = (s == null ? "" : s + "\n") + "Meat quality (" + FishGrade.GradeLabel(FishGrade.Clamp(d.grade)) + "): x" + b.ToString("0.##");
             return s;
         }
@@ -767,6 +774,7 @@ namespace OpenSeas
             {
                 if (ingredients[i] == null) continue;
                 string dn = ingredients[i].def.defName;
+                if (dn == Ink.InkName && dishComp != null) dishComp.inked = true;          // INK
                 bool miso = dn == Building_SushiBar.MisoName || dn == Building_SushiBar.AgedMisoName;      // MISO-GLAZED FISH
                 if (miso && dishComp != null) dishComp.glazed = true;
                 if (dn == Cooking.StockName || miso) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
