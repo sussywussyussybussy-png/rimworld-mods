@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SOMMELIER (pairFor, pairPoured, sakeHand; in Finished's pairing; the "Name the sake hand" gizmo). A sake pairing
+// (PAIRING) poured while the apprentice is at their own post counts as theirs. Once an apprentice has poured twenty,
+// a gizmo on the bar lets them be named its sake hand (a message and a note). From then on every pairing poured while
+// the sake hand stands at the second post adds half a star ("poured by the sake hand") and the sake hand learns a
+// little Social from it. Each apprentice counts their own twenty; the title stays with the one named, and only
+// works while they are the apprentice. The inspect pane says who holds it, or how many pairings to go.
+//
 // TEA PAIRING (teaPaired in Finished; teaPairings; NoDrinker). A diner who does not drink (a teetotaler, or a pauper)
 // who takes a tasting flight and is poured tea with it gets three teas instead of one, a cup to a plate, if matcha,
 // the pot of green tea and a block of ice are all in the bar's reach: one matcha is used up besides the tea, and the
@@ -4600,6 +4607,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
             Scribe_Values.Look(ref teaPairings, "teaPairings");
+            Scribe_References.Look(ref pairFor, "pairFor");
+            Scribe_References.Look(ref sakeHand, "sakeHand");
+            Scribe_Values.Look(ref pairPoured, "pairPoured");
             Scribe_Values.Look(ref invalidDay, "invalidDay", -1);
             Scribe_Values.Look(ref invalidAt, "invalidAt", -1);
             Scribe_Values.Look(ref storyFish, "storyFish");
@@ -5973,6 +5983,18 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // SOMMELIER
+        public Pawn pairFor, sakeHand;
+        public int pairPoured;
+        public const int SakeHandPours = 20;
+        bool SakeHandReady { get { return apprentice != null && pairFor == apprentice && pairPoured >= SakeHandPours && sakeHand != apprentice; } }
+        void NameSakeHand()
+        {
+            if (!SakeHandReady) return;
+            sakeHand = apprentice;
+            if (apprentice.Spawned) MoteMaker.ThrowText(apprentice.DrawPos, apprentice.Map, "The sake hand", new Color(0.95f, 0.85f, 0.6f), 5f);
+            Messages.Message(apprentice.LabelShort + " is named the sake hand of " + Label + ". Pairings they pour from the second post are half a star better, and they learn from every one.", new LookTargets(apprentice), MessageTypeDefOf.PositiveEvent, false);
+        }
         // TEA PAIRING
         public int teaPairings;
         static bool NoDrinker(Pawn p)
@@ -11252,6 +11274,21 @@ namespace OpenSeas
                     {
                         pairings++;
                         why += ", each plate with its own small cup of sake";
+                        try       // SOMMELIER
+                        {
+                            if (apprentice != null && SecondAtPost && !covering)
+                            {
+                                if (pairFor != apprentice) { pairFor = apprentice; pairPoured = 0; }
+                                pairPoured++;
+                                if (sakeHand == apprentice)
+                                {
+                                    stars += 0.5f; why += ", poured by the sake hand";
+                                    if (apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 150f);
+                                }
+                                else if (pairPoured == SakeHandPours) Messages.Message(apprentice.LabelShort + " has poured " + SakeHandPours + " sake pairings at " + Label + ": they may be named its sake hand.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                            }
+                        }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the sommelier: " + e, 81223867); }
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
                     else if (hotSake) why += ", with sake warmed at the fire";
@@ -12531,6 +12568,8 @@ if (BarProgress.FishOfDay != null)
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
+            if (sakeHand != null && sakeHand == apprentice) sb.AppendLine(sakeHand.LabelShort + " is the sake hand: pairings they pour are half a star better.");      // SOMMELIER
+            else if (apprentice != null && pairFor == apprentice && pairPoured > 0) sb.AppendLine(apprentice.LabelShort + " has poured " + pairPoured + " of the " + SakeHandPours + " pairings to be named the sake hand.");
             try
             {
                 // THE BAR POURS EVERYTHING
@@ -12587,6 +12626,17 @@ if (BarProgress.FishOfDay != null)
             if (openIcon == null) openIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarOpen", false) ?? BaseContent.BadTex;
             if (hostIcon == null) hostIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarHost", false) ?? BaseContent.BadTex;
             if (familyIcon == null) familyIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StaffMeal", false) ?? BaseContent.BadTex;
+            if (SakeHandReady)
+            {
+                // SOMMELIER
+                yield return new Command_Action
+                {
+                    defaultLabel = "Name the sake hand",
+                    defaultDesc = apprentice.LabelShort + " has poured " + pairPoured + " sake pairings from the second post. Name them the bar's sake hand: pairings they pour are half a star better, and they learn Social from each.",
+                    icon = familyIcon,
+                    action = delegate { NameSakeHand(); }
+                };
+            }
             if (Spawned && NotesToRead)
             {
                 // READ THE NOTES
