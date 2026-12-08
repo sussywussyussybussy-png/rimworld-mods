@@ -374,6 +374,9 @@ What it means for the build:
 - Curtain calls: during an encore night, each diner served a show applauds, and the cook takes a bow.
 - A diver who stands still while a penny shark rattles past is not seen (it hunts by the sound of coins too, and the divers' pockets are full).
 - Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
+- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review, and the bar's reputation rises again.
+- A diver who stands still while a penny shark rattles past is not seen.
+- Coins with wishes from other colonies: a handful has a wish from a faction base the colony knows, and granting it raises goodwill.
 
 ## Done
 
@@ -1018,3 +1021,6 @@ The bar's own word-of-mouth rules then apply: the first diner who is not a regul
 
 ### Round 621, The penny shark rattles
 The penny shark rattles (PitWishes.Rattle): its stomach is full of swallowed coins, so any diver within fourteen cells of one hears it before it can see them (it sees six cells at night). Now and then "*rattle*" floats up over the diver, and once a shark a message says which way it is (by compass: east, north-west, ...) and whether it has seen them yet. A manhunting one rattles loudly ("*RATTLE*") every few seconds over every diver in earshot.
+
+### Round 622, Curtain calls
+Curtain calls (Reviewers.CurtainCall, hooked into the sushi bar's review after the lantern supper): for a day after the impresario books an encore, any diner at that bar served a show (a salt crust cracked, a live cut, a glowing plate, the light-eater's dark one) applauds: +0.25 star, ", and the encore crowd applauded". The bar's host takes a bow ("takes a bow" over them, +3 for a day), at most once an hour. Which bar and until when are kept in ReviewerWorld (encoreBar, encoreUntil). Header note in Reviewers.cs.

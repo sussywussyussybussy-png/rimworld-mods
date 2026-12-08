@@ -24,6 +24,10 @@
 // THE ENCORE (round 620, in Verdict). Four and a half stars or more from the impresario and The Limelight books the
 // bar for a second night: the dish they ate is talked about in town (the bar's own word of mouth: talkDef, talkBig),
 // a larger party of their readers comes within a few hours wanting it, and the letter says so.
+// CURTAIN CALLS (round 622, CurtainCall, from the sushi bar's review). For a day after an encore is booked, any diner
+// at that bar served a show (a salt crust cracked, a live cut, a glowing plate, the light-eater's dark one) applauds:
+// a quarter star more, and the bar's host takes a bow (+3, at most once an hour). Kept in ReviewerWorld (encoreBar,
+// encoreUntil).
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -70,6 +74,8 @@ namespace OpenSeas
         public List<Reviewer> list = new List<Reviewer>();
         public int nextAny;
         public bool stormSpared;            // THE DROWNED REVIEWER: the next storm is turned aside
+        public int encoreBar = -1, encoreUntil;     // THE ENCORE's curtain calls (round 622)
+        public int lastBow;
 
         public ReviewerWorld(World world) : base(world) { }
 
@@ -81,6 +87,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref list, "reviewers", LookMode.Deep);
             Scribe_Values.Look(ref nextAny, "nextAny");
             Scribe_Values.Look(ref stormSpared, "stormSpared");
+            Scribe_Values.Look(ref encoreBar, "encoreBar", -1);
+            Scribe_Values.Look(ref encoreUntil, "encoreUntil");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (list == null) list = new List<Reviewer>();
@@ -610,6 +618,24 @@ namespace OpenSeas
             return s;
         }
 
+        public static float CurtainCall(Building_SushiBar bar, Pawn diner, ThingDef def, JobDriver_DineAtBar d, ref string why)
+        {
+            ReviewerWorld w = W;
+            if (w == null || bar == null || def == null || w.encoreBar != bar.thingIDNumber) return 0f;
+            int now = Find.TickManager.TicksGame;
+            if (now > w.encoreUntil) { w.encoreBar = -1; return 0f; }
+            bool show = def.defName == PitSalt.Baked || (d != null && d.liveCut) || PitGlow.Lit(def) || PitGlow.Dark(def);
+            if (!show) return 0f;
+            why += ", and the encore crowd applauded";
+            if (bar.host != null && bar.host.Spawned && now - w.lastBow > 2500)
+            {
+                w.lastBow = now;
+                PitThoughts.Give(bar.host, "OS_PitThought_TookABow");
+                MoteMaker.ThrowText(bar.host.DrawPos, bar.host.Map, "takes a bow", new Color(1f, 0.85f, 0.5f), 3f);
+            }
+            return 0.25f;
+        }
+
         static ThingDef encoreDef;          // what the impresario was served, from Judge to Verdict (not saved)
 
         // Their verdict, as a letter. False if this was not one of the reviewers (the ordinary critic's letters then).
@@ -643,6 +669,7 @@ namespace OpenSeas
                 bar.talkUntil = now + Day * 3;
                 bar.talkBig = true;
                 bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 6);
+                w.encoreBar = bar.thingIDNumber; w.encoreUntil = now + Day;
                 encore = "\n\nEncore! The Limelight has booked a second night: a large party of its readers is coming within a few hours, and they will want the " + encoreDef.label + ". Have one in the stock, and give them a show.";
             }
             encoreDef = null;
