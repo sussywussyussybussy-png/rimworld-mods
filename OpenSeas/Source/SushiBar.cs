@@ -1206,6 +1206,10 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// TALLY ON THE COUNTER (Print; BarTally.png). A bar past its first mark of plates (100, 500, 1000, 5000) has small
+// notches cut into the lacquer along its diners' edge, at the left end, one for each mark passed, turning with the
+// bar. A new notch is cut the moment the mark is reached.
+//
 // THE THOUSANDTH DINER (MarkPlateNext; in Finished, beside the milestone). Whoever eats the plate that reaches one
 // of the bar's marks (the 100th, 500th, 1000th, 5000th plate) eats free: they are charged only the tip, a note and
 // a message tell them which plate it was, their review is half a star better for the fuss, and when the plate has
@@ -10063,6 +10067,28 @@ namespace OpenSeas
         public int milestoneTold;                   // TEN THOUSAND PLATES: how many of the four milestones have been marked
         public static readonly int[] MilestoneAt = { 100, 500, 1000, 5000 };
 
+        // TALLY ON THE COUNTER: a notch in the diners' edge for each mark passed
+        static Material tallyMat;
+
+        public override void Print(SectionLayer layer)
+        {
+            base.Print(layer);
+            try
+            {
+                if (milestoneTold <= 0) return;
+                if (tallyMat == null) tallyMat = MaterialPool.MatFrom("OpenSeas/Cooking/BarTally", ShaderDatabase.Cutout);
+                Vector3 c = this.TrueCenter();
+                for (int i = 0; i < milestoneTold && i < MilestoneAt.Length; i++)
+                {
+                    Vector3 off = new Vector3(-1.52f + i * 0.08f, 0f, 0.6f).RotatedBy(Rotation);
+                    Vector3 at = c + off;
+                    at.y = c.y + 0.01f;
+                    Printer_Plane.PrintPlane(layer, at, new Vector2(0.05f, 0.2f), tallyMat, Rotation.AsAngle);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tally on the counter: " + e, 81223938); }
+        }
+
         // THE THOUSANDTH DINER: does the next plate counted reach a mark not yet told?
         public bool MarkPlateNext { get { return milestoneTold < MilestoneAt.Length && served + 1 >= MilestoneAt[milestoneTold]; } }
 
@@ -10072,6 +10098,7 @@ namespace OpenSeas
             for (int i = 0; i < MilestoneAt.Length; i++) if (served >= MilestoneAt[i]) reached = i + 1;
             if (reached <= milestoneTold) return;
             milestoneTold = reached;
+            if (Spawned) Map.mapDrawer.MapMeshDirty(Position, (ulong)MapMeshFlagDefOf.Things);      // TALLY ON THE COUNTER
             Find.LetterStack.ReceiveLetter(MilestoneAt[reached - 1] + " plates at " + Label,
                 Label + " has served its " + MilestoneAt[reached - 1] + "th plate.\n\nA counter that has seen that many meals has something about it: the bar itself is five points more beautiful for good (" + (5 * reached) + " in all), and the colony's bars have room for one regular more (" + Regulars.MostNow + " now)."
                 + (reached < MilestoneAt.Length ? "\n\nThe next mark is " + MilestoneAt[reached] + "." : "\n\nThere is no mark beyond this one."),

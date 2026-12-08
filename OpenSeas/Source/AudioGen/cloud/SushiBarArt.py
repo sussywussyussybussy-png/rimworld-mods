@@ -2413,3 +2413,14 @@ def birthday_candle():
     d.ellipse([28, 4, 36, 17], fill=(255, 200, 80, 255))                               # the flame
     d.ellipse([30, 9, 34, 16], fill=(255, 246, 200, 255))
     im.save(OUT + 'BirthdayCandle.png')
+
+
+def bar_tally():
+    # TALLY ON THE COUNTER (round 517): one notch cut into the bar's lacquer, a dark groove with a pale worn edge
+    W, H = 16, 64
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(4, 3), (12, 3), (10, 61), (6, 61)], fill=(26, 16, 12, 255))          # the groove
+    d.line([(4, 3), (6, 61)], fill=(222, 196, 140, 255), width=2)                    # the cut edge, catching light
+    d.line([(12, 3), (10, 61)], fill=(120, 80, 52, 255), width=1)
+    im.save(OUT + 'BarTally.png')
