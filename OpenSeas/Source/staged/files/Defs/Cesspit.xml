@@ -1152,6 +1152,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Understudy</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the understudy's big night</label>
+        <description>I sat in the dark in the drowned theatre and watched a shark do every part in every play, alone, all night, for nobody. When it bowed I clapped. I do not think anyone had ever clapped for it. It looked at me for a long time and then it went away and did not try to eat anyone.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GreasepaintShow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a greasepaint show</label>
+        <description>Somebody put on a shark's greasepaint, pink and grey, and did a show for us, right there. It was terrible. It was wonderful.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8566,6 +8590,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 653: the understudy's greasepaint (PitStage) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGreasepaint</defName>
+    <label>greasepaint</label>
+    <description>A little round tin of thick stage greasepaint, pink and grey, the colours of the understudy's sides, left on the drowned stage by a shark that was applauded once.\n\nAt home a colonist can put some on and give a show: everyone awake nearby is entertained, and the performer learns something about the art.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGreasepaint</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>15</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Put on greasepaint and give a show</useLabel>
+        <useDuration>2500</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitGreasepaint</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

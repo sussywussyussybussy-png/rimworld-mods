@@ -465,6 +465,8 @@ What it means for the build:
 - Reviews in a drowned newspaper the next morning on the surface.
 - The diva's song calling the diva herself up the cesspit, to the beach, once a year.
 - Two divers who both sang with her singing in harmony at dusk, for more.
+- A greasepainted colonist going down to the theatre and the understudy recognising them.
+- The understudy, applauded enough times over many dives, following a diver home.
 
 ## Done
 
@@ -1242,3 +1244,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 652, The diva's duet
 - The duet: if the diva (the drowned theatre's rare visitor) is alive on the layer when a diver bows to a house of three or more, she comes up and sings with them. "Sang with the diva" (+10 for five days) in place of the ovation, 6000 Artistic, and the message says the house wept. Bouquets are still thrown.
 - The diver remembers her song (PitLog.duet). Every evening at seven, on a home map, one of them who is awake sings it, and every colonist awake within twelve steps gets "heard the diva's song" (+3 for a day). The first time, a message. Hooked into the hourly surface tick (PitStage.Dusk, ErrorOnce 81224044).
+
+### Round 653, The understudy's big night
+- The understudy's big night (PitStage.Understudy): at night the understudy, when not hunting and within six steps of a stage, performs alone (soliloquies float up). A diver watching from the house (within ten steps, in sight, not on the stage) for six looks is its first audience ever.
+- It bows, the diver applauds: "the understudy's big night" (+5 for three days), and it never hunts again this dive (any manhunting it starts is given up at once, PitMapMemory.understudyApplauded). A diver going up on the stage at night resets the watching.
+- It leaves three pots of greasepaint (OS_PitGreasepaint, new item and art). At home a colonist can put some on and give a show (an hour): every awake colonist within ten steps gets recreation and "a greasepaint show" (+3), and the performer learns Artistic.

@@ -1349,6 +1349,22 @@ def bouquet():
     im.save(OUT + 'PitBouquet.png')
 
 
+def greasepaint():
+    # round 653: a little round open tin of greasepaint, half pink and half grey, a smear on the lid, a finger-swipe
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([70, 22, 118, 56], fill=(170, 170, 178, 255), outline=OUTLINE, width=4)                     # the lid, leaning
+    d.ellipse([84, 30, 104, 46], fill=(214, 150, 160, 255))                                                # a smear on it
+    d.rectangle([14, 64, 98, 92], fill=(150, 150, 158, 255), outline=OUTLINE, width=4)                     # the tin's side
+    d.ellipse([14, 80, 98, 108], fill=(150, 150, 158, 255), outline=OUTLINE, width=4)
+    d.rectangle([18, 64, 94, 94], fill=(150, 150, 158, 255))
+    d.ellipse([14, 50, 98, 78], fill=(120, 120, 128, 255), outline=OUTLINE, width=4)                       # the rim
+    d.pieslice([20, 54, 92, 74], 90, 270, fill=(214, 140, 150, 255))                                       # pink half
+    d.pieslice([20, 54, 92, 74], 270, 90, fill=(78, 80, 92, 255))                                       # grey half
+    d.arc([36, 58, 70, 70], 200, 340, fill=(250, 220, 224, 255), width=3)                                  # a finger-swipe
+    im.save(OUT + 'PitGreasepaint.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1377,5 +1393,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

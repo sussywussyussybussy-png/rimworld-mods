@@ -36,6 +36,7 @@ namespace OpenSeas
         public int stokerNight = -1, hotUntil;                            // the stoker (round 646)
         public int knocks, baked;                                          // the boiler room (round 645)
         public bool toldStage, toldGhostLight;                             // the drowned theatre (round 650)
+        public int understudyWatched, understudyApplauded = -1;           // the understudy's big night (round 653)
         public List<int> bowed = new List<int>();                          // divers who have performed this dive
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
@@ -107,6 +108,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref hotUntil, "osHotUntil", 0);
             Scribe_Values.Look(ref toldStage, "osToldStage", false);
             Scribe_Values.Look(ref toldGhostLight, "osToldGhostLight", false);
+            Scribe_Values.Look(ref understudyWatched, "osUnderstudyWatched", 0);
+            Scribe_Values.Look(ref understudyApplauded, "osUnderstudyApplauded", -1);
             Scribe_Collections.Look(ref bowed, "osBowed", LookMode.Value);
             if (bowed == null) bowed = new List<int>();
             Scribe_Collections.Look(ref onStage, "osOnStage", LookMode.Value, LookMode.Value);

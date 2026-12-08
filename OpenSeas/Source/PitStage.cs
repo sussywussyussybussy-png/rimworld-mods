@@ -22,6 +22,14 @@
 //    within twelve steps stops to listen ("heard the diva's song", +3 for a day). The first time, a message.
 //  - THE GHOST LIGHT. At night the stage does nothing; the first night a diver stands on one, a message about the ghost
 //    light, and the understudy.
+//  - THE UNDERSTUDY'S BIG NIGHT (round 653, Understudy). At night the understudy, when it is not hunting and is near a
+//    stage (within six steps), performs: every part it has ever learned, alone, to an empty house. A diver who sits in
+//    the house and watches (within ten steps of it, not on the stage themselves) for six looks, about a quarter of an
+//    hour, is the first audience it has ever had. It takes its bow; the diver applauds; and it is a different shark. It
+//    never hunts again this dive (PitMapMemory.understudyApplauded; any hunting it starts is given up), the diver feels
+//    it ("the understudy's big night", +5 for three days), and it leaves them what it had: three pots of greasepaint
+//    (OS_PitGreasepaint). At home a colonist can put some on and give a show (an hour): every colonist awake within ten
+//    steps is entertained (recreation, and +3), and the performer learns Artistic. Once a dive.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +55,8 @@ namespace OpenSeas
             List<Thing> stages = map.listerThings.ThingsOfDef(def);
             if (stages.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            try { Understudy(map, mem, stages, night); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy's big night: " + e, 81224045); }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int j = 0; j < ours.Count; j++)
             {
@@ -56,6 +66,7 @@ namespace OpenSeas
                 if (stage == null) continue;
                 if (night)
                 {
+                    if (mem.understudyApplauded == -1) mem.understudyWatched = 0;     // on the stage, not in the house
                     if (!mem.toldGhostLight)
                     {
                         mem.toldGhostLight = true;
@@ -135,6 +146,59 @@ namespace OpenSeas
             try { thrown = Bouquet(p, house, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bouquets on the stage: " + e, 81224043); }
             Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, and the house is on its fins: " + house.Count + " creatures, " + Names(house) + ", all flapping at once. A standing ovation at the bottom of the sea." + prompt + thrown, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string UnderstudyDef = "Fish_Pit_Understudy", PaintDef = "OS_PitGreasepaint";
+        static readonly string[] Soliloquy = { "*a soliloquy*", "*dies, at length*", "*both parts at once*", "*a curtsey*", "*weeps*", "*the king's speech*" };
+
+        static bool Hunting(Pawn f)
+        {
+            return f.MentalStateDef == MentalStateDefOf.Manhunter || f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        // at night the understudy performs alone; watch it to the end and it is a different shark (round 653)
+        static void Understudy(Map map, PitMapMemory mem, List<Thing> stages, bool night)
+        {
+            FishPawn us = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == UnderstudyDef && (mem.understudyApplauded == -1 || f.thingIDNumber == mem.understudyApplauded)) { us = f; break; }
+            }
+            if (us == null) return;
+            if (mem.understudyApplauded == us.thingIDNumber)
+            {
+                if (Hunting(us)) us.mindState.mentalStateHandler.CurState.RecoverFromState();
+                return;
+            }
+            if (!night || Hunting(us) || us.Downed) return;
+            bool near = false;
+            for (int i = 0; i < stages.Count && !near; i++) near = stages[i].Position.InHorDistOf(us.Position, 6f);
+            if (!near) return;
+            if (Rand.Chance(0.4f)) MoteMaker.ThrowText(us.DrawPos, map, Soliloquy[Rand.Range(0, Soliloquy.Length)], 2.5f);
+            Pawn watcher = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(us.Position, 10f) || !GenSight.LineOfSight(p.Position, us.Position, map)) continue;
+                bool onStage = false;
+                for (int i = 0; i < stages.Count && !onStage; i++) onStage = stages[i].Position.InHorDistOf(p.Position, Reach);
+                if (!onStage) { watcher = p; break; }
+            }
+            if (watcher == null) return;
+            if (++mem.understudyWatched < 6) return;
+            mem.understudyApplauded = us.thingIDNumber;
+            MoteMaker.ThrowText(us.DrawPos, map, "*bows*", 4f);
+            MoteMaker.ThrowText(watcher.DrawPos, map, "*applauds*", 4f);
+            PitThoughts.Give(watcher, "OS_PitThought_Understudy");
+            ThingDef paint = DefDatabase<ThingDef>.GetNamedSilentFail(PaintDef);
+            string left = "";
+            if (paint != null)
+            {
+                Thing t = ThingMaker.MakeThing(paint);
+                t.stackCount = Math.Min(paint.stackLimit, 3);
+                if (GenPlace.TryPlaceThing(t, us.Position, map, ThingPlaceMode.Near)) left = " Where it bowed it has left the only things it had: three little pots of greasepaint.";
+            }
+            Messages.Message("All night the understudy has been performing on the empty stage, every part it ever learned, to nobody, and " + watcher.LabelShort + " has sat in the house and watched it to the end. It has taken its bow, and " + watcher.LabelShort + " has applauded, the first applause it has ever had. It will not hunt anybody again tonight." + left, new LookTargets(us), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string DivaDef = "Fish_Pit_Diva";
@@ -232,6 +296,37 @@ namespace OpenSeas
             if (order.Count > 5) parts.Add("others");
             if (parts.Count == 1) return parts[0];
             return string.Join(", ", parts.GetRange(0, parts.Count - 1).ToArray()) + " and " + parts[parts.Count - 1];
+        }
+    }
+
+    // a pot of the understudy's greasepaint: put some on and give a show at home (round 653)
+    public class CompUseEffect_PitGreasepaint : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (p.MapHeld == null || !p.MapHeld.IsPlayerHome) return "Only at home, where there is an audience.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.Map;
+                if (map == null) return;
+                int n = 0;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p == usedBy || !p.Awake() || !p.Position.InHorDistOf(usedBy.Position, 10f)) continue;
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.15f, JoyKindDefOf.Social);
+                    PitThoughts.Give(p, "OS_PitThought_GreasepaintShow");
+                    n++;
+                }
+                if (usedBy.skills != null) usedBy.skills.Learn(SkillDefOf.Artistic, 1500f, true);
+                MoteMaker.ThrowText(usedBy.DrawPos, map, n > 0 ? "*a show, for " + n + "*" : "*a show, for nobody*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a greasepaint show: " + e, 81224046); }
         }
     }
 }
