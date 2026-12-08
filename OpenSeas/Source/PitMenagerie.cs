@@ -39,6 +39,11 @@
 //    is telling the truth: she is in there, and looks at the diver, and says nothing, and goes, out past them and away,
 //    and leaves a scale in the straw (OS_PitMermaidScale; a letter). At home, at night, anyone asleep in a room with
 //    the scale in it dreams of her ("dreamt of the mermaid", +3).
+//  - THE LAST PARADE (round 719), the finale. Once ever (PitLog.paradeDone), when AllCages cages (or all there are)
+//    have been opened in one dive, the menagerie has its last parade: everything that was let out comes round the ring
+//    together, ParadeSize of them, harmless, past the empty wagons (spawned at the last cage), with a drum somewhere;
+//    everyone in the colony gets "the last parade" (+5, three days), a letter, and the menagerie's drum is left behind
+//    (OS_PitParadeDrum): once a day a colonist beats it, and everyone awake within Earshot cheers up (DrumJoy).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -114,8 +119,15 @@ namespace OpenSeas
                 }
                 mem.unlocking.Remove(p.thingIDNumber);
                 mem.opened.Add(cage.thingIDNumber);
-                if (cage.thingIDNumber == mem.keeperCage) { Keys(p, map, cage); continue; }
-                Open(p, map, cage);
+                if (cage.thingIDNumber == mem.keeperCage) Keys(p, map, cage);
+                else Open(p, map, cage);
+                PitLog log = PitLog.Get;
+                if (log != null && !log.paradeDone && mem.opened.Count >= Math.Min(cages.Count, AllCages))
+                {
+                    log.paradeDone = true;
+                    try { Parade(p, map, cage); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the last parade: " + e, 81224111); }
+                }
             }
         }
 
@@ -360,6 +372,20 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("The mermaid (genuine)", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says THE MERMAID (GENUINE), expecting what every other board has been, a lie: a dugong, a stitched-up fish, nothing.\n\nShe was there. She was sitting in the straw at the back with her tail curled round her, and she looked at " + p.LabelShort + " for a long time, and said nothing at all. Then she came out, past " + p.LabelShort + ", close enough to touch, and was gone into the dark, and the cage was empty.\n\nIn the straw where she'd been sitting there was a single scale, as big as a hand, green and silver and every colour.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
+        public const int AllCages = 12, ParadeSize = 8;
+        public const string DrumDef = "OS_PitParadeDrum";
+
+        static void Parade(Pawn p, Map map, Thing last)
+        {
+            string[] kinds = { "Fish_Pit_KeeperWrasse", "Fish_Pit_PeanutCrab", "Fish_Pit_SawdustFlounder", "Fish_Pit_Escapologist" };
+            for (int i = 0; i < ParadeSize; i++) Spawn(kinds[i % kinds.Length], map, last.Position);
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_LastParade");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DrumDef);
+            if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), last.Position, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("The last parade", "Every cage in the drowned menagerie is open. " + p.LabelShort + " got the last padlock off, and stood back, and somewhere a drum began, boom, boom, slow, the way it would have when the menagerie came into a town.\n\nAnd round the ring of empty wagons, past the painted boards that told lies, came everything that had been let out: the keeper wrasse and the peanut crabs and the sawdust flounders and the escapologist, in a line, in step with the drum, once round, slowly, the way they would have gone up a high street with the children running alongside. Then they went off into the dark, every way at once, and the drum stopped.\n\nIt had been left by the last wagon. Somebody should take it home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         static FishPawn Spawn(string defName, Map map, IntVec3 at)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -492,4 +518,56 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitMermaidScale : CompProperties { public CompProperties_PitMermaidScale() { compClass = typeof(CompPitMermaidScale); } }
+
+    // the menagerie's parade drum (round 719): once a day, beaten, it cheers everyone in earshot
+    public class CompPitDrum : ThingComp
+    {
+        public int last = -999999;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref last, "osDrumLast", -999999);
+        }
+
+        public bool Ready { get { return Find.TickManager.TicksGame - last >= GenDate.TicksPerDay; } }
+
+        public override string CompInspectStringExtra() { return Ready ? "Ready to beat." : "It has been beaten today."; }
+    }
+
+    public class CompProperties_PitDrum : CompProperties { public CompProperties_PitDrum() { compClass = typeof(CompPitDrum); } }
+
+    public class CompUseEffect_PitDrum : CompUseEffect
+    {
+        public const float Earshot = 15f, DrumJoy = 0.2f;
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitDrum d = parent.TryGetComp<CompPitDrum>();
+            if (d != null && !d.Ready) return "It has been beaten already today.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitDrum d = parent.TryGetComp<CompPitDrum>();
+                if (d != null) d.last = Find.TickManager.TicksGame;
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                int n = 0;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || !p.Position.InHorDistOf(usedBy.PositionHeld, Earshot) || p.needs == null || p.needs.joy == null) continue;
+                    p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + DrumJoy);
+                    n++;
+                }
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*boom, boom, boom*", 3.5f);
+                Messages.Message(usedBy.LabelShort + " has beaten the drowned menagerie's parade drum, slow, boom, boom, the way it went round the ring, and " + (n <= 1 ? "marched about a bit to it." : n + " people stopped what they were doing and marched about a bit, laughing.") , new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the parade drum: " + e, 81224112); }
+        }
+    }
 }

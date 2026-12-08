@@ -2144,6 +2144,29 @@ def mermaidscale():
     out.save(OUT + 'PitMermaidScale.png')
 
 
+def paradedrum():
+    # round 719: a big bass drum seen three-quarter on: the red shell showing as a deep crescent on the left, laced with
+    # gold rope in zigzags, a cream head on the right with a simple painted maned beast's face, a padded beater by it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    import math
+    d.ellipse([6, 18, 82, 118], fill=(184, 40, 44, 255), outline=OUTLINE, width=4)                         # the back rim
+    d.polygon([(44, 18), (80, 18), (80, 118), (44, 118)], fill=(184, 40, 44, 255))                          # the shell
+    d.line([(44, 18), (80, 18)], fill=OUTLINE, width=4); d.line([(44, 118), (80, 118)], fill=OUTLINE, width=4)
+    for k in range(6):                                                                                      # the rope zigzag on the shell
+        y = 24 + k * 16
+        d.line([(16 if k % 2 else 70, y), (70 if k % 2 else 16, y + 16)], fill=(222, 184, 80, 255), width=3)
+    d.ellipse([38, 18, 120, 118], fill=(244, 232, 200, 255), outline=OUTLINE, width=4)                     # the head
+    d.ellipse([42, 22, 116, 114], outline=(222, 184, 80, 255), width=4)                                    # the hoop
+    d.ellipse([58, 46, 100, 90], fill=(222, 150, 60, 255), outline=OUTLINE, width=2)                       # the beast's mane
+    d.ellipse([67, 55, 91, 81], fill=(240, 200, 110, 255), outline=OUTLINE, width=2)                       # its face
+    d.ellipse([72, 62, 76, 66], fill=OUTLINE); d.ellipse([82, 62, 86, 66], fill=OUTLINE)
+    d.polygon([(77, 70), (81, 70), (79, 74)], fill=OUTLINE)
+    d.line([(4, 124), (24, 92)], fill=OUTLINE, width=6); d.line([(4, 124), (24, 92)], fill=(150, 104, 64, 255), width=3)   # the beater
+    d.ellipse([16, 80, 32, 96], fill=(240, 236, 226, 255), outline=OUTLINE, width=2)
+    im.save(OUT + 'PitParadeDrum.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2172,5 +2195,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

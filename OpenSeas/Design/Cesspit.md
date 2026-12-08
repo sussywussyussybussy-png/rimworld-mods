@@ -632,6 +632,9 @@ What it means for the build:
 - The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.
 - The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
 - A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
+- The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.
+- A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.
+- The menagerie comes back after a year with new boards and new things in the cages.
 
 ## Done
 
@@ -1717,3 +1720,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - THE MERMAID (GENUINE) (PitMenagerie.Mermaid): one time in four, a cage opened whose board says THE MERMAID (GENUINE) is telling the truth. She is there, says nothing, and goes; a letter tells it; and she leaves a scale in the straw.
 - The mermaid's scale (OS_PitMermaidScale, CompPitMermaidScale, Beauty 20, worth 500): at night, anyone asleep in a room with it dreams of her ("dreamt of the mermaid", +3).
 - Art: PitMermaidScale, a fan-shaped scale green shading to silver with a rainbow sheen.
+
+### Round 719, the last parade: the menagerie's finale
+- The last parade, the drowned menagerie's finale (PitMenagerie.Parade): once ever (PitLog.paradeDone), when twelve cages (or all there are) have been opened in one dive, everything that was let out comes round the ring in a line to a drum (eight harmless menagerie creatures spawned at the last cage) and goes off into the dark. Everyone in the colony gets "the last parade" (+5, three days), and a letter tells it.
+- The parade drum (OS_PitParadeDrum, left by the last wagon): once a day a colonist beats it (CompUseEffect_PitDrum, CompPitDrum), and everyone awake within fifteen cells gets +0.2 joy ("*boom, boom, boom*").
+- Art: PitParadeDrum, a red bass drum three-quarter on with gold rope, a cream head with a painted maned beast and a beater.
+- CookingBacklog's state note stands at round 719: the drowned railway station next at 720, then the lighthouse at 730.

@@ -1617,6 +1617,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LastParade</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last parade</label>
+        <description>We opened every cage in the drowned menagerie, and everything that was in them went round the ring in a line to a drum, once, and then off into the dark, free. Somebody should have been there to cheer. We were.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -10711,6 +10723,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
     <comps>
       <li Class="OpenSeas.CompProperties_PitMermaidScale" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 719: the drowned menagerie's parade drum (PitMenagerie) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitParadeDrum</defName>
+    <label>parade drum</label>
+    <description>A big bass drum from the drowned menagerie, red with gold rope laced round it and a painted lion (or something like a lion) on the head, left by the last wagon the night the menagerie had its last parade.\n\nOnce a day a colonist can beat it, slow, the way it went round the ring, and everyone awake nearby cheers up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitParadeDrum</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Mass>6</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>6</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitDrum" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Beat the drum</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitDrum</compClass>
+      </li>
     </comps>
   </ThingDef>
 
