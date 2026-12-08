@@ -504,6 +504,13 @@ namespace OpenSeas
                 case "Fish_Pit_TigerShark": return T(1.2f, 2.0f, 3.0f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A heavy brown-grey shark, the drowned menagerie's man-eater, out of its cage at night and hunting divers.");
                 case "Fish_Pit_BarsEel": return T(0.2f, 0.7f, 1.2f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A black-and-silver banded eel that lies along the cage bars in the drowned menagerie at night.");
                 case "Fish_Pit_SeaElephant": return T(2.4f, 3.6f, 0.5f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast old grey seal who very rarely comes back to the drowned menagerie.");
+                case "Fish_Pit_PorterCrab": return T(0.2f, 0.7f, 1.0f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A maroon crab that carries lost things up and down the drowned railway station's platforms by day.");
+                case "Fish_Pit_SignalRay": return T(0.8f, 1.5f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A dark grey ray spotted red like signal lamps, lying on the drowned railway station's tracks by day.");
+                case "Fish_Pit_WhistleFish": return T(0.05f, 0.3f, 1.8f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A slim brass-yellow fish that whistles, around the drowned railway station by day.");
+                case "Fish_Pit_CoalEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A coal-black eel with an ember glow, out of the drowned railway station's bunkers at night.");
+                case "Fish_Pit_GuardShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A navy-blue shark that patrols the drowned railway station's platforms at night and hunts divers.");
+                case "Fish_Pit_TailLampSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A snail with a glowing red shell like a tail lamp, on the drowned railway station's rails at night.");
+                case "Fish_Pit_NightMail": return T(2.6f, 3.8f, 0.7f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast navy whale lit along its flanks like a night train, very rarely in the drowned railway station.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

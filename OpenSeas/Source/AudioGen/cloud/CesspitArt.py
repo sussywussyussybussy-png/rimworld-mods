@@ -985,6 +985,27 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(7, 11)):
             lx = cx - 46 + k * 9
             d.line([(lx, y0 - 24), (lx + 5, y0 - 18)], fill=(244, 232, 200, 255), width=3)
+    elif kind == 'Departures':
+        # round 720: a black departures board front-on on two iron legs, a green-iron frame, rows of little white
+        # split-flap letters (dashes in blocks), one row in amber, and a small clock on top
+        cx, top = 100 + rnd.randint(-6, 6), 40 + rnd.randint(-4, 4)
+        iron = rnd.choice([(60, 96, 80), (70, 80, 90), (90, 70, 60)])
+        for lx in (cx - 60, cx + 60):                                                                    # the legs
+            d.rectangle([lx - 5, top + 70, lx + 5, 196], fill=iron + (255,), outline=OUTLINE, width=3)
+        d.rectangle([cx - 80, top, cx + 80, top + 86], fill=iron + (255,), outline=OUTLINE, width=4)    # the frame
+        d.rectangle([cx - 72, top + 8, cx + 72, top + 78], fill=(20, 22, 26, 255))                      # the board
+        for r in range(5):
+            y = top + 14 + r * 13
+            col = (240, 180, 60, 255) if r == rnd.randint(0, 4) else (236, 236, 230, 255)
+            x = cx - 66
+            while x < cx + 60:
+                w = min(rnd.randint(2, 6) * 6, (cx + 68 - x) // 6 * 6)
+                if w < 6: break
+                for k in range(0, w, 6):
+                    d.rectangle([x + k, y, x + k + 4, y + 7], fill=col)
+                x += w + 8
+        d.ellipse([cx - 14, top - 26, cx + 14, top + 2], fill=(244, 240, 228, 255), outline=OUTLINE, width=3)   # the clock
+        d.line([(cx, top - 12), (cx, top - 22)], fill=OUTLINE, width=2); d.line([(cx, top - 12), (cx + 7, top - 12)], fill=OUTLINE, width=2)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2184,7 +2205,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures']
 
 def features():
     import os

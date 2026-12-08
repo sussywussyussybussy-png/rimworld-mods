@@ -1713,6 +1713,16 @@ BARS_EEL = dict(body=C('8a9098'), band=C('16181c'), crest=C('a8b0b8'), iris=C('1
 SEA_ELEPHANT = dict(fur=C('7a7a78'), belly=C('a8a8a4'), spot=C('5a5a58'))
 SCALE['Fish_Pit_SeaElephant'] = 0.46
 
+# ---- the drowned railway station (round 720)
+PORTER_CRAB = dict(shell=C('6a2230'), leg=C('521a26'), knobbed=False, mottle=C('8a3a48'))
+SIGNAL_RAY = dict(skin=C('3a3e44'), belly=C('c8ccd0'), spot=C('d83a32'))
+WHISTLE_FISH = dict(skin=C('c8a040'), belly=C('f0dc98'), fin=C('d8b860', 220))
+COAL_EEL = dict(body=C('1c1c1e'), band=C('101012'), crest=C('2a2a2c'), iris=C('ff8a2a'), glow=C('ff8a2a'))
+GUARD_SHARK = dict(skin=C('1e2a48'), belly=C('d0d4dc'))
+TAIL_LAMP_SNAIL = dict(shell=C('c8201e'), foot=C('6a5a54'), band=C('ff6a5a'))
+NIGHT_MAIL = dict(skin=C('1a2240'), belly=C('34406a'), stars=C('ffd870'))
+SCALE['Fish_Pit_NightMail'] = 0.5
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2062,6 +2072,13 @@ ALL = {
     'Fish_Pit_TigerShark': (lambda p: shark_top(p, **TIGER_SHARK), lambda p: shark_side(p, **TIGER_SHARK)),
     'Fish_Pit_BarsEel': (lambda p: rimeserpent(p, False, **BARS_EEL), lambda p: rimeserpent(p, True, **BARS_EEL)),
     'Fish_Pit_SeaElephant': (lambda p: kelpseal_top(p, **SEA_ELEPHANT), lambda p: kelpseal_side(p, **SEA_ELEPHANT)),
+    'Fish_Pit_PorterCrab': (lambda p: coralback_top(p, **PORTER_CRAB), None),
+    'Fish_Pit_SignalRay': (lambda p: ray_top(p, **SIGNAL_RAY), None),
+    'Fish_Pit_WhistleFish': (lambda p: bonyfish_top(p, **WHISTLE_FISH), lambda p: bonyfish_side(p, **WHISTLE_FISH)),
+    'Fish_Pit_CoalEel': (lambda p: rimeserpent(p, False, **COAL_EEL), lambda p: rimeserpent(p, True, **COAL_EEL)),
+    'Fish_Pit_GuardShark': (lambda p: shark_top(p, **GUARD_SHARK), lambda p: shark_side(p, **GUARD_SHARK)),
+    'Fish_Pit_TailLampSnail': (lambda p: snail_top(p, **TAIL_LAMP_SNAIL), None),
+    'Fish_Pit_NightMail': (lambda p: mourningwhale_top(p, **NIGHT_MAIL), lambda p: mourningwhale_side(p, **NIGHT_MAIL)),
 }
 
 def render(name):

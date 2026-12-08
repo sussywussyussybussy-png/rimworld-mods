@@ -153,9 +153,10 @@ What it means for the build:
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
-    `PitMenagerie.cs`). Next, in this order: **the drowned railway station** (720: platforms, a timetable board that
-    turns over, and a train that comes in once a dive), **the drowned lighthouse** (730: a spiral stair going down,
-    not up, and a lamp at the bottom that still turns).
+    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, building, `PitStation.cs`). Next, in this order:
+    **the drowned lighthouse** (730: a spiral stair going down, not up, and a lamp at the bottom that still turns),
+    **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
+    lifeguard's chair with something in it).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -635,6 +636,7 @@ What it means for the build:
 - The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.
 - A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.
 - The menagerie comes back after a year with new boards and new things in the cages.
+- Round 720 ideas for the drowned railway station (721-729): a ticket office where a diver buys a ticket with silver, which keeps the guard shark off them, and the ticket comes home as a keepsake; the porter crab carries a diver's dropped thing to the lost luggage office; the tea room's shutters go up for a cup of drowned tea (a sushi bar hook, the station buffet's stale bun); the stopped clock can be wound to a quarter past, and then the train is early; a diver who steps on to the train when the doors open goes for a ride and comes back three hours later with something from a place nobody has heard of; the signal ray turned to green makes the train stop longer; the night mail, killed, gives a mailbag of drowned post that ties back to the post office; the guard shark's whistle, a keepsake that a colonist blows to call everyone to dinner; trainspotting, a notebook filling with engine numbers, and the last number finishes the stratum.
 
 ## Done
 
@@ -1726,3 +1728,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The parade drum (OS_PitParadeDrum, left by the last wagon): once a day a colonist beats it (CompUseEffect_PitDrum, CompPitDrum), and everyone awake within fifteen cells gets +0.2 joy ("*boom, boom, boom*").
 - Art: PitParadeDrum, a red bass drum three-quarter on with gold rope, a cream head with a painted maned beast and a beater.
 - CookingBacklog's state note stands at round 719: the drowned railway station next at 720, then the lighthouse at 730.
+
+### Round 720, The drowned railway station: departures boards and the train that comes in once a dive
+- A new stratum, the drowned railway station (key "Station"): a station sunk whole under a green iron and glass roof, with platforms going off into the dark, a clock stopped at a quarter to, and departures boards whose letters still turn over. Its floor is a new platform floor (cracked grey flagstones with a worn MIND THE GAP line); slate rock; 9 C.
+- Departures boards (OS_PitFeature_Departures, three drawn variants): a black split-flap board on two iron legs with a clock on top and one row in amber.
+- Seven creatures. By day: the porter crab, the signal ray and the whistle fish. By night: the coal eel, the tail-lamp snail and the guard shark, which hunts. Rarely the night mail, a whale lit like a train.
+- The train (PitStation.cs). Each dive picks an hour between 06:00 and 22:00 for the train. A diver who stands under a board for two looks reads it (*clack-clack*), gets a place and the hour, and learns whether it's now or already gone. At that hour the train comes in once: a letter, and every diver on a platform (within 5 of a board) gets "saw the drowned train come in" (+4).

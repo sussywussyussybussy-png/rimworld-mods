@@ -1629,6 +1629,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Train</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the drowned train come in</label>
+        <description>I was on the platform at the bottom of the sea when the train came in, right on time, lit up, steam and all, and stopped, and the doors opened. Nobody got off. Nobody got on. Then it went. I waved. I don't know why I waved.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8420,6 +8432,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PorterCrab</defName>
+    <label>porter crab</label>
+    <description>A broad maroon crab, mottled darker, that goes up and down the drowned railway station's platforms by day carrying things nobody asked it to carry: a shoe, a teacup, a lost glove, held up high in one claw.\n\nFound nowhere but the cesspit. Sweet and firm; mind your luggage. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PorterCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SignalRay</defName>
+    <label>signal ray</label>
+    <description>A broad flat ray, dark grey, spotted all over with red like a bank of signal lamps at danger, that lies across the drowned railway station's tracks by day, and lifts one wing now and then, as if waving something through.\n\nFound nowhere but the cesspit. Firm and clean; stop, then go. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SignalRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WhistleFish</defName>
+    <label>whistle fish</label>
+    <description>A slim brass-yellow fish, paler beneath, that whistles, high and thin, through its gills when it swims fast, darting round the drowned railway station's clock by day in shoals.\n\nFound nowhere but the cesspit. Sweet and thin; a sharp little flavour. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhistleFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CoalEel</defName>
+    <label>coal eel</label>
+    <description>A long eel, black as coal and dull with dust, with little ember-orange glowing spots along it, that slides out of the drowned railway station's coal bunkers at night.\n\nFound nowhere but the cesspit. Smoky and rich; it needs no grilling. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoalEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GuardShark</defName>
+    <label>guard shark</label>
+    <description>A dark navy-blue shark, pale beneath, that walks the drowned railway station's platforms at night as if checking the doors, and hunts any diver it finds without a ticket.\n\nFound nowhere but the cesspit. Dark and strong; tickets, please. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GuardShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>125.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TailLampSnail</defName>
+    <label>tail-lamp snail</label>
+    <description>A snail with a round glossy shell of deep glowing red, like the lamp on the back of the last carriage, that creeps along the drowned railway station's rails at night.\n\nFound nowhere but the cesspit. Rich and smoky-sweet. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TailLampSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightMail</defName>
+    <label>night mail</label>
+    <description>A vast long whale, dark navy blue, scattered with warm yellow lights along its back and flanks like the windows of a train at night, that very rarely comes into the drowned railway station, slow and enormous, and stops, as if at a platform.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned railway station, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightMail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -12108,6 +12204,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 720: the drowned railway station's departures boards (PitStation) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Departures</defName>
+    <label>departures board</label>
+    <description>A black departures board on two iron legs over the platform, its rows of little white letters still turning over, clack-clack, by themselves: times, and places nobody has heard of, and PLATFORM 9, ON TIME.\n\nA diver who stands under it a moment can read when the next train is due.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Departures</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -12847,6 +12954,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Menagerie</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 720: the drowned railway station, a stratum below the unbottom (PitStation) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Station</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitPlatformFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Departures</feature>
+      <features>12</features>
+      <featureCluster>2</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Station</defName>
+    <label>the drowned railway station</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>9</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Station</li>
     </genSteps>
   </MapGeneratorDef>
 

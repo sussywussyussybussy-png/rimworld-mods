@@ -17,14 +17,15 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**State at round 719:** the cesspit runs to round 719. Below the unbottom there are new strata every ten rounds
+**State at round 720:** the cesspit runs to round 720. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 `PitStars.cs`, nursery 680
 `PitNursery.cs`, post office 690 `PitPost.cs`, fairground 700 `PitFair.cs`, menagerie 710 `PitMenagerie.cs`, finished
-in 719 with the last parade), each grown for nine rounds. (Check `PitBiomes.cs` for a key before planning a stratum:
-the salt cathedral and the upside-down sea already existed.) Next is the drowned railway station at 720, then the
-drowned lighthouse at 730 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a rare, a PitHunt
+in 719 with the last parade), each grown for nine rounds. The drowned railway station (`PitStation.cs`) was started in
+720: departures boards tell the hour the train comes in, once a dive; grow it in 721-729 (ideas in Cesspit.md, round 720). (Check `PitBiomes.cs` for a key before planning a stratum:
+the salt cathedral and the upside-down sea already existed.) Next is the drowned lighthouse at 730, then the drowned
+lido at 740 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a rare, a PitHunt
 hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc). Free ErrorOnce ids start at
-81224113.
+81224114.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it

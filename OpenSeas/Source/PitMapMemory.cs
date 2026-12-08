@@ -81,6 +81,10 @@ namespace OpenSeas
         public int keeperCage = -1;
         public List<int> fedShark = new List<int>();
         public List<int> threwPeanut = new List<int>();                         // round 717: divers who have thrown old jumbo a peanut crab this dive                            // round 716: divers who have fed the man-eater this dive                                              // the cage the keeper led a diver to, this dive
+        public Dictionary<int, int> boardReading = new Dictionary<int, int>(); // the drowned railway station (round 720): diver -> looks at a departures board
+        public List<int> boardRead = new List<int>();                        // divers who have read the board this dive
+        public int trainHour = -1;                                           // the hour the train comes in, this dive
+        public bool trainCame;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -248,6 +252,12 @@ namespace OpenSeas
             if (fedShark == null) fedShark = new List<int>();
             Scribe_Collections.Look(ref threwPeanut, "osThrewPeanut", LookMode.Value);
             if (threwPeanut == null) threwPeanut = new List<int>();
+            Scribe_Collections.Look(ref boardReading, "osBoardReading", LookMode.Value, LookMode.Value);
+            if (boardReading == null) boardReading = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref boardRead, "osBoardRead", LookMode.Value);
+            if (boardRead == null) boardRead = new List<int>();
+            Scribe_Values.Look(ref trainHour, "osTrainHour", -1);
+            Scribe_Values.Look(ref trainCame, "osTrainCame", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
