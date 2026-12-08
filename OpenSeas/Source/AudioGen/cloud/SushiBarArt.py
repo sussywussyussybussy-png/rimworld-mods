@@ -2230,3 +2230,19 @@ def noren_folded():
     d.ellipse([300, top + 64, 314, top + 78], fill=(30, 40, 80, 255))
     d.line([(60, top + 200), (440, top + 200)], fill=(24, 36, 84, 255), width=4)
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'NorenBundle.png')
+
+def livery_apron():
+    # LIVERY. A plain apron seen from the front, near-white so the house colour tints it (drawn over the host and the
+    # apprentice): a bib with a neck strap, a wider skirt below a waist band, the band's ties hanging at the sides,
+    # and a pocket. Livery_Apron.png.
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    edge = (150, 150, 150, 255); cloth = (246, 246, 246, 255); shade = (222, 222, 222, 255)
+    d.line([(200, 120), (256, 40), (312, 120)], fill=edge, width=14)
+    d.polygon([(196, 110), (316, 110), (330, 236), (182, 236)], fill=cloth, outline=edge)
+    d.polygon([(150, 250), (362, 250), (392, 470), (120, 470)], fill=cloth, outline=edge)
+    d.rectangle([140, 230, 372, 262], fill=shade, outline=edge)
+    d.line([(140, 246), (100, 330)], fill=edge, width=10)
+    d.line([(372, 246), (412, 330)], fill=edge, width=10)
+    d.rounded_rectangle([206, 320, 306, 400], radius=8, fill=shade, outline=edge, width=4)
+    d.line([(128, 452), (384, 452)], fill=shade, width=12)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'Livery_Apron.png')

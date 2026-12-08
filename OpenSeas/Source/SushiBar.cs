@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LIVERY (BarMap.DrawLivery; Livery_Apron.png). A bar with a house colour dresses its staff in it: while the host is
+// at their post (HostAtPost) and while the apprentice tends the second post (SecondAtPost), an apron of the house
+// colour is drawn over them. It is only drawn, not worn: it is no item, has no stats and nothing else sees it. It
+// faces the way they face (narrower from the side, not drawn from behind) and is not drawn while the bar is locked in.
+//
 // CREST ON THE PLATE (lastCrests, CrestOf; in the review's bookkeeping; the ledger's ReviewCard; the scroll's note).
 // Every review the bar writes down also keeps the house colour the bar had when the plate was served (none, if it had
 // none). In the ledger each such review card carries a small crest of that colour at its top right corner, so an old
@@ -15285,6 +15290,38 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             }
         }
 
+        // LIVERY: an apron of the house colour drawn over the host and apprentice at their posts
+        static Material[] liveryMats;
+        void DrawLivery()
+        {
+            bool any = false;
+            for (int b = 0; b < bars.Count && !any; b++) if (bars[b] != null && bars[b].HouseColourNow > 0) any = true;
+            if (!any) return;
+            if (liveryMats == null)
+            {
+                liveryMats = new Material[Building_SushiBar.HouseColours.Length];
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/Livery_Apron", false) != null)
+                    for (int i = 1; i < liveryMats.Length; i++) liveryMats[i] = MaterialPool.MatFrom("OpenSeas/Cooking/Livery_Apron", ShaderDatabase.Transparent, Building_SushiBar.HouseColours[i]);
+            }
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || bar.LockedIn) continue;
+                int c = bar.HouseColourNow;
+                if (c <= 0 || liveryMats[c] == null) continue;
+                if (bar.HostAtPost) Apron(bar.host, liveryMats[c], view);
+                if (bar.apprentice != null && bar.SecondAtPost) Apron(bar.apprentice, liveryMats[c], view);
+            }
+        }
+        static void Apron(Pawn p, Material m, CellRect view)
+        {
+            if (p == null || !p.Spawned || !view.Contains(p.Position) || p.Rotation == Rot4.North || p.GetPosture() != PawnPosture.Standing) return;
+            Vector3 at = p.DrawPos;
+            float w = p.Rotation == Rot4.South ? 0.5f : 0.32f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, at.y + 0.022f, at.z - 0.14f), Quaternion.identity, new Vector3(w, 1f, 0.5f)), m, 0);
+        }
+
         // SPRING AND AUTUMN: a string of five paper lights over each bar that is keeping a festival, in the night's colour.
         static Material[] festMats;
         void DrawFestivalLights()
@@ -15411,6 +15448,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the folded noren: " + e, 81223885); }
             try { DrawLockDim(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp turned down: " + e, 81223842); }
+            try { DrawLivery(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the livery: " + e, 81223891); }
             try { DrawDress(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the bar's seasonal dress: " + e, 81223557); }
             try { DrawTickets(); }
