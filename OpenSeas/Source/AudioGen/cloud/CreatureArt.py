@@ -662,9 +662,9 @@ def seascorpion_top(p, plate=None, leg=None):
 
 def aurora_colours(): return C('2f4b45'), C('b7cdbf'), C('6dffb0'), C('a58cff')
 
-def longneck_side(p):
-    # the aurora longneck, from the side: a long neck, four flippers, glowing stripes along its back
-    skin, belly, g1, g2 = aurora_colours()
+def longneck_side(p, cols=None):
+    # the aurora longneck, from the side: a long neck, four flippers, glowing stripes along its back (cols: others of its shape)
+    skin, belly, g1, g2 = cols or aurora_colours()
     far = dim(skin, 0.3)
     p.part(tube(path(lambda t: (0.12 - 0.2 * t, 0.2 + 0.32 * t), 14), [0.06 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), far, rim=0.05)
     p.part(tube(path(lambda t: (-0.38 - 0.16 * t, 0.22 + 0.28 * t), 14), [0.05 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), far, rim=0.05)
@@ -689,8 +689,8 @@ def longneck_side(p):
     for k in range(3, 28, 8):
         p.shine(neck[k][0] - 0.02, neck[k][1] - 0.035, 0.012, g1)
 
-def longneck_top(p):
-    skin, belly, g1, g2 = aurora_colours()
+def longneck_top(p, cols=None):
+    skin, belly, g1, g2 = cols or aurora_colours()
     for s in (-1, 1):
         p.part(tube(path(lambda t, s=s: (s * (0.18 + 0.5 * t), 0.08 - 0.12 * t - 0.15 * t * t), 14), [0.07 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
         p.part(tube(path(lambda t, s=s: (s * (0.16 + 0.42 * t), -0.38 - 0.08 * t - 0.12 * t * t), 14), [0.06 * math.sin(math.pi * (0.2 + 0.8 * i / 13.0)) + 0.012 for i in range(14)]), skin, rim=0.05)
@@ -1529,6 +1529,17 @@ ASPHALT_STURGEON = dict(skin=C('1e1e22'), belly=C('4a4a50'), fin=C('2a2a30'), sp
 SCALE['Fish_Pit_BlueWhale'] = 0.3
 SCALE['Fish_Pit_StellerSeaCow'] = 0.38
 
+# ---- rare visitors, part three (round 580)
+HELLBENDER = dict(skin=C('a88a28'), glow=C('1e1a10'), gill=C('d0b030'))
+CHOIRMASTER = dict(skin=C('ddd4c0'), belly=C('f2ecdc'), fin=C('c8bea8'), lure=C('ffffff'), jaws=True)
+LOOKING_GLASS = dict(skin=C('c4ccd4'), belly=C('eef2f6'), spot=C('ffffff'))
+DRIFTING_EYE = dict(bell=C('f4f0ea', 240), thread=(230, 210, 210, 150), arm=C('e8d8d8', 180), canal=(200, 40, 40, 230), gonad=(214, 120, 70, 230), core=C('101014'))
+LANTERN_WHALESHARK = dict(skin=C('2a3a58'), belly=C('c8d4e0'), scars=C('80d8ff'))
+PICKLED = (C('d4ccaa'), C('ece6cc'), C('b4b08a'), C('c4be98'))
+def spongehermit_top(p): coralback_top(p, C('e8e2cc'), C('c87a40'), False, C('f8f4e4'))
+BARNACLE_SHARK = dict(skin=C('5c625a'), belly=C('d8dad4'), scars=C('d4ceb8'))
+SCALE['Fish_Pit_LanternWhaleShark'] = 0.36
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1745,6 +1756,14 @@ ALL = {
     'Fish_Pit_AuroraSiren': (lambda p: kelpseal_top(p, **AURORA_SIREN), lambda p: kelpseal_side(p, **AURORA_SIREN)),
     'Fish_Pit_KettleOctopus': (kettleoct_top, None),
     'Fish_Pit_AsphaltSturgeon': (lambda p: bonyfish_top(p, **ASPHALT_STURGEON), lambda p: bonyfish_side(p, **ASPHALT_STURGEON)),
+    'Fish_Pit_BrimstoneHellbender': (lambda p: newt_top(p, **HELLBENDER), lambda p: newt_side(p, **HELLBENDER)),
+    'Fish_Pit_ChoirmasterAngler': (lambda p: bonyfish_top(p, **CHOIRMASTER), lambda p: bonyfish_side(p, **CHOIRMASTER)),
+    'Fish_Pit_LookingGlassRay': (lambda p: ray_top(p, **LOOKING_GLASS), None),
+    'Fish_Pit_DriftingEye': (lambda p: lanternjelly_top(p, **DRIFTING_EYE), lambda p: lanternjelly_side(p, **DRIFTING_EYE)),
+    'Fish_Pit_LanternWhaleShark': (lambda p: shark_top(p, **LANTERN_WHALESHARK), lambda p: shark_side(p, **LANTERN_WHALESHARK)),
+    'Fish_Pit_PickledPlesiosaur': (lambda p: longneck_top(p, PICKLED), lambda p: longneck_side(p, PICKLED)),
+    'Fish_Pit_SpongeHermit': (spongehermit_top, None),
+    'Fish_Pit_BarnacleShark': (lambda p: shark_top(p, **BARNACLE_SHARK), lambda p: shark_side(p, **BARNACLE_SHARK)),
 }
 
 def render(name):

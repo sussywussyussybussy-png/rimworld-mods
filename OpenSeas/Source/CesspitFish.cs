@@ -251,6 +251,9 @@ namespace OpenSeas
             FishGrade.Give(p, grade, FishGrade.RollLook(grade));
             GenSpawn.Spawn(p, at, map, Rot4.Random);
             d.rareCome = true;
+            // the blue whale is heard before it is seen (round 580)
+            if (rare == "Fish_Pit_BlueWhale")
+                Messages.Message("A sound so low the divers feel it in their chests before they hear it: something enormous has come onto the shelf.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // a crystal-water cell out of every colonist's sight

@@ -413,6 +413,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SirenSong</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the aurora siren sing</label>
+        <description>A high, slow song, down there under the green lights, with no end to it. I stopped and listened and forgot where I was. I can still hear it if I close my eyes.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5095,6 +5107,102 @@
     </graphicData>
     <statBases>
       <MarketValue>270.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrimstoneHellbender</defName>
+    <label>brimstone hellbender</label>
+    <description>A giant salamander as long as a person, flat, wrinkled and sulphur-yellow with black blotches, that comes now and then to lie in the hottest of the sulphur springs with only its nostrils showing. It smells terrible, and it looks very content.\n\nFound nowhere but the cesspit. Like chicken, slightly eggy; it has to be washed many times first.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrimstoneHellbender</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>160.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChoirmasterAngler</defName>
+    <label>choirmaster angler</label>
+    <description>A big pale anglerfish whose lure is a little white bone held up like a baton. When it comes to the bone choir, now and then, it hangs in front of the bones and waves its lure, and every fish in the choir turns to watch it, and the bones' humming changes.\n\nFound nowhere but the cesspit. Soft, sweet and rich like lobster; the baton is kept and hung over the bar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirmasterAngler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>240.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LookingGlassRay</defName>
+    <label>looking-glass ray</label>
+    <description>A ray so smooth and silver that it is a moving mirror: a diver looking down at it sees themselves looking back. It comes to the mirror floor now and then and lies on it, and then there is no telling where the ray ends and the floor begins.\n\nFound nowhere but the cesspit. Mild, firm meat; the skin is polished and hung as a looking glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LookingGlassRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>230.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DriftingEye</defName>
+    <label>drifting eye</label>
+    <description>An eye. A single eye as big as a barrel, white, red-veined, with a black pupil, trailing thin threads beneath it, that drifts up out of the unbottom now and then and turns slowly to look at each diver in turn. It does nothing else. Nobody likes it.\n\nFound nowhere but the cesspit. Rubbery, salty, and all of it looks at you from the plate. Few will eat it twice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DriftingEye</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LanternWhaleShark</defName>
+    <label>lantern whale shark</label>
+    <description>A whale shark, gentle and enormous, whose pale streaks shine blue in the dark like the lanterns along a ship's side. It comes now and then through the glowing curtain with its huge mouth open, and the living chains of light part to let it by.\n\nFound nowhere but the cesspit. Plenty of firm white meat, and the fins are the best soup there is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LanternWhaleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>330.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PickledPlesiosaur</defName>
+    <label>pickled plesiosaur</label>
+    <description>A long-necked reptile from before the dinosaurs died, kept in the brine lake for so long that it is pale, wrinkled and salted through like a pickle, and still swimming. Now and then it comes up out of the heavy brine and looks around, blinking, as if it had just woken.\n\nFound nowhere but the cesspit. Already cured: salty, sour and very good, sliced thin, with bread.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PickledPlesiosaur</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>290.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpongeHermit</defName>
+    <label>sponge hermit</label>
+    <description>A hermit crab as big as a cart wheel that wears a whole glass sponge for a shell, tall and pale and full of holes. When it comes into the sponge cathedral, now and then, it stands still among the others, and only its eyes on their stalks give it away.\n\nFound nowhere but the cesspit. Sweet tail meat, very rich; the sponge is kept, and whistles in the wind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpongeHermit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>200.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarnacleShark</defName>
+    <label>barnacle shark</label>
+    <description>A great grey shark older than any of the ships in the graveyard, grown over with barnacles, with the broken shafts of old harpoons still in its back. Sailors' stories say it sank half of them. Now and then it comes back to the ship graveyard to look at them, and it hunts divers there.\n\nFound nowhere but the cesspit. Tough, strong meat; the old harpoons come out of it, and one of them has a name carved on it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarnacleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280.0</MarketValue>
     </statBases>
   </ThingDef>
 

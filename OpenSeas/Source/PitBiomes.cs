@@ -265,6 +265,15 @@ namespace OpenSeas
             { "Aurora", "Fish_Pit_AuroraSiren" },
             { "Vents", "Fish_Pit_KettleOctopus" },
             { "Tar", "Fish_Pit_AsphaltSturgeon" },
+            // round 580
+            { "Sulphur", "Fish_Pit_BrimstoneHellbender" },
+            { "Bone", "Fish_Pit_ChoirmasterAngler" },
+            { "Mirror", "Fish_Pit_LookingGlassRay" },
+            { "Unbottom", "Fish_Pit_DriftingEye" },
+            { "Curtain", "Fish_Pit_LanternWhaleShark" },
+            { "BrineLake", "Fish_Pit_PickledPlesiosaur" },
+            { "Sponges", "Fish_Pit_SpongeHermit" },
+            { "Graveyard", "Fish_Pit_BarnacleShark" },
         };
 
         // The rare visitor of this place, or null.

@@ -17,7 +17,10 @@ namespace OpenSeas
     {
         public const float SeeRange = 15f, FightRange = 25f;
         static readonly string[] Giants = { "Fish_Pit_Leviathan", "Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_SpermWhale", "Fish_Pit_StarWhale",
-            "Fish_Pit_MourningWhale", "Fish_Pit_Megalodon", "Fish_Pit_UnbottomWyrm", "Fish_Pit_Liopleurodon" };
+            "Fish_Pit_MourningWhale", "Fish_Pit_Megalodon", "Fish_Pit_UnbottomWyrm", "Fish_Pit_Liopleurodon",
+            "Fish_Pit_BlueWhale", "Fish_Pit_LanternWhaleShark", "Fish_Pit_StellerSeaCow" };     // round 580: and three rare visitors
+        public const float SongRange = 20f;           // the aurora siren's song carries, round corners too
+        public const int ListenTicks = 240;
         static readonly string[] Sparkle = { "Fish_Pit_FireflySquid", "Fish_Pit_GlimmerSquid", "Fish_Pit_Earthshine" };
 
         public static void Give(Pawn p, string defName)
@@ -32,6 +35,27 @@ namespace OpenSeas
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < ours.Count; i++)
                 if (ours[i].Position.InHorDistOf(at, range) && GenSight.LineOfSight(ours[i].Position, at, map)) Give(ours[i], defName);
+        }
+
+        // THE AURORA SIREN SINGS (round 580): everyone within SongRange who has not heard it lately stops where they are
+        // and listens a while, and is glad of it for a long time after.
+        static void Song(Map map, FishPawn f)
+        {
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_SirenSong");
+            if (t == null) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            Pawn first = null;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (!p.Position.InHorDistOf(f.Position, SongRange) || p.needs == null || p.needs.mood == null) continue;
+                if (p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(t) != null) continue;
+                if (!p.Downed && !p.InMentalState && !p.Drafted) p.stances.stunner.StunFor(ListenTicks, f, false);
+                Give(p, t.defName);
+                if (first == null) first = p;
+            }
+            if (first != null)
+                Messages.Message(first.LabelShort + " stops to listen: the aurora siren is singing, a high slow song with no end.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // every 250 ticks on a cesspit layer, from PitHunt
@@ -59,6 +83,7 @@ namespace OpenSeas
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null || PitAmbush.Hidden(f)) continue;
                 string n = f.Fish.defName, thought = null;
+                if (n == "Fish_Pit_AuroraSiren") { Song(map, f); continue; }
                 if (n == "Fish_Pit_Bowhead" && !night) thought = "OS_PitThought_WhaleSong";
                 else if (night && Array.IndexOf(Sparkle, n) >= 0) thought = "OS_PitThought_SeaSparkle";
                 else if (Array.IndexOf(Giants, n) >= 0) thought = "OS_PitThought_SawGiant";

@@ -311,11 +311,13 @@ What it means for the build:
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
 - The crowned crab's shell butchers into a little gold.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
-- The aurora siren's song: divers within range stop and listen (a short wait) and gain a mood boost.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
-- The blue whale's voice: a deep sound everyone on the layer hears when it arrives.
 - Rare visitors for the strata below the unbottom, which change every dive anyway, so theirs could be rarer still (one in twenty).
+- The drifting eye sees everything: while it is on the layer, nothing within 12 cells of it can hide (ambushers are shown).
+- The looking-glass ray shows a diver their own face: a small mood either way, by their beauty.
+- The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
+- The barnacle shark's harpoons: butchering it gives an old harpoon with a name carved on it, a weapon with a story.
 
 ## Done
 
@@ -746,3 +748,9 @@ The first eight, with art: the bloomback dugong (a gentle sea cow with a flower 
 Rare visitors for eight more places, with art (16 of 38 places now have one): Steller's sea cow (a giant bark-skinned sea cow, hunted out of the world above, grazing the kelp cathedral), the glass stag crab (a pale crab with branching antlers of glass; the glass forest), the white water bear (a dog-sized pale blue water bear that thaws out of the brinicles), the blue whale (the biggest thing that ever lived; the twilight shelf), titanichthys (a huge toothless armoured prehistoric fish; the amber trench), the aurora siren (a pale seal-like singer with aurora lights; the aurora shelf), the kettle octopus (a purple octopus brooding her eggs on the brine vents for years) and the asphalt sturgeon (a black centuries-old sturgeon coated in pitch, with the blackest caviar; the tar pits).
 Seeing a rare visitor for the first time now sends a letter with its description, and the colonist who saw it, and everyone in sight of it, gets "saw a rare visitor" (+6 mood, 3 days).
 The ghost whale's carcass fades away a quarter of a day after it dies, on any map, unless it has been butchered (CesspitLife.Fade); its description says so.
+
+### Round 580, more rare visitors, and the siren sings
+Rare visitors for eight more places, with art (24 of 38 now have one): the brimstone hellbender (a person-long sulphur-yellow giant salamander soaking in the sulphur springs), the choirmaster angler (a pale anglerfish with a bone baton for a lure that conducts the bone choir), the looking-glass ray (a silver ray like a moving mirror; the mirror floor), the drifting eye (a barrel-sized white eye trailing threads that watches the divers in the unbottom), the lantern whale shark (a gentle whale shark with streaks that shine blue; the glowing curtain), the pickled plesiosaur (a long-neck pale and salted through by the brine lake, still swimming), the sponge hermit (a cart-wheel hermit crab wearing a whole glass sponge; the sponge cathedral) and the barnacle shark (a huge old barnacled shark with harpoons in its back that comes back to the ship graveyard and hunts divers).
+The aurora siren sings: everyone within 20 cells who has not heard it in the last two days stops where they are and listens for a few seconds (not if drafted, downed or in a mental state) and gets "heard the aurora siren sing" (+8, 2 days); a message names the first listener.
+The blue whale is heard before it is seen: a message when it arrives on the shelf. The blue whale, the lantern whale shark and Steller's sea cow now count as something enormous (saw something enormous, +4).
+The longneck drawer takes colours (for the pickled plesiosaur).
