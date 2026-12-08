@@ -1469,6 +1469,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SteamOrgan</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the steam organ's playing</label>
+        <description>The steam organ is playing the fairground tunes, the ones a whale played at the bottom of the sea. Everyone's tapping a foot. Nobody will admit it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3761,6 +3773,44 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 704: the steam organ (PitFair) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSteamOrgan</defName>
+    <label>steam organ</label>
+    <description>A fairground organ built round a calliope whale's blowhole: a painted case, red and gold, with a row of brass pipes along the top and two little carved figures that strike bells. From six in the evening until nine it plays the tunes the whale played at the bottom of the sea, wheezing and bright.\n\nEveryone awake within earshot cheers up, and enjoys it.</description>
+    <thingClass>OpenSeas.Building_PitSteamOrgan</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSteamOrgan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>40</Mass>
+    </statBases>
+    <size>(2,1)</size>
+    <costList>
+      <OS_PitCalliopePipe>1</OS_PitCalliopePipe>
+      <Steel>60</Steel>
+      <WoodLog>40</WoodLog>
+    </costList>
+    <designationCategory>Joy</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
     </thingCategories>
   </ThingDef>
 
@@ -10201,6 +10251,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <compClass>OpenSeas.CompPitGoldfish</compClass>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- round 704: the calliope whale's blowhole (PitKeepsakes, PitFair) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCalliopePipe</defName>
+    <label>calliope pipe</label>
+    <description>The blowhole of a calliope whale, cleaned out: a short curved pipe of pale bone, ringed with something like brass where it met the skin. Breathe through it and it plays one note, bright and wheezing, the note a steam organ plays.\n\nWith steel and some work, it is the heart of a steam organ.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCalliopePipe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>3</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

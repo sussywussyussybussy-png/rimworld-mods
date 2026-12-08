@@ -19,6 +19,10 @@
 //    properly, whole tunes: the carousel turns for riders at night as well as by day, and a ride needs only one look;
 //    the barker sharks stop circling to listen (stunned Listen ticks each look); and a few times a dive (TuneChance a
 //    look, Tunes at most) a whole tune comes out, and every colonist on the layer gets TuneJoy. A letter the first time.
+//  - THE STEAM ORGAN (round 704). The calliope whale butchered gives up its blowhole, a brass-ringed pipe that plays
+//    one note when breathed through (OS_PitCalliopePipe); at home it makes a steam organ (OS_PitSteamOrgan, gated
+//    behind the pit bar like the other pit furniture). From six to nine in the evening the organ plays the fairground's
+//    tunes, and every colonist awake within Earshot gets "the steam organ's playing" (+3) and a little joy each hour.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +34,7 @@ namespace OpenSeas
     public static class PitFair
     {
         public const string Key = "Fair", HorseDef = "OS_PitFeature_Galloper", WhaleDef = "Fish_Pit_CalliopeWhale";
+        public const string PipeDef = "OS_PitCalliopePipe", OrganDef = "OS_PitSteamOrgan";
         public const float Reach = 1.9f, Ride = 0.25f;
         public const int Looks = 3;
 
@@ -196,6 +201,53 @@ namespace OpenSeas
                 GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
                 Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+    }
+
+    // the steam organ at home, made from the calliope whale's blowhole (round 704)
+    public class Building_PitSteamOrgan : Building
+    {
+        public const float Earshot = 12f, Joy = 0.04f;
+        public const int From = 18, To = 21;
+        int lastHour = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastHour, "osOrganHour", -1);
+        }
+
+        public static bool Playing(Map map)
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            return h >= From && h < To;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || !Playing(Map)) return;
+                if (Rand.Chance(0.2f)) MoteMaker.ThrowText(DrawPos, Map, Rand.Bool ? "*oom-pah-pah*" : "*toot, wheeze*", 2f);
+                int hour = GenLocalDate.HourOfDay(Map) + 24 * GenLocalDate.DayOfYear(Map);
+                bool joy = hour != lastHour;
+                lastHour = hour;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || !p.Position.InHorDistOf(Position, Earshot)) continue;
+                    PitThoughts.Give(p, "OS_PitThought_SteamOrgan");
+                    if (joy && p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Joy);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the steam organ: " + e, 81224093); }
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string mine = Spawned && Playing(Map) ? "Playing the fairground's tunes, wheezing and bright, until nine." : "It plays from six in the evening until nine.";
+            return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
     }
 

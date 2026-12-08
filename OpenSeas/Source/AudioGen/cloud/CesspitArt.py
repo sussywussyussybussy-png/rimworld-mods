@@ -1965,6 +1965,47 @@ def goldfish():
     im.save(OUT + 'PitGoldfish.png')
 
 
+def calliopepipe():
+    # round 704: a short curved pipe of pale bone, ringed with brass at the wide end, the narrow end a mouthpiece,
+    # a little musical note drifting from the bell
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.line([(24, 100), (50, 84), (72, 60), (86, 36)], fill=OUTLINE, width=24)
+    d.line([(24, 100), (50, 84), (72, 60), (86, 36)], fill=(236, 226, 204, 255), width=16)
+    d.ellipse([70, 14, 108, 44], fill=(222, 184, 80, 255), outline=OUTLINE, width=4)                     # the brass-ringed bell
+    d.ellipse([78, 20, 100, 38], fill=(60, 44, 36, 255))
+    d.ellipse([16, 94, 32, 108], fill=(212, 200, 176, 255), outline=OUTLINE, width=3)                    # the mouthpiece
+    for k in (0, 1):                                                                                      # rings along it
+        x, y = 50 + k * 18, 84 - k * 22
+        d.line([(x - 8, y - 8), (x + 8, y + 8)], fill=(200, 160, 70, 255), width=4)
+    d.ellipse([104, 50, 114, 58], fill=OUTLINE); d.line([(113, 54), (113, 36), (120, 40)], fill=OUTLINE, width=3)   # a note
+    im.save(OUT + 'PitCalliopePipe.png')
+
+
+def steamorgan():
+    # round 704: a fairground organ, wide, front-on: a red case with gold scrollwork, a row of brass pipes along the
+    # top, two little carved figures either side with bells, and a painted panel in the middle
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    gold = (222, 184, 80, 255)
+    for k in range(9):                                                                                    # the pipes
+        x = 30 + k * 8; h = 30 - abs(k - 4) * 4
+        d.rectangle([x, 44 - h, x + 6, 50], fill=gold, outline=OUTLINE, width=1)
+    d.rectangle([14, 48, 114, 110], fill=(184, 40, 44, 255), outline=OUTLINE, width=4)                   # the case
+    d.rectangle([38, 58, 90, 96], fill=(244, 232, 200, 255), outline=OUTLINE, width=3)                   # the painted panel
+    d.ellipse([52, 66, 76, 86], fill=(60, 120, 170, 255), outline=OUTLINE, width=2)                      # a painted wheel on it
+    for a in range(0, 360, 45):
+        import math
+        d.line([(64, 76), (64 + 10 * math.cos(math.radians(a)), 76 + 10 * math.sin(math.radians(a)))], fill=(244, 232, 200, 255), width=1)
+    for fx in (24, 104):                                                                                  # the figures with bells
+        d.ellipse([fx - 6, 58, fx + 6, 70], fill=(240, 210, 180, 255), outline=OUTLINE, width=2)
+        d.rectangle([fx - 6, 70, fx + 6, 92], fill=(60, 90, 170, 255), outline=OUTLINE, width=2)
+        d.ellipse([fx - 5, 96, fx + 5, 104], fill=gold, outline=OUTLINE, width=2)
+    d.line([(14, 110), (114, 110)], fill=gold, width=4)
+    d.rectangle([14, 110, 114, 118], fill=(120, 30, 34, 255), outline=OUTLINE, width=3)
+    im.save(OUT + 'PitSteamOrgan.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1993,5 +2034,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

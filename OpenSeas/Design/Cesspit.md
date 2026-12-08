@@ -584,6 +584,9 @@ What it means for the build:
 - The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.
 - A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".
 - The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).
+- The steam organ and the carousel horse together at home: bring up a galloper (minified) and it turns while the organ plays, and can be ridden.
+- A dance in the evening: two colonists near the organ dance (a social thought between them).
+- The organ wakes sleepers nearby if built too close to the bedrooms (a sleep penalty: build it with care).
 
 ## Done
 
@@ -1599,3 +1602,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 703, the calliope whale alive
 - The calliope whale alive (PitFair.Calliope): while the rare visitor is on the drowned fairground, its breath plays the steam organ properly. The carousel takes riders at night as well as by day, and a ride needs only one look; the barker sharks stop circling and hang there listening (stunned each look); and up to three times a dive a whole tune comes out (8% a look), giving every colonist on the layer +0.12 joy, with a message naming the tune.
 - A letter the first time it comes (PitMapMemory.toldCalliope; tunes counts the tunes this dive).
+
+### Round 704, the calliope pipe and the steam organ
+- The calliope whale dead: butchered, it gives up its blowhole, a calliope pipe (OS_PitCalliopePipe, PitKeepsakes), a curved bone pipe ringed with brass that plays one note, and three gold.
+- The steam organ (OS_PitSteamOrgan, Building_PitSteamOrgan, in the Joy menu, gated behind the pit bar like the other pit furniture): a calliope pipe, steel and wood make a red and gold fairground organ. From six to nine in the evening it plays: everyone awake within twelve cells gets "the steam organ's playing" (+3, a quarter-day) and a little joy each hour.
+- Art: PitCalliopePipe and PitSteamOrgan.
