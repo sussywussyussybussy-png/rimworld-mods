@@ -151,8 +151,10 @@ What it means for the build:
     the drowned bathhouse (640), the drowned theatre (650), the drowned clockworks (660), each with a feature, three
     by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
-    Next, in this order: **the drowned nursery** (680: cradles, rocking horses, a lullaby; things that were never grown up), **the
-    sea's post office** (690: letters to the drowned, and answers). Strike as built and add more.
+    ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). Next, in this order: **the sea's post office** (690:
+    letters to the drowned, and answers), **the salt cathedral** (700: a choir of whales, salt windows lit from
+    behind), **the upside-down sea** (710: the floor is a surface, and the divers walk on the underside of it).
+    Strike as built and add more.
 
 ## Ideas (add to this every round)
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
@@ -518,6 +520,8 @@ What it means for the build:
 - Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.
 - The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.
 - The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
+- Blankets from the cradles brought home: a drowned blanket on a bed, and whoever sleeps in it never has nightmares.
+- The nursemaid, alive: she rocks every cradle at once, and the whole layer sleeps.
 
 ## Done
 
@@ -1425,3 +1429,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The whole drowned sky (PitStars.Whole), the observatory's last round: charting the twelfth constellation makes every telescope swing round and up at once ("*swings up*"), and the dome opens on lights far above, answering the floor's: a letter, "The whole drowned sky". Every colonist on every map: "the drowned sky is mapped" (+4 for five days).
 - The great star chart (OS_PitGreatStarChart): all twelve on one gold-bordered sheet, drawn by the diver who charted the last; Beauty 14, worth 400. Near a sushi bar, the planetarium (PitStars.Dining) counts it as all twelve. Icon: a wide blue sheet rolled at both ends, twelve little constellations with their names.
 - CookingBacklog.md's state note: the observatory is finished; the drowned nursery is next, at round 680.
+
+### Round 680, The drowned nursery
+- A new stratum below the unbottom: THE DROWNED NURSERY (PitBiome "Nursery", OS_CesspitLayer9_Nursery, 14 degrees). Nursery floor (OS_PitNurseryFloor: grey-green floorboards painted with faded ducks and boats) and cradles (OS_PitFeature_Cradle: wooden, on rockers, a faded blanket, a mobile of painted wooden fish; three variants).
+- Day roster: cradle fry (tiny silver fish in clouds), rattle crab (pink, lumpy round shell full of pebbles), mobile jelly (dusky pink, turning over the cots). Night roster: lullaby eel (lilac, humming), bogey shark (dark green-grey, the thing under the bed, hunts divers), nightlight snail (glowing orange shell). Rare visitor: the nursemaid, a vast old grey seal who rocks every cradle.
+- The lullaby (PitNursery.cs): at night a diver who stays by a cradle three looks running rocks it and sings the nursery's lullaby without meaning to; every creature within twelve cells falls asleep for about an hour (the bogey shark too), "sang a drowned lullaby" (+3), a message. Each cradle once a dive. By day the cradles only creak (a message the first time).
+- Cesspit.md's strata plan: the nursery struck; added the salt cathedral (700) and the upside-down sea (710) after the post office (690).

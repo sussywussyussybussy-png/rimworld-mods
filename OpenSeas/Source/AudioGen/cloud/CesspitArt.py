@@ -908,6 +908,30 @@ def _feature(kind, rnd):
             d.line([(x - 10, y + 8), (x + 10, y - 8)], fill=(120, 90, 40, 255), width=4)
         d.ellipse([cx + 40, cy + 66, cx + 62, cy + 86], fill=(180, 210, 240, 255), outline=OUTLINE, width=3)   # the lens
         d.ellipse([cx - 60, cy - 66, cx - 36, cy - 42], fill=(120, 90, 40, 255), outline=OUTLINE, width=3)     # the eyepiece
+    elif kind == 'Cradle':
+        # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
+        # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
+        cx, cy = 100 + rnd.randint(-6, 6), 112 + rnd.randint(-4, 4)
+        wood = rnd.choice([(150, 104, 64), (176, 132, 86), (130, 92, 60)]); dark = tuple(int(v * 0.65) for v in wood)
+        blanket = rnd.choice([(170, 190, 200), (210, 180, 190), (200, 200, 160)])
+        for ry in (cy + 44, cy - 44):                                                            # the rockers
+            d.arc([cx - 78, ry - 20, cx + 78, ry + 14], 10, 170, fill=dark, width=8)
+            d.arc([cx - 78, ry - 20, cx + 78, ry + 14], 10, 170, fill=OUTLINE, width=2)
+        d.rounded_rectangle([cx - 66, cy - 42, cx + 66, cy + 42], radius=18, fill=wood, outline=OUTLINE, width=4)   # the cot
+        d.rounded_rectangle([cx - 54, cy - 30, cx + 54, cy + 30], radius=12, fill=dark)
+        d.rounded_rectangle([cx - 46, cy - 24, cx + 40, cy + 24], radius=10, fill=blanket, outline=OUTLINE, width=2)
+        for k in range(-36, 40, 12):                                                             # the blanket's folds
+            d.line([(cx + k, cy - 20), (cx + k + 4, cy + 20)], fill=tuple(int(v * 0.85) for v in blanket), width=2)
+        for x in range(cx - 60, cx + 61, 12):                                                    # the bars round the edge
+            d.ellipse([x - 3, cy - 45, x + 3, cy - 39], fill=dark, outline=OUTLINE)
+            d.ellipse([x - 3, cy + 39, x + 3, cy + 45], fill=dark, outline=OUTLINE)
+        ax, ay = cx + 56, cy - 40                                                                # the mobile's arm
+        d.line([(ax, ay), (ax - 6, ay - 54), (ax - 50, ay - 66)], fill=dark, width=5)
+        for k, (fx, fy) in enumerate(((ax - 50, ay - 36), (ax - 30, ay - 28), (ax - 12, ay - 40))):
+            d.line([(fx, ay - 64 + k * 4), (fx, fy)], fill=(220, 220, 220, 255), width=1)
+            col = [(240, 160, 120), (140, 190, 220), (240, 220, 120)][k]
+            d.ellipse([fx - 8, fy - 4, fx + 6, fy + 4], fill=col, outline=OUTLINE)
+            d.polygon([(fx + 6, fy), (fx + 11, fy - 4), (fx + 11, fy + 4)], fill=col, outline=OUTLINE)
     return im
 
 
@@ -1695,7 +1719,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle']
 
 def features():
     import os

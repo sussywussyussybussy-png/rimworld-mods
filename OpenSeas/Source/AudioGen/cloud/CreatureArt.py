@@ -1673,6 +1673,16 @@ MOON_SNAIL = dict(shell=C('e8e8e0'), foot=C('b8b0a8'), band=C('c8c8c0'))
 ASTRONOMER = dict(mantle=C('8a8a90'), arm=C('6a6a72'), eye=C('f0f0e0'), glow=C('c0d0ff'))
 SCALE['Fish_Pit_Astronomer'] = 0.46
 
+# ---- the drowned nursery (round 680)
+CRADLE_FRY = dict(skin=C('c8d0d8'), belly=C('f0f4f8'), fin=C('a8b8c8', 180))
+RATTLE_CRAB = dict(shell=C('f0b8c0'), leg=C('d898a0'), knobbed=False, mottle=C('f8d0d8'))
+MOBILE_JELLY = dict(bell=C('f8c8d8', 200), thread=C('f0d8e8', 160), arm=C('f8e0ea', 180), canal=C('e8a8c0'), gonad=C('f8b0c8'), core=C('fff0f4'))
+LULLABY_EEL = dict(body=C('c8b8e0'), band=C('9a88c0'), crest=C('e0d4f4'), iris=C('302848'))
+BOGEY_SHARK = dict(skin=C('3a4a40'), belly=C('c8ccc0'))
+NIGHTLIGHT_SNAIL = dict(shell=C('f0a040'), foot=C('d8b8a0'), band=C('ffd080'))
+NURSEMAID = dict(fur=C('8a9090'), belly=C('d0d4d0'), spot=C('c0c8c8'))
+SCALE['Fish_Pit_Nursemaid'] = 0.44
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1994,6 +2004,13 @@ ALL = {
     'Fish_Pit_EclipseShark': (lambda p: shark_top(p, **ECLIPSE_SHARK), lambda p: shark_side(p, **ECLIPSE_SHARK)),
     'Fish_Pit_MoonSnail': (lambda p: snail_top(p, **MOON_SNAIL), None),
     'Fish_Pit_Astronomer': (lambda p: squid_top(p, **ASTRONOMER), lambda p: squid_side(p, **ASTRONOMER)),
+    'Fish_Pit_CradleFry': (lambda p: bonyfish_top(p, **CRADLE_FRY), lambda p: bonyfish_side(p, **CRADLE_FRY)),
+    'Fish_Pit_RattleCrab': (lambda p: coralback_top(p, **RATTLE_CRAB), None),
+    'Fish_Pit_MobileJelly': (lambda p: lanternjelly_top(p, **MOBILE_JELLY), lambda p: lanternjelly_side(p, **MOBILE_JELLY)),
+    'Fish_Pit_LullabyEel': (lambda p: rimeserpent(p, False, **LULLABY_EEL), lambda p: rimeserpent(p, True, **LULLABY_EEL)),
+    'Fish_Pit_BogeyShark': (lambda p: shark_top(p, **BOGEY_SHARK), lambda p: shark_side(p, **BOGEY_SHARK)),
+    'Fish_Pit_NightlightSnail': (lambda p: snail_top(p, **NIGHTLIGHT_SNAIL), None),
+    'Fish_Pit_Nursemaid': (lambda p: kelpseal_top(p, **NURSEMAID), lambda p: kelpseal_side(p, **NURSEMAID)),
 }
 
 def render(name):

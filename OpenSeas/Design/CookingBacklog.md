@@ -19,9 +19,9 @@ TaggedString ternary: cast LabelCap to string).
 
 **State at round 679:** the cesspit runs to round 679. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 to 679, `PitStars.cs`, finished), each
-grown for nine rounds; next is the drowned nursery at round 680 (Cesspit.md "To build" item 25 has the plan: clone a
+grown for nine rounds; the drowned nursery is at round 680 (`PitNursery.cs`), grown in 681 to 689 (Cesspit.md "To build" item 25 has the plan: clone a
 floor, a PitBiome, a rare, a PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by
-addc). Free ErrorOnce ids start at 81224070.
+addc). Free ErrorOnce ids start at 81224071.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it

@@ -1,0 +1,80 @@
+// THE DROWNED NURSERY (round 680), a stratum below the unbottom. A long low room with a painted ceiling of ducks and
+// boats, and cradles everywhere (OS_PitFeature_Cradle), wooden, on rockers, each with a faded blanket and a mobile of
+// painted wooden fish, all empty; some of them rock by themselves. By day cradle fry hang over them in clouds, rattle
+// crabs rattle across the floorboards and mobile jellies turn slowly overhead; at night lullaby eels hum between them,
+// nightlight snails glow along their rails, and the bogey shark comes out from under them and hunts (the night roster).
+// The rare visitor is the nursemaid, a vast old grey seal who rocks every cradle. Every 250 ticks, from PitHunt:
+//  - THE LULLABY. At night, a diver who stays by a cradle (within a step and a half) three looks running
+//    (PitMapMemory.rocking) rocks it, and sings the nursery's lullaby without meaning to: every creature within
+//    LullabyRange of the cradle falls asleep where it swims for an hour (stunned; the bogey shark too), "sang a drowned
+//    lullaby" (+3 for a day), and a message. Each cradle once a dive (rocked). Stepping away loses the count. By day
+//    the cradles only rock a little on their own: a message the first time (toldNursery).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitNursery
+    {
+        public const string Key = "Nursery", CradleDef = "OS_PitFeature_Cradle";
+        public const float Reach = 1.9f, LullabyRange = 12f;
+        public const int Looks = 3, Asleep = 2500;
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CradleDef);
+            if (def == null) return;
+            List<Thing> cradles = map.listerThings.ThingsOfDef(def);
+            if (cradles.Count == 0) return;
+            bool night = PitBiomes.NightNow();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing cradle = null;
+                for (int i = 0; i < cradles.Count; i++)
+                    if (cradles[i].Position.InHorDistOf(p.Position, Reach) && !mem.rocked.Contains(cradles[i].thingIDNumber)) { cradle = cradles[i]; break; }
+                if (cradle == null) { mem.rocking.Remove(p.thingIDNumber); continue; }
+                if (!night)
+                {
+                    if (!mem.toldNursery)
+                    {
+                        mem.toldNursery = true;
+                        MoteMaker.ThrowText(cradle.DrawPos, map, "*creak*", 2f);
+                        Messages.Message(p.LabelShort + " has put a hand on one of the drowned nursery's cradles, and it rocked a little, on its own, and then stopped. They say the cradles down there only really rock at night.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
+                int n;
+                mem.rocking.TryGetValue(p.thingIDNumber, out n);
+                mem.rocking[p.thingIDNumber] = ++n;
+                if (n < Looks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
+                mem.rocking.Remove(p.thingIDNumber);
+                mem.rocked.Add(cradle.thingIDNumber);
+                Lullaby(p, cradle, map);
+            }
+        }
+
+        static void Lullaby(Pawn p, Thing cradle, Map map)
+        {
+            int slept = 0; bool bogey = false;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, LullabyRange)) continue;
+                f.stances.stunner.StunFor(Asleep, null, false, false, false);
+                if (f.Fish != null && f.Fish.defName == "Fish_Pit_BogeyShark") bogey = true;
+                slept++;
+            }
+            PitThoughts.Give(p, "OS_PitThought_Lullaby");
+            MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey shark too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+}

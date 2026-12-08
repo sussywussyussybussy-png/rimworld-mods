@@ -1318,6 +1318,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Lullaby</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sang a drowned lullaby</label>
+        <description>I rocked an empty cradle at the bottom of the sea and a song came out of me I didn't know I knew. Everything around went to sleep. I feel very calm, and a bit like crying.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -7573,6 +7585,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CradleFry</defName>
+    <label>cradle fry</label>
+    <description>A little pale silver fish, no longer than a finger, with a big dark eye, that hangs over the drowned nursery's cradles by day in a slow cloud of hundreds, as if it were waiting to be rocked to sleep.\n\nFound nowhere but the cesspit. Tiny and sweet; a handful makes a mouthful. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CradleFry</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RattleCrab</defName>
+    <label>rattle crab</label>
+    <description>A pink crab with a round lumpy shell, mottled paler, like a ball, with loose pebbles inside that rattle when it walks. It walks the drowned nursery's floor by day, rattling, and sometimes sits and shakes itself for no reason at all.\n\nFound nowhere but the cesspit. Soft and sweet; take the pebbles out first. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RattleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MobileJelly</defName>
+    <label>mobile jelly</label>
+    <description>A pale jelly with a bell of soft dusky pink and long trailing threads, that hangs in the drowned nursery's water by day over the cradles, turning very slowly, like the toy that hangs over a cot.\n\nFound nowhere but the cesspit. Faint and cool; it tastes of nothing in particular, and of being small. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MobileJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LullabyEel</defName>
+    <label>lullaby eel</label>
+    <description>A soft pale lilac eel with darker bands, that winds between the drowned nursery's cradles at night humming, very low, the same four notes over and over, a tune everybody knows and nobody remembers learning.\n\nFound nowhere but the cesspit. Gentle and mild; it makes people sleepy. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LullabyEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BogeyShark</defName>
+    <label>bogey shark</label>
+    <description>A dark green-grey shark with a pale belly, that lies flat under the drowned nursery's cradles all day where nobody looks, and comes out at night. It is the thing under the bed. It hunts divers.\n\nFound nowhere but the cesspit. Dark, firm and strong; eat it with the light on. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BogeyShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightlightSnail</defName>
+    <label>nightlight snail</label>
+    <description>A snail with a warm orange shell that glows softly from inside, like the little lamp left on by a child's bed, that crawls slowly along the drowned nursery's cradles at night.\n\nFound nowhere but the cesspit. Warm and rich; comforting. Found nowhere but the drowned nursery, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightlightSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Nursemaid</defName>
+    <label>nursemaid</label>
+    <description>A vast old grey seal, whiskered and slow, with a pale belly and pale spots on her back, who very rarely comes to the drowned nursery and goes from cradle to cradle nudging each one with her nose so that it rocks, all night, until every one is rocking.\n\nFound nowhere but the cesspit. Rich and mild; there is a great deal of it. Found nowhere but the drowned nursery, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Nursemaid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -10676,6 +10772,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
 
+  <!-- round 680: the drowned nursery's cradles (PitNursery) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cradle</defName>
+    <label>drowned cradle</label>
+    <description>A wooden cradle on two rockers, with a faded blanket in it and a little mobile of painted wooden fish turning over one end. It is empty. Sometimes it rocks.\n\nA diver who stays by one at night and rocks it a while sings the nursery's lullaby without meaning to, and everything that swims near it falls asleep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cradle</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -11291,6 +11398,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Stars</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 680: the drowned nursery, a stratum below the unbottom (PitNursery) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Nursery</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitNurseryFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Cradle</feature>
+      <features>18</features>
+      <featureCluster>3</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Nursery</defName>
+    <label>the drowned nursery</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Nursery</li>
     </genSteps>
   </MapGeneratorDef>
 

@@ -52,6 +52,9 @@ namespace OpenSeas
         public Dictionary<int, int> gazing = new Dictionary<int, int>();     // the drowned observatory (round 670): diver -> looks at a telescope
         public List<int> charting = new List<int>();
         public bool toldStars, toldAstronomer, toldEclipse, cometWished, toldLens, rayCopied;
+        public Dictionary<int, int> rocking = new Dictionary<int, int>();   // the drowned nursery (round 680): diver -> looks at a cradle
+        public List<int> rocked = new List<int>();                          // cradles rocked this dive
+        public bool toldNursery;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -157,6 +160,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref cometWished, "osCometWished", false);
             Scribe_Values.Look(ref toldLens, "osToldLens", false);
             Scribe_Values.Look(ref rayCopied, "osRayCopied", false);
+            Scribe_Collections.Look(ref rocking, "osRocking", LookMode.Value, LookMode.Value);
+            if (rocking == null) rocking = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref rocked, "osRocked", LookMode.Value);
+            if (rocked == null) rocked = new List<int>();
+            Scribe_Values.Look(ref toldNursery, "osToldNursery", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
