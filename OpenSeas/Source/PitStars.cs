@@ -28,6 +28,9 @@
 //  - A WISH ON A COMET (round 676, Comet). At night, once a dive, the first diver to see a comet eel go by makes a
 //    wish: what the colony needs most (PitWishes.Choose), coming true at home two times in three (PitWishes.Come).
 //    "wished on a comet" (+3 for a day) either way. Kept in PitMapMemory.cometWished.
+//  - THE DROWNED MOON (round 677, MoonDay/Phase/Full). The moon snails wax and wane through each quadrum (new on the
+//    first and last days, full on the middle three). At full moon, charting at night takes one look fewer. A moon
+//    snail's shell (OS_PitMoonShell, CompPitMoonShell) shows the phase in its label and days to full: a calendar.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +63,7 @@ namespace OpenSeas
             FishPawn astro = Astronomer(map);
             bool lit = night || astro != null;
             int looks = astro != null ? AstroLooks : Looks;
+            if (night && Full(map) && looks > 1) looks--;           // round 677: the moon snails glow full
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.charting.Contains(p.thingIDNumber)) continue;
@@ -96,6 +100,34 @@ namespace OpenSeas
                 if (astro != null) Helped(p, astro, map, mem, night);
                 Chart(p, scope, map);
             }
+        }
+
+        // THE DROWNED MOON (round 677). The moon snails wax and wane together through each quadrum: new on its first and
+        // last days, full on the middle three. At full moon they glow so brightly that the floor is easy to read at
+        // night, and a constellation takes one look fewer. A moon snail's shell (OS_PitMoonShell, PitKeepsakes) goes
+        // on waxing and waning with them wherever it is, and says so: a calendar of the drowned moon.
+        public const string MoonShellDef = "OS_PitMoonShell";
+
+        public static int MoonDay(Map map)
+        {
+            if (map == null) map = Find.AnyPlayerHomeMap;
+            return map == null ? 0 : GenLocalDate.DayOfQuadrum(map);
+        }
+
+        public static bool Full(Map map) { int d = MoonDay(map); return d >= 6 && d <= 8; }
+
+        public static string Phase(Map map)
+        {
+            int d = MoonDay(map);
+            if (d == 0 || d == 14) return "new";
+            if (d >= 6 && d <= 8) return "full";
+            return d < 6 ? "waxing" : "waning";
+        }
+
+        public static int DaysToFull(Map map)
+        {
+            int d = MoonDay(map);
+            return d < 6 ? 6 - d : d <= 8 ? 0 : 15 - d + 6;
         }
 
         // A WISH ON A COMET (round 676): at night, the first time in a dive that a diver sees a comet eel go by (within
@@ -340,6 +372,21 @@ namespace OpenSeas
             return "The constellation " + constellation + ", charted in the floor of the drowned observatory. Read by " + readers.Count + (readers.Count == 1 ? " colonist." : " colonists.");
         }
     }
+
+    // a moon snail's shell, waxing and waning with the drowned moon (round 677)
+    public class CompPitMoonShell : ThingComp
+    {
+        public override string TransformLabel(string label) { return label + " (" + PitStars.Phase(parent.MapHeld) + ")"; }
+
+        public override string CompInspectStringExtra()
+        {
+            Map m = parent.MapHeld;
+            int to = PitStars.DaysToFull(m);
+            return "The drowned moon is " + PitStars.Phase(m) + (to == 0 ? ": the floor of the observatory is bright tonight, and a constellation is quicker to chart." : ": full in " + to + (to == 1 ? " day." : " days."));
+        }
+    }
+
+    public class CompProperties_PitMoonShell : CompProperties { public CompProperties_PitMoonShell() { compClass = typeof(CompPitMoonShell); } }
 
     public class CompProperties_PitStarChart : CompProperties { public CompProperties_PitStarChart() { compClass = typeof(CompPitStarChart); } }
 

@@ -1636,6 +1636,26 @@ def starlamp():
     im.save(OUT + 'PitStarLamp.png')
 
 
+def moonshell():
+    # round 677: a round pale snail shell, glowing, a dark shadow over one side leaving a bright waxing crescent and whorl
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([14, 14, 114, 114], fill=(200, 210, 240, 70))                                              # the glow
+    d.ellipse([24, 24, 104, 104], fill=(236, 238, 226, 255), outline=OUTLINE, width=4)                   # the shell
+    mask = Image.new('L', (S, S), 0); md = ImageDraw.Draw(mask)
+    md.ellipse([26, 26, 102, 102], fill=255)                                                             # inside the shell
+    cut = Image.new('L', (S, S), 0); ImageDraw.Draw(cut).ellipse([54, 18, 134, 110], fill=255)          # the shadow's reach
+    from PIL import ImageChops
+    shade = Image.new('RGBA', (S, S), (70, 74, 96, 255))
+    im.paste(shade, (0, 0), ImageChops.multiply(mask, cut))                                              # the shadow, kept inside
+    d = ImageDraw.Draw(im)
+    d.ellipse([24, 24, 104, 104], outline=OUTLINE, width=4)
+    d.arc([36, 36, 92, 92], 100, 260, fill=(200, 196, 170, 255), width=3)                                # the whorl
+    d.arc([48, 48, 80, 80], 100, 260, fill=(200, 196, 170, 255), width=3)
+    d.arc([40, 38, 70, 70], 150, 220, fill=(255, 255, 250, 255), width=3)                                # the shine
+    im.save(OUT + 'PitMoonShell.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1664,5 +1684,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

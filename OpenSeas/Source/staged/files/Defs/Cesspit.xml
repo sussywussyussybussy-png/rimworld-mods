@@ -9309,6 +9309,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- round 677: a moon snail's shell, a calendar of the drowned moon (PitKeepsakes, PitStars) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMoonShell</defName>
+    <label>moon shell</label>
+    <description>The round pale shell of a moon snail from the drowned observatory, empty, and still glowing: full and white some days, a thin bright crescent others, dark on others still. It goes on waxing and waning with the moon snails down there, wherever it is.\n\nIts label says the phase of the drowned moon, and how long until it is full. At full moon the observatory's floor is bright, and charting it is quicker.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMoonShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMoonShell" />
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

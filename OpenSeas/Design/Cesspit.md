@@ -512,6 +512,8 @@ What it means for the build:
 - The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.
 - A colonist who wished on a comet and had it come true leaves a coin on the wishing floor in thanks next time they dive there.
 - Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.
+- A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
+- A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.
 
 ## Done
 
@@ -1405,3 +1407,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 676, A wish on a comet
 - A wish on a comet (PitStars.Comet): at night, once a dive, the first diver awake to see a comet eel go by in the drowned observatory (within fourteen cells, in sight) shuts their eyes and makes a wish, for what the colony needs most (PitWishes.Choose: the hurt healed, food, silver, or fine weather). Two times in three it comes true at home; either way a letter ("A wish on a comet") and "wished on a comet" (+3 for a day). PitMapMemory.cometWished.
 - PitWishes.Come: what a wish does at home, split out of the wishing floor's Grant (round 619) so the comet can use it too.
+
+### Round 677, The drowned moon
+- The drowned moon (PitStars.MoonDay/Phase/Full/DaysToFull): the moon snails of the drowned observatory wax and wane together through each quadrum, new on its first and last days, full on the middle three. At full moon the floor is bright, and charting a constellation at night takes one look fewer (with the astronomer's help too, down to one).
+- The moon shell (OS_PitMoonShell, from a butchered moon snail in PitKeepsakes; CompPitMoonShell): a pale glowing shell that goes on waxing and waning wherever it is. Its label gives the phase ("moon shell (waxing)"), and its inspect pane says how many days until full: a calendar of the drowned moon. Icon: a pale shell, a crescent lit, the rest in shadow.
