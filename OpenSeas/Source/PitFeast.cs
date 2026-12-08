@@ -16,7 +16,9 @@
 // (35%: food poisoning). Excellent or better, it is a thrill: "ate the pumice puffer and lived" (+5, round 594). From the bar's review (SushiBar.cs, beside the reviewers' judgement)
 // and its tip.
 //
-// A REVIEWER ASKS FOR A RARE ONE (round 596): see RareAsk. Not tested in the game. C# 5.
+// A REVIEWER ASKS FOR A RARE ONE (round 596): see RareAsk.
+//
+// CAVIAR ON THE SIDE (round 603): see Caviar. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -89,6 +91,37 @@ namespace OpenSeas
             return "Word has got about that there is " + Find.ActiveLanguageWorker.WithIndefiniteArticle(c.label) + " from the cesspit in the bar's stores, and they mean to be one of the very few alive who have eaten it.";
         }
 
+        // CAVIAR ON THE SIDE (round 603): a jar of the pit's roe kept in reach of a sushi bar (in its stock radius, not
+        // forbidden) goes a spoonful at a time on the side of every plate: one jar a plate. The egg mother's gold roe
+        // is a whole star more ("warm, and gold"); the asphalt sturgeon's pitch caviar half a star. The gold is used
+        // first. Forbid the jars to keep them back. From Building_SushiBar.Finished, beside Judge.
+        public const string Pitch = "OS_PitCaviar", Gold = "OS_PitGoldRoe";
+
+        public static float Caviar(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            Thing jar = Jar(bar, Gold);
+            bool gold = jar != null;
+            if (jar == null) jar = Jar(bar, Pitch);
+            if (jar == null) return 0f;
+            if (jar.stackCount > 1) jar.SplitOff(1).Destroy(DestroyMode.Vanish); else jar.Destroy(DestroyMode.Vanish);
+            why += gold ? ", with a spoon of the egg mother's gold roe on the side, still warm" : ", with a spoon of pitch caviar on the side";
+            return gold ? 1f : 0.5f;
+        }
+
+        static Thing Jar(Building_SushiBar bar, string defName)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (def == null) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t != null && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return t;
+            }
+            return null;
+        }
+
         public static float Tip(ThingDef dish)
         {
             ThingDef c = CreatureOf(dish);
@@ -118,6 +151,41 @@ namespace OpenSeas
             string t;
             PitThoughts.Give(p, Thoughts.TryGetValue(c.defName, out t) ? t : "OS_PitFeast_Rare");
             if (c.defName == "Fish_Pit_Bookworm") PitHistory.Learn(p, "tasted, in the bookworm,");      // the story on its skin (round 600)
+        }
+    }
+}
+
+namespace OpenSeas
+{
+    // THE MOTHER'S ROE HATCHES (round 603). Some of the egg mother's roe has something curled up in it. A jar of it lying
+    // anywhere above freezing has a small chance every few hours (one in 3000 each 250 ticks: about once a fortnight)
+    // of one jar hatching: a hatchling (the egg orchard's, the same that can grow up into anything) wriggles out
+    // where it lay, and the jar is gone. Kept frozen, it keeps.
+    public class CompProperties_RoeHatch : CompProperties
+    {
+        public float chance = 1f / 3000f;
+        public CompProperties_RoeHatch() { compClass = typeof(CompRoeHatch); }
+    }
+
+    public class CompRoeHatch : ThingComp
+    {
+        public CompProperties_RoeHatch Props { get { return (CompProperties_RoeHatch)props; } }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned || parent.AmbientTemperature <= 0f || !Rand.Chance(Props.chance)) return;
+                Pawn h = PitTricks.Make(PitOrchard.Hatchling);
+                if (h == null) return;
+                Map map = parent.Map;
+                IntVec3 at = parent.Position;
+                if (parent.stackCount > 1) parent.SplitOff(1).Destroy(DestroyMode.Vanish); else parent.Destroy(DestroyMode.Vanish);
+                GenSpawn.Spawn(h, at, map, Rot4.Random);
+                Messages.Message("A jar of the egg mother's roe has hatched: a hatchling has wriggled out of it and is flopping about. Roe kept frozen will keep.", new LookTargets(h), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the mother's roe hatching: " + e, 81223998); }
         }
     }
 }

@@ -323,6 +323,8 @@ What it means for the build:
 - Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.
 - Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
+- A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
+- Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).
 
 ## Done
 
@@ -871,3 +873,7 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 ### Round 602, Pitch caviar and mother's roe; the open eye's pupil looks into divers
 - Roe (PitKeepsakes): a butchered asphalt sturgeon gives 6 jars of **pitch caviar** (black and smoky, 45 silver each, keeps 20 days), and the egg mother gives 10 jars of **mother's roe** (gold and warm, 70 each, keeps 10 days). Both are luxury raw food (raw-tasty, a gluttonous joy) and a fortune to traders. They have their own items and jar icons (CesspitArt.py `caviar`), and both creatures' descriptions say so.
 - The open eye's pupil (PitEye): the middle of the eye is made a round of black abyssal stone, about six cells across. The next hole is in it, so whoever goes deeper walks through it. A diver who steps into it is looked into, once: they are held still for a few seconds, then one of four things happens. They gain a good deal of experience in a skill they care about; or they come out marked (pit-hardened progress); or the eye weeps three sea pearls for them; or it is kind ("the eye looked into me", +8 for three days). A message says which. Who has been looked into is saved with the layer.
+
+### Round 603, Caviar on the side at the sushi bar; the mother's roe hatches if it is not frozen
+- Caviar on the side (PitFeast.Caviar, one line in the user's Building_SushiBar.Finished beside the rare-dish judgement). A jar of the pit's roe kept in reach of a sushi bar (in its stock radius, not forbidden) goes a spoonful at a time on the side of every plate, one jar a plate, and the review says so. The egg mother's gold roe is a whole star more ("still warm") and pitch caviar half a star. Gold is used first. Not at banquets. Forbid the jars to keep them back. Both jars' descriptions say this.
+- The mother's roe hatches (CompRoeHatch on OS_PitGoldRoe): a jar lying anywhere above freezing has a small chance every few hours (about once a fortnight) of hatching. A hatchling wriggles out where it lay, flopping about, and that jar is gone. Kept frozen, it keeps. The description warns about it.

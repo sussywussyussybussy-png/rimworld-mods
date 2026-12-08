@@ -6974,7 +6974,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>
-    <description>The asphalt sturgeon's roe, black and glossy as the tar it lived in, salted down in a little jar. Each bead pops with something smoky and old. A merchant who has heard of it will pay almost anything; a colonist who eats it raw will talk about it for days.</description>
+    <description>The asphalt sturgeon's roe, black and glossy as the tar it lived in, salted down in a little jar. Each bead pops with something smoky and old. A merchant who has heard of it will pay almost anything; a colonist who eats it raw will talk about it for days.\n\nKept in reach of a sushi bar, a spoonful goes on the side of every plate (a jar a plate), and the review is half a star better. Forbid it to keep it back.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitCaviar</texPath>
     </graphicData>
@@ -7002,7 +7002,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitGoldRoe</defName>
     <label>mother's roe</label>
-    <description>Roe from the egg mother, gold, each bead as big as a fingertip and warm even from the jar. It tastes like the first warm day of the year. Some of the beads, if you hold them to the light, have something curled up inside.</description>
+    <description>Roe from the egg mother, gold, each bead as big as a fingertip and warm even from the jar. It tastes like the first warm day of the year. Some of the beads, if you hold them to the light, have something curled up inside.\n\nKept in reach of a sushi bar, a spoonful goes on the side of every plate (a jar a plate), and the review is a whole star better. Forbid it to keep it back.\n\nKeep it frozen: above freezing, now and then a jar hatches.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitGoldRoe</texPath>
     </graphicData>
@@ -7020,6 +7020,7 @@
     </statBases>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
+      <li Class="OpenSeas.CompProperties_RoeHatch" />
       <li Class="CompProperties_Rottable">
         <daysToRotStart>10</daysToRotStart>
         <rotDestroys>true</rotDestroys>
