@@ -4,7 +4,7 @@
      7 cells across, the net itself 1.5 to 3.5 cells out from the rail). Out on the world map, a ship caravan with nets
      on its decks can go net fishing: every sea tile it sails into fills them a little. -->
 <Defs>
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef ParentName="BuildingBase" Name="OS_FishingNetBase">
     <defName>OS_FishingNet</defName>
     <label>fishing net</label>
     <description>A trawl net rigged at a ship's side, its floats and tow lines ready. It must stand at the ship's edge, facing in: the net goes over the side behind it and drags in the water off the hull.\n\nOut at sea on the world map, a ship caravan with nets on its decks can go net fishing: every stretch of sea it sails through fills them a little - more on rich coastal shelves and in cold waters, at dawn and dusk, with enough hands to work them (two nets a hand). Each net holds 50 fish until it is hauled in, and wears a little on every stretch.</description>
@@ -47,5 +47,108 @@
     <constructionSkillPrerequisite>2</constructionSkillPrerequisite>
     <terrainAffordanceNeeded IsNull="True" />
     <clearBuildingArea>false</clearBuildingArea>
+  </ThingDef>
+
+  <!-- MENDING THE NETS (leviathan round 490; Source/FishingNet.cs, Leviathan.TearNets): what the Devil Whale leaves of a
+       net it tears, the mending of it, and the better net it makes. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_WhaleTornNet</defName>
+    <label>whale-torn net</label>
+    <description>What is left of a fishing net the Devil Whale went through: cord bitten clean in places, floats gone, and the whole of it smelling of something very large. A crafter can mend it with fresh cloth at a crafting spot or a tailoring bench, and a net the whale has torn, once mended, is a better net than it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Fishing/NetTorn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>18</MarketValue>
+      <Mass>8</Mass>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_WhaleMendedNet</defName>
+    <label>whale-mended net</label>
+    <description>A net the Devil Whale tore, mended with pale new cord knotted across the bites, and one of its black teeth tied on where the worst of it was. Rig it at a ship's rail as a whale-mended fishing net: it holds a fifth more than a plain one, and what comes up in it is a grade bigger.</description>
+    <graphicData>
+      <texPath>OpenSeas/Fishing/NetMended</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>160</MarketValue>
+      <Mass>12</Mass>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_MendWhaleTornNet</defName>
+    <label>mend the whale-torn net</label>
+    <description>Knot fresh cord across where the Devil Whale bit through a net, and tie on one of its teeth for luck. The mended net is rigged at a ship's rail as a whale-mended fishing net.</description>
+    <jobString>Mending a whale-torn net.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_WhaleTornNet</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_WhaleTornNet</li>
+        <li>Cloth</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_WhaleMendedNet>1</OS_WhaleMendedNet>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>HandTailoringBench</li>
+      <li>ElectricTailoringBench</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_FishingNetBase">
+    <defName>OS_FishingNet_WhaleMended</defName>
+    <label>whale-mended fishing net</label>
+    <description>A trawl net the Devil Whale once tore, mended and rigged again at a ship's side. It holds sixty fish rather than fifty, and every stack hauled out of it comes up a grade bigger: the fish seem to come to it.\n\nIt is built from a whale-mended net (mend a whale-torn net at a crafting spot or a tailoring bench). Otherwise it is like any other: it must stand at the ship's edge, facing in, and a ship caravan fishes with it on the world map.</description>
+    <uiIconPath>OpenSeas/Fishing/NetMended</uiIconPath>
+    <statBases>
+      <MaxHitPoints>130</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+    </statBases>
+    <costList Inherit="False">
+      <OS_WhaleMendedNet>1</OS_WhaleMendedNet>
+    </costList>
   </ThingDef>
 </Defs>

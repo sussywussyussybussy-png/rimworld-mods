@@ -2246,3 +2246,51 @@ def livery_apron():
     d.rounded_rectangle([206, 320, 306, 400], radius=8, fill=shade, outline=edge, width=4)
     d.line([(128, 452), (384, 452)], fill=shade, width=12)
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'Livery_Apron.png')
+
+
+def net_torn():
+    # MENDING THE NETS (leviathan round 490): the coiled net, greyed and stained, with ragged holes bitten out of it
+    random.seed(490)
+    src = Image.open('Textures/OpenSeas/Fishing/NetCoiled.png').convert('RGBA')
+    im = src.copy()
+    px = im.load()
+    W, H = im.size
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = px[x, y]
+            if a == 0: continue
+            grey = (r + g + b) // 3
+            px[x, y] = ((r + grey * 2) // 3 - 6, (g + grey * 2) // 3 - 14, (b + grey * 2) // 3 - 16, a)
+    d = ImageDraw.Draw(im)
+    for k in range(5):      # holes: the teeth went through
+        cx, cy = random.randint(28, 100), random.randint(28, 100)
+        pts = [(cx + random.randint(-14, 14), cy + random.randint(-12, 12)) for _ in range(7)]
+        d.polygon(pts, fill=(0, 0, 0, 0))
+    for k in range(9):      # loose strands hanging out of the holes
+        x0, y0 = random.randint(24, 104), random.randint(24, 104)
+        d.line([(x0, y0), (x0 + random.randint(-16, 16), y0 + random.randint(6, 20))], fill=(150, 130, 105, 255), width=2)
+    for k in range(3):      # the dark of the whale on it
+        cx, cy = random.randint(36, 92), random.randint(36, 92)
+        for y in range(cy - 10, cy + 10):
+            for x in range(cx - 14, cx + 14):
+                if 0 <= x < W and 0 <= y < H and ((x - cx) / 14.0) ** 2 + ((y - cy) / 10.0) ** 2 < 1:
+                    r, g, b, a = px[x, y]
+                    if a: px[x, y] = (r * 2 // 3, g * 2 // 3, b * 3 // 4, a)
+    im.save('Textures/OpenSeas/Fishing/NetTorn.png')
+
+
+def net_mended():
+    # MENDING THE NETS: the coiled net with pale new cord knotted across where the whale tore it, and a black tooth tied on
+    random.seed(4901)
+    im = Image.open('Textures/OpenSeas/Fishing/NetCoiled.png').convert('RGBA')
+    d = ImageDraw.Draw(im)
+    for k in range(5):
+        cx, cy = random.randint(30, 98), random.randint(30, 98)
+        for j in range(-2, 3):
+            d.line([(cx - 12, cy + j * 5), (cx + 12, cy + j * 5 + random.randint(-2, 2))], fill=(236, 226, 196, 255), width=2)
+            d.line([(cx + j * 5, cy - 10), (cx + j * 5 + random.randint(-2, 2), cy + 10)], fill=(226, 214, 180, 255), width=2)
+        for j in range(-2, 3):
+            d.ellipse([cx + j * 5 - 2, cy + j * 5 - 2, cx + j * 5 + 2, cy + j * 5 + 2], fill=(200, 180, 140, 255))
+    d.polygon([(92, 22), (104, 24), (96, 48)], fill=(30, 28, 36, 255), outline=(90, 90, 100, 255))     # the tooth
+    d.line([(98, 24), (90, 14)], fill=(236, 226, 196, 255), width=2)
+    im.save('Textures/OpenSeas/Fishing/NetMended.png')

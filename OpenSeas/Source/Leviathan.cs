@@ -106,6 +106,9 @@
 // and is labelled "ambergris-breathed". At the bar such a plate adds half a star to its review ("the broth breathed
 // on by ambergris"); the critic names it at the first sip and adds three quarters.
 //
+// MENDING THE NETS (in TearNets; see FishingNet.cs). A net the whale tears leaves its wreck, a whale-torn net, on the
+// deck where it stood; mended by a crafter, it is rigged again as a whale-mended net that holds more and lands bigger.
+//
 // THE HORN THAT WAS NOT BLOWN (silentPass, tornNets; SilentTarget in Arrive; TearNets while passing). If the traders'
 // word of the kin stood (THE TRADER'S OWN TALE) and nobody answered it on the horn before the whale came, the whale
 // remembers the silence. It does not cross wherever it likes: it comes in through the colony's own fishing nets if
@@ -613,10 +616,17 @@ namespace OpenSeas
             {
                 if (torn[i].Destroyed) continue;
                 IntVec3 at = torn[i].Position;
+                Map netMap = torn[i].Map;
                 torn[i].Destroy(DestroyMode.KillFinalize);
                 tornNets++;
+                try         // MENDING THE NETS (FishingNet.cs): the wreck stays, to be mended
+                {
+                    ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail("OS_WhaleTornNet");
+                    if (wreck != null && netMap != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(wreck), at, netMap, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale-torn net: " + e, 81223911); }
                 MoteMaker.ThrowText(at.ToVector3Shifted(), map, "Net torn", new Color(1f, 0.5f, 0.4f), 4f);
-                if (tornNets == 1) Messages.Message("The Devil Whale has torn through the colony's fishing nets on its way in. It remembers the silence.", new TargetInfo(at, map), MessageTypeDefOf.NegativeEvent, false);
+                if (tornNets == 1) Messages.Message("The Devil Whale has torn through the colony's fishing nets on its way in. It remembers the silence. What is left of them can be mended at a crafting spot or a tailoring bench, and a net the whale has torn, once mended, is a better net.", new TargetInfo(at, map), MessageTypeDefOf.NegativeEvent, false);
             }
         }
         // THE WAKE'S CATCH AT THE BAR

@@ -4,6 +4,13 @@
 // It holds what it catches (up to Capacity fish) until the crew haul it in: by its "Haul in" button on a map, by the
 // caravan's "Haul in the nets", or by the crew on their own when it is full (ShipFishing). Torn by use (it loses a
 // little condition on every stretch of sea it is dragged through), it catches less; repaired, it catches fully again.
+//
+// MENDING THE NETS (leviathan round 490; OS_WhaleTornNet, OS_MendWhaleTornNet, OS_WhaleMendedNet,
+// OS_FishingNet_WhaleMended in Fishing\Defs\FishingNet.xml; Leviathan.TearNets). A net the Devil Whale tears is not
+// gone: its wreck, a whale-torn net, is left on the deck where it stood. A crafter mends it at a crafting spot or a
+// tailoring bench (with ten cloth, about a day's work), and the mended net is built at the rail like any other, as a
+// "whale-mended" net. It holds a fifth more (sixty), and every stack hauled out of it comes up a grade bigger (up to
+// prize: the whale's net does not make legends). The caravan's net fishing counts it with the plain ones.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,15 +28,19 @@ namespace OpenSeas
         List<ThingDef> defs = new List<ThingDef>();
         List<int> counts = new List<int>();
 
+        public const string MendedName = "OS_FishingNet_WhaleMended";
+        public bool WhaleMended { get { return def != null && def.defName == MendedName; } }
+        public int Cap { get { return WhaleMended ? Capacity + Capacity / 5 : Capacity; } }       // MENDING THE NETS: a fifth more
+
         public int Count { get { int n = 0; for (int i = 0; i < counts.Count; i++) n += counts[i]; return n; } }
-        public bool Full { get { return Count >= Capacity; } }
+        public bool Full { get { return Count >= Cap; } }
         public float Condition { get { return MaxHitPoints <= 0 ? 1f : HitPoints / (float)MaxHitPoints; } }
 
         // Into the net, as much as it still holds; how many went in.
         public int Put(ThingDef d, int n)
         {
             if (d == null || n <= 0) return 0;
-            n = Math.Min(n, Capacity - Count);
+            n = Math.Min(n, Cap - Count);
             if (n <= 0) return 0;
             int i = defs.IndexOf(d);
             if (i < 0) { defs.Add(d); counts.Add(n); }
@@ -48,6 +59,11 @@ namespace OpenSeas
                 while (d != null && left > 0)
                 {
                     Thing t = ThingMaker.MakeThing(d);
+                    if (WhaleMended)        // MENDING THE NETS: what comes up in the whale's net is bigger
+                    {
+                        CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                        if (g != null && g.grade < FishGrade.Prize) { g.grade = FishGrade.Clamp(g.grade + 1); g.look = FishGrade.FitLook(g.grade, g.look); }
+                    }
                     t.stackCount = Math.Min(left, Math.Max(1, d.stackLimit));
                     left -= t.stackCount;
                     list.Add(t);
@@ -85,7 +101,8 @@ namespace OpenSeas
             var sb = new StringBuilder();
             string b = base.GetInspectString();
             if (!b.NullOrEmpty()) sb.AppendLine(b);
-            sb.Append("In the net: " + Count + " / " + Capacity + (Count > 0 ? " (" + Contents() + ")" : ""));
+            sb.Append("In the net: " + Count + " / " + Cap + (Count > 0 ? " (" + Contents() + ")" : ""));
+            if (WhaleMended) sb.Append("\nWhale-mended: it holds a fifth more, and what comes up in it is a grade bigger.");
             if (Condition < 0.5f) sb.Append("\nTorn: it catches less until it is repaired.");
             return sb.ToString();
         }

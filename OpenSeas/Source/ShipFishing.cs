@@ -256,8 +256,13 @@ namespace OpenSeas
             var list = new List<Building_FishingNet>();
             if (netDef == null) netDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishingNet");
             if (netDef == null) return list;
+            ThingDef mended = DefDatabase<ThingDef>.GetNamedSilentFail(Building_FishingNet.MendedName);     // MENDING THE NETS
             foreach (Map d in DecksOf(c))
+            {
                 foreach (Thing t in d.listerThings.ThingsOfDef(netDef)) { Building_FishingNet n = t as Building_FishingNet; if (n != null && n.Faction == Faction.OfPlayer) list.Add(n); }
+                if (mended != null)
+                    foreach (Thing t in d.listerThings.ThingsOfDef(mended)) { Building_FishingNet n = t as Building_FishingNet; if (n != null && n.Faction == Faction.OfPlayer) list.Add(n); }
+            }
             return list;
         }
 
@@ -334,7 +339,7 @@ namespace OpenSeas
                 defaultLabel = net ? "Stop net fishing" : "Start net fishing",
                 defaultDesc = "Drag the fishing nets rigged at the ship's rails: every stretch of sea it sails into fills them a little, by the place (coastal shelf or open ocean, cold or warm waters), the hour (dawn and dusk best), how much it has been fished, the hands to work the nets (two nets a hand), the best fisher's yield and each net's condition. A full net is hauled in by the crew."
                     + "\n\nNets: " + nets.Count + ", hands: " + hands + (nets.Count > 0 ? ". Here, about " + perTile.ToString("0.#") + " fish a stretch of sea." : "")
-                    + (nets.Count > 0 ? "\nIn the nets: " + nets.Sum(n => n.Count) + " / " + nets.Count * Building_FishingNet.Capacity + "." : ""),
+                    + (nets.Count > 0 ? "\nIn the nets: " + nets.Sum(n => n.Count) + " / " + nets.Sum(n => n.Cap) + "." : ""),
                 icon = ContentFinder<Texture2D>.Get("OpenSeas/Fishing/NetFish", false) ?? BaseContent.BadTex,
                 isActive = () => net,
                 toggleAction = delegate { State st = StateOf(c, true); st.net = !st.net; st.toldNoHands = false; }

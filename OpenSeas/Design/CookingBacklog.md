@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 490 is a LEVIATHAN round** (the top open idea in the leviathan list, "Mending the nets"). After it, Part 6 goes on with round 491 from the top of the backlog at the bottom.
+**Next: Part 6, round 491** (the top idea in the backlog at the bottom, "Slip to a boat"). The next
+leviathan round is round 500 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -73,20 +74,22 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 33. ~~**The horn that was not blown.**~~ Done in round 460.
 34. ~~**The slick in the soup.**~~ Done in round 470.
 35. ~~**The whale's own table.**~~ Done in round 480.
-36. **Mending the nets.** A net the whale tore is not gone: its wreck can be mended by a crafter in a day, and a
-    net mended after the whale is "whale-mended": it holds a fifth more, and fish that swim near it are bigger.
+36. ~~**Mending the nets.**~~ Done in round 490.
 37. **The whale-oil lamp.** The fat rendered from the Devil Whale's carcass burns in a bar lantern for a whole
     season: a bar lit by it draws diners from further off at night, and a diner who sits under it dreams of the deep.
 38. **The whale's plate, returned.** One morning in ten after the whale is fed at its stool, the plate is not gone
     but back, washed by the sea, with something on it: a pearl, a shard of the scarred whale's scale, or a fish no
     one has ever caught, alive in a puddle of seawater.
+39. **The tooth on the net.** A whale-mended net out at sea now and then hauls up something that is not a fish but
+    the whale's: a shed tooth, a scrap of scarred hide, a barnacle as big as a head. Brought to the bar, each is hung
+    on the wall behind the counter, and diners who sit facing it order the house dish more often, to be brave.
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 490: the top idea in the backlog at the bottom** (it is "Slip to a boat"). Rounds 1 to
-489 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 491: the top idea in the backlog at the bottom** (it is "Slip to a boat"). Rounds 1 to
+490 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5594,6 +5597,19 @@ With prep at dawn ticked on the catch board, booking a banquet now presses the p
 
 The colonist given the dive slip is now remembered as holding it for the rest of that day (not saved). When they land a fish the dive list asked for, or come up from the sea floor carrying one in hand or in their pack, they gain "brought up what was asked for" (OS_SlipBroughtUp, +4 for a day). A note says so over them, and a message names them and the fish. The slip is then spent. A slip handed out while already on the sea floor counts too. (CatchBoard.cs: TickOff.Slip, SlipMet, Surfaced, in Landed and SendDiver; Diving.cs: Cross calls Surfaced on the way up; Cooking.xml: OS_SlipBroughtUp.)
 
+### Round 490 (leviathan round), mending the nets
+Built: Leviathan.cs TearNets leaves a whale-torn net (OS_WhaleTornNet) on the deck where each torn net stood, and the
+first message says it can be mended. Fishing\Defs\FishingNet.xml: OS_WhaleTornNet and OS_WhaleMendedNet (items, art
+NetTorn.png and NetMended.png from SushiBarArt.py net_torn/net_mended), the recipe OS_MendWhaleTornNet (torn net and
+ten cloth, 3000 work, Crafting; crafting spot and tailoring benches), and the building OS_FishingNet_WhaleMended (from
+the base net, now named OS_FishingNetBase; costs one mended net). FishingNet.cs `WhaleMended`, `Cap` (sixty, used by
+Put, Full and the inspect line), and TakeAll lifts each hauled stack a grade (up to prize). ShipFishing.cs NetsOf finds
+the whale-mended nets too, and the caravan's net line sums their real capacity.
+Check: let the whale tear a net (no horn blown): a whale-torn net lies on the deck; mend it at a crafting spot; build
+the whale-mended net at the rail; its inspect pane reads "/ 60" and "Whale-mended"; haul it in: the fish are a grade
+up. (Only with Vehicle Framework, as the nets are. The plain net is in the architect as before; the whale-mended one
+shows there too, and needs the mended net to finish.)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6168,3 +6184,5 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 **Tasting plate.** The night before a banquet, the cook sets aside one plate of each course for the host to taste; a host with a good palate (Cooking 10+) may send one back to be cooked again, raising that course's quality floor for the banquet.
 **The slip pinned up.** A spent dive slip is pinned to the board with the diver's name and the fish, and the board keeps the last five; the board's reading lists them as "slips brought home".
 **Slip with a bonus.** A booked banquet's magnate, hearing the fish they asked for came up on a slip, tips the diver directly (a few silver in their pack) and asks for them by name at the banquet.
+**Mended at the bar.** The host, on a slow afternoon, can sit at the counter and mend a whale-torn net themselves: the bar stays open, the diners watch, and the mended net carries the bar's crest on its float.
+**The net's name.** A whale-mended net is named on its first haul by the colonist who hauls it ("Old Bite", "Second Chance"), and the catch board reads the best haul each named net has brought in.
