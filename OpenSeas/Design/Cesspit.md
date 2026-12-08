@@ -506,6 +506,8 @@ What it means for the build:
 - The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.
 - The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.
 - A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.
+- A comet eel crossing the observatory once a season: a "comet" letter, and a diver who sees it pass makes a wish (a random good thing at home).
+- Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.
 
 ## Done
 
@@ -1387,3 +1389,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The star lamp (OS_PitStarLamp, Building_PitStarLamp in PitStars.cs): the eye on a brass stand with a flame behind it, a soft blue glow, Beauty 10; eye and 40 steel, behind the bar unlock (PitBar). At night it throws the observatory's lights onto the ceiling of its room, and colonists asleep in that room sleep under the drowned stars: +2 with few constellations charted, +4 with six, +6 "slept under all twelve" (OS_PitThought_StarLamp, three stages). Not outdoors. The inspect pane says how many constellations it shows.
 - PitThoughts.Give(p, def, stage): a memory at a given stage.
 - Icons for the eye and the lamp.
+
+### Round 674, The eclipse and the Shark's Shadow
+- The eclipse (PitStars.cs): an eclipse shark within ten cells of a telescope in the drowned observatory puts the floor's lights out under it, and nothing can be charted near it ("*the lights go out*"; a message the first time, PitMapMemory.toldEclipse).
+- The thirteenth constellation: the first diver ever to keep looking through their looks in the dark sees the few lights the shark's shadow leaves, and charts "the Shark's Shadow", seen at no other time: a letter ("A thirteenth constellation"), 4000 Intellectual, the charted thought and its star chart. Charted once per colony; it does not count among the twelve (PitStars.Charted(), now used by the "N of 12" message and the star lamp). The star lamp shows it, very faint, once known.

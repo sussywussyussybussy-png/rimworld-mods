@@ -19,6 +19,10 @@
 //    lens; with steel it makes a star lamp (OS_PitStarLamp, Building_PitStarLamp). At night the lamp throws the
 //    observatory's lights onto the ceiling of its room and colonists asleep there sleep under the drowned stars (+2,
 //    +4 with six constellations charted, +6 with all twelve). Not outdoors. Behind the bar unlock like the others.
+//  - THE ECLIPSE (round 674). An eclipse shark within ten cells of a telescope puts the floor's lights out: no charting
+//    near it ("*the lights go out*", a message the first time, toldEclipse). But the first diver ever to finish their
+//    looks in the dark charts the thirteenth constellation, the Shark's Shadow, seen at no other time: a letter, a
+//    great deal of Intellectual, and its chart. It does not count among the twelve (Charted()).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -64,15 +68,66 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                bool dark = Eclipsed(scope, map);
+                if (dark && Known(Hidden))
+                {
+                    MoteMaker.ThrowText(p.DrawPos, map, "*the lights go out*", 2f);
+                    if (!mem.toldEclipse)
+                    {
+                        mem.toldEclipse = true;
+                        Messages.Message("Something black is passing over the floor of the drowned observatory, and the lights in it are going out under it: an eclipse shark. Nothing can be charted while it is near.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
                 int n;
                 mem.gazing.TryGetValue(p.thingIDNumber, out n);
                 mem.gazing[p.thingIDNumber] = ++n;
                 if (n < looks) { MoteMaker.ThrowText(p.DrawPos, map, "*looks down*", 2f); continue; }
                 mem.gazing.Remove(p.thingIDNumber);
                 mem.charting.Add(p.thingIDNumber);
+                if (dark) { Shadow(p, map); continue; }
                 if (astro != null) Helped(p, astro, map, mem, night);
                 Chart(p, scope, map);
             }
+        }
+
+        // THE ECLIPSE (round 674): an eclipse shark within EclipseRange of the telescope blots out the floor's lights.
+        // The first time anyone keeps looking through one, they see what only shows in the dark: a thirteenth
+        // constellation, made of the few lights the shark's shadow does not cover. Charted once, ever (it does not count
+        // among the twelve); after that, an eclipse only stops the charting.
+        public const string EclipseDef = "Fish_Pit_EclipseShark", Hidden = "the Shark's Shadow";
+        public const float EclipseRange = 10f, HiddenXp = 4000f;
+
+        static bool Eclipsed(Thing scope, Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == EclipseDef && f.Position.InHorDistOf(scope.Position, EclipseRange)) return true;
+            }
+            return false;
+        }
+
+        public static bool Known(string name) { PitLog log = PitLog.Get; return log != null && log.charted.Contains(name); }
+
+        // how many of the twelve the colony has charted (the thirteenth does not count)
+        public static int Charted()
+        {
+            int n = 0;
+            for (int i = 0; i < Constellations.Length; i++) if (Known(Constellations[i])) n++;
+            return n;
+        }
+
+        static void Shadow(Pawn p, Map map)
+        {
+            if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, HiddenXp, true);
+            PitLog log = PitLog.Get;
+            if (log != null) log.charted.Add(Hidden);
+            PitThoughts.Give(p, "OS_PitThought_Charted");
+            MoteMaker.ThrowText(p.DrawPos, map, "*" + Hidden + "*", 5f);
+            Find.LetterStack.ReceiveLetter("A thirteenth constellation", "An eclipse shark passed over the floor of the drowned observatory, and every light in it went out but a few, and " + p.LabelShort + " kept looking anyway. The few that were left made a shape: a shark, swimming, drawn in the only stars its own shadow does not cover. It cannot be seen at any other time.\n\n" + p.LabelShort + " has charted " + Hidden + ", the thirteenth constellation, and drawn it out on a sheet to bring home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+            try { Drop(Hidden, p.Position, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the shark's shadow: " + e, 81224065); }
         }
 
         // the astronomer, alive (round 672): while it is on the layer, its own glow lights the floor, by day too, and
@@ -103,7 +158,7 @@ namespace OpenSeas
             if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, 2000f, true);
             PitLog log = PitLog.Get;
             var left = new List<string>();
-            for (int i = 0; i < Constellations.Length; i++) if (log == null || !log.charted.Contains(Constellations[i])) left.Add(Constellations[i]);
+            for (int i = 0; i < Constellations.Length; i++) if (!Known(Constellations[i])) left.Add(Constellations[i]);
             if (left.Count == 0)
             {
                 MoteMaker.ThrowText(p.DrawPos, map, "*old friends*", 3f);
@@ -114,7 +169,7 @@ namespace OpenSeas
             if (log != null) log.charted.Add(name);
             PitThoughts.Give(p, "OS_PitThought_Charted");
             MoteMaker.ThrowText(p.DrawPos, map, "*" + name + "*", 4f);
-            Messages.Message(p.LabelShort + " has kept their eye to a telescope in the drowned observatory long enough to see a shape in the lights of the floor, and has charted it: " + name + " (" + (log != null ? log.charted.Count : 1) + " of " + Constellations.Length + "). They have drawn it out on a sheet, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has kept their eye to a telescope in the drowned observatory long enough to see a shape in the lights of the floor, and has charted it: " + name + " (" + Charted() + " of " + Constellations.Length + "). They have drawn it out on a sheet, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             try { Drop(name, p.Position, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] star chart: " + e, 81224062); }
         }
@@ -157,17 +212,15 @@ namespace OpenSeas
 
         public static int Stage()
         {
-            PitLog log = PitLog.Get;
-            int n = log != null ? log.charted.Count : 0;
+            int n = PitStars.Charted();
             return n >= PitStars.Constellations.Length ? 2 : n >= 6 ? 1 : 0;
         }
 
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
-            PitLog log = PitLog.Get;
-            int n = log != null ? log.charted.Count : 0;
-            string mine = "At night, it shows " + (n == 0 ? "only loose stars, none of them charted yet" : n + " of the " + PitStars.Constellations.Length + " constellations the colony has charted") + " on the ceiling.";
+            int n = PitStars.Charted();
+            string mine = "At night, it shows " + (n == 0 ? "only loose stars, none of them charted yet" : n + " of the " + PitStars.Constellations.Length + " constellations the colony has charted") + " on the ceiling" + (PitStars.Known(PitStars.Hidden) ? ", and, very faint, a thirteenth." : ".");
             return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
     }
