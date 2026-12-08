@@ -1206,6 +1206,14 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// CANDLES IN STOCK (OS_BirthdayCandle, OS_Make_BirthdayCandles; CandleName; in Candle and the prep list). The
+// birthday candle needs a candle. Four are made at a crafting spot from five raw meat rendered down to tallow (or
+// five chemfuel, poured as paraffin), and they are kept in the bar's stock ring. When the regular whose birthday
+// it is sits at the counter, one is taken from the stock and lit as before. With none in reach the birthday goes by
+// without one, once that day: a note over the guest, no candle bonus for the rest of the counter, nothing to blow
+// out, and the guest has a bad memory of it. The prep list says when a regular's birthday is booked and there is
+// no candle in reach.
+//
 // THE WHALE'S PLATE, RETURNED (PlateReturned, in WhaleTable; platesReturned; OS_ScarredScale). One morning in
 // ten that the plate left at the whale's stool is found gone, it is not gone but back: set down on the stool's
 // cell, washed by the sea, with something on it. Either one or two sea pearls; or a shard of the scarred
@@ -4549,6 +4557,7 @@ namespace OpenSeas
                 if (banquetFish != null && ofFish == 0) miss.Add("The banquet at " + Label + ": nothing made of " + banquetFish.label + ", which the magnate asked for");
             }
             if (birth && InReach(CakeName) == null) miss.Add(w.birthday.LabelShort + "'s birthday at " + Label + ": no pressed cake in reach to cut");
+            if (birth && candleDay != GenDate.DaysPassed && InReach(CandleName) == null) miss.Add(w.birthday.LabelShort + "'s birthday at " + Label + ": no birthday candle in reach");      // CANDLES IN STOCK
             return miss;
         }
         // THE FIRST CHILD
@@ -5092,6 +5101,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref plaqueMade, "plaqueMade");
             Scribe_Values.Look(ref ironDay, "ironDay", -1);
             Scribe_Values.Look(ref candleDay, "candleDay", -1);
+            Scribe_Values.Look(ref noCandleDay, "osNoCandleDay", -1);
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
@@ -10073,6 +10083,8 @@ namespace OpenSeas
 
         // ---- the birthday candle
         public int candleDay = -1;                  // BIRTHDAY CANDLE: the day a candle was last lit at this bar
+        public int noCandleDay = -1;                // CANDLES IN STOCK: the day a birthday went by without one
+        public const string CandleName = "OS_BirthdayCandle";
 
         void Candle()
         {
@@ -10083,6 +10095,19 @@ namespace OpenSeas
             if (!guest.Position.InHorDistOf(Position, 3.9f)) return;       // not at the counter yet
             if (candleDay != GenDate.DaysPassed)
             {
+                if (noCandleDay == GenDate.DaysPassed) return;
+                Thing c = InReach(CandleName);              // CANDLES IN STOCK
+                if (c == null)
+                {
+                    noCandleDay = GenDate.DaysPassed;
+                    MoteMaker.ThrowText(guest.DrawPos, Map, "No candle?", new Color(0.75f, 0.75f, 0.8f), 4f);
+                    ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_NoBirthdayCandle");
+                    if (td != null && guest.needs != null && guest.needs.mood != null) guest.needs.mood.thoughts.memories.TryGainMemory(td);
+                    Messages.Message(guest.LabelShort + " is at " + Label + " for their birthday, and there is no candle in the bar's stock to light for them. They noticed.", new LookTargets(guest), MessageTypeDefOf.NegativeEvent, false);
+                    return;
+                }
+                Thing one = c.stackCount > 1 ? c.SplitOff(1) : c;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
                 candleDay = GenDate.DaysPassed;
                 MoteMaker.ThrowText(guest.DrawPos, Map, "A candle for the birthday", new Color(1f, 0.9f, 0.55f), 4f);
             }

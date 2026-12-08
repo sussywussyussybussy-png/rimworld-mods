@@ -8186,4 +8186,77 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </thingCategories>
   </ThingDef>
 
+  <!-- CANDLES IN STOCK (SushiBar.cs, Candle): a birthday candle, used one at a time from the bar's stock ring -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_BirthdayCandle</defName>
+    <label>birthday candle</label>
+    <description>A short, fat candle, rolled from tallow or poured from paraffin, with a wick that lights at the first try. Kept in the stock ring of a sushi bar, one is lit at the counter when a regular comes in for their birthday, and blown out when they have eaten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BirthdayCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_Make_BirthdayCandles</defName>
+    <label>make birthday candles</label>
+    <description>Render raw meat down to tallow, or melt a little chemfuel to paraffin, and roll four birthday candles.</description>
+    <jobString>Making birthday candles.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>MeatRaw</li>
+      </categories>
+      <thingDefs>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_BirthdayCandle>4</OS_BirthdayCandle>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_NoBirthdayCandle</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>no candle for my birthday</label>
+        <description>I came to the bar on my birthday and they had no candle. Not one. It is a small thing, I know. I noticed anyway.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -2396,3 +2396,20 @@ def scarred_scale():
     d.line([(30, 56), (52, 66), (70, 60), (96, 76)], fill=(150, 160, 166, 255), width=1)
     d.arc([22, 34, 106, 120], 215, 250, fill=(150, 236, 220, 220), width=4)                # the wet gleam
     im.save(OUT + 'ScarredScale.png')
+
+
+def birthday_candle():
+    # CANDLES IN STOCK (round 511): a short fat cream candle with a red spiral, a black wick and a small flame
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([18, 50, 46, 58], fill=(0, 0, 0, 60))                                   # shadow
+    d.rectangle([22, 24, 42, 54], fill=(240, 228, 196, 255), outline=(150, 126, 90, 255), width=2)
+    d.ellipse([22, 20, 42, 28], fill=(250, 240, 214, 255), outline=(150, 126, 90, 255), width=2)
+    for k in range(4):                                                                 # the red spiral
+        y = 28 + k * 7
+        d.line([(23, y + 5), (41, y)], fill=(196, 48, 48, 255), width=3)
+    d.line([(32, 24), (32, 16)], fill=(30, 26, 24, 255), width=2)                      # the wick
+    d.ellipse([28, 4, 36, 17], fill=(255, 200, 80, 255))                               # the flame
+    d.ellipse([30, 9, 34, 16], fill=(255, 246, 200, 255))
+    im.save(OUT + 'BirthdayCandle.png')
