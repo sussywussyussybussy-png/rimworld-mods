@@ -154,9 +154,10 @@ What it means for the build:
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
     `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, built,
-    `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). Next, in this order: **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
-    lifeguard's chair with something in it), **the drowned department store** (750: escalators
-    that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement).
+    `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, building, `PitLido.cs`: its pools are full of air).
+    Next, in this order: **the drowned department store** (750: escalators
+    that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement), **the drowned observatory's twin, the drowned planetarium**
+    (760: a dome with the stars of a sky that never was painted on it, that turn).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -656,6 +657,7 @@ What it means for the build:
 - Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks.
 - Round 738 ideas: at a round number of steps (150, 200) something new is at the bottom, a second lamp room below the first; a colonist who counts and gets a different number from the keeper's log, and the log corrects itself; the steps counted at home, a stair built down into the cesspit that is one step longer every season.
 - Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it.
+- Round 740 ideas for the drowned lido (741-749): the lifeguard alive, who blows a whistle and every hunter on the layer leaves the pool alone; the café on the terrace, opening at eleven, ices; the drain shark coming out of the deep end at closing time (a bell at 18:00), so the pools empty; a bathing hut that changes a diver's clothes into a striped costume (cosmetic) and keeps their pack dry; a deckchair brought home, a comfortable seat with a seaside mood; a gala, every board dived off in one dive, the finale.
 
 ## Done
 
@@ -1844,3 +1846,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - That gives a letter, "the light is ours" (+5) for every colonist, and the keeper's brass telescope (OS_PitKeeperTelescope: a decorative building on a tripod, beauty 28, minified, in the diver's pack) with a card, FOR THE NEW KEEPERS.
 - From then on, every lighthouse lamp at home sweeps 28 cells instead of 18.
 - The lighthouse is struck in the strata plan as built. Next is the drowned lido at 740.
+
+### Round 740, The drowned lido: diving boards over pools of air at the bottom of the sea
+- A new stratum, the drowned lido (key "Lido"): an open-air lido from a seaside town sunk whole, with white terraces, changing huts, turnstiles and diving boards. Its floor is new lido tiles (white with painted 3FT, 6FT, NO DIVING); marble; 14C.
+- Pools of air. The first look of a dive lays a 7-by-4 pool beside every diving board, on open floor only, in a new terrain (OS_PitLidoPool, pale blue). It's full not of water but of air, and PitLandmarks.IsAir now counts it as an air pocket, so a diver standing in it breathes and their air comes back.
+- Diving boards (OS_PitFeature_DivingBoard, three variants): a white iron frame with a ladder and a long board with a red tip. A diver who stands on one for two looks (*boing*) dives off it, once a dive each: moved into the pool of air (*SPLOSH*), with "dived into a pool of air" (+5).
+- Seven creatures. By day: the bathing-cap jelly, the costume mullet and the deckchair crab. By night: the turnstile eel, the chlorine ray and the drain shark, which hunts. Rarely the lifeguard, a great red sea lion in the high chair. Descriptions reworded to match the art.

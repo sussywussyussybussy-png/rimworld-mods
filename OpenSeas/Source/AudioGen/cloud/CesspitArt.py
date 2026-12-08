@@ -1027,6 +1027,21 @@ def _feature(kind, rnd):
             a = math.radians(k * 30)
             x, y = cx + (R + 4) * math.cos(a), cy + (R + 4) * math.sin(a)
             d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(40, 40, 44, 255))
+    elif kind == 'DivingBoard':
+        # round 740: a diving board from above and a little to the side: a white iron frame (two uprights and cross
+        # bars), a ladder up the back, and the long pale board sticking out over the edge, with a red stripe at its tip
+        bx, by = 60 + rnd.randint(-5, 5), 140 + rnd.randint(-5, 5)
+        frame = rnd.choice([(232, 232, 228), (220, 230, 236), (236, 226, 214)])
+        for dx in (0, 34):
+            d.rectangle([bx + dx - 4, by - 90, bx + dx + 4, by], fill=frame + (255,), outline=OUTLINE, width=3)
+        for yy in (by - 86, by - 50, by - 14):
+            d.line([(bx, yy), (bx + 34, yy)], fill=OUTLINE, width=5); d.line([(bx, yy), (bx + 34, yy)], fill=frame + (255,), width=2)
+        for k in range(6):                                                                                # the ladder
+            y = by - 8 - k * 14
+            d.line([(bx - 18, y), (bx - 6, y)], fill=(150, 150, 156, 255), width=3)
+        d.line([(bx - 18, by), (bx - 18, by - 90)], fill=OUTLINE, width=3)
+        d.polygon([(bx - 6, by - 98), (bx + 130, by - 92), (bx + 130, by - 80), (bx - 6, by - 84)], fill=(236, 224, 190, 255), outline=OUTLINE)
+        d.polygon([(bx + 116, by - 93), (bx + 130, by - 92), (bx + 130, by - 80), (bx + 116, by - 81)], fill=(200, 56, 50, 255))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2445,7 +2460,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard']
 
 def features():
     import os

@@ -518,6 +518,13 @@ namespace OpenSeas
                 case "Fish_Pit_Wickfish": return T(0.05f, 0.3f, 1.4f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A small dark octopus with arms full of little wick-lights, going round the drowned lighthouse at night.");
                 case "Fish_Pit_BeamRay": return T(0.8f, 1.5f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A dark ray whose small white lights go round like a lighthouse beam, in the drowned lighthouse at night.");
                 case "Fish_Pit_Lightkeeper": return T(2.2f, 3.4f, 0.6f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "An enormous old oilskin-yellow grouper, dark-spotted, very rarely in the drowned lighthouse at dusk.");
+                case "Fish_Pit_BathingCapJelly": return T(0.1f, 0.4f, 0.6f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A pink-and-white frilled jelly like a bathing cap, over the drowned lido's pool by day.");
+                case "Fish_Pit_CostumeMullet": return T(0.2f, 0.6f, 1.6f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A navy-and-white fish like a bathing costume, that does lengths of the drowned lido by day.");
+                case "Fish_Pit_DeckchairCrab": return T(0.2f, 0.7f, 0.9f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A red crab spotted cream like deckchair canvas, that lounges on the drowned lido's terraces by day.");
+                case "Fish_Pit_TurnstileEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A steel-grey, brass-banded eel in the drowned lido's turnstiles at night.");
+                case "Fish_Pit_ChlorineRay": return T(0.8f, 1.5f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A pale green-glowing ray that smells of swimming baths, over the drowned lido at night.");
+                case "Fish_Pit_DrainShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A grey-green shark from the deep-end drain, that hunts divers in the drowned lido at night.");
+                case "Fish_Pit_Lifeguard": return T(2.0f, 3.2f, 1.2f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A great red-brown sea lion that very rarely sits in the drowned lido's lifeguard chair.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

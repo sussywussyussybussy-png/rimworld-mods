@@ -1733,6 +1733,16 @@ BEAM_RAY = dict(skin=C('22262e'), belly=C('9098a4'), glow=C('f4f8ff'))
 LIGHTKEEPER = dict(skin=C('b08c3a'), belly=C('e8dcb0'), fin=C('8a6a28'), spots=C('6a5020'))
 SCALE['Fish_Pit_Lightkeeper'] = 0.5
 
+# ---- the drowned lido (round 740)
+BATHING_CAP_JELLY = dict(bell=C('f0a0c0', 200), thread=C('f8d8e4', 170), arm=C('f4c0d4', 190), canal=C('ffffff', 220), gonad=C('e06090', 210), core=C('fff0f4', 230))
+COSTUME_MULLET = dict(skin=C('c8ccd4'), belly=C('eef0f4'), fin=C('8a90a0'), stripes=C('1e2a5a'))
+DECKCHAIR_CRAB = dict(shell=C('c8483a'), leg=C('a83a30'), knobbed=False, mottle=C('ecdcb8'))
+TURNSTILE_EEL = dict(body=C('7a8088'), band=C('c8a040'), crest=C('5a6068'), iris=C('f0e0a0'))
+CHLORINE_RAY = dict(skin=C('b8d0c8'), belly=C('e8f4f0'), glow=C('60f0a0'))
+DRAIN_SHARK = dict(skin=C('5a7468'), belly=C('dce4e0'))
+LIFEGUARD = dict(fur=C('8a3a24'), belly=C('ecd8b8'), spot=C('4a2014'))
+SCALE['Fish_Pit_Lifeguard'] = 0.55
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2096,6 +2106,13 @@ ALL = {
     'Fish_Pit_Wickfish': (lambda p: lamplighter_top(p, **WICKFISH), None),
     'Fish_Pit_BeamRay': (lambda p: ray_top(p, **BEAM_RAY), None),
     'Fish_Pit_Lightkeeper': (lambda p: bonyfish_top(p, **LIGHTKEEPER), lambda p: bonyfish_side(p, **LIGHTKEEPER)),
+    'Fish_Pit_BathingCapJelly': (lambda p: lanternjelly_top(p, **BATHING_CAP_JELLY), lambda p: lanternjelly_side(p, **BATHING_CAP_JELLY)),
+    'Fish_Pit_CostumeMullet': (lambda p: bonyfish_top(p, **COSTUME_MULLET), lambda p: bonyfish_side(p, **COSTUME_MULLET)),
+    'Fish_Pit_DeckchairCrab': (lambda p: coralback_top(p, **DECKCHAIR_CRAB), None),
+    'Fish_Pit_TurnstileEel': (lambda p: rimeserpent(p, False, **TURNSTILE_EEL), lambda p: rimeserpent(p, True, **TURNSTILE_EEL)),
+    'Fish_Pit_ChlorineRay': (lambda p: ray_top(p, **CHLORINE_RAY), None),
+    'Fish_Pit_DrainShark': (lambda p: shark_top(p, **DRAIN_SHARK), lambda p: shark_side(p, **DRAIN_SHARK)),
+    'Fish_Pit_Lifeguard': (lambda p: kelpseal_top(p, **LIFEGUARD), lambda p: kelpseal_side(p, **LIFEGUARD)),
 }
 
 def render(name):

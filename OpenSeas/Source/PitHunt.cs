@@ -117,6 +117,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned railway station: " + e, 81224113); }
             try { PitLighthouse.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned lighthouse: " + e, 81224119); }
+            try { PitLido.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned lido: " + e, 81224126); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

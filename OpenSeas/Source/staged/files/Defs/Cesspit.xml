@@ -1737,6 +1737,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_DiveIntoAir</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dived into a pool of air</label>
+        <description>I climbed the diving board at the drowned lido, at the bottom of the sea, and dived off it, through the water, into the pool, which is full of air, and came up gasping, breathing, laughing, in a pool of air under the sea. I'm going to do it again.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8802,6 +8814,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BathingCapJelly</defName>
+    <label>bathing-cap jelly</label>
+    <description>A round pink-and-white jelly with a frilled rim like the rubber flowers on an old bathing cap, that bobs about over the drowned lido's pool by day, quite pleased with itself.\n\nFound nowhere but the cesspit. Cool and sweet, like a lolly. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BathingCapJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CostumeMullet</defName>
+    <label>costume mullet</label>
+    <description>A sleek fish, dark navy above and white beneath like an old-fashioned bathing costume, that does lengths of the drowned lido by day, up and back, up and back, in shoals.\n\nFound nowhere but the cesspit. Clean and mild; a seaside fish. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CostumeMullet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DeckchairCrab</defName>
+    <label>deckchair crab</label>
+    <description>A broad crab with a red shell spotted with big cream spots, like a seaside parasol or a deckchair's faded canvas, that lies about on the drowned lido's terraces by day with its claws folded behind it.\n\nFound nowhere but the cesspit. Sweet and lazy; no hurry. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DeckchairCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TurnstileEel</defName>
+    <label>turnstile eel</label>
+    <description>A steel-grey eel banded in brass, that winds through the drowned lido's turnstiles at night, click, click, click, letting nobody in.\n\nFound nowhere but the cesspit. Firm and metallic-sweet. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TurnstileEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChlorineRay</defName>
+    <label>chlorine ray</label>
+    <description>A wide pale-green ray with little spots of sharp green glow on it, that glides over the drowned lido's empty pool at night, and smells, faintly, of swimming baths.\n\nFound nowhere but the cesspit. Clean, very clean; a sting of chlorine. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChlorineRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>32.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DrainShark</defName>
+    <label>drain shark</label>
+    <description>A long grey-green shark, slick and pale-bellied, that comes up out of the drowned lido's deep-end drain at night and goes round the edge of the pool, and hunts any diver still in after closing.\n\nFound nowhere but the cesspit. Dark and strong; no running by the pool. Found nowhere but the drowned lido, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DrainShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>115.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lifeguard</defName>
+    <label>lifeguard</label>
+    <description>A great sea lion, red-brown with a pale cream chest and dark spots, sleek and enormous, that very rarely hauls itself up into the drowned lido's high wooden chair and sits there, watching the pool, as if on duty.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned lido, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lifeguard</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -12773,6 +12869,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 740: the drowned lido's diving boards, over pools of air (PitLido) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DivingBoard</defName>
+    <label>diving board</label>
+    <description>A diving board on a tall iron frame, painted white once, with a ladder up the back and a long springy board out over the pool below, which is full not of water but of air.\n\nA diver who stands on it a moment can dive off it, into the air, and breathe.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DivingBoard</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -13574,6 +13681,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Lighthouse</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 740: the drowned lido, a stratum below the unbottom (PitLido) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Lido</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLidoTile</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_DivingBoard</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Lido</defName>
+    <label>the drowned lido</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Lido</li>
     </genSteps>
   </MapGeneratorDef>
 

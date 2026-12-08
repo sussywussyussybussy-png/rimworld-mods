@@ -1,0 +1,94 @@
+// THE DROWNED LIDO (round 740), a stratum below the unbottom. An open-air lido from a seaside town, sunk whole: white
+// terraces, striped changing huts, a café with its awning up, turnstiles, and diving boards (OS_PitFeature_DivingBoard)
+// on their high iron frames; and under each board a pool, tiled pale blue, full not of water but of AIR
+// (OS_PitLidoPool, which PitLandmarks.IsAir counts as air: a diver in it breathes). By day bathing-cap jellies bob,
+// costume mullets do lengths and deckchair crabs lounge; at night turnstile eels click, chlorine rays glide, and the
+// drain shark comes up out of the deep end and hunts. Very rarely the lifeguard, a great red sea lion, sits in the
+// high chair.
+//  - THE POOLS OF AIR (round 740). The first look of a dive lays a pool of air (PoolW by PoolH) beside every diving
+//    board (poolsLaid), on open floor only.
+//  - DIVING IN. A diver who stands on a diving board (within Reach) BoardLooks looks dives off it into the pool of air,
+//    once a dive each (dived): they land in the pool (moved there), breathe, and are "dived into a pool of air" (+5).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitLido
+    {
+        public const string Key = "Lido", BoardDef = "OS_PitFeature_DivingBoard", PoolFloor = "OS_PitLidoPool", GuardDef = "Fish_Pit_Lifeguard";
+        public const float Reach = 1.5f;
+        public const int BoardLooks = 2, PoolW = 7, PoolH = 4;
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
+            if (def == null) return;
+            List<Thing> boards = map.listerThings.ThingsOfDef(def);
+            if (boards.Count == 0) return;
+            if (!mem.poolsLaid)
+            {
+                mem.poolsLaid = true;
+                for (int i = 0; i < boards.Count; i++) Lay(map, boards[i].Position);
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.dived.Contains(p.thingIDNumber)) continue;
+                Thing board = null;
+                for (int i = 0; i < boards.Count; i++) if (boards[i].Position.InHorDistOf(p.Position, Reach)) { board = boards[i]; break; }
+                if (board == null) { mem.boardStand.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.boardStand.TryGetValue(p.thingIDNumber, out n);
+                mem.boardStand[p.thingIDNumber] = ++n;
+                if (n < BoardLooks) { MoteMaker.ThrowText(board.DrawPos, map, "*boing*", 2f); continue; }
+                mem.boardStand.Remove(p.thingIDNumber);
+                mem.dived.Add(p.thingIDNumber);
+                Dive(p, map, board);
+            }
+        }
+
+        static IEnumerable<IntVec3> PoolCells(IntVec3 board)
+        {
+            for (int x = 1; x <= PoolW; x++)
+                for (int z = -PoolH / 2; z < PoolH - PoolH / 2; z++) yield return new IntVec3(board.x + x, 0, board.z + z);
+        }
+
+        static void Lay(Map map, IntVec3 board)
+        {
+            TerrainDef pool = DefDatabase<TerrainDef>.GetNamedSilentFail(PoolFloor);
+            if (pool == null) return;
+            foreach (IntVec3 c in PoolCells(board))
+            {
+                if (!c.InBounds(map) || c.GetEdifice(map) != null) continue;
+                map.terrainGrid.SetTerrain(c, pool);
+            }
+        }
+
+        static void Dive(Pawn p, Map map, Thing board)
+        {
+            IntVec3 at = IntVec3.Invalid;
+            foreach (IntVec3 c in PoolCells(board.Position))
+            {
+                if (!c.InBounds(map) || !c.Standable(map)) continue;
+                TerrainDef t = c.GetTerrain(map);
+                if (t != null && t.defName == PoolFloor) { at = c; if (Rand.Chance(0.4f)) break; }
+            }
+            if (at.IsValid)
+            {
+                if (p.pather != null) p.pather.StopDead();
+                p.Position = at;
+                p.Notify_Teleported(false, false);
+            }
+            PitThoughts.Give(p, "OS_PitThought_DiveIntoAir");
+            MoteMaker.ThrowText(p.DrawPos, map, "*SPLOSH*", 4f);
+            Messages.Message(p.LabelShort + " has climbed the diving board at the drowned lido, at the bottom of the sea, walked to the end, bounced once, twice, and dived: through the water, and into the pool, which is full of air, and come up gasping, laughing, breathing. A diver in the pool of air breathes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+}
