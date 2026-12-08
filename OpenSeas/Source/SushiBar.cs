@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SEASONAL REGULAR (seasonRegs, seasonFrom; NoteSeasonal in Finished, SeasonalCall in BarTick; BarProgress.
+// FirstDayOfSeason). A regular served on the first day of a season takes it as an occasion: on the first day of the
+// next season they come back without being asked, once the bar is open, in its hours and with a host fit to serve,
+// and they bring company: if nobody is visiting to walk in with, a party of visitors is invited for them. A message
+// says so. If they cannot come that day (dead, already here, nobody to walk in with), the date lapses.
+//
 // THE SEASON'S LAST DAY (BarProgress.LastDayOfSeason, NextSeasonName, SeasonLine; in Finished's price). On the last
 // day before the season turns, a dish of the style now in season (grilled in spring, raw in summer, fried in autumn,
 // stew in winter) sells at a quarter more: "the last of the grilled fish till summer", the review says. The catch
@@ -4622,6 +4628,9 @@ namespace OpenSeas
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
+            Scribe_Collections.Look(ref seasonRegs, "seasonRegs", LookMode.Reference);
+            Scribe_Collections.Look(ref seasonFrom, "seasonFrom", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (seasonRegs == null) seasonRegs = new List<Pawn>(); if (seasonFrom == null) seasonFrom = new List<int>(); while (seasonFrom.Count < seasonRegs.Count) seasonFrom.Add(-1); for (int si = seasonRegs.Count - 1; si >= 0; si--) if (seasonRegs[si] == null) { seasonRegs.RemoveAt(si); seasonFrom.RemoveAt(si); } while (seasonFrom.Count > seasonRegs.Count) seasonFrom.RemoveAt(seasonFrom.Count - 1); }
             Scribe_Values.Look(ref teaPairings, "teaPairings");
             Scribe_Values.Look(ref lemons, "lemons");
             Scribe_References.Look(ref pairFor, "pairFor");
@@ -6065,6 +6074,36 @@ namespace OpenSeas
             MoteMaker.ThrowText(cook.DrawPos, Map, "Names the cuts", new Color(1f, 0.92f, 0.75f), 4f);
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Nose to tail", new Color(1f, 0.92f, 0.75f), 3f);
             return true;
+        }
+        // SEASONAL REGULAR
+        public List<Pawn> seasonRegs = new List<Pawn>();
+        public List<int> seasonFrom = new List<int>();
+        void NoteSeasonal(Pawn diner)
+        {
+            if (seasonRegs == null) seasonRegs = new List<Pawn>();
+            if (seasonFrom == null) seasonFrom = new List<int>();
+            int idx = BarProgress.SeasonIndex(Map);
+            int at = seasonRegs.IndexOf(diner);
+            if (at >= 0) { seasonFrom[at] = idx; return; }
+            seasonRegs.Add(diner); seasonFrom.Add(idx);
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Same time next season", new Color(0.85f, 1f, 0.8f), 3.5f);
+        }
+        void SeasonalCall()
+        {
+            if (seasonRegs == null || seasonRegs.Count == 0 || !Spawned) return;
+            if (!open || !Hours || !HostAvailable || BanquetOn || WeddingNow || !BarProgress.FirstDayOfSeason(Map)) return;
+            int idx = BarProgress.SeasonIndex(Map);
+            for (int i = seasonRegs.Count - 1; i >= 0; i--)
+            {
+                Pawn r = i < seasonRegs.Count ? seasonRegs[i] : null;
+                int from = i < seasonFrom.Count ? seasonFrom[i] : idx;
+                if (from == idx && r != null && !r.Dead) continue;           // noted this very season: next time
+                seasonRegs.RemoveAt(i); if (i < seasonFrom.Count) seasonFrom.RemoveAt(i);
+                if (r == null || r.Dead || r.Spawned || !Regulars.Is(r)) continue;
+                if (BarMap.Of(Map).GuestCount() == 0) { try { Invite(); } catch (Exception) { } }
+                if (Regulars.Bring(this, r))
+                    Messages.Message(r.LabelShort + " has come back to " + Label + " on the first day of the season, as they said they would, and brought company.", new LookTargets(r), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
         // WHOLE FISH, WHOLE TABLE
         public int wholeFor = -1;
@@ -8142,6 +8181,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { SeasonalCall(); }      // SEASONAL REGULAR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the seasonal regular: " + e, 81223876); }
             try { WelcomeBack(); }      // WELCOME BACK
             catch (Exception e) { Log.ErrorOnce("[Open Seas] welcome back: " + e, 81223863); }
             try { MorningCall(); }
@@ -11545,6 +11586,8 @@ namespace OpenSeas
                 if (sharedN > 0) why += ", and shared the hotpot with " + sharedN + (sharedN == 1 ? " neighbour" : " neighbours");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shared pot: " + e, 81223868); }
+            try { if (regular && !feast && BarProgress.FirstDayOfSeason(Map)) NoteSeasonal(diner); }      // SEASONAL REGULAR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the seasonal regular, noted: " + e, 81223875); }
             try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door: " + e, 81223848); }
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP

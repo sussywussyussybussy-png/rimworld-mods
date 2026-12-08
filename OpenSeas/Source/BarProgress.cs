@@ -786,6 +786,19 @@ namespace OpenSeas
             return style == Diners.Raw ? "the raw fish" : style == Diners.Fried ? "the fried fish" : style == Diners.Grilled ? "the grilled fish" : style == Diners.Stew ? "the stews" : "the season's dishes";
         }
 
+        // SEASONAL REGULAR (SushiBar.cs): true on the first day of a season on this map.
+        public static bool FirstDayOfSeason(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return false;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                return GenDate.Season(Find.TickManager.TicksAbs - 60000L, at) != GenLocalDate.Season(map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's first day: " + e, 81223874); }
+            return false;
+        }
+
         // THE SEASON'S LAST DAY (SushiBar.cs, the price): true on the last day before the season turns on this map.
         public static bool LastDayOfSeason(Map map)
         {
