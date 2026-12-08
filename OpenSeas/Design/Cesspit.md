@@ -151,8 +151,10 @@ What it means for the build:
     the drowned bathhouse (640), the drowned theatre (650), the drowned clockworks (660), each with a feature, three
     by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
-    ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). Next, in this order: **the salt cathedral** (700: a choir of whales, salt windows lit from
-    behind), **the upside-down sea** (710: the floor is a surface, and the divers walk on the underside of it).
+    ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
+    ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). Next, in this order: **the drowned menagerie** (710:
+    empty cages, a keeper's round, animals of the sea kept in them, and the doors open at night), **the drowned
+    railway station** (720: platforms, a timetable board that turns over, and a train that comes in once a dive).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -566,6 +568,12 @@ What it means for the build:
 - A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
 - A philatelist visitor who comes to see the framed album and offers a fortune for it.
 - The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.
+- Hoopla: a diver at a stall throws rings for a prize off the shelf; a goldfish in a bag that lives in a bowl at home.
+- The calliope whale alive makes every carousel horse rideable at night too, and its breath plays a tune that lifts everyone on the layer.
+- The ghost-train eel makes a diver jump (a small fright), but a diver who rides the ghost train (follows it) gets a thrill thought.
+- The big wheel: a feature that, ridden to the top, shows the whole layer (reveals the fog).
+- Candyfloss jelly at the sushi bar as a dessert plate that dissolves.
+- The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.
 
 ## Done
 
@@ -1563,3 +1571,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Set within the sushi bar's reach, the framed album adds +0.15 to the bar's review ("the diners kept getting up to look at the framed stamps", naming one), through PitPost.Counter, which now adds the frame to the letters on the counter (OnCounter).
 - Art: PitStampFrame, a dark wooden frame on a stand with twelve little stamps in a grid, each a different colour, the last white, and a shine on the glass.
 - CookingBacklog's state note now stands at round 699: the salt cathedral next at 700, then the upside-down sea at 710.
+
+### Round 700, the drowned fairground, a new stratum, and the carousel
+- A new stratum below the unbottom, the drowned fairground (key Fair): a fairground sunk whole with the lights still on, a carousel of painted horses, stalls with striped canopies, a big wheel turning in the current, a steam organ playing three notes. Floor OS_PitFairFloor (boardwalk, new terrain), 11 degrees, 18 carousel horses (new feature OS_PitFeature_Galloper, three variants of saddle and mane).
+- By day: candyfloss jelly, hoopla crab, dodgem ray. At night: ghost-train eel, barker shark (hunts divers, 2 to 6), mirror carp. The rare visitor is the calliope whale, whose breath plays the steam organ. All seven with art, map sprites and tasting notes.
+- New PitFair.cs: a diver who stays by a carousel horse three looks by day rides it (joy +0.25, "rode the drowned carousel" +4, stacking to three at half; each horse once a dive). At night the horses go round on their own, empty, and nobody can get on.
+- The strata plan corrected: the salt cathedral (610) and the upside-down sea (597) already existed, so they are off the list; next are the drowned menagerie (710) and the drowned railway station (720).

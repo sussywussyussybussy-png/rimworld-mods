@@ -181,6 +181,8 @@ namespace OpenSeas
                 A("Fish_Pit_CradleFry", "Fish_Pit_RattleCrab", "Fish_Pit_MobileJelly"), A("Fish_Pit_LullabyEel", "Fish_Pit_BogeyShark", "Fish_Pit_NightlightSnail")),
             new PitBiome(9, -1, "Post", "the sea's post office", "A long dim hall with a counter down one side, brass grilles, scales for weighing parcels, and everywhere racks of pigeonholes to the ceiling, stuffed with letters, thousands of them, every letter anyone ever wrote to someone the sea had taken. Some of them have been opened. Some of them have been answered.",
                 A("Fish_Pit_Stampfish", "Fish_Pit_FrankingCrab", "Fish_Pit_EnvelopeRay"), A("Fish_Pit_SealingWaxEel", "Fish_Pit_DeadLetterShark", "Fish_Pit_InkwellSnail")),
+            new PitBiome(9, -1, "Fair", "the drowned fairground", "A fairground, sunk whole, the lights still on: a carousel of painted horses on twisted brass poles, stalls with striped canopies and prizes still on the shelves, a big wheel turning very slowly in the current with nobody in its seats, and a steam organ somewhere playing three notes over and over.",
+                A("Fish_Pit_CandyflossJelly", "Fish_Pit_HooplaCrab", "Fish_Pit_DodgemRay"), A("Fish_Pit_GhostTrainEel", "Fish_Pit_BarkerShark", "Fish_Pit_MirrorCarp")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -347,6 +349,7 @@ namespace OpenSeas
             { "Stars", "Fish_Pit_Astronomer" },
             { "Nursery", "Fish_Pit_Nursemaid" },
             { "Post", "Fish_Pit_Postmaster" },
+            { "Fair", "Fish_Pit_CalliopeWhale" },
         };
 
         // The rare visitor of this place, or null.

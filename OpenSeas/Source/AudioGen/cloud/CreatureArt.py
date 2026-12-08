@@ -1693,6 +1693,16 @@ INKWELL_SNAIL = dict(shell=C('16161c'), foot=C('6a6a74'), band=C('34343e'))
 POSTMASTER = dict(shell=C('4a5a3a'), skin=C('7a7058'), seam=(220, 214, 180, 255), spot=(200, 196, 160, 200))
 SCALE['Fish_Pit_Postmaster'] = 0.46
 
+# ---- the drowned fairground (round 700)
+CANDYFLOSS_JELLY = dict(bell=C('f8b8d8', 210), thread=C('f8d0e4', 170), arm=C('fcd8ea', 190), canal=C('f090b8'), gonad=C('f8a8cc'), core=C('fff4f8'))
+HOOPLA_CRAB = dict(shell=C('c83a2a'), leg=C('a82e22'), knobbed=True, mottle=C('f0c040'))
+DODGEM_RAY = dict(skin=C('b8202a'), belly=C('f0d8d8'), spot=C('d8dce4'))
+GHOST_TRAIN_EEL = dict(body=C('e8ecf0'), band=C('b8c0c8'), crest=C('f8fcff'), iris=C('20242a'), glow=C('c8e8ff'))
+BARKER_SHARK = dict(skin=C('a8282a'), belly=C('f0e4cc'))
+MIRROR_CARP = dict(skin=C('c8ccd4'), belly=C('eef0f4'), fin=C('dce0e8', 220), lights=C('ffffff'))
+CALLIOPE_WHALE = dict(skin=C('e8dcc0'), belly=C('faf4e4'), patch=C('d8a838'))
+SCALE['Fish_Pit_CalliopeWhale'] = 0.48
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2028,6 +2038,13 @@ ALL = {
     'Fish_Pit_DeadLetterShark': (lambda p: shark_top(p, **DEAD_LETTER_SHARK), lambda p: shark_side(p, **DEAD_LETTER_SHARK)),
     'Fish_Pit_InkwellSnail': (lambda p: snail_top(p, **INKWELL_SNAIL), None),
     'Fish_Pit_Postmaster': (lambda p: frostshell_top(p, **POSTMASTER), None),
+    'Fish_Pit_CandyflossJelly': (lambda p: lanternjelly_top(p, **CANDYFLOSS_JELLY), lambda p: lanternjelly_side(p, **CANDYFLOSS_JELLY)),
+    'Fish_Pit_HooplaCrab': (lambda p: coralback_top(p, **HOOPLA_CRAB), None),
+    'Fish_Pit_DodgemRay': (lambda p: ray_top(p, **DODGEM_RAY), None),
+    'Fish_Pit_GhostTrainEel': (lambda p: rimeserpent(p, False, **GHOST_TRAIN_EEL), lambda p: rimeserpent(p, True, **GHOST_TRAIN_EEL)),
+    'Fish_Pit_BarkerShark': (lambda p: shark_top(p, **BARKER_SHARK), lambda p: shark_side(p, **BARKER_SHARK)),
+    'Fish_Pit_MirrorCarp': (lambda p: bonyfish_top(p, **MIRROR_CARP), lambda p: bonyfish_side(p, **MIRROR_CARP)),
+    'Fish_Pit_CalliopeWhale': (lambda p: mourningwhale_top(p, **CALLIOPE_WHALE), lambda p: mourningwhale_side(p, **CALLIOPE_WHALE)),
 }
 
 def render(name):

@@ -1456,6 +1456,19 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Carousel</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>rode the drowned carousel</label>
+        <description>I sat on a painted wooden horse at the bottom of the sea and it went round, up and down, with the music going, and I held onto the pole and laughed into my helmet like a child.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -7947,6 +7960,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CandyflossJelly</defName>
+    <label>candyfloss jelly</label>
+    <description>A soft pink jelly, frilled and fluffy at the rim like spun sugar, that drifts over the drowned fairground by day in clouds, snagging on the carousel's poles.\n\nFound nowhere but the cesspit. It dissolves on the tongue and is gone; sweet, then salt. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandyflossJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HooplaCrab</defName>
+    <label>hoopla crab</label>
+    <description>A knobbly red crab, its back crusted with yellow and bright-coloured knobs like the prizes on a stall's top shelf, that walks the drowned fairground by day with its claws up, as if it were about to throw something and win.\n\nFound nowhere but the cesspit. Sweet and rich; everybody's a winner. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HooplaCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DodgemRay</defName>
+    <label>dodgem ray</label>
+    <description>A broad glossy ray, cherry red with pale silver spots like a fairground car's chrome, that slides about the drowned fairground by day and bumps into everything, and everyone, on purpose.\n\nFound nowhere but the cesspit. Firm and sweet; it fights the fork. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DodgemRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostTrainEel</defName>
+    <label>ghost-train eel</label>
+    <description>A long pale eel, nearly white, with faint grey bands and a crest of little pale spines down its back, that winds out of the dark at the drowned fairground at night and right up into a diver's face, and then away.\n\nFound nowhere but the cesspit. White, firm and cold; it makes you jump. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostTrainEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarkerShark</defName>
+    <label>barker shark</label>
+    <description>A red shark, cream beneath, that circles the drowned fairground's stalls at night and comes in, mouth open, at anyone who stops to look. It hunts divers.\n\nFound nowhere but the cesspit. Red, firm and strong; roll up, roll up. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarkerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MirrorCarp</defName>
+    <label>mirror carp</label>
+    <description>A sleek silver fish polished like a looking glass, that hangs in the drowned fairground at night by the dozen, so that a diver sees themselves everywhere, stretched and squashed.\n\nFound nowhere but the cesspit. Mild and sweet; it tastes like you. Found nowhere but the drowned fairground, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorCarp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CalliopeWhale</defName>
+    <label>calliope whale</label>
+    <description>A vast pale cream whale, its back patched gold like gilt paintwork, that very rarely comes to the drowned fairground. When it breathes, the blowhole plays, a wheezing steam-organ tune, and every carousel in the place starts to turn.\n\nFound nowhere but the cesspit. Rich and dense; there is a great deal of it. Found nowhere but the drowned fairground, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CalliopeWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -11400,6 +11497,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 700: the drowned fairground's carousel horses (PitFair) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Galloper</defName>
+    <label>carousel horse</label>
+    <description>A wooden horse from a carousel, carved mid-gallop, painted cream, with a painted saddle, gold reins and a flowing mane, on a twisted brass pole that goes up into the dark. The carousel it belongs to is the whole floor, turning so slowly it hardly seems to move.\n\nA diver who sits on one a while, by day, gets a ride.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Galloper</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -12077,6 +12185,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Post</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 700: the drowned fairground, a stratum below the unbottom (PitFair) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Fair</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitFairFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Galloper</feature>
+      <features>18</features>
+      <featureCluster>3</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Fair</defName>
+    <label>the drowned fairground</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>11</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Fair</li>
     </genSteps>
   </MapGeneratorDef>
 

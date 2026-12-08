@@ -61,6 +61,9 @@ namespace OpenSeas
         public List<int> postmasterGave = new List<int>();                   // divers the postmaster has handed a letter from home (round 692)
         public Dictionary<int, int> inkFollow = new Dictionary<int, int>();  // round 696: diver -> looks following an inkwell snail
         public List<int> fortuned = new List<int>();
+        public Dictionary<int, int> riding = new Dictionary<int, int>();    // the drowned fairground (round 700): diver -> looks on a carousel horse
+        public List<int> ridden = new List<int>();                          // carousel horses ridden this dive
+        public bool toldFair;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -187,6 +190,11 @@ namespace OpenSeas
             if (inkFollow == null) inkFollow = new Dictionary<int, int>();
             Scribe_Collections.Look(ref fortuned, "osFortuned", LookMode.Value);
             if (fortuned == null) fortuned = new List<int>();
+            Scribe_Collections.Look(ref riding, "osRiding", LookMode.Value, LookMode.Value);
+            if (riding == null) riding = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref ridden, "osRidden", LookMode.Value);
+            if (ridden == null) ridden = new List<int>();
+            Scribe_Values.Look(ref toldFair, "osToldFair", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

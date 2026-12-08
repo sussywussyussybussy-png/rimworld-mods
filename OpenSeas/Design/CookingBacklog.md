@@ -17,12 +17,13 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**State at round 699:** the cesspit runs to round 699. Below the unbottom there are new strata every ten rounds
+**State at round 700:** the cesspit runs to round 700. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 `PitStars.cs`, nursery 680
-`PitNursery.cs`, the sea's post office 690 `PitPost.cs`, finished in 699 with the framed stamp album), each grown for
-nine rounds. Next is the salt cathedral at 700 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome,
-a rare, a PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc), then the
-upside-down sea at 710. Free ErrorOnce ids start at 81224089.
+`PitNursery.cs`, the sea's post office 690 `PitPost.cs`), each grown for nine rounds; the drowned fairground is at
+round 700 (`PitFair.cs`), grown in 701 to 709. (The salt cathedral and the upside-down sea already existed, from 610
+and 597.) Then the drowned menagerie at 710 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a
+rare, a PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc). Free ErrorOnce ids
+start at 81224090.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it

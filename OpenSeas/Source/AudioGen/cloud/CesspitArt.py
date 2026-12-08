@@ -928,6 +928,36 @@ def _feature(kind, rnd):
                     if rnd.random() < 0.4: d.rectangle([x + cw - 10, y + 10, x + cw - 6, y + 14], fill=(200, 60, 50, 255))   # a stamp
                 if k < 0.12:                                                                      # one hanging out
                     d.polygon([(x + 6, y + rh - 4), (x + cw, y + rh + 6), (x + cw - 4, y + rh + 14), (x + 2, y + rh + 4)], fill=(240, 236, 224, 255), outline=OUTLINE)
+    elif kind == 'Galloper':
+        # round 700: a carousel horse side-on, mid-gallop, cream with a red saddle and gold trim and a flowing mane,
+        # on a twisted brass pole that runs from the top of the canvas to below the hooves
+        cx, cy = 100 + rnd.randint(-6, 6), 104 + rnd.randint(-4, 4)
+        coat = rnd.choice([(244, 236, 220), (236, 228, 214), (246, 240, 232)])
+        saddle = rnd.choice([(196, 44, 48), (60, 90, 170), (40, 120, 90)])
+        mane = rnd.choice([(212, 168, 64), (120, 80, 52), (60, 52, 48)])
+        gold = (222, 184, 80, 255)
+        for y in range(8, 196, 12):                                                              # the twisted pole
+            d.rectangle([cx - 5, y, cx + 5, y + 12], fill=gold)
+            d.line([(cx - 5, y + 10), (cx + 5, y + 2)], fill=(160, 124, 50, 255), width=3)
+        d.line([(cx - 6, 8), (cx - 6, 196)], fill=OUTLINE, width=2); d.line([(cx + 6, 8), (cx + 6, 196)], fill=OUTLINE, width=2)
+        legs = [((cx - 38, cy + 20), (cx - 58, cy + 52)), ((cx - 26, cy + 22), (cx - 30, cy + 62)),     # back legs, kicked out
+                ((cx + 34, cy + 18), (cx + 62, cy + 30)), ((cx + 26, cy + 22), (cx + 44, cy + 52))]    # front legs, raised
+        for a, b in legs:
+            d.line([a, b], fill=OUTLINE, width=12); d.line([a, b], fill=coat, width=8)
+            d.ellipse([b[0] - 6, b[1] - 6, b[0] + 6, b[1] + 6], fill=(90, 70, 50, 255), outline=OUTLINE, width=2)
+        d.ellipse([cx - 52, cy - 22, cx + 46, cy + 28], fill=coat, outline=OUTLINE, width=4)           # the body
+        d.polygon([(cx - 50, cy - 6), (cx - 76, cy + 20), (cx - 66, cy + 26), (cx - 46, cy + 8)], fill=mane, outline=OUTLINE)   # the tail
+        d.polygon([(cx + 28, cy - 12), (cx + 50, cy - 56), (cx + 66, cy - 52), (cx + 46, cy + 4)], fill=coat, outline=OUTLINE)  # the neck
+        d.polygon([(cx + 50, cy - 60), (cx + 84, cy - 46), (cx + 82, cy - 34), (cx + 58, cy - 38)], fill=coat, outline=OUTLINE) # the head
+        d.line([(cx + 50, cy - 60), (cx + 84, cy - 46), (cx + 82, cy - 34), (cx + 58, cy - 38)], fill=OUTLINE, width=3)
+        d.ellipse([cx + 64, cy - 52, cx + 69, cy - 47], fill=OUTLINE)                                    # the eye
+        d.polygon([(cx + 52, cy - 64), (cx + 56, cy - 74), (cx + 60, cy - 62)], fill=coat, outline=OUTLINE)   # an ear
+        for k in range(5):                                                                              # the mane, flowing back
+            mx, my = cx + 50 - k * 6, cy - 58 + k * 12
+            d.polygon([(mx, my), (mx - 18, my + 4), (mx - 4, my + 12)], fill=mane, outline=OUTLINE)
+        d.chord([cx - 20, cy - 30, cx + 22, cy + 10], 180, 360, fill=saddle + (255,), outline=OUTLINE, width=3)   # the saddle
+        d.line([(cx - 20, cy - 10), (cx + 22, cy - 10)], fill=gold, width=4)
+        d.line([(cx + 56, cy - 40), (cx + 10, cy - 14)], fill=gold, width=3)                            # the reins
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -1932,7 +1962,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper']
 
 def features():
     import os
