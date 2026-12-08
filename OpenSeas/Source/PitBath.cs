@@ -16,11 +16,16 @@
 //    colonist can take a long soak with a handful, anywhere at home (an hour): a good deal of recreation, a little rest,
 //    and the bathhouse comes back to them (+4 for a day). And a jar of them in reach of a sushi bar and the washroom
 //    smells of the drowned bathhouse: a little better review ("the washroom smelled of hot water and soap").
+//  - THE TOWEL RAY (round 643, Towel). While a diver soaks by day, a towel ray nearby (within twelve steps) comes over
+//    and waits by the pool. When the diver climbs out (within an hour of soaking, and within three steps of a towel
+//    ray), it wraps itself round them: any cold they had (hypothermia) is mostly gone, and they are wrapped in a warm
+//    towel at the bottom of the sea (+3), once a soak.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -66,7 +71,12 @@ namespace OpenSeas
                 Pawn p = ours[j];
                 Thing pool = null;
                 for (int i = 0; i < pools.Count; i++) if (pools[i].Position.InHorDistOf(p.Position, Reach)) { pool = pools[i]; break; }
-                if (pool == null) continue;
+                if (pool == null)
+                {
+                    try { Towel(p, map); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel ray: " + e, 81224035); }
+                    continue;
+                }
                 if (night)
                 {
                     if (!mem.toldColdBath)
@@ -77,6 +87,9 @@ namespace OpenSeas
                     continue;
                 }
                 Soak(p);
+                soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
+                try { Fetch(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel ray: " + e, 81224035); }
                 if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map)) PitThoughts.Give(p, "OS_PitThought_Scrubbed");
                 else PitThoughts.Give(p, "OS_PitThought_HotBath");
                 if (!mem.toldBath)
@@ -103,6 +116,51 @@ namespace OpenSeas
                     return 0.15f;
                 }
             return 0f;
+        }
+
+        public const string TowelDef = "Fish_Pit_TowelRay";
+        static readonly Dictionary<int, int> soaked = new Dictionary<int, int>();       // diver -> tick last soaked (not saved)
+
+        static FishPawn TowelNear(Pawn p, Map map, float within)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            FishPawn best = null;
+            float bd = within * within;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.InMentalState || f.Fish == null || f.Fish.defName != TowelDef) continue;
+                float dist = (f.Position - p.Position).LengthHorizontalSquared;
+                if (dist <= bd) { bd = dist; best = f; }
+            }
+            return best;
+        }
+
+        // a soaking diver: a towel ray comes over and waits
+        static void Fetch(Pawn p, Map map)
+        {
+            FishPawn ray = TowelNear(p, map, 12f);
+            if (ray == null || ray.Position.InHorDistOf(p.Position, 3f) || (ray.CurJob != null && ray.CurJob.def == JobDefOf.Goto)) return;
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 2, TraverseParms.For(ray), c => c.Standable(map) && c != p.Position, null, out to)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            ray.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
+        // out of the pool: the towel ray wraps itself round them
+        static void Towel(Pawn p, Map map)
+        {
+            int at;
+            if (!soaked.TryGetValue(p.thingIDNumber, out at)) return;
+            if (Find.TickManager.TicksGame - at > 2500) { soaked.Remove(p.thingIDNumber); return; }
+            FishPawn ray = TowelNear(p, map, 3f);
+            if (ray == null) return;
+            soaked.Remove(p.thingIDNumber);
+            Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+            if (cold != null) { cold.Severity -= 0.3f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+            PitThoughts.Give(p, "OS_PitThought_Towelled");
+            MoteMaker.ThrowText(p.DrawPos, map, "wrapped up", 3f);
         }
 
         // anything hunting gives it up while she is here

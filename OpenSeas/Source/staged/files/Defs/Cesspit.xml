@@ -1044,6 +1044,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Towelled</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wrapped in a towel ray</label>
+        <description>I climbed out of the hot pool and a big soft white ray folded itself round me like a towel, warm from the steam, and held on until I stopped shivering. It was the nicest thing a fish has ever done for me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

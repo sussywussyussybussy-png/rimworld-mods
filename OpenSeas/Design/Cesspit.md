@@ -437,6 +437,9 @@ What it means for the build:
 - Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
 - The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed.
 - A bathhouse for the colony: a hot spring dug on the cesspit's beach with bath salts in it, a joy building.
+- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
+- A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a joy building that heals a little.
+- A towel ray brought home: a tame one in the bar's show tank, and every diner gets a warm hand towel before the meal (a little comfort, a little better review).
 
 ## Done
 
@@ -1168,3 +1171,6 @@ A diver soaking in a hot pool within eight steps of her, in sight, is scrubbed b
 ### Round 642, Bath salts
 Bath salts (PitBath.Washroom, CompUseEffect_PitBathSalts; PitKeepsakes; SushiBar): the soapfish's lather dried, new item OS_PitBathSalts (with art, a jar of pale green crystals): three from every soapfish butchered, two from a loofah crab.
 A colonist at home can take a long soak with a handful (an hour's use): a good deal of recreation (meditative), a little rest, and a soak with bath salts (+4 for a day). A jar in reach of a sushi bar and the washroom smells of the bathhouse: a slightly better review (+0.15).
+
+### Round 643, The towel ray
+The towel ray (PitBath.Fetch, Towel, TowelNear): while a diver soaks in a hot pool by day, the nearest towel ray within twelve steps comes over and waits by them. When the diver climbs out (within an hour of soaking) with a towel ray within three steps, it wraps itself round them: hypothermia mostly gone (-0.3), "wrapped in a towel ray" (+3 for half a day), and "wrapped up" over them. Once a soak.
