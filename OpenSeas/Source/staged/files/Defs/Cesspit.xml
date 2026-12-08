@@ -8940,7 +8940,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DryTank</defName>
     <label>dry tank</label>
-    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall. A label on the glass in no language. Nobody is in it.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.</description>
+    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall. A label on the glass in no language. Nobody is in it.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.\n\nAnd a diver with their back to the glass is an exhibit, and exhibits are not food: nothing in the aquarium will turn on them there, except the turnkey crab, which has the key.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DryTank</texPath>
       <graphicClass>Graphic_Random</graphicClass>

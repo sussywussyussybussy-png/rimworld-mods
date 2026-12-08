@@ -386,6 +386,9 @@ What it means for the build:
 - A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- Killing the turnkey crab on the aquarium leaves its key: an iron key that opens one of the dry tanks, and inside, a dry room with something in it that has been waiting a long time.
+- A wall of labels: three curator's labels by one bar and the bar itself is labelled, and the room is an exhibit.
+- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 
 ## Done
 
@@ -1046,3 +1049,7 @@ For the rest of the dive the aquarium's fish come to the labelled diver first an
 ### Round 625, The curator's label at the bar
 The curator's label brought home (PitAquarium): when the curator ray labels a diver it also leaves a little brass plaque at their feet (new item OS_PitCuratorLabel, Beauty 12, with an icon). A new CompCuratorLabel keeps whose it is: the item is named "curator's label (name)", its inspect line reads the label out, and two never stack.
 Set down within reach of a sushi bar, diners read it: +0.25 star, "under the curator's label for (name), which every diner reads" (PitAquarium.Plaque, hooked into the bar's review after the curtain calls).
+
+### Round 626, Behind the glass
+Behind the glass (PitAquarium.Refuge, Sheltered, Calming; PitHunt.Watch): on the upturned aquarium, a diver with their back to a dry tank (within a step of one) is an exhibit, and exhibits are not food. Hunters on sight do not turn on them, and any manhunting creature that comes within five cells of them gives up and swims off (a message the first time).
+Except the turnkey crab, which has the key: it alone ignores the glass, and a warning says so the first time it comes for a diver at a tank. The dry tank's description says all this.

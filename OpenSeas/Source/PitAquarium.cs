@@ -16,6 +16,11 @@
 //    labelled diver's feet (OS_PitCuratorLabel, CompCuratorLabel keeps whose it is). Taken up to the surface and set down
 //    in reach of a sushi bar, diners read it: a quarter star better, "under the curator's label for (name)" (Plaque,
 //    from the bar's review). It is a pretty thing besides (Beauty).
+//  - BEHIND THE GLASS (round 626, Refuge, Sheltered). A diver with their back to a dry tank is, as far as the
+//    aquarium's hunters are concerned, an exhibit, and exhibits are not food: a hunter on sight does not turn on them
+//    (PitHunt.Watch), and any hunter already after something that comes within five cells of them loses interest and
+//    swims off. Except the turnkey crab, which has the key: it is the one thing in the aquarium a tank does not stop,
+//    and a message says so the first time it comes for a diver at the glass.
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,7 +34,58 @@ namespace OpenSeas
     {
         public const string Key = "Aquarium", Tank = "OS_PitFeature_DryTank", Flakes = "OS_PitFlakes", Curator = "Fish_Pit_CuratorRay";
         public const int Inspection = 8;
-        public const string Label = "OS_PitCuratorLabel";
+        public const string Label = "OS_PitCuratorLabel", Turnkey = "Fish_Pit_Turnkey";
+        public const float Shelter = 1.9f, Calm = 5f;
+
+        // a diver with their back to a dry tank, on the aquarium
+        public static bool Sheltered(Pawn d, Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (d == null || map == null || cd == null || cd.layer != map || cd.biome != Key) return false;
+            ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
+            if (tankDef == null) return false;
+            List<Thing> tanks = map.listerThings.ThingsOfDef(tankDef);
+            for (int i = 0; i < tanks.Count; i++) if (tanks[i].Position.InHorDistOf(d.Position, Shelter)) return true;
+            return false;
+        }
+
+        // for PitHunt.Watch: this hunter will not turn on this diver (everything but the turnkey crab)
+        public static bool Refuge(Pawn d, FishPawn hunter, Map map)
+        {
+            if (hunter == null || hunter.Fish == null || hunter.Fish.defName == Turnkey) return false;
+            return Sheltered(d, map);
+        }
+
+        static void Calming(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                if (!Sheltered(d, map)) continue;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i] as FishPawn;
+                    if (f == null || !f.Spawned || f.Dead || f.Fish == null || !f.Position.InHorDistOf(d.Position, Calm)) continue;
+                    if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                    if (f.Fish.defName == Turnkey)
+                    {
+                        if (!mem.toldKey)
+                        {
+                            mem.toldKey = true;
+                            Messages.Message("The turnkey crab comes for " + d.LabelShort + " at the glass, and does not stop. It has the key. Nothing else in the aquarium will touch a diver at a tank; the turnkey will.", new LookTargets(f), MessageTypeDefOf.ThreatBig, false);
+                        }
+                        continue;
+                    }
+                    f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                    if (!mem.toldGlass)
+                    {
+                        mem.toldGlass = true;
+                        Messages.Message("The " + f.LabelNoCount + " comes for " + d.LabelShort + ", sees the tank behind them, and stops, and turns away, as if from an exhibit. A diver with their back to the glass is not food here.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+        }
 
         // a curator's label in reach of a sushi bar: diners read it (round 625)
         public static float Plaque(Building_SushiBar bar, ref string why)
@@ -60,6 +116,8 @@ namespace OpenSeas
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             if (ours.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            try { Calming(map, ours, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] behind the aquarium's glass: " + e, 81224016); }
             try { Inspect(map, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's inspection: " + e, 81224014); }
             if (!night) Visit(map, ours, mem);
