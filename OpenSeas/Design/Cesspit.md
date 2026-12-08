@@ -221,6 +221,8 @@ What it means for the build:
 - Bank could comment on the dish when one is eaten, with a short thought from him.
 - More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
 - Eating a general pit dish could give a small thought that names the layers it came from.
+- The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.
+- A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
 
 ## Done
 
@@ -418,3 +420,10 @@ Checkpoints: the first thing Bank imagines opens five plant dishes at the pit su
 Every three imagined dishes opens a general pit dish that any creature of the cesspit can go into, with a letter that names the next one. Eight are made so far, at 3 to 24 dishes: pit chowder, pit hand rolls, layer platter, pressure hot pot, unbottom stew, lantern-lit omakase, pressure-cured fillet and the whole pit.
 The general dishes' creature slot is filled at load with every cesspit creature, and their bills stay hidden until the checkpoint is reached.
 Art: thirteen new dish textures.
+
+### Round 544, Second creatures for the reef, the kelp and the ice
+A second day creature and a second night creature for the blazing reef, the kelp cathedral and the ice grotto, all drawn.
+The reef gets the mimic octopus by day, and by night the reef prowler, a white-tipped shark that hunts divers.
+The kelp cathedral gets the helicoprion by day, a shark from before the dinosaurs with a spiral saw of teeth in its jaw. By night it gets the wolf eel.
+The ice grotto gets the tusk whale by day, a narwhal-like whale with one spiral tusk. By night it gets the dunkleosteus, an armoured fish from before the dinosaurs that hunts divers.
+Art: a new shark body plan with options for white fin tips, a tooth whorl and bone armour. The whale can now have a tusk and mottling, and each creature can be drawn at its own scale.

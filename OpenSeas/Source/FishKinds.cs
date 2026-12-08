@@ -208,6 +208,12 @@ namespace OpenSeas
                 case "Fish_Pit_MoonJelly": return T(0.25f, 1.1f, 1.3f, 3, 7, false, 0f, 3f, FishGrade.Blade, "A pale white jelly with four violet rings, that rises over the hollow moon at night like a lot of little moons.");
                 case "Fish_Pit_MawNewt": return T(0.5f, 1.3f, 3.0f, 2, 3, true, 0.3f, 6f, FishGrade.Harpoon, "A pale newt marked with red that lives between the great teeth of the black maw, picking at what they catch.");
                 case "Fish_Pit_Gulper": return T(1.2f, 2.4f, 3.4f, 1, 1, true, 0.9f, 14f, FishGrade.Harpoon, "A black eel that is mostly mouth, with red lights along it; at night it comes out of the black maw, and it swallows divers whole if it can.");
+                case "Fish_Pit_MimicOctopus": return T(0.3f, 1.1f, 2.6f, 1, 2, false, 0.1f, 4f, FishGrade.Blade, "A sand-coloured octopus that pretends to be other things: a sole, a lionfish, an eel. It hunts the reef's crabs by day.");
+                case "Fish_Pit_ReefProwler": return T(1.6f, 2.6f, 4.8f, 1, 3, true, 0.9f, 14f, FishGrade.Harpoon, "A grey shark with white-tipped fins that sleeps in the reef's caves by day and hunts the coral at night, divers included.");
+                case "Fish_Pit_Helicoprion": return T(1.4f, 2.4f, 4.2f, 1, 2, true, 0.3f, 12f, FishGrade.Harpoon, "A shark from before the dinosaurs with a spiral saw of teeth in its lower jaw; it cuts through the kelp's shoals by day.");
+                case "Fish_Pit_WolfEel": return T(0.6f, 1.6f, 2.4f, 1, 2, true, 0.2f, 6f, FishGrade.Harpoon, "A long spotted grey eel with a grumpy face that crunches urchins under the kelp at night.");
+                case "Fish_Pit_Tuskwhale": return T(3.0f, 4.0f, 3.2f, 1, 3, false, 0.05f, 20f, FishGrade.Harpoon, "A mottled grey whale with one long spiral tusk that breathes at the cracks in the ice grotto's roof by day.");
+                case "Fish_Pit_Dunkleosteus": return T(2.4f, 3.6f, 3.8f, 1, 1, true, 1.0f, 18f, FishGrade.Harpoon, "An armoured fish from the seas before the dinosaurs, with bone blades for teeth; it hunts under the ice at night, divers too.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

@@ -89,13 +89,14 @@ def hump(t, peak=0.45, blunt=0.6):
     return math.cos(u * math.pi / 2)
 
 class Pic:
-    def __init__(self):
+    def __init__(self, k=0.46):
+        self.k = k
         self.im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
         self.glow = Image.new('RGBA', (N, N), (0, 0, 0, 0))
 
-    def P(self, x, y): return (N / 2.0 + x * N * 0.46, N / 2.0 + y * N * 0.46)
+    def P(self, x, y): return (N / 2.0 + x * N * self.k, N / 2.0 + y * N * self.k)
     def Q(self, pts): return [self.P(x, y) for x, y in pts]
-    def px(self, u): return u * N * 0.46
+    def px(self, u): return u * N * self.k
 
     def part(self, pts, col, deco=None, ol=True, shade=True, rim=0.1):
         # one part of a body: its colour, shaded from the upper left, its markings kept inside it, and an outline
@@ -315,7 +316,7 @@ def kelpseal_top(p):
         p.line([(s * 0.04, 0.74), (s * 0.18, 0.8)], (240, 236, 220, 230), 4)
         p.line([(s * 0.04, 0.76), (s * 0.16, 0.86)], (240, 236, 220, 230), 4)
 
-def mourningwhale_side(p, skin=None, belly=None, stars=None):
+def mourningwhale_side(p, skin=None, belly=None, stars=None, tusk=None, mottle=None):
     # the mourning whale, from the side: slate and white, a long white fin, pale streaks from its eye like tears
     skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(-0.76, -0.02), (-0.98, -0.16), (-0.93, -0.03), (-0.99, 0.08), (-0.76, 0.03)], skin, rim=0.05)
@@ -337,8 +338,16 @@ def mourningwhale_side(p, skin=None, belly=None, stars=None):
     if stars:
         for x, y in ((-0.5, -0.08), (-0.3, -0.16), (-0.1, -0.2), (0.1, -0.18), (0.3, -0.12), (-0.2, -0.05), (0.0, -0.1), (0.2, -0.04), (-0.6, 0.0)):
             p.shine(x, y, 0.014, stars)
+    if mottle:
+        for x, y, r in ((-0.5, -0.1, 0.03), (-0.3, -0.18, 0.025), (-0.05, -0.2, 0.03), (0.15, -0.16, 0.025), (0.35, -0.1, 0.02), (-0.2, -0.06, 0.02), (0.05, -0.08, 0.02)):
+            p.dot(x, y, r, mottle)
+    if tusk:
+        p.part(tube(path(lambda t: (0.86 + 0.66 * t, 0.03 - 0.06 * t), 20), [0.05 - 0.04 * i / 19.0 for i in range(20)]), tusk, rim=0.05)
+        for k in range(9):
+            x = 0.92 + k * 0.065
+            p.line([(x, -0.02 - 0.006 * k), (x + 0.03, 0.06 - 0.006 * k)], dim(tusk, 0.35), 5)
 
-def mourningwhale_top(p, skin=None, belly=None, stars=None):
+def mourningwhale_top(p, skin=None, belly=None, stars=None, tusk=None, mottle=None):
     skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(0, -0.74), (-0.36, -0.98), (-0.1, -0.9), (0, -0.82), (0.1, -0.9), (0.36, -0.98)], skin, rim=0.05)
     for s in (-1, 1):
@@ -355,6 +364,11 @@ def mourningwhale_top(p, skin=None, belly=None, stars=None):
     if stars:
         for x, y in ((-0.06, -0.5), (0.05, -0.3), (-0.08, -0.1), (0.07, 0.05), (-0.03, 0.2), (0.04, -0.62), (0.0, 0.35), (-0.1, -0.35)):
             p.shine(x, y, 0.014, stars)
+    if mottle:
+        for x, y, r in ((-0.06, -0.45, 0.025), (0.06, -0.25, 0.03), (-0.07, -0.05, 0.025), (0.05, 0.12, 0.02), (-0.03, 0.3, 0.02)):
+            p.dot(x, y, r, mottle)
+    if tusk:
+        p.part(tube(path(lambda t: (0.02, 0.9 + 0.64 * t), 20), [0.05 - 0.04 * i / 19.0 for i in range(20)]), tusk, rim=0.05)
 
 def rimeserpent(p, side, body=None, band=None, crest=None, iris=None, spots=False, glow=None):
     # the rime serpent: long and frost-white, dark bands, a pale crest, red eyes; it bites (and others of its shape)
@@ -824,6 +838,76 @@ def moonspider_top(p): seaspider_top(p, C('c8ccd8'), C('8a90a8'))
 def mawnewt_top(p): newt_top(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
 def mawnewt_side(p): newt_side(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
 
+# ---- a shark, from the side and above (round 544): the reef prowler, and the prehistoric helicoprion (a whorl of teeth
+# in its lower jaw) and dunkleosteus (bone plates over its head, shearing blades for teeth)
+def shark_side(p, skin=C('7a8490'), belly=C('e6e8ea'), tips=None, whorl=False, armour=None):
+    p.part([(-0.7, -0.02), (-1.02, -0.44), (-0.88, -0.03), (-0.98, 0.24), (-0.7, 0.05)], skin, rim=0.05)
+    p.part([(-0.42, 0.12), (-0.5, 0.3), (-0.3, 0.14)], dim(skin, 0.1), rim=0.05)
+    p.part([(-0.46, -0.12), (-0.56, -0.26), (-0.36, -0.13)], skin, rim=0.05)
+    body = spindle(-0.78, 0.86, lambda t: 0.2 * hump(t, 0.6, 0.6) + 0.02, lambda t: 0.17 * hump(t, 0.62, 0.6) + 0.02)
+    def deco(d, p):
+        d.polygon(p.Q(spindle(-0.74, 0.84, lambda t: -0.04, lambda t: 0.2 * hump(t, 0.62, 0.6))), fill=belly)
+        for k in range(5):
+            x = 0.36 + k * 0.035
+            p.line([(x, -0.06), (x - 0.02, 0.08)], dim(skin, 0.35), 4, d)
+        if armour:
+            d.polygon(p.Q([(0.3, -0.2), (0.62, -0.17), (0.86, -0.02), (0.86, 0.06), (0.62, 0.16), (0.32, 0.17), (0.4, 0.0)]), fill=armour)
+            for x, y in ((0.45, -0.08), (0.6, 0.05), (0.5, 0.1), (0.7, -0.05)):
+                p.dot(x, y, 0.018, dim(armour, 0.3), d)
+            p.line([(0.32, -0.19), (0.4, 0.0), (0.32, 0.17)], dim(armour, 0.4), 5, d)
+    p.part(body, skin, deco)
+    dorsal = [(-0.08, -0.18), (0.08, -0.56), (0.24, -0.17)]
+    p.part(dorsal, skin, rim=0.05)
+    p.part([(0.24, 0.12), (0.02, 0.44), (0.36, 0.14)], dim(skin, 0.08), rim=0.05)
+    if tips:
+        p.part([(0.04, -0.46), (0.08, -0.56), (0.12, -0.46)], tips, ol=False, shade=False)
+        p.part([(0.07, 0.36), (0.02, 0.44), (0.11, 0.38)], tips, ol=False, shade=False)
+        p.part([(-0.95, -0.34), (-1.02, -0.44), (-0.92, -0.38)], tips, ol=False, shade=False)
+    if armour:
+        p.part([(0.62, 0.08), (0.9, 0.05), (0.84, 0.12), (0.62, 0.14)], lit(armour, 0.4), rim=0.05)
+    else:
+        p.line([(0.56, 0.11), (0.8, 0.06)], OL, 5)
+        for k in range(5):
+            x = 0.6 + k * 0.045
+            p.line([(x, 0.1 - 0.01 * k), (x + 0.012, 0.13 - 0.01 * k)], (250, 250, 245, 255), 3)
+    if whorl:
+        cx, cy = 0.6, 0.24
+        p.dot(cx, cy, 0.15, dim(skin, 0.3), ol=OL)
+        for k in range(14):
+            a = k * 0.62
+            r = 0.025 + 0.009 * k
+            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+            p.part([(x, y), (x + 0.045 * math.cos(a + 1.3), y + 0.045 * math.sin(a + 1.3)), (x + 0.03 * math.cos(a), y + 0.03 * math.sin(a))], (246, 240, 226, 255), ol=False, shade=False)
+    p.eye(0.66, -0.06, 0.028, white=False)
+
+def shark_top(p, skin=C('7a8490'), belly=C('e6e8ea'), tips=None, whorl=False, armour=None):
+    p.part([(0, -0.7), (-0.06, -1.0), (0.04, -0.96), (0.03, -0.72)], skin, rim=0.05)
+    for s in (-1, 1):
+        p.part([(s * 0.1, 0.16), (s * 0.58, -0.1), (s * 0.52, 0.04), (s * 0.12, 0.36)], dim(skin, 0.08), rim=0.05)
+        p.part([(s * 0.06, -0.42), (s * 0.18, -0.56), (s * 0.06, -0.5)], dim(skin, 0.08), rim=0.05)
+        if tips:
+            p.part([(s * 0.5, -0.05), (s * 0.58, -0.1), (s * 0.55, -0.01)], tips, ol=False, shade=False)
+    body = swapxy(spindle(-0.78, 0.86, lambda t: 0.21 * hump(t, 0.6, 0.6) + 0.01, lambda t: 0.21 * hump(t, 0.6, 0.6) + 0.01))
+    def deco(d, p):
+        p.line([(0, -0.6), (0, 0.6)], dim(skin, 0.2), 6, d)
+        if armour:
+            d.polygon(p.Q([(-0.16, 0.36), (0.16, 0.36), (0.12, 0.72), (0, 0.86), (-0.12, 0.72)]), fill=armour)
+            for x, y in ((-0.06, 0.5), (0.06, 0.6), (0.0, 0.7)):
+                p.dot(x, y, 0.018, dim(armour, 0.3), d)
+    p.part(body, skin, deco)
+    p.part(ell(0, 0.0, 0.035, 0.17), dim(skin, 0.25), rim=0.05)
+    for s in (-1, 1):
+        p.eye(s * 0.09, 0.64, 0.026, white=False)
+
+REEF_PROWLER = dict(skin=C('6e7884'), belly=C('e8eaec'), tips=C('fafafa'))
+HELICOPRION = dict(skin=C('5a6a58'), belly=C('c8ccb8'), whorl=True)
+DUNKLEOSTEUS = dict(skin=C('4a5260'), belly=C('9aa0a8'), armour=C('8a7a60'))
+WOLFEEL = dict(body=C('6a7a8a'), band=C('4a5a6a'), crest=C('8a9aaa'), iris=C('e0e0c0'), spots=True)
+TUSKWHALE = dict(skin=C('8a9098'), belly=C('dfe2e6'), tusk=C('f2ead6'), mottle=C('5a6068'))
+def mimic_top(p): lamplighter_top(p, C('d4b890'), C('4a2a18'), False)
+
+SCALE = {'Fish_Pit_Tuskwhale': 0.34}
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -877,14 +961,21 @@ ALL = {
     'Fish_Pit_MoonJelly': (lambda p: lanternjelly_top(p, **MOON), lambda p: lanternjelly_side(p, **MOON)),
     'Fish_Pit_MawNewt': (mawnewt_top, mawnewt_side),
     'Fish_Pit_Gulper': (lambda p: rimeserpent(p, False, **GULPER), lambda p: rimeserpent(p, True, **GULPER)),
+    'Fish_Pit_MimicOctopus': (mimic_top, None),
+    'Fish_Pit_ReefProwler': (lambda p: shark_top(p, **REEF_PROWLER), lambda p: shark_side(p, **REEF_PROWLER)),
+    'Fish_Pit_Helicoprion': (lambda p: shark_top(p, **HELICOPRION), lambda p: shark_side(p, **HELICOPRION)),
+    'Fish_Pit_WolfEel': (lambda p: rimeserpent(p, False, **WOLFEEL), lambda p: rimeserpent(p, True, **WOLFEEL)),
+    'Fish_Pit_Tuskwhale': (lambda p: mourningwhale_top(p, **TUSKWHALE), lambda p: mourningwhale_side(p, **TUSKWHALE)),
+    'Fish_Pit_Dunkleosteus': (lambda p: shark_top(p, **DUNKLEOSTEUS), lambda p: shark_side(p, **DUNKLEOSTEUS)),
 }
 
 def render(name):
     top, side = ALL[name]
+    k = SCALE.get(name, 0.46)
     if side is not None:
-        p = Pic(); side(p); east = p.done()
+        p = Pic(k); side(p); east = p.done()
     if top is not None:
-        p = Pic(); top(p); south = p.done()
+        p = Pic(k); top(p); south = p.done()
     else:
         south = east.rotate(-90)         # no view from above: the side view, head down
     if side is None:

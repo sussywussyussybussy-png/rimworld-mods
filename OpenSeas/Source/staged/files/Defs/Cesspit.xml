@@ -2964,6 +2964,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MimicOctopus</defName>
+    <label>mimic octopus</label>
+    <description>A sand-coloured octopus with brown spots that never looks the same twice: flat like a sole on the sand, spread like a lionfish, or tucked into a hole like an eel. By day it hunts the reef's crabs.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MimicOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ReefProwler</defName>
+    <label>reef prowler</label>
+    <description>A grey shark with white tips on its fins that lies still in the reef's caves all day and comes out at night to hunt along the coral, and it takes divers as readily as fish.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ReefProwler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Helicoprion</defName>
+    <label>helicoprion</label>
+    <description>A shark from before the dinosaurs, olive-grey, with a spiral of teeth curled up in its lower jaw like a saw blade. It slices through the kelp cathedral's shoals by day and leaves divers alone, mostly.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Helicoprion</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WolfEel</defName>
+    <label>wolf eel</label>
+    <description>A long grey eel with dark spots and a heavy, grumpy face, that comes out of the rocks under the kelp at night to crunch urchins and crabs. It is gentler than it looks, until it is grabbed.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WolfEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tuskwhale</defName>
+    <label>tusk whale</label>
+    <description>A mottled grey whale with a single long spiral tusk, that comes up under the ice grotto's roof by day to breathe at the cracks. It is shy, and the tusk is worth a great deal.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tuskwhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Dunkleosteus</defName>
+    <label>dunkleosteus</label>
+    <description>A fish from the seas before the dinosaurs, armoured over its head and shoulders in plates of bone, with no teeth but blades of bone that shear. It hunts under the ice at night and bites through anything, a diving suit included.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Dunkleosteus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
