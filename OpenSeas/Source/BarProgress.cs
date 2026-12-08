@@ -2447,6 +2447,8 @@ namespace OpenSeas
         {
             BarWorld w = BarWorld.Get;
             if (w == null || r == null || bar == null || !bar.Spawned || r.Spawned) return false;
+            // only a guest resting in the world: never a colonist, a prisoner, a captive, or anyone travelling with a caravan
+            if (r.Faction == Faction.OfPlayer || r.IsPrisoner || r.Dead || r.Destroyed || !Find.WorldPawns.Contains(r) || r.GetCaravan() != null) return false;
             Map map = bar.Map;
             Pawn friend = null;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;

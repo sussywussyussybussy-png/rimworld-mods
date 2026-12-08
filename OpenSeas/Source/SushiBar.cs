@@ -3673,6 +3673,7 @@ namespace OpenSeas
             invalidDay = today;
             invalidPawn = worst; invalidAt = Find.TickManager.TicksGame;
             host.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, side), JobCondition.InterruptForced, null, true, true);
+            host.jobs.jobQueue.EnqueueFirst(JobMaker.MakeJob(JobDefOf.Wait, 300));      // stays at the bedside until the bar looks again
             MoteMaker.ThrowText(host.DrawPos, Map, "A bowl for " + worst.LabelShort, new Color(1f, 0.95f, 0.75f), 3.5f);
         }
 
@@ -4636,6 +4637,7 @@ namespace OpenSeas
                 if (j < 0 || j >= SeatCount || !SeatFree(j)) continue;
                 if (j == 0 && CornerOn) continue;
                 if (heldUntil > now && j == SeatCount - 1 && !BanquetOn) continue;
+                if (j == SeatCount - 1 && WhaleStoolKept) continue;     // THE WHALE'S OWN TABLE
                 if (!half.CanReach(SeatCell(j), PathEndMode.OnCell, Danger.Some)) continue;
                 return j;
             }
@@ -4877,6 +4879,7 @@ namespace OpenSeas
         public string lastName;             // the name of the plate Serve just handed over, for the diner's job to keep
         public int shaveLeft;               // SHAVED ICE: bowls left in the block being shaved
         public bool lastLive;               // and whether it was cut from live fish (FRESHNESS ON THE PLATE)
+        public bool lastEnvyMissed;         // RING ON THE TICKET: the envied dish was looked for and none was left
         public bool lastInked;              // INK (Ink.cs): and whether it was black with squid ink
         public bool lastBreathed;           // THE SLICK IN THE SOUP (Leviathan.cs): and whether its stock was breathed on by ambergris
         public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
@@ -6416,7 +6419,8 @@ namespace OpenSeas
             foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned) if (p.LabelShort == cookName) { cook = p; break; }
             if (cook == null || !Fit(cook, Map)) return false;
             Job cur = cook.CurJob;
-            if (cur != null && (cur.playerForced || cur.def == JobDefOf.DoBill)) return false;
+            if (cur != null && (cur.playerForced || cur.def == JobDefOf.DoBill || !cur.def.casualInterruptible)) return false;
+            if (cook.GetLord() != null || cook.InMentalState || cook.Drafted) return false;      // not out of a ritual, a caravan or a fight
             if (cook != host && cook != apprentice)
             {
                 IntVec3 by = IntVec3.Invalid;
@@ -6970,9 +6974,15 @@ namespace OpenSeas
             {
                 Pawn p = all[i];
                 if (p.trader == null || p.trader.traderKind == null || p.Faction == null || p.Faction == Faction.OfPlayer || p.inventory == null || p.Dead || p.Downed) continue;
+                // A caravan sells only what its pack animals carry, not the trader's own pockets.
+                Pawn holder = p;
+                Lord lord = p.GetLord();
+                if (lord != null)
+                    foreach (Pawn o in lord.ownedPawns)
+                        if (o != null && o.inventory != null && !o.Dead && TraderCaravanUtility.GetTraderCaravanRole(o) == TraderCaravanRole.Carrier) { holder = o; break; }
                 Thing coin = stolenCoin;
                 stolenCoin = null;
-                if (!p.inventory.innerContainer.TryAdd(coin)) { stolenCoin = coin; return; }
+                if (!holder.inventory.innerContainer.TryAdd(coin)) { stolenCoin = coin; return; }
                 Messages.Message(p.LabelShort + ", trading for " + p.Faction.Name + ", has a framed coin among their goods, and it is the one taken from " + Label + ". It can be bought back.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
@@ -7136,7 +7146,7 @@ namespace OpenSeas
             List<Thing> lying = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(bedAt, 2.9f, true))
             {
-                if (!c.InBounds(Map)) continue;
+                if (!c.InBounds(Map) || c.GetSlotGroup(Map) != null) continue;      // not the colony's own stockpiled silver
                 List<Thing> things = c.GetThingList(Map);
                 for (int i = 0; i < things.Count; i++) if (things[i].def == ThingDefOf.Silver) { lying.Add(things[i]); found += things[i].stackCount; }
             }
@@ -7207,6 +7217,13 @@ namespace OpenSeas
                 GenPlace.TryPlaceThing(s, at, Map, ThingPlaceMode.Near);
             }
         }
+        // the box's coin comes out when the bar is taken down, not with it
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            try { EmptyBox(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81224101); }
+            base.DeSpawn(mode);
+        }
         // EEL CHOIR
         public bool choirTold;
         public bool ChoirOn
@@ -7216,10 +7233,17 @@ namespace OpenSeas
                 if (!Spawned) return false;
                 int h = GenLocalDate.HourOfDay(Map);
                 if (h >= 5 && h < 20) return false;
-                Thing loud;
-                return BarProgress.Choir(this, out loud) >= 3;
+                int now = Find.TickManager.TicksGame;
+                if (now - choirAt >= 250 || now < choirAt)      // counted at most once a bar tick, not per diner per frame
+                {
+                    choirAt = now;
+                    Thing loud;
+                    choirCount = BarProgress.Choir(this, out loud);
+                }
+                return choirCount >= 3;
             }
         }
+        int choirAt = -100000, choirCount;
         void Choir(int now)
         {
             if (now % 2500 >= 250) return;
@@ -7857,6 +7881,7 @@ namespace OpenSeas
             foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(best))
                 if (c.InBounds(Map) && c.Standable(Map) && musician.CanReach(c, PathEndMode.OnCell, Danger.Some)) { next = c; break; }
             musician.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, next), JobCondition.InterruptForced, null, true, true);
+            musician.jobs.jobQueue.EnqueueFirst(JobMaker.MakeJob(JobDefOf.Wait, 300));      // stay by it until the bar looks again
             return false;
         }
 
@@ -8826,7 +8851,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the family meal: " + e, 81223448); }
             try { StageLockIn(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] staging the lock-in: " + e, 81223563); }
-            try { if (this.IsHashIntervalTick(2500)) MonthRoll(); }
+            try { if ((now / 250 + thingIDNumber) % 10 == 0) MonthRoll(); }      // hourly: BarTick only runs on ticks 7 mod 250
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook of the month: " + e, 81223584); }
             try { SeasonChange(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's change: " + e, 81223571); }
@@ -8916,7 +8941,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the health inspector: " + e, 81223415); }
             try { CatCheck(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's cat: " + e, 81223404); }
-            try { if (this.IsHashIntervalTick(250)) CardAnswer(); }
+            try { CardAnswer(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a card from the bar: " + e, 81223593); }
             try { Birthday(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's birthday: " + e, 81223410); }
@@ -8944,9 +8969,9 @@ namespace OpenSeas
             if (SetOutPending) return;                  // OPENING UP: nobody is seated until the counter is set
             try { SendOff(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the caravan send-off: " + e, 81223568); }
-            try { if (this.IsHashIntervalTick(2500)) Regulars.Dust(this); }      // DUSTY BOTTLE
+            try { if ((now / 250 + thingIDNumber) % 10 == 0) Regulars.Dust(this); }      // DUSTY BOTTLE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dusty bottle: " + e, 81223940); }
-            try { if (this.IsHashIntervalTick(60)) Candle(); }
+            try { Candle(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the birthday candle: " + e, 81223592); }
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
@@ -8971,7 +8996,7 @@ namespace OpenSeas
                 Pawn critic = BanquetOn ? null : Critic.Tick(this, now);
                 if (critic != null)
                     for (int i = 0; i < SeatCount; i++)
-                        if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
+                        if (SeatFree(i) && !(i == SeatCount - 1 && WhaleStoolKept) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
             float chance = BanquetOn || BookedNow || WeddingNow || MagnateTableNow ? 1f : (0.3f + reputation / 180f) * HourCrowd * (ReopenNow ? 1.5f : 1f);
@@ -9021,7 +9046,13 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] greeting at the door: " + e, 81223445); }
                     }
                     Pawn first = queue[at];
-                    if (first != null && ticketLost.ContainsKey(first.thingIDNumber)) { full = false; continue; }      // LOST TICKET: the seat waits a minute for them
+                    if (first != null && ticketLost.ContainsKey(first.thingIDNumber))      // LOST TICKET: they look for it; the next in line goes ahead
+                    {
+                        int next = -1;
+                        for (int q = 0; q < queue.Count && next < 0; q++) if (queue[q] != null && !ticketLost.ContainsKey(queue[q].thingIDNumber)) next = q;
+                        if (next < 0) { full = false; continue; }
+                        at = next; first = queue[at];
+                    }
                     // SEATS FOR TWO
                     Pawn pairHalf = null; int pairAt = -1; bool pairWaits = false;
                     try
@@ -9496,6 +9527,8 @@ namespace OpenSeas
                 Messages.Message(firstDiner.LabelShort + ", who ate the very first plate at " + Label + " " + years + (years == 1 ? " year" : " years") + " ago, is here for its anniversary.", new LookTargets(firstDiner), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
+            // only a guest resting in the world can be sent for: never a colonist away on a caravan, a prisoner or a sleeper
+            if (firstDiner.Faction == Faction.OfPlayer) return;
             if (!Regulars.Bring(this, firstDiner)) return;
             firstDinerYear = year;
             Messages.Message(firstDiner.LabelShort + ", who ate the very first plate at " + Label + " " + years + (years == 1 ? " year" : " years") + " ago, has come back for its anniversary. Whatever they eat today will be written in gold.", new LookTargets(firstDiner), MessageTypeDefOf.PositiveEvent, false);
@@ -10585,7 +10618,7 @@ namespace OpenSeas
         }
         void MagnateBooks(Pawn diner, float stars)
         {
-            if (magnateDay >= GenDate.DaysPassed || stars < 4f || soldStreak < 3 || diner == null) return;
+            if (magnateDay >= GenDate.DaysPassed || stars < 4f || StreakRunning < 3 || diner == null) return;
             int inDays = Rand.RangeInclusive(3, 5);
             magnateDay = GenDate.DaysPassed + inDays; magnateName = diner.LabelShort; magnateTold = false; magnateTake = 0;
             Find.LetterStack.ReceiveLetter("The magnate's table",
@@ -11806,6 +11839,12 @@ namespace OpenSeas
             }
         }
 
+        ThingDef EnvyOf(Pawn diner)
+        {
+            JobDriver_DineAtBar d = diner == null || diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+            return d == null ? null : d.envy;
+        }
+
         // The best plate in the stock of the dish this diner saw next to them, if any.
         Thing EnvyPick(Pawn diner, List<Thing> stock)
         {
@@ -11831,6 +11870,7 @@ namespace OpenSeas
             def = null; quality = 2; value = 0f; request = false; fish = null;
             lastSet = false;
             lastBreakfast = false;
+            lastEnvyMissed = false;
             lastFlight = false;
             lastFan = null;
             if (BreakfastNow && diner != null && Diners.Purse(diner) <= Diners.Ordinary && !Critic.Is(diner) && !Rival.Is(diner))
@@ -11874,7 +11914,7 @@ namespace OpenSeas
                     }
             }
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
-            if (pick == null && !BanquetOn) pick = EnvyPick(diner, stock);
+            if (pick == null && !BanquetOn) { pick = EnvyPick(diner, stock); lastEnvyMissed = pick == null && EnvyOf(diner) != null; }
             if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
             if (pick == null && !BanquetOn && diner != null && diner == morningGuest && morningDay == GenDate.DaysPassed) pick = StewInStock();      // THE REGULAR'S MORNING: they ask for a stew
             if (pick == null && !BanquetOn && fanOf != null && diner != null && !Critic.Is(diner) && !Rival.Is(diner) && Regulars.Usual(diner) == null)
@@ -13327,7 +13367,7 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
-            else if (dining != null && dining.envy != null && !feast)      // THE ENVIED PLATE RUNS OUT
+            else if (dining != null && dining.envyMissed && !feast)      // THE ENVIED PLATE RUNS OUT
             {
                 try { if (!EnviedRunOut(diner, ref why)) tip *= 0.9f; }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the envied plate runs out: " + e, 81223834); }
@@ -17173,6 +17213,7 @@ if (!DrawStars(bar, screen))
         string dishName;
         public ThingDef envy;               // RING ON THE TICKET: the dish they saw beside them and want
         public bool envyMet;                // and they were given it
+        public bool envyMissed;             // or it was looked for and had run out
         public bool FinePlate { get { return dish != null && quality >= (int)QualityCategory.Masterwork; } }
         public bool HasPlate { get { return dish != null; } }      // SHARED POT
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
@@ -17237,6 +17278,7 @@ if (!DrawStars(bar, screen))
             Scribe_Defs.Look(ref pointed, "pointed");
             Scribe_Defs.Look(ref envy, "envy");
             Scribe_Values.Look(ref envyMet, "envyMet");
+            Scribe_Values.Look(ref envyMissed, "envyMissed");
             Scribe_Values.Look(ref booked, "booked");
             Scribe_Values.Look(ref corner, "corner");
             Scribe_Values.Look(ref wish, "wish");
@@ -17358,7 +17400,7 @@ if (!DrawStars(bar, screen))
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; breathed = bar.lastBreathed; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; envyMissed = bar.lastEnvyMissed; if (envyMet || envyMissed) envy = null; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; breathed = bar.lastBreathed; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
                 else
                 {
                     bar.Walkout(pawn, true);

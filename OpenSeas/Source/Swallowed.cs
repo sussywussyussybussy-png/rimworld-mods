@@ -24,6 +24,7 @@ namespace OpenSeas
         public static void Belly(FishPawn fish, Pawn butcher, int rarity, List<Thing> made)
         {
             if (fish == null || made == null) return;
+            rarity = Mathf.Clamp(rarity - FishGrade.Common, 0, chance.Length - 1);      // the grade runs 2 (common) to 6 (legendary)
             if (!Rand.Chance(chance[Mathf.Clamp(rarity, 0, chance.Length - 1)])) return;
             Thing found = null;
             string what = null;
@@ -40,7 +41,7 @@ namespace OpenSeas
                 var smaller = new List<ThingDef>();
                 ThingDef own = fish.Fish;
                 for (int i = 0; i < all.Count; i++)
-                    if (all[i] != null && all[i] != own && own != null && all[i].BaseMarketValue <= own.BaseMarketValue) smaller.Add(all[i]);
+                    if (all[i] != null && all[i] != own && own != null && !FishTiers.IsSashimi(all[i]) && all[i].BaseMarketValue <= own.BaseMarketValue) smaller.Add(all[i]);
                 if (smaller.Count == 0) return;
                 ThingDef d = smaller.RandomElement();
                 found = ThingMaker.MakeThing(d);
