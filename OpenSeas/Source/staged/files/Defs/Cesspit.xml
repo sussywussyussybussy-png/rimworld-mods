@@ -1200,6 +1200,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_GhostStage</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw them on the ghost-lit stage</label>
+        <description>On the drowned theatre's stage, by the one light they leave on at night, the ghosts were performing, and one of them was someone we lost. They were in costume. They took a bow and looked right at me. They looked happy. I think they are all right.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

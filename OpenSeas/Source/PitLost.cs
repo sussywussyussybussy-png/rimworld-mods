@@ -336,7 +336,7 @@ namespace OpenSeas
         }
 
         // the grief for the dead wears off half again as fast from here (what is left of it, halved)
-        static void Soften(Pawn p, Pawn dead)
+        internal static void Soften(Pawn p, Pawn dead)
         {
             if (p.needs == null || p.needs.mood == null) return;
             foreach (Thought_Memory m in p.needs.mood.thoughts.memories.Memories)

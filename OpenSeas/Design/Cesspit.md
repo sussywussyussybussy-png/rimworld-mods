@@ -477,6 +477,8 @@ What it means for the build:
 - A colonist joining the drowned company and going down for good.
 - A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.
 - Ghost-light jelly shells as a lamp that only glows at night.
+- A dead colonist's ghost staying with the drowned company, and coming up for the gala.
+- The understudy recognising a ghost and stepping aside for them.
 
 ## Done
 
@@ -1284,3 +1286,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - A footlight snail, butchered, leaves its glowing shell (OS_PitFootlightShell, new item and art; PitKeepsakes).
 - Footlights (OS_PitFootlight, new building and art, Furniture tab, hidden until the cesspit is unlocked): two shells and 5 steel; a shell on a brass stand that glows amber (radius 6) with no power, anywhere at home; minifiable; Beauty 4.
 - Footlights at the bar (PitStage.Footlit, review hook, ErrorOnce 81224051): three or more within a sushi bar's stock radius and the review is a little better (+0.15, "lit from below by footlights, like a stage").
+
+### Round 659, The ghosts on the ghost-lit stage
+- The ghosts (PitStage.Ghosts, ErrorOnce 81224052): at night, a diver within five steps of a ghost-light jelly that is by a stage (within six steps) sees the ghosts perform, once a dive (PitMapMemory.ghosted).
+- If the colony has dead (first one the diver has a memory of, else a random dead colonist from the world pawns), that colonist is among the ghosts in costume and takes a bow at the diver: "saw them on the ghost-lit stage" (+4 for three days), and the diver's grief for them wears off half again as fast (PitLost.Soften, now internal). A message names them.
+- With no dead, the theatre's old company performs: a message, the first time only.

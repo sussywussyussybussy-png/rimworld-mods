@@ -41,7 +41,9 @@ namespace OpenSeas
         public List<int> programmed = new List<int>();                    // divers handed a programme by an usherfish (round 655)
         public bool toldProgramme;
         public int intervalDay = -1;                                       // the interval at noon (round 656)
-        public List<int> iced = new List<int>();                          // divers who have performed this dive
+        public List<int> iced = new List<int>();
+        public List<int> ghosted = new List<int>();                       // divers who saw the ghosts at night (round 659)
+        public bool toldGhosts;                          // divers who have performed this dive
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
@@ -121,6 +123,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref intervalDay, "osIntervalDay", -1);
             Scribe_Collections.Look(ref iced, "osIced", LookMode.Value);
             if (iced == null) iced = new List<int>();
+            Scribe_Collections.Look(ref ghosted, "osGhosted", LookMode.Value);
+            if (ghosted == null) ghosted = new List<int>();
+            Scribe_Values.Look(ref toldGhosts, "osToldGhosts", false);
             if (bowed == null) bowed = new List<int>();
             Scribe_Collections.Look(ref onStage, "osOnStage", LookMode.Value, LookMode.Value);
             if (onStage == null) onStage = new Dictionary<int, int>();

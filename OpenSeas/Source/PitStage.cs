@@ -56,6 +56,12 @@
 //    a shell on a little brass stand that glows amber and needs no power, anywhere at home. Three or more in reach of
 //    a sushi bar (its stock radius) and the bar is lit like a stage: a little better review ("lit from below by
 //    footlights, like a stage").
+//  - THE GHOSTS (round 659, Ghosts). A theatre's ghost light is left on so the ghosts can see to perform. At night, a
+//    diver within five steps of a ghost-light jelly that hangs by a stage (within six steps of one) sees them, once a
+//    dive (PitMapMemory.ghosted). If the colony has dead (one the diver is grieving for, first; else any colonist who
+//    died), one of them is up there among the ghosts, in costume, taking a bow, and looks straight at the diver:
+//    "saw them on the ghost-lit stage" (+4 for three days), and the diver's grief for that one wears off half again as
+//    fast (PitLost.Soften). If the colony has no dead, it is the theatre's own old company, and only a message.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -83,6 +89,8 @@ namespace OpenSeas
             bool night = PitBiomes.NightNow();
             try { if (!night) Interval(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval: " + e, 81224049); }
+            try { if (night) Ghosts(map, mem, stages); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghosts on the stage: " + e, 81224052); }
             try { Understudy(map, mem, stages, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy's big night: " + e, 81224045); }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
@@ -384,6 +392,56 @@ namespace OpenSeas
             if (n < 3) return 0f;
             why += ", and the bar was lit from below by footlights, like a stage";
             return 0.15f;
+        }
+
+        public const string GhostLightDef = "Fish_Pit_GhostLightJelly";
+        static readonly string[] Parts = { "a crown of paper", "a ruff", "a sailor's cap", "a wig of seaweed", "a cloak of red velvet", "a fool's motley", "a long white gown" };
+
+        // at night by the ghost light, the dead perform (round 659)
+        static void Ghosts(Map map, PitMapMemory mem, List<Thing> stages)
+        {
+            var lights = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Fish == null || f.Fish.defName != GhostLightDef) continue;
+                for (int i = 0; i < stages.Count; i++) if (stages[i].Position.InHorDistOf(f.Position, 6f)) { lights.Add(f); break; }
+            }
+            if (lights.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.ghosted.Contains(p.thingIDNumber) || p.Downed) continue;
+                FishPawn light = null;
+                for (int i = 0; i < lights.Count; i++) if (lights[i].Position.InHorDistOf(p.Position, 5f)) { light = lights[i]; break; }
+                if (light == null) continue;
+                mem.ghosted.Add(p.thingIDNumber);
+                Pawn dead = Mourned(p);
+                MoteMaker.ThrowText(light.DrawPos, map, "*the ghosts perform*", 4f);
+                if (dead == null)
+                {
+                    if (!mem.toldGhosts)
+                    {
+                        mem.toldGhosts = true;
+                        Messages.Message("By the ghost light, " + p.LabelShort + " has seen the ghosts of the drowned theatre's old company, pale and in costume, playing to the empty house. They do not seem to mind being watched.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
+                PitThoughts.Give(p, "OS_PitThought_GhostStage");
+                PitLost.Soften(p, dead);
+                Messages.Message("By the ghost light, " + p.LabelShort + " has seen the ghosts of the drowned theatre performing on the empty stage, pale, in costume, and among them, in " + Parts[Rand.Range(0, Parts.Length)] + ", " + dead.LabelShort + ", who died. They took a bow, and looked straight at " + p.LabelShort + ", and smiled.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // a dead colonist the diver grieves for, or any dead colonist, or null
+        static Pawn Mourned(Pawn p)
+        {
+            if (p.needs != null && p.needs.mood != null)
+                foreach (Thought_Memory m in p.needs.mood.thoughts.memories.Memories)
+                    if (m.otherPawn != null && m.otherPawn.Dead && m.otherPawn.RaceProps.Humanlike && m.otherPawn.Faction == Faction.OfPlayer) return m.otherPawn;
+            var dead = new List<Pawn>();
+            foreach (Pawn w in Find.WorldPawns.AllPawnsDead)
+                if (w.RaceProps.Humanlike && w.Faction == Faction.OfPlayer) dead.Add(w);
+            return dead.Count == 0 ? null : dead[Rand.Range(0, dead.Count)];
         }
 
         public const string DivaDef = "Fish_Pit_Diva";
