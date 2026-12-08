@@ -4630,6 +4630,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cladoselache</defName>
+    <label>cladoselache</label>
+    <description>One of the first sharks there ever were: slim, grey, with a mouth at the very front of its head instead of under it, and two spines before its fins. It patrols the fossil bed by day as if the stone were still its sea.\n\nFound nowhere but the cesspit. Lean, firm meat with a taste older than salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cladoselache</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Leedsichthys</defName>
+    <label>leedsichthys</label>
+    <description>The biggest fish there has ever been, longer than a whale, pale and gentle, with a mouth like a cave that strains the water for anything small. At night it drifts over the fossil bed with its mouth open, and the water goes through it like wind through a barn.\n\nFound nowhere but the cesspit. More fish than anyone has seen in one place: white, mild, and enough for a season.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Leedsichthys</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>52.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MeteorSnail</defName>
+    <label>meteor snail</label>
+    <description>A snail that grows its shell out of the iron in the fallen stars, black and pitted like the stones themselves, with a faint glow in the whorl. By day it grazes the silver dust between the stars.\n\nFound nowhere but the cesspit. Little meat; the shell is iron, and a smith will take it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MeteorSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Constellation</defName>
+    <label>constellation ray</label>
+    <description>A great black ray with white lights scattered across its back in patterns. Lying still at night on the fallen stars' dark floor, it is a piece of night sky; the patterns, people say, are of skies from before the moon.\n\nFound nowhere but the cesspit. Rich and dark; the lights in the skin go out one by one after it dies.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Constellation</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Remora</defName>
+    <label>remora</label>
+    <description>A grey fish with a sucker on top of its head like the sole of a shoe, that rides on bigger things for its living. On the leviathan's road by day they wait in hundreds on the bones by the trench, for something big to come by to hitch a ride on.\n\nFound nowhere but the cesspit. Firm and plain; sailors say it brings luck to the boat it is eaten on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Remora</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlackSwallower</defName>
+    <label>black swallower</label>
+    <description>A small black fish with a stomach that stretches, so that it can swallow a fish ten times its own size whole and carry it about, round and pale under its belly. It hunts the leviathan's road at night for what the leviathan leaves.\n\nFound nowhere but the cesspit. Mostly what it swallowed last, which is the interesting part.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlackSwallower</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

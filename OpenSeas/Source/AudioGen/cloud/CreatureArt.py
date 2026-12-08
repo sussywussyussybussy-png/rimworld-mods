@@ -1468,6 +1468,14 @@ COWRIE = dict(shell=C('f0e8d8'), foot=C('6a5040'), band=None, scales=C('3a2a1e')
 MANDARIN = dict(skin=C('2a6ae0'), belly=C('f08a2a'), fin=C('f07a1a'), stripes=[C('2a6ae0'), C('f08a2a'), C('2a6ae0'), C('3ac0a0'), C('2a6ae0'), C('f08a2a'), C('2a6ae0')])
 CRYSTAL_JELLY = dict(bell=C('e8f4ff', 110), thread=(220, 240, 255, 130), arm=C('d8ecf8', 130), canal=(120, 255, 150, 220), gonad=(90, 240, 130, 220), core=C('a0ffc0'))
 
+# ---- thirds for the deep seasons, part three (round 574)
+CLADOSELACHE = dict(skin=C('6a7480'), belly=C('c8ccd2'), tips=None, armour=None)
+LEEDSICHTHYS = dict(skin=C('a8b0b8'), belly=C('e8ecf0'), fin=C('8a929a'), spots=C('c8ced4'), jaws=False)
+METEOR_SNAIL = dict(shell=C('2a2a2e'), foot=C('8a8a90'), band=C('6a8aff'), scales=None)
+CONSTELLATION = dict(skin=C('14141c'), belly=C('2a2a34'), spot=C('f4f4ff'), glow=C('c0d0ff'))
+REMORA = dict(skin=C('6a6e74'), belly=C('9a9ea4'), fin=C('5a5e64'), stripes=[C('6a6e74'), C('3a3e44'), C('6a6e74')])
+BLACK_SWALLOWER = dict(skin=C('141418'), belly=C('e8d8d0'), jaws=True)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1646,6 +1654,12 @@ ALL = {
     'Fish_Pit_Cowrie': (lambda p: snail_top(p, **COWRIE), lambda p: snail_side(p, **COWRIE)),
     'Fish_Pit_Mandarinfish': (lambda p: bonyfish_top(p, **MANDARIN), lambda p: bonyfish_side(p, **MANDARIN)),
     'Fish_Pit_CrystalJelly': (lambda p: lanternjelly_top(p, **CRYSTAL_JELLY), lambda p: lanternjelly_side(p, **CRYSTAL_JELLY)),
+    'Fish_Pit_Cladoselache': (lambda p: shark_top(p, **CLADOSELACHE), lambda p: shark_side(p, **CLADOSELACHE)),
+    'Fish_Pit_Leedsichthys': (lambda p: bonyfish_top(p, **LEEDSICHTHYS), lambda p: bonyfish_side(p, **LEEDSICHTHYS)),
+    'Fish_Pit_MeteorSnail': (lambda p: snail_top(p, **METEOR_SNAIL), lambda p: snail_side(p, **METEOR_SNAIL)),
+    'Fish_Pit_Constellation': (lambda p: ray_top(p, **CONSTELLATION), None),
+    'Fish_Pit_Remora': (lambda p: bonyfish_top(p, **REMORA), lambda p: bonyfish_side(p, **REMORA)),
+    'Fish_Pit_BlackSwallower': (lambda p: bonyfish_top(p, **BLACK_SWALLOWER), lambda p: bonyfish_side(p, **BLACK_SWALLOWER)),
 }
 
 def render(name):

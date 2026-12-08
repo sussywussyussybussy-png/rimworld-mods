@@ -131,6 +131,7 @@ What it means for the build:
     deep seasons (brine lake, sponges, graveyard, kraken, pearl, prism, fossil, starfall, leviathan, hollow, maw) and the strata.
     Round 571: the brine lake, the sponge cathedral and the ship graveyard done.
     Round 573: the kraken's garden, the pearl beds and the prism caves done.
+    Round 574: the fossil bed, the fallen stars and the leviathan's road done. Left: the hollow moon, the black maw, the strata.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -292,6 +293,9 @@ What it means for the build:
 - The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
 - Money cowrie shells as trade goods: butchering one gives a cowrie shell item that traders buy, a little silver each.
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
+- Remoras really hitch a ride: when the leviathan passes at night, every remora within 20 cells follows it off the map.
+- Meteor snail shells as iron: butchering one gives a little steel, as the description says.
+- Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 
 ## Done
 
@@ -686,3 +690,9 @@ Thirds for three more deep seasonal biomes: each now has three creatures by day 
 The kraken's garden (layer 6, autumn): flamboyant cuttlefish (small cuttlefish that walk on their arms flashing purple, yellow and white, poisonous, by day) and humboldt squid (person-long red squid that hunt divers at night in packs; when one turns on a diver, every other within 30 cells comes too).
 The pearl beds (layer 6, winter): pearlfish (thin pale eel-like fish that live inside the giant clams, by day) and money cowries (glossy cream-shelled snails that come out at night; their shell was once money).
 The prism caves (layer 7, summer): mandarinfish (little fish painted in blue and orange swirls, by day) and crystal jellies (clear jellies with a glowing green rim, the light that is left at night).
+
+### Round 574, Thirds: the fossil bed, the fallen stars and the leviathan's road
+Thirds for three more deep seasonal biomes: each now has three creatures by day and three by night.
+The fossil bed (layer 7, autumn): cladoselache (one of the first sharks, slim and grey with its mouth at the front, by day) and leedsichthys (the biggest fish there has ever been, pale and gentle, drifting with its mouth open at night; a season's meat).
+The fallen stars (layer 7, winter): meteor snails (black iron shells grown from the fallen stars, grazing the silver dust by day; the shell goes to a smith) and constellation rays (great black rays with starry lights on their backs, lying on the floor at night like a piece of sky).
+The leviathan's road (layer 8, summer): remoras (grey fish with a sucker on the head, waiting by day for something big to ride) and black swallowers (small black fish that swallow fish ten times their size whole, at night).
