@@ -36,4 +36,97 @@
     </genSteps>
   </MapGeneratorDef>
 
+
+  <!-- ============================================================ the fish of the crystal shallows (CesspitFish.cs) -->
+  <ThingDef Name="OS_PitFishBase" ParentName="OrganicProductBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>75</stackLimit>
+    <tradeTags>
+      <li>OS_PitFish</li>
+    </tradeTags>
+    <thingCategories>
+      <li>MeatRaw</li>
+    </thingCategories>
+    <statBases>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
+    </statBases>
+    <ingestible>
+      <preferability>RawBad</preferability>
+      <foodType>Meat</foodType>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>RawMeat_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>2</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassMinnow</defName>
+    <label>glass minnow</label>
+    <description>A minnow so clear that its spine shows through it like a pencil line. They swim in the crystal water of the cesspit in shoals of a dozen, and a shoal is all but invisible until it turns.\n\nFound nowhere but the cesspit. Sweet and delicate raw, it is prized for sushi.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassMinnow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.4</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PrismPerch</defName>
+    <label>prism perch</label>
+    <description>A spiny perch whose every scale is a little prism: violet along the back, cyan down the sides, gold under the belly, barred with white. It snaps at anything smaller than itself.\n\nFound nowhere but the cesspit, and worth a good deal more than any perch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrismPerch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sunsucker</defName>
+    <label>sunsucker</label>
+    <description>A round gold flatfish freckled with pale light. It lies on the sand under the crystal water and drinks the sun through its back; turned over, its belly is warm to the hand.\n\nFound nowhere but the cesspit. Its rich, buttery flesh fetches a high price.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sunsucker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CrystalRibbon</defName>
+    <label>crystal ribbon</label>
+    <description>A long clear ribbon of a fish with one white line down its length and a fin the whole way along. It moves like a scarf dropped in the water, and is grabbed behind the head, not stabbed.\n\nFound nowhere but the cesspit, and the dearest of the fish of its shallows.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrystalRibbon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BubbleCarp</defName>
+    <label>bubble carp</label>
+    <description>A puffed pink carp freckled with bubbles, with a fan of a tail and two short whiskers. It blows a bubble when it is frightened and hides behind it, which never works.\n\nFound nowhere but the cesspit. Soft, sweet flesh, good for sushi.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BubbleCarp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
 </Defs>

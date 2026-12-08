@@ -631,6 +631,31 @@ namespace OpenSeas
             FishSpec s = new FishSpec { key = defName, seed = Seed(defName) };
             switch (defName)
             {
+                // THE CESSPIT (Cesspit.cs, CesspitFish.cs): the five fish of the crystal shallows
+                case "Fish_Pit_GlassMinnow":        // so clear the spine shows through it
+                    s.back = C(168, 228, 228); s.side = C(208, 244, 244); s.belly = C(238, 252, 252); s.fin = C(186, 238, 238); s.accent = C(58, 92, 112);
+                    s.pattern = FishSpec.Stripe; s.patternAmt = 0.95f; s.bodyLen = 0.95f; s.height = 0.15f; s.peak = 0.6f; s.tail = FishSpec.Forked; s.tailLen = 0.3f; s.tailH = 0.22f;
+                    s.d0 = 0.36f; s.d1 = 0.56f; s.dh = 0.1f; s.ah = 0.07f; s.pec = 0.11f; s.eye = 0.066f; s.topW = 0.075f;
+                    return s;
+                case "Fish_Pit_PrismPerch":         // every scale a little prism: violet back, cyan sides, a gold belly, white bars
+                    s.back = C(112, 58, 172); s.side = C(62, 188, 212); s.belly = C(250, 220, 92); s.fin = C(232, 72, 172); s.accent = C(248, 248, 255);
+                    s.pattern = FishSpec.Bars; s.patternAmt = 0.75f; s.bodyLen = 1.1f; s.height = 0.25f; s.peak = 0.58f; s.blunt = 0.66f; s.tail = FishSpec.Square; s.tailLen = 0.26f; s.tailH = 0.24f;
+                    s.dorsal = FishSpec.Spiky; s.d0 = 0.24f; s.d1 = 0.72f; s.dh = 0.15f; s.ah = 0.09f; s.pec = 0.15f; s.jaw = 0.3f; s.eye = 0.05f; s.topW = 0.11f;
+                    return s;
+                case "Fish_Pit_Sunsucker":          // a round gold disc on the sand, spotted with pale light
+                    s.back = C(236, 198, 88); s.side = C(250, 226, 140); s.belly = C(255, 242, 196); s.fin = C(240, 168, 60); s.accent = C(255, 252, 224);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.9f; s.flat = true; s.bodyLen = 0.98f; s.topW = 0.44f; s.tail = FishSpec.Round; s.tailLen = 0.18f; s.tailH = 0.16f; s.eye = 0.04f; s.height = 0.3f; s.dh = 0f; s.ah = 0f;
+                    return s;
+                case "Fish_Pit_CrystalRibbon":      // a long clear ribbon with a white line down it and a fin the whole way
+                    s.back = C(118, 218, 208); s.side = C(178, 240, 232); s.belly = C(230, 252, 248); s.fin = C(140, 250, 228); s.accent = C(255, 255, 255);
+                    s.pattern = FishSpec.Stripe; s.patternAmt = 0.7f; s.bodyLen = 1.75f; s.height = 0.07f; s.peak = 0.7f; s.ped = 0.55f; s.tail = FishSpec.Eel; s.tailLen = 0.16f; s.tailH = 0.07f;
+                    s.dorsal = FishSpec.Low; s.d0 = 0.02f; s.d1 = 0.9f; s.dh = 0.07f; s.a0 = 0.02f; s.a1 = 0.7f; s.ah = 0.05f; s.pelvic = 0f; s.pec = 0.06f; s.eye = 0.034f; s.topW = 0.05f;
+                    return s;
+                case "Fish_Pit_BubbleCarp":         // pink, puffed, freckled with bubbles, a fan of a tail
+                    s.back = C(232, 164, 186); s.side = C(248, 212, 222); s.belly = C(255, 240, 244); s.fin = C(220, 148, 178); s.accent = C(255, 255, 255);
+                    s.pattern = FishSpec.Spots; s.patternAmt = 0.85f; s.bodyLen = 0.98f; s.height = 0.36f; s.peak = 0.55f; s.blunt = 0.42f; s.ped = 0.22f; s.tail = FishSpec.Fan; s.tailLen = 0.4f; s.tailH = 0.32f;
+                    s.d0 = 0.3f; s.d1 = 0.62f; s.dh = 0.12f; s.ah = 0.08f; s.pec = 0.16f; s.pelvic = 0.07f; s.barbels = 0.05f; s.eye = 0.066f; s.topW = 0.17f;
+                    return s;
                 case "Fish_Salmon":
                     s.back = C(72, 96, 104); s.side = C(176, 178, 176); s.belly = C(232, 214, 206); s.fin = C(104, 110, 112); s.accent = C(40, 46, 52);
                     s.pattern = FishSpec.Spots; s.patternAmt = 0.75f; s.bodyLen = 1.28f; s.height = 0.2f; s.peak = 0.58f; s.tail = FishSpec.Square; s.tailLen = 0.26f; s.tailH = 0.22f;

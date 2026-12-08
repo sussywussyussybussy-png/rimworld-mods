@@ -64,10 +64,18 @@ namespace OpenSeas
         // Which fish one of the older, plain "fish" is to become: one of this map's waters if it has any.
         public static ThingDef PickFor(Map map)
         {
+            ThingDef pit = CesspitFish.Pick(map);        // the cesspit has its own fish (CesspitFish.cs)
+            if (pit != null) return pit;
             var local = new List<FishInfo>();
+            var anywhere = new List<FishInfo>();
             List<FishInfo> all = FishKinds.All;
-            for (int i = 0; i < all.Count; i++) if (FishTiers.SwimsHere(all[i].fish, map)) local.Add(all[i]);
-            List<FishInfo> from = local.Count > 0 ? local : all;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (CesspitFish.IsPitFish(all[i].fish)) continue;        // and its fish swim nowhere else
+                anywhere.Add(all[i]);
+                if (FishTiers.SwimsHere(all[i].fish, map)) local.Add(all[i]);
+            }
+            List<FishInfo> from = local.Count > 0 ? local : anywhere;
             if (from.Count == 0) return null;
             return from.RandomElementByWeight(delegate(FishInfo f)
             {
@@ -135,7 +143,7 @@ namespace OpenSeas
             {
                 Corpse c = corpses[i] as Corpse;
                 FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
-                if (f == null || !c.Spawned || c.IsForbidden(Faction.OfPlayer) || !Sea.IsSeaWater(c.Position, map)) continue;
+                if (f == null || !c.Spawned || c.IsForbidden(Faction.OfPlayer) || !Sea.IsSeaWater(c.Position, map) && !CesspitFish.IsCrystal(c.Position, map)) continue;
                 if (takers == null) takers = Takers();
                 Pawn by = Near(takers, c.Position);
                 if (by != null) TakeAboard(by, f, c, 0.8f);

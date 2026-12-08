@@ -51,7 +51,7 @@ before every commit, nothing tested in the game until it is built locally. New d
    on it, its own map: crystal water over all of it, tiny beach patches only at the edges. Reached by a caravan on
    a land tile next to it ("Wade out to the cesspit"), and by anything that can reach a map on a tile. No leviathan
    or other sea life of the mods' own on that map.
-2. **The cesspit's fish, part 1.** The five fish of the crystal shallows as fish items (so FishKinds makes their
+2. ~~**The cesspit's fish, part 1.**~~ Done in round 522. The five fish of the crystal shallows as fish items (so FishKinds makes their
    animals and Specialties their sea dishes), each with a hand-drawn design (FishArt spec), dearer than ordinary
    fish. They swim in the crystal water, and only there.
 3. **Layer 1 and the dive.** Dive in crystal water goes only to the cesspit's layer 1 (no choice). A layer is a
@@ -82,6 +82,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
 - Message bottles wash up on the cesspit's beach from divers who went down and wrote before they did.
+- - Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).
+- - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
+- - Glass minnow shoals that scatter and regroup when a pawn wades through them.
+- - The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
+- - The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).
 
 ## Done
 
@@ -99,3 +104,16 @@ Defs: Source/staged/files/Defs/Cesspit.xml.
 Check: start a game by the sea; within an hour of game time a whirlpool shows on an ocean tile near home (the log
 says which tile). Form a caravan, walk to a land tile beside it: the button, the map, the letter. The water should
 look clearer/greener than ordinary shallow water (the tint is a guess: the water shader may ignore it).
+
+### Round 522, the cesspit's fish, part 1
+The five fish of the crystal shallows are in, as ordinary fish items named `Fish_Pit_*` (`Defs/Cesspit.xml`), so FishKinds makes their swimming animals, Specialties their sea dishes and the sushi bar its recipes like any other fish:
+
+- **glass minnow** (3.4 silver): so clear its spine shows through; shoals of 6 to 12; taken with a blade.
+- **prism perch** (4.6): violet back, cyan sides, gold belly, white bars, spiky dorsal; a small predator; harpoon.
+- **sunsucker** (5.6): a round gold flatfish freckled with pale light that lies on the sand; harpoon.
+- **crystal ribbon** (6.6): a long clear ribbon with a white line and a fin the whole way along; blade.
+- **bubble carp** (5.0): puffed pink carp freckled with bubbles, fan tail, two whiskers; blade.
+
+Each is drawn by hand (`FishArt.Known` specs; east, south and north textures under `Textures/OpenSeas/FishAnimal`, item icons under `Textures/OpenSeas/Cesspit/Fish`) with its own `FishKinds.TraitOf` line.
+
+`CesspitFish.cs`: a map component keeps the cesspit's surface stocked with about eighteen of them (a fresh map all at once, then a shoal or a pair every half hour, out of colonists' sight), cheaper ones commoner. `FishSwim.PickFor` gives the cesspit only its own fish and leaves them out of every other map; floating dead fish in crystal water are taken aboard like at sea. They are ranked apart in `FishTiers` (fine under 4.5 silver, rare above) so they do not push the sea's fish down, and the catch board says they swim only in the cesspit. `CesspitFish.For(map)` is where each deeper layer will name its fish.

@@ -1,0 +1,157 @@
+// THE CESSPIT'S FISH
+//
+// The five fish of the crystal shallows (glass minnow, prism perch, sunsucker, crystal ribbon, bubble carp) are
+// ordinary fish items named Fish_Pit_*, defined in Defs/Cesspit.xml, so FishKinds makes their swimming animals,
+// Specialties their sea dishes and the sushi bar its recipes, like any other fish. Their pictures are drawn by
+// hand in FishArt.Known and shipped under Textures/OpenSeas/FishAnimal.
+//
+// They swim in the cesspit and nowhere else: FishSwim.PickFor leaves them out of every other map, and here a
+// map component on the cesspit's surface keeps the crystal water stocked (about eighteen of them, a shoal or a
+// pair at a time, never in sight of a colonist). Deeper layers get their own fish in later rounds; Deep(map)
+// is where a layer will say which.
+
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class CesspitFish
+    {
+        public const string Prefix = "Fish_Pit_";
+
+        public static readonly string[] Shallows =
+        {
+            "Fish_Pit_GlassMinnow", "Fish_Pit_PrismPerch", "Fish_Pit_Sunsucker", "Fish_Pit_CrystalRibbon", "Fish_Pit_BubbleCarp"
+        };
+
+        public static bool IsPitFish(ThingDef d)
+        {
+            return d != null && d.defName != null && d.defName.StartsWith(Prefix);
+        }
+
+        // Its rarity: the shallows' fish are fine or rare by price; the deep layers' will be rarer still.
+        public static int Tier(ThingDef d)
+        {
+            if (d == null) return FishTiers.Fine;
+            return d.BaseMarketValue >= 4.5f ? FishTiers.Rare : FishTiers.Fine;
+        }
+
+        public static string Where(ThingDef d)
+        {
+            return "swims only in the crystal water of the cesspit";
+        }
+
+        public static bool IsCrystal(IntVec3 c, Map map)
+        {
+            if (map == null || !c.InBounds(map)) return false;
+            TerrainDef t = c.GetTerrain(map);
+            return t != null && t.defName == Cesspit.WaterDef;
+        }
+
+        // The fish that swim on this map of the cesspit; null if it is not the cesspit.
+        public static string[] For(Map map)
+        {
+            if (map == null) return null;
+            if (Cesspit.IsSurface(map)) return Shallows;
+            return null;
+        }
+
+        // A fish for this map, weighted rarer the dearer it is; null if the cesspit has none here.
+        public static ThingDef Pick(Map map)
+        {
+            string[] names = For(map);
+            if (names == null) return null;
+            var have = new List<ThingDef>();
+            for (int i = 0; i < names.Length; i++)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(names[i]);
+                if (d != null && FishKinds.OfFish(d) != null) have.Add(d);
+            }
+            if (have.Count == 0) return null;
+            return have.RandomElementByWeight(delegate(ThingDef d) { return 10f / Mathf.Max(1f, d.BaseMarketValue); });
+        }
+    }
+
+    public class CesspitLife : MapComponent
+    {
+        public const int Stock = 18;
+
+        public CesspitLife(Map map) : base(map) { }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 1250 != 611) return;
+            try { Restock(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] stocking the cesspit with fish: " + e, 81223945); }
+        }
+
+        int Count()
+        {
+            int n = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead) continue;
+                FishInfo info = FishKinds.OfRace(p.def);
+                if (info != null && CesspitFish.IsPitFish(info.fish)) n++;
+            }
+            return n;
+        }
+
+        void Restock()
+        {
+            if (CesspitFish.For(map) == null) return;
+            int have = Count();
+            if (have >= Stock) return;
+            // a fresh map is stocked all at once; after that, a shoal or a pair at a time
+            int rounds = have == 0 ? 8 : 1;
+            for (int r = 0; r < rounds && have < Stock; r++)
+            {
+                ThingDef fish = CesspitFish.Pick(map);
+                FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+                if (info == null || info.kind == null) return;
+                IntVec3 at;
+                if (!Spot(out at)) return;
+                IntRange g = info.kind.wildGroupSize;
+                int n = Mathf.Clamp(g.max > 0 ? g.RandomInRange : 1, 1, Stock - have);
+                for (int i = 0; i < n; i++)
+                {
+                    IntVec3 c = at;
+                    for (int t = 0; t < 8; t++)
+                    {
+                        IntVec3 near = at + GenRadial.RadialPattern[Rand.Range(0, 21)];
+                        if (CesspitFish.IsCrystal(near, map) && near.Standable(map)) { c = near; break; }
+                    }
+                    Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+                    if (p == null) break;
+                    int grade = FishGrade.RollGrade();
+                    FishGrade.Give(p, grade, FishGrade.RollLook(grade));
+                    GenSpawn.Spawn(p, c, map, Rot4.Random);
+                    have++;
+                }
+            }
+        }
+
+        // a crystal-water cell out of every colonist's sight
+        bool Spot(out IntVec3 at)
+        {
+            List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            for (int tries = 0; tries < 60; tries++)
+            {
+                IntVec3 c = CellFinder.RandomCell(map);
+                if (!CesspitFish.IsCrystal(c, map) || !c.Standable(map) || c.Fogged(map)) continue;
+                bool seen = false;
+                for (int i = 0; i < ours.Count && !seen; i++) if (ours[i].Position.InHorDistOf(c, 14f)) seen = true;
+                if (seen && tries < 40) continue;
+                at = c;
+                return true;
+            }
+            at = IntVec3.Invalid;
+            return false;
+        }
+    }
+}

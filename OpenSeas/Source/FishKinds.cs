@@ -119,6 +119,12 @@ namespace OpenSeas
                 case "Fish_Dogfish": return T(0.8f, 1.4f, 5.0f, 1, 3, true, 0.5f, 10f, FishGrade.Harpoon, "A small shark. It will take a swimmer's leg if it is hungry or hurt.");
                 case "Fish_Marlin": return T(1.6f, 2.3f, 6.6f, 1, 2, true, 0.65f, 14f, FishGrade.Harpoon, "A great fish with a spear for a nose, among the fastest things in the sea. It turns on whatever hurts it.");
                 case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
+                // the cesspit's crystal shallows (CesspitFish.cs)
+                case "Fish_Pit_GlassMinnow": return T(0.04f, 0.42f, 3.8f, 6, 12, false, 0f, 1f, FishGrade.Blade, "So clear its spine shows through it; a shoal is all but invisible until it turns.");
+                case "Fish_Pit_PrismPerch": return T(0.2f, 0.82f, 3.4f, 2, 5, true, 0.15f, 3f, FishGrade.Harpoon, "Every scale a little prism. Spiny and greedy, it snaps at anything smaller than itself.");
+                case "Fish_Pit_Sunsucker": return T(0.3f, 0.95f, 2.2f, 1, 2, false, 0f, 2f, FishGrade.Harpoon, "A gold disc that lies on the sand and drinks the sun through its back; it is gigged where it lies.");
+                case "Fish_Pit_CrystalRibbon": return T(0.3f, 1.3f, 3.0f, 1, 2, false, 0.1f, 3f, FishGrade.Blade, "A clear ribbon with a fin the whole way along. Grabbed behind the head, not stabbed.");
+                case "Fish_Pit_BubbleCarp": return T(0.2f, 0.85f, 2.4f, 2, 4, false, 0f, 2f, FishGrade.Blade, "Puffed and pink; it blows a bubble when frightened and hides behind it, which never works.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

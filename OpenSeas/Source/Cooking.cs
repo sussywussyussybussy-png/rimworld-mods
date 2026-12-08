@@ -81,6 +81,7 @@ namespace OpenSeas
             if (d == null) return "";
             Ensure();
             if (IsSashimi(d)) return "cut from a great creature of the deep, not caught on a line";
+            if (CesspitFish.IsPitFish(d)) return CesspitFish.Where(d);
             List<string> names;
             if (!waters.TryGetValue(d, out names) || names.Count == 0) return "no waters list it as a catch";
             string here = null;
@@ -273,7 +274,9 @@ namespace OpenSeas
                 if (d.defName == Cooking.ScrapsName || d.defName == Cooking.FrameName) continue;        // trimmings and bones are not a fish to cook with
                 if (!LooksLikeFish(d) && !listed.Contains(d)) continue;
                 all.Add(d);
-                if (IsSashimi(d)) tiers[d] = Legendary; else plain.Add(d);
+                if (IsSashimi(d)) tiers[d] = Legendary;
+                else if (CesspitFish.IsPitFish(d)) tiers[d] = CesspitFish.Tier(d);     // the cesspit's own, ranked apart so they do not crowd the sea's
+                else plain.Add(d);
             }
             plain.Sort(delegate(ThingDef a, ThingDef b) { return a.BaseMarketValue.CompareTo(b.BaseMarketValue); });
             for (int i = 0; i < plain.Count; i++)
