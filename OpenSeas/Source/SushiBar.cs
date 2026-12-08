@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE THIRD CHAIR (ThirdChair, from StageLockIn). If the bar's apprentice is still about when the door is locked
+// (awake, on this map, not drafted, downed or out of their mind), they are asked to sit too: they take a stool by
+// the bar for the hour, learn a little Social from the talk (300 points) and are as tired as the host next morning.
+// A note over them says so.
+//
 // LAMP TURNED DOWN (LockedIn; BarMap.DrawLockDim, in DrawDress and DrawLateLanterns). While a lock-in is going on
 // (THE LOCK-IN, SHOWN: the regular kept on after the door is shut), every bar lantern within the bar's six cells is
 // drawn turned down (a dark veil of its own shape over it, and no late-shift glow), and the bar's seasonal ornament
@@ -6568,6 +6573,30 @@ namespace OpenSeas
             if (HostAvailable && host != g && !(host.CurJob != null && host.CurJob.playerForced) && host.CanReach(InteractionCell, PathEndMode.OnCell, Danger.Some))
                 host.jobs.StartJob(JobMaker.MakeJob(lockSitDef, this, InteractionCell), JobCondition.InterruptForced, null, false, true);
             MoteMaker.ThrowText(DrawPos, Map, "The door is locked", new Color(1f, 0.85f, 0.55f), 4f);
+            try { ThirdChair(g); }      // THE THIRD CHAIR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
+        }
+
+        // THE THIRD CHAIR
+        void ThirdChair(Pawn guest)
+        {
+            Pawn a = apprentice;
+            if (a == null || a == host || a == guest || a.Dead || !a.Spawned || a.Map != Map || a.Downed || a.Drafted || a.InMentalState || !a.Awake()) return;
+            if (a.CurJob != null && a.CurJob.playerForced) return;
+            IntVec3 seat = IntVec3.Invalid;
+            Map map = Map;
+            IntVec3 post = InteractionCell, gs = lockSeat;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 3.9f, false))
+            {
+                if (!c.InBounds(map) || !c.Standable(map) || c == post || c == gs || c.GetFirstPawn(map) != null) continue;
+                if (!a.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                seat = c; break;
+            }
+            if (!seat.IsValid) return;
+            a.jobs.StartJob(JobMaker.MakeJob(lockSitDef, this, seat), JobCondition.InterruptForced, null, false, true);
+            if (a.skills != null) a.skills.Learn(SkillDefOf.Social, 300f, false, false);
+            if (a.needs != null && a.needs.rest != null) a.needs.rest.CurLevel = Mathf.Max(0.05f, a.needs.rest.CurLevel - 0.25f);
+            MoteMaker.ThrowText(a.DrawPos, map, "Asked to sit too", new Color(1f, 0.85f, 0.55f), 4f);
         }
 
         void LockIn(Pawn regular)
