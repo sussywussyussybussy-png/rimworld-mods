@@ -5,6 +5,12 @@
 //    it a while (-2, stacking to three). Eight handfuls a dive, no more: the floor does not give up more than that.
 //  - THE BUCKETS. A diver who waits by a hanging bucket (one chance in six) finds that something has been let down
 //    in it, once a bucket: whatever somebody up there lost, or sent, or wished down (Down).
+//  - A WISH OF THE COLONY'S OWN (round 619). Now and then a handful has a blank coin in it, nothing scratched on it yet
+//    (OS_PitWishCoin; the penny shark and the penny turtle have them in them too). On the surface, within a few steps of
+//    the crystal water, a colonist can make a wish on it and throw it in (one at a time). What they wish for is what
+//    the colony needs most: somebody hurt (Heal), hunger (Food), or else silver, or fine weather. Dives later, the
+//    first handful a diver scoops off the wishing floor has the colony's own coin in it, and the wish comes true, or,
+//    one time in four, it does not (Grant). Kept in PitBottles (wishBy, wishKind).
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -18,6 +24,9 @@ namespace OpenSeas
         public const string Key = "Wishes", Bucket = "OS_PitFeature_WellBucket", Floor = "OS_PitCoinFloor";
         public const float CoinChance = 1f / 12f, BucketChance = 1f / 6f;
         public const int Handfuls = 8;
+        public const string Coin = "OS_PitWishCoin";
+        public const int Heal = 0, Food = 1, Money = 2, Weather = 3;
+        public static readonly string[] KindWords = { "that everybody who is hurt gets well", "that nobody at home goes hungry", "for silver, enough to matter", "for fine weather at home" };
 
         public static readonly string[] Wishes =
         {
@@ -58,10 +67,14 @@ namespace OpenSeas
                     silver.stackCount = Rand.RangeInclusive(6, 14);
                     if (GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near))
                     {
+                        PitBottles pb = PitBottles.Get;
+                        if (pb != null && pb.wishKind >= 0) { Grant(pb, p); continue; }
                         string wish = Wishes.RandomElement();
                         Messages.Message(p.LabelShort + " scoops up a handful of coins from the wishing floor (" + silver.stackCount + " silver). Scratched on one of them: \"" + wish + ".\""
                             + (mem.coins >= Handfuls ? " The coins will not come up any more this dive." : ""), new LookTargets(silver), MessageTypeDefOf.NeutralEvent, false);
                         if (p.story == null || p.story.traits == null || !p.story.traits.HasTrait(TraitDefOf.Psychopath)) PitThoughts.Give(p, "OS_PitThought_TookWish");
+                        ThingDef blank = DefDatabase<ThingDef>.GetNamedSilentFail(Coin);
+                        if (blank != null && Rand.Chance(0.25f)) GenPlace.TryPlaceThing(ThingMaker.MakeThing(blank), p.Position, map, ThingPlaceMode.Near);
                     }
                 }
             }
@@ -84,6 +97,69 @@ namespace OpenSeas
             }
         }
 
+        // what the thrower wishes for: what the colony at home needs most
+        public static int Choose(Map home)
+        {
+            if (home != null)
+            {
+                IReadOnlyList<Pawn> ours = home.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++) if (ours[i].health != null && ours[i].health.hediffSet.HasNaturallyHealingInjury()) return Heal;
+                if (home.resourceCounter != null && home.resourceCounter.TotalHumanEdibleNutrition < ours.Count * 3f) return Food;
+            }
+            return Rand.Bool ? Money : Weather;
+        }
+
+        // the colony's own coin, found on the wishing floor
+        static void Grant(PitBottles pb, Pawn diver)
+        {
+            int kind = pb.wishKind; string by = pb.wishBy ?? "somebody";
+            pb.wishKind = -1; pb.wishBy = null;
+            Map home = CesspitDiving.Surface();
+            if (home == null) home = Find.AnyPlayerHomeMap;
+            string head = diver.LabelShort + " scoops up a handful of coins from the wishing floor, and one of them is the colony's own: " + by + "'s coin, with " + by + "'s wish scratched on it, \"" + KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\"\n\n";
+            if (home == null || Rand.Chance(0.25f))
+            {
+                Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + " puts it back.", LetterDefOf.NeutralEvent, new LookTargets(diver));
+                return;
+            }
+            string what;
+            if (kind == Heal)
+            {
+                IReadOnlyList<Pawn> ours = home.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    if (ours[i].health == null) continue;
+                    var hurts = new List<Hediff_Injury>();
+                    ours[i].health.hediffSet.GetHediffs(ref hurts, h => h.CanHealNaturally());
+                    for (int k = 0; k < hurts.Count; k++) hurts[k].Heal(hurts[k].Severity);
+                }
+                what = "At home, at that same moment, every wound that could heal closed, all at once, and nobody could say why.";
+            }
+            else if (kind == Food)
+            {
+                Thing meals = ThingMaker.MakeThing(ThingDefOf.MealSimple); meals.stackCount = 20;
+                IntVec3 at = DropCellFinder.TradeDropSpot(home);
+                DropPodUtility.DropThingsNear(at, home, new List<Thing> { meals }, 110, false, false, true);
+                what = "At home, something came down out of the sky in a pod: twenty meals, wrapped in cloth, still warm.";
+            }
+            else if (kind == Money)
+            {
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver); silver.stackCount = 300;
+                IntVec3 at = DropCellFinder.TradeDropSpot(home);
+                DropPodUtility.DropThingsNear(at, home, new List<Thing> { silver }, 110, false, false, true);
+                what = "At home, something came down out of the sky in a pod: three hundred silver, in coins, every one of them blank.";
+            }
+            else
+            {
+                home.weatherManager.TransitionTo(WeatherDefOf.Clear);
+                what = "At home, the clouds broke and went away, all of them, and the sky has been clear since.";
+            }
+            Pawn thrower = null;
+            foreach (Pawn c in home.mapPawns.FreeColonistsSpawned) if (c.LabelShort == by) { thrower = c; break; }
+            if (thrower != null) PitThoughts.Give(thrower, "OS_PitThought_WishCameTrue");
+            Find.LetterStack.ReceiveLetter("A wish comes true", head + what, LetterDefOf.PositiveEvent, new LookTargets(diver));
+        }
+
         // what comes down in a bucket
         static void Down(Map map, Thing bucket, Pawn p)
         {
@@ -102,6 +178,34 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("Something down the well",
                 p.LabelShort + " has waited by one of the hanging buckets on the wishing floor. The rope jerked, twice, as if somebody far up had let it go a little, and when " + p.LabelShort + " looked in, there was " + what + ".\n\nNobody up there can know there is anyone down here. Probably.",
                 LetterDefOf.PositiveEvent, new LookTargets(t));
+        }
+    }
+
+    // A BLANK COIN: make a wish and throw it into the crystal water from the beach (round 619)
+    public class CompUseEffect_PitWishCoin : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            PitBottles pb = PitBottles.Get;
+            Map m = parent.MapHeld;
+            if (pb == null) return false;
+            if (pb.wishKind >= 0) return "A wish is already down the well; it has to be found first, on the wishing floor.";
+            if (m == null || m != CesspitDiving.Surface()) return "Only from the cesspit's beach.";
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.PositionHeld, 3f, true))
+                if (c.InBounds(m) && CesspitFish.IsCrystal(c, m)) return true;
+            return "Only within a few steps of the crystal water.";
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            PitBottles pb = PitBottles.Get;
+            if (pb == null || usedBy == null) return;
+            pb.wishKind = PitWishes.Choose(usedBy.MapHeld);
+            pb.wishBy = usedBy.LabelShort;
+            Find.LetterStack.ReceiveLetter("A wish down the well",
+                usedBy.LabelShort + " has scratched a wish on the blank coin, \"" + PitWishes.KindWords[pb.wishKind] + "\", and thrown it into the crystal water. It went down and down, glinting, and did not stop.\n\nSomewhere below the unbottom is a floor of every coin ever thrown down a well. When a diver next scoops up coins there, this one will be among them.",
+                LetterDefOf.NeutralEvent, usedBy);
         }
     }
 }

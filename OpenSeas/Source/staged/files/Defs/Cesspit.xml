@@ -828,6 +828,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WishCameTrue</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my wish came true</label>
+        <description>I threw a coin down the cesspit with a wish on it, and a diver found it on a floor of coins below the bottom of everything, and then it came true. I know how that sounds.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -7565,6 +7577,41 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 619: a blank coin from the wishing floor, to wish on and throw in (PitWishes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWishCoin</defName>
+    <label>blank wishing coin</label>
+    <description>An old coin from the wishing floor below the unbottom, worn smooth, with nothing scratched on it yet: the only one in the whole floor without a wish on it.\n\nOn the cesspit's beach, within a few steps of the crystal water, a colonist can scratch a wish on it and throw it in. They will wish for what the colony needs most. The next time a diver scoops coins off the wishing floor, they will find it, and the wish may come true.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWishCoin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Make a wish and throw the coin in</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitWishCoin</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFishBase">

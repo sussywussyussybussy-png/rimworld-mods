@@ -1016,6 +1016,17 @@ def saltbake():
     im.save(OUT + 'Dishes/SaltBaked.png')
 
 
+def wishcoin():
+    # round 619: an old worn coin with a blank face, nothing scratched on it yet
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([28, 30, 104, 106], fill=(150, 110, 50, 255), outline=OUTLINE, width=4)        # the edge
+    d.ellipse([34, 34, 100, 100], fill=(214, 172, 84, 255), outline=(170, 128, 60, 255), width=3)
+    d.ellipse([44, 44, 90, 90], outline=(190, 148, 70, 255), width=2)                         # the worn rim of the face, blank
+    d.arc([40, 40, 80, 80], 200, 280, fill=(250, 230, 170, 255), width=4)                     # shine
+    im.save(OUT + 'PitWishCoin.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1044,5 +1055,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

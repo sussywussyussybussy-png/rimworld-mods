@@ -26,6 +26,8 @@ namespace OpenSeas
         public List<int> read = new List<int>();
         public int replyAt = -1, replies;           // writing back (round 605)
         public string writer, replyFor;
+        public string wishBy;                       // a wish thrown down the well from the beach (PitWishes, round 619)
+        public int wishKind = -1;
         public const string Empty = "OS_PitBottleEmpty", Reply = "OS_PitBottleReply";
 
         public static readonly string[] Notes =
@@ -64,6 +66,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref replies, "osBottleReplies", 0);
             Scribe_Values.Look(ref writer, "osBottleWriter");
             Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
+            Scribe_Values.Look(ref wishBy, "osWishBy");
+            Scribe_Values.Look(ref wishKind, "osWishKind", -1);
         }
 
         public override void GameComponentTick()

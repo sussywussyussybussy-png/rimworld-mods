@@ -32,6 +32,9 @@ namespace OpenSeas
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;
                 case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
                 case "Fish_Pit_WishingStar": Wish(butcher); break;
+                // round 619: the coins in the penny shark's stomach, some with nothing on them yet
+                case "Fish_Pit_PennyShark": Add(made, ThingDefOf.Silver, 15); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 2); break;
+                case "Fish_Pit_PennyTurtle": Add(made, ThingDefOf.Silver, 60); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 3); break;
                 // round 586: not rare, but they leave something too
                 case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its shell is iron from the sky
                 case "Fish_Pit_Cowrie": Add(made, ThingDefOf.Silver, 3); break;           // the money cowrie's shell, traded as coin

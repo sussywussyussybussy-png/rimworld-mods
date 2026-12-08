@@ -365,6 +365,9 @@ What it means for the build:
 - Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.
 - The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- Coins with wishes from other colonies: a handful now and then has a wish from a faction base the colony knows, and granting it (a gift sent) raises goodwill.
+- The penny shark's stomach rattles: a diver near one at night hears it coming before it sees them.
+- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 
 ## Done
 
@@ -997,3 +1000,8 @@ So a bar's light-eater dish is now also a dive's night ration: eat it before goi
 A new stratum below the unbottom, the wishing floor (key Wishes): every coin ever thrown down a well, ankle-deep (new terrain OS_PitCoinFloor), with old well buckets hanging down on ropes out of the dark (new feature OS_PitFeature_WellBucket, pass-through, with its own art), 11 degrees.
 By day: coinfish, bucket crab, rope eel. At night: wish jelly, penny shark (hunts divers, 2 to 6), coin grubber. The rare visitor is the penny turtle, its shell paved with coins. All seven with art, map sprites and tasting notes.
 New PitWishes.cs: a diver standing still on the coins now and then scoops up a handful of silver (eight a dive) and reads the wish scratched on one (sixteen wishes); keeping it is a -2 thought (psychopaths do not mind). A diver waiting by a hanging bucket finds something let down in it, once a bucket: a ring's worth of gold, herbs "for whoever is sick down there", a bottle with a note (the round 604 bottles), a warm meal, a falling pearl, or a purse thrown away on purpose.
+
+### Round 619, A wish down the well
+A wish of the colony's own (PitWishes): blank wishing coins (new item OS_PitWishCoin, with an icon) come one handful in four off the wishing floor, and out of the penny shark (2, with 15 silver) and the penny turtle (3, with 60 silver) when butchered (PitKeepsakes).
+On the surface, within three cells of the crystal water, a colonist can make a wish on one and throw it in (one wish down the well at a time; kept in PitBottles). They wish for what the colony needs most: somebody hurt, hunger, or else silver or fine weather.
+The next handful a diver scoops off the wishing floor holds the colony's own coin. Three times in four the wish comes true: every healable wound at home closes at once; twenty warm meals come down in a pod; three hundred blank silver come down in a pod; or the home sky clears. The thrower is glad of it (+8 for six days). The other time, it is only a coin.
