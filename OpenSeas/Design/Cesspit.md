@@ -581,6 +581,9 @@ What it means for the build:
 - A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.
 - Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
 - A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.
+- The calliope whale dead: its blowhole, cleaned, is a pipe that plays one note forever, a set of them a steam organ at home.
+- A diver who rides while the whale plays a whole tune gets a special thought, "rode the carousel to a whole tune".
+- The tune lingers: colonists hum it for a day afterwards (a social thought between those who heard it).
 
 ## Done
 
@@ -1592,3 +1595,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 702, candyfloss for afters at the sushi bar
 - Candyfloss for afters, at the sushi bar (PitFair.Afters, hooked into SushiBar's review after PitNursery.Nightlit): candyfloss jelly stocked within the bar's reach is served for afters, spun up pink on a stick (+0.15), and a goldfish in a bag within reach, going round on the counter, is something to watch while waiting (+0.05). Both say so in the review.
+
+### Round 703, the calliope whale alive
+- The calliope whale alive (PitFair.Calliope): while the rare visitor is on the drowned fairground, its breath plays the steam organ properly. The carousel takes riders at night as well as by day, and a ride needs only one look; the barker sharks stop circling and hang there listening (stunned each look); and up to three times a dive a whole tune comes out (8% a look), giving every colonist on the layer +0.12 joy, with a message naming the tune.
+- A letter the first time it comes (PitMapMemory.toldCalliope; tunes counts the tunes this dive).

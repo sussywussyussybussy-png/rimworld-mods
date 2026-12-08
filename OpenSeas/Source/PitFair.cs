@@ -15,6 +15,10 @@
 //  - CANDYFLOSS FOR AFTERS (round 702, Afters, from SushiBar's review). Candyfloss jelly stocked within the bar's
 //    reach is served for afters, spun up on a stick (+0.15); and a goldfish in a bag on the counter, going round,
 //    is something to look at while waiting (+0.05).
+//  - THE CALLIOPE WHALE ALIVE (round 703, Calliope). While it is on the layer its breath plays the steam organ
+//    properly, whole tunes: the carousel turns for riders at night as well as by day, and a ride needs only one look;
+//    the barker sharks stop circling to listen (stunned Listen ticks each look); and a few times a dive (TuneChance a
+//    look, Tunes at most) a whole tune comes out, and every colonist on the layer gets TuneJoy. A letter the first time.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -45,6 +49,14 @@ namespace OpenSeas
             List<Thing> horses = map.listerThings.ThingsOfDef(def);
             if (horses.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            FishPawn whale = Whale(map);
+            if (whale != null)
+            {
+                try { Calliope(map, mem, whale); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the calliope whale: " + e, 81224092); }
+                night = false;                                  // the organ plays: the horses take riders, night or day
+            }
+            int looks = whale != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -64,7 +76,7 @@ namespace OpenSeas
                 int n;
                 mem.riding.TryGetValue(p.thingIDNumber, out n);
                 mem.riding[p.thingIDNumber] = ++n;
-                if (n < Looks) { MoteMaker.ThrowText(horse.DrawPos, map, "*climbing on*", 2f); continue; }
+                if (n < looks) { MoteMaker.ThrowText(horse.DrawPos, map, "*climbing on*", 2f); continue; }
                 mem.riding.Remove(p.thingIDNumber);
                 mem.ridden.Add(horse.thingIDNumber);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Ride);
@@ -72,6 +84,46 @@ namespace OpenSeas
                 MoteMaker.ThrowText(horse.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " has climbed onto a painted horse in the drowned fairground and ridden it, round and up and down, holding the brass pole, to the steam organ's three notes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const string BarkerDef = "Fish_Pit_BarkerShark";
+        public const int Listen = 400, Tunes = 3;
+        public const float TuneChance = 0.08f, TuneJoy = 0.12f;
+        static readonly string[] TuneNames = { "the one about the girl at the seaside", "a waltz nobody can remember the name of", "the galop the carousels always play", "the march the band plays when the fair comes into town" };
+
+        static FishPawn Whale(Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == WhaleDef) return f;
+            }
+            return null;
+        }
+
+        static void Calliope(Map map, PitMapMemory mem, FishPawn whale)
+        {
+            int listening = 0;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Fish == null || f.Fish.defName != BarkerDef || f.stances == null || f.stances.stunner == null) continue;
+                f.stances.stunner.StunFor(Listen, null, false, false, false);
+                listening++;
+            }
+            if (Rand.Chance(0.25f)) MoteMaker.ThrowText(whale.DrawPos, map, Rand.Bool ? "*oom-pah-pah*" : "*wheeze, toot*", 2.5f);
+            if (!mem.toldCalliope)
+            {
+                mem.toldCalliope = true;
+                Find.LetterStack.ReceiveLetter("The calliope whale", "The calliope whale has come to the drowned fairground: a vast cream whale with gold patches on its back like gilt paintwork, and when it breathes, the blowhole plays. Not three notes now; whole tunes, wheezing and bright, the way a steam organ does.\n\nWhile it is here the carousel turns properly, night and day, and a diver need only climb on; " + (listening > 0 ? "the barker sharks have stopped circling and hang in the water, listening; " : "") + "and now and then it plays a whole tune, and everyone down here feels it.", LetterDefOf.PositiveEvent, new LookTargets(whale));
+            }
+            if (mem.tunes >= Tunes || !Rand.Chance(TuneChance)) return;
+            mem.tunes++;
+            string tune = TuneNames[Rand.Range(0, TuneNames.Length)];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + TuneJoy);
+            MoteMaker.ThrowText(whale.DrawPos, map, "*a whole tune*", 4f);
+            Messages.Message("The calliope whale breathed out long and slow, and the whole drowned fairground heard " + tune + ", start to finish, on the steam organ. Everybody down here stopped what they were doing for it.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string JellyDef = "Fish_Pit_CandyflossJelly";
