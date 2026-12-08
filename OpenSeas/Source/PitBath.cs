@@ -25,6 +25,12 @@
 //    somewhere, and shows what has fallen into it over the years: a little silver, a bathhouse token or two (gold), and,
 //    one time in three, a ring somebody lost in the bath (Swallowed.RingName, the ring a sushi bar can give back to a
 //    regular). Three pools a dive (PitMapMemory.drained).
+//  - THE BOILER ROOM (round 645, Knocks, Furnace). The pipes that knock at night knock in a pattern. A diver who stands
+//    at a cold pool listening (twelve looks in all, about an hour, PitMapMemory.knocks) learns it, and it leads them to
+//    the bathhouse's boiler room: the furnace that heats the pools, still lit (OS_PitFeature_Furnace, spawned near them
+//    once a dive, with a letter). By its fire a diver warms through (hypothermia going, and +3), and raw cesspit fish
+//    left beside it (within two steps) bake: one fish a look turned into a simple meal, twelve a dive. A cooking fire at
+//    the bottom of the sea.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +72,8 @@ namespace OpenSeas
             if (mem == null) return;
             FishPawn matron = Matron(map);
             if (matron != null) Behave(map, matron, mem);
+            try { Furnace(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse furnace: " + e, 81224038); }
             ThingDef poolDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pool);
             if (poolDef == null) return;
             List<Thing> pools = map.listerThings.ThingsOfDef(poolDef);
@@ -86,6 +94,8 @@ namespace OpenSeas
                 {
                     try { Plug(p, pool, map, mem); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] pulling the plug: " + e, 81224036); }
+                    try { Knocks(p, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the knocking pipes: " + e, 81224037); }
                     if (!mem.toldColdBath)
                     {
                         mem.toldColdBath = true;
@@ -168,6 +178,60 @@ namespace OpenSeas
             if (cold != null) { cold.Severity -= 0.3f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
             PitThoughts.Give(p, "OS_PitThought_Towelled");
             MoteMaker.ThrowText(p.DrawPos, map, "wrapped up", 3f);
+        }
+
+        public const string FurnaceDef = "OS_PitFeature_Furnace";
+        public const int Listen = 12, Bakes = 12;
+
+        // a diver at a cold pool listens to the pipes knocking (round 645)
+        static void Knocks(Pawn p, Map map, PitMapMemory mem)
+        {
+            if (mem.knocks >= Listen) return;
+            mem.knocks++;
+            if (mem.knocks < Listen) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FurnaceDef);
+            IntVec3 at;
+            if (def == null || !CellFinder.TryFindRandomCellNear(p.Position, map, 8, c => c.Standable(map) && c.GetFirstBuilding(map) == null && !c.InHorDistOf(p.Position, 3f), out at)) return;
+            Thing f = GenSpawn.Spawn(ThingMaker.MakeThing(def), at, map, Rot4.North);
+            Find.LetterStack.ReceiveLetter("The boiler room",
+                p.LabelShort + " has stood by the cold pools long enough to hear it: the pipes do not knock anyhow. They knock in a pattern, three and two and one, over and over, and the pattern goes somewhere. " + p.LabelShort + " followed it along the pipes, through a door in the tiles nobody had noticed, down three steps, and found the boiler room.\n\n"
+                + "The furnace that heats the bathhouse's pools is still lit. Its door glows. It is warm, really warm, and anything cold near it is less cold. Raw fish from the cesspit left beside it bake through.",
+                LetterDefOf.PositiveEvent, new LookTargets(f));
+        }
+
+        // by the furnace: warmth, and raw cesspit fish baked (round 645)
+        static void Furnace(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FurnaceDef);
+            if (def == null) return;
+            List<Thing> furnaces = map.listerThings.ThingsOfDef(def);
+            if (furnaces.Count == 0) return;
+            Thing fur = furnaces[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Position.InHorDistOf(fur.Position, 3f)) continue;
+                Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                if (cold != null) { cold.Severity -= 0.05f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                PitThoughts.Give(p, "OS_PitThought_Furnace");
+            }
+            if (mem.baked >= Bakes) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(fur.Position, 2f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t.def.category != ThingCategory.Item || !CesspitFish.IsPitFish(t.def)) continue;
+                    Thing one = t.stackCount > 1 ? t.SplitOff(1) : t;
+                    one.Destroy(DestroyMode.Vanish);
+                    Thing meal = ThingMaker.MakeThing(ThingDefOf.MealSimple);
+                    GenPlace.TryPlaceThing(meal, fur.Position, map, ThingPlaceMode.Near);
+                    mem.baked++;
+                    MoteMaker.ThrowText(fur.DrawPos, map, "baked", 2f);
+                    return;
+                }
+            }
         }
 
         public const string PlugDef = "Fish_Pit_PlugSnail";

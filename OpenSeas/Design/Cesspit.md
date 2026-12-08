@@ -443,6 +443,9 @@ What it means for the build:
 - A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little and gives the bathhouse mood.
 - The pipes knock at night in a pattern: a diver who listens long enough learns it, and it is the way to a hidden boiler room with the bathhouse's furnace still lit (warmth, and a cooking fire at the bottom of the sea).
 - A towel ray brought home: a tame one at the bar hands every diner a warm towel before the meal.
+- Whoever keeps the furnace going: at three in the morning a stoker comes, a huge old eel with a shovel-shaped head, and if a diver is there it hands them the shovel and leaves them to it (stoking: a little Construction learned, and the pools hotter next day: heal twice as fast).
+- A hot spring for the colony: dug on the cesspit's beach, bath salts in it.
+- A towel ray brought home to the bar, handing out warm towels.
 
 ## Done
 
@@ -1180,3 +1183,7 @@ The towel ray (PitBath.Fetch, Towel, TowelNear): while a diver soaks in a hot po
 
 ### Round 644, Pulling the plug
 Pulling the plug (PitBath.Plug; PitMapMemory.drained): at night, a diver standing at a cold pool within a step of a plug snail sitting in it pulls the snail out, and the pool drains, gurgling, into somewhere far below. On the tiles at the bottom: 15 to 45 silver in coins, one to three gold bathhouse tokens, and one time in three a ring somebody lost in the bath (the same swallowed ring a sushi bar can hand back to a regular). Three pools a dive, each once. The plug snail's description says how.
+
+### Round 645, The boiler room
+The boiler room (PitBath.Knocks, Furnace; PitMapMemory.knocks, baked): the pipes that knock at night knock in a pattern. A diver standing at a cold pool at night for twelve looks in all (about an hour) learns it and follows it to the bathhouse's boiler room: a letter, and the furnace (new feature OS_PitFeature_Furnace, with art, a riveted iron boiler with a glowing door, lit) is spawned near them, once a dive.
+By the furnace (within three steps) a diver warms through (hypothermia going, warm by the bathhouse furnace, +3). Raw cesspit fish left within two steps of it bake, one a look, into simple meals (twelve a dive).

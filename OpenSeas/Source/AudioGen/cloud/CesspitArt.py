@@ -831,6 +831,25 @@ def _feature(kind, rnd):
             pts = [(x + math.sin(t * 0.5) * 8, cy + 10 - t * 9) for t in range(12)]
             g.line(pts, fill=(255, 255, 255, 120), width=6)
         im.alpha_composite(steam)
+    elif kind == 'Furnace':
+        # round 645: a riveted iron boiler, pipes going off, a round door glowing orange
+        x0, y0 = 40 + rnd.randint(-6, 6), 40 + rnd.randint(-6, 6); w, h = 120, 130
+        for k, (px, py) in enumerate(((x0 - 26, y0 + 30), (x0 + w + 4, y0 + 50), (x0 + 30, y0 - 26))):    # pipes
+            if k < 2: d.rectangle([px, py, px + 22, py + 14], fill=(110, 90, 70, 255), outline=OUTLINE, width=3)
+            else: d.rectangle([px, py, px + 14, py + 30], fill=(110, 90, 70, 255), outline=OUTLINE, width=3)
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 24, fill=(70, 72, 78, 255), outline=OUTLINE, width=6)
+        for k in range(5):                                                                          # rivets
+            for yy in (y0 + 12, y0 + h - 12):
+                xx = x0 + 18 + k * 21
+                d.ellipse([xx - 3, yy - 3, xx + 3, yy + 3], fill=(130, 132, 140, 255))
+        cx, cy = x0 + w // 2, y0 + h // 2 + 6
+        d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], fill=(40, 30, 26, 255), outline=OUTLINE, width=5)
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        g.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=(255, 150, 60, 255))
+        g.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=(255, 220, 120, 255))
+        im.alpha_composite(glow)
+        for k in range(3):                                                                          # the grate
+            d.line([(cx - 24, cy - 10 + k * 10), (cx + 24, cy - 10 + k * 10)], fill=(60, 30, 20, 255), width=3)
     return im
 
 
@@ -1253,7 +1272,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace']
 
 def features():
     import os

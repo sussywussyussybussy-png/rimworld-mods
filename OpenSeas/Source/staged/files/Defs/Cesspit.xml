@@ -1056,6 +1056,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Furnace</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warm by the bathhouse furnace</label>
+        <description>A furnace, still lit, in a boiler room at the bottom of the sea, with the pipes knocking all round it. I stood by its door until I was warm right through. Somebody has been keeping it going all this time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9487,6 +9499,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Glower">
         <glowRadius>2.5</glowRadius>
         <glowColor>(255,200,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Furnace</defName>
+    <label>bathhouse furnace</label>
+    <description>The furnace that heats the drowned bathhouse's pools: an iron boiler as big as a room, riveted, with pipes going off from it in every direction and a door that glows. It is still lit. Nobody knows who keeps it going.\n\nA diver standing by it warms through. Raw cesspit fish left beside it bake into plain meals.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Furnace</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,150,80,0)</glowColor>
       </li>
     </comps>
   </ThingDef>
