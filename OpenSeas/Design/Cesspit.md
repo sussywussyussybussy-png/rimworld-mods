@@ -359,6 +359,9 @@ What it means for the build:
 - A night watch of light-eater-eyed divers: dives at night with the eyes are safer from the hunters, who cannot see them either.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
+- A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
+- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 
 ## Done
 
@@ -982,3 +985,7 @@ The impresario takes another half star for it, and stands up to applaud the ligh
 The light-eater's dish (PitGlow): its imagined dishes drink the light. One within the bar's reach puts out a lantern supper (none while it is there), and their descriptions say so.
 Whoever eats one gets light-eater's eyes for a day (new hediff OS_PitLightEaten, gone after 60000 ticks): two Harmony postfixes (StatPart_Glow.ActiveFor, ThoughtWorker_Dark.CurrentStateInternal, registered from Cesspit.cs) make darkness neither slow them nor trouble them. A message says their eyes have gone black.
 The impresario gives a whole star for a plate nobody can see.
+
+### Round 617, Unseen in the dark
+The light-eater's eyes on a dive (PitHunt.Watch, PitGlow.Unseen): at night on a cesspit layer, a diver who has eaten the light-eater's dish is as dark as the water, and the hunters on sight do not see them at all (they skip that diver; others they still see). Once a dive a message says who slipped past what (PitMapMemory.toldDark). Header notes in PitHunt.cs and PitGlow.cs.
+So a bar's light-eater dish is now also a dive's night ration: eat it before going down after dark.

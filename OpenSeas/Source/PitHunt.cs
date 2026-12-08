@@ -20,6 +20,8 @@
 //    and the other scavengers from across the layer to pick it over.
 //  - ESCORTS (round 575). Remoras and pilotfish keep close to the nearest big creature on the layer.
 //  - AMBUSHERS (round 560, PitAmbush.cs). Some are hidden until they strike.
+//  - THE LIGHT-EATER'S EYES (round 617, PitGlow.Unseen). At night, a diver who has eaten the light-eater's dish is as
+//    dark as the water: the hunters on sight do not see them at all. Once a dive, a message says who slipped past what.
 //
 // Both only on the cesspit's layers and its crystal shallows. Not tested in the game. C# 5.
 using System;
@@ -148,6 +150,7 @@ namespace OpenSeas
                 {
                     Pawn d = ours[j];
                     if (!d.Position.InHorDistOf(f.Position, sight) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
+                    if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

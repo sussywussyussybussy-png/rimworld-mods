@@ -12,7 +12,7 @@
 // reach puts a lantern supper out (no supper while it is there). Whoever eats one has eyes as black as the slug's
 // for a day (hediff OS_PitLightEaten): darkness does not slow them and does not trouble them (patched: the glow stat
 // part and the dark thought ignore them). The impresario thinks a plate nobody can see is the most daring thing a
-// kitchen ever sent out (+1).
+// kitchen ever sent out (+1). At night on a cesspit layer, the hunters on sight cannot see them (round 617, Unseen).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -170,6 +170,19 @@ namespace OpenSeas
             if (p == null || p.health == null) return false;
             if (eatenDef == null) eatenDef = DefDatabase<HediffDef>.GetNamedSilentFail(Eaten);
             return eatenDef != null && p.health.hediffSet.HasHediff(eatenDef);
+        }
+
+        // the light-eater's eyes at night: a hunter on sight does not see the diver (PitHunt.Watch, round 617)
+        public static bool Unseen(Pawn d, Pawn hunter, Map map)
+        {
+            if (!SeesInDark(d)) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && !mem.toldDark)
+            {
+                mem.toldDark = true;
+                Messages.Message(d.LabelShort + " goes past the " + hunter.LabelNoCount + " in the dark with eyes as black as the water, and it never sees them.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return true;
         }
 
         static void Glow_Post(Thing __0, ref bool __result) { if (__result && SeesInDark(__0 as Pawn)) __result = false; }

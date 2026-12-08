@@ -31,6 +31,7 @@ namespace OpenSeas
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
+        public bool toldDark;                                               // a diver with the light-eater's eyes went unseen (round 617)
         public List<int> heard = new List<int>();                           // salt pillars that have spoken (round 611)
         public List<int> chipped = new List<int>();                         // salt pillars already chipped (round 610)
         public List<int> jars = new List<int>();                            // dressers that have given up their sealed jar (round 609)
@@ -71,6 +72,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref jars, "osJars", LookMode.Value);
             Scribe_Collections.Look(ref chipped, "osChipped", LookMode.Value);
             Scribe_Collections.Look(ref heard, "osHeard", LookMode.Value);
+            Scribe_Values.Look(ref toldDark, "osToldDark", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
