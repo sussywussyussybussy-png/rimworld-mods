@@ -437,6 +437,54 @@
     </stages>
   </ThoughtDef>
 
+  <!-- ============================================================ stings (PitStings.cs, round 572) -->
+  <HediffDef>
+    <defName>OS_PitSting</defName>
+    <label>jelly sting</label>
+    <description>Stung by one of the cesspit's jellies. It burns, and the worse stings cloud the head and tighten the chest. It fades over about a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.6, 0.8)</defaultLabelColor>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>minor</label>
+        <painOffset>0.15</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>bad</label>
+        <painOffset>0.35</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>severe</label>
+        <painOffset>0.55</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ air and pressure (CesspitBody.cs) -->
   <HediffDef>
     <defName>OS_PitBreath</defName>

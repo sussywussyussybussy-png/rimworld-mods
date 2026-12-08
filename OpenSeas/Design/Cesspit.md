@@ -242,7 +242,6 @@ What it means for the build:
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
 - A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
 - The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
-- Box jelly stings as a real hediff that slows the heart, treated with vinegar (an Open Seas condiment).
 - Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
@@ -287,8 +286,9 @@ What it means for the build:
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
 - A bounty board at the pit bar: Bank asks for a creature not yet in the Pit Log, and pays when a diver logs it.
-- Ghost nets really tangle: a diver who touches one is held (a short stun, longer than an ambush) and stung, unless another diver is next to them to cut them out.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
+- Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
+- The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
 
 ## Done
 
@@ -672,3 +672,8 @@ Thirds for three deep seasonal biomes: each now has three creatures by day and t
 The brine lake (layer 5, autumn): brine crabs (pale pink crabs that walk the shore picking up what the brine has pickled, by day) and brine skaters (flat grey rays skimming across the brine's surface as if it were ice, at night).
 The sponge cathedral (layer 5, winter): basket shrimp (pairs of little clear shrimp living their whole lives together inside a glass sponge, by day) and glass rockfish (spiny red-orange rockfish, maybe two hundred years old, hunting shrimp among the pillars at night).
 The ship graveyard (layer 6, summer): shipworms (long pale clams boring through the wrecks by day) and ghost nets (grey-green jellies like lost fishing nets, drifting and tangling at night).
+
+### Round 572, Stings, and the ghost net tangles
+Stings (PitStings.cs): the cesspit's jellies sting a diver who brushes against one (within a cell), giving OS_PitSting ("jelly sting"), which fades over about a day: minor (pain), bad from 0.4 (more pain, consciousness -10%), severe from 0.8 (pain, consciousness -25%, breathing -20%). How much each sting adds: box jelly 0.5, man o' war 0.35, lion's mane 0.2, ghost net 0.15, rain jelly 0.08. The same jelly stings the same diver at most every half hour. A "Stung!" mote, and a message for the bad ones.
+The ghost net also tangles: a diver it catches is held 5 seconds, or 1 second if another diver is beside them to cut them out (and says so).
+ErrorOnce id 81223978.
