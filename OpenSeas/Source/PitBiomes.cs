@@ -135,11 +135,11 @@ namespace OpenSeas
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
                 A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton")),
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
-                A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray")),
+                A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
-                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater")),
+                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
-                A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger")),
+                A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus")),
         };
 
         // ---- now, at the cesspit

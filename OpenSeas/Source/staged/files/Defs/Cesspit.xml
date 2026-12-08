@@ -4822,6 +4822,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Archivist</defName>
+    <label>archivist turtle</label>
+    <description>A slow brown turtle with a flat shell that goes up and down the drowned library's aisles by day carrying fallen books on its back, and pushes them back onto the shelves with its head. Nobody knows what order it keeps them in, but it is always the same one.\n\nFound nowhere but the cesspit. Rich, dark meat; but who would eat the librarian?</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archivist</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CandleJelly</defName>
+    <label>candle jelly</label>
+    <description>A small jelly with a warm yellow light at its top like a candle flame, that drifts slowly along the drowned library's shelves at night, stopping at one book, then another, as if someone were reading by it.\n\nFound nowhere but the cesspit. Crisp and sweet; the light goes out slowly on the plate, like a candle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandleJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Jewelfish</defName>
+    <label>jewelfish</label>
+    <description>A little fish that shines green and gold like a beetle's back, that darts from flower to flower in the glass garden by day and sips from each cup. Where the light catches a shoal of them it scatters across the glass like coins.\n\nFound nowhere but the cesspit. Sweet, by the handful, fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Jewelfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassEel</defName>
+    <label>glass eel</label>
+    <description>A young eel so clear that only its eyes and its spine can be seen, slipping in its hundreds between the glass garden's stems at night. They are going somewhere far away, and they do not stop.\n\nFound nowhere but the cesspit. A great delicacy, eaten by the bowl with garlic; worth more than their weight in silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Clapper</defName>
+    <label>clapper fish</label>
+    <description>A heavy, round, bronze-coloured fish that lives inside one of the field of bells' bells, hanging in the middle where the clapper would be. By day, when something disturbs its bell, it swings, and the bell rings once.\n\nFound nowhere but the cesspit. Firm, sweet and plenty of it; the skin tastes faintly of metal.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Clapper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PortholeOctopus</defName>
+    <label>porthole octopus</label>
+    <description>An octopus that lives in the old diving helmets lying about the field of bells, and looks out through their portholes at night, two eyes in a brass face. Divers who see one say for a moment they thought it was someone still inside.\n\nFound nowhere but the cesspit. Tender and sweet; the helmet it was in is kept.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PortholeOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

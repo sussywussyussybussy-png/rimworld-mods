@@ -1490,6 +1490,14 @@ WHITE_CELL = dict(bell=C('f0f0ea', 180), thread=(240, 240, 230, 150), arm=C('e0e
 BATFISH = dict(skin=C('9a7458'), belly=C('d8b090'), spot=C('e02a3a'), horns=C('e02a3a'))
 def sexton_top(p): coralback_top(p, C('e8e4dc'), C('c8c0b4'), False, C('b8b0a4'))
 
+# ---- thirds for the strata, part four (round 577)
+def archivist_top(p): frostshell_top(p, C('7a5a3a'), C('8a6a4a'), (60, 44, 28, 255), (200, 180, 150, 200))
+CANDLE_JELLY = dict(bell=C('f0e0c0', 170), thread=(255, 230, 180, 150), arm=C('e0c8a0', 190), canal=(255, 210, 120, 220), gonad=(255, 180, 80, 220), core=C('ffd060'))
+JEWELFISH = dict(skin=C('2ab070'), belly=C('e8d040'), fin=C('1a9060'), spots=C('f0e070'))
+GLASS_EEL = dict(body=C('e8f0f4'), band=C('d8e4ec'), crest=C('f0f6fa'), iris=C('101010'))
+CLAPPER = dict(skin=C('b08840'), belly=C('d8b060'), spot=C('8a6a30'))
+def portholeoct_top(p): lamplighter_top(p, C('c08a50'), C('f0d0a0'), False)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1684,6 +1692,12 @@ ALL = {
     'Fish_Pit_WhiteCell': (lambda p: lanternjelly_top(p, **WHITE_CELL), lambda p: lanternjelly_side(p, **WHITE_CELL)),
     'Fish_Pit_Batfish': (lambda p: ray_top(p, **BATFISH), None),
     'Fish_Pit_Sexton': (sexton_top, None),
+    'Fish_Pit_Archivist': (archivist_top, None),
+    'Fish_Pit_CandleJelly': (lambda p: lanternjelly_top(p, **CANDLE_JELLY), lambda p: lanternjelly_side(p, **CANDLE_JELLY)),
+    'Fish_Pit_Jewelfish': (lambda p: bonyfish_top(p, **JEWELFISH), lambda p: bonyfish_side(p, **JEWELFISH)),
+    'Fish_Pit_GlassEel': (lambda p: rimeserpent(p, False, **GLASS_EEL), lambda p: rimeserpent(p, True, **GLASS_EEL)),
+    'Fish_Pit_Clapper': (lambda p: mola_top(p, **CLAPPER), lambda p: mola_side(p, **CLAPPER)),
+    'Fish_Pit_PortholeOctopus': (portholeoct_top, None),
 }
 
 def render(name):

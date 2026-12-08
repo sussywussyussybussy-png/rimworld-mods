@@ -116,7 +116,7 @@ What it means for the build:
 18. ~~**The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.~~ Done in rounds 536 and 544 to 547 (two by day and two by night in each).
 23. ~~**Second creatures for the twelve deep biomes** (layers 5 to 8), day and night, a few rounds.~~ Done in rounds 548 to 551.
-24. **Thirds**: a third creature by day and by night for the biomes that feel thinnest, and the spring biomes' own extra life.
+24. ~~**Thirds**~~ Done in round 577.: a third creature by day and by night for the biomes that feel thinnest, and the spring biomes' own extra life.
     Round 556: the drowned sky, the beating heart and the drowned hall now have two by day and two by night; the
     library, the glass garden and the field of bells are next, then the layers' thinnest biomes.
     Round 557: the library, the glass garden and the field of bells too. Every stratum now has two of each.
@@ -135,6 +135,8 @@ What it means for the build:
     Round 575: the hollow moon and the black maw done: every layer biome, all four seasons, has three of each now.
     Left: the six strata below the unbottom (two of each).
     Round 576: the drowned sky, the beating heart and the drowned hall have three of each.
+    Round 577: the library, the glass garden and the field of bells too. Done: every biome and every stratum has three by
+    day and three by night (38 places, 227 kinds of creature).
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -302,6 +304,9 @@ What it means for the build:
 - Tooth hermits that are not: one in ten "tooth hermits" in the black maw is a maw newt pretending, and bites.
 - White cells gather: when one turns on a diver, every white cell in the beating heart comes, like a pack (the heart defending itself).
 - Sexton crabs tidy up: at night on the drowned hall, corpses and dropped items slowly vanish, carried off by the sextons; a diver who follows one finds a pile of them.
+- Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
+- Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
+- A fourth of each for the busiest biomes: a rare "once in a season" creature per biome that only appears one dive in ten.
 
 ## Done
 
@@ -716,3 +721,9 @@ The drowned sky: cloud whales (soft white whales grazing the cloud floor so slow
 The beating heart: corpuscles (little red dented discs tumbling round the layer in rivers of thousands, by day) and white cells (pale shapeless things that engulf anything that does not belong, divers included, at night; 4 and 7 cells).
 The drowned hall: red-lipped batfish (flat brown fish walking on their fins between the statues, by day) and sexton crabs (big pale blind crabs that sweep the hall clean at night).
 The earthshine fish now gives "saw the sea sparkle" too.
+
+### Round 577, Thirds for the strata: the library, the glass garden and the field of bells. Thirds done
+Thirds for the last three strata, and with them item 24 is done: every biome on every layer in every season, and every stratum below the unbottom, has three creatures by day and three by night (38 places, 227 kinds), none of them out by both day and night in the same place.
+The drowned library: archivist turtles (slow brown turtles that carry fallen books on their backs and shelve them, by day) and candle jellies (jellies with a candle-flame light, drifting along the shelves at night as if reading).
+The glass garden: jewelfish (little green-and-gold fish sipping from the flowers, by day) and glass eels (young eels so clear only their eyes and spines show, slipping through by the hundred at night; a delicacy worth silver).
+The field of bells: clapper fish (heavy round bronze fish living inside a bell where the clapper would be, by day) and porthole octopuses (octopuses in old diving helmets, looking out through the portholes at night).
