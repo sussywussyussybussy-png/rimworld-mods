@@ -33,6 +33,9 @@
 //  - A LIGHTHOUSE AT HOME (round 736). Built from a piece of lens glass, a wrecker's false light and steel: a little
 //    red-and-white lighthouse lamp (OS_PitLighthouseLamp, Building_PitLighthouseLamp). It lights its corner, and at
 //    night, once an hour, its beam goes round: every hostile within Sweep is dazzled for HomeDazzle ticks.
+//  - WICK-LIGHTS (round 737). The wick octopuses go round at night lighting the lamps: in fog, a stair with a wick
+//    octopus by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
+//    octopus leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,7 +53,8 @@ namespace OpenSeas
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
         public const int KeeperLooks = 2, FogFrom = 3, FogTo = 20, FogHours = 3;
-        public const float FogSight = 0.5f, CodReach = 6f;
+        public const float FogSight = 0.5f, CodReach = 6f, WickReach = 3f;
+        public const string WickOctDef = "Fish_Pit_Wickfish", WickDef = "OS_PitWickLight";
         public const string CodDef = "Fish_Pit_FoghornCod", HomeLampDef = "OS_PitLighthouseLamp";
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
@@ -73,6 +77,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] fog on the drowned lighthouse: " + e, 81224123); }
             bool fog = mem.fogState == 1;
             var cods = fog ? Cods(map) : null;
+            if (fog) cods.AddRange(Wicks(map));
             if (!mem.wickTrimmed) Keeper(map, mem);
             else
             {
@@ -89,7 +94,7 @@ namespace OpenSeas
                 if (p.Downed || mem.sawLamp.Contains(p.thingIDNumber)) continue;
                 Thing stair = Near(stairs, p.Position, Reach);
                 if (stair == null) { mem.stairDown.Remove(p.thingIDNumber); continue; }
-                if (fog && !CodBy(cods, stair.Position)) { if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, "*can't see the stair*", 2f); continue; }
+                if (fog && !CodBy(cods, stair.Position) && !Carries(p, WickDef)) { if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, "*can't see the stair*", 2f); continue; }
                 int n;
                 mem.stairDown.TryGetValue(p.thingIDNumber, out n);
                 mem.stairDown[p.thingIDNumber] = ++n;
@@ -184,7 +189,34 @@ namespace OpenSeas
         static bool CodBy(List<Pawn> cods, IntVec3 at)
         {
             if (cods == null) return true;
-            for (int i = 0; i < cods.Count; i++) if (cods[i].Position.InHorDistOf(at, CodReach)) return true;
+            for (int i = 0; i < cods.Count; i++)
+            {
+                FishPawn f = cods[i] as FishPawn;
+                float r = f != null && f.Fish != null && f.Fish.defName == WickOctDef ? WickReach : CodReach;
+                if (cods[i].Position.InHorDistOf(at, r)) return true;
+            }
+            return false;
+        }
+
+        // ---------------------------------------------------------------- wick-lights (round 737)
+        // The wick octopuses light the stairs at night.
+        static List<Pawn> Wicks(Map map)
+        {
+            var wicks = new List<Pawn>();
+            if (!PitBiomes.NightNow()) return wicks;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == WickOctDef) wicks.Add(f);
+            }
+            return wicks;
+        }
+
+        static bool Carries(Pawn p, string defName)
+        {
+            if (p.inventory == null) return false;
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++) if (held[i].def.defName == defName) return true;
             return false;
         }
 

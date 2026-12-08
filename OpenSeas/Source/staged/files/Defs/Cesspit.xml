@@ -8714,7 +8714,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Wickfish</defName>
     <label>wick octopus</label>
-    <description>A small dark octopus with two bright eyes and tiny flames of light all along its curling arms, like the wicks of oil lamps, that goes round the drowned lighthouse at night in twos and threes as if lighting the lamps.\n\nFound nowhere but the cesspit. Smoky and sweet, like lamp oil, but nice. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <description>A small dark octopus with two bright eyes and tiny flames of light all along its curling arms, like the wicks of oil lamps, that goes round the drowned lighthouse at night in twos and threes as if lighting the lamps. In fog, a stair with one by it is lit and can be found; butchered, it leaves a wick-light.\n\nFound nowhere but the cesspit. Smoky and sweet, like lamp oil, but nice. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wickfish</texPath>
     </graphicData>
@@ -11326,6 +11326,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <glowColor>(255,210,120,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+  <!-- round 737: a wick-light, from a wick octopus (PitKeepsakes, PitLighthouse) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWickLight</defName>
+    <label>wick-light</label>
+    <description>One of a wick octopus's little lights, the size of a thumb, a flame of warm light on a short curl of dark wick, that does not go out in water and does not burn down. The wick octopuses go round the drowned lighthouse at night lighting the lamps with them.\n\nA diver carrying one can always find the spiral stairs in the lighthouse's fog.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWickLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>25</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">

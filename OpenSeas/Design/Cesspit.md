@@ -653,6 +653,7 @@ What it means for the build:
 - Round 734 ideas: the lightkeeper butchered gives the keeper's scissors, and with them at home a colonist can trim any lamp for a brighter light; a diver who has trimmed the wick three dives running is made assistant keeper, a title that shows in their name; the lightkeeper killed, and the keeper's log has no entry for the next dive, and then entries in a different, shakier hand.
 - Round 735 ideas: a foghorn cod brought home alive in the aquarium lows when raiders are coming, a few hours early; a diver lost in the fog who wanders out of it somewhere else on the layer, with a mood; the lamp's beam in fog, a great white bar going round through it, that dazzles twice as long; fog-bottled, a jar of the lighthouse's fog that, opened at home, hides the colony from a raid for an hour.
 - Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one.
+- Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks.
 
 ## Done
 
@@ -1827,3 +1828,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 736, A lighthouse lamp at home: lens glass and a false light, its beam dazzling enemies at night
 - A lighthouse at home (OS_PitLighthouseLamp, Furniture, behind the same cesspit unlock as the other cesspit buildings). It's built from one piece of lens glass, one wrecker's false light and 40 steel: a little red-and-white banded lighthouse, drawn two cells tall on one cell, with a glowing lamp room. It lights its corner (glow radius 9).
 - At night (20:00 to 06:00), once an hour, its beam goes round: every hostile within 18 cells is dazzled (stunned 5 seconds), with a message when it catches any. It's a small night defence earned by doing two of the lighthouse's things.
+
+### Round 737, Wick octopuses light the stairs in the fog, and leave wick-lights
+- Wick octopuses light the stairs. At night, in the lighthouse's fog, a spiral stair with a wick octopus within 3 of it is lit and can be found and gone down, as if a foghorn cod were lowing by it. So fog at night has two kinds of help.
+- Wick-lights. A wick octopus, butchered, leaves a wick-light (OS_PitWickLight): a thumb-sized flame on a curl of dark wick that doesn't go out in water. A diver carrying one can always find a stair in fog. The wick octopus's description mentions both.
