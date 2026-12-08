@@ -293,7 +293,6 @@ What it means for the build:
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
-- The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
