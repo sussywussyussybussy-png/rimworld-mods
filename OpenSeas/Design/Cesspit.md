@@ -648,6 +648,7 @@ What it means for the build:
 - Round 729 ideas: the unnamed circle at the end of the line on the map, which one day has a name, and that name is the colony's; the map near the sushi bar lets diners plan trips (a review hook); the line map unlocks a "ninth station" on a later dive, a lone platform with one bench in the dark, where the man with his hat over his face is waiting.
 - Round 730 ideas for the drowned lighthouse (731-739): the lamp's lens, a lens jelly brought home and kept, that throws rainbows on a room's walls (beauty); the foghorn cod's low note at home as an alarm when raiders come; the wrecker angler's false light, a keepsake lamp that draws animals in; the keeper's logbook at the bottom of a stair, entries in the keeper's hand, one per dive, and the last page is today; the lightkeeper alive at dusk, who leads a diver up (down) to trim the wick, and the lamp burns brighter all dive; a fog that comes in on the layer, and the foghorn cods' lowing is the only way to tell where the stairs are; the lighthouse at home, a little lamp built by the cesspit that keeps divers from being lost.
 - Round 731 ideas: the log's remarks react to the colony (a raid at home that day, "Saw fires on the shore"); after fifty entries the keeper writes a page to the colony by name; a page torn out, found on a later dive at the bottom of a different stair, with something about the lightkeeper on it; the log read aloud at the sushi bar as a review hook, the diners hushed.
+- Round 732 ideas: twelve pieces of lens glass put together at home make the whole lens, a great glass building that lights a whole room in rainbows; lens glass held up to the sun on a dive day starts a fire, carefully, in a campfire with no fuel needed for the first light; a lens jelly kept alive in the aquarium lights the tank.
 
 ## Done
 
@@ -1799,3 +1800,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The keeper's log. Every first descent to the lamp in a dive writes an entry in the keeper's hand, kept forever in PitLog.keeperLog. It has the full date, the hour, who came down the stair, how many beasts were in the beam, and one of twelve keeper's remarks ("The stairs are one step longer than yesterday. I counted."). From the second entry on, a message quotes it.
 - The first entry ever brings the logbook home (OS_PitKeeperLog, a green cloth book with a red spine and a gold title, in the diver's pack), with a letter: the ink on the last line was still wet.
 - Read at home (CompUseEffect_PitKeeperLog), it opens a window with every entry. The last one is always the latest dive. The reader gets "read the keeper's log" (+2).
+
+### Round 732, Lens glass from lens jellies, throwing rainbows across the sushi bar
+- Lens glass. A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a lighthouse lens (OS_PitLensGlass), with a faint pale glow (radius 2) and beauty 15 in a room. The lens jelly's description says so.
+- Rainbows at the bar. A piece of lens glass within reach of the sushi bar throws rainbows across the counter. It's a new review hook (+0.1 stars), placed before the whistle fish kettle.

@@ -14,6 +14,9 @@
 //    (Remarks). The first entry ever brings the logbook home (OS_PitKeeperLog, beside the diver): read at home
 //    (CompUseEffect_PitKeeperLog) it shows every entry, the last one always the latest dive, and the reader is "read the
 //    keeper's log" (+2).
+//  - LENS GLASS (round 732). A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a
+//    lighthouse lens (OS_PitLensGlass, PitKeepsakes): beautiful at home, with a pale glow, and on or by the sushi bar
+//    (Rainbows, a review hook) it throws rainbows across the counter: RainbowStars.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,7 +30,8 @@ namespace OpenSeas
         public const string Key = "Lighthouse", StairDef = "OS_PitFeature_SpiralStair", KeeperDef = "Fish_Pit_Lightkeeper";
         public const float Reach = 1.5f;
         public const int DownLooks = 2, Dazzle = 900;
-        public const string LogDef = "OS_PitKeeperLog";
+        public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
+        public const float RainbowStars = 0.1f;
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -95,6 +99,22 @@ namespace OpenSeas
             Thing book = ThingMaker.MakeThing(def);
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(book)) GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("The keeper's log", "At the bottom of the stair in the drowned lighthouse, on a shelf by the lamp, under a brass weight, was a logbook, open, and the ink on the last line still wet:\n\n\"" + entry + "\"\n\n" + p.LabelShort + " has it. Every time anyone goes down to the lamp, there will be another entry, in the same hand, though nobody sees who writes them. It can be read at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- lens glass (round 732)
+        public static float Rainbows(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LensDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and a piece of glass from the drowned lighthouse's lens threw rainbows across the counter, so that everybody's soup had a little stripe of colour in it";
+                return RainbowStars;
+            }
+            return 0f;
         }
 
         public static string LogText()

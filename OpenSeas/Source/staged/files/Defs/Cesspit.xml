@@ -8610,7 +8610,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LensJelly</defName>
     <label>lens jelly</label>
-    <description>A round glassy jelly, grey-blue, with a bright warm light at its middle like the lamp behind a lighthouse's lens, and fine curling threads all round it. It drifts up and down the drowned lighthouse's stairwell by day.\n\nFound nowhere but the cesspit. Cool and clean, and faintly fizzy. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <description>A round glassy jelly, grey-blue, with a bright warm light at its middle like the lamp behind a lighthouse's lens, and fine curling threads all round it. It drifts up and down the drowned lighthouse's stairwell by day. Butchered, there is a piece of lens glass in it.\n\nFound nowhere but the cesspit. Cool and clean, and faintly fizzy. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LensJelly</texPath>
     </graphicData>
@@ -11206,6 +11206,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li Class="CompProperties_UseEffect">
         <compClass>OpenSeas.CompUseEffect_PitKeeperLog</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- round 732: lens glass, from a lens jelly (PitKeepsakes, PitLighthouse) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLensGlass</defName>
+    <label>lens glass</label>
+    <description>A curved piece of thick clear glass, ridged in rings on one side like a piece cut from the great lens of a lighthouse, left behind in a lens jelly from the drowned lighthouse. It has a faint light of its own, and it splits any other light that goes through it into rainbows.\n\nBeautiful in a room. Near the sushi bar it throws rainbows across the counter, and the reviews say so.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLensGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>15</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(220,230,255,0)</glowColor>
       </li>
     </comps>
   </ThingDef>
