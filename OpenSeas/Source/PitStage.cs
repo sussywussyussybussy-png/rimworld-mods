@@ -3,8 +3,8 @@
 // By day the creatures of the place come in and take their seats; at night the stage is empty but for the ghost light,
 // and the understudy (a hunter, the night roster) patrols it. Every 250 ticks on a cesspit layer, from PitHunt:
 //  - THE PERFORMANCE. By day, a diver standing on or beside a stage (within a step and a half) is performing: a look at a
-//    time (PitMapMemory.onStage), and after eight looks (about half an hour on the boards) the show is over and they
-//    bow. Whatever creatures are in the house then (alive, within fourteen steps) are the audience:
+//    time (PitMapMemory.onStage), and after eight looks running (about half an hour on the boards; stepping off ends
+//    the show unfinished, round 669) they bow. Whatever creatures are in the house then (alive, within fourteen steps) are the audience:
 //      - three or more: a standing ovation at the bottom of the sea (+7 for two days), a good deal of recreation, and
 //        Social and Artistic learned, more for a bigger house; a message counting the house and naming who was in it.
 //      - one or two: a polite smattering (a little recreation, a little Social).
@@ -104,7 +104,11 @@ namespace OpenSeas
                 }
                 Thing stage = null;
                 for (int i = 0; i < stages.Count; i++) if (stages[i].Position.InHorDistOf(p.Position, Reach)) { stage = stages[i]; break; }
-                if (stage == null) continue;
+                if (stage == null)
+                {
+                    if (!night && mem.onStage.Remove(p.thingIDNumber)) MoteMaker.ThrowText(p.DrawPos, map, "*exits, pursued*", 2f);     // round 669: off the boards, the show is over
+                    continue;
+                }
                 if (night)
                 {
                     if (mem.understudyApplauded == -1) mem.understudyWatched = 0;     // on the stage, not in the house
@@ -127,7 +131,7 @@ namespace OpenSeas
                 }
                 if (n < Looks)
                 {
-                    if (Rand.Chance(0.5f)) MoteMaker.ThrowText(p.DrawPos, map, Line(), 2.5f);
+                    MoteMaker.ThrowText(p.DrawPos, map, n == Looks - 1 ? "*the last scene*" : Line(), 2.5f);
                     continue;
                 }
                 mem.onStage.Remove(p.thingIDNumber);

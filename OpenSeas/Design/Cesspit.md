@@ -147,6 +147,13 @@ What it means for the build:
     a party goes down, all year: the drowned sky, the beating heart, the drowned hall so far. More strata to come.
 22. ~~**Life of their own for the twelve deep biomes**~~ Done in round 541., day and night (curtain, brine lake, sponges; graveyard, kraken,
     pearls; prism, fossil (the prehistoric), starfall; leviathan, hollow moon, maw).
+25. **A new stratum every ten rounds** (round 669's plan). Built so far, one each: the lost property office (630),
+    the drowned bathhouse (640), the drowned theatre (650), the drowned clockworks (660), each with a feature, three
+    by day, three by night (one hunter), a rare visitor, and nine rounds growing it (an item for home, a sushi bar
+    hook, something for the rare visitor alive and dead, a night thing). Next, in this order: **the drowned
+    observatory** (670: telescopes pointing down at a sky of lights in the seafloor; star-charts; a comet eel),
+    **the drowned nursery** (680: cradles, rocking horses, a lullaby; things that were never grown up), **the
+    sea's post office** (690: letters to the drowned, and answers). Strike as built and add more.
 
 ## Ideas (add to this every round)
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
@@ -491,6 +498,7 @@ What it means for the build:
 - A tick crab timer by a cook's stove making them work in time, a little faster.
 - Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
 - A music box left playing by the cesspit hole calling the cogfish up to the beach.
+- The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
 
 ## Done
 
@@ -1346,3 +1354,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Brass cogs (OS_PitCog, new item and art): two from every cogfish butchered (PitKeepsakes).
 - The cog music box (OS_PitMusicBox, new building and art, Joy tab, hidden until the cesspit is unlocked, minifiable): 6 cogs, a tick crab timer and 20 wood; Beauty 6.
 - Its "Wind the music box" command (Building_PitMusicBox, ErrorOnce 81224060): it plays for a day (inspect pane says how long). While playing, every awake colonist within seven steps gets "a music box playing" (+2), or, if anyone in the colony has sung with the diva (PitLog.duet), "heard the diva's song" (+3): it plays her song.
+
+### Round 669, A tidy round, and the strata plan
+- A tidy round. The drowned stage: a performance now needs eight looks running on the boards; stepping off by day ends the show unfinished ("*exits, pursued*") and the count starts again. Every look shows a line now, and the last one says "*the last scene*", so the player can see it coming.
+- Planning: Cesspit.md "To build" item 25, a new stratum every ten rounds, lists the four built so far and the next three (the drowned observatory at 670, the drowned nursery at 680, the sea's post office at 690). CookingBacklog.md's pick-up note now states where the loop is (round 669, next stratum at 670, free ErrorOnce ids from 81224061).
