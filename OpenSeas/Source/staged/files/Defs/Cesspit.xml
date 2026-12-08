@@ -1665,6 +1665,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WholeLine</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>every station on the drowned line</label>
+        <description>We've spotted every station on the drowned line: Lowmarsh, Saltings Halt, Fathom Junction, all of them. Every board in the station said THANK YOU. I'd like to know who to.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4086,6 +4098,37 @@
       <MarketValue>80</MarketValue>
     </statBases>
     <size>(2,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 729: the map of the drowned line, framed (PitStation); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLineMap</defName>
+    <label>map of the drowned line</label>
+    <description>A railway map in a dark green frame from the stationmaster's office of the drowned railway station, found the day the colony spotted the last station on the line: a cream sheet with the line drawn on it in red, and the branch lines in blue and black, and every station marked with a little circle and its name in neat capitals, Lowmarsh, Saltings Halt, Fathom Junction, Undertown, Bellwether, Kelp Street, the Sunken Quay, Grey Haven Sidings, and at the end of the line a circle with no name at all.\n\nBeautiful to have on a wall, and something to look at and wonder about.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLineMap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>

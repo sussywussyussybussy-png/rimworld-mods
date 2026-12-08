@@ -39,6 +39,10 @@
 //  - THE STATION CAT (round 728). Once ever (PitLog.stationCat), when the train comes in, CatOdds: somebody does get
 //    off, a small tabby cat, quite dry, which walks up to the nearest diver as if it had been expecting them and joins
 //    the colony, tame, named one of CatNames. It turns up at home (the trade drop spot), not on the layer.
+//  - TRAINSPOTTING (round 729, the finale). Every place a diver reads off a departures board, or rides the train to,
+//    is spotted (PitLog.stationsSeen); boards lean to places not yet spotted (UnseenOdds). When all of Places are
+//    spotted, once ever (lineDone): a letter, "every station on the drowned line" (+5) for every colonist, and a framed
+//    map of the drowned line (OS_PitLineMap, minified, beside the one who spotted the last) to hang at home.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,7 +58,8 @@ namespace OpenSeas
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
         public const string SignalDef = "Fish_Pit_SignalRay", LampDef = "Fish_Pit_TailLampSnail", TrunkDef = "OS_PitLostTrunk";
         public const int LampLooks = 3;
-        public const float CatOdds = 0.4f;
+        public const float CatOdds = 0.4f, UnseenOdds = 0.6f;
+        public const string LineMapDef = "OS_PitLineMap";
         static readonly string[] CatNames = { "Clackers", "Platform", "Ticket", "Whistle", "Quarter-to", "Sidings", "Guard", "Express" };
         public const int SignalLooks = 2;
         public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe", CoalDef = "OS_PitEverCoal";
@@ -87,7 +92,10 @@ namespace OpenSeas
                 mem.boardReading.Remove(p.thingIDNumber);
                 mem.boardRead.Add(p.thingIDNumber);
                 int now = GenLocalDate.HourOfDay(map);
-                Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + Places[Rand.Range(0, Places.Length)].ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                string place = Pick();
+                Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + place.ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                try { Spot(p, map, place); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] trainspotting: " + e, 81224118); }
             }
             Porters(map, mem);
             if (!mem.signalGreen) Signal(map, mem, boards);
@@ -294,6 +302,43 @@ namespace OpenSeas
 
         public static string Place() { return Places[Rand.Range(0, Places.Length)]; }
 
+        // ---------------------------------------------------------------- trainspotting (round 729)
+        // A place off the line, leaning to one the colony has not spotted yet.
+        static string Pick()
+        {
+            PitLog log = PitLog.Get;
+            if (log != null && !log.lineDone && Rand.Chance(UnseenOdds))
+            {
+                var unseen = new List<string>();
+                for (int i = 0; i < Places.Length; i++) if (!log.stationsSeen.Contains(Places[i])) unseen.Add(Places[i]);
+                if (unseen.Count > 0) return unseen[Rand.Range(0, unseen.Count)];
+            }
+            return Place();
+        }
+
+        static void Spot(Pawn p, Map map, string place)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.lineDone || log.stationsSeen.Contains(place)) return;
+            log.stationsSeen.Add(place);
+            if (log.stationsSeen.Count < Places.Length)
+            {
+                Messages.Message("A new station on the drowned line, spotted: " + place + ". That's " + log.stationsSeen.Count + " of " + Places.Length + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            log.lineDone = true;
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_WholeLine");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LineMapDef);
+            if (def != null)
+            {
+                Thing frame = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("Every station on the line", place + ". That's the last of them. " + p.LabelShort + " has it, and the colony has spotted every station on the drowned line, all " + Places.Length + ": " + string.Join(", ", Places) + ".\n\nNobody has heard of any of them. Nobody knows where the line goes after " + Places[Places.Length - 1] + ", or where it started, or who drove the train. But on every departures board in the drowned railway station, for a moment, all the letters turned over at once, clack-clack-clack-clack, and settled on one word: THANK YOU.\n\nIn the stationmaster's office, which nobody had found before, there was a map of the line in a frame, every station marked. " + p.LabelShort + " has it. It should go on a wall at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         static string Hour(int h) { return (h < 10 ? "0" : "") + h + ":00"; }
 
         static Thing Near(List<Thing> boards, IntVec3 at, float r)
@@ -374,7 +419,10 @@ namespace OpenSeas
             {
                 Thing globe = ThingMaker.MakeThing(def);
                 CompPitSouvenir c = globe.TryGetComp<CompPitSouvenir>();
-                if (c != null) { c.place = Places[Rand.Range(0, Places.Length)]; c.rider = p.LabelShort; }
+                string place = Pick();
+                if (c != null) { c.place = place; c.rider = p.LabelShort; }
+                try { Spot(p, map, place); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] trainspotting: " + e, 81224118); }
                 if (!p.inventory.innerContainer.TryAdd(globe)) GenPlace.TryPlaceThing(globe, p.Position, map, ThingPlaceMode.Near);
             }
             MoteMaker.ThrowText(p.DrawPos, map, "*all aboard*", 4f);

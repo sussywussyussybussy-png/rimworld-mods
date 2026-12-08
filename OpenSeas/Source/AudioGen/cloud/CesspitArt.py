@@ -2276,6 +2276,28 @@ def losttrunk():
     im.save(OUT + 'PitLostTrunk.png')
 
 
+def linemap():
+    # round 729: a dark green frame on a little stand, a cream sheet with a red main line snaking across it, a blue
+    # and a black branch, little white circles with dark rims for stations, tiny dash labels, and one open circle at
+    # the end of the red line with no label
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(52, 104), (76, 104), (84, 120), (44, 120)], fill=(50, 80, 60, 255), outline=OUTLINE)
+    d.rectangle([12, 14, 116, 106], fill=(52, 92, 66, 255), outline=OUTLINE, width=4)
+    d.rectangle([22, 24, 106, 96], fill=(242, 232, 206, 255))
+    red = [(28, 80), (44, 70), (56, 74), (68, 56), (84, 52), (98, 34)]
+    d.line(red, fill=(200, 50, 44, 255), width=4)
+    d.line([(56, 74), (64, 90), (84, 88)], fill=(60, 100, 190, 255), width=3)
+    d.line([(68, 56), (52, 38), (34, 34)], fill=(40, 40, 44, 255), width=3)
+    for (x, y) in red[:-1] + [(64, 90), (84, 88), (52, 38), (34, 34)]:
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 255, 255, 255), outline=OUTLINE, width=2)
+        d.line([(x + 6, y - 6), (x + 14, y - 6)], fill=(90, 80, 70, 255), width=1)
+    x, y = red[-1]
+    d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(242, 232, 206, 255), outline=(200, 50, 44, 255), width=2)
+    d.line([(24, 26), (104, 94)], fill=(255, 255, 255, 60), width=6)
+    im.save(OUT + 'PitLineMap.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2304,5 +2326,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

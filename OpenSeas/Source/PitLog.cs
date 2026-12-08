@@ -47,6 +47,8 @@ namespace OpenSeas
         public int sortedLetters;
         public List<string> fairGone = new List<string>();                          // the drowned fairground's goes the colony has had (PitFair, round 709)
         public bool fairDone;
+        public List<string> stationsSeen = new List<string>();                      // the drowned line's stations spotted, ever (PitStation, round 729)
+        public bool lineDone;
         public bool stationCat;                                                     // the drowned train's cat has got off and come home (PitStation, round 728)
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
@@ -104,6 +106,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref fairDone, "osPitLogFairDone", false);
             Scribe_Values.Look(ref paradeDone, "osPitLogParadeDone", false);
             Scribe_Values.Look(ref stationCat, "osPitLogStationCat", false);
+            Scribe_Collections.Look(ref stationsSeen, "osPitLogStationsSeen", LookMode.Value);
+            if (stationsSeen == null) stationsSeen = new List<string>();
+            Scribe_Values.Look(ref lineDone, "osPitLogLineDone", false);
             Scribe_Collections.Look(ref stamps, "osPitLogStamps", LookMode.Value);
             if (stamps == null) stamps = new List<int>();
             Scribe_Values.Look(ref springHotUntil, "osPitLogSpringHot", 0);

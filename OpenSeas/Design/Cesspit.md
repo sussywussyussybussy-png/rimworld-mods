@@ -153,7 +153,7 @@ What it means for the build:
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
-    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, building, `PitStation.cs`). Next, in this order:
+    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). Next, in this order:
     **the drowned lighthouse** (730: a spiral stair going down, not up, and a lamp at the bottom that still turns),
     **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
     lifeguard's chair with something in it).
@@ -645,6 +645,7 @@ What it means for the build:
 - Round 726 ideas: a signal ray left at green and a second ray turned too makes two trains in one dive, the second one the night mail; signal rays brought home as a living signal by a door, green when the door is safe and red when raiders are near; the whistle fish blown at the right moment makes the train wait an extra hour on the platform with its doors open.
 - Round 727 ideas: a name and address on a trunk's label, and returning it to the post office for a reward; a trunk that, opened, has a drowned cat in it, alive and cross, the station cat; the luggage heap at the siding grows each dive and one day there's a trunk with the colony's own name on it.
 - Round 728 ideas: the station cat sits by the ever-coal if there is one; the cat knows when the train will come and goes to wait by the colony's front door at that hour on dive days; the cat fights rats the way station cats did, with a little bonus against vermin animals; the cat's name read off a board in the station a later dive, PLATFORM 9 CAT, ON TIME.
+- Round 729 ideas: the unnamed circle at the end of the line on the map, which one day has a name, and that name is the colony's; the map near the sushi bar lets diners plan trips (a review hook); the line map unlocks a "ninth station" on a later dive, a lone platform with one bench in the dark, where the man with his hat over his face is waiting.
 
 ## Done
 
@@ -1780,3 +1781,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 728, The station cat: once ever, somebody gets off the drowned train
 - The station cat. Once ever (PitLog.stationCat), when the drowned train comes in, there's a 40% chance somebody does get off: a small tabby cat, quite dry, that walks up to the nearest diver as if it had been expecting them. Its brass collar tag says CLACKERS, TICKET, WHISTLE, QUARTER-TO or similar.
 - It joins the colony tame (vanilla Cat) and is waiting at home at the trade drop spot "as if it had taken a shortcut". This is so a tame animal is never lost when an empty layer closes. The train letter tells the story.
+
+### Round 729, Trainspotting: every station on the drowned line, and a framed map of it
+- Trainspotting, the drowned railway station's finale. Every place a diver reads off a departures board or rides the train to is spotted, and kept forever in PitLog.stationsSeen. Boards now lean 60% towards places the colony hasn't spotted yet. Each new one gets a message: "A new station on the drowned line, spotted: Undertown. That's 3 of 8."
+- When all eight are spotted (once ever, lineDone): a letter (every board in the station turns over at once to THANK YOU), "every station on the drowned line" (+5) for every colonist, and a framed map of the drowned line (OS_PitLineMap, beauty 30, minified, in the spotter's pack). It's a cream sheet with a red main line, blue and black branches, every station marked, and an unnamed circle at the end of the line.
+- The station is struck in the strata plan as built. Next is the drowned lighthouse at 730.
