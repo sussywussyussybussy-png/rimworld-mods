@@ -72,7 +72,7 @@ namespace OpenSeas
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
                 A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon", "Fish_Pit_SergeantMajor"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_SpanishDancer")),
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
-                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon")),
+                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark", "Fish_Pit_SquatLobster"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon", "Fish_Pit_Rattail")),
             new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider")),
             // ---- layer 3
@@ -92,7 +92,7 @@ namespace OpenSeas
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
                 A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey")),
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
-                A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot")),
+                A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
@@ -104,7 +104,7 @@ namespace OpenSeas
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid")),
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
-                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye")),
+                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw")),
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
                 A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark")),
             new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.",

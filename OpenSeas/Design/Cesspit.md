@@ -127,6 +127,8 @@ What it means for the build:
     Round 563: the sunken city, the jellyfish bloom and the lava gardens (summer) have three of each.
     Round 565: the kelp cathedral, the amber trench and the tar pits (autumn) too.
     Round 567: the ice grotto, the brinicle field and the aurora shelf (winter) too.
+    Round 569: the whale fall, the sulphur springs and the glowing curtain too; layers 1 to 4 are all done. Left: the
+    deep seasons (brine lake, sponges, graveyard, kraken, pearl, prism, fossil, starfall, leviathan, hollow, maw) and the strata.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -283,6 +285,8 @@ What it means for the build:
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 - The beating heart stratum is unsettling: a small bad mood ("the floor beats") for anyone who spends an hour there.
 - Divers who have filled in half the Pit Log get a lasting trait-like thought, "knows the deep", +3 while diving.
+- Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
+- The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 
 ## Done
 
@@ -648,3 +652,9 @@ Seen within 15 cells, in sight: "heard the bowhead sing" (+4, a day; a bowhead b
 "saw giants fight" (+2, three days) for everyone within 25 cells when a rival fight starts.
 "ambushed in the deep" (-5, two days) for a diver an ambusher stuns, and "a lamprey drank from me" (-6, three days) for one a pitch lamprey fastens onto.
 ErrorOnce id 81223977.
+
+### Round 569, Thirds: the whale fall, the sulphur springs and the glowing curtain
+Thirds for the whale fall, the sulphur springs and the glowing curtain: every biome on layers 1 to 4 now has three creatures by day and three by night.
+The whale fall: squat lobsters (small white folded-up lobsters swarming over the bones by day) and rattails (big-headed grey fish that come to the carcass at night in slow lines; also scavengers now).
+The sulphur springs: sulphur octopuses (small white, almost blind octopuses that hunt shrimp in the crusts by day) and eelpouts (pink frog-faced eel-like fish lying between the hot and cold water at night).
+The glowing curtain: lanternfish (small silver fish with rows of lights, in clouds by day) and stoplight loosejaws (black fish with a floorless jaw and a red eye light that hunt divers at night; 4 cells by day, 7 at night).

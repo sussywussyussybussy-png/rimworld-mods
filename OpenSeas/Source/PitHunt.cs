@@ -229,7 +229,7 @@ namespace OpenSeas
 
         // ---------------------------------------------------------------- scavengers (round 564)
         // A big creature's fresh carcass draws these from across the layer: they come and pick it over.
-        public static readonly string[] Scavengers = { "Fish_Pit_SleeperShark", "Fish_Pit_GraveHag", "Fish_Pit_SpiderCrab", "Fish_Pit_BoneWorm", "Fish_Pit_WreckConger", "Fish_Pit_EmberIsopod" };
+        public static readonly string[] Scavengers = { "Fish_Pit_SleeperShark", "Fish_Pit_GraveHag", "Fish_Pit_SpiderCrab", "Fish_Pit_BoneWorm", "Fish_Pit_WreckConger", "Fish_Pit_EmberIsopod", "Fish_Pit_Rattail" };
         public const float ScavengeRange = 50f, BigCarcass = 1.5f;
         public const int FreshTicks = 30000;    // half a day
         readonly HashSet<int> told = new HashSet<int>();

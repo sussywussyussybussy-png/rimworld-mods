@@ -4354,6 +4354,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SquatLobster</defName>
+    <label>squat lobster</label>
+    <description>A small white lobster folded in on itself, all long claws and spines, that swarms over the whale fall's bones by day picking off whatever grows on them. There are hundreds on every rib.\n\nFound nowhere but the cesspit. Sweet, like a little lobster tail; a bucket of them is a feast.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SquatLobster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Rattail</defName>
+    <label>rattail</label>
+    <description>A grey fish with a big head, big eyes and a body that tapers away to a thread of a tail. They come to the whale fall at night in long slow lines, nose down, from wherever they have smelled it.\n\nFound nowhere but the cesspit. Soft, white and mild; good in a pie.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Rattail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VentOctopus</defName>
+    <label>sulphur octopus</label>
+    <description>A small white octopus with no ink and no colour, that lives among the sulphur springs' yellow crusts by day and hunts the shrimp there. It is almost blind; it does not need to see.\n\nFound nowhere but the cesspit. Tender, pale, and it tastes faintly of struck matches.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VentOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Eelpout</defName>
+    <label>eelpout</label>
+    <description>A pink, soft, slow fish like an eel with a frog's face, that lies in the sulphur springs at night with its head in the warm water and its tail in the cold. Nothing else wants to live where it lives.\n\nFound nowhere but the cesspit. Soft and sweet once the sulphur is soaked out of it overnight.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Eelpout</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lanternfish</defName>
+    <label>lanternfish</label>
+    <description>A small silver fish with rows of little lights down its sides and belly, in a pattern every kind has its own of. In the glowing curtain by day they hang in clouds so thick the violet light comes through them dotted.\n\nFound nowhere but the cesspit. Oily and strong; pressed for a fish oil that lights lamps.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lanternfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Loosejaw</defName>
+    <label>stoplight loosejaw</label>
+    <description>A black fish whose jaw has no floor to it, only bones and a hinge, so that it can open its mouth wider than its head. A red light under its eye shows it what it hunts without showing it to anything. In the glowing curtain at night it hunts divers.\n\nFound nowhere but the cesspit. Little meat and none of it good; the jaw is a curiosity.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Loosejaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

@@ -1444,6 +1444,14 @@ def giantseaspider_top(p): seaspider_top(p, C('f0e4d0'), C('c8a888'), 2.4)
 BOWHEAD = dict(skin=C('1e2228'), belly=C('3a3e46'), plain=True)
 GLIMMER_SQUID = dict(mantle=C('c8f0e8', 120), arm=C('b0e0e0', 130), glow=C('60ffb0'))
 
+# ---- thirds for the whale fall, the sulphur springs and the glowing curtain (round 569)
+def squatlobster_top(p): coralback_top(p, C('f0ece8'), C('e0d4cc'), False, C('d8c8c0'))
+RATTAIL = dict(skin=C('8a8a90'), belly=C('b8b8c0'), fin=C('6a6a70'), eye=C('e0e8ff'))
+def ventoctopus_top(p): lamplighter_top(p, C('f0ece4'), C('fffcf4'), False)
+EELPOUT = dict(body=C('e8a8b0'), band=C('d890a0'), crest=C('f0c0c8'), iris=C('302020'))
+LANTERNFISH = dict(skin=C('8a98b0'), belly=C('d8e0ec'), fin=C('6a7890'), lights=C('80d0ff'))
+LOOSEJAW = dict(skin=C('141218'), belly=C('1e1c24'), jaws=True, eye=C('ff2a2a'), lights=C('ff3030'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1604,6 +1612,12 @@ ALL = {
     'Fish_Pit_GiantSeaSpider': (giantseaspider_top, None),
     'Fish_Pit_Bowhead': (lambda p: mourningwhale_top(p, **BOWHEAD), lambda p: mourningwhale_side(p, **BOWHEAD)),
     'Fish_Pit_GlimmerSquid': (lambda p: squid_top(p, **GLIMMER_SQUID), lambda p: squid_side(p, **GLIMMER_SQUID)),
+    'Fish_Pit_SquatLobster': (squatlobster_top, None),
+    'Fish_Pit_Rattail': (lambda p: bonyfish_top(p, **RATTAIL), lambda p: bonyfish_side(p, **RATTAIL)),
+    'Fish_Pit_VentOctopus': (ventoctopus_top, None),
+    'Fish_Pit_Eelpout': (lambda p: rimeserpent(p, False, **EELPOUT), lambda p: rimeserpent(p, True, **EELPOUT)),
+    'Fish_Pit_Lanternfish': (lambda p: bonyfish_top(p, **LANTERNFISH), lambda p: bonyfish_side(p, **LANTERNFISH)),
+    'Fish_Pit_Loosejaw': (lambda p: bonyfish_top(p, **LOOSEJAW), lambda p: bonyfish_side(p, **LOOSEJAW)),
 }
 
 def render(name):
