@@ -1605,6 +1605,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Mermaid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the mermaid</label>
+        <description>I dreamt of a woman with a tail, sitting in straw at the bottom of the sea, looking at me and saying nothing. It wasn't frightening. I woke up and the room smelled of salt.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -10671,6 +10683,35 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 718: the mermaid's scale (PitMenagerie) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMermaidScale</defName>
+    <label>mermaid's scale</label>
+    <description>A single scale as big as a hand, green shading to silver at the edge and every colour when it moves, left in the straw of the one cage in the drowned menagerie whose board was telling the truth: THE MERMAID (GENUINE).\n\nAnyone asleep in a room with it, at night, dreams of her.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMermaidScale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>20</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMermaidScale" />
+    </comps>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

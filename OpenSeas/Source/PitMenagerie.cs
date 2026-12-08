@@ -35,6 +35,10 @@
 //    on the counter, free with drinks (+0.1, from SushiBar's review). And a diver carrying peanut crabs within
 //    ThrowReach of old jumbo throws him one, the way the bags on the floor were sold for: he catches it, and the diver
 //    gets "threw old jumbo a peanut" (+3), once a dive each.
+//  - THE MERMAID (GENUINE) (round 718, Mermaid). One time in MermaidOdds a cage whose board says THE MERMAID (GENUINE)
+//    is telling the truth: she is in there, and looks at the diver, and says nothing, and goes, out past them and away,
+//    and leaves a scale in the straw (OS_PitMermaidScale; a letter). At home, at night, anyone asleep in a room with
+//    the scale in it dreams of her ("dreamt of the mermaid", +3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -345,6 +349,17 @@ namespace OpenSeas
             }
         }
 
+        public const string MermaidBoard = "THE MERMAID (GENUINE)", ScaleDef = "OS_PitMermaidScale";
+        public const float MermaidOdds = 0.25f;
+
+        static void Mermaid(Pawn p, Map map, Thing cage)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScaleDef);
+            if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(cage.DrawPos, map, "*...*", 5f);
+            Find.LetterStack.ReceiveLetter("The mermaid (genuine)", p.LabelShort + " has got the padlock off a cage in the drowned menagerie whose board says THE MERMAID (GENUINE), expecting what every other board has been, a lie: a dugong, a stitched-up fish, nothing.\n\nShe was there. She was sitting in the straw at the back with her tail curled round her, and she looked at " + p.LabelShort + " for a long time, and said nothing at all. Then she came out, past " + p.LabelShort + ", close enough to touch, and was gone into the dark, and the cage was empty.\n\nIn the straw where she'd been sitting there was a single scale, as big as a hand, green and silver and every colour.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         static FishPawn Spawn(string defName, Map map, IntVec3 at)
         {
             ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -368,6 +383,11 @@ namespace OpenSeas
             {
                 try { Board(p, map, cage, board); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a menagerie board: " + e, 81224100); }
+            }
+            if (board == MermaidBoard && Rand.Chance(MermaidOdds))
+            {
+                try { Mermaid(p, map, cage); return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the mermaid (genuine): " + e, 81224109); }
             }
             float roll = Rand.Value;
             if (roll < ManEater && jumbo == null)
@@ -452,4 +472,24 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo's broom: " + e, 81224103); }
         }
     }
+
+    // the mermaid's scale (round 718): sleepers in its room at night dream of her
+    public class CompPitMermaidScale : ThingComp
+    {
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned || !PitBiomes.NightNow()) return;
+                Room room = parent.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in parent.Map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_Mermaid");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the mermaid's scale: " + e, 81224110); }
+        }
+    }
+
+    public class CompProperties_PitMermaidScale : CompProperties { public CompProperties_PitMermaidScale() { compClass = typeof(CompPitMermaidScale); } }
 }

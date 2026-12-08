@@ -2123,6 +2123,27 @@ def keeperkeys():
     im.save(OUT + 'PitKeeperKeys.png')
 
 
+def mermaidscale():
+    # round 718: one big rounded scale, a fan shape, green at the base shading to silver at the rounded edge, with fine
+    # ridges and an iridescent sheen (pink, blue, gold streaks)
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.pieslice([14, 14, 114, 114], 200, 340, fill=(60, 150, 120, 255), outline=OUTLINE, width=4)
+    d.pieslice([24, 24, 104, 104], 205, 335, fill=(110, 186, 160, 255))
+    d.pieslice([38, 38, 90, 90], 210, 330, fill=(190, 220, 214, 255))
+    import math
+    for a in range(212, 332, 12):                                                                          # ridges
+        r = math.radians(a)
+        d.line([(64, 64), (64 + 48 * math.cos(r), 64 + 48 * math.sin(r))], fill=(40, 110, 90, 200), width=1)
+    for col, a in (((240, 160, 200, 170), 235), ((140, 190, 250, 170), 270), ((240, 210, 120, 170), 305)):  # the sheen
+        r = math.radians(a)
+        d.line([(64 + 20 * math.cos(r), 64 + 20 * math.sin(r)), (64 + 46 * math.cos(r), 64 + 46 * math.sin(r))], fill=col, width=5)
+    d.arc([14, 14, 114, 114], 200, 340, fill=(230, 236, 240, 255), width=3)
+    d.ellipse([58, 58, 70, 70], fill=(40, 110, 90, 255), outline=OUTLINE, width=2)
+    im = im.crop((0, 8, 128, 76)).resize((128, 68)); out = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); out.paste(im, (0, 30))
+    out.save(OUT + 'PitMermaidScale.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2151,5 +2172,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

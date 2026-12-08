@@ -629,6 +629,9 @@ What it means for the build:
 - Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
 - A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.
 - The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.
+- The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.
+- The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
+- A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).
 
 ## Done
 
@@ -1709,3 +1712,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 717, peanuts: bar snacks and old jumbo
 - Peanut crabs at the sushi bar (PitMenagerie.Snacks, hooked into SushiBar's review before the menagerie board): stocked within the bar's reach they go out salted in a bowl on the counter, free with drinks (+0.1), and the review says so.
 - Peanuts for old jumbo (PitMenagerie.Peanut): a diver carrying peanut crabs in their pack within four cells of old jumbo throws him one (one crab used), he catches it ("*catches it*"), and the diver gets "threw old jumbo a peanut" (+3), once a dive each (threwPeanut).
+
+### Round 718, the mermaid (genuine)
+- THE MERMAID (GENUINE) (PitMenagerie.Mermaid): one time in four, a cage opened whose board says THE MERMAID (GENUINE) is telling the truth. She is there, says nothing, and goes; a letter tells it; and she leaves a scale in the straw.
+- The mermaid's scale (OS_PitMermaidScale, CompPitMermaidScale, Beauty 20, worth 500): at night, anyone asleep in a room with it dreams of her ("dreamt of the mermaid", +3).
+- Art: PitMermaidScale, a fan-shaped scale green shading to silver with a rainbow sheen.
