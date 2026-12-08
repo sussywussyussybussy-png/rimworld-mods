@@ -4,6 +4,12 @@
 // letter: one of the old divers' notes, never the same twice until all have been read (then the old ones again, in
 // a different hand). Some of the notes are warnings about what the colony will meet down there. About one bottle in
 // three has something else in it too: a little silver, a sea pearl, or a pressure charm someone never got to wear.
+//
+// WRITING BACK (round 605). A bottle that has been read is left, empty, where it was opened. Carried back to the
+// cesspit's beach (within three cells of the crystal water), a colonist can write a note in it and throw it in, and it
+// sinks at once. Two to four days later a bottle with a red-sealed cork washes up: a reply, to them by name, from
+// somewhere below (the field of bells, the drowned library, the egg orchard, the open eye, if the colony has been),
+// and there is always something in it with the reply. One letter out at a time.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -18,6 +24,9 @@ namespace OpenSeas
         public const int Every = 240000;
         public int next = -1;
         public List<int> read = new List<int>();
+        public int replyAt = -1, replies;           // writing back (round 605)
+        public string writer, replyFor;
+        public const string Empty = "OS_PitBottleEmpty", Reply = "OS_PitBottleReply";
 
         public static readonly string[] Notes =
         {
@@ -51,6 +60,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref next, "osBottleNext", -1);
             Scribe_Collections.Look(ref read, "osBottleRead", LookMode.Value);
             if (read == null) read = new List<int>();
+            Scribe_Values.Look(ref replyAt, "osBottleReplyAt", -1);
+            Scribe_Values.Look(ref replies, "osBottleReplies", 0);
+            Scribe_Values.Look(ref writer, "osBottleWriter");
+            Scribe_Values.Look(ref replyFor, "osBottleReplyFor");
         }
 
         public override void GameComponentTick()
@@ -65,6 +78,7 @@ namespace OpenSeas
             Map m = CesspitDiving.Surface();
             if (m == null) return;
             int now = Find.TickManager.TicksGame;
+            if (replyAt > 0 && now >= replyAt) Answer(m);
             if (next < 0) { next = now + Every / 2; return; }
             if (now < next) return;
             next = now + (int)(Every * Rand.Range(0.75f, 1.25f));
@@ -73,6 +87,41 @@ namespace OpenSeas
             if (def == null || !Shore(m, out at)) return;
             Thing b = GenSpawn.Spawn(ThingMaker.MakeThing(def), at, m);
             Messages.Message("A bottle has washed up on the cesspit's beach, with a note in it.", new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void Answer(Map m)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Reply);
+            IntVec3 at;
+            if (def == null || !Shore(m, out at)) return;
+            replyAt = -1;
+            replyFor = writer;
+            Thing b = GenSpawn.Spawn(ThingMaker.MakeThing(def), at, m);
+            Messages.Message("A bottle with a red-sealed cork has washed up on the cesspit's beach: a reply, addressed to " + (writer ?? "the colony") + ".", new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static readonly string[] Replies =
+        {
+            "Dear {0}. We got your letter. Nobody has written to us in a long time. It is dark here, but we read it by the light of the jellies, all of us, twice. Write again.|the field of bells",
+            "{0}: your handwriting is very like that of someone who used to dive here. Are you quite sure you have not been down before?|the drowned library",
+            "To {0}, on the beach. Thank you. We have put your letter with the others, on a plinth, facing down. There are a great many others.|the drowned hall",
+            "Dear {0}. The hatchlings ate a corner of your letter; sorry. The rest of it we have hung on a branch.|the egg orchard",
+            "{0}, we read it upside down, which is the right way up here, and we liked it very much.|the upside-down sea",
+            "Dear {0}. Your letter was too short. Next time, more about the sun.|the pressing dark",
+            "{0}. Yes.|the open eye",
+            "Dear {0}. We are sending back something of yours that you dropped down here, a long time ago, before you were born.|the unbottom",
+        };
+
+        // the next reply (in order, then any), and its sender
+        public string NextReply(out string from)
+        {
+            int k = replies < Replies.Length ? replies : Rand.Range(0, Replies.Length);
+            replies++;
+            string[] parts = Replies[k].Split('|');
+            from = parts[1];
+            PitLog l = PitLog.Get;
+            if (from == "the open eye" && (l == null || !l.answered)) from = "something below the strata";
+            return string.Format(parts[0], replyFor ?? "whoever wrote");
         }
 
         // dry sand at the edge of the crystal water
@@ -121,9 +170,62 @@ namespace OpenSeas
                 else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { t = ThingMaker.MakeThing(c); extra = "\n\nRolled up with the note: a pressure charm, never worn."; } }
                 if (t != null) GenPlace.TryPlaceThing(t, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
             }
+            ThingDef empty = DefDatabase<ThingDef>.GetNamedSilentFail(PitBottles.Empty);
+            if (empty != null && usedBy.Spawned) GenPlace.TryPlaceThing(ThingMaker.MakeThing(empty), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("A note in a bottle",
                 usedBy.LabelShort + " has uncorked the bottle from the cesspit's beach. The note inside is " + (again ? "one the colony has read before, word for word, but in a different hand" : "in faded ink, from one of the old town's divers") + ":\n\n\"" + note + "\"" + extra,
                 LetterDefOf.NeutralEvent, usedBy);
+        }
+    }
+
+    // WRITING BACK: the empty bottle, a note written and thrown into the crystal water from the beach
+    public class CompUseEffect_PitBottleThrow : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            PitBottles pb = PitBottles.Get;
+            Map m = parent.MapHeld;
+            if (pb == null) return false;
+            if (pb.replyAt > 0) return "A note is already out in the water; wait for the reply.";
+            if (m == null || m != CesspitDiving.Surface()) return "Only from the cesspit's beach.";
+            IntVec3 at = parent.PositionHeld;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 3f, true))
+                if (c.InBounds(m) && CesspitFish.IsCrystal(c, m)) return true;
+            return "Only within a few steps of the crystal water.";
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            PitBottles pb = PitBottles.Get;
+            if (pb == null || usedBy == null) return;
+            pb.writer = usedBy.LabelShort;
+            pb.replyAt = Find.TickManager.TicksGame + Rand.Range(120000, 240000);
+            Messages.Message(usedBy.LabelShort + " has written a note, corked it into the bottle and thrown it into the crystal water. It sank at once, straight down.", usedBy, MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+
+    // the reply: a letter, and always something with it
+    public class CompUseEffect_PitBottleReply : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            PitBottles pb = PitBottles.Get;
+            if (pb == null || usedBy == null) return;
+            string from;
+            string text = pb.NextReply(out from);
+            Thing gift = null; string what = null;
+            float r = Rand.Value;
+            if (r < 0.35f) { gift = ThingMaker.MakeThing(ThingDefOf.Silver); gift.stackCount = Rand.RangeInclusive(30, 80); what = gift.stackCount + " old silver coins, stamped with a well"; }
+            else if (r < 0.7f) { ThingDef p = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"); if (p != null) { gift = ThingMaker.MakeThing(p); gift.stackCount = Rand.RangeInclusive(1, 2); what = gift.stackCount == 1 ? "a sea pearl" : "two sea pearls"; } }
+            else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { gift = ThingMaker.MakeThing(c); what = "a pressure charm, knotted the old way"; } }
+            if (gift != null && usedBy.Spawned) GenPlace.TryPlaceThing(gift, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            ThingDef empty = DefDatabase<ThingDef>.GetNamedSilentFail(PitBottles.Empty);
+            if (empty != null && usedBy.Spawned) GenPlace.TryPlaceThing(ThingMaker.MakeThing(empty), usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("A reply from below",
+                usedBy.LabelShort + " has broken the red seal on the bottle. The reply is in a hand nobody knows, on paper that is still wet:\n\n\"" + text + "\"\n\n(signed: " + from + ")" + (what != null ? "\n\nWith it, wrapped in the note: " + what + "." : ""),
+                LetterDefOf.PositiveEvent, usedBy);
         }
     }
 }

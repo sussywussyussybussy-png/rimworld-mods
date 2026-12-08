@@ -324,8 +324,9 @@ What it means for the build:
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
 - Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).
-- A colonist could write a note and throw a bottle into the crystal water; a few days later a reply washes up.
 - The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.
+- After enough replies, a correspondent below could ask the colony for something (a dish, a fish, a song), a quest by bottle.
+- A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
 
 ## Done
 
@@ -884,3 +885,8 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - A colonist can uncork it ("Uncork the bottle and read the note"). It gives a letter with one of 20 notes written by the old town's divers before they went down. A note is never repeated until all have been read; after that the old ones come again "in a different hand". Several of the notes are hints about what the colony meets below: the brood eels, the bells' countdown, the choir's truce, the puffer, the gold roe, the moon below, the keel sharks, the eye.
 - About one bottle in three has something rolled up with the note: 15 to 40 silver (old coins stamped with a well), a sea pearl, or a pressure charm never worn.
 - Which notes have been read is saved.
+
+### Round 605, Writing back: an empty bottle thrown from the beach gets a reply from below
+- Writing back (PitBottles): a bottle that has been read leaves an empty bottle where it was opened (a new item, with an icon). On the cesspit's beach, within three cells of the crystal water, a colonist can "write a note and throw it into the crystal water". It sinks at once. The item says why when it cannot be used: not on the beach, too far from the water, or a note already out.
+- Two to four days later a bottle with a red-sealed cork washes up (a new item, with its own icon), addressed by name to whoever wrote. Breaking the seal gives a letter with a reply from somewhere below, eight in order and then any: the field of bells, the drowned library, the drowned hall, the egg orchard, the upside-down sea, the pressing dark, the open eye (or "something below the strata" if the colony has not been), and the unbottom.
+- There is always something wrapped in the reply: 30 to 80 old silver coins, one or two sea pearls, or a pressure charm. Each reply leaves an empty bottle again, so the correspondence can go on. One letter out at a time. All of it is saved.

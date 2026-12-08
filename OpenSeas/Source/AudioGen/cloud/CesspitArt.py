@@ -670,17 +670,22 @@ def caviar():
 
 
 def bottle():
-    # round 604: a green glass bottle with a cork and a rolled note inside, washed up
-    S = 128
-    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([22, 42, 86, 98], 16, fill=(70, 140, 100, 170), outline=OUTLINE, width=4)     # the body, lying down
-    d.rectangle([84, 58, 108, 80], fill=(70, 140, 100, 170), outline=OUTLINE, width=4)                # the neck
-    d.rectangle([106, 60, 118, 78], fill=(176, 130, 80, 255), outline=OUTLINE, width=3)               # the cork
-    d.rounded_rectangle([34, 58, 78, 82], 8, fill=(236, 222, 186, 255), outline=(120, 100, 70, 255), width=2)   # the rolled note
-    d.line([(40, 66), (72, 66)], fill=(150, 130, 100, 255), width=2); d.line([(40, 73), (66, 73)], fill=(150, 130, 100, 255), width=2)
-    d.line([(30, 50), (60, 46)], fill=(220, 255, 230, 200), width=3)                                   # a shine on the glass
-    d.ellipse([16, 92, 34, 104], fill=(230, 220, 190, 160))                                            # a little sand
-    im.save(OUT + 'PitBottle.png')
+    # round 604: a green glass bottle with a cork and a rolled note inside, washed up; round 605: empty, and a reply
+    for name, note, cork in (('PitBottle', True, (176, 130, 80)), ('PitBottleEmpty', False, None), ('PitBottleReply', True, (170, 40, 40))):
+        S = 128
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([22, 42, 86, 98], 16, fill=(70, 140, 100, 170), outline=OUTLINE, width=4)     # the body, lying down
+        d.rectangle([84, 58, 108, 80], fill=(70, 140, 100, 170), outline=OUTLINE, width=4)                # the neck
+        if cork:
+            d.rectangle([106, 60, 118, 78], fill=cork + (255,), outline=OUTLINE, width=3)                 # the cork (sealed red, a reply)
+        if note:
+            d.rounded_rectangle([34, 58, 78, 82], 8, fill=(236, 222, 186, 255), outline=(120, 100, 70, 255), width=2)   # the rolled note
+            d.line([(40, 66), (72, 66)], fill=(150, 130, 100, 255), width=2); d.line([(40, 73), (66, 73)], fill=(150, 130, 100, 255), width=2)
+            if name == 'PitBottleReply':
+                d.ellipse([50, 64, 62, 76], fill=(170, 40, 40, 255), outline=(90, 20, 20, 255))            # a wax seal on the note
+        d.line([(30, 50), (60, 46)], fill=(220, 255, 230, 200), width=3)                                   # a shine on the glass
+        d.ellipse([16, 92, 34, 104], fill=(230, 220, 190, 160))                                            # a little sand
+        im.save(OUT + name + '.png')
 
 
 def eggs():

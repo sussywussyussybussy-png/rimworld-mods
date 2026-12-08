@@ -1652,7 +1652,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitBottle</defName>
     <label>bottle from the cesspit</label>
-    <description>A green glass bottle, corked, washed up at the edge of the crystal water, with a rolled note inside. The cork is old, and the bottle has been under a great deal of water; nobody knows how it came up.</description>
+    <description>A green glass bottle, corked, washed up at the edge of the crystal water, with a rolled note inside. The cork is old, and the bottle has been under a great deal of water; nobody knows how it came up.\n\nOnce read, the empty bottle is kept: thrown back from the beach with a note in it, it may get an answer.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitBottle</texPath>
@@ -1678,6 +1678,75 @@
       </li>
       <li Class="CompProperties_UseEffect">
         <compClass>OpenSeas.CompUseEffect_PitBottle</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 605: writing back (PitBottles.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBottleEmpty</defName>
+    <label>empty bottle from the cesspit</label>
+    <description>The bottle a note from below came in, empty now, the cork kept. Taken to the cesspit's beach, within a few steps of the crystal water, someone can write a note of their own in it and throw it in. Something down there writes back.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBottleEmpty</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Write a note and throw it into the crystal water</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitBottleThrow</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBottleReply</defName>
+    <label>bottle with a reply</label>
+    <description>A bottle washed up on the cesspit's beach with its cork sealed in red wax: a reply to a note the colony threw in. The note inside is addressed by name.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBottleReply</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Break the seal and read the reply</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitBottleReply</compClass>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
