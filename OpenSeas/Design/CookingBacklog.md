@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 430 is a LEVIATHAN round** (the top open idea in the leviathan list, "The horn at the board's cost"). After it, Part 6 goes on with round 431 from the top of the backlog at the bottom.
+**Next: Part 6, round 431** (the top idea in the backlog at the bottom, "Rung too often"). The next
+leviathan round is round 440 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -67,19 +68,20 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 28. ~~**Following the nose.**~~ Done in round 410.
 
 29. ~~**The spared ship's wake.**~~ Done in round 420.
-30. **The horn at the board's cost.** A colonist chosen to blow the horn who is kept from it two dusks running (drafted,
-    asleep, no horn to be had) says so on the board, and the order can be handed to another with one click.
+30. ~~**The horn at the board's cost.**~~ Done in round 430.
 31. **The nose goes to sea.** A colonist with the scraper's nose aboard one of the colony's ships smells the
     slick from the deck at any distance on the map, and the ship's gizmo can steer straight for it.
 32. **The wake's catch at the bar.** A fish landed in a spared ship's wake and served the same night at a sushi bar
     is told of on the plate ("from the wake of the whale"): a quarter star for every diner, half for the critic.
+33. **The horn that was not blown.** If the kin come and nobody blew the horn while the word stood, the whale
+    remembers the silence: its next pass is closer in to shore, and the colony's nets in its path are torn.
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 430: the top idea in the backlog at the bottom** (it is "Rung too often"). Rounds 1 to
-429 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 431: the top idea in the backlog at the bottom** (it is "Rung too often"). Rounds 1 to
+430 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5206,6 +5208,20 @@ Check: a bar pouring sake with one bottle left: when it is poured the note and m
 
 Built: Runner() picks who fetches a plate when the dinner bell rings: the apprentice if awake, free on the map, not drafted, starving or already hauling or cooking; otherwise the host as before. DinnerBell searches, reserves and gives the haul job to that runner ("Running for it" over the apprentice), so the host stays at the counter.
 Check: a bar with a dinner bell and an apprentice; a plate a diner waits for finished at a far stove: the bell rings and the apprentice, not the host, carries it up.
+
+### Round 430 (leviathan round), the horn at the board's cost
+
+Built:
+- `Leviathan.cs`: `hornMissed`, `hornMissDay`, `hornWatchDay`, `hornWhy` (saved). `HornOrder` notes the reason the
+  chosen colonist could not blow the horn in the dusk window (away, downed, drafted, not in their right mind,
+  asleep, no horn, no shore), and when dusk passes (22h) without it, counts a missed dusk. At two, a message, and
+  the kin line on the board says so with the reason. `HornStalled`, `HandHornOn` (the best other colonist: awake,
+  free, nearest a horn). `ChooseHorn` starts the count again.
+- `CatchBoard.cs`: "Hand the horn on" beside "Blow the horn" once the order has stalled.
+
+Check:
+- With the kin's word standing, choose a colonist and keep them drafted through two dusks: the message and the
+  board line ("drafted"); "Hand the horn on" passes the order to someone else, who blows it the next dusk.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

@@ -764,6 +764,14 @@ namespace OpenSeas
                         if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
                     }
                 };
+                if (hs.HornStalled)       // THE HORN AT THE BOARD'S COST
+                    yield return new Command_Action
+                    {
+                        defaultLabel = "Hand the horn on",
+                        defaultDesc = hs.hornChosen.LabelShort + " has been kept from blowing the horn " + hs.hornMissed + " dusks running. Give the order to whoever is best placed to do it tonight: awake, free, and nearest a shell horn.",
+                        icon = readIcon,
+                        action = delegate { hs.HandHornOn(); }
+                    };
             }
             List<ThingDef> slipFish = null;
             try { slipFish = DiveFish(Map); } catch (Exception) { }
