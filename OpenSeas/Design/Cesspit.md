@@ -153,8 +153,8 @@ What it means for the build:
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
-    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, building,
-    `PitLighthouse.cs`). Next, in this order: **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
+    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, built,
+    `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). Next, in this order: **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
     lifeguard's chair with something in it), **the drowned department store** (750: escalators
     that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement).
     Strike as built and add more.
@@ -655,6 +655,7 @@ What it means for the build:
 - Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one.
 - Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks.
 - Round 738 ideas: at a round number of steps (150, 200) something new is at the bottom, a second lamp room below the first; a colonist who counts and gets a different number from the keeper's log, and the log corrects itself; the steps counted at home, a stair built down into the cesspit that is one step longer every season.
+- Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it.
 
 ## Done
 
@@ -1837,3 +1838,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 738, Counting the steps behind a stair eel: always one more than last time
 - Counting the steps. By day, a diver who keeps beside a stair eel (within 3) for two looks follows it down a spiral stair, counting, once a dive. There are 112 steps plus one for every count before: always one more than the last time anyone counted (PitLog.stairSteps, kept forever).
 - The count floats up over the diver, a message gives it and the last count, they get "counted the lighthouse steps" (+2), and the keeper's log notes it ("I make it 117 too. It was 116."). The stair eel's description mentions it.
+
+### Round 739, Relieved of duty: the keeper hands over the light, a telescope, and home lamps sweep further
+- Relieved of duty, the drowned lighthouse's finale. When the keeper's log reaches twelve entries (from dives, trimmed wicks and counted steps), the next descent to the lamp, once ever, finds one more entry: the keeper relieved of duty by the colony, by name ("The light is theirs now. Keep it lit. Mind the wrecker. Count the steps.").
+- That gives a letter, "the light is ours" (+5) for every colonist, and the keeper's brass telescope (OS_PitKeeperTelescope: a decorative building on a tripod, beauty 28, minified, in the diver's pack) with a card, FOR THE NEW KEEPERS.
+- From then on, every lighthouse lamp at home sweeps 28 cells instead of 18.
+- The lighthouse is struck in the strata plan as built. Next is the drowned lido at 740.

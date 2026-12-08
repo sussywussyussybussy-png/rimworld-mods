@@ -1725,6 +1725,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LightIsOurs</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the light is ours</label>
+        <description>The keeper of the drowned lighthouse has written in the log that we're relieved of... no, that HE'S relieved of duty, by us. The light at the bottom of the sea is ours to keep now. Mind the wrecker. Count the steps.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4219,6 +4231,37 @@
       <Beauty>30</Beauty>
       <Mass>3</Mass>
       <MarketValue>800</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 739: the drowned lighthouse keeper's telescope (PitLighthouse); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitKeeperTelescope</defName>
+    <label>keeper's telescope</label>
+    <description>An old brass telescope on a wooden tripod, polished bright, the eyepiece worn smooth by one eye over a very long time, left by the lamp at the bottom of the drowned lighthouse with a card: FOR THE NEW KEEPERS. It was the keeper's, before the colony was relieved... before the keeper was relieved by the colony.\n\nBeautiful in a room, and something to look out of.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperTelescope</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>28</Beauty>
+      <Mass>6</Mass>
+      <MarketValue>850</MarketValue>
     </statBases>
     <size>(1,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>

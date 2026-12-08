@@ -2399,6 +2399,35 @@ def wicklight():
     im.save(OUT + 'PitWickLight.png')
 
 
+def keepertelescope():
+    # round 739: a brass telescope on a wooden tripod, angled up to the right, three tapering brass sections with dark
+    # rings, a lens glint at the big end, a little eyepiece at the small end
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for (x0, x1) in ((64, 34), (64, 94), (64, 66)):                                                       # tripod legs
+        d.line([(64, 70), (x1, 120)], fill=OUTLINE, width=8); d.line([(64, 70), (x1, 120)], fill=(130, 90, 50, 255), width=4)
+    d.ellipse([58, 64, 70, 76], fill=(110, 76, 42, 255), outline=OUTLINE, width=2)
+    import math
+    ang = math.radians(-28)
+    ux, uy = math.cos(ang), math.sin(ang)
+    px, py = -uy, ux
+    def seg(t0, t1, w0, w1, col):
+        cx, cy = 64, 70
+        pts = [(cx + ux * t0 + px * w0, cy + uy * t0 + py * w0), (cx + ux * t1 + px * w1, cy + uy * t1 + py * w1),
+               (cx + ux * t1 - px * w1, cy + uy * t1 - py * w1), (cx + ux * t0 - px * w0, cy + uy * t0 - py * w0)]
+        d.polygon(pts, fill=col, outline=OUTLINE)
+    seg(-44, -18, 5, 7, (200, 160, 70, 255))
+    seg(-20, 14, 8, 10, (214, 176, 80, 255))
+    seg(12, 50, 11, 13, (226, 190, 90, 255))
+    for t in (-18, 13, 50):
+        cx, cy = 64 + ux * t, 70 + uy * t
+        d.line([(cx + px * 13, cy + py * 13), (cx - px * 13, cy - py * 13)], fill=(90, 66, 30, 255), width=3)
+    ex, ey = 64 + ux * 50, 70 + uy * 50
+    d.ellipse([ex - 6, ey - 12, ex + 6, ey + 12], fill=(190, 220, 240, 255), outline=OUTLINE, width=2)
+    d.line([(ex - 2, ey - 6), (ex + 1, ey - 9)], fill=(255, 255, 255, 255), width=2)
+    im.save(OUT + 'PitKeeperTelescope.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2427,5 +2456,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

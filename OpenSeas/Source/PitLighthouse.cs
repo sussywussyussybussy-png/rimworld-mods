@@ -39,6 +39,10 @@
 //  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair eel (within Reach + 1) EelLooks looks
 //    goes down with it, counting, once a dive (stepsCounted): there are BaseSteps + PitLog.stairSteps steps, one more
 //    than the last time anyone counted, every time. "counted the lighthouse steps" (+2), and the keeper's log notes it.
+//  - RELIEVED OF DUTY (round 739, the finale). When the keeper's log reaches ReliefEntries entries, once ever
+//    (PitLog.keeperRelieved), the keeper writes one more: relieved of duty, the light is the colony's now. A letter,
+//    "the light is ours" (+5) for every colonist, the keeper's brass telescope (OS_PitKeeperTelescope, minified, with
+//    the diver), and from then on every lighthouse lamp at home sweeps RelievedSweep instead of Sweep.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +56,8 @@ namespace OpenSeas
         public const string Key = "Lighthouse", StairDef = "OS_PitFeature_SpiralStair", KeeperDef = "Fish_Pit_Lightkeeper";
         public const float Reach = 1.5f;
         public const int DownLooks = 2, Dazzle = 900;
+        public const int ReliefEntries = 12;
+        public const string TelescopeDef = "OS_PitKeeperTelescope";
         public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
@@ -121,6 +127,8 @@ namespace OpenSeas
                     try { Write(p, map, dazzled); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's log: " + e, 81224120); }
                 }
+                try { Relief(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper relieved: " + e, 81224125); }
                 Messages.Message(p.LabelShort + " has gone down a spiral stair in the drowned lighthouse, round and round, down, not up, to the bottom, and there is the lamp: lit, behind its great ringed glass, turning, slowly." + (dazzled > 0 ? " Its beam went out over the whole layer and round, and everything that hunts out there stopped dead in it, dazzled (" + dazzled + ")." : mem.lampDazzled ? " Its beam goes over them and away." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -341,6 +349,26 @@ namespace OpenSeas
             return 0f;
         }
 
+        // ---------------------------------------------------------------- relieved of duty (round 739)
+        static void Relief(Pawn p, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.keeperRelieved || log.keeperLog.Count < ReliefEntries) return;
+            log.keeperRelieved = true;
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            log.keeperLog.Add("Last entry. Relieved of duty, after a long time, by " + col + ", who came down the stair " + (log.keeperLog.Count - 1) + " times and never once let the lamp go out. The light is theirs now. Keep it lit. Mind the wrecker. Count the steps. - the Keeper");
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_LightIsOurs");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TelescopeDef);
+            if (def != null)
+            {
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("Relieved of duty", "At the bottom of the stair in the drowned lighthouse, by the lamp, the keeper's log was open at a new page, and the ink was still wet, and this time the entry was longer:\n\n\"" + log.keeperLog[log.keeperLog.Count - 1] + "\"\n\nOn the shelf beside it, where the logbook had lain, was a brass telescope, old and polished, and a card: FOR THE NEW KEEPERS. " + p.LabelShort + " has it.\n\nThe lamp is still turning. It will go on turning. And from now on, every lighthouse lamp the colony has at home throws its beam further.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         public static string LogText()
         {
             PitLog log = PitLog.Get;
@@ -392,7 +420,7 @@ namespace OpenSeas
     // A little lighthouse at home (round 736): at night, once an hour, its beam goes round and dazzles any hostile in reach.
     public class Building_PitLighthouseLamp : Building
     {
-        public const float Sweep = 18f;
+        public const float Sweep = 18f, RelievedSweep = 28f;
         public const int HomeDazzle = 300, DuskHour = 20, DawnHour = 6;
         int lastHour = -1;
 
@@ -415,11 +443,13 @@ namespace OpenSeas
                 lastHour = hour;
                 MoteMaker.ThrowText(DrawPos, Map, "*the beam goes round*", 3f);
                 int n = 0;
+                PitLog log = PitLog.Get;
+                float reach = log != null && log.keeperRelieved ? RelievedSweep : Sweep;
                 var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
                 for (int i = 0; i < all.Count; i++)
                 {
                     Pawn p = all[i];
-                    if (p.Dead || p.Downed || !p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, Sweep)) continue;
+                    if (p.Dead || p.Downed || !p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, reach)) continue;
                     p.stances.stunner.StunFor(HomeDazzle, this, false, false, false);
                     MoteMaker.ThrowText(p.DrawPos, Map, "*dazzled*", 3f);
                     n++;

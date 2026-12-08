@@ -50,7 +50,8 @@ namespace OpenSeas
         public List<string> stationsSeen = new List<string>();                      // the drowned line's stations spotted, ever (PitStation, round 729)
         public bool lineDone;
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
-        public int stairSteps;                                                      // times the drowned lighthouse's steps have been counted (round 738)
+        public int stairSteps;
+        public bool keeperRelieved;                                                 // the drowned lighthouse's keeper has handed over the light (round 739)                                                      // times the drowned lighthouse's steps have been counted (round 738)
         public bool stationCat;                                                     // the drowned train's cat has got off and come home (PitStation, round 728)
         public bool paradeDone;                                                     // the drowned menagerie's last parade has gone round (PitMenagerie, round 719)                                                       // ... and the big wheel has stopped for them                                                   // letters sorted in the drowned post office, ever: a mailbag every twentieth (round 697)
         public int company;                                                         // the drowned company's visits: 1 at seven plays, 2 at the full season
@@ -109,6 +110,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref paradeDone, "osPitLogParadeDone", false);
             Scribe_Values.Look(ref stationCat, "osPitLogStationCat", false);
             Scribe_Values.Look(ref stairSteps, "osPitLogStairSteps", 0);
+            Scribe_Values.Look(ref keeperRelieved, "osPitLogKeeperRelieved", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);
             if (keeperLog == null) keeperLog = new List<string>();
             Scribe_Collections.Look(ref stationsSeen, "osPitLogStationsSeen", LookMode.Value);
