@@ -14,6 +14,9 @@
 //    room at night sleeps soundly (CompPitBlanket; "slept under a drowned blanket", +3).
 //  - THE NURSEMAID, ALIVE (round 682). At night, while she is on the layer and up, the bogey sharks stay asleep
 //    (kept stunned) and a cradle rocks in one look, not three. A letter the first time (toldNursemaid).
+//  - THE NURSEMAID, DEAD (round 683). Butchered, she leaves her whiskers (OS_PitNursemaidWhiskers, PitKeepsakes),
+//    bound into a brush: used, it hums her tune, and every manhunting animal within eighteen cells of the user stops
+//    (CompUseEffect_PitWhiskers); once a day (CompPitWhiskers). Works anywhere, not used up.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -44,6 +47,63 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitBlanket : CompProperties { public CompProperties_PitBlanket() { compClass = typeof(CompPitBlanket); } }
+
+    // the nursemaid's whiskers, bound into a little brush (round 683): drawn through the air at home it hums her tune,
+    // and every animal within Calm cells that is manhunting stops, and goes back to being an animal; colony animals
+    // and the colonist's own are soothed (a thought for the user). Once a day (CompPitWhiskers.last).
+    public class CompPitWhiskers : ThingComp
+    {
+        public int last = -999999;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref last, "osWhiskersLast", -999999);
+        }
+
+        public bool Ready { get { return Find.TickManager.TicksGame - last >= GenDate.TicksPerDay; } }
+
+        public override string CompInspectStringExtra() { return Ready ? "Ready: it will hum." : "It has hummed today; tomorrow it will again."; }
+    }
+
+    public class CompProperties_PitWhiskers : CompProperties { public CompProperties_PitWhiskers() { compClass = typeof(CompPitWhiskers); } }
+
+    public class CompUseEffect_PitWhiskers : CompUseEffect
+    {
+        public const float Calm = 18f;
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitWhiskers w = parent.TryGetComp<CompPitWhiskers>();
+            if (w != null && !w.Ready) return "It has hummed already today.";
+            if (p.MapHeld == null) return false;
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitWhiskers w = parent.TryGetComp<CompPitWhiskers>();
+                if (w != null) w.last = Find.TickManager.TicksGame;
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                int calmed = 0;
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (x.Dead || !x.RaceProps.Animal || !x.Position.InHorDistOf(usedBy.Position, Calm) || !x.InMentalState) continue;
+                    if (x.MentalStateDef != MentalStateDefOf.Manhunter && x.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                    x.MentalState.RecoverFromState();
+                    calmed++;
+                }
+                PitThoughts.Give(usedBy, "OS_PitThought_Whiskers");
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*hmm, hmm-hmm*", 4f);
+                Messages.Message(usedBy.LabelShort + " has drawn the nursemaid's whiskers slowly through the air, and they hummed, very low, the drowned nursery's lullaby. " + (calmed == 0 ? "Nothing near was angry, but every animal in earshot lay down for a moment." : (calmed == 1 ? "An animal that was hunting them" : calmed + " animals that were hunting them") + " stopped, and blinked, and wandered off, " + (calmed == 1 ? "an animal" : "animals") + " again."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursemaid's whiskers: " + e, 81224072); }
+        }
+    }
 
     public static class PitNursery
     {
@@ -97,7 +157,7 @@ namespace OpenSeas
         // them so they rock, and the bogey sharks stay asleep under them (kept stunned, a little at a time, while she is
         // there), and a diver rocking a cradle needs only one look, she is humming the tune already. A letter the first
         // time (toldNursemaid).
-        public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark";
+        public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark", WhiskersDef = "OS_PitNursemaidWhiskers";
         public const int Hush = 400;
 
         static FishPawn Nursemaid(Map map)

@@ -1342,6 +1342,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Whiskers</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>hummed with the nursemaid's whiskers</label>
+        <description>I drew the old seal's whiskers through the air and they hummed her song. Everything went quiet and kind. It's hard to stay angry after that, even for an animal.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9508,6 +9520,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
     <comps>
       <li Class="OpenSeas.CompProperties_PitBlanket" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 683: the nursemaid's whiskers (PitKeepsakes, PitNursery) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNursemaidWhiskers</defName>
+    <label>nursemaid's whiskers</label>
+    <description>A bunch of long pale whiskers from the nursemaid, the vast old grey seal of the drowned nursery, bound at one end with a strip of faded blanket into a little brush. Drawn slowly through the air, they hum, very low, the lullaby the nursery's eels hum.\n\nAny colonist can use them, once a day: every animal within eighteen cells that is hunting people stops, and goes back to being an animal. They are not used up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNursemaidWhiskers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>2</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitWhiskers" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Hum the nursemaid's lullaby</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitWhiskers</compClass>
+      </li>
     </comps>
   </ThingDef>
 

@@ -526,6 +526,8 @@ What it means for the build:
 - The bogey shark, dead: its teeth under a child's pillow, and the child is never afraid of the dark again.
 - The nursemaid, dead: her whiskers, which make a brush that soothes any animal at home it is used on.
 - A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.
+- The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark (no dark-room mood penalty).
+- A rocking horse in the nursery that a diver can ride a little way across the floor.
 
 ## Done
 
@@ -1447,3 +1449,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 682, The nursemaid
 - The nursemaid, alive (PitNursery.Rounds): at night, while the nursemaid is on the drowned nursery's layer and up, she goes from cradle to cradle humming ("*hmm, hmm-hmm*"), the bogey sharks stay asleep under the cradles (kept stunned a little at a time while she is there), and a diver rocking a cradle needs only one look, not three. A letter the first time ("The nursemaid"; PitMapMemory.toldNursemaid).
+
+### Round 683, The nursemaid's whiskers
+- The nursemaid, dead: butchered, she leaves her whiskers (OS_PitNursemaidWhiskers, PitKeepsakes), a fan of long pale whiskers bound with a strip of faded blanket into a brush.
+- Used (CompUseEffect_PitWhiskers), anywhere, they hum the drowned nursery's lullaby: every manhunting animal within eighteen cells of the user stops and goes back to being an animal (Manhunter and ManhunterPermanent both end). "hummed with the nursemaid's whiskers" (+2) for the user. Once a day (CompPitWhiskers.last, shown in the inspect pane); not used up. A defence against manhunter packs.
+- Icon: the pale whiskers fanned out from a cream binding with a yellow stitch.
