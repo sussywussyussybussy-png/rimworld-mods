@@ -81,6 +81,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the uncalled-for: " + e, 81224031); }
             try { PitLost.Graves(); }        // a lost thing on its owner's grave (PitLost.cs, round 633)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost thing on a grave: " + e, 81224024); }
+            try { PitStage.Company(); }        // the drowned company on the beach (PitStage.cs, round 657)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned company: " + e, 81224050); }
             try { PitStage.Dusk(); }        // the diva's song at dusk (PitStage.cs, round 652)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the diva's song at dusk: " + e, 81224044); }
             try { PitAquarium.Noon(); }        // the last exhibit at noon (PitAquarium.cs, round 628)

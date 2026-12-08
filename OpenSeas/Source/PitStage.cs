@@ -46,6 +46,11 @@
 //    curtain jelly during the interval is handed a little tub of drowned ice cream (OS_PitIntervalIce: sea salt and
 //    something green, with a flat wooden spoon; good to eat, a little joy), once a dive (PitMapMemory.iced). It melts
 //    in a day unless it is kept frozen.
+//  - THE DROWNED COMPANY (round 657, Company). Every programme handed out adds its play to the colony's collection
+//    (PitLog.plays; a message for each new one, "6 of 14"). At seven different plays the drowned theatre's company
+//    comes up: that evening at eight, on the cesspit's beach, they perform for the whole colony, every colonist awake
+//    there gets "the drowned company came to us" (+6 for three days) and some recreation, and a letter. At all
+//    fourteen, the full season, a gala: the same, but the diva sings from the crystal water too (+10 for five days).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -271,11 +276,46 @@ namespace OpenSeas
             if (c != null) c.play = Plays[Rand.Range(0, Plays.Length)];
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(usher.DrawPos, map, "*a programme*", 2.5f);
+            PitLog log = PitLog.Get;
+            if (log != null && c != null && !log.plays.Contains(c.play))
+            {
+                log.plays.Add(c.play);
+                Messages.Message("A new play for the colony's collection of drowned theatre programmes: " + c.play + " (" + log.plays.Count + " of " + Plays.Length + ")." + (log.plays.Count == 7 ? " That is half a season. Word of it will have got round, down there." : log.plays.Count == Plays.Length ? " The whole season." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
             if (!mem.toldProgramme)
             {
                 mem.toldProgramme = true;
                 Messages.Message("An usherfish has swum up to " + p.LabelShort + " and pressed a damp printed sheet into their hand: the programme for tonight's show, " + (c != null ? c.play : "a play") + ". Somebody performing it on the stage would do well to have read it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // the drowned company comes up and performs on the beach, at half a season and at the full one (round 657)
+        public static void Company()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            int due = log.plays.Count >= Plays.Length ? 2 : log.plays.Count >= 7 ? 1 : 0;
+            if (due <= log.company) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null || GenLocalDate.HourOfDay(m) != 20) return;
+            log.company = due;
+            bool gala = due == 2;
+            IntVec3 c;
+            if (!CellFinder.TryFindRandomCell(m, x => CesspitFish.IsCrystal(x, m), out c)) c = m.Center;
+            FleckMaker.WaterSplash(c.ToVector3Shifted(), m, 5f, 8f);
+            MoteMaker.ThrowText(c.ToVector3Shifted(), m, gala ? "*the gala*" : "*the drowned company*", 5f);
+            int n = 0;
+            foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Awake()) continue;
+                PitThoughts.Give(p, gala ? "OS_PitThought_Gala" : "OS_PitThought_Company");
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(gala ? 0.5f : 0.35f, JoyKindDefOf.Social);
+                n++;
+            }
+            string text = gala
+                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the curtain jellies hanging in the crystal water like a proscenium, footlight snails all along the shore, the prompt crab on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
+                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, curtain jellies, a prompt crab on a rock, footlight snails along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
+            Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, new LookTargets(new TargetInfo(c, m)));
         }
 
         // the play on a programme the diver is carrying, or null

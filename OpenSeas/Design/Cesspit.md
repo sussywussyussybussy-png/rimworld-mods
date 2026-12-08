@@ -473,6 +473,8 @@ What it means for the build:
 - The play on the programme deciding which creatures come to watch.
 - The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.
 - Selling the colony's sushi at the interval from a tray.
+- After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
+- A colonist joining the drowned company and going down for good.
 
 ## Done
 
@@ -1270,3 +1272,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The interval (PitStage.Interval): at noon on the drowned theatre layer the curtain jellies sink (motes) and the house lights come up; a message once a day when it begins.
 - During that hour, a diver within three steps of a curtain jelly is handed an interval ice cream, once a dive (PitMapMemory.iced), into their pocket.
 - OS_PitIntervalIce (new food and art): a waxed-paper tub of sea-salt and something-green ice cream with a wooden spoon. Tasty raw, a little joy, a little nutrition. It melts (rots) in a day unless kept frozen.
+
+### Round 657, The drowned company
+- The colony's collection of programmes (PitLog.plays): every programme an usherfish hands out with a play the colony has not had before is added, with a message ("6 of 14"; at seven, "half a season").
+- The drowned company (PitStage.Company, hourly surface tick, ErrorOnce 81224050): once the colony has seven different plays, that evening at eight the theatre's creatures come up the cesspit and play on the beach. Every awake colonist on the surface map gets "the drowned company came to us" (+6 for three days) and recreation; a letter.
+- At all fourteen plays, the gala: the whole season played through the night, and the diva rises from the crystal water and sings ("the gala on the beach", +10 for five days). Each visit happens once (PitLog.company).

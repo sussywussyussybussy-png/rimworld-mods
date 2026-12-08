@@ -1176,6 +1176,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Company</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the drowned company came to us</label>
+        <description>The creatures of a theatre at the bottom of the sea came all the way up the cesspit to put on a play for us on the beach. I have no idea what it was about. I laughed until I cried.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Gala</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the gala on the beach</label>
+        <description>All night the drowned theatre played for us on the beach, every play they have, and at the end a great white whale rose out of the water and sang. I will be telling people about this when I am very old.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
