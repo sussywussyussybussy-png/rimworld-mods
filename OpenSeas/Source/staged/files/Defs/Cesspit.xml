@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_PlanetariumShow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the planetarium show</label>
+        <description>I watched the seven o'clock show in a drowned planetarium. A voice told the story of a constellation in a sky that never was. I knew it was a recording. I still wanted to know what happened next.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SeaMoon</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

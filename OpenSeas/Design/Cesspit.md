@@ -737,6 +737,9 @@ What it means for the build:
 - The piece of the moon pulling at water: set beside a well or a fishing spot at home, it brings a "tide" that improves fishing nearby
 - Moonlit gardens: plants within its light at night keep growing as if it were day
 - The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home
+- A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded
+- The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)
+- The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most
 
 ## Done
 
@@ -2049,3 +2052,7 @@ While it hangs there, no blackout shark hunts anyone (a new check in PitHunt). B
 ### Round 765, A piece of the moon
 A piece of the moon: the crater whale, butchered, leaves a round pale pocked stone (a new item with its own icon, with a soft white glow) that gives off moonlight wherever it is set down (glow radius 5) and is beautiful (Beauty 25, worth 400).
 The crater whale's description says so.
+
+### Round 766, The planetarium show
+The show: at seven in the evening, once a dive, the drowned planetarium's projectors dim and a voice from the dome tells the story of a constellation the colony has not seen yet, with one of six endings, while its stars are drawn across the dome. It counts as seen, every diver on the layer is "the planetarium show" (+2), and it can bring the celestial globe if that was the sixth.
+The globe gift was moved into its own method so both the projectors and the show can give it.

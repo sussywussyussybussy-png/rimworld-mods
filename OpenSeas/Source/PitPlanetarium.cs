@@ -26,6 +26,9 @@
 //    hunts anyone (Moonlit, from PitHunt): a hole in the sky is no use with the moon up.
 //  - A PIECE OF THE MOON (round 765). The crater whale, butchered (PitKeepsakes), leaves a piece of the moon
 //    (OS_PitMoonPiece): a pale pocked stone that gives off moonlight, wherever it is set down, and is beautiful.
+//  - THE SHOW (round 766). At ShowHour, once a dive (showOn), the projectors dim and a voice from the dome tells the
+//    story of a constellation the colony has not seen (Endings close it), while it is drawn across the dome: every
+//    diver on the layer sees it (it counts as seen) and is "the planetarium show" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,7 +41,16 @@ namespace OpenSeas
     {
         public const string Key = "Planetarium", ProjectorDef = "OS_PitFeature_StarProjector", Carpet = "OS_PitDomeCarpet", WhaleDef = "Fish_Pit_CraterWhale";
         public const float Reach = 1.5f;
-        public const int LookLooks = 2;
+        public const int LookLooks = 2, ShowHour = 19;
+        static readonly string[] Endings =
+        {
+            "and nobody has ever said what happened after that, and the stars do not say either",
+            "and that is why, on clear nights in the sky that never was, the fishermen would not put out",
+            "and the children of the sky that never was were told it at bedtime, and slept well",
+            "and they say it will happen again, when the projector stops turning, which it never will",
+            "and it was the first thing anyone there ever learned to find, and the last thing they forgot",
+            "and the voice stopped there, as if it had been about to say more, and had thought better of it",
+        };
         public const string MeteorDef = "Fish_Pit_MeteorEel";
         public const float WishSight = 9f;
         public const string UsherDef = "Fish_Pit_UsherCrab", DomeJellyDef = "Fish_Pit_DomeJelly";
@@ -88,6 +100,12 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
             if (def == null) return;
+            if (!mem.showOn && GenLocalDate.HourOfDay(map) == ShowHour)
+            {
+                mem.showOn = true;
+                try { Show(map, Projectors(map)); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium show: " + e, 81224149); }
+            }
             if (!mem.moonRose && Whale(map) != null)
             {
                 mem.moonRose = true;
@@ -127,18 +145,7 @@ namespace OpenSeas
             bool fresh = log != null && !log.skySeen.Contains(Name(c));
             if (fresh) log.skySeen.Add(Name(c));
             if (fresh) PitThoughts.Give(p, "OS_PitThought_NeverSky");
-            if (log != null && !log.neverGlobe && log.skySeen.Count >= GlobeAt)
-            {
-                log.neverGlobe = true;
-                ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
-                if (gd != null)
-                {
-                    Thing g = ThingMaker.MakeThing(gd, gd.MadeFromStuff ? GenStuff.DefaultStuffFor(gd) : null);
-                    Thing mini = gd.Minifiable ? MinifyUtility.MakeMinified(g) : g;
-                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
-                    Find.LetterStack.ReceiveLetter("The celestial globe", "When " + p.LabelShort + " looked down again from the dome of the drowned planetarium there was an usher crab at their feet, and behind it, on a little trolley, a globe: dark blue, on a brass stand, a globe not of a world but of a sky, the sky that never was, with its constellations drawn on it in gold. Some of them. The ones the colony has seen. The rest are blank, waiting.\n\n" + p.LabelShort + " has it. At home, it fills in as the colony sees more of the sky; and near a sushi bar it is a thing to dine by.", LetterDefOf.PositiveEvent, new LookTargets(p));
-                }
-            }
+            GlobeCheck(p, map, log);
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
@@ -252,6 +259,51 @@ namespace OpenSeas
                     if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
                 }
                 if (!came) Messages.Message(p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the show (round 766)
+        static List<Thing> Projectors(Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
+            return def == null ? new List<Thing>() : map.listerThings.ThingsOfDef(def);
+        }
+
+        static void Show(Map map, List<Thing> projectors)
+        {
+            PitLog log = PitLog.Get;
+            var unseen = new List<string>();
+            for (int i = 0; i < Constellations.Length; i++)
+                if (log == null || !log.skySeen.Contains(Name(Constellations[i]))) unseen.Add(Constellations[i]);
+            string c = unseen.Count > 0 ? unseen.RandomElement() : Constellations[Rand.Range(0, Constellations.Length)];
+            bool fresh = log != null && !log.skySeen.Contains(Name(c));
+            if (fresh) log.skySeen.Add(Name(c));
+            for (int i = 0; i < projectors.Count; i++) MoteMaker.ThrowText(projectors[i].DrawPos, map, "*" + Name(c) + "*", 5f);
+            var watched = new List<string>();
+            Pawn first = null;
+            foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (d.Downed) continue;
+                PitThoughts.Give(d, "OS_PitThought_PlanetariumShow");
+                watched.Add(d.LabelShort);
+                if (first == null) first = d;
+            }
+            if (first != null && log != null) GlobeCheck(first, map, log);
+            string ending = Endings[Rand.Range(0, Endings.Length)];
+            Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed, the dome went dark, and a voice came down out of it, warm and slow, like a recording played a great many times: \"This is " + Name(c) + ". " + Meaning(c).CapitalizeFirst() + ", " + ending + ".\" And the stars of it were drawn across the dome, one by one, and joined up." + (watched.Count > 0 ? " " + string.Join(", ", watched.ToArray()) + (watched.Count == 1 ? " watched it from a tip-up seat." : " watched it from the tip-up seats.") : "") + (fresh && log != null ? " The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + "." : ""), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void GlobeCheck(Pawn p, Map map, PitLog log)
+        {
+            if (log == null || log.neverGlobe || log.skySeen.Count < GlobeAt) return;
+            log.neverGlobe = true;
+            ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
+            if (gd != null)
+            {
+                Thing g = ThingMaker.MakeThing(gd, gd.MadeFromStuff ? GenStuff.DefaultStuffFor(gd) : null);
+                Thing mini = gd.Minifiable ? MinifyUtility.MakeMinified(g) : g;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                Find.LetterStack.ReceiveLetter("The celestial globe", "When " + p.LabelShort + " looked down again from the dome of the drowned planetarium there was an usher crab at their feet, and behind it, on a little trolley, a globe: dark blue, on a brass stand, a globe not of a world but of a sky, the sky that never was, with its constellations drawn on it in gold. Some of them. The ones the colony has seen. The rest are blank, waiting.\n\n" + p.LabelShort + " has it. At home, it fills in as the colony sees more of the sky; and near a sushi bar it is a thing to dine by.", LetterDefOf.PositiveEvent, new LookTargets(p));
             }
         }
 
