@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// PRICE WAR ON THE RIVAL (priceWarDay, priceWarDays; RivalPriceWar in BarTick). While the feud with the rival bar runs (it has a name
+// and the feud is not over), a bar with a signboard whose chalked price for the dish of the house is below that
+// dish's plain worth (CHALKED PRICE) takes custom from the rival: once a day, at some hour the bar is open with the
+// price that low, the rival's standing falls by one, and the first day of each run a message says the town has
+// noticed. The inspect pane counts the days the price has held. It costs nothing else: the cheap plates are the cost.
+// (A PRICE WAR, above, is the colony's own bars undercutting each other; this is against the rival.)
+//
 // RUBBED OUT (houseOut, set in BarTick beside HouseCheck; BarMap.MapComponentOnGUI; in Finished). While the bar is
 // open and its dish of the house is not in the stock ring (sold out, or not made yet), the chalked price under the
 // signboard is drawn struck through in red with "sold out" under it, until a plate is back. A walk-in (not a
@@ -4634,6 +4641,8 @@ namespace OpenSeas
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
+            Scribe_Values.Look(ref priceWarDay, "priceWarDay", -1);
+            Scribe_Values.Look(ref priceWarDays, "priceWarDays");
             Scribe_Collections.Look(ref seasonRegs, "seasonRegs", LookMode.Reference);
             Scribe_Collections.Look(ref seasonFrom, "seasonFrom", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (seasonRegs == null) seasonRegs = new List<Pawn>(); if (seasonFrom == null) seasonFrom = new List<int>(); while (seasonFrom.Count < seasonRegs.Count) seasonFrom.Add(-1); for (int si = seasonRegs.Count - 1; si >= 0; si--) if (seasonRegs[si] == null) { seasonRegs.RemoveAt(si); seasonFrom.RemoveAt(si); } while (seasonFrom.Count > seasonRegs.Count) seasonFrom.RemoveAt(seasonFrom.Count - 1); }
@@ -6080,6 +6089,21 @@ namespace OpenSeas
             MoteMaker.ThrowText(cook.DrawPos, Map, "Names the cuts", new Color(1f, 0.92f, 0.75f), 4f);
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Nose to tail", new Color(1f, 0.92f, 0.75f), 3f);
             return true;
+        }
+        // PRICE WAR ON THE RIVAL
+        public int priceWarDay = -1, priceWarDays;
+        public bool PriceUnderWorth { get { return house != null && Spawned && ChalkPrice < house.BaseMarketValue; } }
+        void RivalPriceWar()
+        {
+            int today = GenDate.DaysPassed;
+            if (priceWarDay == today || !open || !Hours || BanquetOn || house == null || !BarProgress.SignNear(this)) return;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.feudOver || w.rivalName.NullOrEmpty() || !PriceUnderWorth) return;
+            bool running = priceWarDay == today - 1;
+            priceWarDay = today;
+            priceWarDays = running ? priceWarDays + 1 : 1;
+            w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 1f);
+            if (!running) Messages.Message("The town has noticed that " + Label + " is selling its " + house.label + " for " + ChalkPrice + " silver, below what it is worth. Custom is drifting away from " + Rival.Name() + ": its standing will fall a little each day the price holds (now " + w.rivalStanding.ToString("0") + ").", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
         // RUBBED OUT (not saved: looked at again within seconds)
         public bool houseOut;
@@ -8190,6 +8214,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { RivalPriceWar(); }      // PRICE WAR ON THE RIVAL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the price war on the rival: " + e, 81223879); }
             try { SeasonalCall(); }      // SEASONAL REGULAR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the seasonal regular: " + e, 81223876); }
             try { WelcomeBack(); }      // WELCOME BACK
@@ -12704,6 +12730,7 @@ if (BarProgress.FishOfDay != null)
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
+            if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
             if (lemons > 0) sb.AppendLine("Fried plates with citron squeezed over at the bar: " + lemons + ".");      // LEMON ON THE SIDE
             if (sakeHand != null && sakeHand == apprentice) sb.AppendLine(sakeHand.LabelShort + " is the sake hand: pairings they pour are half a star better.");      // SOMMELIER
             else if (apprentice != null && pairFor == apprentice && pairPoured > 0) sb.AppendLine(apprentice.LabelShort + " has poured " + pairPoured + " of the " + SakeHandPours + " pairings to be named the sake hand.");
