@@ -10,7 +10,10 @@
 //
 // ON THE BAR'S MENU (round 592): a diner at the sushi bar served a dish of a rare visitor marks it a star higher
 // ("a dish of the golden manta, which hardly anybody alive has eaten") and tips 30% more; but the drifting eye's
-// dish costs half a star, for it looks back. From the bar's review (SushiBar.cs, beside the reviewers' judgement)
+// dish costs half a star, for it looks back.
+//
+// THE PUMICE PUFFER (round 593): only for a skilled cook. A dish of it below excellent may poison whoever eats it
+// (35%: food poisoning). From the bar's review (SushiBar.cs, beside the reviewers' judgement)
 // and its tip. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,10 +63,23 @@ namespace OpenSeas
             return c != null && PitBiomes.IsRare(c.defName) && c.defName != "Fish_Pit_DriftingEye" ? 0.3f : 0f;
         }
 
-        public static void Ate(Pawn p, ThingDef dish)
+        public const float PufferPoison = 0.35f;
+
+        public static void Ate(Pawn p, Thing eaten)
         {
-            if (p == null || p.Dead || p.needs == null || p.needs.mood == null) return;
-            ThingDef c = CreatureOf(dish);
+            if (p == null || p.Dead || eaten == null) return;
+            ThingDef c = CreatureOf(eaten.def);
+            if (c != null && c.defName == "Fish_Pit_PumiceFish")
+            {
+                CompDish cd = eaten.TryGetComp<CompDish>();
+                if (cd != null && cd.Quality < QualityCategory.Excellent && Rand.Chance(PufferPoison) && p.health != null)
+                {
+                    p.health.AddHediff(HediffDefOf.FoodPoisoning);
+                    Messages.Message("The pumice puffer was not cut well enough: " + p.LabelShort + " has been poisoned by it.", p, MessageTypeDefOf.NegativeHealthEvent, false);
+                }
+                return;
+            }
+            if (p.needs == null || p.needs.mood == null) return;
             if (c == null || !PitBiomes.IsRare(c.defName)) return;
             if (c.defName == "Fish_Pit_WishingStar") { PitKeepsakes.Wish(p); return; }
             string t;

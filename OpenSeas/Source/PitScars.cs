@@ -1,7 +1,11 @@
 // THE COOKIECUTTER'S PLUG (round 586). A cookiecutter shark beside a diver may clamp on and twist out a little round
 // plug (a small bite) and dart off. The first time, the diver keeps a neat round scar for good (OS_CookiecutterScar,
 // on the torso, harmless) and is rather proud of it: a story to tell (OS_PitThought_Cookiecutter). Every 250 ticks on
-// a cesspit layer, from PitHunt. Not tested in the game. C# 5.
+// a cesspit layer, from PitHunt.
+//
+// THE CLOWN TRIGGERFISH'S PATCH (round 593): by day a clown triggerfish guards its patch of the reef and bites a diver
+// who comes beside it (not a hunter: a nip, now and then, and a message the first time on a layer).
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -15,8 +19,14 @@ namespace OpenSeas
         public const float BiteChance = 0.12f;
         public const float Plug = 5f;
 
+        public const string Trigger = "Fish_Pit_ClownTrigger";
+        public const float NipChance = 0.2f, Nip = 3f;
+        static readonly HashSet<int> warned = new HashSet<int>();
+
         public static void Tick(Map map)
         {
+            try { Patch(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the triggerfish's patch: " + e, 81223992); }
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             List<Pawn> ours = null;
             for (int i = 0; i < all.Count; i++)
@@ -30,6 +40,28 @@ namespace OpenSeas
                     if (d.Dead || !f.Position.AdjacentTo8WayOrInside(d.Position) || !Rand.Chance(BiteChance)) continue;
                     Bite(f, d);
                     return;     // one plug at a time
+                }
+            }
+        }
+
+        static void Patch(Map map)
+        {
+            if (PitBiomes.NightNow()) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            IReadOnlyList<Pawn> ours = null;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || !f.Spawned || f.Fish == null || f.Fish.defName != Trigger || f.Faction != null) continue;
+                if (ours == null) ours = map.mapPawns.FreeColonistsSpawned;
+                for (int j = 0; j < ours.Count; j++)
+                {
+                    Pawn d = ours[j];
+                    if (d.Dead || !f.Position.AdjacentTo8WayOrInside(d.Position) || !Rand.Chance(NipChance)) continue;
+                    d.TakeDamage(new DamageInfo(DamageDefOf.Bite, Nip, 0f, -1f, f));
+                    if (warned.Add(map.uniqueID))
+                        Messages.Message("A clown triggerfish has bitten " + d.LabelShort + " for coming too near its patch of reef. They guard it all day.", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                    break;
                 }
             }
         }

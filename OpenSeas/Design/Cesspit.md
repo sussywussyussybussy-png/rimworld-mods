@@ -265,7 +265,6 @@ What it means for the build:
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
 - Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
-- Mosaic fish uncover pictures: a floor cell they have cleaned shows an old mosaic, and a colonist who sees enough of them gets an inspiration.
 - Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
 - Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
@@ -275,8 +274,6 @@ What it means for the build:
 - A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
-- Clown triggerfish nests: by day a triggerfish guards a small sand ring; a diver who steps into it is bitten even though it is not a hunter.
-- Pumice puffer as a cooking risk: a dish of it made by a cook below skill 10 has a chance of food poisoning for everyone who eats it.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
@@ -314,6 +311,8 @@ What it means for the build:
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
 - A reviewer who writes ahead for a rare visitor's dish: they want the golden manta, and the colony has a week to find one.
 - The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
+- The mosaic pictures tell something: each time a diver is inspired by them, a line of the cesspit's own history (who dug it, what fell in) goes into the Pit Log.
+- A legendary pumice puffer dish: cut perfectly, it gives a little thrill ("ate the pumice puffer and lived", +6).
 
 ## Done
 
@@ -802,3 +801,8 @@ Eating the pit's rare ones (PitFeast.cs, from the user's CompDish.PostIngested i
 ### Round 592, rare dishes at the bar
 The pit's rare ones on the bar's menu (PitFeast.Judge and Tip, called from the user's review and tip code in SushiBar.cs, beside the reviewers' judgement). Any diner served a dish of a rare visitor marks it a star higher, and the review says so ("a dish of the golden manta, which hardly anybody alive has eaten"), and tips 30% more; the drifting eye's dish costs half a star instead ("it looked back at them all through it"). Reviewers get it too, so a rare dish is a way to win one over.
 Checked last round's open question: the cesspit's creatures are in FishKinds.All, so every one of them, rares included, has its own sea specialty dish, and eating one works as round 591 says.
+
+### Round 593, the pumice puffer, the triggerfish's patch, the mosaic floor
+The pumice puffer is only for a skilled cook: a dish of it (its specialty or an imagined dish) below excellent quality poisons whoever eats it 35% of the time (food poisoning, and a message). As its tasting note always said.
+The clown triggerfish guards its patch: by day, a diver beside one may be nipped (20% every 250 ticks, 3 damage); a message the first time on a layer (PitScars.cs).
+The mosaic floor: by day on the drowned hall, a diver who keeps within 6 cells of the mosaic fish for about an hour and a half, all told, sees the old pictures they have cleaned and is inspired (a random inspiration, if one is to be had; once each, PitTricks.cs).
