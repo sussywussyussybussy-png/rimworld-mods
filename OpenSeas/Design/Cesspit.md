@@ -404,6 +404,9 @@ What it means for the build:
 - The night porter takes unclaimed things: anything left on the lost property office's floor at night is gone by morning, and a diver who falls asleep there wakes up tagged.
 - A dead colonist's lost thing set on their grave: their friends who visit the grave are comforted.
 - A ticket for "something not lost yet" that the colony later does lose (a colonist dies): claimed afterwards, it gives their lost thing at once, as if the shelves had known.
+- A tagged diver on the surface: the label on their ankle reads, for anybody who looks, "found on the floor after closing", and the curator ray, on the aquarium, takes them for one of its own.
+- A dead colonist's lost thing set on their grave: friends who visit the grave are comforted.
+- The unclaimed whale: a diver who stays by it for a while claims it with a ticket, and it follows the party to the hole and is gone; the colony's fishers find it at sea afterwards.
 
 ## Done
 
@@ -1091,3 +1094,7 @@ Once in their life (PitLog.lostOwn) a diver may instead find the thing they lost
 ### Round 631, The clerk crab and the claim ticket
 The clerk crab and the claim ticket (PitLost.Report, Claim, Redeem, Missed; CompClaimTicket; PitLog.reported; PitMapMemory.reported): a diver who stays within two steps of the clerk crab for six looks reports something lost, and gets a claim ticket (new item OS_PitClaimTicket, numbered, with art), once a dive. What they report is a colonist who has died (the longest gone first, each only once), or else "something not lost yet".
 The ticket is no good on the dive it was punched. Brought down to the lost property office another time (carried, in a pocket, or lying near a diver standing at a shelf) it is claimed: for a dead colonist, their own lost thing from childhood, in their name, and everybody living who thought well of them (opinion 20 or more) is glad of it (+6); for something not lost yet, a good-quality coat, hat or blade in full repair (or 120 silver).
+
+### Round 632, After closing
+After closing (PitLost.Porter, Returned; PitLog.filed, kept whole in the save; PitMapMemory.porterNight): at three in the night, if the night porter is alive on the lost property office, it files everything left lying on the floor that no colonist is within four cells of (up to twenty things a night, not corpses), and a message says they are gone. Kill the porter and nothing is filed.
+Filed things are kept (forty at most), and the next time a diver stands at a shelf of the lost property office, on this dive or a later one, they are all handed back at once, "left on the floor, unclaimed". A diver asleep on the layer at three wakes up tagged (-1, a brown paper tag round the ankle).

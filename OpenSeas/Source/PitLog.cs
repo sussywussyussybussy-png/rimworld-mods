@@ -32,6 +32,7 @@ namespace OpenSeas
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
         public int noonDay = -1;
         public IntVec3 noonCell = IntVec3.Invalid;
+        public List<Thing> filed = new List<Thing>();                              // filed by the night porter, to be handed back (round 632)
         public List<int> reported = new List<int>();                               // dead colonists reported lost to the clerk crab (round 631)
         public List<int> lostOwn = new List<int>();                                // divers who have found their own lost thing (PitLost, round 630)
         public int tanks;                                                          // dry tanks opened with the turnkey's key (PitAquarium, round 627)
@@ -58,6 +59,9 @@ namespace OpenSeas
             if (lostOwn == null) lostOwn = new List<int>();
             Scribe_Collections.Look(ref reported, "osPitLogReported", LookMode.Value);
             if (reported == null) reported = new List<int>();
+            Scribe_Collections.Look(ref filed, "osPitLogFiled", LookMode.Deep);
+            if (filed == null) filed = new List<Thing>();
+            filed.RemoveAll(x => x == null);
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);
             Scribe_Values.Look(ref noonTold, "osPitLogNoonTold", false);
             Scribe_Values.Look(ref noonFed, "osPitLogNoonFed", false);

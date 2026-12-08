@@ -972,6 +972,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WokeTagged</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>woke up tagged</label>
+        <description>I fell asleep in the lost property office and woke up with a brown paper tag tied round my ankle. It has my name on it, and what I am, and "found on the floor after closing". Something tied it there while I slept and did not wake me.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6652,7 +6664,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightPorter</defName>
     <label>night porter</label>
-    <description>A dark shark marked with pale lines down its sides like the braid on a uniform, that keeps the lost property office at night, after closing, and takes anything it finds there that has not been claimed. Divers have not been claimed. It hunts divers.\n\nFound nowhere but the cesspit. Firm and dark; it has eaten a great many umbrellas. Found nowhere but the lost property office, below the unbottom.</description>
+    <description>A dark shark marked with pale lines down its sides like the braid on a uniform, that keeps the lost property office at night, after closing, and takes anything it finds there that has not been claimed, and files it away. Divers have not been claimed. It hunts divers.\n\nFound nowhere but the cesspit. Firm and dark; it has eaten a great many umbrellas. Found nowhere but the lost property office, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightPorter</texPath>
     </graphicData>

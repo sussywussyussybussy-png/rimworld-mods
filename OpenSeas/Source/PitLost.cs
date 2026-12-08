@@ -17,6 +17,13 @@
 //    property office another time (carried, in a pocket, or lying near a diver at a shelf), it is claimed at the
 //    shelves: for a dead colonist, their own lost thing (an OS_PitLostThing in their name); everybody who thought well
 //    of them is glad of it (+6). For something not lost yet, a good find from the shelves, in good repair.
+//  - AFTER CLOSING (round 632, Porter, Returned). At three in the night, if the night porter is alive on the layer, it
+//    goes round and files everything left lying on the floor that nobody is standing near (up to twenty things a night:
+//    the colony's things and its finds alike, not corpses). They are gone, and a message says so; but they are not lost:
+//    they are kept (PitLog.filed, forty at most), and the next time a diver stands at the shelves of the lost property
+//    office, on this dive or another, they are all handed back, with fresh tags: "left on the floor". Kill the porter
+//    and nothing is filed. A diver asleep on the layer at three is found by the porter too, and wakes up with a brown
+//    paper tag tied to their ankle (-1, a little funny, a little not).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,6 +56,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the clerk crab: " + e, 81224021); }
             try { Claim(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a claim ticket: " + e, 81224022); }
+            try { Porter(map, mem); Returned(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the night porter: " + e, 81224023); }
             if (mem.lostFinds >= Finds) return;
             ThingDef shelfDef = DefDatabase<ThingDef>.GetNamedSilentFail(Shelf);
             if (shelfDef == null) return;
@@ -97,6 +106,73 @@ namespace OpenSeas
             if (q != null) q.SetQuality(QualityCategory.Poor, ArtGenerationContext.Outsider);
             t.HitPoints = Math.Max(1, (int)(t.MaxHitPoints * Rand.Range(0.4f, 0.8f)));
             return t;
+        }
+
+        public const string NightPorter = "Fish_Pit_NightPorter";
+        public const int FiledPerNight = 20, FiledMax = 40;
+
+        // three in the night: the porter files what is left on the floor (round 632)
+        static void Porter(Map map, PitMapMemory mem)
+        {
+            if (GenLocalDate.HourOfDay(PitBiomes.Clock() ?? map) != 3 || mem.porterNight == GenDate.DaysPassed) return;
+            mem.porterNight = GenDate.DaysPassed;
+            bool alive = false;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == NightPorter) { alive = true; break; }
+            }
+            if (!alive) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            var take = new List<Thing>();
+            foreach (Thing t in map.listerThings.AllThings)
+            {
+                if (take.Count >= FiledPerNight || log.filed.Count + take.Count >= FiledMax) break;
+                if (!t.Spawned || t.def.category != ThingCategory.Item || !t.def.EverHaulable || t is Corpse) continue;
+                bool near = false;
+                for (int j = 0; j < ours.Count; j++) if (ours[j].Position.InHorDistOf(t.Position, 4f)) { near = true; break; }
+                if (!near) take.Add(t);
+            }
+            for (int i = 0; i < take.Count; i++) { take[i].DeSpawn(); log.filed.Add(take[i]); }
+            if (take.Count > 0)
+                Messages.Message("After closing, the night porter has been round the lost property office and filed everything left lying on the floor: " + take.Count + (take.Count == 1 ? " thing" : " things") + ", gone. They are not lost, only filed; the next time somebody stands at the shelves, they will be there, tagged.", MessageTypeDefOf.NegativeEvent, false);
+            var tagged = new List<Pawn>();
+            for (int j = 0; j < ours.Count; j++) if (!ours[j].Awake() && !ours[j].Dead) { tagged.Add(ours[j]); PitThoughts.Give(ours[j], "OS_PitThought_WokeTagged"); }
+            if (tagged.Count > 0)
+                Messages.Message(string.Join(", ", tagged.ConvertAll(x => x.LabelShort).ToArray()) + (tagged.Count == 1 ? " was" : " were") + " asleep when the night porter came round, and will wake up with a brown paper tag tied to an ankle: name, kind, \"found on the floor after closing\". Nothing else was taken. This time.", new LookTargets(tagged[0]), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // anything the porter filed comes back at the shelves (round 632)
+        static void Returned(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.filed.Count == 0) return;
+            ThingDef shelfDef = DefDatabase<ThingDef>.GetNamedSilentFail(Shelf);
+            if (shelfDef == null) return;
+            List<Thing> shelves = map.listerThings.ThingsOfDef(shelfDef);
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed) continue;
+                bool at = false;
+                for (int i = 0; i < shelves.Count; i++) if (shelves[i].Position.InHorDistOf(p.Position, 1.9f)) { at = true; break; }
+                if (!at) continue;
+                int n = 0;
+                Thing first = null;
+                var back = new List<Thing>(log.filed);
+                log.filed.Clear();
+                for (int i = 0; i < back.Count; i++)
+                {
+                    if (back[i] == null || back[i].Destroyed) continue;
+                    if (GenPlace.TryPlaceThing(back[i], p.Position, map, ThingPlaceMode.Near)) { n++; if (first == null) first = back[i]; }
+                }
+                if (n > 0)
+                    Messages.Message(p.LabelShort + " has found the party's things on the shelves, " + n + " of them, all filed by the night porter, each with a fresh tag: \"Left on the floor. Unclaimed.\" They are claimed now.", new LookTargets(first), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // a diver who waits by the clerk crab reports something lost (round 631)

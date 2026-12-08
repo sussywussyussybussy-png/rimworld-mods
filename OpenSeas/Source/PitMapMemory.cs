@@ -33,6 +33,7 @@ namespace OpenSeas
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
         public int fedDay = -1;                                             // the upturned aquarium's feeding time (round 623)
         public bool toldTank;
+        public int porterNight = -1;                                       // the night the porter last went round (round 632)
         public bool reported;                                              // the clerk crab has punched a ticket this dive (round 631)
         public int lostFinds;                                              // the lost property office's shelves (round 630)
         public bool toldKey, toldGlass;                                     // behind the aquarium's glass (round 626)
@@ -89,6 +90,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldGlass, "osToldGlass", false);
             Scribe_Values.Look(ref lostFinds, "osLostFinds", 0);
             Scribe_Values.Look(ref reported, "osLostReported", false);
+            Scribe_Values.Look(ref porterNight, "osPorterNight", -1);
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
