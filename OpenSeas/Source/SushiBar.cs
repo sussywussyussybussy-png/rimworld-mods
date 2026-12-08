@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// WHAT THE CARD SAID (CardWriter, CardLine; BarWorld.cardSocial, cardTipFor; in SendCard, CardAnswer and Finished).
+// The card sent after a missed birthday is written by the host (or, with no host, the colonist with the best
+// Social), and what it says depends on their Social: under 5, a few stiff lines; 5 to 9, a kind card; 10 or more, a
+// fine card, and a host with 15 or more writes something the regular keeps. The sending message quotes it. A fine
+// card is answered a day sooner (a day or two in place of one to three), and when the regular comes back they tip
+// half as much again on that visit. The writer learns a little Social from it.
+//
 // CANDLES IN STOCK (OS_BirthdayCandle, OS_Make_BirthdayCandles; CandleName; in Candle and the prep list). The
 // birthday candle needs a candle. Four are made at a crafting spot from five raw meat rendered down to tallow (or
 // five chemfuel, poured as paraffin), and they are kept in the bar's stock ring. When the regular whose birthday
@@ -10048,9 +10055,44 @@ namespace OpenSeas
             UseNote(plate);
             Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-            w.cardDue = Find.TickManager.TicksGame + Rand.RangeInclusive(Day, 3 * Day);
+            Pawn writer = CardWriter();         // WHAT THE CARD SAID
+            int social = writer != null && writer.skills != null ? writer.skills.GetSkill(SkillDefOf.Social).Level : 0;
+            bool fine = social >= CardFineSocial;
+            w.cardSocial = social;
+            w.cardDue = Find.TickManager.TicksGame + (fine ? Rand.RangeInclusive(Day / 2, 2 * Day) : Rand.RangeInclusive(Day, 3 * Day));
             w.cardCalled = false;
-            Messages.Message("A card and a plate of " + sent + " have gone to " + w.missed.LabelShort + " by pod, with the bar's apologies for their birthday. They will answer in a day or three.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            if (writer != null && writer.skills != null) writer.skills.Learn(SkillDefOf.Social, 400f);
+            Messages.Message("A card and a plate of " + sent + " have gone to " + w.missed.LabelShort + " by pod, with the bar's apologies for their birthday. " + (writer != null ? writer.LabelShort + " wrote it: " : "It reads: ") + "\"" + CardLine(social, w.missed) + "\" They will answer in " + (fine ? "a day or two." : "a day or three."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // WHAT THE CARD SAID: who writes it, and what it says
+        public const int CardFineSocial = 10;
+
+        Pawn CardWriter()
+        {
+            if (host != null && !host.Dead && host.Spawned && host.Map == Map && host.skills != null) return host;
+            Pawn best = null; int lv = -1;
+            List<Pawn> col = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p.skills == null || p.skills.GetSkill(SkillDefOf.Social).TotallyDisabled) continue;
+                int l = p.skills.GetSkill(SkillDefOf.Social).Level;
+                if (l > lv) { lv = l; best = p; }
+            }
+            return best;
+        }
+
+        static readonly string[] cardStiff = { "Sorry about your birthday. Come back. The bar.", "We missed your birthday. This is a plate. Regards.", "Happy birthday (late). We are open." };
+        static readonly string[] cardKind = { "We kept a stool for you and you did not come. The plate is on us; the next one too.", "A birthday should not go by unmarked. Here is a plate to mark it late, with our apologies.", "The counter was quieter without you on your day. Come and let us make it up." };
+        static readonly string[] cardFine = { "The fish were sorry too. The tide came in twice for you and found your stool empty. Come back and we will light the candle late.", "A year older and not a plate to show for it: that is our fault. This one is from the bar, and the next one has your name on the board.", "We have saved your birthday for you. It is behind the counter, wrapped. Come and have it." };
+        static readonly string[] cardKeep = { "Some birthdays are kept on the day and some are kept late, and the late ones are kept longer. This one we will keep as long as the bar stands. Your stool is waiting, and so are we.", "If a birthday falls on a day the bar forgets, the bar owes it twice over. Here is the first; come in and collect the second, and stay as long as you like." };
+
+        static string CardLine(int social, Pawn to)
+        {
+            string[] pool = social >= 15 ? cardKeep : social >= CardFineSocial ? cardFine : social >= 5 ? cardKind : cardStiff;
+            string s = pool[Rand.Range(0, pool.Length)];
+            return (to != null ? "Dear " + to.LabelShort + ", " : "") + s;
         }
 
         // The card is answered: they come back with whoever is visiting, and the missed birthday is forgiven.
@@ -10077,8 +10119,10 @@ namespace OpenSeas
             if (!Regulars.Bring(this, w.missed)) return;
             w.birthdaysMissed = Mathf.Max(0, w.birthdaysMissed - 1);
             reputation = Mathf.Clamp(reputation + 1f, 0f, 100f);
-            Messages.Message(w.missed.LabelShort + " has come back to " + Label + " after the bar's card. The missed birthday is forgiven (reputation +1).", new LookTargets(w.missed), MessageTypeDefOf.PositiveEvent, false);
-            w.missed = null; w.cardDue = -1;
+            bool fineCard = w.cardSocial >= CardFineSocial;
+            if (fineCard) w.cardTipFor = w.missed;
+            Messages.Message(w.missed.LabelShort + " has come back to " + Label + " after the bar's card. The missed birthday is forgiven (reputation +1)." + (fineCard ? " They have the card in their pocket, and mean to tip well." : ""), new LookTargets(w.missed), MessageTypeDefOf.PositiveEvent, false);
+            w.missed = null; w.cardDue = -1; w.cardSocial = -1;
         }
 
         // ---- the birthday candle
@@ -13046,6 +13090,12 @@ namespace OpenSeas
             if (shaved) tip = Mathf.Max(tip, 0.1f) * 1.5f;
             if (theUsual) tip *= known ? 1.5f : 1.25f;
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
+            try
+            {
+                BarWorld cw = BarWorld.Get;         // WHAT THE CARD SAID: a fine card, answered
+                if (cw != null && cw.cardTipFor == diner) { tip = Mathf.Max(tip, 0.1f) * 1.5f; cw.cardTipFor = null; MoteMaker.ThrowText(diner.DrawPos, Map, "For the card", new Color(0.95f, 0.85f, 0.6f), 3.5f); }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] what the card said: " + e, 81223931); }
             if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
             if (regular && Regulars.TeaHonoured(diner)) tip *= 1.1f;        // CEREMONY FOR REGULARS
             try
