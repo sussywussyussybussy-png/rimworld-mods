@@ -931,7 +931,7 @@ WOLFEEL = dict(body=C('6a7a8a'), band=C('4a5a6a'), crest=C('8a9aaa'), iris=C('e0
 TUSKWHALE = dict(skin=C('8a9098'), belly=C('dfe2e6'), tusk=C('f2ead6'), mottle=C('5a6068'))
 def mimic_top(p): lamplighter_top(p, C('d4b890'), C('4a2a18'), False)
 
-SCALE = {'Fish_Pit_Tuskwhale': 0.34, 'Fish_Pit_Ichthyosaur': 0.4}
+SCALE = {'Fish_Pit_Tuskwhale': 0.34, 'Fish_Pit_Ichthyosaur': 0.4, 'Fish_Pit_GoblinShark': 0.4, 'Fish_Pit_DeepAngler': 0.42}
 
 # ---- a ray, from above (round 545): wide wings, a whip of a tail; from the side it is the view from above, turned
 def ray_top(p, skin=C('8a8678'), belly=C('e4e0d4'), spot=None, horns=None, glow=None):
@@ -1097,6 +1097,107 @@ BASILOSAURUS = dict(body=C('6a6050'), band=C('4e4638'), crest=C('8a7e6a'), iris=
 SULPHUR_SLUG = dict(body=C('f4dc3a'), cerata=C('f07a1a'), tip=C('fff6c8'), edge=C('ffffff'))
 SCALY_FOOT = dict(shell=C('5a5a62'), foot=C('c8301e'), band=C('8a8a94'), scales=C('3a3a42'))
 
+# ---- a bony fish (round 548), for the cesspit's odder fish: lobed fins (the coelacanth), a lure and a mouth of
+# needles (the angler), a clear dome over its head (the barreleye)
+def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None):
+    belly, fin = belly or lit(skin, 0.3), fin or dim(skin, 0.1)
+    p.part([(-0.62, 0.0), (-0.98, -0.34), (-0.88, 0.0), (-0.98, 0.34)], fin, rim=0.05)
+    if lobes:
+        p.part(tube([(-0.7, 0.0), (-0.84, 0.0), (-0.94, 0.0)], [0.05, 0.06, 0.03]), fin, rim=0.05)
+    p.part([(-0.42, -0.22), (-0.1, -0.44), (0.1, -0.26)], fin, rim=0.05)
+    p.part([(-0.5, 0.18), (-0.36, 0.38), (-0.24, 0.2)], fin, rim=0.05)
+    if lobes:
+        for x0, y0, x1, y1 in ((0.2, 0.2, 0.1, 0.44), (-0.1, 0.22, -0.2, 0.46), (-0.36, -0.2, -0.46, -0.42)):
+            p.part(tube([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2), (x1, y1)], [0.045, 0.05, 0.03]), fin, rim=0.05)
+    body = spindle(-0.72, 0.82, lambda t: 0.28 * hump(t, 0.55, 0.6) + 0.02, lambda t: 0.26 * hump(t, 0.5, 0.6) + 0.02)
+    def deco(d, p):
+        d.polygon(p.Q(spindle(-0.7, 0.8, lambda t: -0.05, lambda t: 0.3 * hump(t, 0.5, 0.6))), fill=belly)
+        p.line([(0.4, -0.2), (0.46, 0.0), (0.4, 0.2)], dim(skin, 0.3), 5, d)
+        if spots:
+            for x, y, r in ((-0.4, -0.08, 0.04), (-0.15, -0.16, 0.035), (0.05, -0.06, 0.04), (-0.3, 0.1, 0.03), (0.2, -0.16, 0.03), (-0.55, 0.02, 0.025), (0.0, 0.14, 0.03)):
+                p.dot(x, y, r, spots, d)
+    p.part(body, skin, deco)
+    p.part(ell(0.28, 0.1, 0.1, 0.05, 0.5), fin, rim=0.05)
+    if jaws:
+        p.part([(0.6, 0.02), (0.98, 0.16), (0.9, 0.24), (0.58, 0.2)], dim(skin, 0.2), rim=0.05)
+        for k in range(6):
+            x = 0.64 + k * 0.055
+            p.line([(x, 0.06 + k * 0.022), (x + 0.02, -0.02 + k * 0.022)], (246, 244, 232, 255), 4)
+            p.line([(x, 0.2 + k * 0.008), (x + 0.015, 0.12 + k * 0.012)], (246, 244, 232, 255), 3)
+    if lure:
+        pts = path(lambda t: (0.5 + 0.5 * t, -0.26 - 0.34 * math.sin(t * 2.4)), 20)
+        p.line(pts, dim(skin, 0.1), 5)
+        p.shine(pts[-1][0], pts[-1][1], 0.04, lure)
+    if dome:
+        p.part(ell(0.5, -0.18, 0.26, 0.2), dome, rim=0.05)
+        for x in (0.44, 0.58):
+            p.part(ell(x, -0.2, 0.035, 0.08), eye or C('6aff9a'), rim=0.05)
+        p.dot(0.76, 0.02, 0.018, OL)
+    else:
+        p.eye(0.58, -0.08, 0.05, iris=eye or (10, 10, 14, 255))
+
+def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None):
+    fin = fin or dim(skin, 0.1)
+    p.part([(0, -0.62), (-0.24, -0.98), (0, -0.88), (0.24, -0.98)], fin, rim=0.05)
+    for s in (-1, 1):
+        if lobes:
+            p.part(tube([(s * 0.14, 0.24), (s * 0.3, 0.12), (s * 0.42, 0.04)], [0.05, 0.05, 0.03]), fin, rim=0.05)
+            p.part(tube([(s * 0.12, -0.12), (s * 0.26, -0.24), (s * 0.36, -0.3)], [0.045, 0.045, 0.025]), fin, rim=0.05)
+        else:
+            p.part(ell(s * 0.2, 0.22, 0.1, 0.05, s * -0.5), fin, rim=0.05)
+    body = swapxy(spindle(-0.72, 0.82, lambda t: 0.17 * hump(t, 0.55, 0.6) + 0.01, lambda t: 0.17 * hump(t, 0.55, 0.6) + 0.01))
+    def deco(d, p):
+        p.line([(0, -0.5), (0, 0.4)], dim(skin, 0.2), 6, d)
+        if spots:
+            for x, y, r in ((-0.06, -0.3, 0.03), (0.07, -0.05, 0.03), (-0.05, 0.2, 0.025), (0.04, -0.45, 0.02)):
+                p.dot(x, y, r, spots, d)
+    p.part(body, skin, deco)
+    if dome:
+        p.part(ell(0, 0.56, 0.14, 0.2), dome, rim=0.05)
+        for s in (-1, 1):
+            p.part(ell(s * 0.05, 0.56, 0.03, 0.06), eye or C('6aff9a'), rim=0.05)
+    else:
+        for s in (-1, 1):
+            p.eye(s * 0.1, 0.6, 0.04, iris=eye or (10, 10, 14, 255))
+    if lure:
+        p.line([(0, 0.66), (0.04, 0.84), (0, 1.0)], dim(skin, 0.1), 5)
+        p.shine(0, 1.0, 0.04, lure)
+
+# ---- a siphonophore (round 548): a chain of little clear bells, each with its light and its threads, longer than a ship
+def chain_top(p, bell=C('c8b0ff', 120), light=C('d8a0ff'), thread=(210, 190, 255, 120)):
+    pts = path(lambda t: (0.22 * math.sin(t * 7.0), 0.92 - 1.84 * t), 40)
+    p.line(pts, (220, 210, 255, 160), 5)
+    for i in range(1, 40, 3):
+        x, y = pts[i]
+        for k in (-1, 1):
+            p.line([(x, y), (x + k * 0.16, y - 0.06), (x + k * 0.22, y - 0.18)], thread, 2)
+    p.part(ell(pts[0][0], pts[0][1], 0.06, 0.09), lit(bell, 0.2), rim=0.05)
+    for i in range(2, 40, 3):
+        x, y = pts[i]
+        p.part(ell(x, y, 0.07, 0.05), bell, rim=0.05)
+        p.shine(x, y, 0.014, light)
+
+# ---- a sea pig (round 548): a pink sea cucumber that walks the floor on fat tube feet, with a few soft horns on its back
+def seapig_side(p, body=C('f0b8c4', 220), foot=C('e098a8', 230), horn=C('f4c8d0', 220)):
+    for k in range(6):
+        x = 0.5 - k * 0.2
+        p.part(tube([(x, 0.22), (x - 0.02, 0.36), (x - 0.04, 0.46)], [0.05, 0.045, 0.035]), foot, rim=0.05)
+    def deco(d, p):
+        for x, y in ((-0.3, -0.05), (0.0, -0.12), (0.3, -0.05), (-0.5, 0.05), (0.15, 0.08)):
+            p.dot(x, y, 0.03, dim(body, 0.12), d)
+    p.part(ell(0, 0.05, 0.72, 0.26), body, deco)
+    for x0, x1 in ((0.4, 0.62), (0.28, 0.44), (0.14, 0.2)):
+        p.part(tube(path(lambda t, x0=x0, x1=x1: (x0 + (x1 - x0) * t, -0.15 - 0.42 * t + 0.1 * t * t), 12), [0.045 - 0.025 * i / 11.0 for i in range(12)]), horn, rim=0.05)
+    for k in range(5):
+        a = -0.6 + k * 0.3
+        p.line([(0.7, 0.12), (0.7 + 0.12 * math.cos(a), 0.12 + 0.12 * math.sin(a))], dim(body, 0.15), 5)
+    p.dot(0.56, -0.02, 0.02, (60, 30, 40, 255))
+
+COELACANTH = dict(skin=C('2e3e62'), belly=C('3e5078'), spots=C('d8dce8'), lobes=True)
+BARRELEYE = dict(skin=C('2a2a30'), belly=C('4a4a52'), dome=C('d8f4ff', 90), eye=C('6aff9a'))
+ANGLER = dict(skin=C('1e1a1e'), belly=C('2e2830'), lure=C('a0ffe0'), jaws=True, eye=C('d0d0ff'))
+GOBLIN_SHARK = dict(skin=C('d8a0a0'), belly=C('ecc8c8'), snout=True)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1175,6 +1276,12 @@ ALL = {
     'Fish_Pit_Basilosaurus': (lambda p: rimeserpent(p, False, **BASILOSAURUS), lambda p: rimeserpent(p, True, **BASILOSAURUS)),
     'Fish_Pit_SulphurSlug': (lambda p: nudibranch_top(p, **SULPHUR_SLUG), None),
     'Fish_Pit_ScalyFoot': (lambda p: snail_top(p, **SCALY_FOOT), lambda p: snail_side(p, **SCALY_FOOT)),
+    'Fish_Pit_ChainSiphon': (chain_top, None),
+    'Fish_Pit_Barreleye': (lambda p: bonyfish_top(p, **BARRELEYE), lambda p: bonyfish_side(p, **BARRELEYE)),
+    'Fish_Pit_Coelacanth': (lambda p: bonyfish_top(p, **COELACANTH), lambda p: bonyfish_side(p, **COELACANTH)),
+    'Fish_Pit_GoblinShark': (lambda p: shark_top(p, **GOBLIN_SHARK), lambda p: shark_side(p, **GOBLIN_SHARK)),
+    'Fish_Pit_SeaPig': (None, seapig_side),
+    'Fish_Pit_DeepAngler': (lambda p: bonyfish_top(p, **ANGLER), lambda p: bonyfish_side(p, **ANGLER)),
 }
 
 def render(name):

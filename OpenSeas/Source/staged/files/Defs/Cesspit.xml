@@ -3264,6 +3264,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChainSiphon</defName>
+    <label>chain siphon</label>
+    <description>Not one animal but hundreds, strung together on a single thread longer than a ship: little clear bells, each with a violet light, each trailing threads that sting. By day the glowing curtain is hung with them.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChainSiphon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Barreleye</defName>
+    <label>barreleye</label>
+    <description>A dark fish with a clear dome over its head like a diving helmet, and two green eyes inside it that turn to look straight up. It comes into the curtain at night to steal from the chains.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Barreleye</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Coelacanth</defName>
+    <label>coelacanth</label>
+    <description>A steel-blue fish dotted with white, with fins on fleshy stalks like little legs, that was old before there were dinosaurs and was thought to be gone. It hangs over the brine lake's shore by day.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Coelacanth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GoblinShark</defName>
+    <label>goblin shark</label>
+    <description>A pink shark with a long flat blade of a snout, whose jaws shoot out of its face to snatch. It cruises the edge of the brine lake at night, and it snatches divers too.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoblinShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaPig</defName>
+    <label>sea pig</label>
+    <description>A pink sea cucumber the size of a loaf that walks the sponge cathedral's floor on fat little legs, with soft horns waving on its back. They go about in herds by day, eating the mud.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaPig</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DeepAngler</defName>
+    <label>deep angler</label>
+    <description>A black fish as big as a dog, all mouth and needle teeth, with a glowing lure on a rod over its head. At night it waits among the sponges with only the light showing, and divers have swum toward it thinking it was the way up.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DeepAngler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

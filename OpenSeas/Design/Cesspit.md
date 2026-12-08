@@ -230,6 +230,8 @@ What it means for the build:
 - Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.
 - The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
+- The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.
+- The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
 
 ## Done
 
@@ -457,3 +459,10 @@ The tar pits get the pitch conch by day, a glossy black snail. By night they get
 The sulphur springs get the sulphur slug by day, a yellow sea slug. By night they get the scaly-foot snail, which wears iron.
 Art: three new body plans, the isopod, the sea slug and the snail.
 Item 18 is done: every season's biome in layers 1 to 4 has two creatures by day and two by night. Item 23 is added for the deep biomes.
+
+### Round 548, Second creatures for the curtain, the brine lake and the sponges
+A second day creature and a second night creature for layer 5's deep biomes, all drawn.
+The glowing curtain gets the chain siphon by day, a ship-long string of lit bells. By night it gets the barreleye, a fish with a clear dome of a head.
+The brine lake gets the coelacanth by day. By night it gets the goblin shark, which hunts divers.
+The sponge cathedral gets the sea pig by day, herds of them. By night it gets the deep angler, which hunts divers with its lure.
+Art: three new body plans. A general bony fish has options for lobed fins, a lure with needle jaws, or a clear dome. There is also a siphonophore chain and a sea pig.
