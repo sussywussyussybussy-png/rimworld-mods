@@ -7,7 +7,12 @@
 //    glass: their breath comes back a little every few seconds (CesspitBody.Gulp), as if somebody meant them to.
 //  - FEEDING TIME. Once a day at noon, something far above shakes a tin, and flakes come drifting down over one of the
 //    divers (OS_PitFlakes, edible, plain). A message says so.
-// What it remembers is kept with the layer (PitMapMemory.fedDay). Not tested in the game. C# 5.
+//  - THE CURATOR (round 624, Inspect). When the curator ray (the rare visitor) stays within three cells of a diver for
+//    eight looks (about half a minute), it has inspected them, and they are labelled: a letter gives the label, in no
+//    language, and what it seems to say (their name, their kind, where they live, what they eat). For the rest of the
+//    dive the aquarium's fish come to look at a labelled diver first, three at a time, and a labelled diver does not
+//    mind it: being looked at is no longer "on show" but "admired" (+3). Once a dive.
+// What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -18,7 +23,9 @@ namespace OpenSeas
 {
     public static class PitAquarium
     {
-        public const string Key = "Aquarium", Tank = "OS_PitFeature_DryTank", Flakes = "OS_PitFlakes";
+        public const string Key = "Aquarium", Tank = "OS_PitFeature_DryTank", Flakes = "OS_PitFlakes", Curator = "Fish_Pit_CuratorRay";
+        public const int Inspection = 8;
+        static readonly Dictionary<int, int> inspecting = new Dictionary<int, int>();      // diver -> looks the curator has had (not saved)
         public const float Look = 12f, Air = 0.04f;
         public const int Crowd = 3;
 
@@ -31,7 +38,9 @@ namespace OpenSeas
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             if (ours.Count == 0) return;
             bool night = PitBiomes.NightNow();
-            if (!night) Visit(map, ours);
+            try { Inspect(map, ours, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's inspection: " + e, 81224014); }
+            if (!night) Visit(map, ours, mem);
             ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
             if (tankDef != null)
             {
@@ -64,15 +73,71 @@ namespace OpenSeas
             }
         }
 
-        static void Visit(Map map, IReadOnlyList<Pawn> ours)
+        static void Inspect(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
         {
+            if (mem.labelled >= 0) return;
+            FishPawn ray = null;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && f.Spawned && !f.Dead && f.Fish != null && f.Fish.defName == Curator) { ray = f; break; }
+            }
+            if (ray == null) { inspecting.Clear(); return; }
             for (int j = 0; j < ours.Count; j++)
             {
-                Pawn diver = ours[j];
-                if (diver.Downed || !Rand.Chance(0.33f)) continue;
+                Pawn p = ours[j];
+                if (!p.Position.InHorDistOf(ray.Position, 3f)) { inspecting.Remove(p.thingIDNumber); continue; }
+                int n;
+                inspecting.TryGetValue(p.thingIDNumber, out n);
+                n++;
+                if (n < Inspection) { inspecting[p.thingIDNumber] = n; continue; }
+                inspecting.Clear();
+                mem.labelled = p.thingIDNumber;
+                PitThoughts.Give(p, "OS_PitThought_Labelled");
+                Find.LetterStack.ReceiveLetter("Inspected by the curator",
+                    "The curator ray has stopped in front of " + p.LabelShort + " and looked for a long time, the way it looks into the tanks, and when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
+                    + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    Habitat: " + Habitat(p) + "\n    Feeds on: " + Feeds(p) + "\n    Not to be tapped on.\n\n"
+                    + "For the rest of the dive the aquarium's fish come to look at " + p.LabelShort + " before anybody else, and " + p.LabelShort + " finds they do not mind.",
+                    LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
+        static string Kind(Pawn p)
+        {
+            string g = p.gender == Gender.Female ? "female" : p.gender == Gender.Male ? "male" : "adult";
+            return "Diver, land-dwelling (" + g + (p.ageTracker != null ? ", about " + p.ageTracker.AgeBiologicalYears + " years" : "") + ")";
+        }
+
+        static string Habitat(Pawn p)
+        {
+            Faction f = Faction.OfPlayer;
+            return f != null && !f.Name.NullOrEmpty() ? f.Name + ", above the cesspit" : "somewhere above the cesspit";
+        }
+
+        static string Feeds(Pawn p)
+        {
+            TraitDef cannibal = DefDatabase<TraitDef>.GetNamedSilentFail("Cannibal");
+            if (cannibal != null && p.story != null && p.story.traits != null && p.story.traits.HasTrait(cannibal)) return "best not asked";
+            if (p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 10) return "what it cooks, which is very good";
+            return "fish, mostly, which is rude";
+        }
+
+        static void Visit(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            // the labelled diver first
+            var order = new List<Pawn>(ours);
+            int star = order.FindIndex(x => x.thingIDNumber == mem.labelled);
+            if (star > 0) { Pawn s = order[star]; order.RemoveAt(star); order.Insert(0, s); }
+            for (int j = 0; j < order.Count; j++)
+            {
+                Pawn diver = order[j];
+                bool famous = diver.thingIDNumber == mem.labelled;
+                if (diver.Downed || (!famous && !Rand.Chance(0.33f))) continue;
                 int near = 0, sent = 0;
-                for (int i = 0; i < all.Count && sent < 2; i++)
+                for (int i = 0; i < all.Count && sent < (famous ? 3 : 2); i++)
                 {
                     FishPawn f = all[i] as FishPawn;
                     if (f == null || !f.Spawned || f.Dead || f.Downed || f.Faction != null || f.InMentalState || f.Fish == null) continue;
@@ -87,7 +152,7 @@ namespace OpenSeas
                     f.jobs.StartJob(job, JobCondition.InterruptForced);
                     sent++;
                 }
-                if (near >= Crowd) PitThoughts.Give(diver, "OS_PitThought_OnShow");
+                if (near >= Crowd) PitThoughts.Give(diver, famous ? "OS_PitThought_Admired" : "OS_PitThought_OnShow");
             }
         }
     }

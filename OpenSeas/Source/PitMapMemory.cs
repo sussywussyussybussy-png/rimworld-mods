@@ -33,6 +33,7 @@ namespace OpenSeas
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
         public int fedDay = -1;                                             // the upturned aquarium's feeding time (round 623)
         public bool toldTank;
+        public int labelled = -1;                                           // the diver the curator ray labelled (round 624)
         public int coins;                                                   // handfuls of coins taken from the wishing floor (round 618)
         public List<int> buckets = new List<int>();                         // well buckets that have let something down (round 618)
         public bool toldDark;                                               // a diver with the light-eater's eyes went unseen (round 617)
@@ -80,6 +81,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref coins, "osCoins", 0);
             Scribe_Values.Look(ref fedDay, "osFedDay", -1);
             Scribe_Values.Look(ref toldTank, "osToldTank", false);
+            Scribe_Values.Look(ref labelled, "osLabelled", -1);
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

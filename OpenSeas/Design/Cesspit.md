@@ -380,6 +380,9 @@ What it means for the build:
 - The curator ray inspects a diver: if it stops at one long enough, the diver is given a label, and is a little famous among the aquarium's fish for the rest of the dive (they follow).
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.
+- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 
 ## Done
 
@@ -1032,3 +1035,7 @@ Curtain calls (Reviewers.CurtainCall, hooked into the sushi bar's review after t
 A new stratum below the unbottom, the upturned aquarium (key Aquarium): here the fish keep the tanks. Pale green aisle tiles (new terrain OS_PitAquariumTile), 20 degrees, and 24 dry tanks in rows (new feature OS_PitFeature_DryTank, lamplit, with art: a dry little room behind glass, a chair, a lamp, a painted town, a label, a brass rail, a crack).
 By day: gawper, glass-licker, docent. At night: tank jelly, turnkey crab (hunts divers, 2 to 6), snorer. The rare visitor is the curator ray. All seven with art, map sprites and tasting notes.
 New PitAquarium.cs: by day the layer's fish that do not hunt swim up to look at the divers, two at a time; a diver with three or more close round them is on show (-1). A diver standing against a dry tank breathes the air through its crack (CesspitBody.Gulp), and the first time a message says so. Once a day at noon it is feeding time: something far above shakes a tin and fish flakes (new item OS_PitFlakes, technically food) drift down over a diver.
+
+### Round 624, The curator's label
+The curator inspects (PitAquarium.Inspect): when the curator ray stays within three cells of a diver for eight looks (about half a minute), it labels them, once a dive. A letter gives the little brass label, in no language but readable: their name, "Diver, land-dwelling" with sex and age, their habitat (the colony's name, above the cesspit), what they feed on (by what they cook, or "best not asked" for a cannibal, or "fish, mostly, which is rude"), and "Not to be tapped on". They are glad of it (+4 for four days).
+For the rest of the dive the aquarium's fish come to the labelled diver first and three at a time, and a labelled diver crowded by fish is admired (+3) instead of on show (-1). Kept in PitMapMemory.labelled.
