@@ -2452,7 +2452,7 @@ using Verse.Sound;
 
 namespace OpenSeas
 {
-    public class Building_SushiBar : Building
+    public partial class Building_SushiBar : Building
     {
         public const float StockRadius = 6.9f;
         public int soldDay = -1, houseToday, dayFishToday, soldOutDay = -1;
@@ -15454,7 +15454,7 @@ if (BarProgress.FishOfDay != null)
     }
 
     // The bar's menu: the markup, and a tick for each dish it offers.
-    public class Dialog_BarMenu : Window
+    public partial class Dialog_BarMenu : Window
     {
         // A heading in the menu: a little space, then the words in grey-blue capitals.
         static void MenuHead(Listing_Standard l, string heading) { BarStyle.Head(l, heading); }
@@ -15739,7 +15739,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
     }
 
     // The bar's book, to be read.
-    public class Dialog_BarLedger : Window
+    public partial class Dialog_BarLedger : Window
     {
         Building_SushiBar bar;
         Vector2 scroll;
@@ -16091,7 +16091,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
     }
 
     // Runs the bars of one map, and knows who is a guest there and who has eaten already.
-    public class BarMap : MapComponent
+    public partial class BarMap : MapComponent
     {
         const int Again = 45000;            // a diner does not come back sooner than this
         Dictionary<int, int> dined = new Dictionary<int, int>();
@@ -17219,7 +17219,7 @@ if (!DrawStars(bar, screen))
     }
 
     // A visitor at the bar: walk to the seat, wait to be served, eat, pay.
-    public class JobDriver_DineAtBar : JobDriver
+    public partial class JobDriver_DineAtBar : JobDriver
     {
         int waited, serving, quality;
         float value;
@@ -17894,7 +17894,7 @@ if (!DrawStars(bar, screen))
 
     // What each diner is like. Both come from who the person is (their id), so they are the same on every visit and
     // need no saving.
-    public static class Diners
+    public static partial class Diners
     {
         public const int Any = 0, Raw = 1, Fried = 2, Grilled = 3, Stew = 4, Grand = 5;
         public const int Pauper = 0, Ordinary = 1, Wealthy = 2, Magnate = 3;
