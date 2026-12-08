@@ -1773,6 +1773,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_OwnConstellation</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a constellation of our own</label>
+        <description>We found every star in a sky that never was, and the planetarium drew a new one, and it is one of us. One of us is in the sky now. I keep looking up.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_IAmInTheSky</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>I am in the sky</label>
+        <description>There is a constellation of me. In a sky that never was, on a dome at the bottom of the sea, drawn in stars, with my name. I don't know what to do with that. I think I'll just be happy.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SmallSun</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

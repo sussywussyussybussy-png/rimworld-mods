@@ -157,8 +157,8 @@ What it means for the build:
     `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, built, `PitLido.cs`: its pools are full of air; finished in 749 with the diving gala).
     ~~**The drowned department store**~~ (750, built, `PitStore.cs`: escalators that still run, down only, a voice
     calling the floors, the lift, the grotto seal's presents; finished in 759 with the closing-down sale and the till).
-    ~~**The drowned planetarium**~~ (760, building, `PitPlanetarium.cs`: the projectors throw the constellations of a
-    sky that never was). Next, in this order: **the drowned ballroom** (770: chandeliers
+    ~~**The drowned planetarium**~~ (760, built, `PitPlanetarium.cs`: the projectors throw the constellations of a
+    sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). Next, in this order: **the drowned ballroom** (770: chandeliers
     swaying in the current, a band of fish on a stage, pairs of fish dancing, a dance card filled in by whoever a diver
     dances with), and **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
@@ -745,6 +745,9 @@ What it means for the build:
 - Several lenses in one room joining their skies into one constellation of the real sky, the colony's own
 - Two divers standing still with orrery fish round both becoming a double star, and the fish going round both in figure eights
 - The finale: when all 24 constellations have been seen the projector shows a 25th, new, in the shape of the colonist who looked up most, and the dome names it after them
+- For the ballroom: a dance card item that fills with the names of the creatures a diver has danced with, and a waltzing ray that will only dance with a diver who has a card
+- For the ballroom: chandeliers that fall at midnight, one a dive, and a diver under one has to be quick
+- For the ballroom: a band of fish whose tune changes with the season, and the hunters only hunt during the fast numbers
 
 ## Done
 
@@ -2068,3 +2071,8 @@ Set down in a room at home it throws the sky that never was onto the ceiling, an
 
 ### Round 768, The sun of a small system
 The sun: a diver who stands still in the drowned planetarium with two or more orrery fish within 3 cells for two looks is taken for the projector, and the fish go round them instead, once a dive: "the sun of a small system" (+2) and +30% recreation. The orrery fish's description says so.
+
+### Round 769, The twenty-fifth constellation
+The twenty-fifth constellation, the end of the drowned planetarium: every look up at the dome is now counted for the colonist who looked. When the colony has seen all 24 constellations of the sky that never was (by the projectors or the seven o'clock show), the dome goes dark and the projectors draw a new one, in the shape of the colonist who looked up most, and the voice names it after them (a letter).
+Every colonist is "a constellation of our own" (+5 for six days), and that colonist "I am in the sky" (+10 for ten days). The celestial globe's inspection shows the twenty-fifth, and a sushi bar by the globe gets +0.05 more and a line about finding them on it.
+The planetarium is struck as built in Cesspit.md. Next is the drowned ballroom at 770.

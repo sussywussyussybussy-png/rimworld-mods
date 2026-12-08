@@ -52,6 +52,9 @@ namespace OpenSeas
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
         public int stairSteps;
         public List<string> skySeen = new List<string>();                          // constellations of the sky that never was, seen on the drowned planetarium's dome (round 760)
+        public Dictionary<int, int> skyLooks = new Dictionary<int, int>();            // colonist -> times they have looked up at the planetarium's dome (round 769)
+        public bool skyNamed;                                                       // the twenty-fifth constellation has been named (round 769)
+        public string skyName;
         public bool neverGlobe;                                                     // the celestial globe of the sky that never was has been given (round 763)
         public bool storeClosed;                                                    // the drowned department store's closing-down sale has been (PitStore, round 759)
         public int storeDeepest;                                                    // the deepest floor of the drowned department store reached, ever (PitStore, round 750)
@@ -121,6 +124,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref storeDeepest, "osPitLogStoreDeepest", 0);
             Scribe_Values.Look(ref storeClosed, "osPitLogStoreClosed", false);
             Scribe_Values.Look(ref neverGlobe, "osPitLogNeverGlobe", false);
+            Scribe_Collections.Look(ref skyLooks, "osPitLogSkyLooks", LookMode.Value, LookMode.Value);
+            if (skyLooks == null) skyLooks = new Dictionary<int, int>();
+            Scribe_Values.Look(ref skyNamed, "osPitLogSkyNamed", false);
+            Scribe_Values.Look(ref skyName, "osPitLogSkyName", null);
             Scribe_Collections.Look(ref skySeen, "osPitLogSkySeen", LookMode.Value);
             if (skySeen == null) skySeen = new List<string>();
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);

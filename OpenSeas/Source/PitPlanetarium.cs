@@ -36,6 +36,12 @@
 //  - THE SUN (round 768). A diver who stands still with OrbitFish or more orrery fish about them (within OrbitReach)
 //    OrbitLooks looks is taken for the projector: the fish go round them instead, and for a while they are the sun of a
 //    small system, once a dive each (sunned): "the sun of a small system" (+2), and recreation (+OrbitJoy).
+//  - THE TWENTY-FIFTH CONSTELLATION (round 769, the end of the planetarium). Every look up is counted for whoever
+//    looked (PitLog.skyLooks). When the colony has seen all of Constellations, once ever (PitLog.skyNamed), the dome
+//    goes dark and the projectors draw a new one, never there before, in the shape of the colonist who looked up most:
+//    and the voice names it after them (PitLog.skyName). A letter; every colonist is "a constellation of our own" (+5),
+//    and that colonist is "I am in the sky" (+10). The celestial globe shows it from then on, and a sushi bar by it
+//    gets NamedStars more.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -54,6 +60,7 @@ namespace OpenSeas
         public const string OrreryDef = "Fish_Pit_OrreryFish";
         public const int OrbitFish = 2, OrbitLooks = 2;
         public const float OrbitReach = 3f, OrbitJoy = 0.3f;
+        public const float NamedStars = 0.05f;
         static readonly string[] Endings =
         {
             "and nobody has ever said what happened after that, and the stars do not say either",
@@ -159,7 +166,15 @@ namespace OpenSeas
             bool fresh = log != null && !log.skySeen.Contains(Name(c));
             if (fresh) log.skySeen.Add(Name(c));
             if (fresh) PitThoughts.Give(p, "OS_PitThought_NeverSky");
+            if (log != null)
+            {
+                int had;
+                log.skyLooks.TryGetValue(p.thingIDNumber, out had);
+                log.skyLooks[p.thingIDNumber] = had + 1;
+            }
             GlobeCheck(p, map, log);
+            try { TwentyFifth(p, map, log); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
@@ -254,8 +269,8 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and by the window stood a celestial globe of a sky that never was, " + log.skySeen.Count + " of its constellations picked out in gold, which the diners turned and turned between courses";
-                return Math.Min(GlobeStarMax, GlobeStarEach * log.skySeen.Count);
+                why += ", and by the window stood a celestial globe of a sky that never was, " + log.skySeen.Count + " of its constellations picked out in gold, which the diners turned and turned between courses" + (log.skyNamed ? ", looking for " + log.skyName + ", and finding them" : "");
+                return Math.Min(GlobeStarMax, GlobeStarEach * log.skySeen.Count) + (log.skyNamed ? NamedStars : 0f);
             }
             return 0f;
         }
@@ -332,8 +347,33 @@ namespace OpenSeas
                 if (first == null) first = d;
             }
             if (first != null && log != null) GlobeCheck(first, map, log);
+            if (first != null && log != null)
+            {
+                try { TwentyFifth(first, map, log); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
+            }
             string ending = Endings[Rand.Range(0, Endings.Length)];
             Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed, the dome went dark, and a voice came down out of it, warm and slow, like a recording played a great many times: \"This is " + Name(c) + ". " + Meaning(c).CapitalizeFirst() + ", " + ending + ".\" And the stars of it were drawn across the dome, one by one, and joined up." + (watched.Count > 0 ? " " + string.Join(", ", watched.ToArray()) + (watched.Count == 1 ? " watched it from a tip-up seat." : " watched it from the tip-up seats.") : "") + (fresh && log != null ? " The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + "." : ""), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the twenty-fifth constellation (round 769)
+        static void TwentyFifth(Pawn by, Map map, PitLog log)
+        {
+            if (log == null || log.skyNamed || log.skySeen.Count < Constellations.Length) return;
+            Pawn star = null; int most = -1;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                int n;
+                log.skyLooks.TryGetValue(c.thingIDNumber, out n);
+                if (n > most) { most = n; star = c; }
+            }
+            if (star == null) star = by;
+            log.skyNamed = true;
+            log.skyName = "the " + star.LabelShort;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, c == star ? "OS_PitThought_IAmInTheSky" : "OS_PitThought_OwnConstellation");
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("The twenty-fifth constellation", "The colony has seen every constellation of the sky that never was, all twenty-four. And when " + by.LabelShort + " looked up again in the drowned planetarium the dome went dark, all of it, every star out; and then the projectors began to draw, slowly, one star at a time, a new one, that had never been there before.\n\nIt was a person. It was " + star.LabelShort + ", who has stood under that dome and looked up more than anyone: the set of the shoulders, the way they stand, the tilt of the head looking up. Drawn in stars.\n\nThe voice came down out of the dome, warm and slow, and this time it did not sound like a recording at all. \"This is " + log.skyName + ". It is new. " + col + " found every star in our sky, and so we have put one of them in it.\"\n\nIt is on the celestial globe now, in gold, the twenty-fifth.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         static void GlobeCheck(Pawn p, Map map, PitLog log)
@@ -367,6 +407,7 @@ namespace OpenSeas
             int n = log != null ? log.skySeen.Count : 0;
             string mine = "Constellations in gold: " + n + " of " + PitPlanetarium.Constellations.Length;
             if (n > 0 && log != null) mine += "\n" + string.Join(", ", log.skySeen.ToArray());
+            if (log != null && log.skyNamed && !string.IsNullOrEmpty(log.skyName)) mine += "\nAnd a twenty-fifth, new: " + log.skyName;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
