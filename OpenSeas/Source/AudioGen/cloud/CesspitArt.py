@@ -1320,6 +1320,35 @@ def bathtoken():
     im.save(OUT + 'PitBathToken.png')
 
 
+def bouquet():
+    # round 651: dark red kelp roses, pale glass anemones and one glowing sprig, stems tied with gold curtain fringe
+    S = 128
+    rnd = random.Random(651)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k in range(7):                                                                                     # the stems
+        d.line([(64, 112), (40 + k * 8, 60)], fill=(60, 110, 70, 255), width=4)
+    d.line([(64, 112), (92, 30)], fill=(60, 110, 70, 255), width=3)                                        # the glowing sprig
+    glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    for t in range(4):
+        x, y = 88 + t * 1, 40 - t * 4
+        g.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(180, 255, 220, 80))
+        g.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(220, 255, 240, 255))
+    for k, (x, y) in enumerate(((44, 52), (62, 44), (80, 54), (52, 66), (72, 66))):
+        if k % 2 == 0:                                                                                    # kelp roses
+            d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=(140, 20, 40, 255), outline=OUTLINE, width=3)
+            d.arc([x - 8, y - 8, x + 8, y + 8], 0, 300, fill=(90, 10, 26, 255), width=3)
+        else:                                                                                             # glass anemones
+            d.ellipse([x - 11, y - 11, x + 11, y + 11], fill=(220, 236, 244, 210), outline=OUTLINE, width=3)
+            for a in range(6):
+                ang = a * math.pi / 3
+                d.line([(x, y), (x + math.cos(ang) * 9, y + math.sin(ang) * 9)], fill=(160, 200, 220, 255), width=2)
+    im.alpha_composite(glow)
+    d.rectangle([54, 88, 74, 98], fill=(220, 176, 60, 255), outline=OUTLINE, width=3)                     # the gold fringe tie
+    for k in range(4):
+        d.line([(57 + k * 5, 98), (56 + k * 5, 106)], fill=(220, 176, 60, 255), width=2)
+    im.save(OUT + 'PitBouquet.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1348,5 +1377,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

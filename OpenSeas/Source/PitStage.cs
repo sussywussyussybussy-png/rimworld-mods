@@ -11,6 +11,10 @@
 //      - nobody at all: "played to an empty house" (-3 for a day).
 //    And if a prompt crab is in its box (within four steps of the performer) when they bow, they never missed a line:
 //    more Social learned, and the message says so. Once a dive for each diver (PitMapMemory.bowed).
+//  - BOUQUETS (round 651, Bouquet). After a standing ovation the house throws things onto the stage, at the performer's
+//    feet: a bouquet of sea flowers (OS_PitBouquet: kelp roses and glass anemones tied with a curtain jelly's gold
+//    fringe; set down at home, it makes a room lovelier, Beauty 20, and slowly wilts), a few coins, and a fish or two of
+//    whatever kind was most of the house, which threw one of its own. A house of eight or more throws a sea pearl too.
 //  - THE GHOST LIGHT. At night the stage does nothing; the first night a diver stands on one, a message about the ghost
 //    light, and the understudy.
 // Not tested in the game. C# 5.
@@ -112,7 +116,45 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_Applause");
             FleckMaker.WaterSplash(stage.DrawPos, map, 3f, 6f);
-            Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, and the house is on its fins: " + house.Count + " creatures, " + Names(house) + ", all flapping at once. A standing ovation at the bottom of the sea." + prompt, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            string thrown = "";
+            try { thrown = Bouquet(p, house, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] bouquets on the stage: " + e, 81224043); }
+            Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, and the house is on its fins: " + house.Count + " creatures, " + Names(house) + ", all flapping at once. A standing ovation at the bottom of the sea." + prompt + thrown, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string BouquetDef = "OS_PitBouquet";
+
+        // the house throws things onto the stage (round 651); says what, for the message
+        static string Bouquet(Pawn p, List<FishPawn> house, Map map)
+        {
+            var found = new List<string>();
+            ThingDef bq = DefDatabase<ThingDef>.GetNamedSilentFail(BouquetDef);
+            if (bq != null && GenPlace.TryPlaceThing(ThingMaker.MakeThing(bq), p.Position, map, ThingPlaceMode.Near)) found.Add("a bouquet of sea flowers");
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = Rand.RangeInclusive(2, 4) * house.Count;
+            if (GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near)) found.Add(silver.stackCount + " coins");
+            var count = new Dictionary<ThingDef, int>();
+            ThingDef most = null;
+            for (int i = 0; i < house.Count; i++)
+            {
+                ThingDef k = house[i].Fish;
+                int c;
+                count.TryGetValue(k, out c);
+                count[k] = ++c;
+                if (most == null || c > count[most]) most = k;
+            }
+            if (most != null)
+            {
+                Thing fish = ThingMaker.MakeThing(most);
+                fish.stackCount = Math.Min(most.stackLimit, count[most] >= 3 ? 2 : 1);
+                if (GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near))
+                    found.Add(fish.stackCount == 1 ? Find.ActiveLanguageWorker.WithIndefiniteArticle(most.label) + " (the " + Find.ActiveLanguageWorker.Pluralize(most.label) + " threw one of their own)" : "two " + Find.ActiveLanguageWorker.Pluralize(most.label) + " (the " + Find.ActiveLanguageWorker.Pluralize(most.label) + " threw some of their own)");
+            }
+            ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+            if (pearl != null && house.Count >= 8 && GenPlace.TryPlaceThing(ThingMaker.MakeThing(pearl), p.Position, map, ThingPlaceMode.Near)) found.Add("a sea pearl");
+            if (found.Count == 0) return "";
+            string list = found.Count == 1 ? found[0] : string.Join(", ", found.GetRange(0, found.Count - 1).ToArray()) + " and " + found[found.Count - 1];
+            return " Things come flying onto the stage at their feet: " + list + ".";
         }
 
         // "two usherfish, a curtain jelly and a towel ray"

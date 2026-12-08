@@ -8518,6 +8518,32 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 651: a bouquet thrown onto the drowned stage (PitStage) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBouquet</defName>
+    <label>sea bouquet</label>
+    <description>A bouquet thrown onto the drowned theatre's stage after a standing ovation: dark red kelp roses, pale glass anemones and a sprig of something that glows, tied with a length of a curtain jelly's gold fringe. Nobody saw who threw it.\n\nSet down at home, it makes a room lovelier. It wilts, slowly.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBouquet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>20</Beauty>
+      <DeteriorationRate>4</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

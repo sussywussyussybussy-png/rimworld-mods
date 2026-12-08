@@ -461,6 +461,8 @@ What it means for the build:
 - A theatre bar at the interval that serves the colony's sushi.
 - The understudy taking over a diver who leaves the stage mid-show.
 - Programmes: printed sheets that tell what is on tonight, and change the creatures that come.
+- A curtain call: stay on the stage after the bow and the house calls for an encore.
+- Reviews in a drowned newspaper the next morning on the surface.
 
 ## Done
 
@@ -1227,3 +1229,10 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Day roster: usherfish (crimson, brass button spots), curtain jelly (red velvet, gold fringe), prompt crab (mottled, lives in the prompt box). Night roster: ghost-light jelly, the understudy (a greasepainted grey shark that hunts divers), footlight snail. Rare visitor: the diva, a powder-pale whale who sings.
 - The performance (PitStage.cs): by day a diver on a stage performs (lines and pratfalls float up as motes); after eight looks they bow. Three or more creatures within fourteen steps is a standing ovation (+7 for two days, recreation, Social and Artistic scaled by the size of the house), one or two a polite smattering, nobody "played to an empty house" (-3). A prompt crab within four steps means they never missed a line (more Social). The message counts the house and names who was in it. Once a dive per diver.
 - At night the stage does nothing; the first time, a message about the ghost light and the understudy.
+
+### Round 651, Bouquets on the stage
+- Bouquets (PitStage.Bouquet): after a standing ovation the house throws things onto the stage at the performer's feet, and the message lists them.
+- A sea bouquet (OS_PitBouquet, new item and art): kelp roses, glass anemones and a glowing sprig tied with curtain-jelly fringe. Set down at home it adds Beauty 20 to the room, and it wilts (deteriorates).
+- Coins, 2-4 for each creature in the house.
+- A fish of whatever kind made up most of the house ("the usherfish threw one of their own"), two if there were three or more of them.
+- A sea pearl (OS_SeaPearl) if the house was eight or more.
