@@ -82,6 +82,12 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE SPARED SHIP'S WAKE (wakeShips, wakeDay; set in DeckCall; WakeCatch from FisherEye.Catches_Post). A ship the
+// whale passed by for the call at sea (THE CALL AT SEA) is followed by fish for the rest of that day: whatever the
+// whale stirred up as it turned aside trails after the ship. A colonist fishing within eight cells of such a ship
+// (or one of its crew, wherever they fish from) brings up a second fish with one catch in four, the same kind as
+// the first, set down beside them. The first time it happens a message says so; a note over their head each time.
+//
 // FOLLOWING THE NOSE (Following, noseLumps, noseLumpDay; from FisherEye.Catches_Post). The colonist who caught the
 // slick on the wind today (THE SCRAPER'S NOSE) fishes it better than anyone: they know where the smell is
 // thickest. A catch of theirs landed within ten cells of the slick comes up a grade finer again, on top of what
@@ -394,6 +400,39 @@ namespace OpenSeas
                 + (noseLumpDay == GenDate.DaysPassed && noseLumps > 0 ? " Following it, they have brought up " + noseLumps + (noseLumps == 1 ? " lump" : " lumps") + " of ambergris on the line today." : "");
         }
 
+        // THE SPARED SHIP'S WAKE
+        public List<Pawn> wakeShips = new List<Pawn>();
+        public int wakeDay = -1;
+        public bool wakeTold;
+        Pawn WakeShipFor(Pawn p)
+        {
+            if (p == null || wakeShips == null || wakeDay != GenDate.DaysPassed) return null;
+            for (int i = 0; i < wakeShips.Count; i++)
+            {
+                Pawn s = wakeShips[i];
+                if (s == null || s.Destroyed || !s.Spawned || s.Map != map) continue;
+                if (p.Spawned && p.Map == map && p.Position.InHorDistOf(s.Position, 8f)) return s;
+                List<Pawn> crew = ShipSpawner.CrewOf(s);
+                if (crew != null && crew.Contains(p)) return s;
+            }
+            return null;
+        }
+        public void WakeCatch(Pawn p, List<Thing> got)
+        {
+            if (got == null || got.Count == 0 || !p.Spawned) return;
+            Pawn ship = WakeShipFor(p);
+            if (ship == null || !Rand.Chance(0.25f)) return;
+            Thing first = null;
+            for (int i = 0; i < got.Count; i++) if (got[i] != null && got[i].TryGetComp<CompFishGrade>() != null) { first = got[i]; break; }
+            if (first == null) return;
+            Thing more = ThingMaker.MakeThing(first.def, first.Stuff);
+            more.stackCount = Mathf.Max(1, first.stackCount);
+            if (!GenPlace.TryPlaceThing(more, p.Position, map, ThingPlaceMode.Near)) return;
+            MoteMaker.ThrowText(p.DrawPos, map, "Fish in the ship's wake", new Color(0.75f, 0.9f, 1f), 3.5f);
+            if (wakeTold) return;
+            wakeTold = true;
+            Messages.Message("The fish the Devil Whale stirred up as it turned aside from " + ship.LabelShort + " are trailing after the ship. " + p.LabelShort + " has brought up a second fish beside the first: fishing near the ship today, one catch in four comes double.", new LookTargets(more), MessageTypeDefOf.PositiveEvent, false);
+        }
         // FOLLOWING THE NOSE
         public int noseLumps;
         public int noseLumpDay = -1;
@@ -564,6 +603,8 @@ namespace OpenSeas
                 if (crew[i] != null && !crew[i].Dead && !crew[i].Downed && callers.Contains(crew[i])) { blower = crew[i]; break; }
             if (blower == null) return false;
             deckCalm.Add(ship); deckUsed.Add(ship);
+            if (wakeShips == null || wakeDay != GenDate.DaysPassed) { wakeShips = new List<Pawn>(); wakeDay = GenDate.DaysPassed; wakeTold = false; }      // THE SPARED SHIP'S WAKE
+            if (!wakeShips.Contains(ship)) wakeShips.Add(ship);
             Play("OS_Leviathan_Horn");
             MoteMaker.ThrowText(ship.DrawPos, map, blower.LabelShort + " blows the call from the deck", new Color(0.75f, 0.9f, 1f), 5f);
             Messages.Message("The Devil Whale was bearing down on " + ship.LabelShort + " when " + blower.LabelShort + " blew the whale's call from the deck. It has turned its eye from the ship and will pass it by. That will not work twice this voyage.", new LookTargets(ship), MessageTypeDefOf.PositiveEvent, false);
@@ -869,6 +910,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
             Scribe_Values.Look(ref noseLumps, "noseLumps");
+            Scribe_Collections.Look(ref wakeShips, "wakeShips", LookMode.Reference);
+            Scribe_Values.Look(ref wakeDay, "wakeDay", -1);
+            Scribe_Values.Look(ref wakeTold, "wakeTold");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (wakeShips == null) wakeShips = new List<Pawn>(); wakeShips.RemoveAll(delegate(Pawn ws) { return ws == null; }); }
             Scribe_Values.Look(ref noseLumpDay, "noseLumpDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && scrapers == null) scrapers = new List<Pawn>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && calledAway == null) calledAway = new List<Pawn>();
