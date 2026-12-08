@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LEMON ON THE SIDE (lemons; in Finished). A fried dish (tempura, karaage, any dish of the fried style) served while
+// a cut citron garnish (OS_Garnish_Citron) is in the bar's reach has it squeezed over at the bar: the garnish is used
+// up, the plate is judged one grade better than it came out (a grade fresher, crisp as it left the oil), and the
+// review mentions it. Not for flights or sets (they have their own sides). The inspect pane counts the lemons.
+//
 // SHARED POT (SharePot in Finished; the driver's sharedPot, sharedBy). A fish hotpot finished by one diner while two
 // or more sit at the bar is passed along: each neighbour seated who has been served already is given a bowlful,
 // and when they finish their own plate their review is half a star better ("shared a hotpot with ..."). The one
@@ -4612,6 +4617,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
             Scribe_Values.Look(ref teaPairings, "teaPairings");
+            Scribe_Values.Look(ref lemons, "lemons");
             Scribe_References.Look(ref pairFor, "pairFor");
             Scribe_References.Look(ref sakeHand, "sakeHand");
             Scribe_Values.Look(ref pairPoured, "pairPoured");
@@ -5988,6 +5994,8 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // LEMON ON THE SIDE
+        public int lemons;
         // SHARED POT: pass the hotpot along to the neighbours who have their plates
         int SharePot(Pawn diner)
         {
@@ -10786,8 +10794,26 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a diner eating: " + e, 81223371); }
 
+            bool lemon = false;      // LEMON ON THE SIDE
+            try
+            {
+                if (Diners.StyleOf(def) == Diners.Fried && early != null && !early.flight && !early.tookSet)
+                {
+                    Thing citron = InReach("OS_Garnish_Citron");
+                    if (citron != null)
+                    {
+                        UseNote(citron);
+                        Thing cut = citron.stackCount > 1 ? citron.SplitOff(1) : citron;
+                        if (!cut.Destroyed) cut.Destroy(DestroyMode.Vanish);
+                        lemon = true; lemons++;
+                        if (q < QualityCategory.Legendary) q = (QualityCategory)((int)q + 1);
+                        if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, diner.Map, "Squeeze of citron", new Color(1f, 0.95f, 0.5f), 3f);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] lemon on the side: " + e, 81223869); }
             float stars = starsByQuality[(int)q];
-            string why = "";
+            string why = lemon ? ", with citron squeezed over it at the bar" : "";
             JobDriver_DineAtBar setDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             bool cookCame = false;      // THE COOK EXPLAINS
             if (setDriver != null && setDriver.flight)
@@ -12601,6 +12627,7 @@ if (BarProgress.FishOfDay != null)
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
+            if (lemons > 0) sb.AppendLine("Fried plates with citron squeezed over at the bar: " + lemons + ".");      // LEMON ON THE SIDE
             if (sakeHand != null && sakeHand == apprentice) sb.AppendLine(sakeHand.LabelShort + " is the sake hand: pairings they pour are half a star better.");      // SOMMELIER
             else if (apprentice != null && pairFor == apprentice && pairPoured > 0) sb.AppendLine(apprentice.LabelShort + " has poured " + pairPoured + " of the " + SakeHandPours + " pairings to be named the sake hand.");
             try
