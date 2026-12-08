@@ -7926,4 +7926,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+
+  <!-- SLIP REMEMBERED (round 489; TickOff.SlipMet in CatchBoard.cs): the dive slip's holder brought up a wanted fish. -->
+  <ThoughtDef>
+    <defName>OS_SlipBroughtUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought up what was asked for</label>
+        <description>The board said what fish it wanted, I took the slip, and I came back with it. It is a small thing, but it is a good feeling to be the one who did it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

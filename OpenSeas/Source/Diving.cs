@@ -399,6 +399,8 @@ namespace OpenSeas
             try { if (p.Spawned && !Underwater(p.Map) && !Decks.IsDeck(p.Map)) FleckMaker.WaterSplash(p.DrawPos, p.Map, 1.6f, 4f); } catch { }
             try { if (p.Spawned && p.Position.Fogged(p.Map)) FloodFillerFog.FloodUnfog(p.Position, p.Map); } catch { }
             if (selected && p.Spawned) try { CameraJumper.TryJump(p); } catch { }
+            if (!down) try { TickOff.Surfaced(p); }       // SLIP REMEMBERED (CatchBoard.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the slip, surfaced: " + e, 81223910); }
             return true;
         }
 

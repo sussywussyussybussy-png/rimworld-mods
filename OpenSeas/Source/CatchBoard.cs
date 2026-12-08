@@ -56,6 +56,12 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// SLIP REMEMBERED (TickOff: Slip, SlipMet, Surfaced; from SendDiver, Landed and Diving.Cross). The colonist given the
+// dive slip is remembered as holding it for the rest of that day (not saved). When they land one of the fish the dive
+// list asked for, or come up from the sea floor carrying one (in hand or in their pack), they are pleased to have
+// brought up what was asked for (OS_SlipBroughtUp, +4 for a day), a note says so over them, and a message names them
+// and the fish. Once a slip: then it is spent. The fish is still ticked off the board as before.
+//
 // PREP BEFORE A BANQUET (BanquetBooked, from the bar's AcceptBanquet; PrepList with a bar). With prep at dawn on, the
 // board does not wait for five o'clock when a banquet is booked: the moment it is accepted, the board writes that
 // banquet's courses on the bills (the plates per course, less what is in the bar's stock or cooked and lying loose),
@@ -118,10 +124,41 @@ namespace OpenSeas
             Today();
             if (!wanted.Contains(fish)) wanted.Add(fish);
         }
+        // SLIP REMEMBERED: who holds the dive slip today.
+        static Pawn slipHolder;
+        static int slipDay = -1;
+        public static void Slip(Pawn p) { slipHolder = p; slipDay = GenDate.DaysPassed; }
+
+        static bool HoldsSlip(Pawn p) { return p != null && p == slipHolder && slipDay == GenDate.DaysPassed; }
+
+        static void SlipMet(Pawn p, ThingDef fish)
+        {
+            slipHolder = null;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_SlipBroughtUp");
+            if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, p.Map, "Brought up what was asked for", new Color(0.8f, 0.95f, 1f), 5f);
+            Messages.Message(p.LabelShort + " took the dive slip and brought up " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label) + ", just as the board asked.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // Up from the sea floor: anything wanted in hand or in the pack.
+        public static void Surfaced(Pawn p)
+        {
+            if (!HoldsSlip(p)) return;
+            Today();
+            Thing held = p.carryTracker == null ? null : p.carryTracker.CarriedThing;
+            if (held != null && wanted.Contains(held.def)) { SlipMet(p, held.def); return; }
+            if (p.inventory == null) return;
+            foreach (Thing t in p.inventory.innerContainer)
+                if (t != null && wanted.Contains(t.def)) { SlipMet(p, t.def); return; }
+        }
+
         public static void Landed(Pawn who, List<Thing> got)
         {
             if (who == null || got == null) return;
             Today();
+            if (HoldsSlip(who))
+                for (int i = 0; i < got.Count; i++)
+                    if (got[i] != null && wanted.Contains(got[i].def)) { SlipMet(who, got[i].def); break; }
             for (int i = 0; i < got.Count; i++)
             {
                 Thing t = got[i];
@@ -561,7 +598,7 @@ namespace OpenSeas
             try
             {
                 if (p == null || !p.Spawned || p.Map != Map) return;
-                if (Diving.Underwater(Map)) { Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+                if (Diving.Underwater(Map)) { TickOff.Slip(p); Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
                 IntVec3 at = IntVec3.Invalid;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(p.Position, 56f, true))
                 {
@@ -573,6 +610,7 @@ namespace OpenSeas
                 Job go = JobMaker.MakeJob(JobDefOf.Goto, at);
                 go.playerForced = true;
                 p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+                TickOff.Slip(p);       // SLIP REMEMBERED
                 MoteMaker.ThrowText(p.DrawPos, Map, "Dive slip: " + list, new Color(0.8f, 0.95f, 1f), 5f);
                 Messages.Message(p.LabelShort + " has the dive slip (" + list + ") and is going to the water. Press Dive when they are in.", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
             }
