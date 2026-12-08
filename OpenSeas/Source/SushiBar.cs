@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// A REQUEST FROM THE FLOOR (requestTune, requestBy; in Finished and Tune; OS_Bar_ShamisenSlow, _Bright). While the
+// musician is playing, a diner with a gold card asks one time in three for the slow tune or the bright one (their
+// pick, by a coin toss). It is played next, with a note over the musician naming who asked, and they tip a tenth
+// more ("and asked the musician for the slow tune"). Not at a feast. One request waits at a time.
+//
 // A STRING BREAKS (playDay, snapDay, snapStopped; Snap from Tune; in CallMusician and Finished). The first time each
 // day the musician starts to play, one evening in thirty a string snaps mid-tune ("Twang!"). With cloth in the bar's
 // reach the musician restrings it there and then (one cloth is used) and plays on. Without, the playing stops for
@@ -6650,6 +6655,9 @@ namespace OpenSeas
             musician.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
         }
 
+        // A REQUEST FROM THE FLOOR (not saved: a request is played within seconds)
+        int requestTune;
+        string requestBy;
         // A STRING BREAKS
         public int playDay = -1, snapDay = -1;
         public bool snapStopped;
@@ -6721,6 +6729,14 @@ namespace OpenSeas
             nextTune = real + 4.6f;
             // MORE TUNES: one of three phrases, never the same twice running; on a festival night the dance, turn about with them
             festTune = FestivalNow && !festTune;
+            if (requestTune > 0)      // A REQUEST FROM THE FLOOR
+            {
+                Sound(requestTune == 1 ? "OS_Bar_ShamisenSlow" : "OS_Bar_ShamisenBright");
+                MoteMaker.ThrowText(musician.DrawPos, Map, (requestTune == 1 ? "The slow tune" : "The bright one") + (requestBy.NullOrEmpty() ? "" : ", for " + requestBy), new Color(0.9f, 0.85f, 1f), 4f);
+                requestTune = 0; requestBy = null;
+                nextTune = real + 5.5f;
+                return;
+            }
             Sound(festTune ? "OS_Bar_ShamisenFestival" : "OS_Bar_Shamisen");
         }
 
@@ -11154,6 +11170,18 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the same table: " + e, 81223542); }
             }
             if (dining != null && dining.late && Hours) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", squeezed in before closing"; }
+            try
+            {
+                if (!feast && requestTune == 0 && MusicNow && Regulars.Gold(diner) && Rand.Chance(1f / 3f))      // A REQUEST FROM THE FLOOR
+                {
+                    requestTune = Rand.Bool ? 1 : 2;
+                    requestBy = diner.LabelShort;
+                    nextTune = 0f;
+                    tip = Mathf.Max(tip, 0.1f) * 1.1f;
+                    why += requestTune == 1 ? ", and asked the musician for the slow tune" : ", and asked the musician for the bright one";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a request from the floor: " + e, 81223841); }
             if (feast)
             {
                 if (banquetFish != null && fish == banquetFish) banquetFishPlates++;

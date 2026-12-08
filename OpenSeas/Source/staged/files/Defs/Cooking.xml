@@ -7661,4 +7661,37 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- A REQUEST FROM THE FLOOR (SushiBar.cs, Tune): the slow tune and the bright one, played on request. -->
+  <SoundDef>
+    <defName>OS_Bar_ShamisenSlow</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen2</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_ShamisenBright</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Shamisen3</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>
