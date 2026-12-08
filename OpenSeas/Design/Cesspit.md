@@ -651,6 +651,7 @@ What it means for the build:
 - Round 732 ideas: twelve pieces of lens glass put together at home make the whole lens, a great glass building that lights a whole room in rainbows; lens glass held up to the sun on a dive day starts a fire, carefully, in a campfire with no fuel needed for the first light; a lens jelly kept alive in the aquarium lights the tank.
 - Round 733 ideas: a false light set at the edge of the colony at night draws wild animals to it, a hunter's bait; the false light and the lens glass together, the lure behind the lens, make a little lighthouse lamp at home that throws a beam round the colony at night and keeps raiders from sneaking; a diver lured by the false light without having seen the lamp walks a few steps toward it before they shake it off.
 - Round 734 ideas: the lightkeeper butchered gives the keeper's scissors, and with them at home a colonist can trim any lamp for a brighter light; a diver who has trimmed the wick three dives running is made assistant keeper, a title that shows in their name; the lightkeeper killed, and the keeper's log has no entry for the next dive, and then entries in a different, shakier hand.
+- Round 735 ideas: a foghorn cod brought home alive in the aquarium lows when raiders are coming, a few hours early; a diver lost in the fog who wanders out of it somewhere else on the layer, with a mood; the lamp's beam in fog, a great white bar going round through it, that dazzles twice as long; fog-bottled, a jar of the lighthouse's fog that, opened at home, hides the colony from a raid for an hour.
 
 ## Done
 
@@ -1816,3 +1817,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Trimming the wick. A diver who keeps within 3 of the lightkeeper (the rare visitor, alive) for two looks is led down a stair by it to the lamp, once a dive. They trim the smoking wick and get "trimmed the lighthouse's wick" (+5, "I think I'm the assistant keeper now"). There's a letter, and the keeper's log gets a line ("p has steady hands").
 - From then on, for the rest of the dive, the lamp burns brighter: its beam goes round the whole layer every in-game hour, and every hunter on the layer is dazzled each time, with a message when it catches any.
 - The lightkeeper's description mentions it. This makes the rare visitor worth keeping alive rather than only butchering.
+
+### Round 735, Fog on the drowned lighthouse: hunters see half as far, and only the foghorn cods show the stairs
+- Fog on the drowned lighthouse. Once a dive, at its own random hour between 03:00 and 20:00, a thick white fog comes in for three hours, with the game's Fog weather if it has one and Clear again after. A message comes when it comes in and another when it lifts.
+- In the fog every hunter sees half as far (a new line in PitHunt).
+- But the spiral stairs are lost in it too: a diver can't go down a stair in the fog unless a foghorn cod is within 6 of it. The cods low all through the fog (*BWOOOM*), and that is how the stairs are found. The foghorn cod's description says so.

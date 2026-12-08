@@ -8634,7 +8634,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FoghornCod</defName>
     <label>foghorn cod</label>
-    <description>A fat grey cod, dark-spotted, with a great deep chest, that lows by day in the drowned lighthouse, a long low note like a foghorn, and the water shakes with it.\n\nFound nowhere but the cesspit. Thick white flakes; a big honest fish. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <description>A fat grey cod, dark-spotted, with a great deep chest, that lows by day in the drowned lighthouse, a long low note like a foghorn, and the water shakes with it. When fog comes in on the lighthouse, the cods low by the stairs, and that is how divers find them.\n\nFound nowhere but the cesspit. Thick white flakes; a big honest fish. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FoghornCod</texPath>
     </graphicData>

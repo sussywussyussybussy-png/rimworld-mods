@@ -174,6 +174,7 @@ namespace OpenSeas
                 FishPawn f = all[i] as FishPawn;
                 if (!Wild(f) || f.Fish == null) continue;
                 float sight = PitCreatures.Sight(f.Fish.defName, night);
+                if (sight > 0f && PitLighthouse.Fogged(map)) sight *= PitLighthouse.FogSight;      // fog on the drowned lighthouse (round 735)
                 if (sight <= 0f) continue;
                 for (int j = 0; j < ours.Count; j++)
                 {

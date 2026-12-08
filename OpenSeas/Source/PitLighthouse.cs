@@ -26,6 +26,10 @@
 //    looks is led down a stair by it to trim the lamp's wick, once a dive (wickTrimmed): "trimmed the lamp's wick" (+5),
 //    a line in the keeper's log, and from then on the lamp burns brighter and its beam goes round the whole layer every
 //    hour (beamHour) for the rest of the dive, dazzling every hunter each time.
+//  - FOG (round 735). Once a dive, at an hour of its own (fogHour, FogFrom to FogTo), a fog comes in on the drowned
+//    lighthouse for FogHours hours (fogState; Fog weather if the game has it). In it every hunter sees FogSight as far
+//    (PitHunt). But a diver cannot find a spiral stair in it either unless a foghorn cod is lowing by it (within
+//    CodReach): the cods low the whole time, BWOOOM, and that is how the stairs are found.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,7 +46,9 @@ namespace OpenSeas
         public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
-        public const int KeeperLooks = 2;
+        public const int KeeperLooks = 2, FogFrom = 3, FogTo = 20, FogHours = 3;
+        public const float FogSight = 0.5f, CodReach = 6f;
+        public const string CodDef = "Fish_Pit_FoghornCod";
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -60,6 +66,10 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> stairs = map.listerThings.ThingsOfDef(def);
             if (stairs.Count == 0) return;
+            try { Weather(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] fog on the drowned lighthouse: " + e, 81224123); }
+            bool fog = mem.fogState == 1;
+            var cods = fog ? Cods(map) : null;
             if (!mem.wickTrimmed) Keeper(map, mem);
             else
             {
@@ -76,6 +86,7 @@ namespace OpenSeas
                 if (p.Downed || mem.sawLamp.Contains(p.thingIDNumber)) continue;
                 Thing stair = Near(stairs, p.Position, Reach);
                 if (stair == null) { mem.stairDown.Remove(p.thingIDNumber); continue; }
+                if (fog && !CodBy(cods, stair.Position)) { if (Rand.Chance(0.3f)) MoteMaker.ThrowText(p.DrawPos, map, "*can't see the stair*", 2f); continue; }
                 int n;
                 mem.stairDown.TryGetValue(p.thingIDNumber, out n);
                 mem.stairDown[p.thingIDNumber] = ++n;
@@ -121,6 +132,57 @@ namespace OpenSeas
             Thing book = ThingMaker.MakeThing(def);
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(book)) GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("The keeper's log", "At the bottom of the stair in the drowned lighthouse, on a shelf by the lamp, under a brass weight, was a logbook, open, and the ink on the last line still wet:\n\n\"" + entry + "\"\n\n" + p.LabelShort + " has it. Every time anyone goes down to the lamp, there will be another entry, in the same hand, though nobody sees who writes them. It can be read at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- fog (round 735)
+        public static bool Fogged(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.fogState == 1;
+        }
+
+        static void Weather(Map map, PitMapMemory mem)
+        {
+            if (mem.fogHour < 0) mem.fogHour = Rand.Range(FogFrom, FogTo);
+            int h = GenLocalDate.HourOfDay(map);
+            if (mem.fogState == 0 && h == mem.fogHour)
+            {
+                mem.fogState = 1;
+                WeatherDef fogw = DefDatabase<WeatherDef>.GetNamedSilentFail("Fog");
+                if (fogw != null) map.weatherManager.TransitionTo(fogw);
+                Messages.Message("A fog has come in on the drowned lighthouse, under the sea, thick and white, and you can't see your hand. Everything that hunts sees half as far in it. But the spiral stairs are lost in it too, except where the foghorn cods are lowing by them: BWOOOM.", MessageTypeDefOf.NeutralEvent, false);
+            }
+            else if (mem.fogState == 1 && (h - mem.fogHour + 24) % 24 >= FogHours)
+            {
+                mem.fogState = 2;
+                map.weatherManager.TransitionTo(WeatherDefOf.Clear);
+                Messages.Message("The fog on the drowned lighthouse has lifted.", MessageTypeDefOf.NeutralEvent, false);
+            }
+            if (mem.fogState == 1)
+            {
+                var cods = Cods(map);
+                for (int i = 0; i < cods.Count; i++) if (Rand.Chance(0.15f)) MoteMaker.ThrowText(cods[i].DrawPos, map, "*BWOOOM*", 3f);
+            }
+        }
+
+        static List<Pawn> Cods(Map map)
+        {
+            var cods = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CodDef) cods.Add(f);
+            }
+            return cods;
+        }
+
+        static bool CodBy(List<Pawn> cods, IntVec3 at)
+        {
+            if (cods == null) return true;
+            for (int i = 0; i < cods.Count; i++) if (cods[i].Position.InHorDistOf(at, CodReach)) return true;
+            return false;
         }
 
         // ---------------------------------------------------------------- trimming the wick (round 734)
