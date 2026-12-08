@@ -91,6 +91,12 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE WHALE'S OWN TABLE (passDay, fedAtTable; set in Arrive; read in the omen's odds and LeaveAmbergris; the bar's
+// side in SushiBar.cs). The bar keeps a stool for the whale and, on a day it passes, leaves it a plate. A plate that
+// was taken in the night (fedAtTable) changes the whale's next pass: it comes sooner (its odds on a stormy day are a
+// third better) and, when it goes, it leaves its lump of ambergris for certain, not one time in two, so the next
+// slick (from that ambergris's perfume) is that much nearer. The whale eats once per plate: a pass uses it up.
+//
 // THE SLICK IN THE SOUP (breathedPots, breathedDay; StockSimmered from Cooking.MakeProducts_Post, Breathe from
 // Dishes.Judge; CompDish.breathed; the bar's review). On a day the slick lies on the water, fish stock simmered by a
 // cook on that map, while a sushi bar of the colony stands on the shore there (water within ten cells of it), takes
@@ -405,6 +411,9 @@ namespace OpenSeas
         public int noseDay = -1;
         // THE SLICK IN THE SOUP
         public int breathedPots, breathedDay = -1;
+        // THE WHALE'S OWN TABLE
+        public int passDay = -1;
+        public bool fedAtTable;
         static bool OnShore(Building_SushiBar bar)
         {
             Map m = bar.Map;
@@ -1139,6 +1148,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_Values.Look(ref breathedPots, "breathedPots");
             Scribe_Values.Look(ref breathedDay, "breathedDay", -1);
+            Scribe_Values.Look(ref passDay, "passDay", -1);
+            Scribe_Values.Look(ref fedAtTable, "fedAtTable");
             Scribe_References.Look(ref nosePawn, "nosePawn");
             Scribe_References.Look(ref noseShip, "noseShip");
             Scribe_Collections.Look(ref wakeKinds, "wakeKinds", LookMode.Def);
@@ -1239,7 +1250,7 @@ namespace OpenSeas
             {
                 OceanWorld ow = OceanWorld.Get;
                 if (tick % 250 == 97 && OpenSeasMod.Settings.leviathan > 0f && (ow == null || !ow.leviathanSlain) && Sea.IsSeaMap(map) && Stormy()
-                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs((kinWord ? 9f : 18f) / OpenSeasMod.Settings.leviathan, 60000f, 250f))      // THE TRADER'S OWN TALE: sooner on their word
+                    && !DeepOut() && omenAt < 0 && Rand.MTBEventOccurs((kinWord ? 9f : 18f) * (fedAtTable ? 0.75f : 1f) / OpenSeasMod.Settings.leviathan, 60000f, 250f))      // THE TRADER'S OWN TALE: sooner on their word
                     Omen(tick);
                 else if (omenAt >= 0 && tick >= omenAt) { omenAt = -1; if (ow == null || !ow.leviathanSlain) Arrive(); }
                 else if (tick % 250 == 97 && Under) DeepArrival(ow);
@@ -1273,6 +1284,7 @@ namespace OpenSeas
         public void Arrive(IntVec3? through = null, bool forceScarred = false)
         {
             if (active) return;
+            passDay = GenDate.DaysPassed;      // THE WHALE'S OWN TABLE
             if (through.HasValue) through = Bands.ToSurface(map, through.Value);      // the sea level of a stacked map
             Vector2 c = through.HasValue ? new Vector2(through.Value.x + 0.5f, through.Value.z + 0.5f)
                                          : Bands.SeaCenter(map) + new Vector2(Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Width, Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Height);
@@ -1629,7 +1641,9 @@ namespace OpenSeas
         void LeaveAmbergris()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
-            if (def == null || Under || !Rand.Chance(0.5f)) return;
+            bool fed = fedAtTable;      // THE WHALE'S OWN TABLE: fed, it leaves its ambergris for certain
+            fedAtTable = false;
+            if (def == null || Under || !Rand.Chance(fed ? 1f : 0.5f)) return;
             IntVec3 cell;
             if (!CellFinder.TryFindRandomCellNear(Bands.SeaCenterCell(map), map, 28, delegate(IntVec3 c) { return c.InBounds(map) && Bands.InSea(map, c) && Sea.IsSeaWater(c, map) && !c.Fogged(map); }, out cell)) return;
             Thing lump = ThingMaker.MakeThing(def);

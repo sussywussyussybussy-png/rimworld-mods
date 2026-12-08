@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE WHALE'S OWN TABLE (wakeServed, whaleStool, whalePlateDay, whaleFedTold; in the wake's review line; WhaleTable in
+// BarTick; WhaleStoolKept in the seating; LeviathanSea.passDay, fedAtTable). A bar that has served ten plates "from the
+// wake of the whale" sets its last stool apart for the whale, facing the sea, and never seats anyone on it again (a
+// letter says so; not at a banquet or a wedding). On a day the whale comes to the map, while the bar is open, the host
+// leaves a plate from the stock at that stool (a note). The next morning it is gone (a message), and the whale is fed:
+// its next pass comes sooner and leaves its ambergris for certain (Leviathan.cs). The inspect pane says so.
+//
 // CHALK THE DAY'S CATCH (RefreshDayInStock; BarMap.MapComponentOnGUI; in Finished). Under each signboard by an
 // open bar, the chalk lines (the price, LIMITED ON THE SIGN, ...) are joined by the fish of the day, "today: <fish>",
 // while a dish of it is in the bar's stock. The bar checks its stock again the moment a plate of that fish is served
@@ -4858,6 +4865,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lastCrests, "lastCrests", LookMode.Value);
             Scribe_Values.Look(ref ticketsLost, "ticketsLost");
             Scribe_Values.Look(ref magnateDay, "magnateDay", -1);
+            Scribe_Values.Look(ref wakeServed, "wakeServed");
+            Scribe_Values.Look(ref whaleStool, "whaleStool");
+            Scribe_Values.Look(ref whalePlateDay, "whalePlateDay", -1);
+            Scribe_Values.Look(ref whaleFedTold, "whaleFedTold");
             Scribe_References.Look(ref promiseTo, "promiseTo");
             Scribe_Values.Look(ref promiseDay, "promiseDay", -1);
             Scribe_Values.Look(ref promiseCalled, "promiseCalled");
@@ -8390,6 +8401,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { WhaleTable(); }      // THE WHALE'S OWN TABLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale's own table: " + e, 81223899); }
             try { PromiseCall(); }      // THE LOSING BIDDER
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the losing bidder, called: " + e, 81223897); }
             try { MagnateTable(); }      // THE MAGNATE'S TABLE
@@ -8533,6 +8546,7 @@ namespace OpenSeas
                 if (!SeatFree(i)) continue;
                 if (heldUntil > now && i == SeatCount - 1 && !BanquetOn) continue;     // held for a booking (that will not come)
                 if (i == SeatCount - 1 && !BanquetOn && !WeddingNow && HouseSeatKept) continue;     // HOUSEHOLD'S SEAT
+                if (i == SeatCount - 1 && WhaleStoolKept) continue;     // THE WHALE'S OWN TABLE
                 if (i == 0 && CornerOn)
                 {
                     // THE REGULARS' CORNER: a regular from the queue, or one who is about, and nobody else
@@ -9718,6 +9732,46 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " repaints the signboard of " + Label + " by hand. It draws a little better until the season turns.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
+        }
+        // THE WHALE'S OWN TABLE
+        public int wakeServed, whalePlateDay = -1;
+        public bool whaleStool, whaleFedTold;
+        public const int WakeForStool = 10;
+        public bool WhaleStoolKept { get { return whaleStool && !BanquetOn && !WeddingNow; } }
+        void WakeServed()
+        {
+            wakeServed++;
+            if (whaleStool || wakeServed < WakeForStool) return;
+            whaleStool = true;
+            Find.LetterStack.ReceiveLetter("The whale's own table",
+                Label + " has served " + WakeForStool + " plates from the wake of the whale. The host has set the last stool apart, turned to face the sea, and nobody is to sit on it again.\n\nOn a day the whale passes, a plate will be left there for it.",
+                LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+        void WhaleTable()
+        {
+            if (!whaleStool || !Spawned) return;
+            LeviathanSea sea = LeviathanSea.For(Map);
+            if (sea == null) return;
+            int today = GenDate.DaysPassed;
+            if (whalePlateDay >= 0 && today > whalePlateDay && !whaleFedTold && GenLocalDate.HourOfDay(Map) >= 6)
+            {
+                whaleFedTold = true;
+                sea.fedAtTable = true;
+                MoteMaker.ThrowText(SeatCell(SeatCount - 1).ToVector3Shifted(), Map, "The plate is gone", new Color(0.7f, 0.85f, 1f), 5f);
+                Messages.Message("The plate left at the whale's stool at " + Label + " is gone this morning, licked clean. The sea feels nearer. The whale will come sooner, and leave its ambergris.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (sea.passDay != today || whalePlateDay == today || !open) return;
+            List<Thing> have = Stock();
+            Thing plate = null;
+            for (int i = 0; i < have.Count && plate == null; i++) if (have[i].TryGetComp<CompDish>() != null) plate = have[i];
+            if (plate == null) return;
+            whalePlateDay = today; whaleFedTold = false;
+            Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            string what = one.LabelNoCount;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            MoteMaker.ThrowText(SeatCell(SeatCount - 1).ToVector3Shifted(), Map, "A plate for the whale", new Color(0.7f, 0.85f, 1f), 5f);
+            Messages.Message("The whale is passing. The host at " + Label + " has set a " + what + " at its stool, facing the sea.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
         // CHALK THE DAY'S CATCH (and THE SIGN OF THE DAY): is a dish of the fish of the day in the stock now
         void RefreshDayInStock()
@@ -12028,6 +12082,7 @@ namespace OpenSeas
                     bool judge = Critic.Is(diner);
                     stars += judge ? 0.5f : 0.25f;
                     why += ", of " + fish.label + " from the wake of the whale" + (judge ? ", which the critic wrote down" : "");
+                    WakeServed();      // THE WHALE'S OWN TABLE
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake's catch at the bar: " + e, 81223860); }
@@ -13226,6 +13281,7 @@ if (BarProgress.FishOfDay != null)
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
+            if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
             if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);

@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 480 is a LEVIATHAN round** (the top open idea in the leviathan list, "The whale's own table"). After it, Part 6 goes on with round 481 from the top of the backlog at the bottom.
+**Next: Part 6, round 481** (the top idea in the backlog at the bottom, "Leftover limited plates"). The next
+leviathan round is round 490 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -72,20 +73,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 32. ~~**The wake's catch at the bar.**~~ Done in round 450.
 33. ~~**The horn that was not blown.**~~ Done in round 460.
 34. ~~**The slick in the soup.**~~ Done in round 470.
-35. **The whale's own table.** A bar that has served a dish "from the wake of the whale" ten times sets one stool
-    apart, facing the sea, and never seats anyone on it: on the day the whale passes, a plate left there is gone in
-    the morning, and the next slick comes a day sooner.
+35. ~~**The whale's own table.**~~ Done in round 480.
 36. **Mending the nets.** A net the whale tore is not gone: its wreck can be mended by a crafter in a day, and a
     net mended after the whale is "whale-mended": it holds a fifth more, and fish that swim near it are bigger.
 37. **The whale-oil lamp.** The fat rendered from the Devil Whale's carcass burns in a bar lantern for a whole
     season: a bar lit by it draws diners from further off at night, and a diner who sits under it dreams of the deep.
+38. **The whale's plate, returned.** One morning in ten after the whale is fed at its stool, the plate is not gone
+    but back, washed by the sea, with something on it: a pearl, a shard of the scarred whale's scale, or a fish no
+    one has ever caught, alive in a puddle of seawater.
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 480: the top idea in the backlog at the bottom** (it is "Leftover limited plates"). Rounds 1 to
-479 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 481: the top idea in the backlog at the bottom** (it is "Leftover limited plates"). Rounds 1 to
+480 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5531,6 +5533,17 @@ Check: set a limited run of two, seat three diners of different purses, sell bot
 Built: SushiBar.cs `RefreshDayInStock` (BarTick's sign-of-the-day check, made a method); in Finished, a plate of the fish of the day re-checks the stock at once and, when the last is gone, a note says it is wiped off the sign; BarMap.MapComponentOnGUI chalks "today: <fish>" under each signboard by an open bar while a dish of it is in stock (above the limited line).
 Check: with the fish of the day cooked and in the bar's ring, zoom in on the signboard: "today: <fish>" under the price; serve the last plate of it and the line should vanish at once with "The <fish> wiped off the sign".
 
+### Round 480 (leviathan round), the whale's own table
+Built: SushiBar.cs `wakeServed`/`whaleStool`/`whalePlateDay`/`whaleFedTold` (saved); `WakeServed` in the wake's review
+line (at ten, a letter: the last stool is set apart for the whale); `WhaleStoolKept` skips that seat in the walk-in
+seating (not at a banquet or wedding); `WhaleTable` in BarTick (on a day the whale arrives, with the bar open, one dish
+from the stock is set at the stool; the next morning it is gone, a message, and LeviathanSea `fedAtTable` is set);
+inspect lines. Leviathan.cs `passDay` (set in Arrive) and `fedAtTable` (saved): fed, the omen's odds are a third
+better and LeaveAmbergris leaves its lump for certain; a pass uses it up.
+Check: serve ten wake-of-the-whale plates: the letter, and the last seat stays empty; on the whale's day a plate goes
+from the ring to the stool with a note; next morning "the plate is gone"; the next pass leaves ambergris. (The critic and
+regulars are seated by their own code and might still take the whale's stool.)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6103,3 +6116,5 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 **Bidding war.** If two promised diners are owed the same first plate (two bars, or two days running), they arrive together and bid for it at the counter: the winner pays triple, the loser storms out and becomes a regular of the rival.
 **Chalk drawing.** A host with Artistic 6 or more draws the fish of the day on the sign instead of writing it: the line is replaced by a tiny chalk fish drawn over the board, and walk-ins come a little faster for it (+2%), but a drawing of a legendary fish is so good that someone steals the board's slate.
 **Yesterday's chalk.** If the fish of the day changes while yesterday's is still chalked (the host did not come to the bar that morning), the sign reads yesterday's fish; a diner who comes for it and finds the other is put out (-0.25 star) and the review says "the sign was a day behind".
+**Seat for the drowned.** A bar that has lost a colonist to the sea (drowned, or taken by the whale) keeps their usual dish chalked on a little card at the end of the counter; once a year on that day a plate of it is set down and the room falls quiet for a moment (every diner present gets a small solemn memory).
+**The empty stool's draw.** Walk-ins who see a stool kept empty at a busy bar are curious: one in five asks who it is for, hears about the whale, and tips a little more for the story.
