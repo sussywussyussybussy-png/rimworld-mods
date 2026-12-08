@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- TABLE SERVICE (Source/BarTables.cs): the waiter's job. Assigned on the sushi bar's "Assign waiter" button, the
+       waiter takes orders at the tables near the bar, carries them to the pass and brings the plates back, and does
+       nothing else until unassigned. These defs need the new OpenSeas.dll. -->
+  <JobDef>
+    <defName>OS_WaitTables</defName>
+    <driverClass>OpenSeas.JobDriver_WaitTables</driverClass>
+    <reportString>waiting tables.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

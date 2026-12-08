@@ -4922,6 +4922,7 @@ namespace OpenSeas
         public override void ExposeData()
         {
             base.ExposeData();
+            TablesScribe();      // TABLE SERVICE (BarTables.cs)
             Scribe_Values.Look(ref open, "open", true);
             Scribe_References.Look(ref host, "host");
             Scribe_References.Look(ref apprentice, "apprentice");
@@ -5644,6 +5645,7 @@ namespace OpenSeas
         {
             FitSeats();
             if (seats[i] != null) return false;
+            if (TableServiceNow) return false;      // TABLE SERVICE (BarTables.cs): with a waiter, new diners go to the tables
             IntVec3 c = SeatCell(i);
             return c.IsValid && c.InBounds(Map) && c.Walkable(Map);        // a stool is walkable, not standable
         }
@@ -5724,6 +5726,7 @@ namespace OpenSeas
             get
             {
                 for (int i = 0; i < seats.Count; i++) if (seats[i] != null) return true;
+                if (TablesBusy) return true;      // TABLE SERVICE (BarTables.cs)
                 return false;
             }
         }
@@ -8813,6 +8816,8 @@ namespace OpenSeas
             try { LateShift(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the late shift: " + e, 81223438); }
             StandIn();
+            try { WaiterTick(now); }      // TABLE SERVICE (BarTables.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter: " + e, 81231010); }
             try { NightTrade.Follow(); NightTrade.Tick(this); }       // THE HOURS AND WHO THEY BRING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] walk-ins and the night trade: " + e, 81223812); }
             try { NorenWatch(); }
@@ -9033,6 +9038,12 @@ namespace OpenSeas
             if (missed) chance = 1f;        // the day after a day off
             try { QueueTidy(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the queue at the bar: " + e, 81223399); }
+            if (TableServiceNow)      // TABLE SERVICE (BarTables.cs): a waiter seats them at the tables instead
+            {
+                try { TableSeating(now, chance, missed); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] seating at the tables: " + e, 81231011); }
+                return;
+            }
             bool full = true;
             for (int i = 0; i < SeatCount; i++)
             {
@@ -13106,6 +13117,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hour, in a review: " + e, 81223814); }
+            try { stars += TableStars(diner, ref why); }      // TABLE SERVICE (BarTables.cs): the waiter, not the host
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter, in a review: " + e, 81231012); }
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
@@ -13407,6 +13420,8 @@ namespace OpenSeas
             int looks = TraitDegree(host, "Beauty");
             if (looks > 0) tip *= 1f + 0.1f * looks;
             tip *= 1f + 0.1f * SocialPassion(host);
+            try { tip *= TableTip(diner); }      // TABLE SERVICE (BarTables.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter, in the tip: " + e, 81231013); }
             dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             else if (dining != null && dining.envyMissed && !feast)      // THE ENVIED PLATE RUNS OUT
@@ -14267,6 +14282,8 @@ if (BarProgress.FishOfDay != null)
             if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".") + (platesReturned > 0 ? " It has sent the plate back " + (platesReturned == 1 ? "once" : platesReturned + " times") + ", with something on it." : "")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
             if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
+            try { TableInspect(sb); }      // TABLE SERVICE (BarTables.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter, on the bar's pane: " + e, 81231014); }
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
         }
@@ -14554,6 +14571,7 @@ if (BarProgress.FishOfDay != null)
                 icon = hostIcon,
                 action = delegate { PickMusician(); }
             };
+            foreach (Gizmo tg in TableGizmos()) yield return tg;      // TABLE SERVICE (BarTables.cs)
             if (StandByDef != null && (host != null || apprentice != null || musician != null))
             {
                 var standBy = new Command_Action
@@ -15403,6 +15421,8 @@ if (BarProgress.FishOfDay != null)
                 IntVec3 post = SecondPost;
                 if (post.IsValid && post != InteractionCell) GenDraw.DrawFieldEdges(new List<IntVec3> { post }, new Color(0.6f, 0.85f, 1f));
             }
+            try { DrawTableSeats(); }      // TABLE SERVICE (BarTables.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the table seats, drawn: " + e, 81231015); }
         }
     }
 
@@ -17368,6 +17388,7 @@ if (!DrawStars(bar, screen))
             Scribe_Collections.Look(ref courseAt, "courseAt", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && courseAt == null) courseAt = new List<int>();
             Scribe_Values.Look(ref norenAsked, "norenAsked");
+            TableScribe();      // TABLE SERVICE (BarTables.cs)
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -17434,7 +17455,7 @@ if (!DrawStars(bar, screen))
                     try { if (bar.TastingPlate(pawn)) { tasted = true; courseAt.Add(Find.TickManager.TicksGame); bar.tastingSold++; waited -= bar.PatienceAt(pawn.Position) / 3; } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a tasting plate: " + e, 81223521); }
                 }
-                if (!bar.HostAtPost) return;
+                if (atTable ? !TableGate(bar) : !bar.HostAtPost) return;      // TABLE SERVICE (BarTables.cs): at a table the waiter brings the order in
                 if (bar.WornNow && waited < 300) return;              // RUSH FATIGUE: yesterday's rushing tells on the first plate
                 if (bar.secondHands && !bar.JourneymanOn && waited < 300) return;     // the apprentice alone is slower (A HOST IN THEIR OWN RIGHT: not once they have made it)
                 // one who pointed at a fish gives the kitchen time to cook it
@@ -17466,9 +17487,10 @@ if (!DrawStars(bar, screen))
             wait.defaultCompleteMode = ToilCompleteMode.Never;
             wait.handlingFacing = true;
             yield return wait;
+            yield return TableDelivery();      // TABLE SERVICE (BarTables.cs): at a table, wait for the waiter to bring the plate
 
             Toil eat = ToilMaker.MakeToil("OS_DineEat");
-            eat.tickAction = delegate { pawn.rotationTracker.FaceTarget(job.targetA); };
+            eat.tickAction = delegate { FaceDining(); };
             eat.defaultCompleteMode = ToilCompleteMode.Delay;
             eat.defaultDuration = Building_SushiBar.EatTicks;
             eat.WithProgressBarToilDelay(TargetIndex.B);
