@@ -1206,6 +1206,15 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE WHALE-OIL LAMP (leviathan round 500; Building_BarLantern, OS_WhaleOil, OS_RenderWhaleOil; OilLampNear; in
+// WakeOwls and Finished; BarMap.DrawLateLanterns; OS_DreamtOfTheDeep). The Devil Whale's sashimi can be rendered
+// down at a stove or a campfire into a jar of whale oil. Poured into a paper lantern (its "Fill with whale oil"
+// order: a colonist need not carry it, the nearest jar on the map is used), the lantern burns it for a whole season
+// (fifteen days) with a cold blue-green flame. A bar with such a lamp in its decor reach is seen from far off at night:
+// once each late shift, a party of visitors is called at once, from further off than the bar's name alone would
+// bring. And a diner served at night (20h to 5h) under it dreams of the deep (a good memory, +4 for a day), with a
+// note. The lantern's pane says how long the oil will last.
+//
 // COOK-OFF CROWD (in CallDiners; in Finished beside the cook-off's vote; BarWorld.InCookOff in BarProgress.cs). While
 // a cook-off is being judged, word is out: the parties that come for each bar on the map come a fifth sooner. And a
 // diner whose plate is a vote, the fish of the day by one of the two, says whose it was over their head ("I had
@@ -8311,6 +8320,49 @@ namespace OpenSeas
             return found;
         }
 
+        // THE WHALE-OIL LAMP: a lantern by this bar burning whale oil, or null.
+        public Building_BarLantern OilLampNear()
+        {
+            if (!Spawned) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_BarLantern l = all[i] as Building_BarLantern;
+                if (l != null && l.OilLit && l.Position.InHorDistOf(Position, BarProgress.DecorRadius)) return l;
+            }
+            return null;
+        }
+        int oilCallDay = -1;
+
+        // THE WHALE-OIL LAMP: seen from far off, once a late shift.
+        void OilLampCall()
+        {
+            if (oilCallDay == GenDate.DaysPassed || BanquetOn) return;
+            Building_BarLantern lamp = OilLampNear();
+            if (lamp == null) return;
+            oilCallDay = GenDate.DaysPassed;
+            int now = Find.TickManager.TicksGame;
+            nextDiners = Math.Min(nextDiners, now + 600);
+            MoteMaker.ThrowText(lamp.DrawPos, Map, "Seen from far off", new Color(0.6f, 1f, 0.9f), 5f);
+            Messages.Message("The whale-oil lamp by " + Label + " burns blue-green into the night and is seen from far off. Somebody out there is coming to find out what it is.", new LookTargets(lamp), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // THE WHALE-OIL LAMP: a diner served at night under it dreams of the deep.
+        void OilDream(Pawn diner)
+        {
+            if (diner == null || !diner.Spawned || diner.needs == null || diner.needs.mood == null) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 5 && h < 20) return;
+            Building_BarLantern lamp = OilLampNear();
+            if (lamp == null) return;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_DreamtOfTheDeep");
+            if (th == null) return;
+            diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "...dreams of the deep", new Color(0.6f, 1f, 0.9f), 4f);
+        }
+
         // NIGHT OWLS: keep them up while the late shift is on.
         void WakeOwls()
         {
@@ -8336,6 +8388,8 @@ namespace OpenSeas
             {
                 try { WakeOwls(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the night owls: " + e, 81223529); }
+                try { OilLampCall(); }      // THE WHALE-OIL LAMP
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale-oil lamp, seen: " + e, 81223921); }
             }
             if (late && !lateOn)
             {
@@ -12437,6 +12491,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt softens: " + e, 81223850); }
             try { if (!rival && !feast && !regular && stars < 2f && Institution) { stars = 2f; why += ", but it is an institution"; } }      // YEAR PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an institution: " + e, 81223882); }
+            try { OilDream(diner); }      // THE WHALE-OIL LAMP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale-oil lamp, the dream: " + e, 81223922); }
             try { NoteStars(diner, stars); }      // APPLAUSE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] applause, the stars noted: " + e, 81223913); }
             try { if (!rival && !feast && purse == Diners.Magnate) MagnateBooks(diner, stars); }      // THE MAGNATE'S TABLE
@@ -15482,7 +15538,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static ThingDef certDef;
         static bool certLooked;
         // LANTERN LIT: a warm glow over each lantern by a bar on its late shift
-        static Material lateGlowMat;
+        static Material lateGlowMat, oilGlowMat;
         void DrawLateLanterns()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
@@ -15498,9 +15554,12 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     Thing t = lanterns[i];
                     if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map) || !t.Position.InHorDistOf(bar.Position, BarProgress.DecorRadius)) continue;
                     if (lateGlowMat == null) lateGlowMat = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, new Color(1f, 0.78f, 0.42f, 0.8f));
-                    float size = 2.6f + 0.25f * Mathf.Sin(Time.realtimeSinceStartup * 1.3f + t.thingIDNumber);
+                    if (oilGlowMat == null) oilGlowMat = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, new Color(0.45f, 1f, 0.85f, 0.85f));
+                    Building_BarLantern oilLamp = t as Building_BarLantern;
+                    bool oil = oilLamp != null && oilLamp.OilLit;      // THE WHALE-OIL LAMP: a cold blue-green flame, and wider
+                    float size = (oil ? 3.6f : 2.6f) + 0.25f * Mathf.Sin(Time.realtimeSinceStartup * (oil ? 0.6f : 1.3f) + t.thingIDNumber);
                     Vector3 at = t.DrawPos; at.y = AltitudeLayer.MoteOverhead.AltitudeFor();
-                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size, 1f, size)), lateGlowMat, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size, 1f, size)), oil ? oilGlowMat : lateGlowMat, 0);
                 }
             }
         }
@@ -16815,6 +16874,68 @@ if (!DrawStars(bar, screen))
             var part = new StatPart_RunnerUp();
             part.parentStat = stat;
             stat.parts.Add(part);
+        }
+    }
+
+    // THE WHALE-OIL LAMP: the paper lantern, which can be filled with the Devil Whale's oil for a season.
+    public class Building_BarLantern : Building
+    {
+        public const int OilTicks = 15 * 60000;
+        public int oilUntil = -1;
+        public bool OilLit { get { return oilUntil > Find.TickManager.TicksGame; } }
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref oilUntil, "osOilUntil", -1);
+        }
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            if (!OilLit) return b;
+            string mine = "Burning whale oil: " + ((oilUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days left.";
+            return b.NullOrEmpty() ? mine : b + "\n" + mine;
+        }
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            Thing jar = OilJar();
+            Command_Action fill = new Command_Action
+            {
+                defaultLabel = "Fill with whale oil",
+                defaultDesc = "Pour a jar of the Devil Whale's rendered oil into this lantern (the nearest jar on the map is used). It burns a whole season with a cold blue-green flame: a bar with it in reach is seen from far off at night, and diners served under it at night dream of the deep." + (OilLit ? "\n\nIt is burning whale oil already; filling it now adds another season." : ""),
+                icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/WhaleOil", false) ?? BaseContent.BadTex,
+                action = delegate { Fill(); }
+            };
+            if (jar == null) fill.Disable("There is no whale oil on this map (render it from the Devil Whale's sashimi at a stove).");
+            yield return fill;
+        }
+        Thing OilJar()
+        {
+            if (!Spawned) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_WhaleOil");
+            if (def == null) return null;
+            Thing best = null; float bd = 0f;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
+                float d = t.Position.DistanceToSquared(Position);
+                if (best != null && d >= bd) continue;
+                best = t; bd = d;
+            }
+            return best;
+        }
+        void Fill()
+        {
+            Thing jar = OilJar();
+            if (jar == null) return;
+            if (jar.stackCount > 1) jar.SplitOff(1).Destroy(); else jar.Destroy();
+            int now = Find.TickManager.TicksGame;
+            oilUntil = Mathf.Max(oilUntil, now) + OilTicks;
+            MoteMaker.ThrowText(DrawPos, Map, "Whale oil: a cold flame", new Color(0.6f, 1f, 0.9f), 5f);
+            Messages.Message("The lantern is filled with whale oil, and burns blue-green: " + ((oilUntil - now) / 60000f).ToString("0") + " days of it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 

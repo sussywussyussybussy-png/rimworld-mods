@@ -106,6 +106,9 @@
 // and is labelled "ambergris-breathed". At the bar such a plate adds half a star to its review ("the broth breathed
 // on by ambergris"); the critic names it at the first sip and adds three quarters.
 //
+// THE WHALE-OIL LAMP (SushiBar.cs: Building_BarLantern, OilLampNear). The whale's sashimi renders into whale oil
+// (OS_RenderWhaleOil), and a paper lantern filled with it burns a season blue-green, calling diners from far off.
+//
 // MENDING THE NETS (in TearNets; see FishingNet.cs). A net the whale tears leaves its wreck, a whale-torn net, on the
 // deck where it stood; mended by a crafter, it is rigged again as a whale-mended net that holds more and lands bigger.
 //

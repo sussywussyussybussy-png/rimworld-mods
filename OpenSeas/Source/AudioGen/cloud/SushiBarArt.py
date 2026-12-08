@@ -2335,3 +2335,19 @@ def trophy_ladle():
         d.line([(40, y), (56, y)], fill=(130, 92, 30, 255), width=1)
     d.polygon([(44, 40), (47, 48), (56, 48), (49, 53), (52, 61), (44, 56), (36, 61), (39, 53), (32, 48), (41, 48)], fill=(220, 176, 60, 255))     # a star on the post
     im.save(OUT + 'TrophyLadle.png')
+
+
+def whale_oil():
+    # THE WHALE-OIL LAMP (leviathan round 500): a stoppered clay jar of pale gold oil, a blue-green gleam on its shoulder
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([30, 40, 98, 116], fill=(150, 104, 66, 255), outline=(96, 62, 36, 255), width=3)     # the jar's belly
+    d.rectangle([50, 24, 78, 48], fill=(150, 104, 66, 255), outline=(96, 62, 36, 255), width=3)    # its neck
+    d.rectangle([52, 12, 76, 26], fill=(180, 140, 92, 255), outline=(110, 80, 46, 255), width=2)   # the cork
+    d.ellipse([40, 62, 88, 106], fill=(214, 186, 96, 255))                                        # the oil seen through a glaze window
+    d.ellipse([48, 70, 64, 82], fill=(120, 240, 210, 200))                                        # the cold gleam
+    d.arc([36, 44, 92, 112], 200, 260, fill=(120, 240, 210, 255), width=3)
+    d.line([(44, 36), (84, 36)], fill=(96, 62, 36, 255), width=2)                                 # the cord round the neck
+    d.polygon([(84, 36), (94, 50), (88, 52)], fill=(96, 62, 36, 255))
+    im.save(OUT + 'WhaleOil.png')

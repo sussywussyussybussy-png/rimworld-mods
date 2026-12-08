@@ -1200,8 +1200,8 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarLantern</defName>
     <label>paper lantern</label>
-    <description>A red paper lantern on a short post, with a candle that does not need tending. It lights its corner, and a sushi bar with one within six cells is reviewed half a star better.</description>
-    <thingClass>Building</thingClass>
+    <description>A red paper lantern on a short post, with a candle that does not need tending. It lights its corner, and a sushi bar with one within six cells is reviewed half a star better.\n\nIt can be filled with the Devil Whale's rendered oil, which burns a whole season with a cold blue-green flame.</description>
+    <thingClass>OpenSeas.Building_BarLantern</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarLantern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -8064,6 +8064,78 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       <li>
         <label>my trick, on the scroll</label>
         <description>I showed them how, and now there is a dish on the scroll of names that would not be there without it. They did the cooking. Still.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE WHALE-OIL LAMP (leviathan round 500; Building_BarLantern in SushiBar.cs): the oil, its rendering, the dream. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_WhaleOil</defName>
+    <label>whale oil</label>
+    <description>A stoppered jar of oil rendered from the Devil Whale's flesh. It is pale gold in the jar, smells of a very deep sea, and burns with a cold blue-green flame that does not seem to use it up. One jar fills a paper lantern by a bar for a whole season.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WhaleOil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>90</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.5</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_RenderWhaleOil</defName>
+    <label>render whale oil</label>
+    <description>Render the Devil Whale's sashimi down slowly over a low fire into a jar of oil that burns blue-green in a bar's lantern for a whole season.</description>
+    <jobString>Rendering whale oil.</jobString>
+    <workAmount>2400</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_Sashimi_Whale</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_Sashimi_Whale</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_WhaleOil>1</OS_WhaleOil>
+    </products>
+    <recipeUsers>
+      <li>Campfire</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_DreamtOfTheDeep</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the deep</label>
+        <description>I ate under that blue-green lamp, and after, I dreamt of water so deep there was no up, and something enormous turning slowly in it, not unkindly. I woke feeling very small and very calm.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>

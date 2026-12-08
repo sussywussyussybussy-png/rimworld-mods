@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 500 is a LEVIATHAN round** (the top open idea in the leviathan list, "The whale-oil lamp"). After it, Part 6 goes on with round 501 from the top of the backlog at the bottom.
+**Next: Part 6, round 501** (the top idea in the backlog at the bottom, "Signed in gold"). The next
+leviathan round is round 510 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -74,21 +75,23 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 34. ~~**The slick in the soup.**~~ Done in round 470.
 35. ~~**The whale's own table.**~~ Done in round 480.
 36. ~~**Mending the nets.**~~ Done in round 490.
-37. **The whale-oil lamp.** The fat rendered from the Devil Whale's carcass burns in a bar lantern for a whole
-    season: a bar lit by it draws diners from further off at night, and a diner who sits under it dreams of the deep.
+37. ~~**The whale-oil lamp.**~~ Done in round 500.
 38. **The whale's plate, returned.** One morning in ten after the whale is fed at its stool, the plate is not gone
     but back, washed by the sea, with something on it: a pearl, a shard of the scarred whale's scale, or a fish no
     one has ever caught, alive in a puddle of seawater.
 39. **The tooth on the net.** A whale-mended net out at sea now and then hauls up something that is not a fish but
     the whale's: a shed tooth, a scrap of scarred hide, a barnacle as big as a head. Brought to the bar, each is hung
     on the wall behind the counter, and diners who sit facing it order the house dish more often, to be brave.
+40. **The lamp that answers.** On a night the Devil Whale passes, every whale-oil lamp on the map flares at the same
+    moment its call is heard, and the whale turns a little towards the brightest; a bar whose lamp it turned to is
+    left a gift on the shore by morning (a whale-oil jar, a scale, or a fish that should not be this far up).
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 500: the top idea in the backlog at the bottom** (it is "Signed in gold"). Rounds 1 to
-499 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 501: the top idea in the backlog at the bottom** (it is "Signed in gold"). Rounds 1 to
+500 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5654,6 +5657,18 @@ The cook who was shown a trick by the rival now carries it into their next named
 
 Two rival cooks who have shared three tricks (the same two, whichever showed which) now stop being rivals for a quadrum, with a letter. The one ahead is no longer proud and the one behind is no longer driven (a drive already given is taken off), and the catch board's score line says they are talking, not keeping score, with the days left. A dish either of them cooks while the other is in the same room comes out a step finer one time in five, with a "kitchen talk" note. The count starts again after. Saved. (BarProgress.cs: trickPair, trickCount, truceA, truceB, truceUntil, SharedTrick from Teach, Truce in RivalCooks and CooksLine, KitchenTalk; Cooking.cs: called after a dish is judged.)
 
+### Round 500 (leviathan round), the whale-oil lamp
+Built: Cooking.xml OS_WhaleOil (a jar, art WhaleOil.png from SushiBarArt.py whale_oil), the recipe OS_RenderWhaleOil
+(two nutrition of OS_Sashimi_Whale, Cooking, at a campfire or a stove) and the thought OS_DreamtOfTheDeep (+4, a day);
+OS_BarLantern's thingClass is now Building_BarLantern (SushiBar.cs: `oilUntil` saved, `OilLit`, the "Fill with whale
+oil" order taking the nearest jar on the map for fifteen days, more on top when filled again; inspect line).
+Building_SushiBar `OilLampNear`, `OilLampCall` (in LateShift beside WakeOwls: once a late shift, nextDiners pulled to
+now, a message), `OilDream` (in Finished before NoteStars: served from 20h to 5h under it). BarMap.DrawLateLanterns
+draws an oil lamp's glow blue-green, slower and wider.
+Check: render whale oil at a stove from the whale's sashimi; select a paper lantern by a bar and fill it; its pane
+counts the days; on the late shift the glow is blue-green and a party is called at once with the message; a diner
+served after 20h has the dream and the note. (The lantern by an old save keeps working: only its class changed.)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6230,3 +6245,5 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 **Trade secret.** A cook with the Greedy trait who is shown a trick keeps it to themselves: the scroll line reads "cooked by X" with no credit, and the teacher, finding out, holds a grudge.
 **A dish of two hands.** During kitchen talk, a named dish cooked by one while the other is in the room is named for both ("X and Y's eel") and goes on the scroll with both names, the only kind that can.
 **The truce breaks.** If one of the two wins a cook-off against the other during the truce, it ends at once, with a sour memory for the loser ("I thought we were past this").
+**Moths to the lamp.** Pale moths gather at a whale-oil lamp on warm nights (a drawn flutter of motes); a diner who sits under them for a whole meal leaves with a moth on their shoulder, and the next diner asks if that is part of the service.
+**The lamp gutters.** In its last two days the whale-oil flame gutters and flickers green to amber; a host who notices refills it at once if a jar is in the colony, or sulks a little if none is left.
