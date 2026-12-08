@@ -18,7 +18,7 @@ namespace OpenSeas
         public const float SeeRange = 15f, FightRange = 25f;
         static readonly string[] Giants = { "Fish_Pit_Leviathan", "Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_SpermWhale", "Fish_Pit_StarWhale",
             "Fish_Pit_MourningWhale", "Fish_Pit_Megalodon", "Fish_Pit_UnbottomWyrm", "Fish_Pit_Liopleurodon" };
-        static readonly string[] Sparkle = { "Fish_Pit_FireflySquid", "Fish_Pit_GlimmerSquid" };
+        static readonly string[] Sparkle = { "Fish_Pit_FireflySquid", "Fish_Pit_GlimmerSquid", "Fish_Pit_Earthshine" };
 
         public static void Give(Pawn p, string defName)
         {

@@ -4750,6 +4750,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CloudWhale</defName>
+    <label>cloud whale</label>
+    <description>A whale as white and soft-looking as the drowned sky's floor, that grazes it by day, mouth open, as if the cloud were food. Perhaps it is. It moves so slowly that divers have walked onto its back thinking it was the floor.\n\nFound nowhere but the cesspit. White, tender meat that tastes of rain; a whale's worth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloudWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>44.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Owlfish</defName>
+    <label>owlfish</label>
+    <description>A brown fish with huge round eyes set forward in a flat face, and soft fringed fins that make no sound in the water at all. It hunts the drowned sky at night the way an owl hunts a field, and a diver is a mouse to it.\n\nFound nowhere but the cesspit. Pale, delicate meat; the eyes are a dare at the pit bar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Owlfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Corpuscle</defName>
+    <label>corpuscle</label>
+    <description>A little red disc, dented in the middle, that tumbles through the beating heart's water by day in rivers of thousands, all going the same way, round and round the layer. Nobody has found where the river starts.\n\nFound nowhere but the cesspit. Iron-tasting and rich; a spoonful of them in a stew is a meal.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Corpuscle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WhiteCell</defName>
+    <label>white cell</label>
+    <description>A pale, soft, shapeless thing as big as a dog that drifts through the beating heart at night, and engulfs anything that does not belong there. A diver does not belong there.\n\nFound nowhere but the cesspit. Nobody will eat it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhiteCell</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Batfish</defName>
+    <label>red-lipped batfish</label>
+    <description>A flat brown fish that walks on its fins rather than swims, with bright red lips, as if it had put on lipstick for the drowned hall. By day it walks up and down between the statues, slowly, as if looking for someone.\n\nFound nowhere but the cesspit. Little meat, and the lips make everyone laugh; served whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Batfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sexton</defName>
+    <label>sexton crab</label>
+    <description>A big pale blind crab that sweeps the drowned hall at night with its claws, clearing the floor between the statues of silt and of whatever has died there, and carrying it off somewhere. The hall is always clean in the morning.\n\nFound nowhere but the cesspit. Sweet white meat; nobody asks what it has been eating.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sexton</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

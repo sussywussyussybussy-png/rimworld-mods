@@ -1482,6 +1482,14 @@ EARTHSHINE = dict(skin=C('4a8ad8'), belly=C('e8f4ff'), fin=C('8ac0f0', 200), lig
 def tonguebiter_top(p): isopod_top(p, C('f0e4dc'), C('d8c8bc'), C('c8b4a8'), None)
 def toothhermit_top(p): coralback_top(p, C('f4f0e4'), C('c8603a'), False, C('e0d8c4'))
 
+# ---- thirds for the strata, part three (round 576)
+CLOUD_WHALE = dict(skin=C('f0f4f8'), belly=C('ffffff'), plain=True)
+OWLFISH = dict(skin=C('7a5a3a'), belly=C('c8a878'), fin=C('a07a50', 210), eye=C('f0d040'), spots=C('5a3e24'))
+CORPUSCLE = dict(skin=C('c8202a'), belly=C('e8404a'), spot=C('8a1018'))
+WHITE_CELL = dict(bell=C('f0f0ea', 180), thread=(240, 240, 230, 150), arm=C('e0e0d8', 190), canal=(220, 220, 200, 200), gonad=(200, 200, 180, 210), core=C('ffffff'))
+BATFISH = dict(skin=C('9a7458'), belly=C('d8b090'), spot=C('e02a3a'), horns=C('e02a3a'))
+def sexton_top(p): coralback_top(p, C('e8e4dc'), C('c8c0b4'), False, C('b8b0a4'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1670,6 +1678,12 @@ ALL = {
     'Fish_Pit_Earthshine': (lambda p: bonyfish_top(p, **EARTHSHINE), lambda p: bonyfish_side(p, **EARTHSHINE)),
     'Fish_Pit_TongueBiter': (tonguebiter_top, None),
     'Fish_Pit_ToothHermit': (toothhermit_top, None),
+    'Fish_Pit_CloudWhale': (lambda p: mourningwhale_top(p, **CLOUD_WHALE), lambda p: mourningwhale_side(p, **CLOUD_WHALE)),
+    'Fish_Pit_Owlfish': (lambda p: bonyfish_top(p, **OWLFISH), lambda p: bonyfish_side(p, **OWLFISH)),
+    'Fish_Pit_Corpuscle': (lambda p: mola_top(p, **CORPUSCLE), lambda p: mola_side(p, **CORPUSCLE)),
+    'Fish_Pit_WhiteCell': (lambda p: lanternjelly_top(p, **WHITE_CELL), lambda p: lanternjelly_side(p, **WHITE_CELL)),
+    'Fish_Pit_Batfish': (lambda p: ray_top(p, **BATFISH), None),
+    'Fish_Pit_Sexton': (sexton_top, None),
 }
 
 def render(name):

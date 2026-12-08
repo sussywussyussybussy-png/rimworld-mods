@@ -134,6 +134,7 @@ What it means for the build:
     Round 574: the fossil bed, the fallen stars and the leviathan's road done. Left: the hollow moon, the black maw, the strata.
     Round 575: the hollow moon and the black maw done: every layer biome, all four seasons, has three of each now.
     Left: the six strata below the unbottom (two of each).
+    Round 576: the drowned sky, the beating heart and the drowned hall have three of each.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -299,6 +300,8 @@ What it means for the build:
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
 - Tooth hermits that are not: one in ten "tooth hermits" in the black maw is a maw newt pretending, and bites.
+- White cells gather: when one turns on a diver, every white cell in the beating heart comes, like a pack (the heart defending itself).
+- Sexton crabs tidy up: at night on the drowned hall, corpses and dropped items slowly vanish, carried off by the sextons; a diver who follows one finds a pile of them.
 
 ## Done
 
@@ -706,3 +709,10 @@ The hollow moon (layer 8, autumn): crater crabs (moon-dust grey crabs sitting in
 The black maw (layer 8, winter): tongue-biters (pale lice that eat a fish's tongue and take its place, crawling between the teeth by day) and tooth hermits (hermit crabs living in hollowed-out fallen teeth as big as barrels, at night).
 Escorts (PitHunt.cs): remoras and pilotfish keep close to the nearest big creature on the layer (body size 2.5 or more, within 25 cells), following it about.
 ErrorOnce id 81223979.
+
+### Round 576, Thirds for the strata: the drowned sky, the beating heart and the drowned hall
+Thirds for the first three strata below the unbottom: each now has three creatures by day and three by night.
+The drowned sky: cloud whales (soft white whales grazing the cloud floor so slowly divers mistake them for it, by day) and owlfish (big-eyed brown fish with silent fringed fins that hunt divers at night like owls; 3 cells by day, 7 at night).
+The beating heart: corpuscles (little red dented discs tumbling round the layer in rivers of thousands, by day) and white cells (pale shapeless things that engulf anything that does not belong, divers included, at night; 4 and 7 cells).
+The drowned hall: red-lipped batfish (flat brown fish walking on their fins between the statues, by day) and sexton crabs (big pale blind crabs that sweep the hall clean at night).
+The earthshine fish now gives "saw the sea sparkle" too.
