@@ -8,10 +8,11 @@
 //
 // Each biome has its own map generator, OS_CesspitLayer<depth> for the first (spring, or all year) and
 // OS_CesspitLayer<depth>_<Key> for the rest (Defs/Cesspit.xml): its floors, features, plant and temperature.
-// And it has two rosters of life, day and night (Day, Night: fish items or animal kinds by defName; empty for one
-// whose life is still to come, which then borrows the layer's first biome's). By day (6 to 20 at the cesspit) the day
-// roster is stocked, by night the night one, and what does not belong to the hour slips away when nobody is looking
-// (CesspitLife).
+// And it has two rosters of life, day and night (Day, Night: fish items by defName). NIGHT LIFE REPLACES DAY LIFE
+// (the user, 8 Dec): the two rosters are different creatures, and by day (6 to 20 at the cesspit) the day roster is
+// stocked, by night the night one. What does not belong to the hour slips away when nobody is looking (CesspitLife),
+// quickly in the two hours after dusk and after dawn (ChangingNow). A biome with fewer than Full creatures of its own
+// at that hour is filled out with the same hour's life of the layer's first biome.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,46 +58,46 @@ namespace OpenSeas
         {
             // ---- layer 1
             new PitBiome(1, 0, "Garden", "the drowned garden", "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
-                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_VelvetRay", "Fish_Pit_CoralEyeSnapper")),
+                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_MoonCuttle")),
             new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
-                A("Fish_Pit_CoralbackCrab"), A("Fish_Pit_CoralbackCrab")),
+                A("Fish_Pit_CoralbackCrab"), A("Fish_Pit_NightMoray")),
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
-                A("Fish_Pit_KelpSeal"), A("Fish_Pit_KelpSeal")),
+                A("Fish_Pit_KelpSeal"), A("Fish_Pit_KelpDragon")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
-                A("Fish_Pit_FrostshellTurtle"), A("Fish_Pit_FrostshellTurtle")),
+                A("Fish_Pit_FrostshellTurtle"), A("Fish_Pit_FrostKrill")),
             // ---- layer 2
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
-                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_HollowCod", "Fish_Pit_MirrorGar")),
+                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp")),
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
-                A("Fish_Pit_LamplighterOctopus"), A("Fish_Pit_LamplighterOctopus")),
+                A("Fish_Pit_CobbleCrab"), A("Fish_Pit_LamplighterOctopus")),
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
-                A("Fish_Pit_MourningWhale"), A("Fish_Pit_MourningWhale")),
+                A("Fish_Pit_MourningWhale"), A("Fish_Pit_GraveHag")),
             new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
                 A("Fish_Pit_FrostshellTurtle"), A("Fish_Pit_RimeSerpent")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
-                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Lumenfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole")),
+                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish")),
             new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.",
                 A("Fish_Pit_LanternJelly"), A("Fish_Pit_LanternJelly")),
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
-                A("Fish_Pit_AmberAmmonite"), A("Fish_Pit_AmberAmmonite", "Fish_Pit_IronclawScorpion")),
+                A("Fish_Pit_AmberAmmonite"), A("Fish_Pit_IronclawScorpion")),
             new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
-                null, A("Fish_Pit_AuroraLongneck")),
+                A("Fish_Pit_AuroraStar"), A("Fish_Pit_AuroraLongneck")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
-                A("Fish_Pit_AshTetra", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream")),
+                A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby")),
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.", null, null),
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.", null, null),
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.", null, null),
             // ---- the deeper layers, all year (for now)
             new PitBiome(5, -1, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
-                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_BlindMaw"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_HushRay")),
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw")),
             new PitBiome(6, -1, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
-                A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp"), A("Fish_Pit_Chorister", "Fish_Pit_MarrowEel")),
+                A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider")),
             new PitBiome(7, -1, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
-                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole"), A("Fish_Pit_Glassjaw", "Fish_Pit_Twinfish")),
+                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar")),
             new PitBiome(8, -1, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
-                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter"), A("Fish_Pit_StarlessEel", "Fish_Pit_Drifter")),
+                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm")),
         };
 
         // ---- now, at the cesspit
@@ -120,6 +121,16 @@ namespace OpenSeas
                 case Season.Winter: case Season.PermanentWinter: return 3;
             }
             return 0;
+        }
+
+        // Within the first two hours after dusk (20) or dawn (6): the hour when the day's life gives way to the night's,
+        // or the night's to the day's, and the layer changes over quickly.
+        public static bool ChangingNow()
+        {
+            Map m = Clock();
+            if (m == null) return false;
+            int h = GenLocalDate.HourOfDay(m);
+            return h == 20 || h == 21 || h == 6 || h == 7;
         }
 
         public static bool NightNow()

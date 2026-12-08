@@ -155,8 +155,12 @@ namespace OpenSeas
             if (CesspitLayers.DepthOf(map) < 1) return;
             List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            // at dusk and dawn the layer changes over quickly; the rest of the time a stray now and then
+            bool changing = PitBiomes.ChangingNow();
+            int most = changing ? 9 : 4;
+            float chance = changing ? 0.8f : 0.35f;
             int gone = 0;
-            for (int i = 0; i < all.Count && gone < 4; i++)
+            for (int i = 0; i < all.Count && gone < most; i++)
             {
                 Pawn p = all[i];
                 if (p == null || p.Dead || p.Downed || p.Faction != null) continue;
@@ -165,7 +169,7 @@ namespace OpenSeas
                 if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
                 bool seen = false;
                 for (int j = 0; j < ours.Count && !seen; j++) if (ours[j].Position.InHorDistOf(p.Position, 16f)) seen = true;
-                if (seen || !Rand.Chance(0.35f)) continue;
+                if (seen || !Rand.Chance(chance)) continue;
                 p.Destroy(DestroyMode.Vanish);
                 gone++;
             }
@@ -179,7 +183,7 @@ namespace OpenSeas
             int have = Count();
             if (have >= Stock) return;
             // a fresh map is stocked all at once; after that, a shoal or a pair at a time
-            int rounds = have == 0 ? 8 : 1;
+            int rounds = have == 0 ? 8 : PitBiomes.ChangingNow() ? 3 : 1;
             for (int r = 0; r < rounds && have < Stock; r++)
             {
                 ThingDef fish = CesspitFish.Pick(map);

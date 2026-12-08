@@ -154,9 +154,9 @@ class Pic:
 
 # ======================================================================== the creatures
 
-def coralback_top(p):
-    # the coral-backed crab, from above, claws down
-    shell, leg = C('d9543a'), C('b23f2b')
+def coralback_top(p, shell=None, leg=None, knobbed=True, mottle=None):
+    # the coral-backed crab, from above, claws down (and others of the crab's shape, in their own colours)
+    shell, leg = shell or C('d9543a'), leg or C('b23f2b')
     for s in (-1, 1):
         for i in range(4):
             ry = -0.16 + i * 0.1
@@ -179,6 +179,10 @@ def coralback_top(p):
     knobs = [(-0.2, -0.12, 0.06, 'f07ab8'), (0.05, -0.18, 0.07, 'b06ad8'), (0.22, -0.05, 0.05, 'ffd066'), (-0.05, 0.02, 0.05, 'f07ab8'),
              (0.18, 0.12, 0.04, '7fd8d0'), (-0.25, 0.08, 0.045, 'ffd066'), (0.3, -0.16, 0.035, '7fd8d0'), (-0.32, -0.04, 0.03, 'b06ad8')]
     def deco(d, p):
+        if mottle:
+            for x, y, r in ((-0.2, -0.1, 0.09), (0.12, -0.15, 0.07), (0.24, 0.05, 0.08), (-0.05, 0.08, 0.06), (-0.3, 0.1, 0.05), (0.02, -0.02, 0.05)):
+                p.dot(x, y, r, mottle, d)
+        if not knobbed: return
         for x, y, r, c in knobs:
             p.dot(x, y, r, dim(C(c), 0.25), d)
             p.dot(x - r * 0.25, y - r * 0.25, r * 0.6, C(c), d)
@@ -340,17 +344,20 @@ def mourningwhale_top(p):
     for s in (-1, 1):
         p.line([(s * 0.13, 0.55), (s * 0.15, 0.4), (s * 0.17, 0.2)], (215, 225, 235, 200), 6)
 
-def _rime_colours(): return C('cfe6f2'), C('2c4d6b'), C('7fd3ff')
-
-def rimeserpent(p, side):
-    # the rime serpent: long and frost-white, dark bands, a pale crest, red eyes; it bites
-    body, band, crest = _rime_colours()
+def rimeserpent(p, side, body=None, band=None, crest=None, iris=None, spots=False, glow=None):
+    # the rime serpent: long and frost-white, dark bands, a pale crest, red eyes; it bites (and others of its shape)
+    body, band, crest = body or C('cfe6f2'), band or C('2c4d6b'), crest or C('7fd3ff')
+    iris = iris or C('ff3a3a')
     if side:
         sp = path(lambda t: (0.72 - 1.68 * t, 0.26 * math.sin(t * 2.4 * math.pi) * (0.4 + 0.6 * t)), 70)
     else:
         sp = path(lambda t: (0.34 * math.sin(t * 2.3 * math.pi) * (0.35 + 0.65 * t), 0.72 - 1.68 * t), 70)
     rad = [0.1 * (1 - math.pow(i / 69.0, 1.6)) + 0.012 for i in range(70)]
     def deco(d, p):
+        if spots:
+            for i in range(4, 66, 3):
+                p.dot(sp[i][0] + 0.03 * math.sin(i * 1.7) * rad[i] * 8, sp[i][1] + 0.03 * math.cos(i * 2.3) * rad[i] * 8, rad[i] * 0.35, band, d)
+            return
         for i in range(6, 66, 6):
             a, b = sp[i - 1], sp[i + 1]
             tx, ty = b[0] - a[0], b[1] - a[1]
@@ -375,15 +382,159 @@ def rimeserpent(p, side):
         for k in range(3):
             p.part([(hx + 0.1 + k * 0.035, hy + 0.05), (hx + 0.115 + k * 0.035, hy + 0.11), (hx + 0.13 + k * 0.035, hy + 0.05)], (250, 250, 245, 255), shade=False)
         p.line([(hx - 0.02, hy + 0.03), (hx + 0.2, hy + 0.04)], OL, 7)
-        p.eye(hx + 0.1, hy - 0.035, 0.03, iris=C('ff3a3a'), white=False)
+        p.eye(hx + 0.1, hy - 0.035, 0.03, iris=iris, white=False)
     else:
         p.part(ell(hx, hy + 0.05, 0.12, 0.17), body)
         for s in (-1, 1):
             p.part([(hx + s * 0.04, hy + 0.17), (hx + s * 0.03, hy + 0.27), (hx + s * 0.07, hy + 0.17)], (250, 250, 245, 255), shade=False)
-            p.eye(hx + s * 0.075, hy + 0.1, 0.03, iris=C('ff3a3a'), white=False)
+            p.eye(hx + s * 0.075, hy + 0.1, 0.03, iris=iris, white=False)
+
+    if glow:
+        for i in range(10, 64, 9):
+            p.shine(sp[i][0], sp[i][1], rad[i] * 0.3, glow)
 
 def rimeserpent_top(p): rimeserpent(p, False)
 def rimeserpent_side(p): rimeserpent(p, True)
+WYRM = dict(body=C('1c1a26'), band=C('3a2f5c'), crest=C('8a5cff'), iris=C('d8b0ff'), glow=C('b48cff'))
+MORAY = dict(body=C('5b7a2e'), band=C('e8d35a'), crest=C('7c9a3a'), iris=C('f2e070'), spots=True)
+HAG = dict(body=C('d99aa0'), band=C('b8737c'), crest=C('e8b4b8'), iris=C('3a2a2a'), spots=True)
+
+def cobble_top(p): coralback_top(p, C('8c8a84'), C('6c6a66'), False, C('a9a59a'))
+
+# ---- the moon cuttlefish: an oval body in a frilled fin, ten short arms, zebra bands that move
+def cuttle_top(p, body=C('b9b6d8'), band=C('6a5c9a'), fin=C('e6e2f6', 210)):
+    p.part(ell(0, -0.12, 0.36, 0.62, bump=lambda t: 1 + 0.04 * math.cos(14 * t)), fin, shade=False)
+    for k in range(10):
+        a = math.radians(90 + (k - 4.5) * 9)
+        ln = 0.42 if k in (3, 6) else 0.26
+        sp = path(lambda t, a=a, ln=ln: (math.cos(a) * (0.05 + ln * t) * 1.4, 0.48 + math.sin(a) * ln * t), 12)
+        p.part(tube(sp, taper(12, 0.06, 0.02)), body, rim=0.05)
+    def deco(d, p):
+        for k in range(9):
+            y = -0.58 + k * 0.12
+            p.line([(-0.3, y), (-0.1, y + 0.04 * math.sin(k)), (0.1, y - 0.03), (0.3, y + 0.02)], band, 12, d)
+    p.part(ell(0, -0.1, 0.27, 0.55), body, deco)
+    p.part(ell(0, 0.43, 0.2, 0.12), body)
+    for s in (-1, 1):
+        p.dot(s * 0.17, 0.4, 0.055, (240, 238, 228, 255), ol=OL)
+        p.part(ell(s * 0.17, 0.41, 0.04, 0.018, 0.0, bump=lambda t: 1 - 0.4 * max(0, math.sin(t))), (14, 12, 18, 255), shade=False, ol=False)
+
+def cuttle_side(p, body=C('b9b6d8'), band=C('6a5c9a'), fin=C('e6e2f6', 210)):
+    p.part(spindle(-0.72, 0.42, lambda t: 0.25 * hump(t, 0.5, 0.7) + 0.03, lambda t: 0.25 * hump(t, 0.5, 0.7) + 0.03), fin, shade=False)
+    for k in range(5):
+        y = -0.04 + k * 0.025
+        ln = 0.5 if k == 2 else 0.32
+        sp = path(lambda t, y=y, ln=ln, k=k: (0.45 + ln * t, y + (k - 2) * 0.035 * t + 0.03 * math.sin(t * 5)), 12)
+        p.part(tube(sp, taper(12, 0.055, 0.02)), body, rim=0.05)
+    def deco(d, p):
+        for k in range(8):
+            x = -0.6 + k * 0.13
+            p.line([(x, -0.2), (x + 0.04, 0.0), (x - 0.02, 0.2)], band, 12, d)
+    p.part(spindle(-0.7, 0.4, lambda t: 0.2 * hump(t, 0.6, 0.6) + 0.01, lambda t: 0.2 * hump(t, 0.6, 0.6) + 0.01), body, deco)
+    p.part(ell(0.42, 0.0, 0.12, 0.13), body)
+    p.dot(0.42, -0.02, 0.055, (240, 238, 228, 255), ol=OL)
+    p.part(ell(0.42, -0.01, 0.04, 0.018, 0.0, bump=lambda t: 1 - 0.4 * max(0, math.sin(t))), (14, 12, 18, 255), shade=False, ol=False)
+
+# ---- shrimp: a curled clear body of segments, a fan tail, long feelers
+def shrimp_side(p, body=C('e8f2f4', 150), gut=C('f0a080'), glow=None):
+    segs = []
+    for k in range(7):
+        t = k / 6.0
+        a = -0.2 + t * 2.1
+        segs.append((0.25 - 0.55 * math.sin(a) * 0.9 + 0.1, -0.05 + 0.45 * (1 - math.cos(a)) * 0.6, 0.16 - 0.08 * t))
+    for k in range(5):
+        x = 0.42 - k * 0.12
+        p.line([(x, 0.08), (x - 0.03, 0.26), (x - 0.06, 0.32)], dim(body, 0.2)[:3] + (220,), 6)
+    for i in range(3):
+        p.line(path(lambda t, i=i: (0.62 - 1.5 * t, -0.12 - 0.25 * math.sin(t * 2.5) - i * 0.04), 20), (230, 220, 210, 200), 4)
+    tx, ty, tr = segs[-1]
+    for a in (-0.5, 0.0, 0.5):
+        p.part(ell(tx - 0.12, ty + 0.08 + a * 0.1, 0.13, 0.05, 2.3 + a), body, shade=False)
+    for k in range(len(segs) - 1, -1, -1):
+        x, y, r = segs[k]
+        p.part(ell(x, y, r * 0.9, r), body, shade=False)
+    p.part(spindle(0.2, 0.72, lambda t: 0.14 * hump(t, 0.3, 0.8) + 0.01, lambda t: 0.12 * hump(t, 0.3, 0.8) + 0.01), body, shade=False,
+           deco=lambda d, p: p.line([(0.25, 0.0), (0.6, 0.0)], gut, 10, d))
+    p.line([(0.6, -0.03), (0.72, -0.08)], OL, 6)
+    p.dot(0.72, -0.09, 0.035, (12, 12, 16, 255), ol=OL)
+    if glow:
+        for x, y, r in segs[::2]:
+            p.shine(x, y + r * 0.5, 0.02, glow)
+
+def shrimp_top(p, body=C('e8f2f4', 150), gut=C('f0a080'), glow=None):
+    for i in (-1, 1):
+        p.line(path(lambda t, i=i: (i * (0.05 + 0.55 * t), 0.6 + 0.35 * t - 0.2 * t * t), 20), (230, 220, 210, 200), 4)
+        for k in range(5):
+            y = 0.35 - k * 0.1
+            p.line([(i * 0.1, y), (i * 0.26, y + 0.06)], (230, 230, 225, 200), 5)
+    for a in (-0.6, 0.0, 0.6):
+        p.part(ell(a * 0.18, -0.82, 0.07, 0.16, a * 0.6), body, shade=False)
+    for k in range(6):
+        y = -0.68 + k * 0.11
+        p.part(ell(0, y, 0.08 + k * 0.012, 0.07), body, shade=False)
+    p.part(ell(0, 0.32, 0.17, 0.34), body, shade=False, deco=lambda d, p: p.line([(0, 0.05), (0, 0.55)], gut, 10, d))
+    for i in (-1, 1):
+        p.dot(i * 0.1, 0.62, 0.035, (12, 12, 16, 255), ol=OL)
+    if glow:
+        for k in range(0, 6, 2):
+            p.shine(0, -0.68 + k * 0.11, 0.02, glow)
+
+def ghostshrimp_side(p): shrimp_side(p)
+def ghostshrimp_top(p): shrimp_top(p)
+def krill_side(p): shrimp_side(p, C('f4c8d4', 170), C('ff7070'), C('8fe8ff'))
+def krill_top(p): shrimp_top(p, C('f4c8d4', 170), C('ff7070'), C('8fe8ff'))
+
+# ---- the choir sea spider: a thin body and eight very long jointed legs
+def seaspider_top(p, body=C('e8e0cc'), joint=C('a89878')):
+    for s in (-1, 1):
+        for k in range(4):
+            y = 0.18 - k * 0.12
+            a = math.radians(-35 + k * 28) if s > 0 else math.pi - math.radians(-35 + k * 28)
+            knee = (s * 0.08 + math.cos(a) * 0.45, y + math.sin(a) * 0.45 - 0.18)
+            foot = (knee[0] + math.cos(a) * 0.38, knee[1] + 0.42)
+            p.part(tube([(s * 0.06, y), knee], [0.026, 0.022]), body, rim=0.05)
+            p.part(tube([knee, ((knee[0] + foot[0]) / 2, (knee[1] + foot[1]) / 2 - 0.04), foot], [0.022, 0.018, 0.008]), body, rim=0.05)
+            p.dot(knee[0], knee[1], 0.03, joint, ol=OL)
+    for k in range(4):
+        p.part(ell(0, 0.18 - k * 0.12, 0.07, 0.07), body)
+    p.part(tube([(0, -0.3), (0, -0.42)], [0.04, 0.02]), body)
+    p.part(tube([(0, 0.25), (0, 0.42), (0, 0.5)], [0.06, 0.05, 0.03]), joint)
+    p.dot(-0.03, 0.2, 0.018, (20, 16, 16, 255)); p.dot(0.03, 0.2, 0.018, (20, 16, 16, 255))
+
+# ---- starfish: five arms, bumpy, from above only
+def star_top(p, body=C('d8dde4'), bump=C('f4f6f8'), glow=None):
+    def deco(d, p):
+        for k in range(5):
+            a = -math.pi / 2 + k * 2 * math.pi / 5
+            for j in range(1, 6):
+                r = j * 0.13
+                p.dot(math.cos(a) * r, math.sin(a) * r, 0.03 - j * 0.003, bump, d)
+        p.dot(0, 0, 0.06, dim(body, 0.2), d)
+    p.part(ell(0, 0, 0.85, 0.85, -math.pi / 2, n=200, bump=lambda t: 0.32 + 0.68 * math.pow(abs(math.cos(2.5 * t)), 2.2)), body, deco)
+    if glow:
+        for k in range(5):
+            a = -math.pi / 2 + k * 2 * math.pi / 5
+            p.shine(math.cos(a) * 0.55, math.sin(a) * 0.55, 0.03, glow)
+        p.shine(0, 0, 0.04, glow)
+
+def mirrorstar_top(p): star_top(p)
+def aurorastar_top(p): star_top(p, C('2f5f55'), C('6dffb0'), C('6dffb0'))
+
+# ---- the kelp dragon: a sea horse hung with leaves, from the side
+def kelpdragon_side(p, body=C('c8a040'), leaf=C('8aa83a')):
+    spine = path(lambda t: (0.3 - 0.25 * math.sin(t * math.pi * 0.9) - 0.1 * t, -0.55 + 1.2 * t), 30)
+    curl = path(lambda t: (spine[-1][0] - 0.12 * math.sin(t * math.pi * 1.6), spine[-1][1] + 0.1 * math.sin(t * math.pi * 0.9)), 14)
+    for i in range(3, 28, 4):
+        x, y = spine[i]
+        for s in (-1, 1):
+            p.part(ell(x + s * 0.14, y + 0.02, 0.1, 0.035, s * 0.6 + 0.3), leaf, rim=0.08)
+    p.part(tube(curl, taper(14, 0.05, 0.015)), body, rim=0.05)
+    p.part(tube(spine, [0.09 + 0.06 * math.sin(math.pi * i / 29.0) for i in range(30)]), body, rim=0.06,
+           deco=lambda d, p: [p.line([(spine[i][0] - 0.12, spine[i][1]), (spine[i][0] + 0.12, spine[i][1] + 0.02)], dim(body, 0.2), 6, d) for i in range(4, 30, 3)])
+    hx, hy = spine[0]
+    p.part(tube([(hx, hy), (hx + 0.2, hy - 0.04), (hx + 0.38, hy - 0.02)], [0.1, 0.045, 0.03]), body, rim=0.06)
+    p.part(ell(hx - 0.06, hy - 0.08, 0.09, 0.035, -0.8), leaf, rim=0.08)
+    p.eye(hx + 0.04, hy - 0.02, 0.035)
 
 def ammonite_side(p):
     # the amber ammonite, from the side: a coiled striped shell, the animal looking out of its mouth to the right
@@ -522,14 +673,28 @@ ALL = {
     'Fish_Pit_AmberAmmonite': (ammonite_top, ammonite_side),
     'Fish_Pit_IronclawScorpion': (seascorpion_top, None),
     'Fish_Pit_AuroraLongneck': (longneck_top, longneck_side),
+    'Fish_Pit_MoonCuttle': (cuttle_top, cuttle_side),
+    'Fish_Pit_GhostShrimp': (ghostshrimp_top, ghostshrimp_side),
+    'Fish_Pit_ChoirSpider': (seaspider_top, None),
+    'Fish_Pit_MirrorStar': (mirrorstar_top, None),
+    'Fish_Pit_UnbottomWyrm': (lambda p: rimeserpent(p, False, **WYRM), lambda p: rimeserpent(p, True, **WYRM)),
+    'Fish_Pit_NightMoray': (lambda p: rimeserpent(p, False, **MORAY), lambda p: rimeserpent(p, True, **MORAY)),
+    'Fish_Pit_KelpDragon': (None, kelpdragon_side),
+    'Fish_Pit_FrostKrill': (krill_top, krill_side),
+    'Fish_Pit_CobbleCrab': (cobble_top, None),
+    'Fish_Pit_GraveHag': (lambda p: rimeserpent(p, False, **HAG), lambda p: rimeserpent(p, True, **HAG)),
+    'Fish_Pit_AuroraStar': (aurorastar_top, None),
 }
 
 def render(name):
     top, side = ALL[name]
-    p = Pic(); top(p); south = p.done()
     if side is not None:
         p = Pic(); side(p); east = p.done()
+    if top is not None:
+        p = Pic(); top(p); south = p.done()
     else:
+        south = east.rotate(-90)         # no view from above: the side view, head down
+    if side is None:
         east = south.rotate(90)
     north = ImageOps.flip(south)
     for v, im in (('east', east), ('south', south), ('north', north)):

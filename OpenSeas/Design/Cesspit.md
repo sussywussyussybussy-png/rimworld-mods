@@ -193,6 +193,9 @@ What it means for the build:
 - Blood in the water: a creature killed on a layer draws the nearest hunter to the spot.
 - A harpoon trap or a lure (bait on a line) that pulls a hunter away from the hole while the party gathers.
 - Packs: the ironclaw sea scorpions hunt together; when one turns, its pair turns with it.
+- A dusk letter the first time a party is below when the night life comes up, and a dawn one when it goes.
+- Creatures caught at the wrong hour (a night one kept alive into the day) sulk: slower, and worth more as a curiosity.
+- Night-only dishes: some recipes want a creature that only comes out at night.
 
 ## Done
 
@@ -355,3 +358,6 @@ Creatures beyond fish, the art and the first ten (PitCreatures.cs, Source/AudioG
 
 ### Round 534, hostile life
 Hostile life (PitHunt.cs). Six hunters turn on a diver they see within their sight, with a clear line to them, and hunt that diver until one is dead: the rime serpent (7 cells, 11 at night), the ironclaw sea scorpion (6, 9 at night), the lamp jaw (5, 7 at night), the glassjaw (6), the blind maw (5, by feel) and the vent eel (4). A message names the creature and the diver it saw. The info card says how far each sees. Carnivores: every little while one of a layer's wild predators goes after a smaller creature near it with the game's own predator hunt (kills and eats it), and divers nearby see "hunting".
+
+### Round 535, night life replaces day life
+Night life replaces day life (the user's confirmation, 8 Dec). Every biome's day and night rosters are now different creatures (only the lantern jelly is out at both), and the layer changes over quickly in the two hours after dusk (20:00) and dawn (06:00): up to nine of the wrong hour's creatures slip away per half hour, out of sight, and three groups of the right hour's come in. Eleven new creatures, with art (new body plans: cuttlefish, shrimp, sea spider, starfish, sea dragon): the moon cuttlefish (garden, night), ghost shrimp (glass forest, night), choir sea spider (bone choir, night), mirror starfish (mirror floor, night), unbottom wyrm (the unbottom, night; hunts divers from 13 cells at night), night moray (reef, night), kelp dragon (kelp cathedral, night), frost krill (ice grotto, night), cobble crab (sunken city, day), grave hagfish (whale fall, night) and aurora starfish (aurora shelf, day).

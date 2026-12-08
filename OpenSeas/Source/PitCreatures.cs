@@ -21,6 +21,7 @@ namespace OpenSeas
             "Fish_Pit_CoralbackCrab", "Fish_Pit_LamplighterOctopus", "Fish_Pit_LanternJelly", "Fish_Pit_FrostshellTurtle",
             "Fish_Pit_KelpSeal", "Fish_Pit_MourningWhale", "Fish_Pit_RimeSerpent", "Fish_Pit_AmberAmmonite",
             "Fish_Pit_IronclawScorpion", "Fish_Pit_AuroraLongneck",
+            "Fish_Pit_MoonCuttle", "Fish_Pit_GhostShrimp", "Fish_Pit_ChoirSpider", "Fish_Pit_MirrorStar", "Fish_Pit_UnbottomWyrm", "Fish_Pit_NightMoray", "Fish_Pit_KelpDragon", "Fish_Pit_FrostKrill", "Fish_Pit_CobbleCrab", "Fish_Pit_GraveHag", "Fish_Pit_AuroraStar",
         };
 
         public static bool Drawn(string defName) { return defName != null && drawn.Contains(defName); }
@@ -32,6 +33,7 @@ namespace OpenSeas
             switch (defName)
             {
                 case "Fish_Pit_RimeSerpent": return night ? 11f : 7f;
+                case "Fish_Pit_UnbottomWyrm": return night ? 13f : 8f;
                 case "Fish_Pit_IronclawScorpion": return night ? 9f : 6f;
                 case "Fish_Pit_LampJaw": return night ? 7f : 5f;
                 case "Fish_Pit_Glassjaw": return 6f;
@@ -56,6 +58,17 @@ namespace OpenSeas
                 case "Fish_Pit_RimeSerpent": return i == 0 ? "fangs" : "coils";
                 case "Fish_Pit_AmberAmmonite": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_AuroraLongneck": return i == 0 ? "teeth" : "flipper";
+                case "Fish_Pit_MoonCuttle": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_GhostShrimp": return i == 0 ? "feelers" : "feelers";
+                case "Fish_Pit_ChoirSpider": return i == 0 ? "proboscis" : "legs";
+                case "Fish_Pit_MirrorStar": return i == 0 ? "arms" : "arms";
+                case "Fish_Pit_UnbottomWyrm": return i == 0 ? "fangs" : "coils";
+                case "Fish_Pit_NightMoray": return i == 0 ? "teeth" : "coils";
+                case "Fish_Pit_KelpDragon": return i == 0 ? "snout" : "snout";
+                case "Fish_Pit_FrostKrill": return i == 0 ? "feelers" : "feelers";
+                case "Fish_Pit_CobbleCrab": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_GraveHag": return i == 0 ? "rasp" : "coils";
+                case "Fish_Pit_AuroraStar": return i == 0 ? "arms" : "arms";
             }
             return null;
         }

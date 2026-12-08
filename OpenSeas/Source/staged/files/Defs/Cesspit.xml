@@ -2293,6 +2293,138 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonCuttle</defName>
+    <label>moon cuttlefish</label>
+    <description>A silver-violet cuttlefish in a frilled fin, with dark bands that ripple over it as it moves. It comes out in the drowned garden at night, when the weed goes still, and hunts the little fish that sleep there.\n\nFound nowhere but the cesspit. Sweet, tender, and it gives a little ink.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostShrimp</defName>
+    <label>ghost shrimp</label>
+    <description>A shrimp so clear that only its orange gut and black eyes show. By day it hides inside the glass spires; at night clouds of them come out.\n\nFound nowhere but the cesspit. Sweet and delicate; eaten whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChoirSpider</defName>
+    <label>choir sea spider</label>
+    <description>A sea spider of the bone choir, all leg: a thin body like a string of white beads and eight jointed legs longer than a person's arm. Its kind is older than fish. It walks the pale sand at night, slowly, and the hum seems to come from it.\n\nFound nowhere but the cesspit. There is little meat on it, but what there is tastes of crab and of something older.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirSpider</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MirrorStar</defName>
+    <label>mirror starfish</label>
+    <description>A silver starfish, bumpy with white, that shines like the mirror floor. By day it lies under it; at night it crawls out, very slowly, over its own reflection.\n\nFound nowhere but the cesspit. Its roe is the treasure: a little cup of silver eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UnbottomWyrm</defName>
+    <label>unbottom wyrm</label>
+    <description>A black sea wyrm with a pale violet crest and lights along its whole length. At night it rises out of the unbottom, and those who see the lights coming have a little while to be somewhere else.\n\nFound nowhere but the cesspit. The meat is black and tastes of iron and cold; a dish of it is a story.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UnbottomWyrm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightMoray</defName>
+    <label>night moray</label>
+    <description>A green moray eel spotted with yellow. By day it is only a head in a hole in the reef; at night it leaves the hole and hunts the reef end to end.\n\nFound nowhere but the cesspit. Firm and rich; the skin is crisped and the spots show.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightMoray</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KelpDragon</defName>
+    <label>kelp dragon</label>
+    <description>A golden sea horse hung all over with leaf-shaped fronds, so like a piece of kelp that by day it cannot be told apart. At night it lets go and drifts down the aisles of the kelp cathedral, and then it can be seen.\n\nFound nowhere but the cesspit. Delicate and faintly sweet; a cook's curiosity more than a meal.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KelpDragon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrostKrill</defName>
+    <label>frost krill</label>
+    <description>A little pink krill with blue lights along its back. At night they rise in clouds through the ice grotto, and the pillars glow from inside.\n\nFound nowhere but the cesspit. Eaten by the handful, sweet and cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrostKrill</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CobbleCrab</defName>
+    <label>cobble crab</label>
+    <description>A grey crab mottled exactly like the paving stones of the sunken city. By day it walks the streets in twos and threes, as if it had errands; at night it goes indoors.\n\nFound nowhere but the cesspit. Sweet brown meat, good in anything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CobbleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.5</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GraveHag</defName>
+    <label>grave hagfish</label>
+    <description>A pink, spotted, slimy eel with tiny eyes. At night they come to the whale fall in knots and eat their way into the bones. Grab one and it covers your glove in slime.\n\nFound nowhere but the cesspit. Better than it looks: soft white meat, once it is very well washed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GraveHag</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AuroraStar</defName>
+    <label>aurora starfish</label>
+    <description>A dark green starfish dotted with glowing green. It lies out on the aurora shelf by day, glowing; at night, when the longnecks come, it puts its lights out and hides under the slate.\n\nFound nowhere but the cesspit. Its roe is green and tastes of the cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ the seasonal biomes' features (PitBiomes.cs, GenStep_CesspitLayer) -->
   <ThingDef Name="OS_PitFeatureBase" Abstract="True">
     <thingClass>Building</thingClass>
