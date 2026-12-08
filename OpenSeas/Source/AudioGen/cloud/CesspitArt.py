@@ -653,6 +653,22 @@ def _feature(kind, rnd):
     return im
 
 
+def caviar():
+    # round 602: two little jars of roe, black (the asphalt sturgeon's) and gold (the egg mother's)
+    for name, bead, shine in (('PitCaviar', (26, 24, 30), (120, 120, 140)), ('PitGoldRoe', (232, 170, 40), (255, 240, 170))):
+        S = 128
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        rnd = random.Random(602)
+        d.rounded_rectangle([30, 46, 98, 112], 12, fill=(210, 230, 236, 120), outline=OUTLINE, width=4)       # the jar
+        for k in range(70):
+            x, y = rnd.randint(38, 90), rnd.randint(58, 104); r = 5
+            d.ellipse([x - r, y - r, x + r, y + r], fill=bead + (255,), outline=(0, 0, 0, 160))
+            d.ellipse([x - 2, y - 3, x, y - 1], fill=shine + (255,))
+        d.rounded_rectangle([26, 30, 102, 48], 6, fill=(150, 150, 156, 255) if name == 'PitCaviar' else (190, 150, 60, 255), outline=OUTLINE, width=4)   # the lid
+        d.line([(34, 36), (94, 36)], fill=(230, 230, 236, 200), width=2)
+        im.save(OUT + name + '.png')
+
+
 def eggs():
     # a clutch of pit eggs: translucent, each with a dark curl inside
     S = 128
@@ -854,5 +870,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

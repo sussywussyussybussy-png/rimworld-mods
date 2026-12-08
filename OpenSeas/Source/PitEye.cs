@@ -8,6 +8,10 @@
 //  - A letter says so as it is made, and its tears are pearls: a dozen sea pearls lie in the middle of it.
 //  - IT BLINKS. About every hour (one chance in two each hour), the floor blinks: everything on the layer, diver and
 //    creature, is thrown off its feet for three seconds, and the divers feel watched (-3).
+//  - THE PUPIL (round 602). The middle of the eye is a round of black (abyssal stone, four cells across the middle).
+//    A diver who walks into it is looked into: held still a few seconds, and then, once a diver, one of four things:
+//    they understand something (a good deal of experience in a skill they care about, or any), they come out marked
+//    (PitHardened), it weeps for them (three sea pearls in their hands), or it is kind (+8, "the eye looked into me").
 // After it, the Pit Log lists the open eye with the strata. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -20,7 +24,8 @@ namespace OpenSeas
     {
         public const string Key = "Eye";
         public const int Tears = 12, BlinkEvery = 2500, Stun = 180;
-        public const float BlinkChance = 0.5f;
+        public const float BlinkChance = 0.5f, PupilRadius = 2.9f;
+        public const int LookedStun = 300;
 
         public static bool Answers(int depth)
         {
@@ -35,6 +40,10 @@ namespace OpenSeas
             if (l != null) l.answered = true;
             ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
             IntVec3 mid = m.Center;
+            TerrainDef black = DefDatabase<TerrainDef>.GetNamedSilentFail(CesspitLayers.Abyss);
+            if (black != null)
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, PupilRadius, true))
+                    if (c.InBounds(m) && c.Standable(m)) m.terrainGrid.SetTerrain(c, black);
             if (pearl != null)
             {
                 Thing t = ThingMaker.MakeThing(pearl);
@@ -53,6 +62,7 @@ namespace OpenSeas
         {
             CesspitDive d = CesspitDive.Get;
             if (d == null || d.layer != map || d.biome != Key) return;
+            Pupil(map);
             if (Find.TickManager.TicksGame % BlinkEvery >= 250 || !Rand.Chance(BlinkChance)) return;
             List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
             Pawn first = null;
@@ -65,6 +75,59 @@ namespace OpenSeas
             }
             if (first != null)
                 Messages.Message("The floor blinks. Everything on it, " + first.LabelShort + " and all, is thrown off its feet.", new LookTargets(first), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static void Pupil(Map map)
+        {
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            IntVec3 mid = map.Center;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (p.Dead || !p.Position.InHorDistOf(mid, PupilRadius) || mem.lookedInto.Contains(p.thingIDNumber)) continue;
+                mem.lookedInto.Add(p.thingIDNumber);
+                p.stances.stunner.StunFor(LookedStun, null, false);
+                string what;
+                switch (Rand.Range(0, 4))
+                {
+                    case 0:
+                        SkillRecord s = Skill(p);
+                        if (s != null) { s.Learn(6000f, true); what = "understands something about " + s.def.label + " they did not before"; }
+                        else { PitThoughts.Give(p, "OS_PitThought_EyeKind"); what = "was looked at kindly"; }
+                        break;
+                    case 1:
+                        PitHardened.Mark(p, "looked into by the open eye");
+                        what = "has come out of it marked, and harder";
+                        break;
+                    case 2:
+                        ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+                        if (pearl != null) { Thing t = ThingMaker.MakeThing(pearl); t.stackCount = 3; GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near); }
+                        what = "made it weep, and has its tears: pearls";
+                        break;
+                    default:
+                        PitThoughts.Give(p, "OS_PitThought_EyeKind");
+                        what = "was looked at kindly, for a long moment";
+                        break;
+                }
+                Messages.Message(p.LabelShort + " walked into the eye's black middle and was looked into, all the way down. They " + what + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // a skill they have a passion for, else any they can learn
+        static SkillRecord Skill(Pawn p)
+        {
+            if (p.skills == null) return null;
+            var keen = new List<SkillRecord>();
+            var any = new List<SkillRecord>();
+            foreach (SkillRecord s in p.skills.skills)
+            {
+                if (s.TotallyDisabled) continue;
+                any.Add(s);
+                if (s.passion != Passion.None) keen.Add(s);
+            }
+            return keen.Count > 0 ? keen.RandomElement() : any.Count > 0 ? any.RandomElement() : null;
         }
     }
 }

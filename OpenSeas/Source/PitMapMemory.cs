@@ -30,6 +30,7 @@ namespace OpenSeas
         public bool toldEggs, toldHatch;
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
+        public List<int> lookedInto = new List<int>();                      // divers the open eye has looked into (round 602)
         public int grown;                                                   // how many of them have grown up this dive
 
         public PitMapMemory(Map map) : base(map) { }
@@ -57,6 +58,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref concertUntil, "osConcertUntil", -1);
             Scribe_Values.Look(ref nextConcert, "osNextConcert", 0);
             Scribe_Collections.Look(ref inspired, "osInspired", LookMode.Value);
+            Scribe_Collections.Look(ref lookedInto, "osLookedInto", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
@@ -66,6 +68,7 @@ namespace OpenSeas
                 if (gazed == null) gazed = new Dictionary<int, int>();
                 if (picked == null) picked = new List<int>();
                 if (inspired == null) inspired = new List<int>();
+                if (lookedInto == null) lookedInto = new List<int>();
             }
         }
     }

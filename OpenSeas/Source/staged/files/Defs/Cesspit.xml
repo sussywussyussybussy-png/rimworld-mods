@@ -692,6 +692,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_EyeKind</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the eye looked into me</label>
+        <description>I walked into the black in the middle of it and it looked into me, all the way down, for a long time. It was not angry. I think it was glad someone came.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5368,7 +5380,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AsphaltSturgeon</defName>
     <label>asphalt sturgeon</label>
-    <description>A huge, black, very old sturgeon armoured in rows of bony plates, that swims slowly up out of the tar pits now and then and lies at the bottom of the water, coated in pitch. It may be centuries old. Its eggs are the blackest caviar there is.\n\nFound nowhere but the cesspit. Firm, smoky meat; and the roe is black caviar, worth more than the rest of the fish together.</description>
+    <description>A huge, black, very old sturgeon armoured in rows of bony plates, that swims slowly up out of the tar pits now and then and lies at the bottom of the water, coated in pitch. It may be centuries old. Its eggs are the blackest caviar there is. Butchered, it gives jars of its black roe: pitch caviar.\n\nFound nowhere but the cesspit. Firm, smoky meat; and the roe is black caviar, worth more than the rest of the fish together.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AsphaltSturgeon</texPath>
     </graphicData>
@@ -5716,7 +5728,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggMother</defName>
     <label>egg mother</label>
-    <description>A pale fish as big as a house, round and slow as a sunfish, with gold-brown eggs stuck all over her like beads on a dress. Very rarely she comes drifting down the egg orchard's rows, and wherever she passes, new eggs are hanging from the branches that were bare, and hatchlings are already coming out of them around her. Every creature in the orchard goes quiet for her, even the wardens.\n\nFound nowhere but the cesspit. Mild and pale and enormous; there is enough for a feast, and nobody who eats it feels quite right about it. Found nowhere but the egg orchard, very rarely, below the unbottom.</description>
+    <description>A pale fish as big as a house, round and slow as a sunfish, with gold-brown eggs stuck all over her like beads on a dress. Very rarely she comes drifting down the egg orchard's rows, and wherever she passes, new eggs are hanging from the branches that were bare, and hatchlings are already coming out of them around her. Every creature in the orchard goes quiet for her, even the wardens. Butchered, she gives jars of her gold roe.\n\nFound nowhere but the cesspit. Mild and pale and enormous; there is enough for a feast, and nobody who eats it feels quite right about it. Found nowhere but the egg orchard, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggMother</texPath>
     </graphicData>
@@ -6956,6 +6968,63 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
+  </ThingDef>
+
+  <!-- round 602: roe, from two of the rare visitors (PitKeepsakes) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitCaviar</defName>
+    <label>pitch caviar</label>
+    <description>The asphalt sturgeon's roe, black and glossy as the tar it lived in, salted down in a little jar. Each bead pops with something smoky and old. A merchant who has heard of it will pay almost anything; a colonist who eats it raw will talk about it for days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCaviar</texPath>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>AnimalProductRaw</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>RawTasty</preferability>
+      <joy>0.12</joy>
+      <joyKind>Gluttonous</joyKind>
+    </ingestible>
+    <statBases>
+      <MarketValue>45</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>20</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitGoldRoe</defName>
+    <label>mother's roe</label>
+    <description>Roe from the egg mother, gold, each bead as big as a fingertip and warm even from the jar. It tastes like the first warm day of the year. Some of the beads, if you hold them to the light, have something curled up inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGoldRoe</texPath>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>AnimalProductRaw</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>RawTasty</preferability>
+      <joy>0.18</joy>
+      <joyKind>Gluttonous</joyKind>
+    </ingestible>
+    <statBases>
+      <MarketValue>70</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>10</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFishBase">

@@ -292,7 +292,6 @@ What it means for the build:
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
-- Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
@@ -322,6 +321,8 @@ What it means for the build:
 - The drowned library's bookshelves could give a piece too, for a diver with high intellectual who stands by one long enough.
 - The open eye's pupil: a diver who walks into the dark middle is gone a day and comes back changed (a random trait, or a scar, or the pit-hardened marks).
 - Killing a lid crab on the open eye makes it weep: the tearfish come up in a flood.
+- Caviar service at the bar: a jar of pitch caviar beside a plate raises that plate's review by half a star (the diner is impressed), once a jar.
+- The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 
 ## Done
 
@@ -866,3 +867,7 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - A letter, "Something answers", comes as it is made. Its tears are pearls: 12 sea pearls lie near the middle.
 - It blinks: about once an hour (one chance in two each hour), everything on the layer, diver and creature, is thrown off its feet for three seconds, and divers feel watched (-3).
 - Afterwards the Pit Log lists the open eye with the strata. Its creatures are not counted in the log's total or towards the collector, since nobody goes twice; their "new in the log" message says so. Bank never asks for them. The history section says when all of it is known and something has noticed.
+
+### Round 602, Pitch caviar and mother's roe; the open eye's pupil looks into divers
+- Roe (PitKeepsakes): a butchered asphalt sturgeon gives 6 jars of **pitch caviar** (black and smoky, 45 silver each, keeps 20 days), and the egg mother gives 10 jars of **mother's roe** (gold and warm, 70 each, keeps 10 days). Both are luxury raw food (raw-tasty, a gluttonous joy) and a fortune to traders. They have their own items and jar icons (CesspitArt.py `caviar`), and both creatures' descriptions say so.
+- The open eye's pupil (PitEye): the middle of the eye is made a round of black abyssal stone, about six cells across. The next hole is in it, so whoever goes deeper walks through it. A diver who steps into it is looked into, once: they are held still for a few seconds, then one of four things happens. They gain a good deal of experience in a skill they care about; or they come out marked (pit-hardened progress); or the eye weeps three sea pearls for them; or it is kind ("the eye looked into me", +8 for three days). A message says which. Who has been looked into is saved with the layer.

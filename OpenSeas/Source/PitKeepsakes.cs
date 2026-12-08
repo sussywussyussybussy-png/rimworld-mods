@@ -8,6 +8,8 @@
 //    (an inspiration, if one is to be had).
 // Round 586, three that are not rare: the meteor snail's iron shell (steel), the money cowrie's shell (a little
 // silver) and the brass crab's helmet scrap (steel).
+// Round 602, roe: the asphalt sturgeon gives six jars of pitch caviar, and the egg mother ten of mother's roe: luxury
+// food eaten raw (a treat, and worth a great deal to traders).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -33,6 +35,9 @@ namespace OpenSeas
                 case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its shell is iron from the sky
                 case "Fish_Pit_Cowrie": Add(made, ThingDefOf.Silver, 3); break;           // the money cowrie's shell, traded as coin
                 case "Fish_Pit_BrassCrab": Add(made, ThingDefOf.Steel, 3); break;         // old helmet scrap it wears
+                // round 602: roe
+                case "Fish_Pit_AsphaltSturgeon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCaviar"), 6); break;
+                case "Fish_Pit_EggMother": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitGoldRoe"), 10); break;
             }
         }
 
