@@ -455,6 +455,13 @@ namespace OpenSeas
                 case "Fish_Pit_ScaldShark": return T(1.1f, 1.9f, 3.2f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A boiled-pink shark that hunts divers in the drowned bathhouse at night.");
                 case "Fish_Pit_PlugSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A black, rubbery-shelled snail that sits in the drowned bathhouse's plugholes at night.");
                 case "Fish_Pit_BathMatron": return T(2.2f, 3.4f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A vast whiskered grey seal that very rarely keeps order in the drowned bathhouse.");
+                case "Fish_Pit_Usherfish": return T(0.1f, 0.45f, 1.8f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A crimson fish with brass button spots that shows divers to their seats in the drowned theatre by day.");
+                case "Fish_Pit_CurtainJelly": return T(0.2f, 0.8f, 0.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A red-velvet jelly fringed with gold that hangs before the drowned theatre's stage by day.");
+                case "Fish_Pit_PromptCrab": return T(0.1f, 0.4f, 0.9f, 1, 3, false, 0.1f, 2f, FishGrade.Blade, "A mottled dark crab that whispers lines from the drowned theatre's prompt box by day.");
+                case "Fish_Pit_GhostLightJelly": return T(0.2f, 0.7f, 0.2f, 1, 2, false, 0f, 1f, FishGrade.Blade, "A pale grey jelly with one bright light, the drowned theatre's ghost light by night.");
+                case "Fish_Pit_Understudy": return T(1.1f, 1.9f, 3.3f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A greasepainted grey shark that hunts divers on the drowned theatre's stage by night.");
+                case "Fish_Pit_FootlightSnail": return T(0.1f, 0.4f, 0.3f, 1, 4, false, 0f, 1f, FishGrade.Blade, "A snail with a glowing amber shell that lights the drowned theatre's stage from below at night.");
+                case "Fish_Pit_Diva": return T(2.4f, 3.6f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great powder-pale whale that very rarely sings in the drowned theatre.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

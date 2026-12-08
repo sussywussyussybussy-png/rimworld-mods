@@ -168,6 +168,9 @@ namespace OpenSeas
             // ---- round 640
             new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
                 A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail")),
+            // ---- round 650
+            new PitBiome(9, -1, "Stage", "the drowned theatre", "A theatre, sunk whole: rows and rows of red velvet seats going back and up into the dark, gilt boxes, a painted ceiling of clouds and cherubs, and, at the front, under a great hanging curtain, the stage. By day the creatures of the place come in and take their seats, as if waiting for something to start. At night the stage is empty but for one light.",
+                A("Fish_Pit_Usherfish", "Fish_Pit_CurtainJelly", "Fish_Pit_PromptCrab"), A("Fish_Pit_GhostLightJelly", "Fish_Pit_Understudy", "Fish_Pit_FootlightSnail")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -329,6 +332,7 @@ namespace OpenSeas
             { "Aquarium", "Fish_Pit_CuratorRay" },
             { "Lost", "Fish_Pit_UnclaimedWhale" },
             { "Bath", "Fish_Pit_BathMatron" },
+            { "Stage", "Fish_Pit_Diva" },
         };
 
         // The rare visitor of this place, or null.

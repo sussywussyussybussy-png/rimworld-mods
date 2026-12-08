@@ -456,6 +456,11 @@ What it means for the build:
 - A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
 - A token slot at the bottom of the bathhouse: drop ten tokens in and the bathhouse's private pool opens.
 - Traders from the deep who only take bathhouse tokens.
+- The diva singing a duet with a diver on the stage.
+- Bouquets: creatures throwing things onto the stage after a great show (shells, pearls, a fish).
+- A theatre bar at the interval that serves the colony's sushi.
+- The understudy taking over a diver who leaves the stage mid-show.
+- Programmes: printed sheets that tell what is on tonight, and change the creatures that come.
 
 ## Done
 
@@ -1216,3 +1221,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Bathhouse tokens (OS_PitBathToken): gold discs with a brass rim, a steaming pool on one side and the matron's face on the other. They sell for 20.
 - The gold from a pulled plug and from the beach spring's burp is now tokens (PitBath.Token, which falls back to plain gold if the def is missing).
 - A colonist can drop a token down the crack in a beach hot spring (only usable on a map with one). The pipes knock three times, the spring runs hot for a day (PitLog.springHotUntil, counted by Stoked like the furnace below), and its next burp is generous (springTipped): 20-50 coins, a token or two back for certain, salts for certain, a 30% ring.
+
+### Round 650, The drowned theatre
+- A new stratum below the unbottom: THE DROWNED THEATRE (PitBiome "Stage", OS_CesspitLayer9_Stage). Red theatre carpet (OS_PitVelvet), and stages (OS_PitFeature_Stage: black boards, a red velvet curtain with gold fringe, footlights; it glows).
+- Day roster: usherfish (crimson, brass button spots), curtain jelly (red velvet, gold fringe), prompt crab (mottled, lives in the prompt box). Night roster: ghost-light jelly, the understudy (a greasepainted grey shark that hunts divers), footlight snail. Rare visitor: the diva, a powder-pale whale who sings.
+- The performance (PitStage.cs): by day a diver on a stage performs (lines and pratfalls float up as motes); after eight looks they bow. Three or more creatures within fourteen steps is a standing ovation (+7 for two days, recreation, Social and Artistic scaled by the size of the house), one or two a polite smattering, nobody "played to an empty house" (-3). A prompt crab within four steps means they never missed a line (more Social). The message counts the house and names who was in it. Once a dive per diver.
+- At night the stage does nothing; the first time, a message about the ghost light and the understudy.

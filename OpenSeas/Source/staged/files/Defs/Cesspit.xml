@@ -1104,6 +1104,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Applause</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a standing ovation at the bottom of the sea</label>
+        <description>I stood on a drowned stage and did a bit of something, I hardly know what, and when I stopped the whole house was full of fish, and they all flapped their fins at once. A crab threw a shell. I bowed. I have never been so happy.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_EmptyHouse</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>played to an empty house</label>
+        <description>I stood on the stage in the drowned theatre and gave it everything I had, and when I stopped there was nobody there at all. Not even a fish.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6949,6 +6973,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Usherfish</defName>
+    <label>usherfish</label>
+    <description>A slim crimson fish with a row of brass-coloured spots down each side like the buttons on a uniform. By day it hangs in the drowned theatre's aisles and, when a diver comes in, swims ahead of them to an empty seat, and waits.\n\nFound nowhere but the cesspit. Sweet and firm; it was always well turned out. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Usherfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CurtainJelly</defName>
+    <label>curtain jelly</label>
+    <description>A deep red jelly whose bell hangs in heavy velvet folds, fringed with gold, drifting in front of the drowned theatre's stage by day. When it rises the stage is there behind it; when it sinks, the show is over.\n\nFound nowhere but the cesspit. Rich and chewy, like a good jam; take the fringe off. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurtainJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PromptCrab</defName>
+    <label>prompt crab</label>
+    <description>A small dark crab, mottled like an old programme, that lives in the prompt box at the front of the drowned theatre's stage by day. It knows every line of every play ever performed there, and whispers them, a little too loudly.\n\nFound nowhere but the cesspit. Sweet, and a little dusty; it has been in that box a long time. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PromptCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostLightJelly</defName>
+    <label>ghost-light jelly</label>
+    <description>A pale grey jelly with one bright white light at its heart, that hangs alone over the middle of the drowned theatre's empty stage all night, as a theatre's ghost light does, so nobody falls into the pit in the dark, and so the ghosts can see to perform.\n\nFound nowhere but the cesspit. Clean and faintly bitter; it glows a little in the pan. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostLightJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Understudy</defName>
+    <label>understudy</label>
+    <description>A grey shark, its sides streaked with faded pink greasepaint, that has learned every part in the drowned theatre's repertoire and never once been on. At night it patrols the stage, and anyone standing on it is in its place. It hunts divers.\n\nFound nowhere but the cesspit. Firm and grey; it has been waiting for this its whole life. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Understudy</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>130.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FootlightSnail</defName>
+    <label>footlight snail</label>
+    <description>A snail with a glowing amber shell, which lines up with its kind along the front edge of the drowned theatre's stage at night, so that the stage is lit from below, warm and yellow, as it was.\n\nFound nowhere but the cesspit. Buttery and warm; it keeps its light a while after cooking. Found nowhere but the drowned theatre, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FootlightSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Diva</defName>
+    <label>diva</label>
+    <description>A great whale as pale as a powdered face, with long white flippers she holds out as she sings, who very rarely comes to the drowned theatre and sings. Everything in the place stops to listen, and some of the creatures weep.\n\nFound nowhere but the cesspit. Rich, pale and fine; there is a great deal of her. Found nowhere but the drowned theatre, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Diva</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -9639,6 +9747,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Stage</defName>
+    <label>drowned stage</label>
+    <description>A stage of black boards, warped and soft with the sea, with a red velvet curtain hanging heavy at the back and a row of footlights along the front, in the drowned theatre. The seats in front of it are never quite empty.\n\nA diver who stands on the stage a while performs, to whatever has come in to watch. Something always comes in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Stage</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -10160,6 +10285,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Bath</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 650: the drowned theatre -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Stage</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitVelvet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Stage</feature>
+      <features>10</features>
+      <featureCluster>2</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Stage</defName>
+    <label>the drowned theatre</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Stage</li>
     </genSteps>
   </MapGeneratorDef>
 

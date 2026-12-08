@@ -850,6 +850,24 @@ def _feature(kind, rnd):
         im.alpha_composite(glow)
         for k in range(3):                                                                          # the grate
             d.line([(cx - 24, cy - 10 + k * 10), (cx + 24, cy - 10 + k * 10)], fill=(60, 30, 20, 255), width=3)
+    elif kind == 'Stage':
+        # round 650: a stage of black boards, a red velvet curtain hanging at the back, gold fringe, footlights along the front
+        x0, y0 = 22 + rnd.randint(-4, 4), 30 + rnd.randint(-4, 4); w, h = 156, 140
+        d.rectangle([x0, y0 + 40, x0 + w, y0 + h], fill=(44, 36, 34, 255), outline=OUTLINE, width=5)                   # the boards
+        for k in range(1, 7):
+            xx = x0 + k * w // 7
+            d.line([(xx, y0 + 44), (xx, y0 + h - 4)], fill=(30, 24, 22, 255), width=2)
+        d.rectangle([x0 - 4, y0, x0 + w + 4, y0 + 52], fill=(150, 20, 36, 255), outline=OUTLINE, width=5)             # the curtain
+        for k in range(9):                                                                                          # its folds
+            xx = x0 + 8 + k * (w - 8) // 9
+            d.line([(xx, y0 + 6), (xx + rnd.randint(-2, 2), y0 + 48)], fill=(110, 10, 26, 255), width=4)
+        d.rectangle([x0 - 4, y0 + 46, x0 + w + 4, y0 + 56], fill=(220, 176, 60, 255), outline=OUTLINE, width=3)        # gold fringe
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        for k in range(6):                                                                                          # footlights
+            xx = x0 + 14 + k * (w - 28) // 5
+            g.ellipse([xx - 14, y0 + h - 34, xx + 14, y0 + h - 6], fill=(255, 220, 140, 70))
+            g.ellipse([xx - 6, y0 + h - 16, xx + 6, y0 + h - 4], fill=(255, 236, 170, 255))
+        im.alpha_composite(glow)
     return im
 
 
@@ -1319,7 +1337,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage']
 
 def features():
     import os

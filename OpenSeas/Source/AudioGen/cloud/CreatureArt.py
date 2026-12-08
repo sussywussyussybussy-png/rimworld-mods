@@ -1643,6 +1643,16 @@ PLUG_SNAIL = dict(shell=C('1e1e22'), foot=C('b8a090'), band=C('3a3a40'))
 BATH_MATRON = dict(fur=C('8a8a8a'), belly=C('e4e0d8'), spot=C('6a6a6a'))
 SCALE['Fish_Pit_BathMatron'] = 0.42
 
+# ---- the drowned theatre (round 650)
+USHERFISH = dict(skin=C('b02030'), belly=C('e8a0a0'), fin=C('801820'), spots=C('e0b040'))
+CURTAIN_JELLY = dict(bell=C('9a1424', 220), thread=(220, 180, 60, 200), arm=C('7a1020', 210), canal=(200, 60, 60, 220), gonad=(230, 180, 60, 255), core=C('e8c050'))
+PROMPT_CRAB = dict(shell=C('3a3238'), leg=C('5a4a50'), knobbed=False, mottle=C('6a5a60'))
+GHOST_LIGHT_JELLY = dict(bell=C('e8ecf0', 140), thread=(230, 236, 240, 120), arm=C('dfe4ea', 130), canal=(240, 244, 255, 200), gonad=(255, 255, 255, 255), core=C('ffffff'))
+UNDERSTUDY = dict(skin=C('7c7c84'), belly=C('dcd8d4'), scars=C('d0a0a8'))
+FOOTLIGHT_SNAIL = dict(shell=C('e0a030'), foot=C('c8b8a0'), band=C('fff0a0'))
+DIVA = dict(skin=C('d8d4d0'), belly=C('fbfaf6'), patch=C('f4f0e8'))
+SCALE['Fish_Pit_Diva'] = 0.46
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1943,6 +1953,13 @@ ALL = {
     'Fish_Pit_ScaldShark': (lambda p: shark_top(p, **SCALD_SHARK), lambda p: shark_side(p, **SCALD_SHARK)),
     'Fish_Pit_PlugSnail': (lambda p: snail_top(p, **PLUG_SNAIL), None),
     'Fish_Pit_BathMatron': (lambda p: kelpseal_top(p, **BATH_MATRON), lambda p: kelpseal_side(p, **BATH_MATRON)),
+    'Fish_Pit_Usherfish': (lambda p: bonyfish_top(p, **USHERFISH), lambda p: bonyfish_side(p, **USHERFISH)),
+    'Fish_Pit_CurtainJelly': (lambda p: lanternjelly_top(p, **CURTAIN_JELLY), lambda p: lanternjelly_side(p, **CURTAIN_JELLY)),
+    'Fish_Pit_PromptCrab': (lambda p: coralback_top(p, **PROMPT_CRAB), None),
+    'Fish_Pit_GhostLightJelly': (lambda p: lanternjelly_top(p, **GHOST_LIGHT_JELLY), lambda p: lanternjelly_side(p, **GHOST_LIGHT_JELLY)),
+    'Fish_Pit_Understudy': (lambda p: shark_top(p, **UNDERSTUDY), lambda p: shark_side(p, **UNDERSTUDY)),
+    'Fish_Pit_FootlightSnail': (lambda p: snail_top(p, **FOOTLIGHT_SNAIL), None),
+    'Fish_Pit_Diva': (lambda p: mourningwhale_top(p, **DIVA), lambda p: mourningwhale_side(p, **DIVA)),
 }
 
 def render(name):
