@@ -17,6 +17,11 @@
 //  - LENS GLASS (round 732). A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a
 //    lighthouse lens (OS_PitLensGlass, PitKeepsakes): beautiful at home, with a pale glow, and on or by the sushi bar
 //    (Rainbows, a review hook) it throws rainbows across the counter: RainbowStars.
+//  - THE FALSE LIGHT (round 733). At night the wrecker angler swings its false light. A diver who has been down to the
+//    true lamp this dive (sawLamp) knows it for what it is, and it cannot lure them: it does not turn on them
+//    (TrueLight, from PitHunt). A diver who has not is warned once a dive (lured) when they first see it within
+//    LureSight. Butchered, it leaves its lure (OS_PitFalseLight, PitKeepsakes): a warm yellow light at home that needs
+//    no fuel, and is honest now.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,7 +36,8 @@ namespace OpenSeas
         public const float Reach = 1.5f;
         public const int DownLooks = 2, Dazzle = 900;
         public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
-        public const float RainbowStars = 0.1f;
+        public const float RainbowStars = 0.1f, LureSight = 9f;
+        public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
         static readonly string[] Remarks = {
             "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
             "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
@@ -99,6 +105,32 @@ namespace OpenSeas
             Thing book = ThingMaker.MakeThing(def);
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(book)) GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("The keeper's log", "At the bottom of the stair in the drowned lighthouse, on a shelf by the lamp, under a brass weight, was a logbook, open, and the ink on the last line still wet:\n\n\"" + entry + "\"\n\n" + p.LabelShort + " has it. Every time anyone goes down to the lamp, there will be another entry, in the same hand, though nobody sees who writes them. It can be read at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // ---------------------------------------------------------------- the false light (round 733)
+        // From PitHunt: the wrecker angler cannot lure a diver who has seen the true lamp this dive; a diver who has not
+        // is warned the first time it shows them its light.
+        public static bool TrueLight(Pawn d, FishPawn f, Map map)
+        {
+            if (f == null || f.Fish == null || f.Fish.defName != WreckerDef || d == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            if (mem.sawLamp.Contains(d.thingIDNumber))
+            {
+                if (!mem.lured.Contains(d.thingIDNumber))
+                {
+                    mem.lured.Add(d.thingIDNumber);
+                    MoteMaker.ThrowText(f.DrawPos, map, "*a false light*", 3f);
+                    Messages.Message(d.LabelShort + " has seen a warm yellow light out in the dark of the drowned lighthouse, swinging, like a lit window on a shore, and has seen the true lamp this dive and knows the difference: it is a wrecker angler's lure. They don't go near it, and it can't fool them.", new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
+                }
+                return true;
+            }
+            if (!mem.lured.Contains(d.thingIDNumber) && d.Position.InHorDistOf(f.Position, LureSight))
+            {
+                mem.lured.Add(d.thingIDNumber);
+                Messages.Message(d.LabelShort + " has seen a warm yellow light out in the dark of the drowned lighthouse, swinging, like a lit window on a shore, and it looks like home. It isn't. It is a wrecker angler's lure. Divers who have been down to the true lamp this dive aren't fooled by it.", new LookTargets(f), MessageTypeDefOf.ThreatSmall, false);
+            }
+            return false;
         }
 
         // ---------------------------------------------------------------- lens glass (round 732)

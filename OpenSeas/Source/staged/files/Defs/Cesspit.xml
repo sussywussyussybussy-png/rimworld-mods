@@ -8646,7 +8646,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WreckerAngler</defName>
     <label>wrecker angler</label>
-    <description>A long black angler with a mouth full of needle teeth that hangs a false light off its head on a thin line, warm and yellow like a lit window on a shore, and swings it in the drowned lighthouse at night to lure divers onto the rocks; then it hunts them.\n\nFound nowhere but the cesspit. Dark and rich; mind the teeth. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <description>A long black angler with a mouth full of needle teeth that hangs a false light off its head on a thin line, warm and yellow like a lit window on a shore, and swings it in the drowned lighthouse at night to lure divers onto the rocks; then it hunts them. Divers who have been down to the true lamp are not fooled. Butchered, its lure still glows.\n\nFound nowhere but the cesspit. Dark and rich; mind the teeth. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckerAngler</texPath>
     </graphicData>
@@ -11237,6 +11237,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Glower">
         <glowRadius>2</glowRadius>
         <glowColor>(220,230,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- round 733: the wrecker angler's lure (PitKeepsakes, PitLighthouse) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFalseLight</defName>
+    <label>false light</label>
+    <description>The lure of a wrecker angler from the drowned lighthouse, a round bulb on a short dark stalk, still glowing a warm yellow like a lit window on a shore, the light it used to draw divers onto the rocks. It needs no fuel and never goes out.\n\nSet down at home, it lights a room warmly, and honestly now.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFalseLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,210,120,0)</glowColor>
       </li>
     </comps>
   </ThingDef>

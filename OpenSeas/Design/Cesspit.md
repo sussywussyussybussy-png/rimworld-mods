@@ -649,6 +649,7 @@ What it means for the build:
 - Round 730 ideas for the drowned lighthouse (731-739): the lamp's lens, a lens jelly brought home and kept, that throws rainbows on a room's walls (beauty); the foghorn cod's low note at home as an alarm when raiders come; the wrecker angler's false light, a keepsake lamp that draws animals in; the keeper's logbook at the bottom of a stair, entries in the keeper's hand, one per dive, and the last page is today; the lightkeeper alive at dusk, who leads a diver up (down) to trim the wick, and the lamp burns brighter all dive; a fog that comes in on the layer, and the foghorn cods' lowing is the only way to tell where the stairs are; the lighthouse at home, a little lamp built by the cesspit that keeps divers from being lost.
 - Round 731 ideas: the log's remarks react to the colony (a raid at home that day, "Saw fires on the shore"); after fifty entries the keeper writes a page to the colony by name; a page torn out, found on a later dive at the bottom of a different stair, with something about the lightkeeper on it; the log read aloud at the sushi bar as a review hook, the diners hushed.
 - Round 732 ideas: twelve pieces of lens glass put together at home make the whole lens, a great glass building that lights a whole room in rainbows; lens glass held up to the sun on a dive day starts a fire, carefully, in a campfire with no fuel needed for the first light; a lens jelly kept alive in the aquarium lights the tank.
+- Round 733 ideas: a false light set at the edge of the colony at night draws wild animals to it, a hunter's bait; the false light and the lens glass together, the lure behind the lens, make a little lighthouse lamp at home that throws a beam round the colony at night and keeps raiders from sneaking; a diver lured by the false light without having seen the lamp walks a few steps toward it before they shake it off.
 
 ## Done
 
@@ -1804,3 +1805,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 732, Lens glass from lens jellies, throwing rainbows across the sushi bar
 - Lens glass. A lens jelly, butchered, leaves a curved, ringed piece of glass like a piece of a lighthouse lens (OS_PitLensGlass), with a faint pale glow (radius 2) and beauty 15 in a room. The lens jelly's description says so.
 - Rainbows at the bar. A piece of lens glass within reach of the sushi bar throws rainbows across the counter. It's a new review hook (+0.1 stars), placed before the whistle fish kettle.
+
+### Round 733, The wrecker angler's false light: no fooling divers who have seen the true lamp
+- The false light. At night the wrecker angler swings a lure like a lit window on a shore. A diver who has been down to the true lamp this dive knows the difference: the wrecker angler doesn't turn on them (a new check in PitHunt, PitLighthouse.TrueLight), and a message says they aren't fooled.
+- A diver who hasn't been down to the lamp is warned once a dive, as a small threat, when it first shows them its light, and is hunted as before. So going down a stair first is now protection as well as a mood.
+- Butchered, the wrecker angler leaves its lure (OS_PitFalseLight): a warm yellow glowing bulb on a dark stalk that lights a room at home (radius 6), needs no fuel, and is "honest now". The angler's description mentions both.

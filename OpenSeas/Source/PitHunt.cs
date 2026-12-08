@@ -182,6 +182,7 @@ namespace OpenSeas
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard shark (round 721)
+                    if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
