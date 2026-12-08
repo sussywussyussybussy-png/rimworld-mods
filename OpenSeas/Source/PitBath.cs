@@ -43,6 +43,12 @@
 //    runs hot too, and heals twice as fast. And once a day, about midday, the pipes cough, and the spring burps up
 //    something that went down a bathhouse drain: a few coins, a gold token, a handful of bath salts, and once in a while a
 //    ring (a message, with the spring in it).
+//  - THE MATRON COMES UP (round 648, Building_PitHotSpring.Matron). The bath matron remembers everyone she has scrubbed
+//    (PitLog.scrubbed). Once one of them is home, she comes up the pipes: once a day, when one of them sits in the beach
+//    spring, her grey whiskered head comes up through the crack in the bottom, and she scrubs them, thoroughly, there and
+//    then (+6 for three days, in place of the plain spring). And she cannot abide the state of the
+//    place: she tidies up every bit of filth within four steps of the spring before she goes back down, harrumphing.
+//    The first time, a letter.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -119,7 +125,12 @@ namespace OpenSeas
                 soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
                 try { Fetch(p, map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel ray: " + e, 81224035); }
-                if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map)) PitThoughts.Give(p, "OS_PitThought_Scrubbed");
+                if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map))
+                {
+                    PitThoughts.Give(p, "OS_PitThought_Scrubbed");
+                    PitLog log = PitLog.Get;
+                    if (log != null && !log.scrubbed.Contains(p.thingIDNumber)) log.scrubbed.Add(p.thingIDNumber);     // she remembers them (round 648)
+                }
                 else PitThoughts.Give(p, "OS_PitThought_HotBath");
                 if (!mem.toldBath)
                 {
@@ -367,6 +378,7 @@ namespace OpenSeas
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastBurp, "osLastBurp", -1);
+            Scribe_Values.Look(ref lastMatron, "osLastMatron", -1);
         }
 
         // somebody, somewhere below, has stoked the bathhouse furnace
@@ -408,12 +420,42 @@ namespace OpenSeas
                         if (!hurt[k].IsPermanent() && hurt[k].Severity > 0f) hurt[k].Heal(hot ? Warm * 2f : Warm);
                     Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
                     if (cold != null) { cold.Severity -= 0.1f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
-                    PitThoughts.Give(p, "OS_PitThought_HotSpring");
+                    if (!Matron(p)) PitThoughts.Give(p, "OS_PitThought_HotSpring");
                     if (Rand.Chance(0.2f)) MoteMaker.ThrowText(p.DrawPos, Map, hot ? "ahh, hot" : "ahh", 2f);
                 }
                 Burp();
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
+        }
+
+        int lastMatron = -1;
+
+        // the bath matron comes up the drain for someone she has scrubbed before (round 648)
+        bool Matron(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.scrubbed.Contains(p.thingIDNumber)) return false;
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day == lastMatron) return false;
+            lastMatron = day;
+            PitThoughts.Give(p, "OS_PitThought_ScrubbedAgain");
+            int tidied = 0;
+            var filth = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, 4f, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (here[i] is Filth) filth.Add(here[i]);
+            }
+            for (int i = 0; i < filth.Count; i++) if (!filth[i].Destroyed) { filth[i].Destroy(DestroyMode.Vanish); tidied++; }
+            FleckMaker.WaterSplash(DrawPos, Map, 2.5f, 3f);
+            MoteMaker.ThrowText(DrawPos, Map, tidied > 0 ? "harrumph" : "scrub scrub", 3f);
+            if (!log.matronUp)
+            {
+                log.matronUp = true;
+                Find.LetterStack.ReceiveLetter("The matron comes up", "As " + p.LabelShort + " sat in the hot spring on the beach, a grey whiskered head came up through the crack in the bottom: the bath matron, from the drowned bathhouse far below, who remembers everyone she has ever scrubbed. She scrubbed " + p.LabelShort + " there and then, thoroughly, behind the ears too." + (tidied > 0 ? " Then she looked round at the beach, tidied up " + tidied + " bits of filth near the spring, harrumphing," : " Then she looked round at the beach, harrumphed,") + " and went back down the pipe.\n\nShe will come up once a day for anyone she has scrubbed before.", LetterDefOf.PositiveEvent, new LookTargets(this));
+            }
+            return true;
         }
 
         // once a day, about midday, the pipes cough something up

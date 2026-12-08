@@ -33,6 +33,8 @@ namespace OpenSeas
         public int noonDay = -1;
         public IntVec3 noonCell = IntVec3.Invalid;
         public bool whale;                                                         // the unclaimed whale, claimed (PitLost, round 636)
+        public List<int> scrubbed = new List<int>();                               // scrubbed by the bath matron (PitBath, round 648)
+        public bool matronUp;                                                      // she has come up the pipes to the beach spring
         public List<Thing> filed = new List<Thing>();                              // filed by the night porter, to be handed back (round 632)
         public List<int> reported = new List<int>();                               // dead colonists reported lost to the clerk crab (round 631)
         public List<int> lostOwn = new List<int>();                                // divers who have found their own lost thing (PitLost, round 630)
@@ -64,6 +66,9 @@ namespace OpenSeas
             if (filed == null) filed = new List<Thing>();
             filed.RemoveAll(x => x == null);
             Scribe_Values.Look(ref whale, "osPitLogWhale", false);
+            Scribe_Collections.Look(ref scrubbed, "osPitLogScrubbed", LookMode.Value);
+            if (scrubbed == null) scrubbed = new List<int>();
+            Scribe_Values.Look(ref matronUp, "osPitLogMatronUp", false);
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);
             Scribe_Values.Look(ref noonTold, "osPitLogNoonTold", false);
             Scribe_Values.Look(ref noonFed, "osPitLogNoonFed", false);

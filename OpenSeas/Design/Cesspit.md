@@ -452,6 +452,8 @@ What it means for the build:
 - A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.
 - Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
 - The steam eel surfacing in the spring at night.
+- The matron disapproving of a colonist who never bathes, and leaving a bar of soap on their bed.
+- A bathhouse token economy: gold tokens from the drains buy a day of the matron's favour.
 
 ## Done
 
@@ -1202,3 +1204,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Anyone standing in it heals a little every rare tick, loses their hypothermia, and gets "a hot spring on the beach" (+4). It also glows and gives off a little heat.
 - While a diver anywhere below has stoked the bathhouse furnace (hotUntil on any map), the spring runs hot and heals twice as fast; the inspect pane says so.
 - Once a day at noon the pipes cough and the spring burps up something that went down a bathhouse drain: coins, maybe a gold token, maybe bath salts, rarely a ring.
+
+### Round 648, The matron comes up the pipe
+- The bath matron now remembers every diver she scrubs in the bathhouse (PitLog.scrubbed, saved).
+- Once a day, when one of them sits in the beach hot spring, her whiskered head comes up through the crack and scrubs them again: "the bath matron came up the pipe" (+6 for three days, instead of the plain spring thought).
+- Before she goes back down she tidies every bit of filth within four steps of the spring, harrumphing. The first time, a letter (PitLog.matronUp).

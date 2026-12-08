@@ -1092,6 +1092,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ScrubbedAgain</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bath matron came up the pipe</label>
+        <description>I was sitting in the hot spring on the beach when the old seal from the drowned bathhouse put her head up through the crack in the bottom. She remembered me. She scrubbed me all over again, very firmly, and then she told the whole beach off for the state of it.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3148,7 +3160,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHotSpring</defName>
     <label>pit hot spring</label>
-    <description>A round pool sunk in the cesspit's beach, lined with stone and packed with bath salts, over a crack where the drowned bathhouse's pipes come up. The water is hot and smells of soap and old tiles. It can be built only on the cesspit's beach.\n\nAnyone standing in it has their wounds close a little every few seconds, their cold go, and feels wonderful. While somebody down in the drowned bathhouse has stoked its furnace, the spring runs hot too and heals twice as fast. And about midday, once a day, the pipes cough and the spring burps up something that went down a bathhouse drain.</description>
+    <description>A round pool sunk in the cesspit's beach, lined with stone and packed with bath salts, over a crack where the drowned bathhouse's pipes come up. The water is hot and smells of soap and old tiles. It can be built only on the cesspit's beach.\n\nAnyone standing in it has their wounds close a little every few seconds, their cold go, and feels wonderful. While somebody down in the drowned bathhouse has stoked its furnace, the spring runs hot too and heals twice as fast. And about midday, once a day, the pipes cough and the spring burps up something that went down a bathhouse drain.\n\nThe bath matron, far below, remembers everyone she has scrubbed. Once a day, when one of them sits in the spring, she comes up the pipe and scrubs them again, and tidies up the filth around the spring while she is at it.</description>
     <thingClass>OpenSeas.Building_PitHotSpring</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHotSpring</texPath>
