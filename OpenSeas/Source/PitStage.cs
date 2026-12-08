@@ -30,6 +30,11 @@
 //    it ("the understudy's big night", +5 for three days), and it leaves them what it had: three pots of greasepaint
 //    (OS_PitGreasepaint). At home a colonist can put some on and give a show (an hour): every colonist awake within ten
 //    steps is entertained (recreation, and +3), and the performer learns Artistic. Once a dive.
+//  - THE STAR AT THE BAR (round 654, Star). Word gets round. A colonist with a standing ovation still fresh (the
+//    applause thought, two days) or, better, who has sung with the diva (five days) is a star; if one is at the sushi bar
+//    (within the bar's stock radius) when a diner reviews, the diner is star-struck: a better review ("the star of the
+//    drowned theatre was at the bar", or "the one who sang with the diva"), and they ask for an autograph: the star signs
+//    a napkin (a little Social, and a mote). The diva's partner counts for more.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -199,6 +204,27 @@ namespace OpenSeas
                 if (GenPlace.TryPlaceThing(t, us.Position, map, ThingPlaceMode.Near)) left = " Where it bowed it has left the only things it had: three little pots of greasepaint.";
             }
             Messages.Message("All night the understudy has been performing on the empty stage, every part it ever learned, to nobody, and " + watcher.LabelShort + " has sat in the house and watched it to the end. It has taken its bow, and " + watcher.LabelShort + " has applauded, the first applause it has ever had. It will not hunt anybody again tonight." + left, new LookTargets(us), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a star of the drowned theatre at the sushi bar (round 654)
+        public static float Star(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThoughtDef duet = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_Duet"), ovation = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_Applause");
+            Pawn star = null;
+            bool sang = false;
+            foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == diner || p.needs == null || p.needs.mood == null || !p.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                var mem = p.needs.mood.thoughts.memories;
+                if (duet != null && mem.GetFirstMemoryOfDef(duet) != null) { star = p; sang = true; break; }
+                if (star == null && ovation != null && mem.GetFirstMemoryOfDef(ovation) != null) star = p;
+            }
+            if (star == null) return 0f;
+            MoteMaker.ThrowText(star.DrawPos, star.Map, "*signs a napkin*", 3f);
+            if (star.skills != null) star.skills.Learn(SkillDefOf.Social, 150f, true);
+            why += sang ? ", and " + star.LabelShort + ", who sang with the diva at the bottom of the sea, was right there at the bar, and signed a napkin" : ", and the star of the drowned theatre was at the bar, and signed a napkin";
+            return sang ? 0.4f : 0.2f;
         }
 
         public const string DivaDef = "Fish_Pit_Diva";

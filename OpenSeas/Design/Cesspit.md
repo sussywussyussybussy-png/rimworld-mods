@@ -467,6 +467,8 @@ What it means for the build:
 - Two divers who both sang with her singing in harmony at dusk, for more.
 - A greasepainted colonist going down to the theatre and the understudy recognising them.
 - The understudy, applauded enough times over many dives, following a diver home.
+- A signed napkin as an item diners keep, and come back for more.
+- A star's fans following them from the bar to the beach.
 
 ## Done
 
@@ -1249,3 +1251,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The understudy's big night (PitStage.Understudy): at night the understudy, when not hunting and within six steps of a stage, performs alone (soliloquies float up). A diver watching from the house (within ten steps, in sight, not on the stage) for six looks is its first audience ever.
 - It bows, the diver applauds: "the understudy's big night" (+5 for three days), and it never hunts again this dive (any manhunting it starts is given up at once, PitMapMemory.understudyApplauded). A diver going up on the stage at night resets the watching.
 - It leaves three pots of greasepaint (OS_PitGreasepaint, new item and art). At home a colonist can put some on and give a show (an hour): every awake colonist within ten steps gets recreation and "a greasepaint show" (+3), and the performer learns Artistic.
+
+### Round 654, The star at the bar
+- The star at the bar (PitStage.Star, a sushi bar review hook after the washroom, ErrorOnce 81224047): a colonist with a fresh standing ovation (the applause thought) or who has sung with the diva (the duet thought) is a star.
+- If a star is within the bar's stock radius when a diner reviews, the review is better: +0.2 stars ("the star of the drowned theatre was at the bar, and signed a napkin"), or +0.4 for the diva's partner, named in the review.
+- The star signs a napkin: a mote and a little Social.
