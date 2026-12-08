@@ -1206,6 +1206,14 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE MAGNATE'S TABLE (magnateDay, magnateName, magnateTold, magnateTake; MagnateBooks after the review's clamp;
+// MagnateTable in BarTick; MagnateTableNow in the seating chance and the price). A magnate who eats at a bar on a
+// sell-out streak of three or more (the one who came to see what the fuss was, or any magnate then) and gives it
+// four stars or more books the whole counter for an evening three to five days on: a letter names them and the
+// day. That evening, from the booking hour to closing, the counter is the magnate's private sitting: every seat
+// is filled by their party (the seating chance is certain), and every plate costs double, the review saying so.
+// When the evening is over a message gives the takings. One booking at a time; not over a banquet or a wedding.
+//
 // STREAK ON THE SIGN (StreakRunning, StreakDraw; SignDraw; BarMap.MapComponentOnGUI). While a bar's sell-out streak
 // (SELL-OUT STREAK) is alive (it sold out today or yesterday) and two days or more long, every signboard within six
 // cells of it has "sold out N days running" chalked over it, read from close to. Each day of the streak past the third
@@ -4835,6 +4843,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lastReviews, "lastReviews", LookMode.Value);
             Scribe_Collections.Look(ref lastCrests, "lastCrests", LookMode.Value);
             Scribe_Values.Look(ref ticketsLost, "ticketsLost");
+            Scribe_Values.Look(ref magnateDay, "magnateDay", -1);
+            Scribe_Values.Look(ref magnateTake, "magnateTake");
+            Scribe_Values.Look(ref magnateName, "magnateName");
+            Scribe_Values.Look(ref magnateTold, "magnateTold");
             Scribe_Values.Look(ref nextDiners, "nextDiners");
             Scribe_Values.Look(ref nextRequest, "nextRequest");
             Scribe_Defs.Look(ref wantDef, "wantDef");
@@ -8374,6 +8386,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { MagnateTable(); }      // THE MAGNATE'S TABLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate's table: " + e, 81223894); }
             try { RivalPriceWar(); }      // PRICE WAR ON THE RIVAL
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the price war on the rival: " + e, 81223879); }
             try { SeasonalCall(); }      // SEASONAL REGULAR
@@ -8493,7 +8507,7 @@ namespace OpenSeas
                         if (SeatFree(i) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the critic: " + e, 81223385); }
-            float chance = BanquetOn || BookedNow || WeddingNow ? 1f : (0.3f + reputation / 180f) * HourCrowd * (ReopenNow ? 1.5f : 1f);
+            float chance = BanquetOn || BookedNow || WeddingNow || MagnateTableNow ? 1f : (0.3f + reputation / 180f) * HourCrowd * (ReopenNow ? 1.5f : 1f);
             if (HappyNow) chance *= 1.5f;
             if (SecondAtPost) chance *= 1.5f;        // TWO HOSTS
             if (IllTalk) chance *= 0.6f;
@@ -9698,6 +9712,39 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " repaints the signboard of " + Label + " by hand. It draws a little better until the season turns.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
+        }
+        // THE MAGNATE'S TABLE
+        public int magnateDay = -1, magnateTake;
+        public string magnateName;
+        public bool magnateTold;
+        public bool MagnateTableNow
+        {
+            get { return magnateDay == GenDate.DaysPassed && Spawned && open && Hours && !BanquetOn && !WeddingNow && GenLocalDate.HourOfDay(Map) >= BookHour; }
+        }
+        void MagnateBooks(Pawn diner, float stars)
+        {
+            if (magnateDay >= GenDate.DaysPassed || stars < 4f || soldStreak < 3 || diner == null) return;
+            int inDays = Rand.RangeInclusive(3, 5);
+            magnateDay = GenDate.DaysPassed + inDays; magnateName = diner.LabelShort; magnateTold = false; magnateTake = 0;
+            Find.LetterStack.ReceiveLetter("The magnate's table",
+                diner.LabelShort + ", a magnate who came to see why " + Label + " keeps selling out, liked it enough to book the whole counter for an evening " + inDays + " days from now.\n\nFrom " + BookHour + "h that evening every seat is theirs and their party's, and every plate costs double. Stock the ring well.",
+                LetterDefOf.PositiveEvent, new LookTargets(this));
+        }
+        void MagnateTable()
+        {
+            if (magnateDay < 0) return;
+            if (GenDate.DaysPassed > magnateDay)
+            {
+                if (magnateTold) Messages.Message("The magnate " + magnateName + "'s private sitting at " + Label + " is over: " + magnateTake + " silver taken at double prices.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                magnateDay = -1;
+                return;
+            }
+            if (!magnateTold && MagnateTableNow)
+            {
+                magnateTold = true;
+                Messages.Message("The counter of " + Label + " is the magnate " + magnateName + "'s for the evening: their party fills every seat, and every plate is double.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "Private sitting", new Color(1f, 0.85f, 0.4f), 5f);
+            }
         }
         // STREAK ON THE SIGN
         public int StreakRunning
@@ -12070,6 +12117,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt softens: " + e, 81223850); }
             try { if (!rival && !feast && !regular && stars < 2f && Institution) { stars = 2f; why += ", but it is an institution"; } }      // YEAR PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an institution: " + e, 81223882); }
+            try { if (!rival && !feast && purse == Diners.Magnate) MagnateBooks(diner, stars); }      // THE MAGNATE'S TABLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate books the table: " + e, 81223895); }
             if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
@@ -12415,9 +12464,12 @@ namespace OpenSeas
             try { if (StoryOn && HostAtPost && !feast) tip *= 1.1f; }      // THE ONE THAT GOT AWAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81223857); }
             if (morningAfter) price *= 2f;      // THE REGULAR'S MORNING: they pay double
+            bool magnateTable = !feast && MagnateTableNow;      // THE MAGNATE'S TABLE
+            if (magnateTable) { price *= 2f; why += ", at the magnate " + magnateName + "'s private sitting"; }
             if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
+            if (magnateTable) magnateTake += silver;      // THE MAGNATE'S TABLE
             if (shaved) silver += 3;
             if (dining != null && dining.menu)
             {
@@ -13102,6 +13154,7 @@ if (BarProgress.FishOfDay != null)
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
+            if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);
             return sb.ToString().TrimEndNewlines();
