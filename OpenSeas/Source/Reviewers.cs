@@ -20,7 +20,7 @@
 // shows. They ask for whatever the house is known for, and they judge the plate as a performance: a dish cracked open
 // at the table (the salt-baked pit catch, PitSalt) brings the house down; a live cut, music, and a creature from the
 // cesspit (better yet a rare one) and, from round 614, a plate that glows in its creature's own light (PitGlow) all count; a plate on which nothing happens is the worst thing they can say. Older
-// saves get them from Fill, like any missing pen.
+// saves get them from Fill, like any missing pen. A lantern supper (PitGlow.Supper, round 615) is half a star more to them.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -157,6 +157,7 @@ namespace OpenSeas
                 good = new[] { "They cracked it open at the table and the whole room gasped. Standing ovation.", "Dinner and a show, and the dinner was the show.", "I have booked again for the second night. One must see it twice." } },
         };
         public const int DrownedPreset = 7, ImpresarioPreset = 8;
+        public static bool Impresario(Pawn p) { Reviewer r = Of(p); return r != null && r.preset == ImpresarioPreset; }
         public static bool Drowned(Pawn p) { Reviewer r = Of(p); return r != null && r.preset == DrownedPreset; }
 
         // THE DROWNED REVIEWER: after a night of five stars the next rain or storm on a home map turns aside

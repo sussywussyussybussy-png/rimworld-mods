@@ -353,6 +353,9 @@ What it means for the build:
 - A bar lit only by its dishes: on a night with the lights off, a counter of glowing plates is a sight diners come for.
 - The light-eater: a dish of it that darkens the table instead, and the impresario's review of a plate nobody could see.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- The light-eater's dish: it darkens whatever it is set near, so a lantern supper can be put out by one plate; a diner who eats it sees in the dark for a day.
+- A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
+- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 
 ## Done
 
@@ -967,3 +970,7 @@ Older saves get the impresario from Fill, like any missing pen.
 Dishes that glow (new PitGlow.cs): the 34 cesspit creatures that make their own light keep it after they are cooked. Every imagined dish of one (all three tiers) is given a glow of radius 2.5 in the creature's own colour while the dish defs are made at startup, and its description says so: a plate of firefly squid lights the table it is set on.
 Whoever eats one is glad of it (+3 for a day, "it glowed on the plate"), through PitFeast.Ate.
 The impresario counts a glowing plate as theatre (+0.5, "glowing on the plate in its own light").
+
+### Round 615, A lantern supper
+A lantern supper (PitGlow.Supper, hooked into the sushi bar's review after the caviar): after dark (19h to 5h), when nothing in the bar's room glows but the dishes (no lit lamp, the room indoors) and at least three glowing dishes lie within the bar's reach, a diner eats by no light but the dishes' own: +0.5 star, ", by no light but the glowing dishes' own", and a +4 thought for two days.
+The impresario takes another half star for it, and stands up to applaud the lighting (new Reviewers.Impresario).

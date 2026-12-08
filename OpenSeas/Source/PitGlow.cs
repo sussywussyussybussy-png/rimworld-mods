@@ -1,7 +1,13 @@
 // DISHES THAT GLOW (round 614). The cesspit's creatures that make their own light keep it for a while after they are
 // cooked: every imagined dish of one (PitImagine's dish maker, MakeOne) is given a small glow in the creature's own
 // colour, so a plate of firefly squid lights the table it is set on. Whoever eats one is glad of it (+3, PitFeast.Ate),
-// and the impresario counts a plate that glows as theatre (Reviewers.Judge). Not tested in the game. C# 5.
+// and the impresario counts a plate that glows as theatre (Reviewers.Judge).
+//
+// A LANTERN SUPPER (round 615, Supper, from the sushi bar's review). After dark, if no lamp is lit in the bar's room
+// (nothing that glows but the dishes) and there are three or more glowing dishes within the bar's reach, a diner eats
+// by no light but the dishes' own: half a star better, and they remember it (+4). The impresario takes another half
+// star for it. Put the lights out and stock the counter with firefly squid.
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -69,6 +75,39 @@ namespace OpenSeas
             ThingDef c = null;
             try { c = PitFeast.CreatureOf(dish); } catch (Exception) { }
             return Glows(c);
+        }
+
+        public const int SupperDishes = 3;
+
+        public static float Supper(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            Map map = bar.Map;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h >= 5 && h < 19) return 0f;
+            Room room = null;
+            try { room = bar.BarRoom(); } catch (Exception) { }
+            if (room == null || room.PsychologicallyOutdoors) return 0f;
+            foreach (Thing t in room.ContainedAndAdjacentThings)
+            {
+                ThingWithComps tw = t as ThingWithComps;
+                if (tw == null || Lit(t.def)) continue;
+                CompGlower g = tw.GetComp<CompGlower>();
+                if (g != null && g.Glows) return 0f;          // a lamp is lit: not a lantern supper
+            }
+            int n = 0;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, Building_SushiBar.StockRadius, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++) if (Lit(here[i].def)) n++;
+            }
+            if (n < SupperDishes) return 0f;
+            why += ", by no light but the glowing dishes' own";
+            if (diner != null) PitThoughts.Give(diner, "OS_PitThought_LanternSupper");
+            float s = 0.5f;
+            if (Reviewers.Impresario(diner)) { s += 0.5f; why += " (the impresario stood up and applauded the lighting)"; }
+            return s;
         }
 
         public static void Ate(Pawn p, Thing eaten)
