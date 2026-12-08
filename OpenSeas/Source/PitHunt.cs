@@ -13,6 +13,8 @@
 //    the aurora longneck). When two meet in sight, they fight to the death; divers get a word of it, and the loser is
 //    left for whoever is brave enough to pick it over.
 //
+//  - AMBUSHERS (round 560, PitAmbush.cs). Some are hidden until they strike.
+//
 // Both only on the cesspit's layers and its crystal shallows. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -51,6 +53,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
+            try { PitAmbush.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's rivals: " + e, 81223969); }
             try { PitLog l = PitLog.Get; if (l != null) l.Look(map); }
@@ -104,6 +108,10 @@ namespace OpenSeas
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);
+                        string ambush = null;
+                        try { ambush = PitAmbush.Strike(f, d); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambush: " + e, 81223971); }
+                        if (ambush != null) { Messages.Message(ambush, new LookTargets(f), MessageTypeDefOf.ThreatBig, false); break; }
                         int pack = Array.IndexOf(Packs, f.Fish.defName) >= 0 ? Pack(f, all) : 0;
                         Messages.Message("The " + f.LabelNoCount + " has seen " + d.LabelShort + ", and it is coming"
                             + (pack > 0 ? ", and the rest of its pack with it (" + pack + " more)." : "."), new LookTargets(f), MessageTypeDefOf.ThreatBig, false);

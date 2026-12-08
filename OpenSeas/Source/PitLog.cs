@@ -71,7 +71,7 @@ namespace OpenSeas
             for (int i = 0; i < pawns.Count; i++)
             {
                 FishPawn f = pawns[i] as FishPawn;
-                if (f == null || f.Dead || !f.Spawned || f.Fish == null || Seen(f.Fish.defName) || !CesspitFish.IsPitFish(f.Fish)) continue;
+                if (f == null || f.Dead || !f.Spawned || f.Fish == null || Seen(f.Fish.defName) || !CesspitFish.IsPitFish(f.Fish) || PitAmbush.Hidden(f)) continue;
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];

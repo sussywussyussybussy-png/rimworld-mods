@@ -230,6 +230,21 @@ namespace OpenSeas
             Scribe_Defs.Look(ref legacyFish, "osFish");
         }
 
+        // An ambusher (PitAmbush.cs) is seen once it is hurt or dead.
+        public override void PostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            base.PostApplyDamage(dinfo, totalDamageDealt);
+            try { PitAmbush.Reveal(this); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher hurt: " + e, 81223972); }
+        }
+
+        public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
+        {
+            try { PitAmbush.Reveal(this); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
+            base.Kill(dinfo, exactCulprit);
+        }
+
         // Butchered, it is the fish it was: so many of them, of the quality of its rarity and its kill.
         public override IEnumerable<Thing> ButcherProducts(Pawn butcher, float efficiency)
         {

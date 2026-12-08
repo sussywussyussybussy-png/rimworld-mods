@@ -256,17 +256,17 @@ What it means for the build:
 - Brass crabs could drop old helmet scrap when killed.
 - Item 24 "Thirds" is still open.
 - Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
-- Plinth octopuses really hide: by night, one stands still beside a statue until a diver comes within two cells.
 - Mosaic fish uncover pictures: a floor cell they have cleaned shows an old mosaic, and a colonist who sees enough of them gets an inspiration.
 - Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
 - Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
-- Dragonfish red light: a diver hunted by one gets no warning; the dragonfish could be invisible on the map until it is within 3 cells at night.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
 - Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
 - Cookiecutter bites leave a mark: a small round scar hediff on a diver that one bit, which heals slowly and is a story.
-- Reflection ambush: a reflection is not drawn at night until a diver is within 2 cells, then it rises.
 - Thirds for the drowned garden and the glass forest by night (they have three by day and two by night).
+- More ambushers: the mimic octopus by day in the blazing reef as a rock, the tar croc in the tar pits as a log.
+- A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
+- A "something is watching" message when an ambusher is within 10 cells of a diver, once per dive, so careful players can pull back.
 
 ## Done
 
@@ -573,3 +573,10 @@ Thirds for the rest of the spring layers: the bone choir, the mirror floor and t
 The bone choir: bone-eating worms (red feathery worms growing out of the bones, by day) and chimaeras (pale green-eyed ghost fish with a venomous spine, at night).
 The mirror floor: lookdowns (tall mirror-silver fish that vanish edge-on, by day) and reflections (mirror-skinned rays that lie flat as the floor at night and rise under divers; hunters at short range).
 The unbottom: cookiecutter sharks (small glowing-bellied sharks that twist round plugs out of bigger things, divers included, by day) and vampire squid (red-black squid that turn their cloak inside out and light their arm tips, at night).
+
+### Round 560, Ambushers: hidden until they strike
+Ambushers (PitAmbush.cs): the reflection, the plinth octopus, the shelf moray and the dragonfish are invisible while they are calm, using the game's own invisibility hediff comp (OS_PitAmbush, not visible to the player). They cannot be seen, targeted or logged in the Pit Log until they strike.
+The reflection and the plinth octopus also keep perfectly still while hidden.
+When one sees a diver it comes out of hiding with its own message ("The statue beside Ana moves: it was a plinth octopus."). The reflection, the plinth octopus and the shelf moray stun the diver for a moment ("Ambush!"); the dragonfish, which sees from further off, only gives itself away.
+They are revealed for good once hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill), and hide again after a calm spell of about a game hour.
+ErrorOnce ids 81223970 to 81223973.
