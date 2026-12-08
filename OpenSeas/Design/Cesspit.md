@@ -617,6 +617,9 @@ What it means for the build:
 - The broom by the sushi bar keeps the bar's room spotless on its own every morning (a bar hook: a clean room counts for more).
 - The broom swept on the drowned menagerie's floor turns up dropped peanuts and a lost ticket from the fairground.
 - A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.
+- The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
+- Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.
+- An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
 
 ## Done
 
@@ -1680,3 +1683,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 713, jumbo's whisker broom
 - Old jumbo dead: butchered, he leaves jumbo's broom (OS_PitJumboBroom, PitKeepsakes), his long grey whiskers bound to a stick. Once a day a colonist sweeps round with it (CompUseEffect_PitJumboBroom, CompPitJumboBroom for the day's wait): every bit of filth within nine cells is gone ("*swish, swish*"), with a message counting it.
 - Art: PitJumboBroom, a wooden stick bound with twine and a fan of grey whiskers.
+
+### Round 714, the menagerie by night: the escapologist and the bars eel
+- The drowned menagerie by night. An escapologist octopus within three cells of a cage picks its lock for a diver working at it: cages can be opened at night after all, and in one look ("*click*"; a message the first time, toldEscape). Without one, the locks still can't be worked in the dark.
+- A diver at night within a cell and a half of a bars eel grabs it for a cage bar: "*the bar moved!*", "the bar moved" (-1, half a day), once a dive each (grabbedBar).

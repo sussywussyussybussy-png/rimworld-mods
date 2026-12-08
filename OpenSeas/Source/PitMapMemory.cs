@@ -75,6 +75,8 @@ namespace OpenSeas
         public bool toldMenagerie, toldJumbo;
         public Dictionary<int, int> patting = new Dictionary<int, int>();  // round 712: diver -> looks beside old jumbo
         public List<int> patted = new List<int>();
+        public List<int> grabbedBar = new List<int>();                       // round 714: divers who have grabbed a bars eel by mistake this dive
+        public bool toldEscape;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -232,6 +234,9 @@ namespace OpenSeas
             if (patting == null) patting = new Dictionary<int, int>();
             Scribe_Collections.Look(ref patted, "osPatted", LookMode.Value);
             if (patted == null) patted = new List<int>();
+            Scribe_Collections.Look(ref grabbedBar, "osGrabbedBar", LookMode.Value);
+            if (grabbedBar == null) grabbedBar = new List<int>();
+            Scribe_Values.Look(ref toldEscape, "osToldEscape", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

@@ -19,6 +19,10 @@
 //  - JUMBO'S BROOM (round 713). Old jumbo butchered leaves his long grey whiskers, already bound to a stick as if he
 //    knew (OS_PitJumboBroom). Once a day a colonist sweeps with it (CompUseEffect_PitJumboBroom): every bit of filth
 //    within SweepRadius is gone, and some sawdust nobody can see besides.
+//  - BY NIGHT (round 714, Bars). An escapologist octopus within PickReach of a cage picks its lock for the diver
+//    working at it: the cage opens at night after all, and in one look ("*click*"; a message the first time,
+//    toldEscape). And a diver who reaches for a cage bar at night beside a bars eel (within GrabReach) gets hold of the
+//    eel instead: "*the bar moved!*", "the bar moved" (-1), once a dive each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +51,11 @@ namespace OpenSeas
             if (cages.Count == 0) return;
             bool night = PitBiomes.NightNow();
             jumbo = null;
+            if (night)
+            {
+                try { Bars(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a bars eel: " + e, 81224104); }
+            }
             try { Jumbo(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] old jumbo: " + e, 81224102); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -56,7 +65,8 @@ namespace OpenSeas
                 for (int i = 0; i < cages.Count; i++)
                     if (cages[i].Position.InHorDistOf(p.Position, Reach) && !mem.opened.Contains(cages[i].thingIDNumber)) { cage = cages[i]; break; }
                 if (cage == null) { mem.unlocking.Remove(p.thingIDNumber); continue; }
-                if (night)
+                FishPawn picker = night ? Near(map, EscDef, cage.Position, PickReach) : null;
+                if (night && picker == null)
                 {
                     if (!mem.toldMenagerie)
                     {
@@ -68,7 +78,16 @@ namespace OpenSeas
                 int n;
                 mem.unlocking.TryGetValue(p.thingIDNumber, out n);
                 mem.unlocking[p.thingIDNumber] = ++n;
-                if (n < Looks) { MoteMaker.ThrowText(cage.DrawPos, map, "*click, scrape*", 2f); continue; }
+                if (n < (picker != null ? 1 : Looks)) { MoteMaker.ThrowText(cage.DrawPos, map, "*click, scrape*", 2f); continue; }
+                if (picker != null)
+                {
+                    MoteMaker.ThrowText(picker.DrawPos, map, "*click*", 3f);
+                    if (!mem.toldEscape)
+                    {
+                        mem.toldEscape = true;
+                        Messages.Message("An escapologist octopus has slid down the bars beside " + p.LabelShort + " in the dark of the drowned menagerie, put the tip of one arm into the padlock, and, click, it's open. Then it went in, and out through the bars at the back, and into the next cage along. While one is near, a cage can be opened at night, at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
                 mem.unlocking.Remove(p.thingIDNumber);
                 mem.opened.Add(cage.thingIDNumber);
                 Open(p, map, cage);
@@ -148,6 +167,33 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Jumbo");
                 MoteMaker.ThrowText(jumbo.DrawPos, map, "*leans*", 3f);
                 Messages.Message(p.LabelShort + " has patted old jumbo on his great grey neck, in the drowned menagerie, and he has leaned on " + p.LabelShort + ", very gently, the whole warm weight of him, and shut his eyes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public const string EscDef = "Fish_Pit_Escapologist", EelDef = "Fish_Pit_BarsEel";
+        public const float PickReach = 3f, GrabReach = 1.5f;
+
+        static FishPawn Near(Map map, string defName, IntVec3 at, float within)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName && f.Position.InHorDistOf(at, within)) return f;
+            }
+            return null;
+        }
+
+        static void Bars(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.grabbedBar.Contains(p.thingIDNumber)) continue;
+                FishPawn eel = Near(map, EelDef, p.Position, GrabReach);
+                if (eel == null) continue;
+                mem.grabbedBar.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_BarMoved");
+                MoteMaker.ThrowText(p.DrawPos, map, "*the bar moved!*", 3f);
+                Messages.Message(p.LabelShort + " reached for a cage bar in the dark of the drowned menagerie to steady themselves, and got hold of it, and it was cold and smooth, and it moved, and slid out of their hand, and went off along the bars. It was a bars eel.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
