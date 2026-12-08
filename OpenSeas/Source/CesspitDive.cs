@@ -37,7 +37,14 @@ namespace OpenSeas
         static readonly string[] names = { "the crystal shallows", "the drowned garden", "the glass forest", "the twilight shelf", "the brine vents", "the pressing dark", "the bone choir", "the mirror floor" };
         static readonly float[] pressures = { 0f, 1f, 2f, 3f, 4f, 6f, 7f, 8f };
 
-        public static string Name(int depth) { return depth >= 0 && depth < names.Length ? names[depth] : "the unbottom"; }
+        // A layer's name, temperature and description are its biome's (PitBiomes: by season, kept while the party is in it).
+        public static string Name(int depth)
+        {
+            if (depth == 0) return names[0];
+            PitBiome b = PitBiomes.Of(depth);
+            if (b != null) return b.name;
+            return depth >= 0 && depth < names.Length ? names[depth] : "the unbottom";
+        }
         public static float Pressure(int depth) { return depth >= 0 && depth < pressures.Length ? pressures[depth] : 8f + (depth - 7); }
         public static string Label(int depth) { return "layer " + depth + ", " + Name(depth); }
 
@@ -61,6 +68,8 @@ namespace OpenSeas
         {
             try
             {
+                PitBiome b = PitBiomes.Of(depth);
+                if (b != null && b.Generator != null && b.Generator.pocketMapProperties != null) return b.Temperature;
                 MapGeneratorDef g = Generator(depth);
                 if (g != null && g.pocketMapProperties != null) return g.pocketMapProperties.temperature;
             }
@@ -68,7 +77,11 @@ namespace OpenSeas
             return temps[Mathf.Clamp(depth, 0, temps.Length - 1)];
         }
 
-        public static string About(int depth) { return about[Mathf.Clamp(depth, 0, about.Length - 1)]; }
+        public static string About(int depth)
+        {
+            PitBiome b = depth > 0 ? PitBiomes.Of(depth) : null;
+            return b != null ? b.about : about[Mathf.Clamp(depth, 0, about.Length - 1)];
+        }
 
         // Layers 1 to 7 each have their own generator; every layer past them is made by the unbottom's.
         public static MapGeneratorDef Generator(int depth)
@@ -84,8 +97,11 @@ namespace OpenSeas
             CesspitDive dv = CesspitDive.Get;
             if (dv != null && dv.layer == m) return dv.depth;
             if (m.generatorDef == null || m.generatorDef.defName == null || !m.generatorDef.defName.StartsWith("OS_CesspitLayer")) return -1;
+            string rest = m.generatorDef.defName.Substring("OS_CesspitLayer".Length);
+            int n = 0;
+            while (n < rest.Length && char.IsDigit(rest[n])) n++;
             int d;
-            return int.TryParse(m.generatorDef.defName.Substring("OS_CesspitLayer".Length), out d) ? d : -1;
+            return n > 0 && int.TryParse(rest.Substring(0, n), out d) ? d : -1;
         }
 
         // ---- the floor of the layers: the game's own sand, gravel and soil, made over at startup
@@ -103,6 +119,19 @@ namespace OpenSeas
             Clone("Sand", BoneSand, "bone sand", "Pale, coarse sand that looks like ground bone, and may be.", new Color(0.93f, 0.9f, 0.8f));
             Clone("Sand", Mirror, "mirror floor", "A floor that shines like polished silver; a diver sees their own feet coming up to meet them.", new Color(0.86f, 0.9f, 0.96f));
             Clone("Gravel", Abyss, "abyssal stone", "Black stone grit from the unbottom.", new Color(0.16f, 0.18f, 0.24f));
+            // the seasonal biomes (PitBiomes, round 532)
+            Clone("Sand", "OS_PitCoralSand", "coral sand", "Pink sand ground out of coral by the reef's fish.", new Color(0.95f, 0.72f, 0.64f));
+            Clone("Soil", "OS_PitKelpBed", "kelp bed", "Soft brown ground under the kelp, thick with its fallen fronds.", new Color(0.55f, 0.45f, 0.24f));
+            Clone("Ice", "OS_PitIceFloor", "grotto ice", "Old blue ice on the floor of the ice grotto.", new Color(0.8f, 0.92f, 1f));
+            Clone("Gravel", "OS_PitRuinTile", "drowned paving", "Cut stone paving, worn and weedy, from a town under the water.", new Color(0.72f, 0.68f, 0.6f));
+            Clone("Sand", "OS_PitSaltFlat", "salt flat", "Hard white salt laid down by the brinicles.", new Color(0.96f, 0.96f, 0.94f));
+            Clone("Sand", "OS_PitPinkSilt", "bloom silt", "Pink silt under the jellyfish bloom, soft as powder.", new Color(0.9f, 0.68f, 0.78f));
+            Clone("Sand", "OS_PitAmberSilt", "amber silt", "Amber-coloured silt from the old stone of the trench.", new Color(0.86f, 0.62f, 0.32f));
+            Clone("Soil", "OS_PitAuroraSilt", "aurora silt", "Silt that glows a faint green in moving curtains.", new Color(0.32f, 0.78f, 0.52f));
+            Clone("Gravel", "OS_PitBlackGlass", "black glass", "Black volcanic glass, sharp-edged.", new Color(0.14f, 0.12f, 0.15f));
+            Clone("Gravel", "OS_PitEmberCrack", "ember cracks", "Cracks in the black glass that glow orange with the heat underneath.", new Color(0.96f, 0.42f, 0.16f));
+            Clone("Mud", "OS_PitTar", "tar", "Black tar that seeps up from below and holds on.", new Color(0.09f, 0.08f, 0.08f));
+            Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
         }
 
         static readonly MethodInfo cloner = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -141,6 +170,16 @@ namespace OpenSeas
         public int boulders = 7, spires = 0, vents = 0;
         public string plant;                // the layer's own plant (round 530), grown in patches, ready to harvest
         public int plantPatches = 9;
+        // the seasonal biomes' own features (round 532)
+        public string feature;              // a ThingDef (OS_PitFeature_*): coral heads, columns, ice pillars...
+        public int features;                // how many, in clusters of up to featureCluster
+        public int featureCluster = 3;
+        public int ruins;                   // squares of broken wall, paved inside (ruinFloor)
+        public string ruinFloor = "OS_PitRuinTile";
+        public bool ribcage;                // a whale's ribs in two arches over a spine
+        public string trench;               // a band of this floor across the layer
+        public int pools;                   // blobs of poolFloor (tar, salt)
+        public string poolFloor;
 
         public override int SeedPart { get { return 0x0C35A100 + depth; } }
 
@@ -178,6 +217,26 @@ namespace OpenSeas
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(2.2f, 3.8f), true))
                     if (c.InBounds(map) && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, crust);
             }
+            if (!trench.NullOrEmpty()) Trench(map, T(trench, lo));
+            for (int k = 0; k < pools; k++) Pool(map, T(poolFloor, lo), mid);
+            for (int k = 0; k < ruins; k++) Ruin(map, wallRock, T(ruinFloor, main), mid);
+            ThingDef feat = feature.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(feature);
+            if (ribcage) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
+            if (feat != null)
+                for (int k = 0; k < features; )
+                {
+                    IntVec3 c0;
+                    if (!Open(map, mid, out c0)) break;
+                    int n = Rand.RangeInclusive(1, Mathf.Max(1, featureCluster));
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2.5f, true))
+                    {
+                        if (n <= 0 || k >= features) break;
+                        if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || !Rand.Chance(0.45f)) continue;
+                        GenSpawn.Spawn(feat, c, map);
+                        n--; k++;
+                    }
+                    if (n > 0) k++;     // never loop for ever on a crowded floor
+                }
             ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
             if (grows != null)
                 for (int k = 0; k < plantPatches; k++)
@@ -203,6 +262,64 @@ namespace OpenSeas
             }
             ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
             if (hole != null) GenSpawn.Spawn(hole, mid, map);
+        }
+
+        static void Trench(Map map, TerrainDef floor)
+        {
+            float ang = Rand.Range(0f, 180f);
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang), side = Vector3Utility.FromAngleFlat(ang + 90f);
+            Vector3 c = map.Center.ToVector3();
+            float width = Rand.Range(5f, 9f);
+            foreach (IntVec3 cell in map.AllCells)
+            {
+                Vector3 v = cell.ToVector3() - c;
+                float off = Vector3.Dot(v, side) + Mathf.Sin(Vector3.Dot(v, dir) * 0.08f) * 4f;
+                if (Mathf.Abs(off) < width) map.terrainGrid.SetTerrain(cell, floor);
+            }
+        }
+
+        static void Pool(Map map, TerrainDef floor, IntVec3 mid)
+        {
+            IntVec3 c0;
+            if (!Open(map, mid, out c0)) return;
+            float r = Rand.Range(2.5f, 5f);
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, r, true))
+                if (c.InBounds(map) && c.GetEdifice(map) == null && (c - c0).LengthHorizontal + Rand.Range(-0.8f, 0.8f) < r) map.terrainGrid.SetTerrain(c, floor);
+        }
+
+        // a square of broken wall with paving inside and a gap for a door or two
+        static void Ruin(Map map, ThingDef wall, TerrainDef floor, IntVec3 mid)
+        {
+            IntVec3 c0;
+            if (wall == null || !Open(map, mid, out c0)) return;
+            int w = Rand.RangeInclusive(5, 11), h = Rand.RangeInclusive(5, 11);
+            CellRect r = new CellRect(c0.x - w / 2, c0.z - h / 2, w, h).ClipInsideMap(map);
+            foreach (IntVec3 c in r)
+            {
+                if (c.InHorDistOf(mid, 8f)) continue;
+                map.terrainGrid.SetTerrain(c, floor);
+                bool edge = c.x == r.minX || c.x == r.maxX || c.z == r.minZ || c.z == r.maxZ;
+                if (edge && c.GetEdifice(map) == null && Rand.Chance(0.72f)) GenSpawn.Spawn(wall, c, map);
+            }
+        }
+
+        // the whale fall: a spine across the middle and ribs curving off it on both sides
+        static void Ribs(Map map, ThingDef rib, IntVec3 mid)
+        {
+            if (rib == null) return;
+            float ang = Rand.Range(0f, 180f);
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang), side = Vector3Utility.FromAngleFlat(ang + 90f);
+            Vector3 c = mid.ToVector3() + side * 16f * (Rand.Bool ? 1f : -1f);
+            for (int i = -22; i <= 22; i += 4)
+            {
+                for (int s = -1; s <= 1; s += 2)
+                    for (int k = 2; k <= 9; k++)
+                    {
+                        float bend = k * k * 0.06f;
+                        IntVec3 cell = (c + dir * (i + bend * 0.6f) + side * (s * k)).ToIntVec3();
+                        if (cell.InBounds(map) && !cell.InHorDistOf(mid, 7f) && cell.GetEdifice(map) == null && cell.Standable(map)) GenSpawn.Spawn(rib, cell, map);
+                    }
+            }
         }
 
         static bool Open(Map map, IntVec3 mid, out IntVec3 at)
@@ -238,6 +355,8 @@ namespace OpenSeas
         public int depth;
         public bool toldFirst;
         public int deepest;                         // the deepest layer the colony has reached
+        public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
+        public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
         List<Pawn> keys; List<int> vals;
 
@@ -250,6 +369,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref depth, "osPitDepth", 0);
             Scribe_Values.Look(ref toldFirst, "osPitToldFirst", false);
             Scribe_Values.Look(ref deepest, "osPitDeepest", 0);
+            Scribe_Values.Look(ref biome, "osPitBiome");
+            Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
             Scribe_Collections.Look(ref ready, "osPitReady", LookMode.Reference, LookMode.Value, ref keys, ref vals);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -274,6 +396,20 @@ namespace OpenSeas
             int t;
             if (p == null || !ready.TryGetValue(p, out t)) return 0;
             return Mathf.Max(0, t - Find.TickManager.TicksGame);
+        }
+
+        // A new biome, the first time: a letter about it (and true); otherwise nothing.
+        public bool Entered(int at, List<Pawn> party)
+        {
+            PitBiome b = PitBiomes.Named(biome);
+            if (b == null || seen.Contains(b.key)) return false;
+            seen.Add(b.key);
+            string when = b.season < 0 ? "" : " In " + PitBiomes.SeasonName(b.season) + " the layer is this place; in other seasons it is somewhere else entirely.";
+            Find.LetterStack.ReceiveLetter("The cesspit: " + b.name,
+                "Layer " + at + " is " + b.name + ".\n\n" + b.about + "\n\n" + (PitBiomes.NightNow() ? "It is night at the cesspit, and what is out down here is what comes out at night." : "It is day at the cesspit; at night different things come out down here.")
+                + when + "\n\n" + seen.Count + " of the cesspit's places found so far.",
+                LetterDefOf.NeutralEvent, party != null && party.Count > 0 ? new LookTargets(party[0]) : LookTargets.Invalid);
+            return true;
         }
 
         public void Arrived(Pawn p) { if (p != null) ready[p] = Find.TickManager.TicksGame + SurfaceWait; }
@@ -372,12 +508,14 @@ namespace OpenSeas
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }
 
-        static Map Make(int depth, Map surface)
+        static Map Make(int depth, Map surface, out string biome)
         {
-            MapGeneratorDef gen = CesspitLayers.Generator(depth);
+            PitBiome b = PitBiomes.For(depth, PitBiomes.SeasonNow());
+            biome = b == null ? null : b.key;
+            MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface);
-            if (m != null) Log.Message("[Open Seas] the cesspit: made " + CesspitLayers.Label(depth) + " (map " + m.uniqueID + ").");
+            if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ").");
             return m;
         }
 
@@ -417,10 +555,12 @@ namespace OpenSeas
             {
                 try
                 {
-                    Map m = Make(1, surface);
+                    string biome;
+                    Map m = Make(1, surface, out biome);
                     if (m == null) { Messages.Message("The cesspit's first layer could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
-                    d.layer = m; d.depth = 1;
+                    d.layer = m; d.depth = 1; d.biome = biome;
                     go();
+                    d.Entered(1, pawns);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down: " + e); }
             }, "Going down into the cesspit", false, null);
@@ -457,7 +597,8 @@ namespace OpenSeas
             {
                 try
                 {
-                    Map m = Make(up, surface);
+                    string biome;
+                    Map m = Make(up, surface, out biome);
                     if (m == null) { Messages.Message("The layer above could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
                     foreach (Pawn p in party)
                     {
@@ -467,10 +608,10 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
-                    d.layer = m; d.depth = up;
+                    d.layer = m; d.depth = up; d.biome = biome;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     PocketMapUtility.DestroyPocketMap(from);
-                    Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
+                    if (!d.Entered(up, party)) Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, coming up a layer: " + e); }
             }, "Coming up through the cesspit", false, null);
@@ -516,7 +657,8 @@ namespace OpenSeas
             {
                 try
                 {
-                    Map m = Make(down, surface);
+                    string biome;
+                    Map m = Make(down, surface, out biome);
                     if (m == null) { Messages.Message("The layer below could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
                     // they come down beside the next hole, a little way off it
                     IntVec3 land = m.Center + IntVec3.FromVector3(Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 9f);
@@ -528,18 +670,11 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
-                    d.layer = m; d.depth = down;
+                    d.layer = m; d.depth = down; d.biome = biome;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     PocketMapUtility.DestroyPocketMap(from);
-                    if (down > d.deepest)
-                    {
-                        d.deepest = down;
-                        Find.LetterStack.ReceiveLetter("The cesspit, " + CesspitLayers.Label(down),
-                            "Down through the hole to " + CesspitLayers.Label(down) + ".\n\n" + CesspitLayers.About(down)
-                            + "\n\nThe layer above is gone. The way out is one layer at a time, a minute's breath at each.",
-                            LetterDefOf.NeutralEvent, party.Count > 0 ? new LookTargets(party[0]) : LookTargets.Invalid);
-                    }
-                    else Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
+                    if (down > d.deepest) d.deepest = down;
+                    if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
             }, "Going down the hole", false, null);

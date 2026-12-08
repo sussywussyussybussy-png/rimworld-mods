@@ -326,6 +326,116 @@ def pit_bar():
         im.alpha_composite(sp, (int(im.width / 2 - sp.width / 2), int(im.height * 0.86 - sp.height / 2)))
         im.save(OUT + dst)
 
+# ---------------------------------------------------------------- the biomes' features (PitBiomes, round 532)
+OUTLINE = (22, 28, 34, 255)
+
+def _feature(kind, rnd):
+    S = 200
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if kind == 'CoralHead':
+        cols = [(250, 110, 120), (255, 170, 70), (170, 110, 230), (90, 210, 190), (250, 220, 90)]
+        c = rnd.choice(cols); dark = tuple(int(v * 0.65) for v in c)
+        for k in range(rnd.randint(5, 8)):
+            x, y = rnd.randint(50, 150), rnd.randint(60, 160); r = rnd.randint(22, 40)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=c + (255,), outline=OUTLINE, width=4)
+            for j in range(6):
+                a = rnd.uniform(0, 6.28); rr = rnd.uniform(0, r * 0.7)
+                d.ellipse([x + math.cos(a) * rr - 4, y + math.sin(a) * rr - 4, x + math.cos(a) * rr + 4, y + math.sin(a) * rr + 4], fill=dark + (255,))
+        for k in range(rnd.randint(2, 4)):            # branching fingers
+            x = rnd.randint(60, 140); y = rnd.randint(40, 90)
+            d.line([(x, y + 50), (x, y), (x - 14, y - 22)], fill=OUTLINE, width=12); d.line([(x, y + 50), (x, y), (x - 14, y - 22)], fill=c + (255,), width=7)
+            d.line([(x, y + 10), (x + 16, y - 14)], fill=OUTLINE, width=12); d.line([(x, y + 10), (x + 16, y - 14)], fill=c + (255,), width=7)
+    elif kind == 'KelpTrunk':
+        for k in range(3):
+            x = 100 + rnd.randint(-30, 30)
+            pts = [(x + math.sin(t * 0.6 + k) * 10, 195 - t * 18) for t in range(11)]
+            d.line(pts, fill=OUTLINE, width=24, joint='curve'); d.line(pts, fill=(150, 110, 40, 255), width=18, joint='curve')
+            for t in range(2, 11, 2):
+                px, py = pts[t]; sg = 1 if t % 4 else -1
+                d.polygon([(px, py), (px + sg * 44, py - 20), (px + sg * 36, py + 4)], fill=(196, 150, 60, 255), outline=OUTLINE)
+                d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=(230, 196, 90, 255), outline=OUTLINE)
+    elif kind == 'IcePillar':
+        w = rnd.randint(36, 56)
+        d.polygon([(100 - w, 195), (100 - w * 0.7, 10), (100 + w * 0.7, 10), (100 + w, 195)], fill=(200, 230, 250, 220), outline=(90, 140, 180, 255))
+        for k in range(5):
+            x = 100 + rnd.randint(-w // 2, w // 2)
+            d.line([(x, 20), (x + rnd.randint(-10, 10), 180)], fill=(245, 252, 255, 200), width=3)
+    elif kind == 'Column':
+        h = rnd.randint(110, 180); top = 195 - h
+        d.rectangle([70, top + 16, 130, 190], fill=(214, 204, 180, 255), outline=OUTLINE, width=4)
+        d.rectangle([60, top, 140, top + 18], fill=(196, 186, 162, 255), outline=OUTLINE, width=4)
+        d.rectangle([56, 180, 144, 196], fill=(196, 186, 162, 255), outline=OUTLINE, width=4)
+        for x in (84, 100, 116): d.line([(x, top + 20), (x, 178)], fill=(170, 160, 136, 255), width=3)
+        if rnd.random() < 0.5:                         # broken: a jagged top
+            d.polygon([(66, top + 30), (80, top), (96, top + 24), (112, top - 4), (134, top + 28), (134, top - 10), (66, top - 10)], fill=(0, 0, 0, 0))
+        for k in range(4):
+            x, y = rnd.randint(70, 130), rnd.randint(top + 20, 180)
+            d.ellipse([x - 8, y - 5, x + 8, y + 5], fill=(80, 130, 70, 255))
+    elif kind == 'Rib':
+        sg = rnd.choice((-1, 1))
+        pts = [(100 + sg * (60 * math.sin(t * 0.3) - 30), 192 - t * 17) for t in range(11)]
+        d.line(pts, fill=OUTLINE, width=26, joint='curve'); d.line(pts, fill=(238, 230, 210, 255), width=18, joint='curve')
+        d.line(pts, fill=(255, 252, 244, 255), width=5, joint='curve')
+    elif kind == 'Brinicle':
+        for k in range(rnd.randint(2, 4)):
+            x = rnd.randint(60, 140); w = rnd.randint(10, 22); h = rnd.randint(110, 185)
+            d.polygon([(x - w, 0), (x + w, 0), (x, h)], fill=(236, 246, 250, 230), outline=(120, 160, 180, 255))
+            d.line([(x - 3, 4), (x, h - 10)], fill=(255, 255, 255, 255), width=2)
+        d.ellipse([40, 170, 160, 198], fill=(250, 250, 248, 200))
+    elif kind == 'AmberStone':
+        d.polygon([(30, 190), (40, 90), (90, 40), (150, 60), (172, 130), (160, 192)], fill=(196, 128, 46, 255), outline=OUTLINE)
+        d.polygon([(60, 170), (66, 100), (100, 70), (140, 90), (150, 150), (130, 180)], fill=(236, 172, 70, 220))
+        # a trapped spiral shell or a little armoured fish
+        if rnd.random() < 0.5:
+            for k in range(30):
+                a = k * 0.45; r = 3 + k * 1.1
+                d.ellipse([104 + math.cos(a) * r - 3, 126 + math.sin(a) * r - 3, 104 + math.cos(a) * r + 3, 126 + math.sin(a) * r + 3], fill=(120, 70, 30, 255))
+        else:
+            d.polygon([(76, 130), (100, 112), (130, 118), (150, 130), (130, 142), (100, 146)], fill=(120, 70, 30, 255))
+            d.polygon([(150, 130), (166, 118), (166, 142)], fill=(120, 70, 30, 255))
+    elif kind == 'AuroraCrystal':
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([30, 50, 170, 200], fill=(90, 255, 170, 110))
+        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(20))); d = ImageDraw.Draw(im)
+        for k in range(rnd.randint(3, 5)):
+            x = rnd.randint(60, 140); h = rnd.randint(70, 150); w = rnd.randint(10, 18); lean = rnd.randint(-25, 25)
+            d.polygon([(x - w, 192), (x + lean - w * 0.5, 192 - h + 14), (x + lean, 192 - h), (x + lean + w * 0.5, 192 - h + 14), (x + w, 192)], fill=(120, 250, 190, 235), outline=(30, 110, 80, 255))
+            d.line([(x, 188), (x + lean, 196 - h)], fill=(220, 255, 240, 255), width=2)
+    elif kind == 'GlassShard':
+        for k in range(rnd.randint(3, 5)):
+            x = rnd.randint(50, 150); h = rnd.randint(60, 150); w = rnd.randint(14, 28); lean = rnd.randint(-30, 30)
+            d.polygon([(x - w, 194), (x + lean, 194 - h), (x + w, 194)], fill=(26, 20, 30, 255), outline=(255, 120, 40, 255))
+            d.line([(x - 4, 190), (x + lean - 2, 200 - h)], fill=(120, 90, 140, 255), width=3)
+        d.line([(30, 194), (170, 194)], fill=(255, 150, 50, 255), width=4)
+    elif kind == 'SulphurChimney':
+        h = rnd.randint(90, 160)
+        d.polygon([(64, 196), (82, 196 - h), (118, 196 - h), (136, 196)], fill=(220, 196, 70, 255), outline=OUTLINE)
+        for k in range(6):
+            y = rnd.randint(196 - h + 10, 186)
+            d.line([(70, y), (130, y + rnd.randint(-6, 6))], fill=(170, 140, 40, 255), width=4)
+        d.ellipse([80, 186 - h, 120, 206 - h], fill=(60, 50, 20, 255), outline=OUTLINE, width=3)
+        steam = Image.new('RGBA', (S, S), (0, 0, 0, 0)); sd = ImageDraw.Draw(steam)
+        for k in range(4): sd.ellipse([84 + k * 6, 150 - h - k * 26, 124 + k * 6, 186 - h - k * 26], fill=(250, 246, 210, 130))
+        im.alpha_composite(steam.filter(ImageFilter.GaussianBlur(4)))
+    elif kind == 'TarBones':
+        d.ellipse([20, 120, 180, 196], fill=(18, 16, 16, 255), outline=(60, 56, 50, 255), width=3)
+        d.ellipse([50, 132, 90, 146], fill=(70, 66, 60, 140))
+        for k in range(rnd.randint(2, 3)):
+            x = rnd.randint(50, 150); a = rnd.uniform(-0.8, 0.8)
+            x2, y2 = x + math.sin(a) * 70, 150 - math.cos(a) * 90
+            d.line([(x, 160), (x2, y2)], fill=OUTLINE, width=16); d.line([(x, 160), (x2, y2)], fill=(226, 214, 190, 255), width=10)
+            d.ellipse([x2 - 10, y2 - 10, x2 + 10, y2 + 10], fill=(226, 214, 190, 255), outline=OUTLINE, width=3)
+    return im
+
+FEATURES = ['CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
+
+def features():
+    import os
+    for kind in FEATURES:
+        folder = OUT + 'Features/' + kind + '/'
+        os.makedirs(folder, exist_ok=True)
+        for v in range(3):
+            _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features')]
     for n in names: globals()[n]()

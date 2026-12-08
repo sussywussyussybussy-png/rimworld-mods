@@ -33,6 +33,42 @@ before every commit, nothing tested in the game until it is built locally. New d
   exclusive to the pit counter (e.g. at three dishes, a plant-and-fish meal); **the first fish imagined unlocks five
   recipes built on the cesspit's plants.**
 
+## The user's second brief (8 Dec, after round 531; keep to it, it comes first now)
+
+> Fish look relatively normal. Don't forget to add hostile and carnivores and whales and prehistoric animals even,
+> fantasy ones, real ones, marine biology galore! We want diversity!
+> So much so that.. for each of the 4 layers you added right now, I want 3 other seasonal counterparts.
+> Now, not only are the layers randomized each time you enter, but the basis of each layer itself is going to be
+> different each season.
+> Then! Add day and night variants for each of the seasonal counterparts.
+> Seasonal layer replacements aren't remotely related, what is a drowned garden in spring might be a coral reef in
+> summer, yk.
+> I want it to feel different each time and under each condition, you may now keep working with this knowledge,
+> and adding more layers
+
+What it means for the build:
+
+- **Seasonal biomes.** Each of layers 1 to 4 is one of four unrelated places, by the season at the cesspit
+  (PitBiomes). The one made is fixed while the party is in it; the next visit in another season is somewhere else.
+  Then the same for layers 5 to 7 and the unbottom, and then more layers.
+- **Day and night.** Each biome has a day roster and a night roster of life; what is there depends on the hour at the
+  cesspit, and at dusk and dawn the one set slips away out of sight while the other comes out. Then: night is darker
+  down there, and some things only come out at night.
+- **Random every visit.** Beyond the random layout: landmarks rolled per visit (a wreck, an air pocket, a nest, a
+  trench, a lair), so no two dives of the same biome are alike.
+- **Diversity of life**, not just more fish: hostile hunters that attack divers (sharks, moray-things, sea scorpions),
+  carnivores that hunt the other life, whales (gentle giants; never the mod's leviathans), prehistoric animals
+  (armoured fish, sea scorpions, ammonites, long-necked marine reptiles, trilobites), real marine life (octopus,
+  jellyfish, crabs, rays, sea turtles, seals, nautilus) and fantasy ones (glass serpents, ember dragons, the singing
+  things of the bone choir). New body plans need their own drawings (CesspitArt: creature art beyond FishArt's fish).
+
+| layer | spring | summer | autumn | winter |
+|---|---|---|---|---|
+| 1 | the drowned garden (22°C) | the blazing reef (27°C) | the kelp cathedral (15°C) | the ice grotto (2°C) |
+| 2 | the glass forest (14°C) | the sunken city (18°C) | the whale fall (10°C) | the brinicle field (0°C) |
+| 3 | the twilight shelf (4°C) | the jellyfish bloom (12°C) | the amber trench (8°C) | the aurora shelf (-1°C) |
+| 4 | the brine vents (48°C) | the lava gardens (60°C) | the tar pits (30°C) | the sulphur springs (38°C) |
+
 ## The layers (the plan; adjust as they are built)
 | # | Name | Temp | Pressure | Light | Life |
 |---|------|------|----------|-------|------|
@@ -71,6 +107,17 @@ before every commit, nothing tested in the game until it is built locally. New d
 12. **Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.
 13. **Checkpoints**: the first fish imagined opens five plant recipes; every three dishes, a general pit dish.
 14. Then: keep growing it (ideas below, and new ones every round).
+15. ~~**Seasonal biomes and day and night (the second brief), the frame**~~ Done in round 532.: PitBiomes, the twelve new biomes of
+    layers 1 to 4 (floors, features, temperatures), day and night rosters, the slip-away at dusk and dawn.
+16. **Creatures beyond fish, the art**: a drawing pipeline for other body plans (crab, octopus, jellyfish, turtle,
+    seal, whale, long-necked reptile, sea scorpion, ammonite, serpent), and animal defs that are not fish items.
+17. **Hostile life**: hunters that attack divers on sight (permanent manhunters by roster), and carnivores that
+    hunt the other life.
+18. **The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
+    city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
+19. **Landmarks per visit**: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
+20. **Night below**: darker layers at night, things that glow, things that only come out then.
+21. **Seasons for layers 5 to 7 and the unbottom**, then **more layers**.
 
 ## Ideas (add to this every round)
 - A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
@@ -132,6 +179,9 @@ before every commit, nothing tested in the game until it is built locally. New d
 - The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
 - A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
 - The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
+- A bestiary page listing each biome seen, its season and the creatures met by day and by night.
+- Biome-specific weather below: a reef shimmer, kelp sway, falling snow of the aurora shelf, sulphur haze.
+- A rare out-of-season biome (one visit in 20) that turns up whatever the season.
 
 ## Done
 
@@ -285,3 +335,6 @@ Each layer is stocked with its own four as soon as it is made (about eighteen, o
 - **The pit sushi bar** (`OS_PitSushiBar`): a port of the old bar. It is the same `Building_SushiBar` (host, diners, reviews, reputation), re-cut in the cesspit's pale stone with teal for red and a little whirlpool on the front (`PitSushiBar.png`, made from the old texture by `CesspitArt.py` `pit_bar`). It costs some silver besides.
 - **The pit sushi counter** (`OS_PitSushiCounter`): a port of the old counter. Its recipe list is the old counter's (`ThingDef.AllRecipes` postfix, cached) plus any of its own. It has none yet: "none are known yet", as the user asked, until dishes are imagined.
 - **Only on the cesspit's beach** (`PlaceWorker_CesspitBeach`): on the cesspit's surface map, and only on dry ground there (the sand patches at the edges), never in the crystal water.
+
+### Round 532, seasonal biomes and day and night
+Seasonal biomes and day and night, the frame (PitBiomes.cs). Each of the four layers now has a different biome for each season: spring keeps the drowned garden, glass forest, twilight meadow and vent fields; summer, autumn and winter bring the blazing reef, kelp cathedral and ice grotto (layer 1), the sunken city, whale fall and brinicle field (layer 2), the jellyfish bloom, amber trench and aurora shelf (layer 3), and the lava gardens, tar pits and sulphur springs (layer 4). Every biome has its own generator, floors, temperature and features (coral heads, kelp trunks, ice pillars, drowned columns and ruins, a whale ribcage, brinicles, amber stones, aurora crystals, black glass, sulphur chimneys, tar pools with bones), with art. Each biome has a day and a night roster; fish not on the current roster slip away from out of sight. A letter names each biome the first time a party enters it. The 12 new biomes borrow their spring biome's life for now.

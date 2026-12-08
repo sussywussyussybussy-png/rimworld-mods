@@ -1,0 +1,170 @@
+// THE CESSPIT'S BIOMES: what a layer is, by season, and what lives there by day and by night (the second brief).
+//
+// Each of layers 1 to 4 is one of four places, by the season at the cesspit, and the four have nothing to do with each
+// other: in spring the first layer is the drowned garden, in summer the blazing reef, in autumn the kelp cathedral,
+// in winter the ice grotto. Layers with only one biome (5 to 7 and the unbottom, for now) are the same all year.
+// The biome of a layer is chosen when the layer is made and kept with the dive (CesspitDive.biome), so a party in it
+// stays in it however the season turns; the next visit may be somewhere else.
+//
+// Each biome has its own map generator, OS_CesspitLayer<depth> for the first (spring, or all year) and
+// OS_CesspitLayer<depth>_<Key> for the rest (Defs/Cesspit.xml): its floors, features, plant and temperature.
+// And it has two rosters of life, day and night (Day, Night: fish items or animal kinds by defName; empty for one
+// whose life is still to come, which then borrows the layer's first biome's). By day (6 to 20 at the cesspit) the day
+// roster is stocked, by night the night one, and what does not belong to the hour slips away when nobody is looking
+// (CesspitLife).
+// C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitBiome
+    {
+        public string key, name, about;
+        public int depth, season;            // season: 0 spring .. 3 winter, -1 all year
+        public string[] day, night;
+
+        public PitBiome(int depth, int season, string key, string name, string about, string[] day, string[] night)
+        {
+            this.depth = depth; this.season = season; this.key = key; this.name = name; this.about = about;
+            this.day = day ?? new string[0]; this.night = night ?? new string[0];
+        }
+
+        public string GeneratorName { get { return "OS_CesspitLayer" + Mathf.Min(depth, CesspitLayers.Unbottom) + (season <= 0 ? "" : "_" + key); } }
+        public MapGeneratorDef Generator { get { return DefDatabase<MapGeneratorDef>.GetNamedSilentFail(GeneratorName); } }
+
+        public float Temperature
+        {
+            get
+            {
+                MapGeneratorDef g = Generator;
+                return g != null && g.pocketMapProperties != null ? g.pocketMapProperties.temperature : 10f;
+            }
+        }
+    }
+
+    public static class PitBiomes
+    {
+        static readonly string[] seasonNames = { "spring", "summer", "autumn", "winter" };
+        public static string SeasonName(int s) { return s >= 0 && s < 4 ? seasonNames[s] : "all year"; }
+
+        static string[] A(params string[] s) { return s; }
+
+        public static readonly List<PitBiome> All = new List<PitBiome>
+        {
+            // ---- layer 1
+            new PitBiome(1, 0, "Garden", "the drowned garden", "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
+                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_VelvetRay", "Fish_Pit_CoralEyeSnapper")),
+            new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.", null, null),
+            new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.", null, null),
+            new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.", null, null),
+            // ---- layer 2
+            new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
+                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod"), A("Fish_Pit_ShardPike", "Fish_Pit_HollowCod", "Fish_Pit_MirrorGar")),
+            new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.", null, null),
+            new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.", null, null),
+            new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.", null, null),
+            // ---- layer 3
+            new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
+                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Lumenfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole")),
+            new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.", null, null),
+            new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.", null, null),
+            new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.", null, null),
+            // ---- layer 4
+            new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
+                A("Fish_Pit_AshTetra", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_BoilingBream")),
+            new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.", null, null),
+            new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.", null, null),
+            new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.", null, null),
+            // ---- the deeper layers, all year (for now)
+            new PitBiome(5, -1, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_BlindMaw"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_HushRay")),
+            new PitBiome(6, -1, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
+                A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp"), A("Fish_Pit_Chorister", "Fish_Pit_MarrowEel")),
+            new PitBiome(7, -1, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
+                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole"), A("Fish_Pit_Glassjaw", "Fish_Pit_Twinfish")),
+            new PitBiome(8, -1, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
+                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter"), A("Fish_Pit_StarlessEel", "Fish_Pit_Drifter")),
+        };
+
+        // ---- now, at the cesspit
+        public static Map Clock()
+        {
+            Map m = CesspitDiving.Surface();
+            if (m != null) return m;
+            return Find.AnyPlayerHomeMap ?? Find.CurrentMap;
+        }
+
+        public static int SeasonNow()
+        {
+            Map m = Clock();
+            if (m == null) return 0;
+            Season s = GenLocalDate.Season(m);
+            switch (s)
+            {
+                case Season.Spring: return 0;
+                case Season.Summer: case Season.PermanentSummer: return 1;
+                case Season.Fall: return 2;
+                case Season.Winter: case Season.PermanentWinter: return 3;
+            }
+            return 0;
+        }
+
+        public static bool NightNow()
+        {
+            Map m = Clock();
+            if (m == null) return false;
+            int h = GenLocalDate.HourOfDay(m);
+            return h < 6 || h >= 20;
+        }
+
+        // The biome a layer at this depth would be now.
+        public static PitBiome For(int depth, int season)
+        {
+            int d = Mathf.Min(depth, CesspitLayers.Unbottom);
+            PitBiome any = null;
+            for (int i = 0; i < All.Count; i++)
+            {
+                PitBiome b = All[i];
+                if (b.depth != d) continue;
+                if (b.season == season) return b;
+                if (any == null && (b.season == -1 || b.season == 0)) any = b;
+            }
+            return any;
+        }
+
+        public static PitBiome Named(string key)
+        {
+            if (key.NullOrEmpty()) return null;
+            for (int i = 0; i < All.Count; i++) if (All[i].key == key) return All[i];
+            return null;
+        }
+
+        // The biome of the layer the party is in, if it is at this depth; else the one it would be now.
+        public static PitBiome Of(int depth)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d != null && d.layer != null && d.depth == depth)
+            {
+                PitBiome b = Named(d.biome);
+                if (b != null) return b;
+            }
+            return For(depth, SeasonNow());
+        }
+
+        // What should be swimming in this biome at this hour (borrowing the layer's first biome's life while its own
+        // is still to come).
+        public static string[] Roster(PitBiome b, bool night)
+        {
+            if (b == null) return null;
+            string[] r = night ? b.night : b.day;
+            if (r.Length > 0) return r;
+            PitBiome first = For(b.depth, 0);
+            if (first != null && first != b) return night ? first.night : first.day;
+            return null;
+        }
+    }
+}

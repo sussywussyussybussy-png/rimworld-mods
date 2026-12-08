@@ -92,6 +92,12 @@ namespace OpenSeas
             if (map == null) return null;
             if (Cesspit.IsSurface(map)) return Shallows;
             int depth = CesspitLayers.DepthOf(map);
+            if (depth >= 1)
+            {
+                // the biome's own, by day or by night (PitBiomes)
+                string[] r = PitBiomes.Roster(PitBiomes.Of(depth), PitBiomes.NightNow());
+                if (r != null && r.Length > 0) return r;
+            }
             if (depth >= 1 && depth <= Layers.Length) return Layers[depth - 1];
             if (depth > Layers.Length) return Unbottom;
             return null;
@@ -140,9 +146,33 @@ namespace OpenSeas
             return n;
         }
 
+        // DAY AND NIGHT: what does not belong to this hour slips away when nobody is near (a few at a time).
+        void SlipAway(string[] now)
+        {
+            if (CesspitLayers.DepthOf(map) < 1) return;
+            List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            int gone = 0;
+            for (int i = 0; i < all.Count && gone < 4; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.Faction != null) continue;
+                FishInfo info = FishKinds.OfRace(p.def);
+                if (info == null || !CesspitFish.IsPitFish(info.fish) || Array.IndexOf(now, info.fish.defName) >= 0) continue;
+                if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
+                bool seen = false;
+                for (int j = 0; j < ours.Count && !seen; j++) if (ours[j].Position.InHorDistOf(p.Position, 16f)) seen = true;
+                if (seen || !Rand.Chance(0.35f)) continue;
+                p.Destroy(DestroyMode.Vanish);
+                gone++;
+            }
+        }
+
         void Restock()
         {
-            if (CesspitFish.For(map) == null) return;
+            string[] now = CesspitFish.For(map);
+            if (now == null) return;
+            SlipAway(now);
             int have = Count();
             if (have >= Stock) return;
             // a fresh map is stocked all at once; after that, a shoal or a pair at a time
