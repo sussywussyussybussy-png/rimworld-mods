@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE KITTEN GROWS UP (grownNames, grownYears, grownUntil, grownBy; GrownCat in Finished). Once a year, the
+// first time a regular who has one of the bar's kittens (KITTEN FOR A REGULAR) is served, they have brought the
+// cat along, grown now, in a basket on the counter. For the next eight hours every diner served is charmed by it
+// (a quarter star, "a grown cat in a basket on the counter"), and a message says whose it is. The bar's text says
+// while it is there.
+//
 // A PRESENT FROM THE CAT (OS_Filth_DeadRat; giftDay, giftAt, giftFound; CatGift from BarTick; in Finished;
 // OS_CatPresent). A bar cat that is mousing (THE MOUSER) now and then leaves what it caught where people will see
 // it: in the small hours (3h to 6h), one morning in four, a dead rat lies on the floor a few cells from the bar.
@@ -4316,6 +4322,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref giftDay, "giftDay", -1);
             Scribe_Values.Look(ref giftAt, "giftAt", IntVec3.Invalid);
             Scribe_Values.Look(ref giftFound, "giftFound");
+            Scribe_Collections.Look(ref grownNames, "grownNames", LookMode.Value);
+            Scribe_Collections.Look(ref grownYears, "grownYears", LookMode.Value);
+            Scribe_Values.Look(ref grownUntil, "grownUntil", -1);
+            Scribe_Values.Look(ref grownBy, "grownBy");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
             Scribe_Collections.Look(ref savedNames, "savedNames", LookMode.Value);
             Scribe_Collections.Look(ref savedSums, "savedSums", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (savedNames == null) savedNames = new List<string>(); if (savedSums == null) savedSums = new List<int>(); if (savedSums.Count != savedNames.Count) { savedNames.Clear(); savedSums.Clear(); } }
@@ -5791,6 +5802,34 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE KITTEN GROWS UP
+        public List<string> grownNames = new List<string>();
+        public List<int> grownYears = new List<int>();
+        public int grownUntil = -1;
+        public string grownBy;
+        public bool GrownHere { get { return grownUntil > Find.TickManager.TicksGame && !grownBy.NullOrEmpty(); } }
+        void GrownCat(Pawn diner, ref float stars, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (diner != null && w != null && w.lifers != null && w.lifers.Contains(diner))
+            {
+                if (grownNames == null) grownNames = new List<string>();
+                if (grownYears == null) grownYears = new List<int>();
+                int year = GenLocalDate.Year(Map);
+                int at = grownNames.IndexOf(diner.LabelShort);
+                if (at < 0 || grownYears[at] != year)
+                {
+                    if (at < 0) { grownNames.Add(diner.LabelShort); grownYears.Add(year); } else grownYears[at] = year;
+                    grownUntil = Find.TickManager.TicksGame + 20000;
+                    grownBy = diner.LabelShort;
+                    MoteMaker.ThrowText(diner.DrawPos, Map, "Has brought the cat", new Color(1f, 0.9f, 0.75f), 4f);
+                    Messages.Message(diner.LabelShort + " has brought the kitten from the box behind " + Label + " to see its old home: a grown cat now, in a basket on the counter" + (cat != null && !cat.Dead ? ", and " + cat.LabelShort + " has come to look at it" : "") + ". The diners this evening are charmed.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            if (!GrownHere) return;
+            stars += 0.25f;
+            why += diner != null && diner.LabelShort == grownBy ? ", their own cat, grown, in a basket on the counter" : ", charmed by " + grownBy + "'s grown cat in a basket on the counter";
+        }
         // A PRESENT FROM THE CAT
         public int giftDay = -1;
         public IntVec3 giftAt = IntVec3.Invalid;
@@ -10286,6 +10325,8 @@ namespace OpenSeas
                 }
                 else { stars += 0.25f; why += ", the plate black with squid ink"; }
             }
+            try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitten grows up: " + e, 81223824); }
             try { if (GiftLying() != null) { stars -= 0.5f; why += ", a dead rat on the floor by the counter"; } }      // A PRESENT FROM THE CAT
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a present from the cat, the review: " + e, 81223822); }
             try { if (!feast && ChoirOn && Rand.Chance(0.5f)) { stars += 0.25f; why += ", the glowing fish in the tank humming in the dark"; } }      // EEL CHOIR
@@ -10936,6 +10977,7 @@ namespace OpenSeas
                 {
                     kittens--;
                     kw.lifers.Add(diner);
+                    if (grownNames != null && grownYears != null && !grownNames.Contains(diner.LabelShort)) { grownNames.Add(diner.LabelShort); grownYears.Add(GenLocalDate.Year(Map)); }      // THE KITTEN GROWS UP: not this year
                     try { if (diner.Faction != null && diner.Faction != Faction.OfPlayer) diner.Faction.TryAffectGoodwillWith(Faction.OfPlayer, 8, false, false); }
                     catch (Exception) { }
                     Find.LetterStack.ReceiveLetter("A kitten for " + diner.LabelShort, diner.LabelShort + ", who holds a gold card at " + Label + ", asked after the kitten in the box behind the bar and has been given it.\n\nThey are a regular for life now: no bad evening will lose them."
@@ -11260,6 +11302,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (GrownHere) sb.AppendLine(grownBy + "'s grown cat is in a basket on the counter: a quarter star on every plate tonight.");
             if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
             if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
