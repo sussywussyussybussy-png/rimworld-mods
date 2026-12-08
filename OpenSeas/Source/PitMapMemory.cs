@@ -115,6 +115,8 @@ namespace OpenSeas
         public List<int> chlorinated = new List<int>();
         public List<int> turnstiled = new List<int>();
         public bool wavesOn;
+        public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto seal
+        public List<int> presented = new List<int>();
         public bool roofTea;                                                    // round 751: tea in the roof garden, this dive
         public int storeFloor;                                                  // round 750: floors gone down by escalator, this dive
         public Dictionary<int, int> stepOn = new Dictionary<int, int>();        // diver -> looks stood at an escalator
@@ -332,6 +334,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref wavesOn, "osWavesOn", false);
             Scribe_Values.Look(ref storeFloor, "osStoreFloor", 0);
             Scribe_Values.Look(ref roofTea, "osRoofTea", false);
+            Scribe_Collections.Look(ref sealNear, "osSealNear", LookMode.Value, LookMode.Value);
+            if (sealNear == null) sealNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref presented, "osPresented", LookMode.Value);
+            if (presented == null) presented = new List<int>();
             Scribe_Collections.Look(ref stepOn, "osStepOn", LookMode.Value, LookMode.Value);
             if (stepOn == null) stepOn = new Dictionary<int, int>();
             Scribe_Collections.Look(ref rode, "osRode", LookMode.Value, LookMode.Value);

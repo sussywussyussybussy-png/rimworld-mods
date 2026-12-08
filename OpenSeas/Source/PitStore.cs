@@ -15,6 +15,12 @@
 //    are set down by another escalator a floor higher (storeFloor goes back one; the same RideGap as the escalators).
 //    From the ground floor it goes to the top: the restaurant and the roof garden, where, once a dive (roofTea), there
 //    is tea, "tea in the roof garden" (+3), and the floors start again from the ground.
+//  - THE GROTTO SEAL (round 752). While the grotto seal (the rare visitor) is alive on the layer, a diver who keeps
+//    beside it (within SealReach) SealLooks looks is asked, in a voice like the sea going out, what they want, and,
+//    once a dive each (presented), given a present (OS_PitPresent, wrapped in red paper with a gold ribbon) to open at
+//    home (CompUseEffect_PitPresent): a painted toy boat, a rattle, chocolate, wishing coins, or a cog music box. A
+//    diver who has been naughty (Naughty: abrasive, a psychopath, or a pyromaniac) gets an ever-coal from the drowned
+//    station instead, which, in fairness, never goes out.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +36,9 @@ namespace OpenSeas
         public const int StepLooks = 2, RideGap = 2500;
         public const string LiftDef = "Fish_Pit_LiftAngler";
         public const float LiftReach = 2f;
+        public const string PresentDef = "OS_PitPresent";
+        public const float SealReach = 2f;
+        public const int SealLooks = 2;
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -56,6 +65,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> escalators = map.listerThings.ThingsOfDef(def);
             if (escalators.Count < 2) return;
+            try { Grotto(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto seal: " + e, 81224134); }
             int now = Find.TickManager.TicksGame;
             var divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             foreach (Pawn p in divers)
@@ -103,6 +114,47 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " stepped onto an escalator in the drowned department store, and it carried them down, clattering, through the dark, and set them off on another floor, and a voice from nowhere, bubbling, said: \"" + called + ".\"" + (deeper ? " Nobody from the colony has been this far down the store before." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // ---------------------------------------------------------------- the grotto seal (round 752)
+        static void Grotto(Map map, PitMapMemory mem)
+        {
+            Pawn seal = null;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == SealDef) { seal = f; break; }
+            }
+            if (seal == null) return;
+            ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PresentDef);
+            if (pd == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.presented.Contains(p.thingIDNumber)) continue;
+                if (!seal.Position.InHorDistOf(p.Position, SealReach)) { mem.sealNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.sealNear.TryGetValue(p.thingIDNumber, out n);
+                mem.sealNear[p.thingIDNumber] = ++n;
+                if (n < SealLooks) { MoteMaker.ThrowText(seal.DrawPos, map, "*and what would you like?*", 3f); continue; }
+                mem.sealNear.Remove(p.thingIDNumber);
+                mem.presented.Add(p.thingIDNumber);
+                Thing gift = ThingMaker.MakeThing(pd);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(gift)) GenPlace.TryPlaceThing(gift, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(seal.DrawPos, map, "*ho*", 3f);
+                Messages.Message(p.LabelShort + " has sat a while by the grotto seal in the drowned department store, in its grotto at the back of the toy floor among the paper snow, and it turned its great whiskered head and asked them, in a voice like the sea going out, what they wanted. They told it. It looked at them a long time, as if it knew everything they had done, and then it gave them a present, wrapped in red paper with a gold ribbon. Not to be opened until they get home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Naughty(Pawn p)
+        {
+            if (p == null || p.story == null || p.story.traits == null) return false;
+            string[] bad = { "Abrasive", "Psychopath", "Pyromaniac" };
+            for (int i = 0; i < bad.Length; i++)
+            {
+                TraitDef t = DefDatabase<TraitDef>.GetNamedSilentFail(bad[i]);
+                if (t != null && p.story.traits.HasTrait(t)) return true;
+            }
+            return false;
+        }
+
         // ---------------------------------------------------------------- the lift (round 751)
         static Pawn LiftNear(Map map, IntVec3 at)
         {
@@ -144,6 +196,45 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A present from the grotto seal (round 752): opened at home.
+    public class CompUseEffect_PitPresent : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                string what;
+                Thing got;
+                if (PitStore.Naughty(usedBy))
+                {
+                    ThingDef coal = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.CoalDef);
+                    got = coal != null ? ThingMaker.MakeThing(coal) : ThingMaker.MakeThing(ThingDefOf.WoodLog);
+                    what = "a lump of coal. The grotto seal knew. (It is an ever-coal from the drowned station, though, and it never goes out, so it is not the worst present.)";
+                }
+                else
+                {
+                    string[] defs = { PitNursery.RattleDef, "OS_PitToyBoat", "Chocolate", PitWishes.Coin, "OS_PitMusicBox" };
+                    int[] counts = { 1, 1, 6, 2, 1 };
+                    int k = Rand.Range(0, defs.Length);
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defs[k]);
+                    if (d == null) { d = ThingDefOf.Silver; counts[k] = 20; }
+                    Thing t = ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null);
+                    t.stackCount = Math.Min(counts[k], d.stackLimit);
+                    got = d.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                    what = (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ", exactly what they had asked for, though they had never said it out loud.";
+                }
+                GenPlace.TryPlaceThing(got, usedBy.PositionHeld, map, ThingPlaceMode.Near);
+                PitThoughts.Give(usedBy, "OS_PitThought_Present");
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*rip*", 3f);
+                Messages.Message(usedBy.LabelShort + " has opened the present from the grotto seal: red paper, gold ribbon, a little tag in brown ink with their name on it, which they had not told it. Inside: " + what, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a grotto present: " + e, 81224135); }
         }
     }
 }

@@ -692,6 +692,9 @@ What it means for the build:
 - The lift stuck between floors now and then: a diver and the angler trapped for an hour, and they become friends (the angler follows them for the rest of the dive)
 - Lift music: while a diver is in the store at night a faint tune plays and calms the floorwalker shark for a while
 - A roof garden feature with potted kelp and a sundial that tells the time of the surface, not the sea
+- A naughty-and-nice list kept by the grotto seal across dives, readable at home, that changes as colonists do good and bad things
+- Elf crabs: small green crabs that wrap anything a diver drops on the toy floor
+- Paper snow from the grotto drifting as a weather on the layer, slowing everything and muffling sound
 
 ## Done
 
@@ -1941,3 +1944,8 @@ Fix: round 749's diving gala mood shared its def name with the drowned theatre's
 The lift in the drowned department store: the lift-operator angler is the only way up. A diver who comes within 2 of one alive is taken in (CLANG, "going up") and set down by another escalator one floor higher, and the voice calls that floor.
 From the ground floor it goes to the top: the restaurant and the roof garden, where once a dive there is a table laid under the water and hot tea and little cakes, "tea in the roof garden" (+3), and the floors count again from the ground.
 It shares the once-an-hour limit with the escalators; the angler's description says so.
+
+### Round 752, The grotto seal's presents
+The grotto seal's presents: while the grotto seal (the drowned department store's rare visitor) is alive, a diver who stays beside it for two looks is asked what they want and, once a dive each, handed a grotto present (a new item, red paper and a gold ribbon, with its own icon).
+Opened at home it gives a painted toy boat, a rattle, six chocolates, two wishing coins or a cog music box (packed up), and "a present from the grotto" (+4 for three days).
+A diver who is abrasive, a psychopath or a pyromaniac gets a lump of coal instead: an ever-coal from the drowned station, which never goes out.

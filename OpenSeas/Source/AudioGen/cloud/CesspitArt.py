@@ -2518,6 +2518,24 @@ def galacup():
     im.save(OUT + 'PitGalaCup.png')
 
 
+def present():
+    # round 752: a box wrapped in red paper, seen a little from above, a gold ribbon both ways and a big bow, a brown tag
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    red, dark, gold = (200, 40, 44, 255), (150, 24, 30, 255), (236, 196, 80, 255)
+    d.polygon([(22, 50), (64, 34), (106, 50), (64, 66)], fill=(226, 70, 70, 255), outline=OUTLINE)       # the lid
+    d.polygon([(22, 50), (64, 66), (64, 116), (22, 98)], fill=red, outline=OUTLINE)                       # left side
+    d.polygon([(64, 66), (106, 50), (106, 98), (64, 116)], fill=dark, outline=OUTLINE)                    # right side
+    d.line([(43, 42), (85, 58)], fill=gold, width=7); d.line([(85, 42), (43, 58)], fill=gold, width=7)     # ribbon on the lid
+    d.line([(43, 58), (43, 107)], fill=gold, width=7); d.line([(85, 58), (85, 107)], fill=gold, width=7)  # ribbon down the sides
+    for (cx, cy) in ((54, 40), (74, 40)):                                                                 # the bow
+        d.ellipse([cx - 12, cy - 12, cx + 12, cy + 6], fill=gold, outline=OUTLINE, width=3)
+    d.ellipse([58, 38, 70, 50], fill=(250, 216, 110, 255), outline=OUTLINE, width=2)
+    d.line([(90, 74), (110, 86)], fill=(200, 190, 170, 255), width=2)                                     # the tag's string
+    d.polygon([(106, 82), (122, 90), (118, 104), (102, 96)], fill=(214, 180, 130, 255), outline=OUTLINE)  # the tag
+    im.save(OUT + 'PitPresent.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2546,5 +2564,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
