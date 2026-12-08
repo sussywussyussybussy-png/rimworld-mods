@@ -1,0 +1,65 @@
+// KEEPSAKES OF THE RARE VISITORS (round 582). Some of the cesspit's rare visitors (PitBiomes.Rares) leave something
+// besides their flesh when they are butchered (from FishPawn.ButcherProducts in FishSwim.cs):
+//  - the crowned crab: the lumps of gold its shell grew;
+//  - the tooth fairy: the little silver coin there always is in its belly (a few silver);
+//  - the pearl dragon: the pearls it took from the pearl beds, still in its crop;
+//  - the barnacle shark: one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
+//  - the wishing star: no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
+//    (an inspiration, if one is to be had).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitKeepsakes
+    {
+        public static void FromBody(Pawn body, Pawn butcher, List<Thing> made)
+        {
+            FishPawn f = body as FishPawn;
+            if (f == null || f.Fish == null) return;
+            switch (f.Fish.defName)
+            {
+                case "Fish_Pit_CrownedCrab": Add(made, ThingDefOf.Gold, 6); break;
+                case "Fish_Pit_ToothFairy": Add(made, ThingDefOf.Silver, 12); break;
+                case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;
+                case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
+                case "Fish_Pit_WishingStar": Wish(butcher); break;
+            }
+        }
+
+        static void Add(List<Thing> made, ThingDef def, int n)
+        {
+            if (def == null || n <= 0) return;
+            while (n > 0)
+            {
+                Thing t = ThingMaker.MakeThing(def);
+                t.stackCount = Math.Min(n, Math.Max(1, def.stackLimit));
+                n -= t.stackCount;
+                made.Add(t);
+            }
+        }
+
+        static void OldHarpoon(List<Thing> made)
+        {
+            ThingDef gun = DefDatabase<ThingDef>.GetNamedSilentFail("OS_HarpoonGun");
+            if (gun == null) return;
+            Thing t = ThingMaker.MakeThing(gun, gun.MadeFromStuff ? GenStuff.DefaultStuffFor(gun) : null);
+            CompQuality q = t.TryGetComp<CompQuality>();
+            if (q != null) q.SetQuality(QualityCategory.Poor, ArtGenerationContext.Outsider);
+            if (t.def.useHitPoints) t.HitPoints = Math.Max(1, t.MaxHitPoints / 3);
+            made.Add(t);
+        }
+
+        static void Wish(Pawn butcher)
+        {
+            if (butcher == null || butcher.Dead || butcher.mindState == null || butcher.mindState.inspirationHandler == null) return;
+            InspirationDef d = butcher.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+            if (d != null && butcher.mindState.inspirationHandler.TryStartInspiration(d, butcher.LabelShort + " cut up the wishing star, and made a wish without meaning to."))
+                return;
+            Messages.Message(butcher.LabelShort + " cut up the wishing star and made a wish; nothing came of it, this time.", butcher, MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+}

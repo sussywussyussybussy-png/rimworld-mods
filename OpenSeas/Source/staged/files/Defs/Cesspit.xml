@@ -5233,7 +5233,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PearlDragon</defName>
     <label>pearl dragon</label>
-    <description>A slender little sea dragon with scales of mother-of-pearl, pink and blue and white as they turn, that comes now and then to the pearl beds and goes from clam to clam taking their pearls. It keeps them somewhere. Nobody has found where.\n\nFound nowhere but the cesspit. Rich, sweet and delicate; its scales come away like pearl buttons, and are sold as such.</description>
+    <description>A slender little sea dragon with scales of mother-of-pearl, pink and blue and white as they turn, that comes now and then to the pearl beds and goes from clam to clam taking their pearls. It keeps them somewhere. Nobody has found where; but there are always a few still in its crop.\n\nFound nowhere but the cesspit. Rich, sweet and delicate; its scales come away like pearl buttons, and are sold as such.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PearlDragon</texPath>
     </graphicData>
@@ -5269,7 +5269,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WishingStar</defName>
     <label>wishing star</label>
-    <description>A sea star that is not a sea star: it is warm, it glows like a coal from inside, and where it crawls over the silver dust of the fallen stars it leaves a faint shining track. Divers who touch one say they made a wish without meaning to.\n\nFound nowhere but the cesspit. Hardly food at all; but whoever eats a piece is very lucky, or so they all say.</description>
+    <description>A sea star that is not a sea star: it is warm, it glows like a coal from inside, and where it crawls over the silver dust of the fallen stars it leaves a faint shining track. Divers who touch one say they made a wish without meaning to, and whoever cuts one up makes one too.\n\nFound nowhere but the cesspit. Hardly food at all; but whoever eats a piece is very lucky, or so they all say.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishingStar</texPath>
     </graphicData>
@@ -5311,6 +5311,78 @@
     </graphicData>
     <statBases>
       <MarketValue>280.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThunderRay</defName>
+    <label>thunder ray</label>
+    <description>A great black ray with white sparks crackling all over its back from wingtip to wingtip, that comes very rarely into the drowned sky and flies, slow and huge, through its clouds. The water smells of storms for days after. The rain jellies follow it like gulls follow a ship.\n\nFound nowhere but the cesspit. Firm meat that tingles on the tongue; it is cooked on its own sparks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThunderRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>320.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PacemakerJelly</defName>
+    <label>pacemaker jelly</label>
+    <description>A red jelly as big as a barrel that throbs with light, slowly, steadily, like a heartbeat. Very rarely it comes to the beating heart, and when it does, the floor beats in time with it, and the whole place is calm.\n\nFound nowhere but the cesspit. Crisp, salty, and warm all through, like nothing else from the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PacemakerJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StoneCarp</defName>
+    <label>stone carp</label>
+    <description>A carp of grey stone, carved, chipped and lichened, that was a statue on a plinth in the drowned hall until one day it was not. Very rarely it swims slowly down the hall, its stone fins grinding, and when it stops it is a statue again.\n\nFound nowhere but the cesspit. Under the stone there is meat after all, white and sweet; the cooks need a hammer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StoneCarp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bookworm</defName>
+    <label>bookworm</label>
+    <description>A pale worm as long as a person, that eats its way very rarely through the drowned library's books, one at a time, cover to cover. The ink shows through its skin in lines of words, and the divers who have read them say it is a story, and it changes.\n\nFound nowhere but the cesspit. Tastes of old paper and pepper; the stories on it fade as it cooks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bookworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>270.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hummingfish</defName>
+    <label>hummingfish</label>
+    <description>A tiny emerald fish that hangs in the water on blurring fins like a hummingbird, very rarely, in the glass garden, sipping from one glass flower after another. It is so fast that most divers only ever see where it just was.\n\nFound nowhere but the cesspit. One bite, sweet as honey.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hummingfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>250.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClockworkSnail</defName>
+    <label>clockwork snail</label>
+    <description>A big sea snail whose shell has turned to brass, warm and polished, that ticks. Very rarely it comes creeping across the field of bells, and as it passes each bell rings once, softly, as if counting the hours. Nobody knows what it is counting down to.\n\nFound nowhere but the cesspit. The flesh is sweet, and the shell keeps ticking long after it is empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClockworkSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340.0</MarketValue>
     </statBases>
   </ThingDef>
 

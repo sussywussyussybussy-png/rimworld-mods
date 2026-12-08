@@ -54,6 +54,7 @@ namespace OpenSeas
             "Fish_Pit_StellerSeaCow", "Fish_Pit_GlassStag", "Fish_Pit_WhiteWaterBear", "Fish_Pit_BlueWhale", "Fish_Pit_Titanichthys", "Fish_Pit_AuroraSiren", "Fish_Pit_KettleOctopus", "Fish_Pit_AsphaltSturgeon",
             "Fish_Pit_BrimstoneHellbender", "Fish_Pit_ChoirmasterAngler", "Fish_Pit_LookingGlassRay", "Fish_Pit_DriftingEye", "Fish_Pit_LanternWhaleShark", "Fish_Pit_PickledPlesiosaur", "Fish_Pit_SpongeHermit", "Fish_Pit_BarnacleShark",
             "Fish_Pit_PaperArgonaut", "Fish_Pit_PearlDragon", "Fish_Pit_PrismCuttle", "Fish_Pit_Hallucigenia", "Fish_Pit_WishingStar", "Fish_Pit_LeviathanCalf", "Fish_Pit_MoonHare", "Fish_Pit_ToothFairy",
+            "Fish_Pit_ThunderRay", "Fish_Pit_PacemakerJelly", "Fish_Pit_StoneCarp", "Fish_Pit_Bookworm", "Fish_Pit_Hummingfish", "Fish_Pit_ClockworkSnail",
         };
 
         // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
@@ -319,6 +320,12 @@ namespace OpenSeas
                 case "Fish_Pit_LeviathanCalf": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonHare": return i == 0 ? "mouth" : "foot";
                 case "Fish_Pit_ToothFairy": return i == 0 ? "mouth" : "wings";
+                case "Fish_Pit_ThunderRay": return i == 0 ? "mouth" : "wings";
+                case "Fish_Pit_PacemakerJelly": return i == 0 ? "threads" : "bell";
+                case "Fish_Pit_StoneCarp": return i == 0 ? "stone jaws" : "stone tail";
+                case "Fish_Pit_Bookworm": return i == 0 ? "mouth" : "tail";
+                case "Fish_Pit_Hummingfish": return i == 0 ? "beak" : "fins";
+                case "Fish_Pit_ClockworkSnail": return i == 0 ? "mouth" : "foot";
                 case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";

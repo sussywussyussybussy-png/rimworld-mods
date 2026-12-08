@@ -15,7 +15,7 @@
 // at that hour is filled out with the same hour's life of the layer's first biome (none now: every place has three).
 //
 // RARE VISITORS (round 578): some places have a creature that is there only now and then (Rares). When a layer is
-// made, about one dive in ten (RareChance) its rare visitor is down there too, by day and by night; one of it, come
+// made, about one dive in ten (RareChance; one in twenty below the unbottom, round 582) its rare visitor is down there too, by day and by night; one of it, come
 // once (CesspitLife.Restock), never slipping away at dusk or dawn. The divers hear about it when they go down.
 // C# 5.
 using System;
@@ -245,7 +245,7 @@ namespace OpenSeas
         public const int Full = 3;      // a roster this long is the biome's own life only (round 578: was 4)
 
         // ---- rare visitors (round 578): one creature per place, there about one dive in ten
-        public const float RareChance = 0.1f;
+        public const float RareChance = 0.1f, StrataRareChance = 0.05f;
         public static readonly Dictionary<string, string> Rares = new Dictionary<string, string>
         {
             { "Garden", "Fish_Pit_BloombackDugong" },
@@ -283,6 +283,13 @@ namespace OpenSeas
             { "Leviathan", "Fish_Pit_LeviathanCalf" },
             { "Hollow", "Fish_Pit_MoonHare" },
             { "Maw", "Fish_Pit_ToothFairy" },
+            // round 582: the strata below the unbottom, half as often (StrataRareChance)
+            { "DrownedSky", "Fish_Pit_ThunderRay" },
+            { "Heart", "Fish_Pit_PacemakerJelly" },
+            { "Hall", "Fish_Pit_StoneCarp" },
+            { "Library", "Fish_Pit_Bookworm" },
+            { "GlassGarden", "Fish_Pit_Hummingfish" },
+            { "BellField", "Fish_Pit_ClockworkSnail" },
         };
 
         // The rare visitor of this place, or null.

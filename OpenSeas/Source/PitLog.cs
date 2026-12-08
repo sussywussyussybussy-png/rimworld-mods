@@ -268,7 +268,7 @@ namespace OpenSeas
                     sb.AppendLine("  " + b.name.CapitalizeFirst() + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
-                    if (PitBiomes.RareOf(b) != null) sb.AppendLine("      now and then: " + Name(PitBiomes.RareOf(b), log, been));
+                    if (PitBiomes.RareOf(b) != null) sb.AppendLine("      very rarely: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
             return sb.ToString();

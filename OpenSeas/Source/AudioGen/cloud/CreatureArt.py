@@ -1550,6 +1550,14 @@ LEVIATHAN_CALF = dict(body=C('4a3e30'), band=C('d0a030'), crest=C('f0c860'), iri
 MOON_HARE = dict(body=C('c8c8cc'), cerata=C('a8a8b0'), tip=C('ececf0'), edge=C('ffffff'))
 TOOTH_FAIRY = dict(skin=C('f4f4f0'), belly=C('ffffff'), fin=C('e8eef8', 200), lobes=True)
 
+# ---- rare visitors for the strata (round 582)
+THUNDER_RAY = dict(skin=C('1e2028'), belly=C('5a5e6a'), spot=C('f0f8ff'), glow=C('b0e0ff'))
+PACEMAKER = dict(bell=C('d02838', 200), thread=(240, 90, 100, 150), arm=C('b01828', 200), canal=(255, 160, 160, 220), gonad=(255, 60, 70, 230), core=C('ff7080'))
+STONE_CARP = dict(skin=C('8a8a84'), belly=C('b4b2aa'), fin=C('76766e'), spots=C('a0b080'))
+BOOKWORM = dict(body=C('ece4d0'), band=C('2a2a30'), crest=C('e0d6bc'), iris=C('202020'))
+HUMMINGFISH = dict(skin=C('20b070'), belly=C('a0f0c0'), fin=C('e0f8f0', 160), spots=C('40e0a0'))
+CLOCKWORK = dict(shell=C('c09040'), foot=C('d8a070'), band=C('8a6020'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1782,6 +1790,12 @@ ALL = {
     'Fish_Pit_LeviathanCalf': (lambda p: rimeserpent(p, False, **LEVIATHAN_CALF), lambda p: rimeserpent(p, True, **LEVIATHAN_CALF)),
     'Fish_Pit_MoonHare': (lambda p: nudibranch_top(p, **MOON_HARE), None),
     'Fish_Pit_ToothFairy': (lambda p: bonyfish_top(p, **TOOTH_FAIRY), lambda p: bonyfish_side(p, **TOOTH_FAIRY)),
+    'Fish_Pit_ThunderRay': (lambda p: ray_top(p, **THUNDER_RAY), None),
+    'Fish_Pit_PacemakerJelly': (lambda p: lanternjelly_top(p, **PACEMAKER), lambda p: lanternjelly_side(p, **PACEMAKER)),
+    'Fish_Pit_StoneCarp': (lambda p: bonyfish_top(p, **STONE_CARP), lambda p: bonyfish_side(p, **STONE_CARP)),
+    'Fish_Pit_Bookworm': (lambda p: rimeserpent(p, False, **BOOKWORM), lambda p: rimeserpent(p, True, **BOOKWORM)),
+    'Fish_Pit_Hummingfish': (lambda p: bonyfish_top(p, **HUMMINGFISH), lambda p: bonyfish_side(p, **HUMMINGFISH)),
+    'Fish_Pit_ClockworkSnail': (lambda p: snail_top(p, **CLOCKWORK), lambda p: snail_side(p, **CLOCKWORK)),
 }
 
 def render(name):

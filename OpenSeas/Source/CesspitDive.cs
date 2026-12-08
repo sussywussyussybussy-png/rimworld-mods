@@ -531,7 +531,7 @@ namespace OpenSeas
             PitBiome b = PitBiomes.For(depth, PitBiomes.SeasonNow());
             biome = b == null ? null : b.key;
             // about one dive in ten, the place's rare visitor is down there too (round 578)
-            rare = PitBiomes.RareOf(b) != null && Rand.Chance(PitBiomes.RareChance);
+            rare = PitBiomes.RareOf(b) != null && Rand.Chance(b.Stratum ? PitBiomes.StrataRareChance : PitBiomes.RareChance);
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface);

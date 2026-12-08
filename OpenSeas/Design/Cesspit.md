@@ -309,18 +309,17 @@ What it means for the build:
 - Rare visitors for the other thirty places, a few a round (the kelp cathedral, the glass forest, the brinicle field, the strata...).
 - The phoenix fish rises again: its corpse burns to ash after a day, and a new one swims in the lava gardens on the next dive.
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
-- The crowned crab's shell butchers into a little gold.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
-- Rare visitors for the strata below the unbottom, which change every dive anyway, so theirs could be rarer still (one in twenty).
 - The looking-glass ray shows a diver their own face: a small mood either way, by their beauty.
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
-- The barnacle shark's harpoons: butchering it gives an old harpoon with a name carved on it, a weapon with a story.
-- The tooth fairy's coin: butchering it gives a single silver coin (a few silver) every time.
-- The wishing star's wish: a colonist who touches (hunts or hauls) one gets a random small good thing: an inspiration, a mood, a bit of luck.
 - The leviathan calf's mother: kill the calf and the next dive to the leviathan's road always has an enraged leviathan waiting.
 - The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
+- The pacemaker jelly calms the beating heart: while it is there, no hunter on the layer goes after divers.
+- The stone carp turns back into a statue when it stops: if it is not moving it cannot be hurt, and a still one can be hauled out as a sculpture.
+- The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
+- The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
 
 ## Done
 
@@ -761,3 +760,7 @@ The longneck drawer takes colours (for the pickled plesiosaur).
 ### Round 581, a rare visitor in every place, and the eye that sees
 Rare visitors for the last eight places, with art: every one of the 32 layer places now has its rare visitor (only the six strata below the unbottom have none yet). The paper argonaut (a small octopus in a paper-thin shell she made herself, whom the kraken's garden lets pass), the pearl dragon (a slender sea dragon with mother-of-pearl scales that steals the pearl beds' pearls), the prism cuttle (rippling in every colour; the prism caves), hallucigenia (the Cambrian creature first drawn upside down, walking across the fossil bed), the wishing star (a warm sea star glowing from inside among the fallen stars; touching one makes a wish), the leviathan calf (a curious, gentle young leviathan looking for its mother on the leviathan's road), the moon hare (a dog-sized grey sea hare with long ears, grazing the hollow moon's dust) and the tooth fairy (a little lace-finned fish carrying off the black maw's fallen teeth; there is always a silver coin in its belly).
 The drifting eye sees everything: a diver within 10 cells of it, in its sight, puts every creature on the layer (that is not hiding) into the Pit Log at once. And being looked at by it is unpleasant: "watched by the drifting eye" (-3, a day) for those in sight of it. (First tried as revealing hidden ambushers, but the unbottom has none, so dropped.)
+
+### Round 582, rares for the strata, and what the rare ones leave
+Rare visitors for the six strata below the unbottom, with art, at half the chance (one dive in twenty, PitBiomes.StrataRareChance); every place in the cesspit now has one (38 rares). The thunder ray (a black ray crackling with white sparks; the drowned sky), the pacemaker jelly (a red jelly that throbs like a heartbeat, and the floor beats with it; the beating heart), the stone carp (a carved statue of a carp that left its plinth; the drowned hall), the bookworm (a pale worm eating through the books, with the words showing through its skin; the drowned library), the hummingfish (a tiny emerald fish hovering on blurring fins; the glass garden) and the clockwork snail (a sea snail with a ticking brass shell; each bell rings once as it passes; the field of bells). The Pit Log lists the strata's as "very rarely:".
+Keepsakes of the rare visitors (PitKeepsakes.cs, from FishPawn.ButcherProducts): butchering a crowned crab gives 6 gold, a tooth fairy 12 silver, a pearl dragon 3 sea pearls, a barnacle shark an old harpoon gun (poor, a third of its hit points), and a wishing star gives whoever butchers it an inspiration if one is to be had (a message if not). Their descriptions say so.
