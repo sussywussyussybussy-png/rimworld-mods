@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// RING OF THE HOUSE (ringDay, ringCount, songDay, songEarlyDay; Ringed from Finished; in ClosedUp; EarlyBird from
+// BarTick). The ringed plates are the masterwork and legendary ones (RING ON THE TICKET). When three of them have
+// been eaten at a bar in one day (not at a banquet), the bar is said to be "on song": a note over it and a message
+// at the third, and a line when it is closed up that night. The next day, an hour before it opens, word has got
+// round: one of the regulars who is not on the map comes early, and is waiting when the doors open.
+//
 // BRAZIER WARMTH (brazierDay; Brazier from BarTick; BrazierWarm; in the room's warmth). The small brazier the bar
 // wears in winter (SEASONAL DRESS FOR THE BAR) really warms now. In winter, once a day while the bar is open, the
 // host feeds it a log of wood from the stock ring, if there is one. While it burns (that day and the next), a
@@ -4373,6 +4379,10 @@ namespace OpenSeas
             Scribe_Deep.Look(ref stolenCoin, "stolenCoin");
             Scribe_Values.Look(ref chimeUntil, "chimeUntil", -1);
             Scribe_Values.Look(ref brazierDay, "brazierDay", -1);
+            Scribe_Values.Look(ref ringDay, "ringDay", -1);
+            Scribe_Values.Look(ref ringCount, "ringCount");
+            Scribe_Values.Look(ref songDay, "songDay", -1);
+            Scribe_Values.Look(ref songEarlyDay, "songEarlyDay", -1);
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
@@ -5871,6 +5881,37 @@ namespace OpenSeas
             why += ", put out that the dish beside them had run out";
             return false;
         }
+        // RING OF THE HOUSE
+        public int ringDay = -1, ringCount, songDay = -1, songEarlyDay = -1;
+        void Ringed()
+        {
+            int today = GenDate.DaysPassed;
+            if (ringDay != today) { ringDay = today; ringCount = 0; }
+            ringCount++;
+            if (ringCount != 3 || songDay == today) return;
+            songDay = today;
+            MoteMaker.ThrowText(DrawPos, Map, "On song", new Color(1f, 0.85f, 0.4f), 5f);
+            Messages.Message("A third ringed plate tonight at " + Label + ": the bar is on song. Word will get round.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+        void EarlyBird()
+        {
+            int today = GenDate.DaysPassed;
+            if (songDay != today - 1 || songEarlyDay == today || !Spawned) return;
+            if (GenLocalDate.HourOfDay(Map) != (openHour + 23) % 24) return;
+            songEarlyDay = today;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return;
+            List<Pawn> can = new List<Pawn>();
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r != null && !r.Dead && !r.Destroyed && !r.Spawned) can.Add(r);
+            }
+            if (can.Count == 0) return;
+            Pawn early = can.RandomElement();
+            if (Regulars.Bring(this, early))
+                Messages.Message(early.LabelShort + " heard that " + Label + " was on song last night, and has come early to be first at the counter.", new LookTargets(early), MessageTypeDefOf.PositiveEvent, false);
+        }
         // BRAZIER WARMTH
         public int brazierDay = -1;
         public bool BrazierWarm { get { return brazierDay >= 0 && GenDate.DaysPassed - brazierDay <= 1 && Spawned && BarProgress.SeasonIndex(Map) == 3; } }
@@ -6393,6 +6434,7 @@ namespace OpenSeas
         public void ClosedUp(Pawn by)
         {
             if (!Spawned) return;
+            if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
             {
@@ -7238,6 +7280,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { EarlyBird(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the early bird: " + e, 81223836); }
             try { Brazier(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the brazier: " + e, 81223833); }
             try { ChimeRings(now); }
@@ -11068,6 +11112,8 @@ namespace OpenSeas
             if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
+            try { if (!feast && quality >= (int)QualityCategory.Masterwork) Ringed(); }      // RING OF THE HOUSE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring of the house: " + e, 81223835); }
             try { if (stars >= 5f) FrameFirst(0, diner); if (critic) FrameFirst(1, diner); if (feast) FrameFirst(2, diner); }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts: " + e, 81223828); }
             bool wasOnScroll = BarProgress.OnScroll(dishName);      // READING THE SCROLL: before this plate's own name is written
