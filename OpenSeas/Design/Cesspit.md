@@ -722,6 +722,9 @@ What it means for the build:
 - Wishing on a meteor eel as it shoots across: a diver who sees one makes a wish (a small random good thing at home)
 - A star chart of the sky that never was, drawn at home from the constellations seen, a wall hanging that grows more beautiful with each one
 - The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come
+- A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
+- A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish
+- The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
 
 ## Done
 
@@ -2013,3 +2016,7 @@ The store is struck as built in Cesspit.md, and two more strata are planned afte
 A new stratum, the drowned planetarium (key "Planetarium", PitPlanetarium.cs), the observatory's twin: a great dark dome over rings of tip-up seats, with a new floor (planetarium carpet, dark blue) and a new feature, the star projector (black iron, two globes studded with lenses on a stalk, throwing stars; it glows faintly; three art variants).
 The sky that never was: a diver who stands by a projector for two looks looks up, once a dive, and sees a constellation from a sky that never was, one of 24, each with what it is said to mean (the Kettle, the Drowned Horse, the Lesser Spoon, the Ladder Going Down, the Sleeping Aunt, the Empty Chair...). Unseen ones come first; the colony's tally is kept forever, and a new one is "a sky that never was" (+2).
 Seven creatures: by day the usher crab, dome jelly and orrery fish; by night the projector octopus, meteor eel and the blackout shark (a hunter); and very rarely the crater whale, which is the moon while it stays. Descriptions reworded to match the art.
+
+### Round 761, Wishing on meteor eels
+Wishing on meteor eels in the drowned planetarium: the first time in a dive a diver sees a meteor eel shoot across (within 9 cells, in line of sight), they make a wish: an inspiration if one is to be had, and either way "wished on a shooting star" (+3 for two days).
+The meteor eel's description says so (and now it is gone "almost" before anyone can wish).

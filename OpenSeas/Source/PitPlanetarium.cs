@@ -9,6 +9,9 @@
 //    once a dive each (skyRead), and sees one of Constellations on the dome (one they have not seen first, if there is
 //    one; PitLog.skySeen keeps those seen, ever). A new one: "a sky that never was" (+2), and a message with how many
 //    of the sky's constellations the colony has seen so far.
+//  - WISHING (round 761). The first time in a dive (wished) a diver sees a meteor eel go across (within WishSight, in
+//    the line of sight), they make a wish: an inspiration, if one is to be had ("wished on a shooting star"), and if
+//    not, "wished on a shooting star" (+3) anyway, because it might still come true.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +25,8 @@ namespace OpenSeas
         public const string Key = "Planetarium", ProjectorDef = "OS_PitFeature_StarProjector", Carpet = "OS_PitDomeCarpet", WhaleDef = "Fish_Pit_CraterWhale";
         public const float Reach = 1.5f;
         public const int LookLooks = 2;
+        public const string MeteorDef = "Fish_Pit_MeteorEel";
+        public const float WishSight = 9f;
 
         // The constellations of the sky that never was: a name, and what it is said to mean.
         public static readonly string[] Constellations =
@@ -63,6 +68,8 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
             if (def == null) return;
+            try { Wishes(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] wishing on a meteor eel: " + e, 81224145); }
             List<Thing> projectors = map.listerThings.ThingsOfDef(def);
             if (projectors.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -93,6 +100,36 @@ namespace OpenSeas
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- wishing (round 761)
+        static void Wishes(Map map, PitMapMemory mem)
+        {
+            var eels = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == MeteorDef) eels.Add(f);
+            }
+            if (eels.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.wished.Contains(p.thingIDNumber)) continue;
+                Pawn eel = null;
+                for (int i = 0; i < eels.Count; i++)
+                    if (eels[i].Position.InHorDistOf(p.Position, WishSight) && GenSight.LineOfSight(eels[i].Position, p.Position, map)) { eel = eels[i]; break; }
+                if (eel == null) continue;
+                mem.wished.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(eel.DrawPos, map, "*whoosh*", 3f);
+                PitThoughts.Give(p, "OS_PitThought_WishedOnStar");
+                bool came = false;
+                if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
+                {
+                    InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+                    if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
+                }
+                if (!came) Messages.Message(p.LabelShort + " saw a meteor eel shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WishedOnStar</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wished on a shooting star</label>
+        <description>Something shot across the dome of a drowned planetarium, white and fast, and I made a wish before it was gone. I'm not telling anyone what. That's the rule.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_NeverSky</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9325,7 +9337,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MeteorEel</defName>
     <label>meteor eel</label>
-    <description>A slim dark eel banded along its length with bright white dashes like the trail of a shooting star, that shoots across the drowned planetarium at night, very fast, from one side of the dome to the other, and is gone before anyone can make a wish.\n\nFound nowhere but the cesspit. Quick and clean; make a wish. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A slim dark eel banded along its length with bright white dashes like the trail of a shooting star, that shoots across the drowned planetarium at night, very fast, from one side of the dome to the other, and is gone almost before anyone can make a wish. A diver who sees one go makes a wish, and sometimes it comes true.\n\nFound nowhere but the cesspit. Quick and clean; make a wish. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MeteorEel</texPath>
     </graphicData>
