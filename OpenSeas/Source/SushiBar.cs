@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE STRONGBOX (OS_Strongbox; BarProgress.StrongboxNear; boxSilver; in Pay, TakeFromTill and ClosedUp). With a
+// strongbox within six cells of the bar, the takings go into it as they are paid rather than onto the floor by the
+// counter. When the bar is wiped down for the night the box is emptied: its silver is set down beside it for the
+// haulers to carry off. The real tips jar is paid from the box first, so it never finds the takings gone. The bar's
+// text says how much is in the box. Takings in the sea's own coin (PEARLS FOR SILVER) still go on the floor.
+//
 // EEL CHOIR (ChoirOn, Choir from BarTick, choirTold; BarProgress.Choir; OS_EelDream). Three or more glowing fish
 // (a luminous, rainbow or stormborn counterpart) in the show tanks by a bar hum together at night (20h to 5h).
 // While they do, every diner's patience is a quarter longer and a review now and then mentions the humming (a
@@ -4290,6 +4296,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref ringsReturned, "ringsReturned");
             Scribe_Values.Look(ref platesFled, "platesFled");
             Scribe_Values.Look(ref choirTold, "choirTold");
+            Scribe_Values.Look(ref boxSilver, "boxSilver");
             Scribe_Values.Look(ref fishOrderDay, "fishOrderDay", -1);
             Scribe_Values.Look(ref glowUntil, "glowUntil", -1);
             Scribe_Values.Look(ref glowFish, "glowFish");
@@ -5762,6 +5769,29 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE STRONGBOX
+        public int boxSilver;
+        void EmptyBox()
+        {
+            if (boxSilver <= 0 || !Spawned) return;
+            IntVec3 at = InteractionCell;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Strongbox");
+            if (def != null)
+            {
+                List<Thing> boxes = Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < boxes.Count; i++)
+                    if (boxes[i] != null && boxes[i].Spawned && boxes[i].Position.InHorDistOf(Position, BarProgress.DecorRadius)) { at = boxes[i].Position; break; }
+            }
+            int n = boxSilver;
+            boxSilver = 0;
+            while (n > 0)
+            {
+                Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
+                s.stackCount = Mathf.Min(n, s.def.stackLimit);
+                n -= s.stackCount;
+                GenPlace.TryPlaceThing(s, at, Map, ThingPlaceMode.Near);
+            }
+        }
         // EEL CHOIR
         public bool choirTold;
         public bool ChoirOn
@@ -6004,6 +6034,8 @@ namespace OpenSeas
             }
             try { ClosingDrink(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
+            try { EmptyBox(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81223818); }
             try { CalledOut(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] called to the counter: " + e, 81223741); }
             if (by != null) MoteMaker.ThrowText(by.DrawPos, Map, "Closed up" + (dirt.Count > 0 ? " (" + dirt.Count + " wiped away)" : ""), new Color(0.8f, 0.95f, 1f), 3.5f);
@@ -6273,7 +6305,8 @@ namespace OpenSeas
         int TakeFromTill(int want)
         {
             if (want <= 0) return 0;
-            int took = 0;
+            int took = Mathf.Min(want, boxSilver);       // THE STRONGBOX: from the box first
+            boxSilver -= took;
             var found = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 4f, true))
             {
@@ -10961,6 +10994,8 @@ namespace OpenSeas
             while (takingsDay < day) { takingsDay++; dayTakings.Add(0); }
             while (dayTakings.Count > LedgerDays) dayTakings.RemoveAt(0);
             dayTakings[dayTakings.Count - 1] += silver;
+            try { if (BarProgress.StrongboxNear(this)) { boxSilver += silver; return; } }      // THE STRONGBOX
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the strongbox: " + e, 81223817); }
             while (silver > 0)
             {
                 Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
@@ -11077,6 +11112,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");

@@ -1074,7 +1074,8 @@ namespace OpenSeas
         public static bool RotaBoardNear(Building_SushiBar bar) { return Near(bar, "OS_RotaBoard"); }       // ROTA ON THE DOOR
         public static bool CushionNear(Building_SushiBar bar) { return Near(bar, "OS_CornerCushion"); }     // CORNER CUSHION
         public static bool SnackBowlNear(Building_SushiBar bar) { return Near(bar, "OS_SnackBowl"); }
-        public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }       // COURSE PACING       // SNACK BOWL ON THE COUNTER
+        public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }
+        public static bool StrongboxNear(Building_SushiBar bar) { return Near(bar, "OS_Strongbox"); }      // THE STRONGBOX       // COURSE PACING       // SNACK BOWL ON THE COUNTER
         public static bool NorenNear(Building_SushiBar bar) { return Near(bar, "OS_Noren"); }
         // The kept bottles a diner at this bar can see: those on a bottle shelf within the six cells.
         public static bool ShelfNear(Building_SushiBar bar) { return Near(bar, Building_BottleShelf.DefName); }

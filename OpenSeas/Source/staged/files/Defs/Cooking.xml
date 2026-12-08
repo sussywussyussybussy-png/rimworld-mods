@@ -7447,4 +7447,41 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- THE STRONGBOX (SushiBar.cs): the takings go in it, not on the floor. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Strongbox</defName>
+    <label>strongbox</label>
+    <description>A squat iron box with a slot in the lid and a heavy lock. Kept within six cells of a sushi bar, the takings go into it as they are paid instead of onto the floor by the counter, and at closing it is emptied beside itself for the haulers. The real tips jar is paid from it first.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Strongbox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
 </Defs>

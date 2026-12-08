@@ -2076,3 +2076,25 @@ def squid_ink():
 
 
 squid_ink()
+
+
+def strongbox():
+    # THE STRONGBOX: from above and a little to the front, a squat iron box with rivets, a slot and a brass lock
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([90, 400, 422, 470], fill=(0, 0, 0, 70))
+    d.rectangle([100, 220, 412, 430], fill=(70, 74, 80, 255))                       # the front
+    d.polygon([(100, 220), (412, 220), (380, 140), (132, 140)], fill=(96, 100, 108, 255))   # the lid
+    d.rectangle([206, 168, 306, 186], fill=(20, 20, 24, 255))                       # the slot
+    for x in (118, 394):
+        for y in (240, 410):
+            d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(130, 134, 140, 255))      # rivets
+    d.rectangle([100, 300, 412, 316], fill=(56, 58, 64, 255))                       # a band
+    d.rounded_rectangle([226, 280, 286, 350], radius=10, fill=(200, 160, 70, 255))  # the brass lock
+    d.ellipse([248, 300, 264, 316], fill=(30, 26, 20, 255))
+    d.rectangle([253, 312, 259, 332], fill=(30, 26, 20, 255))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'Strongbox.png')
+
+
+strongbox()
