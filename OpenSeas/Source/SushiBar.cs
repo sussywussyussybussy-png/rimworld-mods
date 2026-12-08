@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// TEA PAIRING (teaPaired in Finished; teaPairings; NoDrinker). A diner who does not drink (a teetotaler, or a pauper)
+// who takes a tasting flight and is poured tea with it gets three teas instead of one, a cup to a plate, if matcha,
+// the pot of green tea and a block of ice are all in the bar's reach: one matcha is used up besides the tea, and the
+// third cup is poured over the ice. It is half the sake pairing's bonus: the tip is half as much again (not double),
+// and the critic adds a quarter of a star. The inspect pane counts them beside the sake pairings.
+//
 // THE COOK EXPLAINS (CookExplains; cookCame in Finished). When a flight of one fish (FLIGHT OF ONE FISH) is finished
 // and the colonist who cooked it is on the bar's map, awake, fit and not busy with a bill or an order they were
 // given, they come out to name the cuts: they are sent to stand by the bar a moment, a note over both of them, they
@@ -4593,6 +4599,7 @@ namespace OpenSeas
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
+            Scribe_Values.Look(ref teaPairings, "teaPairings");
             Scribe_Values.Look(ref invalidDay, "invalidDay", -1);
             Scribe_Values.Look(ref invalidAt, "invalidAt", -1);
             Scribe_Values.Look(ref storyFish, "storyFish");
@@ -5966,6 +5973,14 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // TEA PAIRING
+        public int teaPairings;
+        static bool NoDrinker(Pawn p)
+        {
+            if (p == null || p.story == null || p.story.traits == null) return false;
+            TraitDef desire = DefDatabase<TraitDef>.GetNamedSilentFail("DrugDesire");
+            return desire != null && p.story.traits.HasTrait(desire) && p.story.traits.DegreeOfTrait(desire) < 0;
+        }
         // THE COOK EXPLAINS
         bool CookExplains(Pawn diner, string cookName)
         {
@@ -11036,6 +11051,7 @@ namespace OpenSeas
             float drink = 0f;
             bool drank = false;
             bool paired = false;                    // PAIRING
+            bool teaPaired = false;                 // TEA PAIRING
             Thing pot = Tea();
             bool ownBottle = false;
             try { ownBottle = regular && !feast && pourSake && Regulars.HasBottle(diner); }
@@ -11168,6 +11184,24 @@ namespace OpenSeas
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] iced tea: " + e, 81223487); }
+                try       // TEA PAIRING
+                {
+                    if (setDriver != null && setDriver.flight && !feast && (purse == Diners.Pauper || NoDrinker(diner)))
+                    {
+                        Thing matcha = InReach(MatchaName);
+                        Thing block = InReach(IceCutting.BlockName);
+                        if (matcha != null && block != null)
+                        {
+                            UseNote(matcha);
+                            Thing bowl = matcha.stackCount > 1 ? matcha.SplitOff(1) : matcha;
+                            if (!bowl.Destroyed) bowl.Destroy(DestroyMode.Vanish);
+                            teaPaired = true; teaPairings++;
+                            why += ", each plate with its own small cup of tea: matcha, green, and iced";
+                            if (Critic.Is(diner)) { stars += 0.25f; why += " (the critic notes the care of it)"; }
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea pairing: " + e, 81223866); }
                 why += iced ? ", with tea poured over ice" : ", with a pot of tea";
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
@@ -11689,6 +11723,7 @@ namespace OpenSeas
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= BarProgress.StaffCaughtToday ? 2.25f : 2f;       // STAFF OUTING
             if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING
+            if (teaPaired) tip = Mathf.Max(tip, 0.1f) * 1.5f;                  // TEA PAIRING: half the pairing's bonus
             if (regular) tip *= 1.5f;
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
@@ -12495,7 +12530,7 @@ if (BarProgress.FishOfDay != null)
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
-            if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : ""));
+            if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             try
             {
                 // THE BAR POURS EVERYTHING
