@@ -528,6 +528,8 @@ What it means for the build:
 - A rocking horse in the nursery that a diver can ride: it rocks them a little way across the floor and back.
 - The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark (no dark-room mood penalty).
 - A rocking horse in the nursery that a diver can ride a little way across the floor.
+- The bogey shark, dead: its teeth under a pillow, and the sleeper is never afraid of the dark.
+- Rattle crab shells as rattles: a baby at home given one is happy all day.
 
 ## Done
 
@@ -1454,3 +1456,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The nursemaid, dead: butchered, she leaves her whiskers (OS_PitNursemaidWhiskers, PitKeepsakes), a fan of long pale whiskers bound with a strip of faded blanket into a brush.
 - Used (CompUseEffect_PitWhiskers), anywhere, they hum the drowned nursery's lullaby: every manhunting animal within eighteen cells of the user stops and goes back to being an animal (Manhunter and ManhunterPermanent both end). "hummed with the nursemaid's whiskers" (+2) for the user. Once a day (CompPitWhiskers.last, shown in the inspect pane); not used up. A defence against manhunter packs.
 - Icon: the pale whiskers fanned out from a cream binding with a yellow stitch.
+
+### Round 684, Nightlight shells
+- Nightlight shells: a butchered nightlight snail leaves its shell (OS_PitNightlightShell, PitKeepsakes), warm orange and still glowing, which lights a small circle wherever it lies (a glower, radius 3, orange).
+- Nightlights at the bar (PitNursery.Nightlit, hooked into SushiBar's review after the drowned stars): at night, three or more nightlight shells within the bar's reach add +0.1 stars ("by the glow of a few nightlight shells"), six or more +0.2 ("which made everyone at the counter feel about six years old and safe").
+- Icon: a round orange shell with a pale glowing heart and a soft halo.

@@ -13139,6 +13139,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a tick crab timer at the bar: " + e, 81224059); }
             try { stars += PitStars.Dining(this, ref why); }        // DINING UNDER THE DROWNED STARS (PitStars.cs, round 675)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned stars at the bar: " + e, 81224066); }
+            try { stars += PitNursery.Nightlit(this, ref why); }        // NIGHTLIGHTS AT THE BAR (PitNursery.cs, round 684)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] nightlights at the bar: " + e, 81224073); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING

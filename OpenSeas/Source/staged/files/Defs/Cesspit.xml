@@ -9559,6 +9559,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 684: a nightlight snail's shell, still glowing (PitKeepsakes, PitNursery) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitNightlightShell</defName>
+    <label>nightlight shell</label>
+    <description>The warm orange shell of a nightlight snail from the drowned nursery, empty, and still glowing softly from somewhere inside the whorl, like the little lamp left on by a child's bed.\n\nIt lights a small circle wherever it lies. At night, a few of them set out by a sushi bar make the place feel very safe.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitNightlightShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>3</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(240,160,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

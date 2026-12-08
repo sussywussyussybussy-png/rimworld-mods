@@ -17,6 +17,9 @@
 //  - THE NURSEMAID, DEAD (round 683). Butchered, she leaves her whiskers (OS_PitNursemaidWhiskers, PitKeepsakes),
 //    bound into a brush: used, it hums her tune, and every manhunting animal within eighteen cells of the user stops
 //    (CompUseEffect_PitWhiskers); once a day (CompPitWhiskers). Works anywhere, not used up.
+//  - NIGHTLIGHT SHELLS (round 684). A butchered nightlight snail leaves its shell (OS_PitNightlightShell, PitKeepsakes),
+//    which goes on glowing, soft and orange, wherever it lies (a glower). At night, three or more within a sushi bar's
+//    reach add to its stars, six or more more so (Nightlit, from SushiBar's review).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -184,6 +187,29 @@ namespace OpenSeas
             if (mem.toldNursemaid) return;
             mem.toldNursemaid = true;
             Find.LetterStack.ReceiveLetter("The nursemaid", "The nursemaid has come to the drowned nursery: a vast old grey seal, whiskered and slow, going from cradle to cradle in the dark and nudging each one with her nose, so that it rocks, and humming, very low, the lullaby the eels hum.\n\nWhile she is here at night, " + (hushed > 0 ? "the bogey sharks stay asleep under the cradles, " : "nothing that hunts will wake, ") + "and a diver who puts a hand to a cradle need only rock it once: she is humming the tune already.", LetterDefOf.PositiveEvent, new LookTargets(maid));
+        }
+
+        // NIGHTLIGHTS AT THE BAR (round 684), from the sushi bar's review: at night, nightlight shells set out within the
+        // bar's reach, three or more (+0.1) or six or more (+0.2), light the place the way a lamp by a child's bed does
+        public const string NightlightDef = "OS_PitNightlightShell";
+
+        public static float Nightlit(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned || !PitBiomes.NightNow()) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(NightlightDef);
+            if (def == null) return 0f;
+            int n = 0;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) n += all[i].stackCount;
+            if (n < 3) return 0f;
+            if (n >= 6)
+            {
+                why += ", by the soft orange light of " + n + " nightlight shells, which made everyone at the counter feel about six years old and safe";
+                return 0.2f;
+            }
+            why += ", by the glow of a few nightlight shells, warm and low";
+            return 0.1f;
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
