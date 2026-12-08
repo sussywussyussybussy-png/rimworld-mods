@@ -3366,6 +3366,41 @@
     </comps>
   </ThingDef>
 
+  <!-- round 664: the great hourglass, built at home from hourglass sand (PitClock) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHourglass</defName>
+    <label>great hourglass</label>
+    <description>An hourglass taller than a colonist, in a frame of brass, filled with the pale sand from inside the drowned clockworks' hourglass snails. The sand runs through it far too slowly.\n\nTurn it over and the last hour unhappens for every colonist on the map: every wound less than an hour old is gone. Then the sand must run through for fifteen days before it can be turned again.</description>
+    <thingClass>OpenSeas.Building_PitHourglass</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHourglass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>2000</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>20</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitHourglassSand>10</OS_PitHourglassSand>
+      <Steel>40</Steel>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- ============================================================ the cesspit's creatures that are not fish (PitCreatures.cs) -->
 
   <ThingDef ParentName="OS_PitFishBase">

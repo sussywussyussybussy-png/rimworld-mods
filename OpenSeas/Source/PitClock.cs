@@ -24,10 +24,15 @@
 //    of pale sand, two pinches a snail (OS_PitHourglassSand, PitKeepsakes). A wounded colonist, anywhere (at home or
 //    down a dive), can pour one out and the last hour unhappens for them: every injury less than an hour old is gone
 //    (Hediff.ageTicks under 2500), scars and older wounds untouched. It can be used only by someone with such a wound.
+//  - THE GREAT HOURGLASS (round 664, Building_PitHourglass). Ten pinches of hourglass sand and some steel build a great
+//    hourglass at home (OS_PitHourglass, Misc, once the cesspit is known), brass-framed, taller than a colonist. Its
+//    command turns it over: the last hour unhappens for every colonist on the map (wounds under an hour old gone), and
+//    then the sand must run through, fifteen days, before it can be turned again (Building_PitHourglass.turned).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -36,6 +41,7 @@ namespace OpenSeas
     {
         public const string WatchDef = "OS_PitPocketWatch", SandDef = "OS_PitHourglassSand";
         public const int Hour = 2500;
+        public const string HourglassDef = "OS_PitHourglass";
         public const string Key = "Clock", SpringDef = "OS_PitFeature_Mainspring", CuckooDef = "Fish_Pit_CuckooEel";
         public const float Reach = 1.9f;
         public const int Wind = 16, MaxStrikes = 3, Held = 2500;
@@ -198,6 +204,66 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has wound the grandfather's watch and clicked it shut, and time has stopped: " + (held == 0 ? "nothing hostile was here to stop, but the birds hang still in the air and the smoke stands up like a pillar" : held + " hostile " + (held == 1 ? "thing is" : "things are") + " standing frozen where they were") + ", for about an hour. The watch has stopped for good.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather's watch: " + e, 81224054); }
+        }
+    }
+
+    // the great hourglass: turned, the last hour unhappens for everyone at home (round 664)
+    public class Building_PitHourglass : Building
+    {
+        public const int Runs = 15 * 60000;
+        int turned = -Runs;
+        static Texture2D icon;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref turned, "osTurned", -Runs);
+        }
+
+        int Left { get { return turned + Runs - Find.TickManager.TicksGame; } }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string add = Left > 0 ? "The sand is running: it can be turned again in " + Left.ToStringTicksToPeriod() + "." : "The sand has run through. It can be turned.";
+            return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitHourglassSand", false) ?? BaseContent.BadTex;
+            var turn = new Command_Action
+            {
+                defaultLabel = "Turn the hourglass",
+                defaultDesc = "Turn the great hourglass over: the last hour unhappens for every colonist here, and every wound less than an hour old is gone. Then the sand must run through for fifteen days.",
+                icon = icon,
+                action = Turn
+            };
+            if (Left > 0) turn.Disable("The sand is still running (" + Left.ToStringTicksToPeriod() + ").");
+            yield return turn;
+        }
+
+        void Turn()
+        {
+            try
+            {
+                turned = Find.TickManager.TicksGame;
+                int wounds = 0, people = 0;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.health == null || p.health.hediffSet == null) continue;
+                    var hurt = new List<Hediff_Injury>();
+                    p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+                    int n = 0;
+                    for (int i = 0; i < hurt.Count; i++) if (hurt[i].ageTicks < PitClock.Hour) { p.health.RemoveHediff(hurt[i]); n++; }
+                    if (n > 0) { wounds += n; people++; }
+                }
+                MoteMaker.ThrowText(DrawPos, Map, "*the hour unhappens*", 4f);
+                Messages.Message("The great hourglass has been turned over, and the last hour has unhappened: " + (wounds == 0 ? "nobody had been hurt in it, but the clocks all say an hour earlier for a moment" : wounds + (wounds == 1 ? " wound" : " wounds") + " on " + people + (people == 1 ? " colonist" : " colonists") + " simply not there any more") + ". The sand will take fifteen days to run through.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass: " + e, 81224057); }
         }
     }
 

@@ -486,6 +486,7 @@ What it means for the build:
 - The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
 - Hourglass sand poured on a crop to give it back the hour of growth a blight took.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
+- Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
 
 ## Done
 
@@ -1319,3 +1320,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 663, Hourglass sand
 - Hourglass sand (OS_PitHourglassSand, new item and art): two pinches from every hourglass snail butchered (PitKeepsakes).
 - Used by a wounded colonist anywhere, at home or down a dive (two seconds): every injury less than an hour old (ageTicks under 2500) is removed; older wounds and scars stay. Only usable by someone with such a wound. A message counts them.
+
+### Round 664, The great hourglass
+- The great hourglass (OS_PitHourglass, new building and art, Misc tab, hidden until the cesspit is unlocked, minifiable): 10 hourglass sand and 40 steel; Beauty 10.
+- Its "Turn the hourglass" command (Building_PitHourglass, ErrorOnce 81224057): every wound less than an hour old on every colonist on the map is gone; a message counts them. Then it is disabled for fifteen days while the sand runs (saved; the inspect pane and the disabled reason say how long).
