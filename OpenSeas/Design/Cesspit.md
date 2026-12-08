@@ -383,6 +383,9 @@ What it means for the build:
 - A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
 - The curator's label, brought home: a little brass plaque to hang by the bar ("Diver, land-dwelling"), a decoration diners read.
 - A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
+- A wall of labels: three curator's labels by one bar and the bar itself is labelled, in the curator's hand, and the whole room is an exhibit (diners get a thought).
+- A diver who climbs into a dry tank (an empty one with its door open) is safe from everything until they climb out, and the fish gather to watch them sit in the chair.
+- A standing ovation: three curtain calls in one encore night and The Limelight prints a second review.
 
 ## Done
 
@@ -1039,3 +1042,7 @@ New PitAquarium.cs: by day the layer's fish that do not hunt swim up to look at 
 ### Round 624, The curator's label
 The curator inspects (PitAquarium.Inspect): when the curator ray stays within three cells of a diver for eight looks (about half a minute), it labels them, once a dive. A letter gives the little brass label, in no language but readable: their name, "Diver, land-dwelling" with sex and age, their habitat (the colony's name, above the cesspit), what they feed on (by what they cook, or "best not asked" for a cannibal, or "fish, mostly, which is rude"), and "Not to be tapped on". They are glad of it (+4 for four days).
 For the rest of the dive the aquarium's fish come to the labelled diver first and three at a time, and a labelled diver crowded by fish is admired (+3) instead of on show (-1). Kept in PitMapMemory.labelled.
+
+### Round 625, The curator's label at the bar
+The curator's label brought home (PitAquarium): when the curator ray labels a diver it also leaves a little brass plaque at their feet (new item OS_PitCuratorLabel, Beauty 12, with an icon). A new CompCuratorLabel keeps whose it is: the item is named "curator's label (name)", its inspect line reads the label out, and two never stack.
+Set down within reach of a sushi bar, diners read it: +0.25 star, "under the curator's label for (name), which every diner reads" (PitAquarium.Plaque, hooked into the bar's review after the curtain calls).

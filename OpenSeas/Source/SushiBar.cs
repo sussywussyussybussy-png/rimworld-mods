@@ -13121,6 +13121,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lantern supper: " + e, 81224009); }
             try { stars += Reviewers.CurtainCall(this, diner, def, setDriver, ref why); }        // CURTAIN CALLS (Reviewers.cs, round 622)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a curtain call: " + e, 81224012); }
+            try { stars += PitAquarium.Plaque(this, ref why); }        // THE CURATOR'S LABEL (PitAquarium.cs, round 625)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's label at the bar: " + e, 81224015); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING

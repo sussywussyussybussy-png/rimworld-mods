@@ -12,6 +12,10 @@
 //    language, and what it seems to say (their name, their kind, where they live, what they eat). For the rest of the
 //    dive the aquarium's fish come to look at a labelled diver first, three at a time, and a labelled diver does not
 //    mind it: being looked at is no longer "on show" but "admired" (+3). Once a dive.
+//  - THE LABEL, BROUGHT HOME (round 625). The curator leaves a second label, a little brass plaque, lying at the
+//    labelled diver's feet (OS_PitCuratorLabel, CompCuratorLabel keeps whose it is). Taken up to the surface and set down
+//    in reach of a sushi bar, diners read it: a quarter star better, "under the curator's label for (name)" (Plaque,
+//    from the bar's review). It is a pretty thing besides (Beauty).
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -25,6 +29,24 @@ namespace OpenSeas
     {
         public const string Key = "Aquarium", Tank = "OS_PitFeature_DryTank", Flakes = "OS_PitFlakes", Curator = "Fish_Pit_CuratorRay";
         public const int Inspection = 8;
+        public const string Label = "OS_PitCuratorLabel";
+
+        // a curator's label in reach of a sushi bar: diners read it (round 625)
+        public static float Plaque(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                CompCuratorLabel cl = all[i].TryGetComp<CompCuratorLabel>();
+                why += ", under the curator's label for " + (cl != null && !cl.who.NullOrEmpty() ? cl.who : "somebody") + ", which every diner reads";
+                return 0.25f;
+            }
+            return 0f;
+        }
         static readonly Dictionary<int, int> inspecting = new Dictionary<int, int>();      // diver -> looks the curator has had (not saved)
         public const float Look = 12f, Air = 0.04f;
         public const int Crowd = 3;
@@ -95,6 +117,14 @@ namespace OpenSeas
                 inspecting.Clear();
                 mem.labelled = p.thingIDNumber;
                 PitThoughts.Give(p, "OS_PitThought_Labelled");
+                ThingDef plaqueDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+                if (plaqueDef != null)
+                {
+                    Thing plaque = ThingMaker.MakeThing(plaqueDef);
+                    CompCuratorLabel cl = plaque.TryGetComp<CompCuratorLabel>();
+                    if (cl != null) { cl.who = p.LabelShort; cl.kind = Kind(p); cl.feeds = Feeds(p); }
+                    GenPlace.TryPlaceThing(plaque, p.Position, map, ThingPlaceMode.Near);
+                }
                 Find.LetterStack.ReceiveLetter("Inspected by the curator",
                     "The curator ray has stopped in front of " + p.LabelShort + " and looked for a long time, the way it looks into the tanks, and when it moved on there was a label on " + p.LabelShort + "'s suit, small and brass, in no language at all. Somehow everybody can read it:\n\n"
                     + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    Habitat: " + Habitat(p) + "\n    Feeds on: " + Feeds(p) + "\n    Not to be tapped on.\n\n"
@@ -155,5 +185,30 @@ namespace OpenSeas
                 if (near >= Crowd) PitThoughts.Give(diver, famous ? "OS_PitThought_Admired" : "OS_PitThought_OnShow");
             }
         }
+    }
+
+    // whose the curator's label is (round 625)
+    public class CompProperties_CuratorLabel : CompProperties { public CompProperties_CuratorLabel() { compClass = typeof(CompCuratorLabel); } }
+
+    public class CompCuratorLabel : ThingComp
+    {
+        public string who, kind, feeds;
+
+        public override void PostExposeData()
+        {
+            Scribe_Values.Look(ref who, "osLabelWho");
+            Scribe_Values.Look(ref kind, "osLabelKind");
+            Scribe_Values.Look(ref feeds, "osLabelFeeds");
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (who.NullOrEmpty()) return "The label is blank.";
+            return "It reads: " + who.ToUpper() + ". " + (kind ?? "Diver, land-dwelling") + ". Feeds on: " + (feeds ?? "fish") + ". Not to be tapped on.";
+        }
+
+        public override string TransformLabel(string label) { return who.NullOrEmpty() ? label : label + " (" + who + ")"; }
+
+        public override bool AllowStackWith(Thing other) { return false; }
     }
 }

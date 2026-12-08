@@ -7770,6 +7770,34 @@
     </comps>
   </ThingDef>
 
+  <!-- round 625: the curator ray's brass label, brought home (PitAquarium) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCuratorLabel</defName>
+    <label>curator's label</label>
+    <description>A little brass plaque, the kind that is screwed to the glass of a tank, left by the curator ray of the upturned aquarium at the feet of the diver it labelled. It is in no language, and anybody can read it.\n\nSet down in reach of a sushi bar, every diner reads it, and the review is a quarter of a star better.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCuratorLabel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_CuratorLabel" />
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>

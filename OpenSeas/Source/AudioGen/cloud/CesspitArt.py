@@ -1067,6 +1067,25 @@ def flakes():
     im.save(OUT + 'PitFlakes.png')
 
 
+def curatorlabel():
+    # round 625: a little brass tank label, screwed corners, engraved lines in no language
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([16, 38, 112, 90], 6, fill=(196, 156, 70, 255), outline=OUTLINE, width=4)
+    d.rounded_rectangle([22, 44, 106, 84], 4, outline=(150, 112, 44, 255), width=2)
+    for x, y in ((24, 46), (104, 46), (24, 82), (104, 82)):
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(120, 90, 40, 255))
+    rnd = random.Random(625)
+    for row, (y, w) in enumerate(((54, 56), (64, 44), (73, 50))):
+        x = 34
+        while x < 34 + w:
+            seg = rnd.randint(3, 8)
+            d.line([(x, y + rnd.randint(-1, 1)), (x + seg, y)], fill=(90, 64, 26, 255), width=2)
+            x += seg + rnd.randint(2, 4)
+    d.line([(26, 42), (60, 42)], fill=(250, 226, 150, 200), width=2)
+    im.save(OUT + 'PitCuratorLabel.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1095,5 +1114,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
