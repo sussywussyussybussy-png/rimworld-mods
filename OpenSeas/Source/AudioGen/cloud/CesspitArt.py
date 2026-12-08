@@ -2565,6 +2565,28 @@ def hatbox():
     im.save(OUT + 'PitHatbox.png')
 
 
+def till():
+    # round 759: a brass cash register three-quarter on: a scrolled brass body, rows of round white keys, a little
+    # price window on top with a number showing, and the drawer at the bottom slightly open
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    brass, dark, hi = (206, 164, 70, 255), (150, 112, 40, 255), (246, 216, 130, 255)
+    d.rectangle([24, 92, 104, 116], fill=dark, outline=OUTLINE, width=4)                                  # the drawer
+    d.rectangle([54, 100, 74, 106], fill=(240, 220, 160, 255), outline=OUTLINE, width=2)                  # its handle
+    d.polygon([(20, 92), (108, 92), (98, 44), (30, 44)], fill=brass, outline=OUTLINE)                     # the body, raked
+    for row in range(3):                                                                                  # the keys
+        for col in range(5):
+            x, y = 38 + col * 12 + row * 2, 54 + row * 12
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(246, 244, 236, 255), outline=OUTLINE, width=2)
+    d.rectangle([42, 16, 86, 44], fill=brass, outline=OUTLINE, width=4)                                   # the top
+    d.rectangle([48, 22, 80, 36], fill=(30, 30, 34, 255))                                                 # the price window
+    d.line([(52, 29), (58, 29)], fill=(240, 236, 220, 255), width=3); d.line([(64, 29), (76, 29)], fill=(240, 236, 220, 255), width=3)
+    for (cx, cy) in ((36, 30), (92, 30)):                                                                 # scrolls
+        d.arc([cx - 8, cy - 8, cx + 8, cy + 8], 0, 300, fill=OUTLINE, width=5); d.arc([cx - 8, cy - 8, cx + 8, cy + 8], 0, 300, fill=hi, width=2)
+    d.line([(32, 50), (28, 86)], fill=hi, width=3)                                                        # the shine
+    im.save(OUT + 'PitTill.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2593,5 +2615,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

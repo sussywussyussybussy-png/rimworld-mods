@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ClosingDown</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the closing-down sale</label>
+        <description>The drowned department store closed down, and every light in it came on at once at the bottom of the sea, and all the fish came out and lined the aisles to see us off. They said they had so enjoyed having us. We have the till.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_LiftMusic</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -4484,6 +4496,38 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsArt</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 759: the drowned department store's till (PitStore, Building_PitTill); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTill</defName>
+    <label>department store till</label>
+    <description>A brass cash register from the drowned department store, scrolled and heavy, with round white keys, a little window at the top where the price pops up, and a drawer that slides out with a ring of its bell. The lift-operator angler gave it to the colony when the store closed down.\n\nOnce a day it rings itself up, ka-ching, and there is a little silver in the drawer that nobody put there.</description>
+    <thingClass>OpenSeas.Building_PitTill</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>18</Beauty>
+      <Mass>15</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
 

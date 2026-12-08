@@ -155,11 +155,13 @@ What it means for the build:
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
     `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, built,
     `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, built, `PitLido.cs`: its pools are full of air; finished in 749 with the diving gala).
-    ~~**The drowned department store**~~ (750, building, `PitStore.cs`: escalators that still run, down only, and a
-    voice calling the floors). Still to grow it: a lift with a brass gate and its operator (the lift-operator angler),
-    the bargain basement under the bargain basement, the grotto seal and its presents, the floorwalker.
+    ~~**The drowned department store**~~ (750, built, `PitStore.cs`: escalators that still run, down only, a voice
+    calling the floors, the lift, the grotto seal's presents; finished in 759 with the closing-down sale and the till).
     Next, in this order: **the drowned observatory's twin, the drowned planetarium**
-    (760: a dome with the stars of a sky that never was painted on it, that turn).
+    (760: a dome with the stars of a sky that never was painted on it, that turn). Then **the drowned ballroom** (770: chandeliers
+    swaying in the current, a band of fish on a stage, pairs of fish dancing, a dance card filled in by whoever a diver
+    dances with), and **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    something living in the dryer).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -713,6 +715,9 @@ What it means for the build:
 - A tannoy announcement at other hours calling a colonist's name to the customer service desk, where something waits for them
 - The lift music as a record at home, played on a gramophone, that calms animals in the room
 - Closing-down sale finale: the store's lights all come on at once, the last dive, everything free, and the grotto seal waves from the window
+- The till ringing up a specific number once a season that matches a colonist's age, and that colonist has a lucky day
+- For the planetarium: a projector octopus whose ink paints constellations on the dome, and naming a constellation after a colonist
+- For the planetarium: tip-up seats that tip a diver back to look up, and they doze off and dream the sky
 
 ## Done
 
@@ -1993,3 +1998,9 @@ Under the bargain basement, a till drawer of change (30-70 silver); odd gloves a
 
 ### Round 758, Lift music
 The tannoy: at eleven at night, once a dive, the drowned department store's tannoy plays lift music through every floor. Every wild thing on the layer that has turned on someone forgets it (recovers), the floorwalker sharks stop and sway for a while (stunned 600 ticks), and every diver is "lift music" (+1).
+
+### Round 759, The closing-down sale
+The closing-down sale, the end of the drowned department store: the first time anyone rides down to the floor with no bottom, every light in the store comes on at once, the tannoy thanks the colony by name, the fish line the aisles, and the lift-operator angler hands the diver the store's till (a letter).
+Every colonist everywhere is "the closing-down sale" (+5 for five days).
+The department store till is a new minified building for home with its own icon (brass, round white keys, a price window): once a day it rings itself up, ka-ching, and leaves 6 silver.
+The store is struck as built in Cesspit.md, and two more strata are planned after the planetarium: the drowned ballroom (770) and the drowned launderette (780).

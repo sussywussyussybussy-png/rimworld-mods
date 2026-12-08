@@ -47,6 +47,11 @@
 //    plays its tune, lift music, tinny and slow, through every floor: every wild thing on the layer that has turned
 //    on someone forgets about it (recovers), the floorwalker sharks stop where they are a while (MusicStun), and every
 //    diver is "lift music" (+1).
+//  - THE CLOSING-DOWN SALE (round 759, the end of the store). The first time anyone from the colony rides down to the
+//    floor with no bottom (the last of Floors), the store closes down (PitLog.storeClosed): every light on every floor
+//    comes on at once, a letter, every colonist everywhere is "the closing-down sale" (+5), and the diver is given the
+//    store's till (OS_PitTill, minified, Building_PitTill): a brass cash register for home that, once a day, rings
+//    itself up, ka-ching, and its drawer has TillSilver silver in it that nobody put there.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -172,6 +177,11 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             bool deeper = false;
             if (log != null && floor + 1 > log.storeDeepest) { deeper = log.storeDeepest > 0; log.storeDeepest = floor + 1; }
+            if (floor == Floors.Length - 1 && log != null && !log.storeClosed)
+            {
+                try { ClosingDown(p, map, log); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing-down sale: " + e, 81224142); }
+            }
             Messages.Message(p.LabelShort + " stepped onto an escalator in the drowned department store, and it carried them down, clattering, through the dark, and set them off on another floor, and a voice from nowhere, bubbling, said: \"" + called + ".\"" + (deeper ? " Nobody from the colony has been this far down the store before." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -320,6 +330,26 @@ namespace OpenSeas
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(p.DrawPos, map, "*bargain*", 3f);
             Messages.Message("Down in the drowned department store's bargain basement there was a bin, EVERYTHING MUST GO, and in it, under the water, " + p.LabelShort + " found " + (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + " with a price tag on: " + was + ", crossed out, " + (was / 2) + ", crossed out, " + (was / 10) + ", crossed out, and at the bottom, in a different pen, FREE.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the closing-down sale (round 759)
+        public const string TillDef = "OS_PitTill";
+        public const int TillSilver = 6;
+
+        static void ClosingDown(Pawn p, Map map, PitLog log)
+        {
+            log.storeClosed = true;
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_ClosingDown");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TillDef);
+            if (def != null)
+            {
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            Find.LetterStack.ReceiveLetter("Closing down", p.LabelShort + " rode the last escalator in the drowned department store down to the floor with no bottom, and as they stepped off, every light in the store came on at once: every floor, every counter, every chandelier, every window, all the way up to the roof garden, blazing yellow through the dark water, so that the whole store stood lit at the bottom of the sea like a ship.\n\nThe tannoy crackled. \"Ladies and gentlemen. The store is closing down. Thank you for shopping with us. We have so enjoyed having " + col + ".\" And all through the store the fish came out, the mannequin crabs from the windows, the hatbox snails from the counters, the price-tag squid from the rails, and the floorwalkers in their long dark lines, and they lined the aisles.\n\nThe lift-operator angler came down the shaft, slowly, with something in its jaws: the store's till, brass, scrolled, heavy, its drawer shut. It gave it to " + p.LabelShort + ". Then the lights went out, floor by floor, from the top.\n\nThe till still rings itself up, once a day. There is always a little silver in the drawer.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         // ---------------------------------------------------------------- the tannoy (round 758)
@@ -494,6 +524,36 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has lifted the lid off the hatbox from the drowned department store: tissue paper, dry, rustling, and folded in it, " + Find.ActiveLanguageWorker.WithIndefiniteArticle(hat.LabelNoCount) + ", never worn, with the store's little paper label still on the band.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a hatbox: " + e, 81224139); }
+        }
+    }
+
+    // The drowned department store's till (round 759): once a day it rings itself up, and there is silver in it.
+    public class Building_PitTill : Building
+    {
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osTillDay", -1);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (lastDay < 0) { lastDay = day; return; }
+                if (day == lastDay) return;
+                lastDay = day;
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = PitStore.TillSilver;
+                GenPlace.TryPlaceThing(silver, Position, Map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(DrawPos, Map, "*ka-ching*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's till: " + e, 81224143); }
         }
     }
 }
