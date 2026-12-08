@@ -24,6 +24,11 @@
 //    office, on this dive or another, they are all handed back, with fresh tags: "left on the floor". Kill the porter
 //    and nothing is filed. A diver asleep on the layer at three is found by the porter too, and wakes up with a brown
 //    paper tag tied to their ankle (-1, a little funny, a little not).
+//  - ON THEIR GRAVE (round 633, Graves, hourly from PitBottles). A dead colonist's lost thing, claimed with a ticket
+//    (CompLostThing.dead remembers whose), set down on or beside their grave (or sarcophagus), comforts the colonists
+//    who come by: anybody within six steps, in sight, who did not think ill of them, is glad of it (+4), and the first
+//    time each does, their grief for that colonist ("my friend died") wears off half again as fast as it was going to
+//    (PitLog-free: the thing remembers who it has comforted).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -175,6 +180,68 @@ namespace OpenSeas
             }
         }
 
+        // hourly: a dead colonist's lost thing on their grave (round 633)
+        public static void Graves()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LostDef);
+            if (def == null) return;
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                Map map = maps[m];
+                if (!map.IsPlayerHome) continue;
+                List<Thing> things = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing t = things[i];
+                    CompLostThing cl = t.TryGetComp<CompLostThing>();
+                    if (cl == null || cl.dead < 0 || !t.Spawned) continue;
+                    Building_Grave grave = GraveOf(t, map, cl.dead);
+                    if (grave == null) continue;
+                    Pawn dead = grave.Corpse.InnerPawn;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (!p.Awake() || p.Dead || !p.Position.InHorDistOf(grave.Position, 6f) || !GenSight.LineOfSight(p.Position, grave.Position, map)) continue;
+                        int op = 0;
+                        try { if (p.relations != null) op = p.relations.OpinionOf(dead); } catch { }
+                        if (op < 0) continue;
+                        PitThoughts.Give(p, "OS_PitThought_ByTheirGrave");
+                        if (cl.comforted.Contains(p.thingIDNumber)) continue;
+                        cl.comforted.Add(p.thingIDNumber);
+                        Soften(p, dead);
+                        Messages.Message(p.LabelShort + " has stopped by " + dead.LabelShort + "'s grave and seen " + dead.LabelShort + "'s " + (cl.what ?? "lost thing") + " lying on it, called for at last, and stood a while. It is a little easier now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+        }
+
+        static Building_Grave GraveOf(Thing t, Map map, int dead)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(t.Position, 1.9f, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Building_Grave g = here[i] as Building_Grave;
+                    if (g != null && g.HasCorpse && g.Corpse.InnerPawn != null && g.Corpse.InnerPawn.thingIDNumber == dead) return g;
+                }
+            }
+            return null;
+        }
+
+        // the grief for the dead wears off half again as fast from here (what is left of it, halved)
+        static void Soften(Pawn p, Pawn dead)
+        {
+            if (p.needs == null || p.needs.mood == null) return;
+            foreach (Thought_Memory m in p.needs.mood.thoughts.memories.Memories)
+                if (m.otherPawn == dead && (m.def == ThoughtDefOf.PawnWithGoodOpinionDied || m.def.defName == "ColonistDied" || m.def.defName.StartsWith("KilledMy") || m.def.defName.StartsWith("My")))
+                {
+                    int left = m.DurationTicks - m.age;
+                    if (left > 0) m.age += left / 2;
+                }
+        }
+
         // a diver who waits by the clerk crab reports something lost (round 631)
         static void Report(Map map, PitMapMemory mem)
         {
@@ -285,6 +352,7 @@ namespace OpenSeas
                 string toy = Toys.RandomElement();
                 Thing t = ThingMaker.MakeThing(def);
                 CompLostThing cl = t.TryGetComp<CompLostThing>();
+                if (cl != null) cl.dead = ct.dead;
                 if (cl != null) { cl.who = name; cl.what = toy; cl.when = dead != null && dead.story != null && dead.story.Childhood != null ? dead.story.Childhood.TitleShortFor(dead.gender) : null; }
                 GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 var glad = new List<string>();
@@ -346,9 +414,14 @@ namespace OpenSeas
     public class CompLostThing : ThingComp
     {
         public string who, what, when;
+        public int dead = -1;                                       // a dead colonist's, claimed with a ticket (round 633)
+        public List<int> comforted = new List<int>();               // who has been comforted by it on the grave
 
         public override void PostExposeData()
         {
+            Scribe_Values.Look(ref dead, "osLostDead", -1);
+            Scribe_Collections.Look(ref comforted, "osLostComforted", LookMode.Value);
+            if (comforted == null) comforted = new List<int>();
             Scribe_Values.Look(ref who, "osLostWho");
             Scribe_Values.Look(ref what, "osLostWhat");
             Scribe_Values.Look(ref when, "osLostWhen");

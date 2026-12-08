@@ -984,6 +984,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ByTheirGrave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>their lost thing, on their grave</label>
+        <description>Somebody put the thing they lost when they were small on their grave. It was called for, at the bottom of the sea, and brought home. Everything turns up, in the end.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8045,7 +8057,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>
     <label>lost thing</label>
-    <description>Something small that somebody lost when they were a child, found on a shelf in the lost property office at the bottom of the cesspit, with a brown paper tag on it in a hand they half know: their name, and "to be called for".\n\nIt is worth nothing to anybody else, and everything to them. It is a pleasant thing to have about the place.</description>
+    <description>Something small that somebody lost when they were a child, found on a shelf in the lost property office at the bottom of the cesspit, with a brown paper tag on it in a hand they half know: their name, and "to be called for".\n\nIt is worth nothing to anybody else, and everything to them. It is a pleasant thing to have about the place.\n\nIf its owner is dead, set it on their grave: those who come by will be comforted.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLostThing</texPath>

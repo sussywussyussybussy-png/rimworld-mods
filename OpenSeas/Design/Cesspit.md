@@ -407,6 +407,9 @@ What it means for the build:
 - A tagged diver on the surface: the label on their ankle reads, for anybody who looks, "found on the floor after closing", and the curator ray, on the aquarium, takes them for one of its own.
 - A dead colonist's lost thing set on their grave: friends who visit the grave are comforted.
 - The unclaimed whale: a diver who stays by it for a while claims it with a ticket, and it follows the party to the hole and is gone; the colony's fishers find it at sea afterwards.
+- A tagged diver (woke up tagged) taken for an exhibit by the curator ray on the aquarium: labelled at once.
+- The unclaimed whale claimed with a ticket: it follows the party to the hole and is gone, and the colony's fishers find it at sea afterwards, friendly.
+- Lost things on graves draw the colony's dead-relatives: once a year, on the day of the dive, the grave has fresh flowers nobody put there.
 
 ## Done
 
@@ -1098,3 +1101,7 @@ The ticket is no good on the dive it was punched. Brought down to the lost prope
 ### Round 632, After closing
 After closing (PitLost.Porter, Returned; PitLog.filed, kept whole in the save; PitMapMemory.porterNight): at three in the night, if the night porter is alive on the lost property office, it files everything left lying on the floor that no colonist is within four cells of (up to twenty things a night, not corpses), and a message says they are gone. Kill the porter and nothing is filed.
 Filed things are kept (forty at most), and the next time a diver stands at a shelf of the lost property office, on this dive or a later one, they are all handed back at once, "left on the floor, unclaimed". A diver asleep on the layer at three wakes up tagged (-1, a brown paper tag round the ankle).
+
+### Round 633, On their grave
+On their grave (PitLost.Graves, GraveOf, Soften; hourly from PitBottles; CompLostThing.dead, comforted): a dead colonist's lost thing, claimed with a ticket, set down on or beside their grave or sarcophagus comforts the colonists who come by. Anybody awake within six steps, in sight of the grave, who did not think ill of the dead, is glad of it (+4 for a day).
+The first time each colonist sees it, a message, and their grief for that colonist (friend died, and the family deaths) wears off faster: what is left of it is halved. The lost thing's description says to set it on the grave.
