@@ -17,6 +17,9 @@
 //  - THE POSTMASTER, ALIVE (round 692, Hands). While he is on the layer, up, a rack takes one look to sort, and every
 //    diver who comes within three cells of him is handed a letter from home, from the colonist at home who thinks best
 //    of them: "a letter from home" (+4 for a day). Once a dive for each diver (postmasterGave).
+//  - THE POSTMASTER, DEAD (round 693). Butchered, he leaves his shell (OS_PitPostmasterShell, PitKeepsakes); with
+//    steel it makes a post box at home (OS_PitPostBox, Building_PitPostBox, behind the bar unlock): every five days at
+//    midday a parcel comes in it, from nobody knows where: silver, medicine, a sea pearl, fine meals, or a letter.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -110,8 +113,73 @@ namespace OpenSeas
 
     public class CompProperties_PitOwnLetter : CompProperties { public CompProperties_PitOwnLetter() { compClass = typeof(CompPitOwnLetter); } }
 
+    // the post box (round 693): the postmaster's shell on an iron post, at home; every Every days, at midday, a parcel
+    // comes in it from nobody knows where, and is set down beside it (Parcel)
+    public class Building_PitPostBox : Building
+    {
+        public const int Every = 5;
+        int next = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref next, "osPostBoxNext", -1);
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (next < 0) next = Find.TickManager.TicksGame + Every * GenDate.TicksPerDay;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || Find.TickManager.TicksGame < next || GenLocalDate.HourOfDay(Map) < 12) return;
+                next = Find.TickManager.TicksGame + Every * GenDate.TicksPerDay;
+                Parcel();
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the post box: " + e, 81224083); }
+        }
+
+        void Parcel()
+        {
+            var things = new List<Thing>(); string what;
+            int roll = Rand.Range(0, 5);
+            if (roll == 0) { Thing t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.Range(80, 161); things.Add(t); what = t.stackCount + " silver, in old coins, wrapped in brown paper"; }
+            else if (roll == 1) { Thing t = ThingMaker.MakeThing(ThingDefOf.MedicineIndustrial); t.stackCount = 3; things.Add(t); what = "a little tin of medicine, three doses, with a card that says GET WELL"; }
+            else if (roll == 2)
+            {
+                ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+                if (pearl != null) things.Add(ThingMaker.MakeThing(pearl));
+                what = pearl != null ? "a sea pearl, in a matchbox, packed in sand" : "an empty matchbox, packed in sand";
+            }
+            else if (roll == 3) { Thing t = ThingMaker.MakeThing(ThingDefOf.MealFine); t.stackCount = 4; things.Add(t); what = "four fine meals in a tin, still warm, which is impossible"; }
+            else
+            {
+                ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.LetterDef);
+                if (ld != null) { Thing t = ThingMaker.MakeThing(ld); CompPitLetter c = t.TryGetComp<CompPitLetter>(); if (c != null) c.which = Rand.Range(0, PitPost.Letters.Length); things.Add(t); }
+                what = "a letter to the drowned, readdressed, in a different hand, to the colony";
+            }
+            for (int i = 0; i < things.Count; i++) GenPlace.TryPlaceThing(things[i], Position, Map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(DrawPos, Map, "*post!*", 3.5f);
+            Messages.Message("Post! The post box has a parcel in it, damp and well wrapped, with stamps from nowhere anybody has heard of: " + what + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            int days = next < 0 ? Every : Math.Max(0, (next - Find.TickManager.TicksGame) / GenDate.TicksPerDay);
+            string mine = days <= 0 ? "Post due today, at midday." : "Next post in about " + days + (days == 1 ? " day." : " days.");
+            return s.NullOrEmpty() ? mine : s + "\n" + mine;
+        }
+    }
+
     public static class PitPost
     {
+        public const string ShellDef = "OS_PitPostmasterShell", BoxDef = "OS_PitPostBox";
         // WRITING BACK (round 691). A colonist who reads a letter to the drowned, when the colony has dead of its own
         // they have not written to yet, writes one: OS_PitOwnLetter, "letter to <the dead>" (the one longest gone first).
         // A diver carrying it to a rack of pigeonholes by day posts it (PitLog.posted; postedHere for this dive). On a
@@ -184,20 +252,21 @@ namespace OpenSeas
 
         static void Hands(Map map, PitMapMemory mem, FishPawn master)
         {
-            Map home = CesspitDiving.Surface();
-            if (home == null) home = Find.AnyPlayerHomeMap;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.postmasterGave.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(master.Position, MasterReach)) continue;
                 mem.postmasterGave.Add(p.thingIDNumber);
                 Pawn from = null; int best = int.MinValue;
-                if (home != null && home != map)
+                foreach (Map home in Find.Maps)                 // anyone up top, at the colony or at the cesspit's edge
+                {
+                    if (home == map || home.mapPawns == null) continue;
                     foreach (Pawn h in home.mapPawns.FreeColonistsSpawned)
                     {
                         if (h == p || h.relations == null) continue;
                         int o = h.relations.OpinionOf(p);
                         if (o > best) { best = o; from = h; }
                     }
+                }
                 string sender = from != null ? from.LabelShort : "everyone at home";
                 string text = FromHome[Rand.Range(0, FromHome.Length)].Replace("{D}", p.LabelShort).Replace("{H}", sender);
                 PitThoughts.Give(p, "OS_PitThought_FromHome");

@@ -3660,6 +3660,43 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 693: the post box (PitPost) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitPostBox</defName>
+    <label>post box</label>
+    <description>The postmaster's shell, turned on its side and bolted to an iron post, with a slot cut in the top and a little door. Nobody sends anything to it. Every few days, at midday, there is post in it all the same: a parcel, damp and well wrapped, with stamps from nowhere anybody has heard of.</description>
+    <thingClass>OpenSeas.Building_PitPostBox</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPostBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>12</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitPostmasterShell>1</OS_PitPostmasterShell>
+      <Steel>30</Steel>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- ============================================================ the cesspit's creatures that are not fish (PitCreatures.cs) -->
 
   <ThingDef ParentName="OS_PitFishBase">
@@ -9854,6 +9891,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_PitOwnLetter" />
     </comps>
+  </ThingDef>
+
+  <!-- round 693: the postmaster's shell (PitKeepsakes, PitPost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPostmasterShell</defName>
+    <label>postmaster's shell</label>
+    <description>The great green-brown shell of the postmaster, the old turtle of the sea's post office, its pale seams like the folds of a map. Inside, on the underside, there are tiny pigeonholes worn into the bone.\n\nOn an iron post, it makes a post box: and post comes.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPostmasterShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>280</MarketValue>
+      <Mass>8</Mass>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

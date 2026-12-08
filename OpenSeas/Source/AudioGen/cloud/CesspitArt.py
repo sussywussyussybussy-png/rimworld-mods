@@ -1828,6 +1828,36 @@ def ownletter():
     im.save(OUT + 'PitOwnLetter.png')
 
 
+def postmastershell():
+    # round 693: a big green-brown turtle shell seen from above, pale seams across it like map folds
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([14, 20, 114, 108], fill=(74, 90, 58, 255), outline=OUTLINE, width=4)
+    d.ellipse([24, 30, 104, 98], fill=(84, 102, 66, 255))
+    for x in (44, 64, 84):                                                                               # the seams
+        d.line([(x, 26), (x + 2, 102)], fill=(220, 214, 180, 255), width=3)
+    for y in (46, 64, 82):
+        d.line([(18, y), (110, y + 2)], fill=(220, 214, 180, 255), width=3)
+    d.ellipse([14, 20, 114, 108], outline=OUTLINE, width=4)
+    im.save(OUT + 'PitPostmasterShell.png')
+
+
+def postbox():
+    # round 693: the turtle shell on its side on an iron post, a slot in the top, a little door with a brass knob
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([58, 70, 70, 120], fill=(70, 74, 80, 255), outline=OUTLINE, width=3)                      # the post
+    d.rectangle([44, 116, 84, 124], fill=(70, 74, 80, 255), outline=OUTLINE, width=2)
+    d.ellipse([18, 12, 110, 82], fill=(74, 90, 58, 255), outline=OUTLINE, width=4)                       # the shell
+    for x in (40, 64, 88):
+        d.line([(x, 16), (x, 78)], fill=(220, 214, 180, 255), width=2)
+    d.line([(22, 46), (106, 46)], fill=(220, 214, 180, 255), width=2)
+    d.rectangle([44, 22, 84, 28], fill=(30, 30, 30, 255), outline=OUTLINE)                               # the slot
+    d.rectangle([48, 50, 80, 74], fill=(110, 84, 54, 255), outline=OUTLINE, width=3)                     # the door
+    d.ellipse([72, 58, 78, 64], fill=(200, 160, 70, 255), outline=OUTLINE)                               # its knob
+    im.save(OUT + 'PitPostBox.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1856,5 +1886,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

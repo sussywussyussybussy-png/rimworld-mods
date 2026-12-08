@@ -545,6 +545,8 @@ What it means for the build:
 - Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.
 - The postmaster, dead: his satchel, which carries anything put in it home from the cesspit without the diver having to.
 - The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.
+- The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.
+- The scales on the post office counter: a diver who weighs something on them learns what it is worth.
 
 ## Done
 
@@ -1508,3 +1510,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 692, The postmaster
 - The postmaster, alive (PitPost.Hands): while the postmaster is on the sea's post office layer and up, he knows where everything is, so a rack of pigeonholes takes one look to sort, not two; and every diver who comes within three cells of him is handed a letter addressed to them, from home: from the colonist at home who thinks best of them (five letters; "*post!*"), and "a letter from home" (+4 for a day). Once a dive for each diver (PitMapMemory.postmasterGave).
+
+### Round 693, The post box
+- The postmaster, dead: butchered, he leaves his shell (OS_PitPostmasterShell, PitKeepsakes), green-brown with pale map-fold seams.
+- The post box (OS_PitPostBox, Building_PitPostBox in PitPost.cs): the shell on its side on an iron post, a slot and a little door; shell and 30 steel, Misc, behind the bar unlock (PitBar). Every five days at midday a parcel comes in it, from nowhere anybody has heard of: 80-160 silver, three industrial medicine, a sea pearl, four fine meals, or a letter to the drowned readdressed to the colony; set down beside it, "Post!". The inspect pane says when the next post is due.
+- Fixed round 692: the postmaster's letter from home now looks for the sender on every map up top (the colony and the cesspit's edge), not only the cesspit site's.
+- Icons for the shell and the post box.
