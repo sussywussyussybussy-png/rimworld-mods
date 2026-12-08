@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// CURTAIN FOLDED (Building_Noren; BarMap.DrawNorenBundle; DrawCrests). While a bar's noren is taken in (CURTAIN IN,
+// CURTAIN OUT: from closing until the counter is set out), the noren within six cells of it draws as its bare rod
+// (Noren_In), without the house crest, and the folded curtain lies on the bar's counter (NorenBundle), so the player
+// can see at a glance whether it is hung. Each noren asks the nearest bar within six cells, every few seconds.
+//
 // THE FOUNDER'S TOAST (founder, toastYear; FoundersToast in Anniversary; OS_FoundersToast). The bar remembers which
 // host served its first plate (from now on; older bars do not know). On every anniversary evening, from the party hour,
 // the room raises a glass to them once: if the founder is still of the colony and at the bar's map, awake, they are
@@ -14996,6 +15001,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         if (dist <= BarProgress.DecorRadius && dist < nearest) { nearest = dist; colour = bar.HouseColourNow; }
                     }
                     if (colour <= 0 || crestMats[colour] == null) continue;
+                    Building_Noren noren = th as Building_Noren;
+                    if (noren != null && noren.TakenIn) continue;      // CURTAIN FOLDED
                     Vector3 at = th.DrawPos;
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + (k == 0 ? 0.05f : -0.05f)), Quaternion.identity, new Vector3(0.3f, 1f, 0.3f)), crestMats[colour], 0);
                 }
@@ -15104,6 +15111,28 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || !bar.BackInFive) continue;
                 Vector3 at = bar.DrawPos;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x + 0.25f, y, at.z + 0.1f), Quaternion.identity, new Vector3(0.5f, 1f, 0.5f)), fiveMat, 0);
+            }
+        }
+
+        // CURTAIN FOLDED: the folded noren on the counter of a bar that has taken it in
+        static Material bundleMat;
+        static bool bundleTried;
+        void DrawNorenBundle()
+        {
+            if (!bundleTried)
+            {
+                bundleTried = true;
+                if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/NorenBundle", false) != null) bundleMat = MaterialPool.MatFrom("OpenSeas/Cooking/NorenBundle", ShaderDatabase.Transparent);
+            }
+            if (bundleMat == null) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.011f;
+            for (int b = 0; b < bars.Count; b++)
+            {
+                Building_SushiBar bar = bars[b];
+                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.NorenUp || !BarProgress.NorenNear(bar)) continue;
+                Vector3 at = bar.DrawPos;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x - 0.4f, y, at.z + 0.12f), Quaternion.identity, new Vector3(0.42f, 1f, 0.42f)), bundleMat, 0);
             }
         }
 
@@ -15276,6 +15305,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the closed sign: " + e, 81223566); }
             try { DrawBackInFive(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the back-in-five board: " + e, 81223856); }
+            try { DrawNorenBundle(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the folded noren: " + e, 81223885); }
             try { DrawLockDim(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp turned down: " + e, 81223842); }
             try { DrawDress(); }
@@ -16381,6 +16412,47 @@ if (!DrawStars(bar, screen))
     }
 
     // BROOM BY THE DOOR: leans the other way once the bar nearby is shut.
+    // CURTAIN FOLDED: a noren that draws as its bare rod while the nearest bar has it taken in.
+    public class Building_Noren : Building
+    {
+        static Graphic inGraphic;
+        int checkedAt = -99999;
+        bool taken;
+        public bool TakenIn
+        {
+            get
+            {
+                if (!Spawned) return false;
+                int now = Find.TickManager.TicksGame;
+                if (now - checkedAt > 250 || now < checkedAt)
+                {
+                    checkedAt = now;
+                    taken = false;
+                    try
+                    {
+                        float best = 9999f;
+                        foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                        {
+                            float d = bar.Position.DistanceTo(Position);
+                            if (d <= BarProgress.DecorRadius && d < best) { best = d; taken = !bar.NorenUp; }
+                        }
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] curtain folded: " + e, 81223886); }
+                }
+                return taken;
+            }
+        }
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (def.graphicData == null || !TakenIn) return base.Graphic;
+                if (inGraphic == null) inGraphic = GraphicDatabase.Get<Graphic_Single>("OpenSeas/Cooking/Noren_In", ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
+                return inGraphic;
+            }
+        }
+    }
+
     public class Building_Broom : Building
     {
         static Graphic shutGraphic;

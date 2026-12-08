@@ -3661,7 +3661,8 @@
     <defName>OS_Noren</defName>
     <label>noren</label>
     <description>A split curtain of indigo cloth on a wooden rod, with the house's mark in white. It hangs across the way in to a sushi bar and is walked through. A diner who sits at a bar with a noren within six cells has left the street behind them: the first five seconds of their wait are not counted, neither against their patience nor in their review.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>OpenSeas.Building_Noren</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/Noren</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -2206,3 +2206,27 @@ def back_in_five():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'BackInFive.png')
 
 back_in_five()
+
+def noren_folded():
+    # CURTAIN FOLDED. Noren_In: the noren's own rod with nothing hanging from it but the stubs of its loops (cut from
+    # Noren.png, so they match). NorenBundle: the curtain folded in three, indigo with its white stripes and a corner
+    # of the fish showing, lying on the counter (drawn small over the bar).
+    src = Image.open(OUT + 'Noren.png').convert('RGBA')
+    rod = Image.new('RGBA', src.size, (0, 0, 0, 0))
+    rod.paste(src.crop((0, 0, src.size[0], 35)), (0, 0))
+    d = ImageDraw.Draw(rod)
+    d.ellipse([18, 112, 110, 122], fill=(0, 0, 0, 40))
+    rod.save(OUT + 'Noren_In.png')
+    S = 512; img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([70, 200, 450, 380], radius=24, fill=(0, 0, 0, 70))
+    for k, (dy, shade) in enumerate([(0, 0), (-34, 10), (-68, 20)]):
+        c = (38 + shade, 58 + shade, 120 + shade, 255)
+        d.rounded_rectangle([60, 170 + dy, 440, 330 + dy], radius=22, fill=c, outline=(24, 36, 84, 255), width=6)
+    top = 102
+    d.line([(90, top + 150), (410, top + 150)], fill=(236, 236, 236, 255), width=10)
+    d.line([(90, top + 176), (410, top + 176)], fill=(236, 236, 236, 255), width=10)
+    d.ellipse([280, top + 40, 380, top + 110], fill=(244, 244, 240, 255))
+    d.polygon([(380, top + 75), (420, top + 45), (420, top + 105)], fill=(244, 244, 240, 255))
+    d.ellipse([300, top + 64, 314, top + 78], fill=(30, 40, 80, 255))
+    d.line([(60, top + 200), (440, top + 200)], fill=(24, 36, 84, 255), width=4)
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'NorenBundle.png')
