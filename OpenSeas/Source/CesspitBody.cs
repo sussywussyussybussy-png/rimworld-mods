@@ -84,15 +84,38 @@ namespace OpenSeas
             if (scaldDef == null) scaldDef = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitScald");
         }
 
+        // What the pawn wears, and what is on them (a charm, a meal), that carries PitGear.
         static IEnumerable<PitGear> Gear(Pawn p)
         {
-            if (p.apparel == null) yield break;
-            List<Apparel> worn = p.apparel.WornApparel;
-            for (int i = 0; i < worn.Count; i++)
+            if (p.apparel != null)
             {
-                PitGear g = worn[i].def.GetModExtension<PitGear>();
-                if (g != null) yield return g;
+                List<Apparel> worn = p.apparel.WornApparel;
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    PitGear g = worn[i].def.GetModExtension<PitGear>();
+                    if (g != null) yield return g;
+                }
             }
+            if (p.health != null)
+            {
+                List<Hediff> hs = p.health.hediffSet.hediffs;
+                for (int i = 0; i < hs.Count; i++)
+                {
+                    PitGear g = hs[i].def.GetModExtension<PitGear>();
+                    if (g != null) yield return g;
+                }
+            }
+        }
+
+        // What their gear adds, for the inspect line of gear and for the bench's descriptions.
+        public static string GearLine(PitGear g)
+        {
+            var parts = new List<string>();
+            if (g.pressure != 0f) parts.Add("pressure +" + g.pressure.ToString("0.#"));
+            if (g.air != 0) parts.Add("air +" + Time(g.air));
+            if (g.warm != 0f) parts.Add("warmth +" + g.warm.ToString("0") + "°");
+            if (g.cool != 0f) parts.Add("cooling +" + g.cool.ToString("0") + "°");
+            return string.Join(", ", parts.ToArray());
         }
 
         public static bool Breathes(Pawn p)
@@ -269,6 +292,46 @@ namespace OpenSeas
             if (p == null || p.health == null || breathDef == null) return;
             Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
             if (b != null) p.health.RemoveHediff(b);
+        }
+    }
+}
+
+namespace OpenSeas
+{
+    // THE PRESSURE CHARM: used, it gives its user the "charmed against pressure" hediff for a day, whose PitGear
+    // counts as gear (CesspitBody.Gear).
+    public class CompUseEffect_PitCharm : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitCharmed");
+            if (usedBy == null || usedBy.health == null || def == null) return;
+            Hediff h = usedBy.health.hediffSet.GetFirstHediffOfDef(def);
+            if (h != null) usedBy.health.RemoveHediff(h);
+            usedBy.health.AddHediff(def);
+            Messages.Message(usedBy.LabelShort + " is charmed against the pressure for a day.", usedBy, MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+
+    // A line on every piece of pit gear: what it is worth below.
+    [StaticConstructorOnStartup]
+    public static class PitGearInfo
+    {
+        static PitGearInfo()
+        {
+            try { AddDescriptions(); }
+            catch (Exception e) { Log.Warning("[Open Seas] describing the pit gear: " + e.Message); }
+        }
+
+        public static void AddDescriptions()
+        {
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                PitGear g = d.GetModExtension<PitGear>();
+                if (g == null || d.description == null || d.description.Contains("In the cesspit:")) continue;
+                d.description += "\n\nIn the cesspit: " + CesspitBody.GearLine(g) + ".";
+            }
         }
     }
 }

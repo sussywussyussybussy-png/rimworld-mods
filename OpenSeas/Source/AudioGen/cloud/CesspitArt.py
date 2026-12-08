@@ -114,6 +114,93 @@ def hole():
     im = im.resize((256, 256), Image.LANCZOS)
     im.save(OUT + 'Hole.png')
 
+def _grey(v, a=255): return (v, v, v, a)
+
+def _body(d, cx, top, w, light, dark, sleeves=True, bulk=1.0):
+    # a suit laid flat: torso, arms out, legs apart
+    tw = int(30 * bulk * w); th = int(42 * bulk)
+    d.rounded_rectangle([cx - tw, top, cx + tw, top + th], 10, fill=_grey(light), outline=_grey(dark), width=3)
+    if sleeves:
+        for s in (-1, 1):
+            d.polygon([(cx + s * tw, top + 4), (cx + s * (tw + int(26 * bulk)), top + 40), (cx + s * (tw + int(16 * bulk)), top + 48), (cx + s * (tw - 2), top + 22)], fill=_grey(light), outline=_grey(dark))
+    for s in (-1, 1):
+        d.rounded_rectangle([cx + (2 if s > 0 else -int(24 * bulk)), top + th - 6, cx + (int(24 * bulk) if s > 0 else -2), top + th + int(46 * bulk)], 6, fill=_grey(light), outline=_grey(dark), width=3)
+
+def gear():
+    G = OUT + 'Gear/'
+    import os
+    os.makedirs(G, exist_ok=True)
+    def canvas(): 
+        im = Image.new('RGBA', (128, 128), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+    def save(im, n):
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].point(lambda v: int(v * 0.35)))
+        out = Image.new('RGBA', im.size, (0, 0, 0, 0)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2)), (2, 3)); out.alpha_composite(im)
+        out.save(G + n + '.png')
+    # air bladder
+    im, d = canvas()
+    d.ellipse([22, 34, 100, 104], fill=_grey(205), outline=_grey(70), width=4)
+    for k in range(3): d.arc([34 + k * 6, 46 + k * 4, 88 - k * 6, 96 - k * 4], 200, 330, fill=_grey(235), width=2)
+    d.line([(90, 48), (106, 26)], fill=_grey(90), width=6); d.rounded_rectangle([100, 14, 116, 28], 4, fill=_grey(250), outline=_grey(80), width=2)
+    d.line([(30, 60), (14, 70)], fill=_grey(80), width=4)
+    save(im, 'OS_PitBladder')
+    # air tank
+    im, d = canvas()
+    d.rounded_rectangle([42, 22, 86, 112], 20, fill=_grey(215), outline=_grey(60), width=4)
+    d.rectangle([56, 10, 72, 24], fill=_grey(140), outline=_grey(60), width=2); d.ellipse([52, 4, 76, 14], fill=_grey(180), outline=_grey(60), width=2)
+    for y in (46, 86): d.rectangle([36, y, 92, y + 8], fill=_grey(110), outline=_grey(50), width=2)
+    d.line([(48, 34), (48, 100)], fill=_grey(250), width=4)
+    save(im, 'OS_PitTank')
+    # pit helmet
+    im, d = canvas()
+    d.ellipse([18, 14, 110, 106], fill=_grey(210), outline=_grey(60), width=4)
+    d.rectangle([24, 92, 104, 112], fill=_grey(170), outline=_grey(60), width=3)
+    d.ellipse([40, 36, 88, 84], fill=_grey(70), outline=_grey(240), width=6)
+    d.ellipse([50, 44, 64, 58], fill=_grey(200, 200))
+    for a in range(8):
+        ang = a * math.pi / 4; x, y = 64 + 30 * math.cos(ang), 60 + 30 * math.sin(ang)
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=_grey(250))
+    save(im, 'OS_PitHelmet')
+    # suits
+    im, d = canvas()
+    _body(d, 64, 14, 1.0, 200, 60)
+    for y in (24, 40): d.line([(36, y), (92, y)], fill=_grey(120), width=4)
+    for x in (44, 84): d.line([(x, 66), (x, 70)], fill=_grey(120), width=6)
+    save(im, 'OS_PitSuitGarden')
+    im, d = canvas()
+    _body(d, 64, 12, 1.15, 185, 50, bulk=1.05)
+    for y in range(20, 56, 8): d.line([(30, y), (98, y)], fill=_grey(110), width=3)
+    d.ellipse([54, 26, 74, 46], fill=_grey(240), outline=_grey(60), width=3)
+    save(im, 'OS_PitSuitDeep')
+    im, d = canvas()
+    _body(d, 64, 12, 1.1, 150, 30, bulk=1.05)
+    for y in (22, 36, 50): d.rectangle([34, y, 94, y + 9], fill=_grey(120), outline=_grey(30), width=2)
+    d.line([(64, 14), (64, 56)], fill=_grey(255), width=3)
+    for x in (40, 88): d.line([(x, 62), (x, 104)], fill=_grey(255), width=2)
+    save(im, 'OS_PitSuitAbyss')
+    # liners
+    for n, kind in (('OS_PitLinerHeated', 'wire'), ('OS_PitLinerCooled', 'tube')):
+        im, d = canvas()
+        _body(d, 64, 16, 0.85, 225, 90, bulk=0.9)
+        if kind == 'wire':
+            for k in range(5): d.line([(42, 22 + k * 8), (86, 26 + k * 8)], fill=_grey(110), width=2)
+            d.rectangle([56, 48, 72, 58], fill=_grey(80))
+        else:
+            for x in (48, 64, 80): d.line([(x, 20), (x, 56)], fill=_grey(140), width=3)
+            d.polygon([(64, 8), (56, 20), (72, 20)], fill=_grey(160))
+        save(im, n)
+    # pressure charm (its own colours: it is not tinted)
+    im, d = canvas()
+    d.ellipse([20, 12, 108, 100], outline=(150, 110, 70, 255), width=3)
+    for k in range(14):
+        ang = math.pi * 0.15 + k * math.pi * 0.7 / 13 + math.pi * 0.0
+        x, y = 64 + 44 * math.cos(ang), 56 + 44 * math.sin(ang)
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(70, 160, 110, 255), outline=(30, 90, 60, 255))
+    cols = [(150, 80, 200), (70, 190, 220), (240, 210, 90)]
+    for k in range(3):
+        x = 50 + k * 14; y = 104
+        d.polygon([(x, y - 14), (x + 8, y), (x, y + 12), (x - 8, y)], fill=cols[k] + (255,), outline=(255, 255, 255, 255))
+    save(im, 'OS_PitCharm')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear')]
     for n in names: globals()[n]()

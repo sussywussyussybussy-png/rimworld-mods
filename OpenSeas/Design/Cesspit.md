@@ -61,7 +61,7 @@ before every commit, nothing tested in the game until it is built locally. New d
 5. ~~**Pressure.**~~ Done in round 525. Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
    grows), and drowning in the cesspit's water without a way to breathe.
 6. ~~**Temperature by layer**~~ Done in round 526., and what it does to a diver.
-7. **Pit suits and countermeasures**: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
+7. ~~**Pit suits and countermeasures**~~ Done in round 527.: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
 8. **The cesspit's fish, part 2**: the fish of layers 1 to 4. **Part 3**: layers 5 to 7 and the unbottom.
 9. **The cesspit's plants**, layer by layer: harvested, worth something, cooked with.
@@ -107,6 +107,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
 - - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
 - - A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.
+- - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
+- - Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
+- - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
+- - Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
+- - A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
 
 ## Done
 
@@ -187,3 +192,29 @@ The cesspit has its own way down (`CesspitDive.cs`):
   - The brine vents (48°C) cook them in about three.
   - A parka helps in the cold layers; nothing ordinary helps at the vents.
 - Every diver's status line (on Dive, Surface and Down the hole) now says when the water is too cold or too hot for them, and by how many degrees. Down the hole names the water temperature below.
+
+### Round 527, pit suits and countermeasures
+**Pit gear** (`Defs/Cesspit.xml`; `PitGear` now also counts on hediffs, `CesspitBody.cs`). Every piece's description ends with what it is worth in the cesspit, added at startup from its PitGear.
+
+| gear | slot | in the cesspit | made at | research |
+|---|---|---|---|---|
+| air bladder | belt | air +2 h | crafting spot, tailoring benches (30 leather) | none |
+| air tank | belt | air +5 h | machining table (40 steel, 2 components) | Machining |
+| pit helmet | full head, overhead | pressure +1, air +1 h | machining table | Machining |
+| pit suit | middle and outer | pressure +1.5, warmth +8° | tailoring benches (70 cloth, 30 steel, 2 components) | Complex clothing |
+| deep pit suit | middle and outer | pressure +3.5, warmth +18°, cooling +6° | machining table (plasteel, steel, cloth, 4 components), crafting 8 | Fabrication |
+| abyssal pit suit | middle and outer | pressure +6.5, air +2 h, warmth +25°, cooling +15° | fabrication bench (plasteel, uranium, 2 advanced components), crafting 12 | Powered armor |
+| heated liner | on skin | warmth +20° | tailoring benches | Electricity |
+| cooled liner | on skin | cooling +25° (made for the brine vents) | tailoring benches, with silver | Electricity |
+| pressure charm | used | pressure +1 for a day | 6 prism perch and 8 jade, crafting spot | none |
+
+- **Tiers line up with layers** (base 1, Tough +0.5):
+  - pit suit: layer 2
+  - pit suit and helmet: layer 3
+  - deep pit suit and helmet: layer 4
+  - with a charm: layer 5
+  - abyssal pit suit and helmet: layer 7 (8.5)
+  - after that the unbottom slowly crushes even them, a point more a layer
+- The belt slot makes the bladder and tank a choice, and the on-skin slot makes heated against cooled liner a choice.
+- **The pressure charm** is the first thing made from a cesspit fish: a hediff (`OS_PitCharmed`, a day) carries the PitGear, so food and drink can do the same later.
+- Worn looks reuse the game's own parka, power armor, helmet and shirt pictures, tinted. Item icons are drawn in grey so the same tint colours them (`CesspitArt.py` `gear`).

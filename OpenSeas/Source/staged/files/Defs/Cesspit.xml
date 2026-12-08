@@ -668,6 +668,575 @@
     </stages>
   </HediffDef>
 
+  <!-- ============================================================ pit gear (CesspitBody.cs: PitGear counts in the cesspit) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitBladder</defName>
+    <label>air bladder</label>
+    <description>A sealed bladder of oiled leather worn at the hip, blown full on the beach, with a bone mouthpiece on a short tube. Sipped from under the cesspit's water it is a little more time before the lungs give out.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitBladder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.66, 0.52, 0.36)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>1800</WorkToMake>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>0.6</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <costList>
+      <Leather_Plain>30</Leather_Plain>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <air>5000</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitTank</defName>
+    <label>air tank</label>
+    <description>A steel tank of air on a harness, with a valve and a mouthpiece. It holds far more than a bladder, and is heavier than it looks.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.62, 0.7, 0.72)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>6000</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>6</Mass>
+      <Flammability>0</Flammability>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <air>12500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitHelmet</defName>
+    <label>pit helmet</label>
+    <description>A round brass-and-glass helmet that seals at the collar, with a little air of its own trapped in the dome. It keeps the water's weight off the skull and ears.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.82, 0.66, 0.36)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>7000</WorkToMake>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>2.5</Mass>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AdvancedHelmet/AdvancedHelmet</wornGraphicPath>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>1</pressure>
+        <air>2500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitSuitGarden</defName>
+    <label>pit suit</label>
+    <description>A diving suit of rubbered canvas, stitched with steel bands at the joints and lined with felt. Good for the cesspit's first two layers: it holds off the water's weight a little, and keeps out a little of its cold.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitSuitGarden</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.36, 0.66, 0.62)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>7</Mass>
+      <Flammability>0.6</Flammability>
+      <Insulation_Cold>12</Insulation_Cold>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <EquipDelay>4</EquipDelay>
+    </statBases>
+    <costList>
+      <Cloth>70</Cloth>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Parka/Parka</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Middle</li>
+        <li>Outer</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>1.5</pressure>
+        <warm>8</warm>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitSuitDeep</defName>
+    <label>deep pit suit</label>
+    <description>A heavy suit of plasteel ribs over layered rubber and wool, built like a barrel and sealed at every joint. It takes the weight of the twilight shelf and the brine vents, and keeps a diver warm far below the light.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitSuitDeep</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.3, 0.44, 0.6)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+      <MaxHitPoints>320</MaxHitPoints>
+      <Mass>14</Mass>
+      <Flammability>0.3</Flammability>
+      <Insulation_Cold>20</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <EquipDelay>6</EquipDelay>
+      <MoveSpeed>-0.25</MoveSpeed>
+    </statBases>
+    <costList>
+      <Plasteel>45</Plasteel>
+      <Steel>60</Steel>
+      <Cloth>40</Cloth>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Middle</li>
+        <li>Outer</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Fabrication</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>3.5</pressure>
+        <warm>18</warm>
+        <cool>6</cool>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitSuitAbyss</defName>
+    <label>abyssal pit suit</label>
+    <description>A suit of dark plasteel plates over a pressurised bladder, its own little sea of air pumped round it by a whining heart of spacer parts. In it a diver walks the mirror floor and goes on down into the unbottom, a little way.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitSuitAbyss</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.2, 0.22, 0.34)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>52000</WorkToMake>
+      <MaxHitPoints>480</MaxHitPoints>
+      <Mass>16</Mass>
+      <Flammability>0</Flammability>
+      <Insulation_Cold>28</Insulation_Cold>
+      <Insulation_Heat>14</Insulation_Heat>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.3</ArmorRating_Heat>
+      <EquipDelay>8</EquipDelay>
+      <MoveSpeed>-0.15</MoveSpeed>
+    </statBases>
+    <costList>
+      <Plasteel>100</Plasteel>
+      <Uranium>20</Uranium>
+      <ComponentSpacer>2</ComponentSpacer>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Middle</li>
+        <li>Outer</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisite>PoweredArmor</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>6.5</pressure>
+        <air>5000</air>
+        <warm>25</warm>
+        <cool>15</cool>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitLinerHeated</defName>
+    <label>heated liner</label>
+    <description>A close knit undersuit with fine wires through it and a little battery at the small of the back. Under the cesspit's cold water it keeps the warmth in where soaked clothes would let it go.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitLinerHeated</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.86, 0.46, 0.32)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>5500</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>1.5</Mass>
+      <Flammability>0.8</Flammability>
+      <Insulation_Cold>8</Insulation_Cold>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Cloth>40</Cloth>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisite>Electricity</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <warm>20</warm>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OS_PitLinerCooled</defName>
+    <label>cooled liner</label>
+    <description>An undersuit threaded with fine silver tubes that carry the heat off the skin and out through a fin at the back. Made for the brine vents.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitLinerCooled</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.46, 0.72, 0.9)</color>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>5500</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>1.5</Mass>
+      <Flammability>0.6</Flammability>
+      <Insulation_Heat>10</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <costList>
+      <Cloth>40</Cloth>
+      <Silver>30</Silver>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>OS_PitGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisite>Electricity</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <cool>25</cool>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- the pressure charm: a day of steadiness under the water -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCharm</defName>
+    <label>pressure charm</label>
+    <description>A prism perch's scales threaded on a cord of jade beads and knotted in a pattern the cesspit's divers swear by. Worn under the suit for a day (it is spent after that), it steadies the body against the water's weight: a little more pressure before it starts to crush.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Gear/OS_PitCharm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToMake>1500</WorkToMake>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <costList>
+      <Fish_Pit_PrismPerch>6</Fish_Pit_PrismPerch>
+      <Jade>8</Jade>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Sculpt</effectWorking>
+      <soundWorking>Recipe_Sculpt</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>630</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Wear the pressure charm</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitCharm</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitCharmed</defName>
+    <label>charmed against pressure</label>
+    <description>Wearing a pressure charm: the body is steadier against the weight of the cesspit's water for a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.6, 0.9, 0.75)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <pressure>1</pressure>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
   <!-- ============================================================ the fish of the crystal shallows (CesspitFish.cs) -->
   <ThingDef Name="OS_PitFishBase" ParentName="OrganicProductBase" Abstract="True">
     <graphicData>
