@@ -1191,6 +1191,8 @@
 // map: they are in a box behind the bar until somebody asks. A regular with a gold card who is served a
 // plate of four stars or more asks for one and is given it. They are then a regular for life (no bad
 // review loses them), and their faction thinks better of the colony (goodwill +8). A letter says so.
+// KITTENS (in Finished, with the tips): a regular who has one of the bar's kittens tips a sixth more ever
+// after, and one visit in three they ask after the kitten's mother, which the review mentions.
 //
 // THE MOUSER (OS_CatBowl; bowlDay; FeedBowl in BarTick; MouserOn; KeepMice from the map's tick; in Faults).
 // A bar that has its own cat (the stray from the back door) and a cat bowl within six cells feeds the cat
@@ -10577,6 +10579,16 @@ namespace OpenSeas
             if (birthdayGuest) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (misoWarm) tip = Mathf.Max(tip, 0.1f) * 1.2f;
             if (regular && Regulars.TeaHonoured(diner)) tip *= 1.1f;        // CEREMONY FOR REGULARS
+            try
+            {
+                BarWorld kitWorld = BarWorld.Get;
+                if (kitWorld != null && kitWorld.lifers != null && kitWorld.lifers.Contains(diner))      // KITTENS
+                {
+                    tip *= 7f / 6f;
+                    if (Rand.Chance(1f / 3f)) why += cat != null && !cat.Dead ? ", asking after " + cat.LabelShort + ", the mother of their cat" : ", telling the host how the kitten from the box behind the bar has grown";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] kittens, the tip: " + e, 81223823); }
             if (regular && Regulars.HouseFriend(diner)) { tip = Mathf.Max(tip, 0.1f) * 1.2f; why += ", a friend of the house"; }      // MAKING IT RIGHT
             if (coupleDay)
             {
