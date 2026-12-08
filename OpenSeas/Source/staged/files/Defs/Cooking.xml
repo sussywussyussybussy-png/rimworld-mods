@@ -7886,4 +7886,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- PAINTED BY HAND (round 466; Building_SushiBar.RepaintSign). -->
+  <ThoughtDef>
+    <defName>OS_PaintedSign</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>painted the bar's sign</label>
+        <description>I repainted the signboard by hand. Every visitor who walks past it sees my letters.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

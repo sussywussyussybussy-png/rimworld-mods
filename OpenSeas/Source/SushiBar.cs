@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// PAINTED BY HAND (paintKey, painter; PaintKey, Painted, RepaintSign; SignDraw; the "Repaint the sign" gizmo). Once a
+// season, while the bar has its signboard within six cells, a gizmo on the bar sends the colony's best free artist
+// (Artistic 8 or better, fit and on the map) to repaint it: they walk to the board, learn some Artistic, and are proud
+// of it for a week (OS_PaintedSign, +4). For the rest of that season the sign draws 3% better and the inspect pane
+// names the painter. The season is the map's own (year and season), so a new season wants a fresh coat.
+//
 // SIGN AT THE GATE (GateSign, BarProgress.GateSign; SignDraw; BarMap.DrawSigns). A signboard out of doors, beyond
 // the six cells of any bar but within forty of this one, is the sign at the gate: seen on the way in. With the bar's
 // own signboard by it (and nothing else to make it TWO SIGNS), it counts as the second board at half its draw (4%
@@ -4646,6 +4652,8 @@ namespace OpenSeas
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
             Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
+            Scribe_Values.Look(ref paintKey, "paintKey", -1);
+            Scribe_References.Look(ref painter, "painter");
             Scribe_Values.Look(ref priceWarDay, "priceWarDay", -1);
             Scribe_Values.Look(ref priceWarDays, "priceWarDays");
             Scribe_Collections.Look(ref seasonRegs, "seasonRegs", LookMode.Reference);
@@ -9409,11 +9417,55 @@ namespace OpenSeas
 
         public float SignDraw
         {
-            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : GateSign ? 1.04f : 1f) : 1f; }
+            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : GateSign ? 1.04f : 1f) * (Painted ? 1.03f : 1f) : 1f; }
         }
 
         // TWO SIGNS: two boards, and both a fish of the day in stock and a dish of the house to show.
         public bool TwoSigns { get { return house != null && dayInStock && BarProgress.FishOfDay != null && BarProgress.SignsNear(this) >= 2; } }
+        // PAINTED BY HAND
+        public int paintKey = -1;
+        public Pawn painter;
+        int PaintKey { get { return Spawned ? GenLocalDate.Year(Map) * 4 + (int)GenLocalDate.Season(Map) : -2; } }
+        public bool Painted { get { return Spawned && paintKey == PaintKey && BarProgress.SignNear(this); } }
+        Pawn BestArtist()
+        {
+            Pawn best = null;
+            int lv = 7;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.skills == null || p.WorkTagIsDisabled(WorkTags.Artistic) || !Fit(p, Map)) continue;
+                int s = p.skills.GetSkill(SkillDefOf.Artistic).Level;
+                if (s > lv) { lv = s; best = p; }
+            }
+            return best;
+        }
+        Thing NearSign()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign");
+            if (def == null || !Spawned) return null;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+                if (t.Position.InHorDistOf(Position, BarProgress.DecorRadius)) return t;
+            return null;
+        }
+        void RepaintSign()
+        {
+            Thing sign = NearSign();
+            Pawn p = sign != null ? BestArtist() : null;
+            if (p == null || paintKey == PaintKey) return;
+            try
+            {
+                paintKey = PaintKey;
+                painter = p;
+                if (p.CanReach(sign, PathEndMode.Touch, Danger.Some))
+                    p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, sign.InteractionCell.IsValid && sign.def.hasInteractionCell ? sign.InteractionCell : sign.Position), JobCondition.InterruptForced, null, true, true);
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 600f);
+                ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PaintedSign");
+                if (proud != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(proud);
+                MoteMaker.ThrowText(sign.DrawPos, Map, "Fresh paint", new Color(0.95f, 0.8f, 0.55f), 5f);
+                Messages.Message(p.LabelShort + " repaints the signboard of " + Label + " by hand. It draws a little better until the season turns.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
+        }
         public bool GateSign { get { return house != null && !TwoSigns && BarProgress.SignNear(this) && BarProgress.GateSign(this) != null; } }      // SIGN AT THE GATE
 
         // CHALKED PRICE
@@ -12738,6 +12790,7 @@ if (BarProgress.FishOfDay != null)
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
+            if (Painted) sb.AppendLine("The signboard was repainted by hand this season" + (painter != null ? " by " + painter.LabelShort : "") + " (3% more).");      // PAINTED BY HAND
             if (lemons > 0) sb.AppendLine("Fried plates with citron squeezed over at the bar: " + lemons + ".");      // LEMON ON THE SIDE
             if (sakeHand != null && sakeHand == apprentice) sb.AppendLine(sakeHand.LabelShort + " is the sake hand: pairings they pour are half a star better.");      // SOMMELIER
             else if (apprentice != null && pairFor == apprentice && pairPoured > 0) sb.AppendLine(apprentice.LabelShort + " has poured " + pairPoured + " of the " + SakeHandPours + " pairings to be named the sake hand.");
@@ -12807,6 +12860,20 @@ if (BarProgress.FishOfDay != null)
                     icon = familyIcon,
                     action = delegate { NameSakeHand(); }
                 };
+            }
+            if (Spawned && open && BarProgress.SignNear(this) && paintKey != PaintKey)
+            {
+                // PAINTED BY HAND
+                Pawn artist = BestArtist();
+                Command_Action paint = new Command_Action
+                {
+                    defaultLabel = "Repaint the sign",
+                    defaultDesc = "Send the colony's best artist to repaint the signboard by hand. Once a season: the sign draws 3% better until the season turns, and the painter is proud of it." + (artist != null ? "\n\nPainter: " + artist.LabelShort : ""),
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarMenu", false) ?? BaseContent.BadTex,
+                    action = delegate { RepaintSign(); }
+                };
+                if (artist == null) paint.Disable("Needs a free colonist with Artistic 8 or better, fit and on the map.");
+                yield return paint;
             }
             if (Spawned && NotesToRead)
             {
