@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SERVE IT FIRST (FadingNamed; in Serve's choice by taste). When the bar picks a plate by the diner's taste and purse,
+// a named plate that is past its best (under a quarter of its freshness left and still going off, as the "named dish
+// past its best" alert counts it) among the plates that suit them is served before any other, the most faded first,
+// so the alert usually clears itself in opening hours. A note over the diner says it went out in time.
+//
 // RESERVE THE MASTERWORKS (reserveMasters; MasterKept, from Cooking.WillEat_Post; a tick on the menu). With it ticked,
 // every dish of masterwork quality or better lying in the bar's stock ring is kept for the bar in the same way a named
 // one is: the colony's own people, prisoners and animals will not choose it for a meal, though it can still be hauled,
@@ -8350,6 +8355,23 @@ namespace OpenSeas
             return found;
         }
 
+        // SERVE IT FIRST: the most faded named plate past its best among these, or null.
+        Thing FadingNamed(List<Thing> from)
+        {
+            Thing best = null; float least = 0.25f;
+            for (int i = 0; i < from.Count; i++)
+            {
+                Thing t = from[i];
+                CompDish d = t.TryGetComp<CompDish>();
+                if (d == null || d.name.NullOrEmpty()) continue;
+                float fresh = FishTiers.Freshness(t);
+                if (fresh >= least) continue;
+                if (GenTemperature.RotRateAtTemperature(t.Position.GetTemperature(Map)) <= 0f) continue;
+                best = t; least = fresh;
+            }
+            return best;
+        }
+
         // RESERVE THE MASTERWORKS: is this dish a masterwork or better, in the ring of a bar that keeps them?
         public static bool MasterKept(Thing dish)
         {
@@ -11645,7 +11667,10 @@ namespace OpenSeas
                         for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName != "OS_Dish_GrilledFrame") better.Add(stock[i]);
                     if (better.Count > 0) from = better;
                 }
-                if (purse == Diners.Pauper)
+                try { pick = FadingNamed(from); }        // SERVE IT FIRST
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] serve it first: " + e, 81223927); }
+                if (pick != null && diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Served in time: \"" + pick.TryGetComp<CompDish>().name + "\"", new Color(0.9f, 0.85f, 0.6f), 3.5f);
+                if (pick == null && purse == Diners.Pauper)
                     for (int i = 0; i < stock.Count; i++) if (stock[i].def.defName == PickledName) { pick = stock[i]; break; }
                 if (pick != null) { }
                 else if (purse == Diners.Pauper || purse >= Diners.Wealthy)
