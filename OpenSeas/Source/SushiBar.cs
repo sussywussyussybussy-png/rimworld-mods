@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE ONE THAT GOT AWAY (storyUntil, storyFish; in OutingBack; StoryOn in the tip and the review). One staff outing
+// in five (STAFF OUTING) comes back with nothing: no fish, no fish of the day, only a story of the one that got away,
+// and it gets bigger every time it is told. For seven days after, a diner served while the host is at the post tips
+// a tenth more for hearing it, and one review in four says they were told it. The inspect pane counts the days.
+//
 // BACK IN FIVE MINUTES (BackInFive; BarMap.DrawBackInFive; in the diner's wait). While the host is away rushing an
 // order (RUSH THE ORDER) with nobody to cover for them, a little chalk slate with a clock on it hangs on the counter
 // in place of the host, and the diners waiting at the bar count their wait at half: they can see somebody means to
@@ -4490,6 +4495,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref noteBy, "noteBy", LookMode.Value);
             Scribe_Values.Look(ref notesRead, "notesRead");
             Scribe_Values.Look(ref hopeDay, "hopeDay", -1);
+            Scribe_Values.Look(ref storyUntil, "storyUntil", -1);
+            Scribe_Values.Look(ref storyFish, "storyFish");
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (noteHopes == null) noteHopes = new List<string>(); if (noteHours == null) noteHours = new List<int>(); if (noteBy == null) noteBy = new List<string>(); }
             Scribe_References.Look(ref keyFor, "keyFor");
             Scribe_Values.Look(ref keyNights, "keyNights");
@@ -5874,6 +5881,15 @@ namespace OpenSeas
             foreach (ThingDef d in FishTiers.AllFish) if (!FishTiers.IsSashimi(d)) kinds.Add(d);
             if (kinds.Count == 0) return;
             ThingDef fish = kinds.RandomElementByWeight(delegate(ThingDef d) { int t = FishTiers.Of(d); return t <= FishTiers.Common ? 3f : t == FishTiers.Fine ? 2f : 1f; });
+            if (Rand.Chance(0.2f))
+            {
+                // THE ONE THAT GOT AWAY
+                storyUntil = GenDate.DaysPassed + 7;
+                storyFish = fish.label;
+                if (host != null && host.Spawned) MoteMaker.ThrowText(host.DrawPos, Map, "It was THIS big", new Color(0.8f, 0.9f, 1f), 5f);
+                Messages.Message("The staff of " + Label + " are back from the water with nothing at all, except a story of a " + fish.label + " that got away, which is a little bigger every time it is told. For a week, diners served by " + (host != null ? host.LabelShort : "the host") + " tip a tenth more to hear it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
             int skill = 0;
             if (host != null && host.skills != null) skill += host.skills.GetSkill(SkillDefOf.Animals).Level;
             if (apprentice != null && apprentice.skills != null) skill += apprentice.skills.GetSkill(SkillDefOf.Animals).Level;
@@ -6652,6 +6668,11 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // THE ONE THAT GOT AWAY
+        public int storyUntil = -1;
+        public string storyFish;
+        public bool StoryOn { get { return storyUntil > GenDate.DaysPassed && !storyFish.NullOrEmpty(); } }
+        static readonly string[] storySizes = { "as long as the counter", "as long as a rowing boat", "the size of a cow", "bigger than the bar", "with teeth like knives", "that winked at them" };
         // BACK IN FIVE MINUTES
         public bool BackInFive
         {
@@ -11067,6 +11088,7 @@ namespace OpenSeas
             try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
             if (snapDay == GenDate.DaysPassed && !feast && Rand.Chance(1f / 3f)) why += snapStopped ? ", laughing about the shamisen string that snapped and ended the music" : ", laughing about the snapped string and the musician who restrung it with a rag";      // A STRING BREAKS
+            if (StoryOn && !feast && HostAtPost && Rand.Chance(0.25f)) why += ", told the story of the " + storyFish + " that got away (" + storySizes.RandomElement() + ")";      // THE ONE THAT GOT AWAY
             try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door: " + e, 81223848); }
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
@@ -11519,6 +11541,8 @@ namespace OpenSeas
             if (tea) Sound("OS_Bar_Kettle");              // KETTLE ON: the kettle whistles for the tea
             else if (drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
+            try { if (StoryOn && HostAtPost && !feast) tip *= 1.1f; }      // THE ONE THAT GOT AWAY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81223857); }
             if (morningAfter) price *= 2f;      // THE REGULAR'S MORNING: they pay double
             if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
@@ -12179,6 +12203,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
             if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
+            if (StoryOn) sb.AppendLine("The one that got away: " + (storyUntil - GenDate.DaysPassed) + " more days of the story of the " + storyFish + ", and a tenth more in tips while the host tells it.");      // THE ONE THAT GOT AWAY
             if (BackInFive) sb.AppendLine("Back in five minutes: " + host.LabelShort + " is away cooking the rushed order, and the diners count their wait at half.");      // BACK IN FIVE MINUTES
             if (WornNow) sb.AppendLine(wornWho.LabelShort + " is worn out by yesterday's rushing: the first plate will be slow.");
             if (JourneymanOn) sb.AppendLine(journeyman.LabelShort + " is a host in their own right (" + SoloPlates + " plates served alone).");
