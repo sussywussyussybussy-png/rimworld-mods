@@ -335,6 +335,9 @@ What it means for the build:
 - The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
 - Following the pale cook: a diver who walks after it instead of to it is led to a door in the kitchen wall that was not there.
 - A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
+- A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
+- A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.
+- The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
 
 ## Done
 
@@ -919,3 +922,9 @@ The drowned kitchen's night shift now has a cook. Once a night, after ten, a tal
 Whoever walks within seven cells of it meets it. A diver with Cooking 12 or more is let stand beside it: it nods without turning round, leaves a lavish plate, teaches a great deal of cooking (2000 experience) and they are proud of it (+8 for six days, with a letter).
 Anybody else finds nobody there, only the plate, still warm, and the fire turned down (-3 for a day).
 If nobody goes near it by morning it is simply gone and the plate is there, as before. If every stove is near a diver, the plate is left with nobody seen, as in round 606.
+
+### Round 609, Sealed jars from the drowned kitchen
+Each drowned kitchen dresser now holds a second thing: once its recipe card has been found, a diver searching it again (half the card's chance) brings out a sealed jar from the back of a shelf, one a dresser (new item OS_PitPickleJar, with its own icon).
+The red wax will not give at the cesspit's pressure: the jar can only be opened on the surface (CompUseEffect_PitPickleJar).
+Opened, it is three to six of one cesspit creature, pickled in brine, from a layer's biome of a season that is not the current one, fresh as if just caught. The letter gives the old brown-ink label (creature, biome, season) and says when that creature can next be caught.
+A jar is not a sighting: the pit log does not count what is in it, so the collector cannot be paid twice.

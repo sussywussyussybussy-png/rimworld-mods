@@ -31,6 +31,7 @@ namespace OpenSeas
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
+        public List<int> jars = new List<int>();                            // dressers that have given up their sealed jar (round 609)
         public List<int> cards = new List<int>();                           // dressers whose recipe card has been found (round 607)
         public int plateNight = -1;                                         // the drowned kitchen's night shift (round 606)
         public List<int> lookedInto = new List<int>();                      // divers the open eye has looked into (round 602)
@@ -65,6 +66,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref plateNight, "osPlateNight", -1);
             Scribe_Values.Look(ref shelved, "osShelved", false);
             Scribe_Collections.Look(ref cards, "osCards", LookMode.Value);
+            Scribe_Collections.Look(ref jars, "osJars", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
@@ -74,6 +76,7 @@ namespace OpenSeas
                 if (gazed == null) gazed = new Dictionary<int, int>();
                 if (picked == null) picked = new List<int>();
                 if (cards == null) cards = new List<int>();
+                if (jars == null) jars = new List<int>();
                 if (inspired == null) inspired = new List<int>();
                 if (lookedInto == null) lookedInto = new List<int>();
             }

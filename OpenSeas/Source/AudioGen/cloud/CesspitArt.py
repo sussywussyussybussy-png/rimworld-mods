@@ -941,6 +941,23 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
+def picklejar():
+    # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
+    # and a paper label in brown ink
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([34, 28, 94, 116], 14, fill=(150, 190, 120, 200), outline=OUTLINE, width=4)        # the jar and its brine
+    d.ellipse([46, 50, 84, 92], outline=(236, 226, 206, 255), width=9)                                     # something curled up
+    d.polygon([(80, 52), (92, 44), (88, 60)], fill=(236, 226, 206, 255), outline=OUTLINE)                   # its tail
+    d.ellipse([50, 80, 56, 86], fill=OUTLINE)                                                              # its eye
+    for k in range(5):
+        d.line([(40 + k * 4, 104 - k * 9), (40 + k * 4, 100 - k * 9)], fill=(220, 240, 200, 200), width=2)   # a sprig of something
+    d.rectangle([40, 96, 88, 110], fill=(236, 222, 186, 255), outline=(120, 90, 60, 255), width=2)        # the label
+    d.line([(46, 103), (82, 103)], fill=(120, 70, 40, 255), width=2)
+    d.rounded_rectangle([30, 14, 98, 32], 6, fill=(150, 40, 40, 255), outline=OUTLINE, width=4)            # the wax over the lid
+    d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
+    im.save(OUT + 'PitPickleJar.png')
+
 FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook']
 
 def features():
@@ -952,5 +969,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

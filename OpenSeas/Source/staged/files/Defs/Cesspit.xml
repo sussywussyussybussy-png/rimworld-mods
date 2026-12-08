@@ -7195,6 +7195,41 @@
   </ThingDef>
 
   <!-- round 602: roe, from two of the rare visitors (PitKeepsakes) -->
+  <!-- round 609: a sealed jar from a drowned kitchen dresser (PitKitchen) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPickleJar</defName>
+    <label>sealed jar from the drowned kitchen</label>
+    <description>A tall jar from the back of a drowned kitchen dresser, its lid under a thick seal of red wax, and in green brine inside, something pale, curled up, perfectly kept. The label is in faded brown ink. The wax will not give at the pressure down in the cesspit; on the surface it will.\n\nOpened, it is a few of a cesspit creature, pickled in a season that is not this one: fresh, as if just caught.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPickleJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>1.2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Cut the wax and open the jar</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitPickleJar</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>

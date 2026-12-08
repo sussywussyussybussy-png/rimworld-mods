@@ -11,10 +11,14 @@
 //    stoves. A diver who stands at one searches it (one chance in four every few seconds) and finds an old recipe card:
 //    the pit sushi counter learns one creature's next dish, as if Bank had imagined it (PitImagine.FromCard). Each
 //    dresser has one card.
+//    Round 609: once its card is gone, a dresser searched again gives up a sealed jar from the back of a shelf
+//    (OS_PitPickleJar), one a dresser. The seal will not give at the pressure down here: opened on the surface, it is a
+//    pit creature pickled in a season that is not this one (CompUseEffect_PitPickleJar, below).
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -23,6 +27,7 @@ namespace OpenSeas
     {
         public const string Key = "Kitchen", Stove = "OS_PitFeature_Stove", Turtle = "Fish_Pit_StockpotTurtle", Shelf = "OS_PitFeature_RecipeShelf";
         public const int Shelves = 4;
+        public const string Jar = "OS_PitPickleJar";
         public const float SearchChance = 0.25f;
         public const float Lesson = 30f, Smell = 8f, LavishChance = 0.2f;
 
@@ -82,7 +87,18 @@ namespace OpenSeas
                 for (int i = 0; i < shelves.Count; i++)
                 {
                     Thing s = shelves[i];
-                    if (mem.cards.Contains(s.thingIDNumber) || !s.Position.InHorDistOf(p.Position, 1.5f)) continue;
+                    if (!s.Position.InHorDistOf(p.Position, 1.5f)) continue;
+                    if (mem.cards.Contains(s.thingIDNumber))
+                    {
+                        if (mem.jars.Contains(s.thingIDNumber) || !Rand.Chance(SearchChance * 0.5f)) continue;
+                        mem.jars.Add(s.thingIDNumber);
+                        ThingDef jar = DefDatabase<ThingDef>.GetNamedSilentFail(Jar);
+                        if (jar == null) continue;
+                        Thing t = ThingMaker.MakeThing(jar);
+                        if (GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near))
+                            Messages.Message(p.LabelShort + " reaches to the back of a drowned dresser's shelf and brings out a jar that is still sealed, with something pale curled up in it. The wax will not give down here.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+                        return;
+                    }
                     if (!Rand.Chance(SearchChance)) break;
                     mem.cards.Add(s.thingIDNumber);
                     ThingDef fish = PitImagine.Get.FromCard(p);
@@ -179,6 +195,57 @@ namespace OpenSeas
             cook.Destroy(DestroyMode.Vanish);
             Thing plate = Plate(map, at, Rand.Chance(LavishChance));
             if (plate != null) Messages.Message("Morning in the drowned kitchen. Whoever was at the far stoves has gone, and left a plate: " + Find.ActiveLanguageWorker.WithIndefiniteArticle(plate.def.label) + ", still warm.", new LookTargets(plate), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+
+    // A SEALED JAR (round 609): opened on the surface, a pit creature pickled in another season: a few of its kind, in
+    // brine, from a layer's biome of a season that is not this one (or, failing that, of any season). Pickling keeps
+    // them, so they come out fresh. A jar is not a sighting: the pit log does not count it.
+    public class CompUseEffect_PitPickleJar : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            Map m = parent.MapHeld;
+            if (m == null || m != CesspitDiving.Surface()) return "The wax will not give at this pressure; only on the surface.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            if (usedBy == null || !usedBy.Spawned) return;
+            int now = PitBiomes.SeasonNow();
+            var other = new List<KeyValuePair<PitBiome, ThingDef>>();
+            var any = new List<KeyValuePair<PitBiome, ThingDef>>();
+            for (int i = 0; i < PitBiomes.All.Count; i++)
+            {
+                PitBiome b = PitBiomes.All[i];
+                if (b.Stratum || b.season < 0) continue;
+                for (int k = 0; k < 2; k++)
+                {
+                    string[] r = k == 0 ? b.day : b.night;
+                    for (int j = 0; j < r.Length; j++)
+                    {
+                        ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(r[j]);
+                        if (d == null || !CesspitFish.IsPitFish(d)) continue;
+                        var e = new KeyValuePair<PitBiome, ThingDef>(b, d);
+                        any.Add(e);
+                        if (b.season != now) other.Add(e);
+                    }
+                }
+            }
+            List<KeyValuePair<PitBiome, ThingDef>> pool = other.Count > 0 ? other : any;
+            if (pool.Count == 0) return;
+            KeyValuePair<PitBiome, ThingDef> pick = pool.RandomElement();
+            Thing fish = ThingMaker.MakeThing(pick.Value);
+            fish.stackCount = Mathf.Clamp(Rand.RangeInclusive(3, 6), 1, pick.Value.stackLimit);
+            GenPlace.TryPlaceThing(fish, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            string season = PitBiomes.SeasonName(pick.Key.season);
+            Find.LetterStack.ReceiveLetter("A pickled " + pick.Value.label,
+                usedBy.LabelShort + " has cut the wax off the jar from the drowned kitchen. The brine smells of dill and of the bottom of the sea, and in it, curled up and perfectly kept, are " + fish.stackCount + " " + Find.ActiveLanguageWorker.Pluralize(pick.Value.label) + ".\n\nThe label is in the same old brown hand as the recipe cards: \"" + pick.Value.LabelCap + ", " + pick.Key.name + ", " + season + ".\""
+                + (pick.Key.season != now ? " It is " + PitBiomes.SeasonName(now) + " now; nobody can catch these in the cesspit until " + season + " comes round again." : "")
+                + "\n\nThey are fresh, as if just caught. A jar is not a sighting: the pit log does not count them.",
+                LetterDefOf.PositiveEvent, new LookTargets(fish));
         }
     }
 }
