@@ -13022,6 +13022,11 @@ namespace OpenSeas
                         Messages.Message(diner.LabelShort + (critic ? ", the critic," : ", a magnate,") + " has signed the scroll of names beside \"" + dishName + "\". A signed name is worth two points of beauty.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 if (noted && trick.Length > 0) scrollWorld.TrickShown(dishName, Map);
                 if (noted && signs) Building_FameScroll.Signed(dishName);      // SIGNED IN GOLD: the first presses the seal
+                if (!noted && signs && scrollWorld != null && !dishName.NullOrEmpty() && scrollWorld.LateSign(dishName, diner.LabelShort + (critic ? ", the critic" : ", a magnate")))      // THE SECOND PLATE SIGNS (BarProgress.cs)
+                {
+                    Messages.Message(diner.LabelShort + (critic ? ", the critic," : ", a magnate,") + " has eaten a later plate of \"" + dishName + "\" and signed the scroll of names beside it all the same. A signed name is worth two points of beauty.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    Building_FameScroll.Signed(dishName);
+                }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
             try

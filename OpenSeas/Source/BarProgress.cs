@@ -169,6 +169,19 @@ namespace OpenSeas
             return true;
         }
 
+        // THE SECOND PLATE SIGNS (LateSign, from Building_SushiBar.Finished): a name on the scroll whose first plate was
+        // eaten by an ordinary diner may still be signed by the critic or a magnate who later eats a plate of it for five
+        // stars. The note gains ", signed by X, the critic (or a magnate), on a later plate", worth the same as any
+        // signature (and the gold, and the seal, if it is the first). Once signed, a name is not signed again.
+        public bool LateSign(string name, string signer)
+        {
+            if (name.NullOrEmpty() || famed == null || famedNote == null) return false;
+            int at = famed.LastIndexOf(name);
+            if (at < 0 || at >= famedNote.Count || famedNote[at].NullOrEmpty() || famedNote[at].Contains(SignedMark)) return false;
+            famedNote[at] = famedNote[at] + SignedMark + signer + ", on a later plate";
+            return true;
+        }
+
         // THE DINER SIGNS TOO: how many names on the scroll carry a signature (the note says "signed by").
         public const string SignedMark = ", signed by ";
         public int FameSigned()
