@@ -566,6 +566,8 @@ namespace OpenSeas
                 }
                 string trimmings = Building_SushiBar.TrimmingsLine(map);       // TRIMMINGS ON ORDER
                 if (trimmings != null) lines.Add(trimmings);
+                string grudge = Grudge.Line(map);                 // THE GRUDGE (Grudge.cs)
+                if (grudge != null) lines.Add(grudge);
                 // the talk of the town: the dish somebody will come for, how long the talk lasts, and whether there is a plate
                 foreach (Building_SushiBar talkBar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                 {
