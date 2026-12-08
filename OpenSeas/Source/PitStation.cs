@@ -9,6 +9,11 @@
 //    who stands under a departures board (within Reach) ReadLooks looks reads it, once a dive each: it tells the hour.
 //    At that hour the train comes in, once a dive (trainCame): a letter; and every diver standing on a platform, within
 //    Platform of a board, sees it ("saw the drowned train come in", +4).
+//  - TICKETS, PLEASE (round 721). By day a porter crab hands a platform ticket (OS_PitPlatformTicket) to a diver who
+//    stands beside it (within Reach) PorterLooks looks, once a dive each, taking Fare silver if the diver carries it and
+//    waving them through on trust if not. At night the guard shark checks tickets (Ticketed, from PitHunt): a diver
+//    carrying one has it punched, used up, the first time the guard would have hunted them, and the guard leaves them
+//    be for the rest of that dive (punched). Without one, it hunts as before.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -20,6 +25,8 @@ namespace OpenSeas
     public static class PitStation
     {
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
+        public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
+        public const int PorterLooks = 2, Fare = 5;
         public const float Reach = 2f, Platform = 5f;
         public const int ReadLooks = 2, TrainFrom = 6, TrainTo = 22;
         static readonly string[] Places = { "Lowmarsh", "Saltings Halt", "Fathom Junction", "Undertown", "Bellwether", "Kelp Street", "the Sunken Quay", "Grey Haven Sidings" };
@@ -49,11 +56,76 @@ namespace OpenSeas
                 int now = GenLocalDate.HourOfDay(map);
                 Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + Places[Rand.Range(0, Places.Length)].ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+            Porters(map, mem);
             if (!mem.trainCame && GenLocalDate.HourOfDay(map) == mem.trainHour)
             {
                 mem.trainCame = true;
                 Train(map, boards);
             }
+        }
+
+        // ---------------------------------------------------------------- tickets, please (round 721)
+        static void Porters(Map map, PitMapMemory mem)
+        {
+            ThingDef ticket = DefDatabase<ThingDef>.GetNamedSilentFail(TicketDef);
+            if (ticket == null) return;
+            var porters = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == PorterDef) porters.Add(f);
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || mem.ticketGiven.Contains(p.thingIDNumber)) continue;
+                Pawn porter = null;
+                for (int i = 0; i < porters.Count; i++) if (porters[i].Position.InHorDistOf(p.Position, Reach)) { porter = porters[i]; break; }
+                if (porter == null) { mem.porterNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.porterNear.TryGetValue(p.thingIDNumber, out n);
+                mem.porterNear[p.thingIDNumber] = ++n;
+                if (n < PorterLooks) continue;
+                mem.porterNear.Remove(p.thingIDNumber);
+                mem.ticketGiven.Add(p.thingIDNumber);
+                bool paid = Pay(p);
+                Thing t = ThingMaker.MakeThing(ticket);
+                if (!p.inventory.innerContainer.TryAdd(t)) { GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near); }
+                MoteMaker.ThrowText(porter.DrawPos, map, "*clip*", 3f);
+                Messages.Message("A porter crab on the platform of the drowned railway station has clipped a platform ticket in one claw and held it out to " + p.LabelShort + (paid ? ", and taken " + Fare + " silver for it with the other." : ", and, " + p.LabelShort + " having no silver on them, waved them through on trust.") + " The guard shark checks tickets at night.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        static bool Pay(Pawn p)
+        {
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def != ThingDefOf.Silver || held[i].stackCount < Fare) continue;
+                held[i].SplitOff(Fare).Destroy(DestroyMode.Vanish);
+                return true;
+            }
+            return false;
+        }
+
+        // From PitHunt: the guard shark does not turn on a diver whose ticket it has punched this dive, and punches one
+        // (using it up) the first time it would have.
+        public static bool Ticketed(Pawn d, FishPawn f, Map map)
+        {
+            if (f == null || f.Fish == null || f.Fish.defName != GuardDef || d == null || d.inventory == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            if (mem.punched.Contains(d.thingIDNumber)) return true;
+            ThingOwner held = d.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != TicketDef) continue;
+                held[i].SplitOff(1).Destroy(DestroyMode.Vanish);
+                mem.punched.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*tickets, please*", 4f);
+                Messages.Message("The guard shark has come gliding along the platform at " + d.LabelShort + ", stopped, and looked at them, and " + d.LabelShort + " held up a platform ticket. It punched it, click, with one tooth, and went on by. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                return true;
+            }
+            return false;
         }
 
         static string Hour(int h) { return (h < 10 ? "0" : "") + h + ":00"; }

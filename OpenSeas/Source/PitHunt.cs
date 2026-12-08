@@ -179,6 +179,7 @@ namespace OpenSeas
                     if (!d.Position.InHorDistOf(f.Position, sight) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
+                    if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard shark (round 721)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

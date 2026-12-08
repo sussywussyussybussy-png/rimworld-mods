@@ -10858,6 +10858,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 721: a platform ticket from the drowned railway station (PitStation) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPlatformTicket</defName>
+    <label>platform ticket</label>
+    <description>A stiff little card ticket from the drowned railway station, buff coloured with a green stripe, printed PLATFORM and a date long gone. A porter crab hands one to any diver who stands by it a while, and takes five silver for it if the diver has silver on them.\n\nThe guard shark that walks the platforms at night checks tickets. A diver carrying one has it punched, and the guard leaves them be for the rest of that dive. A punched ticket is used up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPlatformTicket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>2</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>
