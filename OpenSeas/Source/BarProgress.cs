@@ -1359,6 +1359,9 @@ namespace OpenSeas
         }
 
         public const int ScrollNames = 10;
+        // ASKED FOR BY NAME (SushiBar.cs): any scroll of names in the bar's decor reach, however few names are on it.
+        public static bool ScrollInReach(Building_SushiBar bar) { return Near(bar, "OS_FameScroll"); }
+
         public static bool ScrollNear(Building_SushiBar bar)
         {
             BarWorld w = BarWorld.Get;

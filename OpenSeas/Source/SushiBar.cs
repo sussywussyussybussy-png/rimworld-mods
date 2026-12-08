@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// ASKED FOR BY NAME (ScrollPick; in Serve, straight after a request the bar is answering). A diner at a bar with the
+// scroll of names in its reach has read it while they waited. If a plate of a name written on it is in the stock,
+// they ask for it, and are served it before any other plate, whatever their taste: a signed name first, then the
+// newest on the scroll, then the finest plate of it. Not the critic, a rival's plant or a reviewer who wrote ahead
+// (they have their own reasons), and not at a banquet. A note over them says which name they asked for.
+//
 // THE WHALE-OIL LAMP (leviathan round 500; Building_BarLantern, OS_WhaleOil, OS_RenderWhaleOil; OilLampNear; in
 // WakeOwls and Finished; BarMap.DrawLateLanterns; OS_DreamtOfTheDeep). The Devil Whale's sashimi can be rendered
 // down at a stove or a campfire into a jar of whale oil. Poured into a paper lantern (its "Fill with whale oil"
@@ -8320,6 +8326,29 @@ namespace OpenSeas
             return found;
         }
 
+        // ASKED FOR BY NAME: a plate of a name on the scroll, for a diner who has read it; null if none.
+        Thing ScrollPick(Pawn diner, List<Thing> stock)
+        {
+            if (diner == null || Critic.Is(diner) || Rival.Is(diner) || Reviewers.Is(diner)) return null;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.famed == null || w.famed.Count == 0 || !BarProgress.ScrollInReach(this)) return null;
+            Thing best = null; int bestScore = -1;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                CompDish c = stock[i].TryGetComp<CompDish>();
+                if (c == null || c.name.NullOrEmpty()) continue;
+                int at = w.famed.LastIndexOf(c.name);
+                if (at < 0) continue;
+                string note = w.NoteOf(at);
+                QualityCategory q;
+                int score = (note != null && note.Contains(BarWorld.SignedMark) ? 10000 : 0) + at * 10 + (stock[i].TryGetQuality(out q) ? (int)q : 2);
+                if (score > bestScore) { bestScore = score; best = stock[i]; }
+            }
+            if (best != null && diner.Spawned)
+                MoteMaker.ThrowText(diner.DrawPos, Map, "Asked for by name: \"" + best.TryGetComp<CompDish>().name + "\"", new Color(1f, 0.9f, 0.6f), 4f);
+            return best;
+        }
+
         // THE WHALE-OIL LAMP: a lantern by this bar burning whale oil, or null.
         public Building_BarLantern OilLampNear()
         {
@@ -11364,6 +11393,11 @@ namespace OpenSeas
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
+            if (pick == null && !BanquetOn)
+            {
+                try { pick = ScrollPick(diner, stock); }        // ASKED FOR BY NAME
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] asked for by name: " + e, 81223924); }
+            }
             if (pick == null && !BanquetOn)
             {
                 // REVIEWERS: the dish they wrote ahead for, the best plate of it
