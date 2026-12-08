@@ -8855,7 +8855,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitPocketWatch</defName>
     <label>grandfather's watch</label>
-    <description>A heavy gold pocket watch, its case worn smooth, found inside the grandfather from the drowned clockworks, who must have swallowed it a very long time ago. It is still going. It keeps a time nobody can match to any clock up here.\n\nWound and clicked shut at home, once, it stops time: everything hostile on the map is held where it stands for about an hour. Then the watch stops for good.</description>
+    <description>A heavy gold pocket watch, its case worn smooth, found inside the grandfather from the drowned clockworks, who must have swallowed it a very long time ago. It is still going. It keeps a time nobody can match to any clock up here.\n\nWound and clicked shut at home, once, it stops time: everything hostile on the map is held where it stands for about an hour. Then the watch stops for good, unless the grandfather himself sets it going again.\n\nThe grandfather may give it to whoever wound his clock, if they find him.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPocketWatch</texPath>

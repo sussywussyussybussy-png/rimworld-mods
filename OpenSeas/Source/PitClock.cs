@@ -15,6 +15,11 @@
 //    clicked shut at home, once, it stops time on that map: everything hostile there is held where it stands for about
 //    an hour (stunned), and the colonists, who are not, feel it. Then it stops for good, and is only a lovely old watch
 //    (it is not used up: it keeps its value, but will not stop time again; CompPitPocketWatch.spent).
+//  - THE GRANDFATHER, ALIVE (round 662, Grandfather). While the grandfather is on the layer, alive, a diver who comes
+//    within three steps of him: if they carry a stopped watch of his (CompPitPocketWatch.spent), he takes it, opens it,
+//    turns something inside with one claw, and hands it back going again (it will stop time once more); otherwise, if
+//    the clock has struck this dive (somebody wound it: he approves), he gives them his own watch, once a dive
+//    (PitMapMemory.grandfatherGave): the watch without the butchering.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -37,6 +42,8 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             Cuckoos(map, mem);
+            try { Grandfather(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather: " + e, 81224055); }
             if (mem.strikes >= MaxStrikes) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
             if (def == null) return;
@@ -80,6 +87,43 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\\n\\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
             else
                 Messages.Message("The drowned clock has struck again, and time has stopped for everything on the layer but the divers, for about an hour." + left, new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string GrandfatherDef = "Fish_Pit_Grandfather";
+
+        // the grandfather sets a stopped watch going, or gives his own to whoever wound his clock (round 662)
+        static void Grandfather(Map map, PitMapMemory mem)
+        {
+            FishPawn g = null;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == GrandfatherDef) { g = f; break; }
+            }
+            if (g == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Position.InHorDistOf(g.Position, 3f) || p.inventory == null) continue;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                for (int i = 0; i < inv.Count; i++)
+                {
+                    CompPitPocketWatch w = inv[i].TryGetComp<CompPitPocketWatch>();
+                    if (w == null || !w.spent) continue;
+                    w.spent = false;
+                    MoteMaker.ThrowText(g.DrawPos, map, "*tick*", 3f);
+                    Messages.Message("The grandfather has looked at the stopped watch " + p.LabelShort + " is carrying, and held out a flipper for it, and opened it, and turned something inside with one claw, very carefully, and handed it back. It is going again. It will stop time once more.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                if (mem.strikes == 0 || mem.grandfatherGave) continue;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(WatchDef);
+                if (def == null) return;
+                mem.grandfatherGave = true;
+                Thing t = ThingMaker.MakeThing(def);
+                if (!inv.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(g.DrawPos, map, "*nods*", 3f);
+                Messages.Message("The grandfather has come slowly over to " + p.LabelShort + ", and looked at them for a long time, the way you look at someone who has wound your clock for you. Then he coughed up a gold pocket watch, still going, and pushed it over to them with his nose. It will stop time once, at home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // on the hour at night, the cuckoo eels

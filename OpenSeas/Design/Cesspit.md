@@ -483,6 +483,7 @@ What it means for the build:
 - A pocket watch from the grandfather that stops time once at home.
 - The pendulum: stand under it at the wrong moment.
 - A stopped watch taken back down to the clockworks and set going again by the grandfather.
+- The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
 
 ## Done
 
@@ -1306,3 +1307,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The grandfather's watch: butchering the grandfather (the clockworks' rare visitor) gives a gold pocket watch he swallowed long ago, still going (OS_PitPocketWatch, new item and art, worth 400), and 4 gold (PitKeepsakes).
 - Used at home ("Wind the watch and stop time"), once: every hostile pawn on that map is stunned for about an hour, and the colonists get "the clock struck and time stopped". A message counts what froze.
 - The watch is not used up: it stops for good (CompPitPocketWatch.spent, saved; label "(stopped)"), keeps its value and Beauty 6, and can't be used again.
+
+### Round 662, The grandfather, alive
+- The grandfather, alive (PitClock.Grandfather, ErrorOnce 81224055): a diver who comes within three steps of the living grandfather on the clockworks layer...
+- ...carrying a stopped watch of his: he sets it going again (CompPitPocketWatch.spent cleared), so it can stop time once more. A message.
+- ...otherwise, if the clock has struck this dive: he gives them his own watch, into their pocket, once a dive (PitMapMemory.grandfatherGave). The watch without butchering him.
+- The watch's description now says both.
