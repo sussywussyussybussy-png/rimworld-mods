@@ -1540,6 +1540,16 @@ def spongehermit_top(p): coralback_top(p, C('e8e2cc'), C('c87a40'), False, C('f8
 BARNACLE_SHARK = dict(skin=C('5c625a'), belly=C('d8dad4'), scars=C('d4ceb8'))
 SCALE['Fish_Pit_LanternWhaleShark'] = 0.36
 
+# ---- rare visitors, part four (round 581): every layer place has one now
+ARGONAUT = dict(shell=C('f4f0e6'), foot=C('d89a8a'), band=C('e4dcc8'))
+PEARL_DRAGON = dict(body=C('ece6e8'), band=C('b8c8e8'), crest=C('f4c8dc'), iris=C('e060a0'), spots=True)
+PRISM_CUTTLE = dict(body=C('a0e0d0'), band=C('e070c0'), fin=C('f0f070', 220))
+HALLUCIGENIA = dict(body=C('e0a890'), joint=C('a86850'), thick=1.6)
+WISHING_STAR = dict(body=C('f0b040'), bump=C('fff0b0'), glow=C('ffd060'))
+LEVIATHAN_CALF = dict(body=C('4a3e30'), band=C('d0a030'), crest=C('f0c860'), iris=C('fff0a0'), glow=C('ffd060'))
+MOON_HARE = dict(body=C('c8c8cc'), cerata=C('a8a8b0'), tip=C('ececf0'), edge=C('ffffff'))
+TOOTH_FAIRY = dict(skin=C('f4f4f0'), belly=C('ffffff'), fin=C('e8eef8', 200), lobes=True)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1764,6 +1774,14 @@ ALL = {
     'Fish_Pit_PickledPlesiosaur': (lambda p: longneck_top(p, PICKLED), lambda p: longneck_side(p, PICKLED)),
     'Fish_Pit_SpongeHermit': (spongehermit_top, None),
     'Fish_Pit_BarnacleShark': (lambda p: shark_top(p, **BARNACLE_SHARK), lambda p: shark_side(p, **BARNACLE_SHARK)),
+    'Fish_Pit_PaperArgonaut': (lambda p: snail_top(p, **ARGONAUT), lambda p: snail_side(p, **ARGONAUT)),
+    'Fish_Pit_PearlDragon': (lambda p: rimeserpent(p, False, **PEARL_DRAGON), lambda p: rimeserpent(p, True, **PEARL_DRAGON)),
+    'Fish_Pit_PrismCuttle': (lambda p: cuttle_top(p, **PRISM_CUTTLE), lambda p: cuttle_side(p, **PRISM_CUTTLE)),
+    'Fish_Pit_Hallucigenia': (lambda p: seaspider_top(p, **HALLUCIGENIA), None),
+    'Fish_Pit_WishingStar': (lambda p: star_top(p, **WISHING_STAR), None),
+    'Fish_Pit_LeviathanCalf': (lambda p: rimeserpent(p, False, **LEVIATHAN_CALF), lambda p: rimeserpent(p, True, **LEVIATHAN_CALF)),
+    'Fish_Pit_MoonHare': (lambda p: nudibranch_top(p, **MOON_HARE), None),
+    'Fish_Pit_ToothFairy': (lambda p: bonyfish_top(p, **TOOTH_FAIRY), lambda p: bonyfish_side(p, **TOOTH_FAIRY)),
 }
 
 def render(name):

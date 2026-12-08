@@ -314,10 +314,13 @@ What it means for the build:
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
 - Rare visitors for the strata below the unbottom, which change every dive anyway, so theirs could be rarer still (one in twenty).
-- The drifting eye sees everything: while it is on the layer, nothing within 12 cells of it can hide (ambushers are shown).
 - The looking-glass ray shows a diver their own face: a small mood either way, by their beauty.
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
 - The barnacle shark's harpoons: butchering it gives an old harpoon with a name carved on it, a weapon with a story.
+- The tooth fairy's coin: butchering it gives a single silver coin (a few silver) every time.
+- The wishing star's wish: a colonist who touches (hunts or hauls) one gets a random small good thing: an inspiration, a mood, a bit of luck.
+- The leviathan calf's mother: kill the calf and the next dive to the leviathan's road always has an enraged leviathan waiting.
+- The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
 
 ## Done
 
@@ -754,3 +757,7 @@ Rare visitors for eight more places, with art (24 of 38 now have one): the brims
 The aurora siren sings: everyone within 20 cells who has not heard it in the last two days stops where they are and listens for a few seconds (not if drafted, downed or in a mental state) and gets "heard the aurora siren sing" (+8, 2 days); a message names the first listener.
 The blue whale is heard before it is seen: a message when it arrives on the shelf. The blue whale, the lantern whale shark and Steller's sea cow now count as something enormous (saw something enormous, +4).
 The longneck drawer takes colours (for the pickled plesiosaur).
+
+### Round 581, a rare visitor in every place, and the eye that sees
+Rare visitors for the last eight places, with art: every one of the 32 layer places now has its rare visitor (only the six strata below the unbottom have none yet). The paper argonaut (a small octopus in a paper-thin shell she made herself, whom the kraken's garden lets pass), the pearl dragon (a slender sea dragon with mother-of-pearl scales that steals the pearl beds' pearls), the prism cuttle (rippling in every colour; the prism caves), hallucigenia (the Cambrian creature first drawn upside down, walking across the fossil bed), the wishing star (a warm sea star glowing from inside among the fallen stars; touching one makes a wish), the leviathan calf (a curious, gentle young leviathan looking for its mother on the leviathan's road), the moon hare (a dog-sized grey sea hare with long ears, grazing the hollow moon's dust) and the tooth fairy (a little lace-finned fish carrying off the black maw's fallen teeth; there is always a silver coin in its belly).
+The drifting eye sees everything: a diver within 10 cells of it, in its sight, puts every creature on the layer (that is not hiding) into the Pit Log at once. And being looked at by it is unpleasant: "watched by the drifting eye" (-3, a day) for those in sight of it. (First tried as revealing hidden ambushers, but the unbottom has none, so dropped.)

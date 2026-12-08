@@ -87,6 +87,7 @@ namespace OpenSeas
                 if (n == "Fish_Pit_Bowhead" && !night) thought = "OS_PitThought_WhaleSong";
                 else if (night && Array.IndexOf(Sparkle, n) >= 0) thought = "OS_PitThought_SeaSparkle";
                 else if (Array.IndexOf(Giants, n) >= 0) thought = "OS_PitThought_SawGiant";
+                else if (n == "Fish_Pit_DriftingEye") thought = "OS_PitThought_Watched";
                 if (thought == null) continue;
                 Near(map, f.Position, SeeRange, thought);
             }

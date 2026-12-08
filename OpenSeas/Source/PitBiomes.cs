@@ -274,6 +274,15 @@ namespace OpenSeas
             { "BrineLake", "Fish_Pit_PickledPlesiosaur" },
             { "Sponges", "Fish_Pit_SpongeHermit" },
             { "Graveyard", "Fish_Pit_BarnacleShark" },
+            // round 581: every layer place has one now
+            { "Kraken", "Fish_Pit_PaperArgonaut" },
+            { "Pearl", "Fish_Pit_PearlDragon" },
+            { "Prism", "Fish_Pit_PrismCuttle" },
+            { "Fossil", "Fish_Pit_Hallucigenia" },
+            { "Starfall", "Fish_Pit_WishingStar" },
+            { "Leviathan", "Fish_Pit_LeviathanCalf" },
+            { "Hollow", "Fish_Pit_MoonHare" },
+            { "Maw", "Fish_Pit_ToothFairy" },
         };
 
         // The rare visitor of this place, or null.

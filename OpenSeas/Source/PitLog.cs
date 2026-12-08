@@ -24,6 +24,7 @@ namespace OpenSeas
         public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
         public int deepest;
         public const float Range = 10f;
+        public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
         static readonly int[] Marks = { 10, 25, 50, 75, 100 };
 
         public PitLog(Game g) { }
@@ -70,10 +71,20 @@ namespace OpenSeas
                 if (p != null && !p.Dead && !p.Downed && p.Faction == Faction.OfPlayer && p.RaceProps != null && p.RaceProps.Humanlike) ours.Add(p);
             }
             if (ours.Count == 0) return;
+            // THE DRIFTING EYE (round 581): a diver near it, in its sight, sees what it sees: everything on the layer
+            Pawn through = null;
+            for (int i = 0; i < pawns.Count && through == null; i++)
+            {
+                FishPawn e = pawns[i] as FishPawn;
+                if (e == null || e.Dead || !e.Spawned || e.Fish == null || e.Fish.defName != "Fish_Pit_DriftingEye") continue;
+                for (int j = 0; j < ours.Count; j++)
+                    if (ours[j].Position.InHorDistOf(e.Position, EyeRange) && GenSight.LineOfSight(ours[j].Position, e.Position, map)) { through = ours[j]; break; }
+            }
             for (int i = 0; i < pawns.Count; i++)
             {
                 FishPawn f = pawns[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null || Seen(f.Fish.defName) || !CesspitFish.IsPitFish(f.Fish) || PitAmbush.Hidden(f)) continue;
+                if (through != null) { See(f, through); continue; }
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];

@@ -53,6 +53,7 @@ namespace OpenSeas
             "Fish_Pit_BloombackDugong", "Fish_Pit_GoldenManta", "Fish_Pit_SnowballSunfish", "Fish_Pit_CrownedCrab", "Fish_Pit_GhostWhale", "Fish_Pit_ImmortalJelly", "Fish_Pit_PhoenixFish", "Fish_Pit_PhantomJelly",
             "Fish_Pit_StellerSeaCow", "Fish_Pit_GlassStag", "Fish_Pit_WhiteWaterBear", "Fish_Pit_BlueWhale", "Fish_Pit_Titanichthys", "Fish_Pit_AuroraSiren", "Fish_Pit_KettleOctopus", "Fish_Pit_AsphaltSturgeon",
             "Fish_Pit_BrimstoneHellbender", "Fish_Pit_ChoirmasterAngler", "Fish_Pit_LookingGlassRay", "Fish_Pit_DriftingEye", "Fish_Pit_LanternWhaleShark", "Fish_Pit_PickledPlesiosaur", "Fish_Pit_SpongeHermit", "Fish_Pit_BarnacleShark",
+            "Fish_Pit_PaperArgonaut", "Fish_Pit_PearlDragon", "Fish_Pit_PrismCuttle", "Fish_Pit_Hallucigenia", "Fish_Pit_WishingStar", "Fish_Pit_LeviathanCalf", "Fish_Pit_MoonHare", "Fish_Pit_ToothFairy",
         };
 
         // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
@@ -310,6 +311,14 @@ namespace OpenSeas
                 case "Fish_Pit_PickledPlesiosaur": return i == 0 ? "jaws" : "flippers";
                 case "Fish_Pit_SpongeHermit": return i == 0 ? "claws" : "legs";
                 case "Fish_Pit_BarnacleShark": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_PaperArgonaut": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_PearlDragon": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_PrismCuttle": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_Hallucigenia": return i == 0 ? "mouth" : "spines";
+                case "Fish_Pit_WishingStar": return i == 0 ? "mouth" : "arms";
+                case "Fish_Pit_LeviathanCalf": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_MoonHare": return i == 0 ? "mouth" : "foot";
+                case "Fish_Pit_ToothFairy": return i == 0 ? "mouth" : "wings";
                 case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";

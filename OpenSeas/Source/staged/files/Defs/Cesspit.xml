@@ -425,6 +425,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Watched</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched by the drifting eye</label>
+        <description>It turned and looked at me. Just looked. For a moment I could see everything it could see, every fish on the layer, all at once. I wish I hadn't.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5149,7 +5161,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DriftingEye</defName>
     <label>drifting eye</label>
-    <description>An eye. A single eye as big as a barrel, white, red-veined, with a black pupil, trailing thin threads beneath it, that drifts up out of the unbottom now and then and turns slowly to look at each diver in turn. It does nothing else. Nobody likes it.\n\nFound nowhere but the cesspit. Rubbery, salty, and all of it looks at you from the plate. Few will eat it twice.</description>
+    <description>An eye. A single eye as big as a barrel, white, red-veined, with a black pupil, trailing thin threads beneath it, that drifts up out of the unbottom now and then and turns slowly to look at each diver in turn. It does nothing else. Nobody likes it; but a diver near it sees, for a moment, everything it sees, every creature on the layer.\n\nFound nowhere but the cesspit. Rubbery, salty, and all of it looks at you from the plate. Few will eat it twice.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DriftingEye</texPath>
     </graphicData>
@@ -5200,6 +5212,102 @@
     <description>A great grey shark older than any of the ships in the graveyard, grown over with barnacles, with the broken shafts of old harpoons still in its back. Sailors' stories say it sank half of them. Now and then it comes back to the ship graveyard to look at them, and it hunts divers there.\n\nFound nowhere but the cesspit. Tough, strong meat; the old harpoons come out of it, and one of them has a name carved on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarnacleShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>280.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PaperArgonaut</defName>
+    <label>paper argonaut</label>
+    <description>A small octopus that makes her own shell, round, white and as fine as paper, and lives in it with her eggs, creeping along on her folded arms like a snail. Now and then one comes drifting through the kraken's garden, and the great tentacles there curl away from her and let her pass, as if she were one of their own.\n\nFound nowhere but the cesspit. Sweet and tender; the paper shell is kept, so thin the light comes through it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaperArgonaut</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>210.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PearlDragon</defName>
+    <label>pearl dragon</label>
+    <description>A slender little sea dragon with scales of mother-of-pearl, pink and blue and white as they turn, that comes now and then to the pearl beds and goes from clam to clam taking their pearls. It keeps them somewhere. Nobody has found where.\n\nFound nowhere but the cesspit. Rich, sweet and delicate; its scales come away like pearl buttons, and are sold as such.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PearlDragon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PrismCuttle</defName>
+    <label>prism cuttle</label>
+    <description>A cuttlefish whose skin splits the light like the prism caves themselves, rippling in every colour there is, faster than the eye can follow. When it comes to the caves, now and then, divers who watch it too long see colours afterwards that have no names.\n\nFound nowhere but the cesspit. Tender and sweet, and the ink is every colour too; it is used to write menus.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrismCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>260.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hallucigenia</defName>
+    <label>hallucigenia</label>
+    <description>A creature so strange the first people to find it in stone drew it upside down: a thin, jointed body as long as an arm walking on seven pairs of long legs, with tall spines along its back and a head nobody could tell from its tail. Now and then a living one comes out across the fossil bed.\n\nFound nowhere but the cesspit. Mostly spines, and very little meat; but it is older than meat, and the cooks fight over it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hallucigenia</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>250.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WishingStar</defName>
+    <label>wishing star</label>
+    <description>A sea star that is not a sea star: it is warm, it glows like a coal from inside, and where it crawls over the silver dust of the fallen stars it leaves a faint shining track. Divers who touch one say they made a wish without meaning to.\n\nFound nowhere but the cesspit. Hardly food at all; but whoever eats a piece is very lucky, or so they all say.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishingStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeviathanCalf</defName>
+    <label>leviathan calf</label>
+    <description>A young leviathan, only as long as a boat, gold-banded and bright-eyed, that comes down the leviathan's road now and then as if looking for its mother. It is curious and it is gentle, and it follows divers about. What its mother would do to anyone who hurt it, nobody wants to find out.\n\nFound nowhere but the cesspit. Tender, gold-fatted meat like nothing else; and the guilt of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeviathanCalf</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonHare</defName>
+    <label>moon hare</label>
+    <description>A sea hare, a soft round sea slug as big as a dog, pale grey as the hollow moon's dust, with two long tall feelers on its head like a hare's ears. Now and then one hops slowly across the craters on its broad foot and grazes the dust, and it does not hurry for anyone.\n\nFound nowhere but the cesspit. Soft and mild like custard; its purple ink is dye for the finest cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonHare</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>220.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ToothFairy</defName>
+    <label>tooth fairy</label>
+    <description>A little white fish with fins like lace wings, that flits now and then among the black maw's great teeth and carries off any that fall, one at a time, held in its mouth. The maw's floor is never littered. Where it takes them is a mystery.\n\nFound nowhere but the cesspit. Light, sweet and almost nothing to it; and there is always a little silver coin in its belly, nobody knows why.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToothFairy</texPath>
     </graphicData>
     <statBases>
       <MarketValue>280.0</MarketValue>
