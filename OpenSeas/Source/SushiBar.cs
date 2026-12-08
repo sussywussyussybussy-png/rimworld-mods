@@ -13113,6 +13113,8 @@ namespace OpenSeas
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
+            try { stars += PitFeast.Judge(def, ref why); }        // THE PIT'S RARE ONES ON THE MENU (PitFeast.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, in a review: " + e, 81223990); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING
@@ -13307,6 +13309,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            try { tip += PitFeast.Tip(def); }        // THE PIT'S RARE ONES: something to tell of
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS

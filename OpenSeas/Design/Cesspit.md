@@ -311,8 +311,9 @@ What it means for the build:
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
 - Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
 - Save the countdowns (a map component instead of static dictionaries) if the user finds them restarting after a load.
-- Diners at the pit bar who are served a rare visitor's dish tip far more, and the reviewers (Reviewers.cs) write about it.
 - A dish of the pumice puffer cooked badly (cook below 10) poisons; a dish of the snowball sunfish is served cold and never spoils.
+- A reviewer who writes ahead for a rare visitor's dish: they want the golden manta, and the colony has a week to find one.
+- The pit bar's "today's catch" board: names any rare visitor's dish in stock, and diners come from further for it.
 
 ## Done
 
@@ -797,3 +798,7 @@ The three descriptions say so.
 
 ### Round 591, eating the pit's rare ones
 Eating the pit's rare ones (PitFeast.cs, from the user's CompDish.PostIngested in Cooking.cs). A dish made from a rare visitor, whether its sea specialty (Specialties) or one of Bank's imagined dishes (PitImagine), does to whoever eats it what its tasting note promised: the immortal jelly "felt young again" (+10), the wishing star a wish (an inspiration, as when one is butchered), the aurora siren "humming all day" (+4), the drifting eye "it looked back from the plate" (-5), the phoenix fish "fire in the belly" (+4), the pacemaker jelly "a steady heart" (+4), the ghost whale "a cold meal" (-2), the leviathan calf "ate the calf" (-4, the guilt), the bookworm "tasted a story" (+3); any other rare visitor "ate something rare" (+5).
+
+### Round 592, rare dishes at the bar
+The pit's rare ones on the bar's menu (PitFeast.Judge and Tip, called from the user's review and tip code in SushiBar.cs, beside the reviewers' judgement). Any diner served a dish of a rare visitor marks it a star higher, and the review says so ("a dish of the golden manta, which hardly anybody alive has eaten"), and tips 30% more; the drifting eye's dish costs half a star instead ("it looked back at them all through it"). Reviewers get it too, so a rare dish is a way to win one over.
+Checked last round's open question: the cesspit's creatures are in FishKinds.All, so every one of them, rares included, has its own sea specialty dish, and eating one works as round 591 says.

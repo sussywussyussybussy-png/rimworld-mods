@@ -6,7 +6,12 @@
 //   the ghost whale: a cold meal (-2)                    the leviathan calf: ate the calf (-4, the guilt of it)
 //   the bookworm: tasted a story (+3)
 //   any other rare visitor: ate something rare (+5).
-// From CompDish.PostIngested (Cooking.cs). Not tested in the game. C# 5.
+// From CompDish.PostIngested (Cooking.cs).
+//
+// ON THE BAR'S MENU (round 592): a diner at the sushi bar served a dish of a rare visitor marks it a star higher
+// ("a dish of the golden manta, which hardly anybody alive has eaten") and tips 30% more; but the drifting eye's
+// dish costs half a star, for it looks back. From the bar's review (SushiBar.cs, beside the reviewers' judgement)
+// and its tip. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -38,6 +43,21 @@ namespace OpenSeas
             if (!n.StartsWith(PitImagine.DishPrefix)) return null;
             int u = n.IndexOf('_', PitImagine.DishPrefix.Length);     // OS_PitDish_<tier>_<creature>
             return u < 0 ? null : DefDatabase<ThingDef>.GetNamedSilentFail(n.Substring(u + 1));
+        }
+
+        public static float Judge(ThingDef dish, ref string why)
+        {
+            ThingDef c = CreatureOf(dish);
+            if (c == null || !PitBiomes.IsRare(c.defName)) return 0f;
+            if (c.defName == "Fish_Pit_DriftingEye") { why += ", though the dish of the drifting eye looked back at them all through it"; return -0.5f; }
+            why += ", a dish of the " + c.label + ", which hardly anybody alive has eaten";
+            return 1f;
+        }
+
+        public static float Tip(ThingDef dish)
+        {
+            ThingDef c = CreatureOf(dish);
+            return c != null && PitBiomes.IsRare(c.defName) && c.defName != "Fish_Pit_DriftingEye" ? 0.3f : 0f;
         }
 
         public static void Ate(Pawn p, ThingDef dish)
