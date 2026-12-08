@@ -1206,6 +1206,14 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE LOSING BIDDER (promiseTo, promiseDay, promiseCalled; Promise when the limited run's last plate goes; PromiseCall
+// in BarTick; in Finished). When the last plate of the day's limited run is sold, the richest other diner then seated
+// (by purse; the first such, on a tie) is promised the first one tomorrow: a note over them and a message. The next
+// day, once the bar is open and in its hours, they come back (brought with a visiting group, if they had gone and
+// one is here) and go to the front of the queue. If the first limited plate of that day is theirs, it is a star
+// better ("promised it yesterday, and given the first"); if they are given anything else, it is a quarter star worse.
+// The promise lapses at the end of that day either way.
+//
 // THE MAGNATE'S TABLE (magnateDay, magnateName, magnateTold, magnateTake; MagnateBooks after the review's clamp;
 // MagnateTable in BarTick; MagnateTableNow in the seating chance and the price). A magnate who eats at a bar on a
 // sell-out streak of three or more (the one who came to see what the fuss was, or any magnate then) and gives it
@@ -4844,6 +4852,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lastCrests, "lastCrests", LookMode.Value);
             Scribe_Values.Look(ref ticketsLost, "ticketsLost");
             Scribe_Values.Look(ref magnateDay, "magnateDay", -1);
+            Scribe_References.Look(ref promiseTo, "promiseTo");
+            Scribe_Values.Look(ref promiseDay, "promiseDay", -1);
+            Scribe_Values.Look(ref promiseCalled, "promiseCalled");
             Scribe_Values.Look(ref magnateTake, "magnateTake");
             Scribe_Values.Look(ref magnateName, "magnateName");
             Scribe_Values.Look(ref magnateTold, "magnateTold");
@@ -8386,6 +8397,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { PromiseCall(); }      // THE LOSING BIDDER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the losing bidder, called: " + e, 81223897); }
             try { MagnateTable(); }      // THE MAGNATE'S TABLE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the magnate's table: " + e, 81223894); }
             try { RivalPriceWar(); }      // PRICE WAR ON THE RIVAL
@@ -9712,6 +9725,39 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " repaints the signboard of " + Label + " by hand. It draws a little better until the season turns.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
+        }
+        // THE LOSING BIDDER
+        public Pawn promiseTo;
+        public int promiseDay = -1;
+        public bool promiseCalled;
+        void Promise(Pawn buyer)
+        {
+            Pawn best = null;
+            int bestPurse = -1;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || p == buyer || p.Dead) continue;
+                int purse = Diners.Purse(p);
+                if (purse > bestPurse) { best = p; bestPurse = purse; }
+            }
+            if (best == null) return;
+            promiseTo = best; promiseDay = GenDate.DaysPassed + 1; promiseCalled = false;
+            if (best.Spawned) MoteMaker.ThrowText(best.DrawPos, best.Map, "Promised the first one tomorrow", new Color(1f, 0.85f, 0.4f), 4f);
+            Messages.Message(best.LabelShort + " was outbid for the last " + limitDef.label + " at " + Label + ", and has been promised the first one tomorrow.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+        void PromiseCall()
+        {
+            if (promiseDay < 0) return;
+            if (GenDate.DaysPassed > promiseDay || promiseTo == null || promiseTo.Dead || !LimitOn) { promiseDay = -1; promiseTo = null; return; }
+            if (promiseCalled || GenDate.DaysPassed != promiseDay || !open || !Hours || BanquetOn) return;
+            promiseCalled = true;
+            if (!promiseTo.Spawned) Regulars.Bring(this, promiseTo);
+            if (!promiseTo.Spawned || promiseTo.Map != Map || !BarMap.IsGuest(promiseTo)) return;
+            int at = queue.IndexOf(promiseTo);
+            if (at >= 0) { queue.RemoveAt(at); queued.RemoveAt(at); }
+            queue.Insert(0, promiseTo); queued.Insert(0, Find.TickManager.TicksGame);
+            MoteMaker.ThrowText(promiseTo.DrawPos, Map, "Back for the first " + limitDef.label, new Color(1f, 0.85f, 0.4f), 4f);
         }
         // THE MAGNATE'S TABLE
         public int magnateDay = -1, magnateTake;
@@ -12196,9 +12242,20 @@ namespace OpenSeas
                     why += limitSold >= limitN ? ", the last of only " + limitN + " made today" : ", one of only " + limitN + " made today";
                     if (limitSold >= limitN && LastBid(diner, purse)) { price *= 2f; why += ", and they outbid the room for it at double"; }
                     if (limitSold >= limitN && Hours) DeclareSoldOut("the " + limitDef.label + ", limited to " + limitN + " a day");
+                    if (limitSold >= limitN && promiseDay < GenDate.DaysPassed) Promise(diner);      // THE LOSING BIDDER
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the limited run: " + e, 81223460); }
             }
+            try
+            {
+                if (diner == promiseTo && promiseDay == GenDate.DaysPassed && !feast)      // THE LOSING BIDDER
+                {
+                    if (LimitOn && def == limitDef && limitSold == 1 && limitDay == GenLocalDate.DayOfYear(Map)) { stars = Mathf.Min(5f, stars + 1f); why += ", promised it yesterday, and given the first"; }
+                    else { stars -= 0.25f; why += ", promised the first " + (limitDef != null ? limitDef.label : "plate") + " and not given it"; }
+                    promiseTo = null; promiseDay = -1;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the losing bidder, served: " + e, 81223896); }
             if (house != null && def == house)
             {
                 price *= HouseFactor;
