@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// RESERVE THE MASTERWORKS (reserveMasters; MasterKept, from Cooking.WillEat_Post; a tick on the menu). With it ticked,
+// every dish of masterwork quality or better lying in the bar's stock ring is kept for the bar in the same way a named
+// one is: the colony's own people, prisoners and animals will not choose it for a meal, though it can still be hauled,
+// sold, served, or eaten on a direct order. A named plate the player has released stays released. Carried out of the
+// ring, a plate is the colony's again. Saved.
+//
 // RELEASE AT CLOSING (releaseAtClose; ReleaseFading in ClosedUp; a tick on the menu). With it ticked, when the bar is
 // closed up for the night, every named plate in its stock ring that is still reserved for the bar and has less than
 // a day before it spoils is released by itself (CompDish.released, as its own "Reserved for the bar" toggle does), so
@@ -4123,6 +4129,7 @@ namespace OpenSeas
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
         public bool releaseAtClose;                         // RELEASE AT CLOSING: fading named plates go to the staff
+        public bool reserveMasters;                         // RESERVE THE MASTERWORKS: masterwork plates in the ring are the bar's
         List<int> ticketCalled = new List<int>();           // ids of those whose number has been called (not saved)
         Dictionary<int, int> ticketLost = new Dictionary<int, int>();     // LOST TICKET: ids of those who did not come back, and when (not saved)
         public int ticketsLost;
@@ -5067,6 +5074,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref releaseAtClose, "osReleaseAtClose");
+            Scribe_Values.Look(ref reserveMasters, "osReserveMasters");
             Scribe_Values.Look(ref houseColour, "houseColour");
             Scribe_Values.Look(ref norenOut, "norenOut", true);
             Scribe_Values.Look(ref norenNight, "norenNight", -1);
@@ -8340,6 +8348,18 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
                 if (all[i] != null && all[i].Spawned && all[i].Position.InHorDistOf(Position, StockRadius)) found.Add(all[i]);
             return found;
+        }
+
+        // RESERVE THE MASTERWORKS: is this dish a masterwork or better, in the ring of a bar that keeps them?
+        public static bool MasterKept(Thing dish)
+        {
+            if (dish == null || !dish.Spawned || !Dishes.IsDish(dish.def)) return false;
+            QualityCategory q;
+            if (!dish.TryGetQuality(out q) || q < QualityCategory.Masterwork) return false;
+            float ring = StockRadius * StockRadius;
+            foreach (Building_SushiBar bar in dish.Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar != null && bar.reserveMasters && bar.Spawned && dish.Position.DistanceToSquared(bar.Position) <= ring) return true;
+            return false;
         }
 
         // RELEASE AT CLOSING: named plates with less than a day left, released to the colony's table.
@@ -15081,6 +15101,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             l.CheckboxLabeled("Keep the first seat for regulars", ref bar.regularsCorner, "The bar's first seat becomes the regulars' corner (it needs three seats or more; not during a banquet or a wedding). No stranger is sat there. A regular in the queue is sat there at once, and one who is about is sat without waiting. A regular served there tips a quarter more. The seat stands empty when no regular is about.");
             l.CheckboxLabeled("Pay the tips jar in real silver", ref bar.realJar, "The staff tips jar (a tenth of every tip) is on paper unless this is ticked. With it, at closing the silver is really taken from the takings lying by the bar and each share is put down by that person's own bed: richer bedrooms and gladder staff, for a little less income. If the takings have been hauled away already, there is less to share.");
             if (l.ButtonText("House colour: " + Building_SushiBar.HouseColourNames[bar.HouseColourNow] + "  (click to change; a crest on the noren and lantern, and the name over the door)")) bar.houseColour = (bar.HouseColourNow + 1) % Building_SushiBar.HouseColours.Length;
+            l.CheckboxLabeled("Reserve the masterworks", ref bar.reserveMasters, "Every dish of masterwork quality or better in this bar's stock ring is kept for the bar, named or not: the colony's people, prisoners and animals will not choose it for a meal. It can still be hauled, sold, served or eaten on a direct order. Carried out of the ring it is the colony's again.");      // RESERVE THE MASTERWORKS
             l.CheckboxLabeled("Release fading named plates at closing", ref bar.releaseAtClose, "When the bar is closed up for the night, every named plate in its stock that is still reserved for the bar and would spoil within a day is released to the colony's table, so the staff eat it rather than lose it to rot. Its name still goes on the scroll as never served.");      // RELEASE AT CLOSING
             l.CheckboxLabeled("Numbered tickets for the queue (needs a waiting bench)", ref bar.tickets, "Only the first two in the line wait at the bench. The rest hold a numbered ticket: they wander, keep their place, wait three times as long before giving up, and are called back when they are second in line.");
             l.CheckboxLabeled("Set out the counter at opening", ref bar.setOut, "At the opening hour the host sets out the counter, a short job (half as long with an apprentice). Nobody is seated until it is done, or until the opening hour is over.");

@@ -524,6 +524,7 @@ namespace OpenSeas
                 if (__0.Faction != Faction.OfPlayer && !__0.IsPrisonerOfColony) return;
                 CompDish d = __1.TryGetComp<CompDish>();
                 if (d != null && d.Reserved) __result = false;
+                else if ((d == null || !d.released) && Building_SushiBar.MasterKept(__1)) __result = false;      // RESERVE THE MASTERWORKS (SushiBar.cs)
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reserved for the bar: " + e, 81223590); }
         }
