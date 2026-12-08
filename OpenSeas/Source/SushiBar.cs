@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// CHALK THE DAY'S CATCH (RefreshDayInStock; BarMap.MapComponentOnGUI; in Finished). Under each signboard by an
+// open bar, the chalk lines (the price, LIMITED ON THE SIGN, ...) are joined by the fish of the day, "today: <fish>",
+// while a dish of it is in the bar's stock. The bar checks its stock again the moment a plate of that fish is served
+// (not only every few seconds, as before), and when the last one has gone the line is wiped: a note says so, and the
+// line is not drawn again until more is in stock.
+//
 // THE LOSING BIDDER (promiseTo, promiseDay, promiseCalled; Promise when the limited run's last plate goes; PromiseCall
 // in BarTick; in Finished). When the last plate of the day's limited run is sold, the richest other diner then seated
 // (by purse; the first such, on a tie) is promised the first one tomorrow: a note over them and a message. The next
@@ -8375,20 +8381,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the cook: " + e, 81223620); }
             try { Rattle(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattled host: " + e, 81223621); }
-            try
-            {
-                dayInStock = false;
-                ThingDef ofTheDay = BarProgress.FishOfDay;
-                if (ofTheDay != null)
-                {
-                    List<Thing> have = Stock();
-                    for (int i = 0; i < have.Count; i++)
-                    {
-                        CompDish hc = have[i].TryGetComp<CompDish>();
-                        if (hc != null && hc.fish == ofTheDay) { dayInStock = true; break; }
-                    }
-                }
-            }
+            try { RefreshDayInStock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sign of the day: " + e, 81223457); }
             Requests(now);
             Murmur();
@@ -9725,6 +9718,19 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " repaints the signboard of " + Label + " by hand. It draws a little better until the season turns.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
+        }
+        // CHALK THE DAY'S CATCH (and THE SIGN OF THE DAY): is a dish of the fish of the day in the stock now
+        void RefreshDayInStock()
+        {
+            dayInStock = false;
+            ThingDef ofTheDay = BarProgress.FishOfDay;
+            if (ofTheDay == null) return;
+            List<Thing> have = Stock();
+            for (int i = 0; i < have.Count; i++)
+            {
+                CompDish hc = have[i].TryGetComp<CompDish>();
+                if (hc != null && hc.fish == ofTheDay) { dayInStock = true; break; }
+            }
         }
         // THE LOSING BIDDER
         public Pawn promiseTo;
@@ -12246,6 +12252,15 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the limited run: " + e, 81223460); }
             }
+            try
+            {
+                if (fish != null && fish == BarProgress.FishOfDay && dayInStock)      // CHALK THE DAY'S CATCH
+                {
+                    RefreshDayInStock();
+                    if (!dayInStock && BarProgress.SignNear(this)) MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "The " + fish.label + " wiped off the sign", new Color(0.85f, 0.85f, 0.8f), 3.5f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] chalk the day's catch: " + e, 81223898); }
             try
             {
                 if (diner == promiseTo && promiseDay == GenDate.DaysPassed && !feast)      // THE LOSING BIDDER
@@ -15771,6 +15786,14 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         Vector2 atStreak = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
                         atStreak.y = UI.screenHeight - atStreak.y;
                         GenMapUI.DrawThingLabel(atStreak, "sold out " + streak + " days running", new Color(1f, 0.85f, 0.55f));
+                    }
+                    if (near.dayInStock && BarProgress.FishOfDay != null)
+                    {
+                        // CHALK THE DAY'S CATCH
+                        under.z -= 0.3f;
+                        Vector2 atDay = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
+                        atDay.y = UI.screenHeight - atDay.y;
+                        GenMapUI.DrawThingLabel(atDay, "today: " + BarProgress.FishOfDay.label, new Color(0.75f, 0.9f, 1f));
                     }
                     if (near.LimitOn)
                     {
