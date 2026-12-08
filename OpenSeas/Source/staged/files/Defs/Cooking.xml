@@ -7832,4 +7832,43 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     <joyKind>Meditative</joyKind>
   </JobDef>
 
+
+  <!-- INVALID'S BOWL (round 451; Building_SushiBar.InvalidBowl): porridge brought to a colonist in a hospital bed. -->
+  <HediffDef>
+    <defName>OS_InvalidBowl</defName>
+    <label>invalid's bowl</label>
+    <description>A bowl of rice porridge brought to the bedside by the host of a sushi bar before opening. For a day the body mends a little faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <InjuryHealingFactor>1.3</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_InvalidBowlThought</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought porridge in bed</label>
+        <description>Somebody came all the way from the bar before opening, with a bowl of porridge still steaming, and sat with me while I ate it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// INVALID'S BOWL (invalidPawn, invalidDay, invalidAt; InvalidBowl in BarTick; OS_InvalidBowl, OS_InvalidBowlThought).
+// In the three hours before opening (from five at the earliest), once a day, if a colonist lies in a hospital bed on
+// the bar's map and there is rice porridge in the bar's reach, the host walks over with a bowl. When they reach the
+// bedside the bowl is used up: the patient is fed by it, mends a third faster for a day (OS_InvalidBowl), and
+// remembers it kindly for two (+4). If the host does not get there within an hour, the errand is dropped. The
+// worst-off patient (lowest health) is the one visited.
+//
 // EGG ON TOP (EggInReach; in FinishBreakfast). With an unfertilized egg in reach of the bar (any kind: the game's
 // "unfertilized eggs" category), the host cracks one over a bowl of rice porridge at breakfast: it is used up, the
 // breakfast is half a star better ("with an egg cracked on top"), the diner is fed the egg's nourishment as well,
@@ -3246,6 +3253,58 @@ namespace OpenSeas
         // HANGOVER BREAKFAST
         public Pawn hangPawn;
         public int hangDay = -1;
+        // INVALID'S BOWL
+        public Pawn invalidPawn;
+        public int invalidDay = -1, invalidAt = -1;
+        void InvalidBowl()
+        {
+            if (!Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (invalidPawn != null)
+            {
+                Pawn sick = invalidPawn;
+                if (sick.Dead || !sick.Spawned || sick.Map != Map || host == null || !Fit(host, Map) || Find.TickManager.TicksGame - invalidAt > 2500) { invalidPawn = null; return; }
+                if (!host.Position.InHorDistOf(sick.Position, 2.5f)) return;
+                invalidPawn = null;
+                Thing bowl = InReach(PorridgeName);
+                if (bowl == null) return;
+                float nutrition = bowl.def.GetStatValueAbstract(StatDefOf.Nutrition);
+                UseNote(bowl);
+                Thing eaten = bowl.stackCount > 1 ? bowl.SplitOff(1) : bowl;
+                if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
+                if (sick.needs != null && sick.needs.food != null) sick.needs.food.CurLevel += nutrition;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail("OS_InvalidBowl");
+                if (hd != null && sick.health != null && !sick.health.hediffSet.HasHediff(hd)) sick.health.AddHediff(hd);
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_InvalidBowlThought");
+                if (th != null && sick.needs != null && sick.needs.mood != null) sick.needs.mood.thoughts.memories.TryGainMemory(th, host);
+                MoteMaker.ThrowText(sick.DrawPos, Map, "Porridge in bed", new Color(1f, 0.95f, 0.75f), 4f);
+                Messages.Message(host.LabelShort + " brought " + sick.LabelShort + " a bowl of rice porridge in bed before opening " + Label + ". They will mend a little faster today.", new LookTargets(sick), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (invalidDay == today || !open) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < Mathf.Max(5, openHour - 3) || h >= openHour) return;
+            if (host == null || !Fit(host, Map) || (host.CurJob != null && host.CurJob.playerForced)) return;
+            if (InReach(PorridgeName) == null) return;
+            Pawn worst = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == host || !p.InBed() || p.CurrentBed() == null || !p.CurrentBed().Medical) continue;
+                if (worst == null || p.health.summaryHealth.SummaryHealthPercent < worst.health.summaryHealth.SummaryHealthPercent) worst = p;
+            }
+            if (worst == null) return;
+            IntVec3 side = IntVec3.Invalid;
+            for (int k = 0; k < 8; k++)
+            {
+                IntVec3 c = worst.Position + GenAdj.AdjacentCells[k];
+                if (c.InBounds(Map) && c.Standable(Map) && host.CanReach(c, PathEndMode.OnCell, Danger.Some)) { side = c; break; }
+            }
+            if (!side.IsValid) return;
+            invalidDay = today;
+            invalidPawn = worst; invalidAt = Find.TickManager.TicksGame;
+            host.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, side), JobCondition.InterruptForced, null, true, true);
+            MoteMaker.ThrowText(host.DrawPos, Map, "A bowl for " + worst.LabelShort, new Color(1f, 0.95f, 0.75f), 3.5f);
+        }
 
         Thing StewInStock()
         {
@@ -4508,6 +4567,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref notesRead, "notesRead");
             Scribe_Values.Look(ref hopeDay, "hopeDay", -1);
             Scribe_Values.Look(ref storyUntil, "storyUntil", -1);
+            Scribe_References.Look(ref invalidPawn, "invalidPawn");
+            Scribe_Values.Look(ref invalidDay, "invalidDay", -1);
+            Scribe_Values.Look(ref invalidAt, "invalidAt", -1);
             Scribe_Values.Look(ref storyFish, "storyFish");
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (noteHopes == null) noteHopes = new List<string>(); if (noteHours == null) noteHours = new List<int>(); if (noteBy == null) noteBy = new List<string>(); }
             Scribe_References.Look(ref keyFor, "keyFor");
@@ -7799,6 +7861,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
             try { WaterHerbs(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
+            try { InvalidBowl(); }      // INVALID'S BOWL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the invalid's bowl: " + e, 81223861); }
             try { HangoverBreakfast(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hangover breakfast: " + e, 81223564); }
             try { HostPlate(); }
