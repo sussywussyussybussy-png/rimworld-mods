@@ -4702,6 +4702,54 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CraterCrab</defName>
+    <label>crater crab</label>
+    <description>A grey crab the colour of moon dust, with a shell pitted like the hollow moon's floor, that digs a little crater of its own by day and sits in the middle of it, waiting for something to roll in.\n\nFound nowhere but the cesspit. Sweet, a little dusty; rinse it twice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Earthshine</defName>
+    <label>earthshine fish</label>
+    <description>A round fish that glows a soft blue and white, like the earth seen from the moon. At night on the hollow moon, where there is no other light, a shoal of them rising over the craters is the most beautiful thing in the cesspit, and some divers will not come up while they are there.\n\nFound nowhere but the cesspit. Tender, and it glows faintly blue on the plate; a dish for a special night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Earthshine</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TongueBiter</defName>
+    <label>tongue-biter</label>
+    <description>A pale louse that gets into a fish's mouth, eats its tongue, and then holds on and is its tongue, for the rest of the fish's life. In the black maw by day they crawl between the great teeth, looking for a mouth.\n\nFound nowhere but the cesspit. Nobody will. Cooks who are dared to say it is like shrimp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TongueBiter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ToothHermit</defName>
+    <label>tooth hermit</label>
+    <description>A hermit crab that lives in a fallen tooth from the black maw, one as big as a barrel, hollowed out. At night the maw's floor is full of teeth walking slowly about, and some of them are hermits, and some of them, it is said, are not.\n\nFound nowhere but the cesspit. Sweet, rich crab; the tooth is kept, and it makes a good stool.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToothHermit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

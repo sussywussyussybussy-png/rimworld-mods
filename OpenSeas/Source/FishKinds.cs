@@ -339,6 +339,10 @@ namespace OpenSeas
                 case "Fish_Pit_Constellation": return T(1.4f, 2.6f, 2.2f, 1, 2, false, 0.05f, 12f, FishGrade.Harpoon, "A great black ray with starry lights on its back that lies on the fallen stars' floor at night like a piece of sky.");
                 case "Fish_Pit_Remora": return T(0.1f, 0.5f, 3.2f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A grey fish with a sucker on its head that waits on the leviathan's road by day for something big to hitch a ride on.");
                 case "Fish_Pit_BlackSwallower": return T(0.05f, 0.3f, 2.4f, 1, 2, false, 0.4f, 1f, FishGrade.Blade, "A small black fish that can swallow a fish ten times its size whole, hunting the leviathan's road at night.");
+                case "Fish_Pit_CraterCrab": return T(0.2f, 0.7f, 1.0f, 2, 5, false, 0.05f, 3f, FishGrade.Blade, "A moon-dust grey crab with a pitted shell that sits in a little crater it digs on the hollow moon by day.");
+                case "Fish_Pit_Earthshine": return T(0.2f, 0.6f, 1.6f, 3, 7, false, 0f, 2f, FishGrade.Blade, "A round fish that glows blue and white like the earth seen from the moon, rising over the hollow moon at night.");
+                case "Fish_Pit_TongueBiter": return T(0.02f, 0.15f, 1.0f, 2, 6, false, 0.2f, 1f, FishGrade.Blade, "A pale louse that eats a fish's tongue and takes its place; crawls between the black maw's teeth by day.");
+                case "Fish_Pit_ToothHermit": return T(0.6f, 1.4f, 1.0f, 1, 3, false, 0.15f, 6f, FishGrade.Harpoon, "A hermit crab that lives in a hollowed-out fallen tooth as big as a barrel, walking the black maw at night.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

@@ -18,6 +18,7 @@
 //    shark their own layer's small fish.
 //  - SCAVENGERS (round 564). A big creature's fresh carcass draws the sleeper shark, the grave hag, the spider crab
 //    and the other scavengers from across the layer to pick it over.
+//  - ESCORTS (round 575). Remoras and pilotfish keep close to the nearest big creature on the layer.
 //  - AMBUSHERS (round 560, PitAmbush.cs). Some are hidden until they strike.
 //
 // Both only on the cesspit's layers and its crystal shallows. Not tested in the game. C# 5.
@@ -60,6 +61,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
             try { PitThoughts.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] moods from the deep: " + e, 81223977); }
+            try { Escort(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's escorts: " + e, 81223979); }
             try { PitStings.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's stings: " + e, 81223978); }
             try { PitLamprey.Tick(map); }
@@ -274,6 +277,46 @@ namespace OpenSeas
                         new LookTargets(big), MessageTypeDefOf.NeutralEvent, false);
                     break;
                 }
+        }
+
+        // ---------------------------------------------------------------- escorts (round 575)
+        // The remora and the pilotfish keep close to the nearest big creature on the layer (body size 2.5 or more,
+        // within 25 cells): sharks, whales, the leviathan, whatever is passing.
+        public static readonly string[] Escorts = { "Fish_Pit_Remora", "Fish_Pit_Pilotfish" };
+        public const float EscortRange = 25f, BigHost = 2.5f;
+
+        void Escort()
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            List<FishPawn> hosts = null;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (!Wild(f) || f.Fish == null || Array.IndexOf(Escorts, f.Fish.defName) < 0) continue;
+                if (f.CurJob != null && f.CurJob.def == JobDefOf.FollowClose) continue;
+                if (hosts == null)
+                {
+                    hosts = new List<FishPawn>();
+                    for (int k = 0; k < all.Count; k++)
+                    {
+                        FishPawn h = all[k] as FishPawn;
+                        if (h != null && !h.Dead && h.Spawned && h.Faction == null && h.BodySize >= BigHost) hosts.Add(h);
+                    }
+                }
+                FishPawn best = null;
+                float bestDist = EscortRange * EscortRange;
+                for (int k = 0; k < hosts.Count; k++)
+                {
+                    float dist = (hosts[k].Position - f.Position).LengthHorizontalSquared;
+                    if (dist < bestDist) { best = hosts[k]; bestDist = dist; }
+                }
+                if (best == null) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.FollowClose, best);
+                j.followRadius = 3f;
+                j.expiryInterval = 1200;
+                j.checkOverrideOnExpire = true;
+                f.jobs.StartJob(j, JobCondition.InterruptForced);
+            }
         }
 
         static string[] DietOf(FishPawn f)

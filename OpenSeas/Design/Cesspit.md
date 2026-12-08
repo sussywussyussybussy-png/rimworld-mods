@@ -132,6 +132,8 @@ What it means for the build:
     Round 571: the brine lake, the sponge cathedral and the ship graveyard done.
     Round 573: the kraken's garden, the pearl beds and the prism caves done.
     Round 574: the fossil bed, the fallen stars and the leviathan's road done. Left: the hollow moon, the black maw, the strata.
+    Round 575: the hollow moon and the black maw done: every layer biome, all four seasons, has three of each now.
+    Left: the six strata below the unbottom (two of each).
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -293,9 +295,10 @@ What it means for the build:
 - The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
 - Money cowrie shells as trade goods: butchering one gives a cowrie shell item that traders buy, a little silver each.
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
-- Remoras really hitch a ride: when the leviathan passes at night, every remora within 20 cells follows it off the map.
 - Meteor snail shells as iron: butchering one gives a little steel, as the description says.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
+- Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
+- Tooth hermits that are not: one in ten "tooth hermits" in the black maw is a maw newt pretending, and bites.
 
 ## Done
 
@@ -696,3 +699,10 @@ Thirds for three more deep seasonal biomes: each now has three creatures by day 
 The fossil bed (layer 7, autumn): cladoselache (one of the first sharks, slim and grey with its mouth at the front, by day) and leedsichthys (the biggest fish there has ever been, pale and gentle, drifting with its mouth open at night; a season's meat).
 The fallen stars (layer 7, winter): meteor snails (black iron shells grown from the fallen stars, grazing the silver dust by day; the shell goes to a smith) and constellation rays (great black rays with starry lights on their backs, lying on the floor at night like a piece of sky).
 The leviathan's road (layer 8, summer): remoras (grey fish with a sucker on the head, waiting by day for something big to ride) and black swallowers (small black fish that swallow fish ten times their size whole, at night).
+
+### Round 575, Thirds: the hollow moon and the black maw; escorts
+Thirds for the last two deep seasonal biomes: every biome on every layer, in all four seasons, now has three creatures by day and three by night.
+The hollow moon (layer 8, autumn): crater crabs (moon-dust grey crabs sitting in little craters they dig, by day) and earthshine fish (round fish glowing blue and white like the earth seen from the moon, rising over the craters at night).
+The black maw (layer 8, winter): tongue-biters (pale lice that eat a fish's tongue and take its place, crawling between the teeth by day) and tooth hermits (hermit crabs living in hollowed-out fallen teeth as big as barrels, at night).
+Escorts (PitHunt.cs): remoras and pilotfish keep close to the nearest big creature on the layer (body size 2.5 or more, within 25 cells), following it about.
+ErrorOnce id 81223979.

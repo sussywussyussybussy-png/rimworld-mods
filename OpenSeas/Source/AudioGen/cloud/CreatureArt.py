@@ -1476,6 +1476,12 @@ CONSTELLATION = dict(skin=C('14141c'), belly=C('2a2a34'), spot=C('f4f4ff'), glow
 REMORA = dict(skin=C('6a6e74'), belly=C('9a9ea4'), fin=C('5a5e64'), stripes=[C('6a6e74'), C('3a3e44'), C('6a6e74')])
 BLACK_SWALLOWER = dict(skin=C('141418'), belly=C('e8d8d0'), jaws=True)
 
+# ---- thirds for the hollow moon and the black maw (round 575)
+def cratercrab_top(p): coralback_top(p, C('a8a8a4'), C('8a8a86'), False, C('7a7a76'))
+EARTHSHINE = dict(skin=C('4a8ad8'), belly=C('e8f4ff'), fin=C('8ac0f0', 200), lights=C('c0e8ff'), spots=C('f0f8ff'))
+def tonguebiter_top(p): isopod_top(p, C('f0e4dc'), C('d8c8bc'), C('c8b4a8'), None)
+def toothhermit_top(p): coralback_top(p, C('f4f0e4'), C('c8603a'), False, C('e0d8c4'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1660,6 +1666,10 @@ ALL = {
     'Fish_Pit_Constellation': (lambda p: ray_top(p, **CONSTELLATION), None),
     'Fish_Pit_Remora': (lambda p: bonyfish_top(p, **REMORA), lambda p: bonyfish_side(p, **REMORA)),
     'Fish_Pit_BlackSwallower': (lambda p: bonyfish_top(p, **BLACK_SWALLOWER), lambda p: bonyfish_side(p, **BLACK_SWALLOWER)),
+    'Fish_Pit_CraterCrab': (cratercrab_top, None),
+    'Fish_Pit_Earthshine': (lambda p: bonyfish_top(p, **EARTHSHINE), lambda p: bonyfish_side(p, **EARTHSHINE)),
+    'Fish_Pit_TongueBiter': (tonguebiter_top, None),
+    'Fish_Pit_ToothHermit': (toothhermit_top, None),
 }
 
 def render(name):

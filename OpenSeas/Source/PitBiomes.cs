@@ -124,9 +124,9 @@ namespace OpenSeas
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
                 A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower")),
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
-                A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish")),
+                A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine")),
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
-                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish")),
+                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit")),
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
                 A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly")),
