@@ -17,6 +17,9 @@
 //  - DECKCHAIRS (round 742). A deckchair crab, butchered, now and then (ChairOdds) leaves a folded deckchair
 //    (OS_PitDeckchair, minified, PitKeepsakes): striped canvas on a wooden frame, a comfortable seat at home; a colonist
 //    sitting in it (on its cell, awake) is "a sit in a deckchair" (+3) (Building_PitDeckchair).
+//  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
+//    the closing bell rings: a message, and a drain shark comes up out of the deep end of a pool (spawned there). The
+//    lifeguard keeps the pools only while the lido is open (Open): after closing, anyone still in is on their own.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -33,6 +36,8 @@ namespace OpenSeas
         public const float PoolEdge = 2f;
         public const string WhistleDef = "OS_PitLifeguardWhistle", ChairDef = "OS_PitDeckchair";
         public const float ChairOdds = 0.35f;
+        public const int OpenHour = 8, CloseHour = 18;
+        public const string DrainDef = "Fish_Pit_DrainShark";
 
         public static void Tick(Map map)
         {
@@ -48,6 +53,12 @@ namespace OpenSeas
             {
                 mem.poolsLaid = true;
                 for (int i = 0; i < boards.Count; i++) Lay(map, boards[i].Position);
+            }
+            if (!mem.lidoClosed && GenLocalDate.HourOfDay(map) == CloseHour)
+            {
+                mem.lidoClosed = true;
+                try { Closing(map, boards); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] closing time at the lido: " + e, 81224128); }
             }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -108,7 +119,7 @@ namespace OpenSeas
         {
             if (d == null || f == null || map == null) return false;
             CesspitDive cd = CesspitDive.Get;
-            if (cd != null && cd.layer == map && cd.biome == Key && NearPool(d.Position, map) && GuardOn(map) != null)
+            if (cd != null && cd.layer == map && cd.biome == Key && Open(map) && NearPool(d.Position, map) && GuardOn(map) != null)
             {
                 if (Rand.Chance(0.2f)) { Pawn g = GuardOn(map); MoteMaker.ThrowText(g.DrawPos, map, "*PHWEEE*", 3f); }
                 return true;
@@ -127,6 +138,37 @@ namespace OpenSeas
                 return true;
             }
             return false;
+        }
+
+        public static bool Open(Map map)
+        {
+            int h = GenLocalDate.HourOfDay(map);
+            return h >= OpenHour && h < CloseHour;
+        }
+
+        // ---------------------------------------------------------------- closing time (round 743)
+        static void Closing(Map map, List<Thing> boards)
+        {
+            for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, "*DING DING DING*", 4f);
+            Thing board = boards[Rand.Range(0, boards.Count)];
+            IntVec3 at = IntVec3.Invalid;
+            foreach (IntVec3 c in PoolCells(board.Position))
+                if (c.InBounds(map) && c.Standable(map)) at = c;
+            FishPawn shark = null;
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(DrainDef);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (at.IsValid && info != null && info.kind != null)
+            {
+                Pawn pawn = PawnGenerator.GeneratePawn(info.kind, null);
+                if (pawn != null)
+                {
+                    int grade = FishGrade.RollGrade();
+                    FishGrade.Give(pawn, grade, FishGrade.RollLook(grade));
+                    GenSpawn.Spawn(pawn, at, map, Rot4.Random);
+                    shark = pawn as FishPawn;
+                }
+            }
+            Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain shark slid out." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
         }
 
         static Pawn GuardOn(Map map)

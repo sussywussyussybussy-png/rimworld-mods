@@ -660,6 +660,7 @@ What it means for the build:
 - Round 740 ideas for the drowned lido (741-749): the lifeguard alive, who blows a whistle and every hunter on the layer leaves the pool alone; the café on the terrace, opening at eleven, ices; the drain shark coming out of the deep end at closing time (a bell at 18:00), so the pools empty; a bathing hut that changes a diver's clothes into a striped costume (cosmetic) and keeps their pack dry; a deckchair brought home, a comfortable seat with a seaside mood; a gala, every board dived off in one dive, the finale.
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once.
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area.
+- Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning.
 
 ## Done
 
@@ -1864,3 +1865,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Deckchairs. A deckchair crab, butchered, now and then (35%) has a whole deckchair folded up inside it (OS_PitDeckchair, minified, ready to place): a wooden frame with a red-and-cream striped canvas sling.
 - At home it's a sittable seat (comfort 0.8, beauty 4). A colonist sitting in it, awake and still, gets "a sit in a deckchair" (+3, half a day; "I could hear the sea") from Building_PitDeckchair.
 - The deckchair crab's description mentions it.
+
+### Round 743, Closing time at the drowned lido: the bell, the lifeguard off duty, and a drain shark
+- Closing time. The drowned lido is open from eight till six. At six o'clock, once a dive, the closing bell rings on every diving board (*DING DING DING*), with a small-threat message.
+- A drain shark comes up out of the deep end of one of the pools of air: it's spawned at the far end of a random board's pool, and it's a hunter.
+- The lifeguard only keeps the pools while the lido is open (PitLido.Open). After closing, anyone still in a pool is on their own, though a carried lifeguard's whistle still works. The lifeguard's description gives the hours.
