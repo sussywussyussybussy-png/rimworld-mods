@@ -17,6 +17,9 @@
 //  - THE TEA ROOM (round 722). At TeaHour (four o'clock), once a dive (teaUp), the shutters of the tea room go up: a
 //    message, and every diver on a platform (within Platform of a board) gets "tea at the drowned station" (+3). At
 //    home, a whistle fish in stock by the sushi bar (Kettle, a sushi bar review hook) whistles like a kettle: KettleStars.
+//  - THE NIGHT MAIL (round 723). Butchered, the night mail gives a sack of drowned post (the post office's mailbag,
+//    OS_PitMailbag) and a season ticket (OS_PitSeasonTicket, PitKeepsakes): carried down, the guard shark lets its
+//    holder by every dive, and never punches it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,6 +33,7 @@ namespace OpenSeas
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
+        public const string SeasonDef = "OS_PitSeasonTicket";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
         public const float KettleStars = 0.1f;
         public const float Reach = 2f, Platform = 5f;
@@ -126,6 +130,14 @@ namespace OpenSeas
             if (mem == null) return false;
             if (mem.punched.Contains(d.thingIDNumber)) return true;
             ThingOwner held = d.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != SeasonDef) continue;
+                mem.punched.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*season ticket, sir*", 4f);
+                Messages.Message("The guard shark has come gliding along the platform at " + d.LabelShort + ", and " + d.LabelShort + " showed it the gold-edged season ticket from the night mail, and it dipped its great head, the way a guard touches his cap, and went on by without punching it. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                return true;
+            }
             for (int i = 0; i < held.Count; i++)
             {
                 if (held[i].def.defName != TicketDef) continue;

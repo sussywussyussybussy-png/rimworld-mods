@@ -58,6 +58,7 @@ namespace OpenSeas
                 // round 693: the postmaster's shell, which makes a post box
                 // round 704: the calliope whale's blowhole, which still plays one note
                 // round 713: old jumbo's whiskers, bound into a broom
+                case "Fish_Pit_NightMail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.BagDef), 1); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.SeasonDef), 1); break;
                 case "Fish_Pit_SeaElephant": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.BroomDef), 1); break;
                 case "Fish_Pit_CalliopeWhale": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.PipeDef), 1); Add(made, ThingDefOf.Gold, 3); break;
                 case "Fish_Pit_Postmaster": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.ShellDef), 1); break;

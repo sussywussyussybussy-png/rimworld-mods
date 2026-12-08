@@ -8519,7 +8519,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightMail</defName>
     <label>night mail</label>
-    <description>A vast long whale, dark navy blue, scattered with warm yellow lights along its back and flanks like the windows of a train at night, that very rarely comes into the drowned railway station, slow and enormous, and stops, as if at a platform.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned railway station, very rarely, below the unbottom.</description>
+    <description>A vast long whale, dark navy blue, scattered with warm yellow lights along its back and flanks like the windows of a train at night, that very rarely comes into the drowned railway station, slow and enormous, and stops, as if at a platform. Butchered, there is a sack of drowned post in it, and a gold-edged season ticket.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned railway station, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightMail</texPath>
     </graphicData>
@@ -10887,6 +10887,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <MarketValue>2</MarketValue>
       <Mass>0.01</Mass>
       <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <!-- round 723: the night mail's season ticket (PitStation, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSeasonTicket</defName>
+    <label>season ticket</label>
+    <description>A dark blue card ticket in a little leather wallet, edged in gold, printed ALL LINES, ALL STATIONS, ALL HOURS, and signed on the back in an ink that has not run. It was in the night mail, the whale lit like a train that comes very rarely to the drowned railway station.\n\nThe guard shark that walks the platforms at night lets a diver carrying it by, every dive, and never punches it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSeasonTicket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
       <Flammability>1</Flammability>
     </statBases>
     <thingCategories Inherit="False">
