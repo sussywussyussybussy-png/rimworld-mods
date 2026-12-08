@@ -88,7 +88,9 @@ namespace OpenSeas
         public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter crab
         public List<int> ticketGiven = new List<int>();                      // divers handed a ticket this dive
         public List<int> punched = new List<int>();
-        public bool teaUp;                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
+        public bool teaUp;
+        public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal ray
+        public bool signalGreen;                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -267,6 +269,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ticketGiven, "osTicketGiven", LookMode.Value);
             if (ticketGiven == null) ticketGiven = new List<int>();
             Scribe_Values.Look(ref teaUp, "osTeaUp", false);
+            Scribe_Collections.Look(ref signalNear, "osSignalNear", LookMode.Value, LookMode.Value);
+            if (signalNear == null) signalNear = new Dictionary<int, int>();
+            Scribe_Values.Look(ref signalGreen, "osSignalGreen", false);
             Scribe_Collections.Look(ref punched, "osPunched", LookMode.Value);
             if (punched == null) punched = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);

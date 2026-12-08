@@ -28,6 +28,10 @@
 //  - EVER-COAL (round 725). A coal eel, butchered, gives a lump of ever-coal (OS_PitEverCoal, PitKeepsakes): an
 //    ember from the station's bunkers that never goes out. Set down at home it glows ember-orange and warms the room
 //    to 21C (vanilla CompGlower and CompHeatPusher on an item; no code).
+//  - THE LINE IS CLEAR (round 726). A signal ray lies on the tracks at danger, red spots up. A diver who crouches
+//    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
+//    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
+//    next hour (the boards turn over to say so).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -41,6 +45,8 @@ namespace OpenSeas
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
+        public const string SignalDef = "Fish_Pit_SignalRay";
+        public const int SignalLooks = 2;
         public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe", CoalDef = "OS_PitEverCoal";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
         public const float KettleStars = 0.1f;
@@ -74,6 +80,7 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + Places[Rand.Range(0, Places.Length)].ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
             Porters(map, mem);
+            if (!mem.signalGreen) Signal(map, mem, boards);
             if (!mem.teaUp && GenLocalDate.HourOfDay(map) == TeaHour)
             {
                 mem.teaUp = true;
@@ -156,6 +163,44 @@ namespace OpenSeas
                 return true;
             }
             return false;
+        }
+
+        // ---------------------------------------------------------------- the line is clear (round 726)
+        static void Signal(Map map, PitMapMemory mem, List<Thing> boards)
+        {
+            var rays = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == SignalDef) rays.Add(f);
+            }
+            if (rays.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn ray = null;
+                for (int i = 0; i < rays.Count; i++) if (rays[i].Position.InHorDistOf(p.Position, Reach)) { ray = rays[i]; break; }
+                if (ray == null) { mem.signalNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.signalNear.TryGetValue(p.thingIDNumber, out n);
+                mem.signalNear[p.thingIDNumber] = ++n;
+                if (n < SignalLooks) continue;
+                mem.signalNear.Clear();
+                mem.signalGreen = true;
+                MoteMaker.ThrowText(ray.DrawPos, map, "*clunk* GREEN", 4f);
+                int now = GenLocalDate.HourOfDay(map);
+                string after;
+                if (mem.trainCame) after = " But the train has been and gone today.";
+                else if (mem.trainHour <= now + 1) after = " The train is due within the hour anyway.";
+                else
+                {
+                    mem.trainHour = now + 1;
+                    after = " All along the platforms the departures boards turned over, clack-clack-clack: the train is coming early, at " + Hour(mem.trainHour) + ".";
+                    for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, Hour(mem.trainHour), 4f);
+                }
+                Messages.Message(p.LabelShort + " has crouched by a signal ray lying across the tracks of the drowned railway station at danger, red spots up, and turned it over, the way a signalman pulls a lever: its underside is pale green. The line is clear." + after, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- the tea room (round 722)

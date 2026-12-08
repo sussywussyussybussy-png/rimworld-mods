@@ -8471,7 +8471,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SignalRay</defName>
     <label>signal ray</label>
-    <description>A broad flat ray, dark grey, spotted all over with red like a bank of signal lamps at danger, that lies across the drowned railway station's tracks by day, and lifts one wing now and then, as if waving something through.\n\nFound nowhere but the cesspit. Firm and clean; stop, then go. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <description>A broad flat ray, dark grey, spotted all over with red like a bank of signal lamps at danger, that lies across the drowned railway station's tracks by day, and lifts one wing now and then, as if waving something through. Its underside is pale green; turned over, it says the line is clear, and the train comes early.\n\nFound nowhere but the cesspit. Firm and clean; stop, then go. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SignalRay</texPath>
     </graphicData>

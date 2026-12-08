@@ -642,6 +642,7 @@ What it means for the build:
 - Round 723 ideas: the season ticket also lets its holder on to the train when its doors open (a ride, three hours gone, and back with something from a place nobody has heard of); a guard shark that has been shown the season ticket three dives running follows its holder about like an escort; the night mail alive, met on the platform at night, opens a hatch and a letter slides out for the diver, addressed to them.
 - Round 724 ideas: a shelf of snow globes from every place on the list (eight) at home as a collection, with something for the full set; a rider who falls asleep on the train misses their stop and comes back a day later, rested, with two globes; the sleeping man with his hat over his face in the corner of the carriage, met again on a later ride, who wakes once and says something; a diver who rides with a pet carried in their arms.
 - Round 725 ideas: ever-coal fed into a home stove or campfire keeps it lit with no fuel; three ever-coals in one room and it is as warm as a waiting room, with a "cosy as a station waiting room" thought; the tail-lamp snail's red shell as a lamp that warns: it glows brighter when raiders are on the map.
+- Round 726 ideas: a signal ray left at green and a second ray turned too makes two trains in one dive, the second one the night mail; signal rays brought home as a living signal by a door, green when the door is safe and red when raiders are near; the whistle fish blown at the right moment makes the train wait an extra hour on the platform with its doors open.
 
 ## Done
 
@@ -1763,3 +1764,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Ever-coal. A coal eel, butchered, now gives one lump of ever-coal (OS_PitEverCoal), still alight: black, with glowing orange cracks, warm to hold, smelling of trains.
 - Set down at home it glows ember-orange (radius 3) and warms the room gently up to 21C. This uses vanilla glower and heat-pusher comps on an item, so there's no new code.
 - The coal eel's description now mentions the lump of coal that's still alight.
+
+### Round 726, The line is clear: turn a signal ray to green and the train comes early
+- The line is clear. A signal ray lies on the tracks at danger, red spots up. A diver who crouches beside one (within 2) for two looks turns it over, once a dive: its underside is pale green (*clunk* GREEN).
+- If the train hasn't come and isn't due within the hour, it's brought forward to the next hour, and every departures board flashes the new time. If it's already been, or is due anyway, the message says so.
+- This means a diver who wants to see or ride the train can make it come when they're on the platform. The signal ray's description now mentions its green underside.
