@@ -8069,7 +8069,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitTicketStub</defName>
     <label>ticket stub</label>
-    <description>The torn-off half of a claim ticket from the lost property office, left when the ticket was claimed: buff card, a stamped number, a neat perforated edge.\n\nSet down in reach of a sushi bar, the bar runs a coat check, the way the lost property office would: every diner's coat hung up and a numbered stub given for it. The review is a quarter of a star better, and diners tip a little more when they get their coats back.</description>
+    <description>The torn-off half of a claim ticket from the lost property office, left when the ticket was claimed: buff card, a stamped number, a neat perforated edge.\n\nSet down in reach of a sushi bar, the bar runs a coat check, the way the lost property office would: every diner's coat hung up and a numbered stub given for it. The review is a quarter of a star better, and diners tip a little more when they get their coats back. Better still with the right attendant.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitTicketStub</texPath>

@@ -50,6 +50,12 @@
 //    is handed back: three quarters of a star better ("given back the scarf they left last time"), and a diner whose
 //    things are kept for them comes back: they are a regular from then on, if the book has room. Twice as often with a
 //    coat check running (round 635): checked coats are the ones people forget.
+//  - THE ATTENDANT, AND THE UNCALLED-FOR (round 638, CoatStars, Uncalled). With a coat check running and the last
+//    exhibit (PitAquarium.LastExhibit) standing in reach of the bar, they attend it: they stand so still beside the
+//    coats that nobody has ever had a coat looked after so carefully, and the review is another quarter of a star
+//    better. And a left-behind thing whose owner will never come back for it (dead, or their people turned hostile) is
+//    gone one night (each day at four, from PitBottles): things nobody calls for go, in the end, to the lost property
+//    office. It is filed (PitLog.filed) and turns up on the shelves with the rest of the colony's filed things.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -353,6 +359,12 @@ namespace OpenSeas
         {
             if (!Stub(bar)) return 0f;
             why += ", coats checked properly, a numbered stub each";
+            Pawn ex = PitAquarium.LastExhibit(bar.Map);
+            if (ex != null && !ex.Downed && ex.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius))
+            {
+                why += ", by " + ex.LabelShort + ", the last exhibit, who stood so still beside the coats that they might have been one";
+                return 0.5f;
+            }
             return 0.25f;
         }
 
@@ -392,6 +404,35 @@ namespace OpenSeas
             if (GenPlace.TryPlaceThing(t, diner.Position, bar.Map, ThingPlaceMode.Near))
                 Messages.Message(diner.LabelShort + " has left their " + (c != null ? c.what : "things") + " behind at " + bar.Label + ". Keep it in reach of a bar: if they come back, they will be glad of it.", new LookTargets(t), MessageTypeDefOf.NeutralEvent, false);
             return 0f;
+        }
+
+        // daily at four: left-behind things nobody will call for go to the lost property office (round 638)
+        public static void Uncalled()
+        {
+            Map any = Find.CurrentMap ?? CesspitDiving.Surface();
+            if (any == null || GenLocalDate.HourOfDay(any) != 4) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LeftDef);
+            PitLog log = PitLog.Get;
+            if (def == null || log == null) return;
+            var go = new List<Thing>();
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+                foreach (Thing t in maps[m].listerThings.ThingsOfDef(def))
+                {
+                    CompLeftBehind lb = t.TryGetComp<CompLeftBehind>();
+                    if (lb == null || lb.owner < 0) continue;
+                    Pawn owner = null;
+                    foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead) if (x != null && x.thingIDNumber == lb.owner) { owner = x; break; }
+                    if (owner == null || owner.Dead || owner.Destroyed || (owner.Faction != null && owner.Faction.HostileTo(Faction.OfPlayer))) go.Add(t);
+                }
+            for (int i = 0; i < go.Count && log.filed.Count < FiledMax; i++)
+            {
+                CompLeftBehind lb = go[i].TryGetComp<CompLeftBehind>();
+                string what = lb != null && !lb.who.NullOrEmpty() ? lb.who + "'s " + lb.what : go[i].LabelNoCount;
+                go[i].DeSpawn();
+                log.filed.Add(go[i]);
+                Messages.Message(what + " is gone from where it was kept. Nobody will be calling for it now, and things nobody calls for go, in the end, to the lost property office. It will be on the shelves.", MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         public static float CoatTip(Building_SushiBar bar) { return Stub(bar) ? 0.05f : 0f; }
