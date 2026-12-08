@@ -23,6 +23,9 @@
 //  - THE CAFÉ (round 744). At IceHour, once a dive (iceUp), the café on the terrace opens: every diver on the layer has
 //    an ice ("an ice at the lido", +3). At home, a bathing-cap jelly in stock by the sushi bar makes jelly ices for
 //    afters (Ices, a review hook): IceStars.
+//  - CHLORINE (round 745). A diver who keeps beside a chlorine ray (within Reach + 1) RayLooks looks has it glide
+//    over them, once a dive each (chlorinated): every jelly sting and pitch lamprey on them is gone (Cleans), and they
+//    are "smell of swimming baths" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +45,9 @@ namespace OpenSeas
         public const int OpenHour = 8, CloseHour = 18, IceHour = 11;
         public const string CapJellyDef = "Fish_Pit_BathingCapJelly";
         public const float IceStars = 0.1f;
+        public const string RayDef = "Fish_Pit_ChlorineRay";
+        public const int RayLooks = 2;
+        static readonly string[] Cleans = { "OS_PitSting", "OS_PitLamprey" };
         public const string DrainDef = "Fish_Pit_DrainShark";
 
         public static void Tick(Map map)
@@ -72,6 +78,8 @@ namespace OpenSeas
                 }
                 if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
             }
+            try { Chlorine(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine ray: " + e, 81224130); }
             if (!mem.lidoClosed && GenLocalDate.HourOfDay(map) == CloseHour)
             {
                 mem.lidoClosed = true;
@@ -156,6 +164,42 @@ namespace OpenSeas
                 return true;
             }
             return false;
+        }
+
+        // ---------------------------------------------------------------- chlorine (round 745)
+        static void Chlorine(Map map, PitMapMemory mem)
+        {
+            var rays = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == RayDef) rays.Add(f);
+            }
+            if (rays.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.chlorinated.Contains(p.thingIDNumber)) continue;
+                Pawn ray = null;
+                for (int i = 0; i < rays.Count; i++) if (rays[i].Position.InHorDistOf(p.Position, Reach + 1f)) { ray = rays[i]; break; }
+                if (ray == null) { mem.rayNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.rayNear.TryGetValue(p.thingIDNumber, out n);
+                mem.rayNear[p.thingIDNumber] = ++n;
+                if (n < RayLooks) continue;
+                mem.rayNear.Remove(p.thingIDNumber);
+                mem.chlorinated.Add(p.thingIDNumber);
+                int gone = 0;
+                for (int k = 0; k < Cleans.Length; k++)
+                {
+                    HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(Cleans[k]);
+                    if (hd == null) continue;
+                    Hediff h;
+                    while ((h = p.health.hediffSet.GetFirstHediffOfDef(hd)) != null) { p.health.RemoveHediff(h); gone++; }
+                }
+                PitThoughts.Give(p, "OS_PitThought_Chlorine");
+                MoteMaker.ThrowText(p.DrawPos, map, "*so clean*", 3f);
+                Messages.Message("A chlorine ray has glided over " + p.LabelShort + " in the drowned lido, slow, pale and green-glowing, smelling of swimming baths, and left them clean, very clean" + (gone > 0 ? ": every sting and lamprey on them is gone (" + gone + ")." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the café (round 744)

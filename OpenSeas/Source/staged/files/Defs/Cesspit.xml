@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Chlorine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smell of swimming baths</label>
+        <description>A chlorine ray went over me at the drowned lido and now I smell of swimming baths. Wet towels and verrucas and the echo of the big hall, and crisps from the machine after. I was about nine.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8926,7 +8938,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChlorineRay</defName>
     <label>chlorine ray</label>
-    <description>A wide pale-green ray with little spots of sharp green glow on it, that glides over the drowned lido's empty pool at night, and smells, faintly, of swimming baths.\n\nFound nowhere but the cesspit. Clean, very clean; a sting of chlorine. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A wide pale-green ray with little spots of sharp green glow on it, that glides over the drowned lido's empty pool at night, and smells, faintly, of swimming baths. A diver who keeps beside one has it glide over them, and every sting and lamprey on them is gone.\n\nFound nowhere but the cesspit. Clean, very clean; a sting of chlorine. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChlorineRay</texPath>
     </graphicData>

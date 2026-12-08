@@ -662,6 +662,11 @@ What it means for the build:
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area.
 - Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning.
 - Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd.
+- Turnstile eels that count divers through and refuse a second turn without a ticket from the station
+- A lost-property box at the lido with one thing from every earlier stratum in it
+- A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets
+- A wave machine switched on at three in the afternoon that pushes every creature in the pools one way
+- Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray
 
 ## Done
 
@@ -1875,3 +1880,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 744, The lido café at eleven, and jelly ices at the sushi bar
 - The café. At eleven o'clock, once a dive, the café on the drowned lido's terrace opens. Every diver on the layer has an ice (*lick*): a wafer, a cone, or a lolly tasting of strawberries and salt, and "an ice at the lido" (+3).
 - Jelly ices. At home, a bathing-cap jelly in stock by the sushi bar makes jelly ices for afters. It's a new review hook (+0.1 stars), placed before the lens glass rainbows. The jelly's description mentions it.
+
+### Round 745, Chlorine rays
+Chlorine rays in the drowned lido: a diver who keeps beside one for two looks has it glide over them, once a dive, and every jelly sting and pitch lamprey on them is removed.
+A new mood, "smell of swimming baths" (+2), and a message counting what was cleaned off.
+The chlorine ray's description says so.
