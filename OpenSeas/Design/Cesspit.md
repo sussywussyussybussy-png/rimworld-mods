@@ -644,6 +644,7 @@ What it means for the build:
 - Round 725 ideas: ever-coal fed into a home stove or campfire keeps it lit with no fuel; three ever-coals in one room and it is as warm as a waiting room, with a "cosy as a station waiting room" thought; the tail-lamp snail's red shell as a lamp that warns: it glows brighter when raiders are on the map.
 - Round 726 ideas: a signal ray left at green and a second ray turned too makes two trains in one dive, the second one the night mail; signal rays brought home as a living signal by a door, green when the door is safe and red when raiders are near; the whistle fish blown at the right moment makes the train wait an extra hour on the platform with its doors open.
 - Round 727 ideas: a name and address on a trunk's label, and returning it to the post office for a reward; a trunk that, opened, has a drowned cat in it, alive and cross, the station cat; the luggage heap at the siding grows each dive and one day there's a trunk with the colony's own name on it.
+- Round 728 ideas: the station cat sits by the ever-coal if there is one; the cat knows when the train will come and goes to wait by the colony's front door at that hour on dive days; the cat fights rats the way station cats did, with a little bonus against vermin animals; the cat's name read off a board in the station a later dive, PLATFORM 9 CAT, ON TIME.
 
 ## Done
 
@@ -1775,3 +1776,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Lost luggage. At night, a diver who stays beside a tail-lamp snail (within 2) for three looks follows its little red light down the line to a siding. Once a dive, a steamer trunk (OS_PitLostTrunk) is set down there, with a LEFT LUGGAGE, UNCLAIMED label.
 - Brought home and opened (CompUseEffect_PitTrunk, then the trunk is used up), it holds 80-160 silver in a tobacco tin, an old duster, collar shirt, bowler, cowboy hat or trousers (normal or good quality), one to three platform tickets, and a 35% chance of a snow globe from a place nobody has heard of.
 - The tail-lamp snail's night role is filled in, and the silver from the trunk can pay the porter crab's fare.
+
+### Round 728, The station cat: once ever, somebody gets off the drowned train
+- The station cat. Once ever (PitLog.stationCat), when the drowned train comes in, there's a 40% chance somebody does get off: a small tabby cat, quite dry, that walks up to the nearest diver as if it had been expecting them. Its brass collar tag says CLACKERS, TICKET, WHISTLE, QUARTER-TO or similar.
+- It joins the colony tame (vanilla Cat) and is waiting at home at the trade drop spot "as if it had taken a shortcut". This is so a tame animal is never lost when an empty layer closes. The train letter tells the story.

@@ -36,6 +36,9 @@
 //    follows its little red lamp down the line to the lost luggage, once a dive (trunkFound): a steamer trunk
 //    (OS_PitLostTrunk) set down by the snail. Opened at home (CompUseEffect_PitTrunk): silver, an old coat or hat or
 //    shirt, a platform ticket or two, and sometimes a snow globe from somewhere nobody has heard of.
+//  - THE STATION CAT (round 728). Once ever (PitLog.stationCat), when the train comes in, CatOdds: somebody does get
+//    off, a small tabby cat, quite dry, which walks up to the nearest diver as if it had been expecting them and joins
+//    the colony, tame, named one of CatNames. It turns up at home (the trade drop spot), not on the layer.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -51,6 +54,8 @@ namespace OpenSeas
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
         public const string SignalDef = "Fish_Pit_SignalRay", LampDef = "Fish_Pit_TailLampSnail", TrunkDef = "OS_PitLostTrunk";
         public const int LampLooks = 3;
+        public const float CatOdds = 0.4f;
+        static readonly string[] CatNames = { "Clackers", "Platform", "Ticket", "Whistle", "Quarter-to", "Sidings", "Guard", "Express" };
         public const int SignalLooks = 2;
         public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe", CoalDef = "OS_PitEverCoal";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
@@ -272,6 +277,21 @@ namespace OpenSeas
             return 0f;
         }
 
+        static Pawn Cat(Map map, IntVec3 near)
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+            if (kind == null) return null;
+            Pawn cat = PawnGenerator.GeneratePawn(kind, Faction.OfPlayer);
+            if (cat == null) return null;
+            cat.Name = new NameSingle(CatNames[Rand.Range(0, CatNames.Length)]);
+            // it gets off here, and is waiting at home: a tame animal left on a layer would go with the layer
+            Map home = CesspitDiving.Surface();
+            if (home == null) return null;
+            MoteMaker.ThrowText(near.ToVector3Shifted(), map, "*mrrp*", 4f);
+            GenSpawn.Spawn(cat, DropCellFinder.TradeDropSpot(home), home, Rot4.Random);
+            return cat;
+        }
+
         public static string Place() { return Places[Rand.Range(0, Places.Length)]; }
 
         static string Hour(int h) { return (h < 10 ? "0" : "") + h + ":00"; }
@@ -298,8 +318,16 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Train");
             }
             for (int i = 0; i < boards.Count; i++) if (Rand.Chance(0.3f)) MoteMaker.ThrowText(boards[i].DrawPos, map, "*toot toot*", 4f);
+            Pawn cat = null;
+            PitLog log = PitLog.Get;
+            if (log != null && !log.stationCat && Rand.Chance(CatOdds))
+            {
+                try { cat = Cat(map, saw.Count > 0 ? saw[0].Position : boards[0].Position); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the station cat: " + e, 81224117); }
+                if (cat != null) log.stationCat = true;
+            }
             string names = Names(saw), riders = Names(rode);
-            Find.LetterStack.ReceiveLetter("The train comes in", "Right on time, at " + Hour(GenLocalDate.HourOfDay(map)) + ", out of the dark at the end of the platforms of the drowned railway station came a light, and a sound like a long breath, and then the train: an engine black and green and brass, and carriages behind it lit warm yellow, every window, gliding in through the water as if it were air, and stopping.\n\nThe doors opened all along it. Nobody got off. " + (rode.Count > 0 ? riders + " showed " + (rode.Count == 1 ? "a ticket" : "their tickets") + " at the nearest door, and got on." : "Nobody got on.") + " A whistle went, somewhere, and the doors shut, and it pulled out again, slowly, into the dark at the other end, and the lights went with it.\n\n" + (saw.Count > 0 ? names + (saw.Count == 1 ? " was" : " were") + " on the platform to see it." : rode.Count > 0 ? "" : "None of the divers was on a platform to see it close, only the light of it, going.")
+            Find.LetterStack.ReceiveLetter("The train comes in", "Right on time, at " + Hour(GenLocalDate.HourOfDay(map)) + ", out of the dark at the end of the platforms of the drowned railway station came a light, and a sound like a long breath, and then the train: an engine black and green and brass, and carriages behind it lit warm yellow, every window, gliding in through the water as if it were air, and stopping.\n\nThe doors opened all along it. " + (cat != null ? "Somebody did get off, this time: a small tabby cat, quite dry, who stepped down onto the platform, looked both ways, and walked straight up to " + (saw.Count > 0 ? saw[0].LabelShort : "the nearest diver") + " with its tail up, as if it had been expecting them. It has a collar with a brass tag: " + cat.LabelShort.ToUpper() + ". Then it went off along the platform, not hurrying, and when you look, it is at home already, washing a paw, as if it had taken a shortcut. " : "Nobody got off. ") + (rode.Count > 0 ? riders + " showed " + (rode.Count == 1 ? "a ticket" : "their tickets") + " at the nearest door, and got on." : "Nobody got on.") + " A whistle went, somewhere, and the doors shut, and it pulled out again, slowly, into the dark at the other end, and the lights went with it.\n\n" + (saw.Count > 0 ? names + (saw.Count == 1 ? " was" : " were") + " on the platform to see it." : rode.Count > 0 ? "" : "None of the divers was on a platform to see it close, only the light of it, going.")
                 + (rode.Count > 0 ? (saw.Count > 0 ? "\n\n" : "") + "A little later, at the far end of the station, the train came out of the dark again just long enough to stop and set down " + riders + ", blinking, with a souvenir from somewhere nobody has heard of, and went." : ""),
                 LetterDefOf.PositiveEvent, rode.Count > 0 ? new LookTargets(rode[0]) : saw.Count > 0 ? new LookTargets(saw[0]) : new LookTargets(boards[0]));
         }
