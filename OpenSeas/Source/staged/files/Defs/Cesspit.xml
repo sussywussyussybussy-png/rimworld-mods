@@ -8251,6 +8251,17 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RecipeShelf</defName>
+    <label>drowned dresser</label>
+    <description>A tall kitchen dresser, its green paint coming off in the water, with three shelves of jars nobody will ever open and old recipe cards tucked between them, curling. A diver who searches one may find a card still legible: the pit sushi counter can learn the dish on it, as if Bank had imagined it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RecipeShelf</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>

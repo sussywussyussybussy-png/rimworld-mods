@@ -329,6 +329,9 @@ What it means for the build:
 - A colonist who writes to the deep often enough could become its pen-friend: a trait-like hediff, "writes to the deep", with a mood when a reply comes.
 - The drowned kitchen's recipe shelves: a diver who searches one finds an old recipe card, a dish the pit sushi counter can learn without Bank imagining it.
 - Whoever leaves the plates on the stoves at night could be glimpsed now and then: a pale cook in an old diving suit, who vanishes when looked at.
+- A recipe card for a dish that does not exist yet: Bank reads it and is upset, and the next imagining is free.
+- The pale cook: on the night shift, a figure glimpsed at the far stoves that is gone when anyone walks over.
+- A dresser jar that is still sealed: open it on the surface for a pickled pit creature from a season that is not this one.
 
 ## Done
 
@@ -901,3 +904,9 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 - Lessons at the stove (PitKitchen.cs): a diver standing by a drowned stove learns cooking, as if somebody were showing them.
 - The night shift: once a night after 22:00, while the colony is down there, somebody leaves a plate on one of the stoves: a fine meal, or now and then a lavish one, still warm. A message says where.
 - The stockpot turtle's smell: divers within 8 cells get "the smell of the stockpot" (+5). Butchered, it gives what was simmering in its shell: four fine meals and two lavish ones (PitKeepsakes).
+
+### Round 607, Recipe cards in the drowned kitchen
+The drowned kitchen has dressers now: on its first tick the layer puts up four old green kitchen dressers beside stoves (new feature OS_PitFeature_RecipeShelf, with its own art).
+A diver standing at a dresser has a one-in-four chance every few seconds to find an old recipe card in it, one card per dresser.
+The card teaches the pit sushi counter one creature's next dish, as if Bank had imagined it, without Bank and without touching Bank's five-day wait (new PitImagine.FromCard). It picks among creatures the colony has seen in the Pit Log, preferring those imagined least, and runs the usual imagining checkpoints.
+A letter shows the card: the creature, the dish, its description and which counter bill to use.

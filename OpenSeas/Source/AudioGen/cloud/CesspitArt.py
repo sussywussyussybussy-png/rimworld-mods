@@ -668,6 +668,29 @@ def _feature(kind, rnd):
         d.line([(px + 44, y0 - 34), (px + 66, y0 - 38)], fill=OUTLINE, width=7); d.line([(px + 44, y0 - 34), (px + 64, y0 - 38)], fill=copper + (255,), width=3)
         for k in range(3):
             sx = px + 10 + k * 12; d.arc([sx - 6, y0 - 70, sx + 6, y0 - 48], 90, 270, fill=(230, 236, 240, 180), width=3)   # steam
+    elif kind == 'RecipeShelf':
+        # round 607: a tall kitchen dresser, its paint peeling green, three shelves of jars, and old recipe cards
+        # tucked between them, curling in the water
+        x0, y0 = rnd.randint(50, 66), rnd.randint(24, 36); w, h = rnd.randint(86, 100), 160
+        paint = rnd.choice([(88, 128, 104), (120, 140, 120), (96, 112, 136)])
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=paint + (255,), outline=OUTLINE, width=5)
+        d.rectangle([x0 - 8, y0 - 10, x0 + w + 8, y0 + 2], fill=tuple(max(0, v - 24) for v in paint) + (255,), outline=OUTLINE, width=4)
+        for k in range(3):
+            sy = y0 + 46 + k * 44
+            d.rectangle([x0 + 4, sy, x0 + w - 4, sy + 6], fill=(110, 80, 50, 255), outline=OUTLINE, width=2)    # a shelf
+            x = x0 + 10
+            while x < x0 + w - 22:
+                jw = rnd.randint(14, 20); jh = rnd.randint(18, 32)
+                c = rnd.choice([(200, 120, 60), (150, 60, 50), (220, 190, 90), (90, 120, 60), (160, 90, 140)])
+                d.rounded_rectangle([x, sy - jh, x + jw, sy], 4, fill=(210, 230, 236, 150), outline=OUTLINE, width=2)
+                d.rectangle([x + 3, sy - jh + 8, x + jw - 3, sy - 3], fill=c + (220,))
+                d.rectangle([x + 1, sy - jh - 4, x + jw - 1, sy - jh + 2], fill=(170, 150, 110, 255), outline=OUTLINE, width=1)
+                x += jw + rnd.randint(3, 8)
+            if rnd.random() < 0.8:                                                                    # a card, curling
+                cx = x0 + rnd.randint(18, w - 34); cy = sy - rnd.randint(30, 40)
+                d.polygon([(cx, cy), (cx + 26, cy - 4), (cx + 28, cy + 16), (cx + 3, cy + 20)], fill=(240, 228, 196, 255), outline=(120, 90, 60, 255))
+                d.line([(cx + 5, cy + 5), (cx + 22, cy + 2)], fill=(130, 80, 50, 255), width=2)
+                d.line([(cx + 6, cy + 11), (cx + 20, cy + 9)], fill=(130, 80, 50, 255), width=1)
     return im
 
 
@@ -896,7 +919,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf']
 
 def features():
     import os
