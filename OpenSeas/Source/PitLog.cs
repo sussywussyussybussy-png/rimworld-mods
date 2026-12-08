@@ -32,6 +32,7 @@ namespace OpenSeas
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
         public int noonDay = -1;
         public IntVec3 noonCell = IntVec3.Invalid;
+        public List<int> lostOwn = new List<int>();                                // divers who have found their own lost thing (PitLost, round 630)
         public int tanks;                                                          // dry tanks opened with the turnkey's key (PitAquarium, round 627)
         public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
         public const float Range = 10f;
@@ -52,6 +53,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
+            Scribe_Collections.Look(ref lostOwn, "osPitLogLostOwn", LookMode.Value);
+            if (lostOwn == null) lostOwn = new List<int>();
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);
             Scribe_Values.Look(ref noonTold, "osPitLogNoonTold", false);
             Scribe_Values.Look(ref noonFed, "osPitLogNoonFed", false);

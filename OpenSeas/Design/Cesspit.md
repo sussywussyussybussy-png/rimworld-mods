@@ -398,6 +398,9 @@ What it means for the build:
 - The noon meal the exhibit cooks is an "exhibit's lunch": eaten by someone at a door at noon, a small good thought.
 - The painted town behind a later painted door, as a small dry layer of its own.
 - The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.
+- Ring the bell on the counter: the clerk crab comes, and a diver can report something the colony has lost (a colonist who left, an animal that ran off) and get a claim ticket; some dives later it is on the shelf.
+- The night porter takes unclaimed things: anything left on the floor of the lost property office at night is gone in the morning, and a diver who falls asleep there wakes up tagged.
+- A lost thing given to its owner's grieving friend, if the owner has died: they keep it, and the grief is softer.
 
 ## Done
 
@@ -1075,3 +1078,9 @@ At a sushi bar it is the best show in the place: with the last exhibit within re
 ### Round 629, Fed at the door
 Fed at the door (PitAquarium.Fed, Cooks; PitLog.noonFed, noonHint, noonDay, noonCell): while the last exhibit waits at noon, a meal set down within two steps of them (not forbidden), or a colonist standing beside them with a meal in their inventory, is eaten at one o'clock: a letter, the habit broken for good (somebody brought it to the door, +8; fed the last exhibit, +4 for the one who had it on them). If nobody does, a hint says what might, once.
 After that, on about half the days at noon, the last exhibit cooks instead: a simple meal set down where they stand, for whoever is waiting, and some cooking learned (not if they cannot cook).
+
+### Round 630, The lost property office
+A new stratum below the unbottom, the lost property office (key Lost): shelves going up out of sight with everything the sea ever took on them, each thing tagged. Brown linoleum floor (new terrain OS_PitLostFloor), 14 degrees, and 30 tall shelves (new feature OS_PitFeature_LostShelf, with art: boots, umbrellas, spectacles, hats, balls and rocking horses, each with a paper tag).
+By day: tagfish, odd-sock eel, clerk crab. At night: moth jelly, night porter (a braid-marked shark that hunts divers, 2 to 6), pocket-watch snail. The rare visitor is the unclaimed whale. All seven with art, map sprites and tasting notes.
+New PitLost.cs: a diver standing at a shelf now and then finds something (six finds a dive): silver, medicine, components, cloth, an old poor-quality coat or hat, or an old blade, with a tag saying who lost it, where and how long ago.
+Once in their life (PitLog.lostOwn) a diver may instead find the thing they lost when they were small (a tin soldier, a blue marble, a rag rabbit with one ear...), tagged with their name, "to be called for": a letter, +10 for ten days, and a new item OS_PitLostThing (with art, a brown paper parcel; CompLostThing remembers whose, what, and their childhood), named "(name)'s (thing)", pretty to have about.

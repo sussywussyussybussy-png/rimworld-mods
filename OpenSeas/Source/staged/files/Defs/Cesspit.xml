@@ -948,6 +948,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_FoundMyLostThing</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found what I lost when I was small</label>
+        <description>It was on a shelf at the bottom of the sea, with a tag on it with my name, waiting to be called for. All this time. I knew it would turn up. I was told it would.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6577,6 +6589,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tagfish</defName>
+    <label>tagfish</label>
+    <description>A small fish the brown of a paper luggage tag, with dark spots on it like punched holes, that nibbles the string off the tags in the lost property office by day. Things that lose their tags there are lost for good.\n\nFound nowhere but the cesspit. Dry and a little papery; better in a sauce. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tagfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SockEel</defName>
+    <label>odd-sock eel</label>
+    <description>A long eel banded in bright stripes like a sock, that lives coiled in the heaps of odd socks in the lost property office by day. There is always exactly one of each.\n\nFound nowhere but the cesspit. Soft, sweet and clean, whatever it lives in. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SockEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClerkCrab</defName>
+    <label>clerk crab</label>
+    <description>A neat grey crab that walks up and down the lost property office's long counter by day, very slowly, tapping things with one claw as if checking them off a list. If you wait at the counter long enough, it comes.\n\nFound nowhere but the cesspit. Sweet and orderly; the meat comes out of the shell in neat pieces. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClerkCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MothJelly</defName>
+    <label>moth jelly</label>
+    <description>A dusty grey jelly that drifts up the lost property office's shelves at night and eats the lost woollens, so that in the morning every scarf and glove has a hole in it the shape of a jelly.\n\nFound nowhere but the cesspit. Crisp, cold, and faintly of wool. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MothJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NightPorter</defName>
+    <label>night porter</label>
+    <description>A dark shark marked with pale lines down its sides like the braid on a uniform, that keeps the lost property office at night, after closing, and takes anything it finds there that has not been claimed. Divers have not been claimed. It hunts divers.\n\nFound nowhere but the cesspit. Firm and dark; it has eaten a great many umbrellas. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightPorter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WatchSnail</defName>
+    <label>pocket-watch snail</label>
+    <description>A snail with a round, brass-coloured shell that shines like the case of a pocket watch, that creeps along the lost property office's shelves at night. If you hold one to your ear it ticks, slowly, and nobody has ever found out what it is counting down to.\n\nFound nowhere but the cesspit. Rich and garlicky; the shell polishes up beautifully. Found nowhere but the lost property office, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WatchSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UnclaimedWhale</defName>
+    <label>unclaimed whale</label>
+    <description>A vast grey whale with a pale patch on its back like an old luggage label, very rarely found lying on the lost property office's bottom shelf, which runs for miles, waiting. It has been there longer than anything else in the place. Nobody has ever come for it.\n\nFound nowhere but the cesspit. Rich, dark and endless; there is enough of it for a town. Found nowhere but the lost property office, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UnclaimedWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7895,6 +7991,33 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLostThing</defName>
+    <label>lost thing</label>
+    <description>Something small that somebody lost when they were a child, found on a shelf in the lost property office at the bottom of the cesspit, with a brown paper tag on it in a hand they half know: their name, and "to be called for".\n\nIt is worth nothing to anybody else, and everything to them. It is a pleasant thing to have about the place.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostThing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>10</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_LostThing" />
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>
@@ -9052,6 +9175,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostShelf</defName>
+    <label>lost property shelves</label>
+    <description>Tall wooden shelves, going up further than the light does, crammed with things the sea took: shoes, umbrellas, spectacles, hats, a rocking horse, a trumpet, every one with a brown paper tag tied on with string saying who lost it and where.\n\nA diver standing at the shelves, looking, will now and then find something worth taking home. And once in their life, a diver may find something of their own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostShelf</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -9511,6 +9645,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Aquarium</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 630: the lost property office -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Lost</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLostFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_LostShelf</feature>
+      <features>30</features>
+      <featureCluster>5</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Lost</defName>
+    <label>the lost property office</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Lost</li>
     </genSteps>
   </MapGeneratorDef>
 

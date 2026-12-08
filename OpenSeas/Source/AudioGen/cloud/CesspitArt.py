@@ -774,6 +774,45 @@ def _feature(kind, rnd):
         d.line([(x0 + 100, y0 + h - 4), (x0 + 112, y0 + h - 20), (x0 + 106, y0 + h - 30)], fill=(255, 255, 255, 230), width=2)   # the crack
         d.rectangle([x0 + 8, y0 + h + 4, x0 + 40, y0 + h + 14], fill=(236, 222, 186, 255), outline=(120, 90, 60, 255))           # the label
         d.line([(x0 - 6, y0 + h - 6), (x0 + w + 6, y0 + h - 6)], fill=(200, 160, 70, 255), width=5)                              # brass rail
+    elif kind == 'LostShelf':
+        # round 630: tall wooden shelves, three boards, crammed with lost things: a boot, an umbrella, spectacles, a hat,
+        # a red ball, a little rocking horse, each with a brown paper tag on a string
+        x0, y0 = rnd.randint(30, 50), rnd.randint(14, 26); w, h = 120, 168
+        wood, dark = (130, 90, 56, 255), (90, 60, 36, 255)
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=(60, 44, 32, 255), outline=OUTLINE, width=5)
+        for k in range(4):
+            y = y0 + 8 + k * 52
+            d.rectangle([x0, y, x0 + w, y + 8], fill=wood, outline=OUTLINE, width=3)
+        things = ['boot', 'brolly', 'specs', 'hat', 'ball', 'horse', 'boot', 'ball', 'specs']
+        rnd.shuffle(things)
+        n = 0
+        for k in range(3):
+            base = y0 + 60 + k * 52
+            x = x0 + 10
+            while x < x0 + w - 30 and n < len(things):
+                t = things[n]; n += 1
+                if t == 'boot':
+                    d.polygon([(x, base - 30), (x + 12, base - 30), (x + 12, base - 10), (x + 26, base - 8), (x + 26, base), (x, base)], fill=(70, 50, 40, 255), outline=OUTLINE)
+                elif t == 'brolly':
+                    d.pieslice([x - 2, base - 34, x + 28, base - 10], 180, 360, fill=(40, 60, 110, 255), outline=OUTLINE)
+                    d.line([(x + 13, base - 22), (x + 13, base)], fill=OUTLINE, width=3)
+                elif t == 'specs':
+                    d.ellipse([x, base - 14, x + 11, base - 3], outline=OUTLINE, width=3)
+                    d.ellipse([x + 14, base - 14, x + 25, base - 3], outline=OUTLINE, width=3)
+                elif t == 'hat':
+                    d.rectangle([x + 4, base - 26, x + 22, base - 6], fill=(40, 40, 46, 255), outline=OUTLINE, width=2)
+                    d.rectangle([x - 2, base - 7, x + 28, base], fill=(40, 40, 46, 255), outline=OUTLINE, width=2)
+                elif t == 'ball':
+                    d.ellipse([x + 2, base - 22, x + 24, base], fill=(200, 60, 50, 255), outline=OUTLINE, width=3)
+                elif t == 'horse':
+                    d.arc([x - 2, base - 10, x + 28, base + 6], 200, 340, fill=dark, width=4)
+                    d.rectangle([x + 4, base - 22, x + 22, base - 12], fill=(220, 200, 170, 255), outline=OUTLINE, width=2)
+                    d.rectangle([x + 18, base - 32, x + 26, base - 18], fill=(220, 200, 170, 255), outline=OUTLINE, width=2)
+                # the tag on its string
+                d.line([(x + 12, base - 4), (x + 16, base + 6)], fill=(230, 220, 190, 255), width=1)
+                d.polygon([(x + 12, base + 6), (x + 22, base + 4), (x + 24, base + 14), (x + 14, base + 16)], fill=(200, 170, 120, 255), outline=(110, 80, 50, 255))
+                x += 34
+        d.rectangle([x0 - 4, y0 + h - 4, x0 + w + 4, y0 + h + 6], fill=dark, outline=OUTLINE, width=3)
     return im
 
 
@@ -1101,6 +1140,23 @@ def tankkey():
     im.save(OUT + 'PitTankKey.png')
 
 
+def lostthing():
+    # round 630: a small brown paper parcel tied with string, a tag on it, and a blue marble peeping out of the paper
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(26, 60), (70, 44), (104, 62), (60, 82)], fill=(206, 170, 118, 255), outline=OUTLINE)       # the parcel, top
+    d.polygon([(26, 60), (60, 82), (60, 108), (26, 86)], fill=(176, 140, 92, 255), outline=OUTLINE)        # side
+    d.polygon([(60, 82), (104, 62), (104, 88), (60, 108)], fill=(160, 126, 82, 255), outline=OUTLINE)      # side
+    d.line([(48, 52), (82, 72), (82, 98)], fill=(240, 232, 210, 255), width=3)                            # string
+    d.line([(43, 71), (88, 52)], fill=(240, 232, 210, 255), width=3)
+    d.ellipse([60, 54, 76, 66], fill=(60, 110, 200, 255), outline=OUTLINE, width=2)                        # a marble, peeping
+    d.ellipse([63, 56, 68, 60], fill=(200, 230, 255, 255))
+    d.line([(82, 98), (92, 110)], fill=(240, 232, 210, 255), width=2)                                     # the tag
+    d.polygon([(88, 108), (110, 102), (114, 116), (92, 122)], fill=(214, 186, 132, 255), outline=(110, 80, 50, 255))
+    d.line([(95, 112), (107, 109)], fill=(110, 80, 50, 255), width=2)
+    im.save(OUT + 'PitLostThing.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1118,7 +1174,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf']
 
 def features():
     import os
@@ -1129,5 +1185,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

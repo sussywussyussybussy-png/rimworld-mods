@@ -1623,6 +1623,16 @@ SNORER = dict(skin=C('8a7a5a'), belly=C('c8b890'), fin=C('6a5a40'), spots=C('4a3
 CURATOR = dict(skin=C('d8d4cc'), belly=C('f4f0e8'), spot=C('a8a090'), horns=C('8a8478'))
 SCALE['Fish_Pit_CuratorRay'] = 0.4
 
+# ---- the lost property office (round 630)
+TAGFISH = dict(skin=C('b8945e'), belly=C('dcc49a'), fin=C('a07c48'), spots=C('3a2a18'))
+SOCK_EEL = dict(body=C('d04a4a'), band=C('f0e6d0'), crest=C('3a6ab0'), iris=C('201810'))
+CLERK_CRAB = dict(shell=C('7a7e86'), leg=C('9a9ea6'), knobbed=False, mottle=C('5a5e66'))
+MOTH_JELLY = dict(bell=C('a8a49c', 150), thread=(170, 166, 158, 130), arm=C('b0aca4', 150), canal=(130, 124, 116, 200), gonad=(120, 114, 106, 255), core=C('8a8478'))
+NIGHT_PORTER = dict(skin=C('2a2e3a'), belly=C('6a7080'), scars=C('d8c890'))
+WATCH_SNAIL = dict(shell=C('c8a04a'), foot=C('b8a890'), band=C('f4ecd0'))
+UNCLAIMED = dict(skin=C('6a7078'), belly=C('c4c8cc'), patch=C('d8c098'))
+SCALE['Fish_Pit_UnclaimedWhale'] = 0.45
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1909,6 +1919,13 @@ ALL = {
     'Fish_Pit_Turnkey': (lambda p: spidercrab_top(p, **TURNKEY), None),
     'Fish_Pit_Snorer': (lambda p: bonyfish_top(p, **SNORER), lambda p: bonyfish_side(p, **SNORER)),
     'Fish_Pit_CuratorRay': (lambda p: ray_top(p, **CURATOR), None),
+    'Fish_Pit_Tagfish': (lambda p: bonyfish_top(p, **TAGFISH), lambda p: bonyfish_side(p, **TAGFISH)),
+    'Fish_Pit_SockEel': (lambda p: rimeserpent(p, False, **SOCK_EEL), lambda p: rimeserpent(p, True, **SOCK_EEL)),
+    'Fish_Pit_ClerkCrab': (lambda p: coralback_top(p, **CLERK_CRAB), None),
+    'Fish_Pit_MothJelly': (lambda p: lanternjelly_top(p, **MOTH_JELLY), lambda p: lanternjelly_side(p, **MOTH_JELLY)),
+    'Fish_Pit_NightPorter': (lambda p: shark_top(p, **NIGHT_PORTER), lambda p: shark_side(p, **NIGHT_PORTER)),
+    'Fish_Pit_WatchSnail': (lambda p: snail_top(p, **WATCH_SNAIL), None),
+    'Fish_Pit_UnclaimedWhale': (lambda p: mourningwhale_top(p, **UNCLAIMED), lambda p: mourningwhale_side(p, **UNCLAIMED)),
 }
 
 def render(name):
