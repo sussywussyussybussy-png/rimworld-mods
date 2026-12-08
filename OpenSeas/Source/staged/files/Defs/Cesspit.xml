@@ -3036,6 +3036,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Archelon</defName>
+    <label>archelon</label>
+    <description>A sea turtle from the age of the great reptiles, as wide as a cart, with a brown leathery shell. By day it suns itself in the sunken city's squares, where the light comes down, and does not care who walks past.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archelon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GargoyleRay</defName>
+    <label>gargoyle ray</label>
+    <description>A grey ray with two stone-coloured horns that sleeps flat on the sunken city's roofs all day, where it looks exactly like a carving. At night it lifts off and glides the streets, little amber lights along its wings.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GargoyleRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SleeperShark</defName>
+    <label>sleeper shark</label>
+    <description>A brown shark, very slow and very old, that comes to the whale fall by day to tear at what is left. It barely moves, and it does not seem to see divers at all.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleeperShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Megalodon</defName>
+    <label>megalodon</label>
+    <description>The great shark from before people, longer than the whale it comes to eat, scarred all over from what it has fought. It comes to the whale fall at night, and anything in the water there is food.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Megalodon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrostRay</defName>
+    <label>frost ray</label>
+    <description>A pale blue skate dotted with white, like frost on a window, that lies on the brinicle field's salt by day and is almost impossible to see there.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrostRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeopardSeal</defName>
+    <label>leopard seal</label>
+    <description>A long grey seal with black spots and a head like a reptile's, that hunts the brinicle field at night. It eats other seals; it has been known to try divers.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeopardSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

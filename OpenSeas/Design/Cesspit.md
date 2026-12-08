@@ -223,6 +223,8 @@ What it means for the build:
 - Eating a general pit dish could give a small thought that names the layers it came from.
 - The tusk whale's tusk as its own harvest, worth a great deal at the pit bar's trade.
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
+- A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
+- The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
 
 ## Done
 
@@ -427,3 +429,10 @@ The reef gets the mimic octopus by day, and by night the reef prowler, a white-t
 The kelp cathedral gets the helicoprion by day, a shark from before the dinosaurs with a spiral saw of teeth in its jaw. By night it gets the wolf eel.
 The ice grotto gets the tusk whale by day, a narwhal-like whale with one spiral tusk. By night it gets the dunkleosteus, an armoured fish from before the dinosaurs that hunts divers.
 Art: a new shark body plan with options for white fin tips, a tooth whorl and bone armour. The whale can now have a tusk and mottling, and each creature can be drawn at its own scale.
+
+### Round 545, Second creatures for the city, the whale fall and the brinicles
+A second day creature and a second night creature for the sunken city, the whale fall and the brinicle field, all drawn.
+The city gets the archelon by day, a cart-wide prehistoric sea turtle. By night it gets the gargoyle ray, a horned ray that sleeps on roofs like a carving.
+The whale fall gets the sleeper shark by day, slow and very old. By night it gets the megalodon, which hunts divers and sees them at 12 cells.
+The brinicle field gets the frost ray by day, nearly invisible on the salt. By night it gets the leopard seal, which hunts divers.
+Art: a new ray body plan with options for spots, horns and lights. The seal can now take colours and spots, and the shark can have scars.
