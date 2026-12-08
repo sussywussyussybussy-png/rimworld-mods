@@ -105,7 +105,7 @@ What it means for the build:
     pit sushi counter, only on the cesspit's beach.
 11. ~~**Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).~~ Done in round 542.
 12. ~~**Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.~~ Done in round 542.
-13. **Checkpoints**: the first fish imagined opens five plant recipes; every three dishes, a general pit dish.
+13. ~~**Checkpoints**~~ Done in round 543.: the first fish imagined opens five plant recipes; every three dishes, a general pit dish.
 14. Then: keep growing it (ideas below, and new ones every round).
 15. ~~**Seasonal biomes and day and night (the second brief), the frame**~~ Done in round 532.: PitBiomes, the twelve new biomes of
     layers 1 to 4 (floors, features, temperatures), day and night rosters, the slip-away at dusk and dawn.
@@ -219,6 +219,8 @@ What it means for the build:
 - The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
 - Item 13 next: the checkpoints. The first creature imagined opens five plant recipes, and every three imagined dishes opens a general pit dish.
 - Bank could comment on the dish when one is eaten, with a short thought from him.
+- More general pit dishes past 24 imagined dishes, up to the most there can be (three for each creature of the cesspit).
+- Eating a general pit dish could give a small thought that names the layers it came from.
 
 ## Done
 
@@ -410,3 +412,9 @@ Every cesspit creature gets three imagined dishes, made at runtime from three pa
 The pit counter gets three bills: first, second and best. Each stays hidden until something has been imagined to that tier, and only the creatures imagined that far can go in.
 Second dishes also take a pit harvest. Best dishes take a harvest and eggs, and they need Cooking 12.
 Art: three dish plates and the Imagine button.
+
+### Round 543, Checkpoints: plant dishes and general pit dishes
+Checkpoints: the first thing Bank imagines opens five plant dishes at the pit sushi counter, made only from the cesspit's own plants. They are bell and glass salad, snow anemone sorbet, smoke fern rolls, choir lily broth and deep lantern fritters, and a letter lists them.
+Every three imagined dishes opens a general pit dish that any creature of the cesspit can go into, with a letter that names the next one. Eight are made so far, at 3 to 24 dishes: pit chowder, pit hand rolls, layer platter, pressure hot pot, unbottom stew, lantern-lit omakase, pressure-cured fillet and the whole pit.
+The general dishes' creature slot is filled at load with every cesspit creature, and their bills stay hidden until the checkpoint is reached.
+Art: thirteen new dish textures.

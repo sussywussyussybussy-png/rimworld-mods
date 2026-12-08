@@ -27,6 +27,7 @@ namespace OpenSeas
     {
         public const int Cooldown = 300000;         // five days
         public const float Reach = 10f;
+        public const string PlantPrefix = "OS_PitPlant_Make_", GeneralPrefix = "OS_PitGeneral_Make_";
         public const string RecipePrefix = "OS_PitDish_Make_", PatternPrefix = "OS_PitDish_Pattern_", DishPrefix = "OS_PitDish_";
 
         public Pawn bank;
@@ -151,6 +152,37 @@ namespace OpenSeas
                 + (tier < 3 ? "Imagined again, a " + fish.label + " will give " + (tier == 1 ? "a better dish" : "its best") + "." : "That is the best a " + fish.label + " can be.")
                 + "\n\nDishes imagined: " + Dishes() + ". Bank can imagine again in five days.",
                 LetterDefOf.PositiveEvent, new LookTargets(by));
+            try { Checkpoints(Dishes(), by); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the imagining checkpoints: " + e, 81223965); }
+        }
+
+        // ---------------------------------------------------------------- checkpoints: the first imagining opens the five plant
+        // dishes, and every third one a general pit dish (any creature of the cesspit)
+        public const int Every = 3;
+
+        static void Checkpoints(int dishes, Pawn by)
+        {
+            if (dishes == 1)
+            {
+                List<string> names = new List<string>();
+                foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
+                    if (r.defName != null && r.defName.StartsWith(PlantPrefix) && r.products != null && r.products.Count > 0) names.Add(r.products[0].thingDef.label);
+                Find.LetterStack.ReceiveLetter("Bank's first imagining: the pit's plants",
+                    "Having imagined one thing, Bank started seeing dishes everywhere, even in the weeds of the cesspit's floor.\n\n"
+                    + "The pit sushi counter can now cook " + names.Count + " dishes from the cesspit's own plants: " + string.Join(", ", names.ToArray()) + ".\n\n"
+                    + "Every " + Every + " dishes Bank imagines will open a general pit dish too, one that any cesspit creature can go into.",
+                    LetterDefOf.PositiveEvent, new LookTargets(by));
+            }
+            if (dishes % Every != 0) return;
+            RecipeDef g = DefDatabase<RecipeDef>.GetNamedSilentFail(GeneralPrefix + (dishes / Every));
+            if (g == null || g.products == null || g.products.Count == 0) return;
+            ThingDef made = g.products[0].thingDef;
+            RecipeDef next = DefDatabase<RecipeDef>.GetNamedSilentFail(GeneralPrefix + (dishes / Every + 1));
+            Find.LetterStack.ReceiveLetter("A general pit dish: " + made.label,
+                dishes + " dishes imagined, and Bank put them together into something any creature of the cesspit can go into: " + made.label + ".\n\n"
+                + made.description + "\n\nThe pit sushi counter can cook it now. "
+                + (next != null ? "The next general pit dish comes at " + (dishes + Every) + " dishes." : "That is every general pit dish Bank has thought of, for now."),
+                LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         // ---------------------------------------------------------------- the bills' filters follow what is imagined
@@ -198,11 +230,16 @@ namespace OpenSeas
 
         static void Available_Post(RecipeDef __instance, ref bool __result)
         {
-            if (!__result || __instance == null || __instance.defName == null || !__instance.defName.StartsWith(RecipePrefix)) return;
+            if (!__result || __instance == null || __instance.defName == null) return;
+            string dn = __instance.defName;
+            bool dish = dn.StartsWith(RecipePrefix), plant = dn.StartsWith(PlantPrefix), general = dn.StartsWith(GeneralPrefix);
+            if (!dish && !plant && !general) return;
             PitImagine g = Get;
-            int tier;
-            if (g == null || !int.TryParse(__instance.defName.Substring(RecipePrefix.Length), out tier)) { __result = false; return; }
-            __result = g.AnyAt(tier);
+            if (g == null) { __result = false; return; }
+            if (plant) { __result = g.Dishes() >= 1; return; }
+            int n;
+            if (!int.TryParse(dn.Substring(dish ? RecipePrefix.Length : GeneralPrefix.Length), out n)) { __result = false; return; }
+            __result = dish ? g.AnyAt(n) : g.Dishes() >= Every * n;
         }
 
         static Texture2D icon;
@@ -318,7 +355,21 @@ namespace OpenSeas
                 if (l == null) { l = new List<ThingDef>(); listField.SetValue(r.ingredients[0].filter, l); }
                 foreach (KeyValuePair<ThingDef, ThingDef> kv in fishOf) if (!l.Contains(kv.Value)) l.Add(kv.Value);
             }
-            Log.Message("[Open Seas] imagined dishes: " + n + " made, three for every creature of the cesspit.");
+            // the general pit dishes take any creature of the cesspit
+            int general = 0;
+            foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
+            {
+                if (r == null || r.defName == null || !r.defName.StartsWith(PitImagine.GeneralPrefix) || r.ingredients == null || r.ingredients.Count == 0 || listField == null) continue;
+                foreach (ThingFilter f in new ThingFilter[] { r.ingredients[0].filter, r.fixedIngredientFilter })
+                {
+                    if (f == null) continue;
+                    var l = listField.GetValue(f) as List<ThingDef>;
+                    if (l == null) { l = new List<ThingDef>(); listField.SetValue(f, l); }
+                    foreach (KeyValuePair<ThingDef, ThingDef> kv in fishOf) if (!l.Contains(kv.Value)) l.Add(kv.Value);
+                }
+                general++;
+            }
+            Log.Message("[Open Seas] imagined dishes: " + n + " made, three for every creature of the cesspit; " + general + " general pit dishes take any of them.");
         }
 
         static bool MakeOne(ThingDef fish, int tier)

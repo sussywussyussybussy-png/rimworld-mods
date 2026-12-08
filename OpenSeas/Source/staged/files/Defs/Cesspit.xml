@@ -3164,6 +3164,871 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ checkpoints (PitImagine.cs): five plant dishes on the first imagining, a general pit dish every three -->
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitPlantDish_BellSalad</defName>
+    <label>bell and glass salad</label>
+    <description>Golden bell kelp and clear glass kelp, torn and tossed cold. It pops and crunches and tastes faintly of sweet water. One of the five plant dishes Bank's first imagining opened.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PlantBellSalad</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.6</Nutrition>
+      <WorkToMake>500</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitPlant_Make_BellSalad</defName>
+    <label>cook bell and glass salad</label>
+    <description>Cook bell and glass salad at the pit sushi counter, from the cesspit's own plants. Opened by the first thing Bank imagined.</description>
+    <jobString>Cooking bell and glass salad.</jobString>
+    <workAmount>500</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitPlantDish_BellSalad>1</OS_PitPlantDish_BellSalad>
+    </products>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitPlantDish_AnemoneSorbet</defName>
+    <label>snow anemone sorbet</label>
+    <description>Snow anemone fronds frozen and shaved into a white heap. It numbs the tongue first and tastes of mint afterwards. One of the five plant dishes Bank's first imagining opened.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PlantAnemoneSorbet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34</MarketValue>
+      <Nutrition>0.55</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitPlant_Make_AnemoneSorbet</defName>
+    <label>cook snow anemone sorbet</label>
+    <description>Cook snow anemone sorbet at the pit sushi counter, from the cesspit's own plants. Opened by the first thing Bank imagined.</description>
+    <jobString>Cooking snow anemone sorbet.</jobString>
+    <workAmount>600</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_SnowAnemone</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_SnowAnemone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitPlantDish_AnemoneSorbet>1</OS_PitPlantDish_AnemoneSorbet>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitPlantDish_FernRolls</defName>
+    <label>smoke fern rolls</label>
+    <description>Smoke fern tips rolled up in sheets of ink moss and seared. They taste of a fire that was never lit. One of the five plant dishes Bank's first imagining opened.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PlantFernRolls</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>38</MarketValue>
+      <Nutrition>0.65</Nutrition>
+      <WorkToMake>650</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitPlant_Make_FernRolls</defName>
+    <label>cook smoke fern rolls</label>
+    <description>Cook smoke fern rolls at the pit sushi counter, from the cesspit's own plants. Opened by the first thing Bank imagined.</description>
+    <jobString>Cooking smoke fern rolls.</jobString>
+    <workAmount>650</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_SmokeFern</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitPlantDish_FernRolls>1</OS_PitPlantDish_FernRolls>
+    </products>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitPlantDish_LilyBroth</defName>
+    <label>choir lily broth</label>
+    <description>A clear broth of choir lily petals with mirror pearlweed floating in it. People say the bowl hums when it is set down. One of the five plant dishes Bank's first imagining opened.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PlantLilyBroth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>42</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitPlant_Make_LilyBroth</defName>
+    <label>cook choir lily broth</label>
+    <description>Cook choir lily broth at the pit sushi counter, from the cesspit's own plants. Opened by the first thing Bank imagined.</description>
+    <jobString>Cooking choir lily broth.</jobString>
+    <workAmount>700</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitPlantDish_LilyBroth>1</OS_PitPlantDish_LilyBroth>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitPlantDish_LanternFritters</defName>
+    <label>deep lantern fritters</label>
+    <description>Deep lantern bulbs battered and fried with whatever else came up from the pit. They still glow a little on the plate. One of the five plant dishes Bank's first imagining opened.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/PlantLanternFritters</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>46</MarketValue>
+      <Nutrition>0.75</Nutrition>
+      <WorkToMake>750</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitPlant_Make_LanternFritters</defName>
+    <label>cook deep lantern fritters</label>
+    <description>Cook deep lantern fritters at the pit sushi counter, from the cesspit's own plants. Opened by the first thing Bank imagined.</description>
+    <jobString>Cooking deep lantern fritters.</jobString>
+    <workAmount>750</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitPlantDish_LanternFritters>1</OS_PitPlantDish_LanternFritters>
+    </products>
+    <skillRequirements>
+      <Cooking>7</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Chowder</defName>
+    <label>pit chowder</label>
+    <description>A thick chowder of whatever cesspit creature was caught, with cesspit greens in it. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 3 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralChowder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>900</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_1</defName>
+    <label>cook pit chowder</label>
+    <description>Cook pit chowder at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 3 dishes.</description>
+    <jobString>Cooking pit chowder.</jobString>
+    <workAmount>900</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Chowder>1</OS_PitGeneral_Chowder>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_HandRolls</defName>
+    <label>pit hand rolls</label>
+    <description>Cesspit creature and pit greens rolled up in ink moss, made to be eaten standing. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 6 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralHandRolls</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>75</MarketValue>
+      <Nutrition>0.95</Nutrition>
+      <WorkToMake>950</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_2</defName>
+    <label>cook pit hand rolls</label>
+    <description>Cook pit hand rolls at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 6 dishes.</description>
+    <jobString>Cooking pit hand rolls.</jobString>
+    <workAmount>950</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_InkMoss</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_HandRolls>1</OS_PitGeneral_HandRolls>
+    </products>
+    <skillRequirements>
+      <Cooking>7</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_LayerPlatter</defName>
+    <label>layer platter</label>
+    <description>A long board with one cut of cesspit creature for each layer the cook could get. It is eaten from top to bottom. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 9 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralLayerPlatter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>95</MarketValue>
+      <Nutrition>1.1</Nutrition>
+      <WorkToMake>1100</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_3</defName>
+    <label>cook layer platter</label>
+    <description>Cook layer platter at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 9 dishes.</description>
+    <jobString>Cooking layer platter.</jobString>
+    <workAmount>1100</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_LayerPlatter>1</OS_PitGeneral_LayerPlatter>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_HotPot</defName>
+    <label>pressure hot pot</label>
+    <description>A sealed pot of cesspit creature and pit greens, cooked under its own weight until everything gives. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 12 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralHotPot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>115</MarketValue>
+      <Nutrition>1.2</Nutrition>
+      <WorkToMake>1300</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_4</defName>
+    <label>cook pressure hot pot</label>
+    <description>Cook pressure hot pot at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 12 dishes.</description>
+    <jobString>Cooking pressure hot pot.</jobString>
+    <workAmount>1300</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_HotPot>1</OS_PitGeneral_HotPot>
+    </products>
+    <skillRequirements>
+      <Cooking>9</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_UnbottomStew</defName>
+    <label>unbottom stew</label>
+    <description>Dark, slow and very deep. Cesspit creature stewed with deep lantern and pit greens until the pot glows. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 15 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralUnbottomStew</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>135</MarketValue>
+      <Nutrition>1.25</Nutrition>
+      <WorkToMake>1400</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_5</defName>
+    <label>cook unbottom stew</label>
+    <description>Cook unbottom stew at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 15 dishes.</description>
+    <jobString>Cooking unbottom stew.</jobString>
+    <workAmount>1400</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_UnbottomStew>1</OS_PitGeneral_UnbottomStew>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_Omakase</defName>
+    <label>lantern-lit omakase</label>
+    <description>Course after course of cesspit creature, greens and roe, served by lantern light in the order the cook chooses. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 18 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralOmakase</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>165</MarketValue>
+      <Nutrition>1.3</Nutrition>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_6</defName>
+    <label>cook lantern-lit omakase</label>
+    <description>Cook lantern-lit omakase at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 18 dishes.</description>
+    <jobString>Cooking lantern-lit omakase.</jobString>
+    <workAmount>1600</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>EggsUnfertilized</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+      <categories>
+        <li>EggsUnfertilized</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_Omakase>1</OS_PitGeneral_Omakase>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_CuredFillet</defName>
+    <label>pressure-cured fillet</label>
+    <description>A fillet of cesspit creature cured under snow anemone, firm as cold butter and very rich. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 21 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralCuredFillet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>1500</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_7</defName>
+    <label>cook pressure-cured fillet</label>
+    <description>Cook pressure-cured fillet at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 21 dishes.</description>
+    <jobString>Cooking pressure-cured fillet.</jobString>
+    <workAmount>1500</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_SnowAnemone</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_SnowAnemone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_CuredFillet>1</OS_PitGeneral_CuredFillet>
+    </products>
+    <skillRequirements>
+      <Cooking>13</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitGeneral_WholePit</defName>
+    <label>the whole pit</label>
+    <description>A feast with something from every layer: cesspit creatures, greens and roe, laid out from the beach down to the unbottom. A general pit dish: any creature of the cesspit will do. Opened when Bank had imagined 24 dishes.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/GeneralWholePit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>240</MarketValue>
+      <Nutrition>1.6</Nutrition>
+      <WorkToMake>2200</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitGeneral_Make_8</defName>
+    <label>cook the whole pit</label>
+    <description>Cook the whole pit at the pit sushi counter: any cesspit creature, with the cesspit's plants. Opened when Bank had imagined 24 dishes.</description>
+    <jobString>Cooking the whole pit.</jobString>
+    <workAmount>2200</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>1.2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>EggsUnfertilized</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+            <li>OS_PitHarvest_BellKelp</li>
+            <li>OS_PitHarvest_GlassKelp</li>
+            <li>OS_PitHarvest_SnowAnemone</li>
+            <li>OS_PitHarvest_SmokeFern</li>
+            <li>OS_PitHarvest_InkMoss</li>
+            <li>OS_PitHarvest_ChoirLily</li>
+            <li>OS_PitHarvest_MirrorPearlweed</li>
+            <li>OS_PitHarvest_DeepLantern</li>
+      </thingDefs>
+      <categories>
+        <li>EggsUnfertilized</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGeneral_WholePit>1</OS_PitGeneral_WholePit>
+    </products>
+    <skillRequirements>
+      <Cooking>14</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- ============================================================ landmarks (PitLandmarks.cs) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Wreck</defName>

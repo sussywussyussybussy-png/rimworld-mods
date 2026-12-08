@@ -588,6 +588,112 @@ def dishes():
             d.line([(24, 92), (104, 92)], fill=(90, 150, 80, 255), width=4)
         im.save(OUT + 'Dishes/PitDish' + str(k) + '.png')
 
+# the checkpoint dishes: (texture, vessel, base colour, toppings [(kind, colour)], seed)
+CHECKPOINT_DISHES = [
+    ('PlantBellSalad', 'bowl', (226, 236, 230), [('bells', (240, 196, 70)), ('ribbons', (150, 230, 230))], 1),
+    ('PlantAnemoneSorbet', 'cup', (210, 220, 236), [('scoop', (246, 250, 255)), ('fronds', (190, 220, 250))], 2),
+    ('PlantFernRolls', 'slate', (70, 78, 86), [('rolls', (40, 40, 56)), ('dots', (150, 110, 90))], 3),
+    ('PlantLilyBroth', 'bowl', (232, 228, 214), [('broth', (236, 220, 170)), ('petals', (230, 170, 230)), ('pearls', (235, 240, 250))], 4),
+    ('PlantLanternFritters', 'board', (176, 130, 84), [('fritters', (220, 170, 90)), ('glow', (150, 250, 200))], 5),
+    ('GeneralChowder', 'bowl', (232, 228, 214), [('broth', (236, 222, 196)), ('chunks', (240, 160, 140)), ('fronds', (110, 170, 90))], 6),
+    ('GeneralHandRolls', 'slate', (70, 78, 86), [('cones', (40, 44, 60)), ('dots', (240, 150, 140))], 7),
+    ('GeneralLayerPlatter', 'board', (176, 130, 84), [('layers', None)], 8),
+    ('GeneralHotPot', 'pot', (60, 60, 70), [('broth', (200, 90, 60)), ('chunks', (240, 180, 160)), ('fronds', (110, 170, 90))], 9),
+    ('GeneralUnbottomStew', 'bowl', (50, 54, 70), [('broth', (60, 40, 90)), ('chunks', (200, 150, 220)), ('glow', (150, 250, 200))], 10),
+    ('GeneralOmakase', 'slate', (40, 44, 56), [('courses', None), ('glow', (250, 220, 120))], 11),
+    ('GeneralCuredFillet', 'slate', (70, 78, 86), [('fillet', (246, 170, 140)), ('fronds', (220, 236, 250))], 12),
+    ('GeneralWholePit', 'platter', (40, 44, 56), [('feast', None), ('glow', (150, 250, 200))], 13),
+]
+
+def checkpoint_dishes():
+    import os, random
+    os.makedirs(OUT + 'Dishes', exist_ok=True)
+    for tex, vessel, base, tops, seed in CHECKPOINT_DISHES:
+        rnd = random.Random(seed * 7919)
+        S = 128
+        im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        # the vessel, and the area food sits in
+        if vessel == 'bowl':
+            d.ellipse([14, 30, 114, 112], fill=base + (255,), outline=OUTLINE, width=4); area = [26, 42, 102, 100]
+        elif vessel == 'cup':
+            d.polygon([(34, 64), (94, 64), (84, 112), (44, 112)], fill=base + (255,), outline=OUTLINE)
+            d.line([(34, 64), (94, 64), (84, 112), (44, 112), (34, 64)], fill=OUTLINE, width=4); area = [32, 22, 96, 70]
+        elif vessel == 'slate':
+            d.rounded_rectangle([10, 40, 118, 96], 10, fill=base + (255,), outline=OUTLINE, width=4); area = [20, 46, 108, 90]
+        elif vessel == 'board':
+            d.rounded_rectangle([8, 44, 120, 100], 8, fill=base + (255,), outline=OUTLINE, width=4)
+            for y in (58, 74, 88): d.line([(16, y), (112, y)], fill=(150, 108, 66, 255), width=2)
+            area = [18, 48, 110, 96]
+        elif vessel == 'pot':
+            d.rounded_rectangle([16, 46, 112, 112], 14, fill=base + (255,), outline=OUTLINE, width=4)
+            d.rectangle([6, 58, 18, 68], fill=base + (255,), outline=OUTLINE, width=3); d.rectangle([110, 58, 122, 68], fill=base + (255,), outline=OUTLINE, width=3)
+            d.ellipse([20, 36, 108, 64], fill=(30, 30, 36, 255), outline=OUTLINE, width=4); area = [24, 36, 104, 62]
+        else:
+            d.ellipse([4, 40, 124, 118], fill=base + (255,), outline=OUTLINE, width=4); area = [16, 50, 112, 108]
+        x0, y0, x1, y1 = area
+        for kind, col in tops:
+            c = (col + (255,)) if col else None
+            if kind == 'broth':
+                d.ellipse(area, fill=c)
+            elif kind == 'bells':
+                for _ in range(6):
+                    x = rnd.randint(x0 + 6, x1 - 22); y = rnd.randint(y0 + 6, y1 - 22)
+                    d.pieslice([x, y, x + 18, y + 22], 180, 360, fill=c, outline=OUTLINE, width=2); d.rectangle([x, y + 10, x + 18, y + 13], fill=c, outline=OUTLINE)
+            elif kind == 'ribbons':
+                for _ in range(5):
+                    x = rnd.randint(x0 + 4, x1 - 10); d.line([(x, y0 + 6), (x + rnd.randint(-14, 14), y1 - 6)], fill=c, width=4)
+            elif kind == 'scoop':
+                d.ellipse([40, 22, 88, 70], fill=c, outline=OUTLINE, width=4); d.ellipse([50, 8, 80, 38], fill=c, outline=OUTLINE, width=4)
+            elif kind == 'fronds':
+                for _ in range(5):
+                    x = rnd.randint(x0 + 6, x1 - 6); y = rnd.randint(y0 + 4, y1 - 14)
+                    d.line([(x, y), (x + rnd.randint(-8, 8), y + 12)], fill=c, width=3)
+            elif kind == 'rolls':
+                for j in range(4):
+                    x = 24 + j * 22
+                    d.ellipse([x, 54, x + 20, 80], fill=c, outline=OUTLINE, width=3); d.ellipse([x + 5, 60, x + 15, 74], fill=(120, 170, 90, 255))
+            elif kind == 'cones':
+                for j in range(3):
+                    x = 22 + j * 30
+                    d.polygon([(x, 54), (x + 26, 54), (x + 13, 90)], fill=c, outline=OUTLINE); d.ellipse([x + 2, 46, x + 24, 60], fill=(240, 150, 140, 255), outline=OUTLINE, width=2)
+            elif kind == 'dots':
+                for _ in range(6):
+                    x = rnd.randint(x0 + 4, x1 - 8); y = rnd.randint(y0 + 2, y1 - 8); d.ellipse([x, y, x + 6, y + 6], fill=c)
+            elif kind == 'petals':
+                for _ in range(5):
+                    x = rnd.randint(x0 + 8, x1 - 20); y = rnd.randint(y0 + 8, y1 - 16); d.ellipse([x, y, x + 14, y + 8], fill=c, outline=OUTLINE, width=2)
+            elif kind == 'pearls':
+                for _ in range(4):
+                    x = rnd.randint(x0 + 8, x1 - 12); y = rnd.randint(y0 + 8, y1 - 12); d.ellipse([x, y, x + 8, y + 8], fill=c, outline=OUTLINE, width=1)
+            elif kind == 'fritters':
+                for _ in range(5):
+                    x = rnd.randint(x0 + 2, x1 - 24); y = rnd.randint(y0 + 2, y1 - 22)
+                    d.ellipse([x, y, x + 22, y + 18], fill=c, outline=OUTLINE, width=3)
+            elif kind == 'glow':
+                for _ in range(4):
+                    x = rnd.randint(x0 + 6, x1 - 10); y = rnd.randint(y0 + 4, y1 - 10)
+                    d.ellipse([x - 3, y - 3, x + 9, y + 9], fill=c[:3] + (90,)); d.ellipse([x, y, x + 6, y + 6], fill=c)
+            elif kind == 'chunks':
+                for _ in range(5):
+                    x = rnd.randint(x0 + 6, x1 - 20); y = rnd.randint(y0 + 6, y1 - 18)
+                    d.rounded_rectangle([x, y, x + 16, y + 12], 4, fill=c, outline=OUTLINE, width=2)
+            elif kind == 'layers':
+                cols = [(240, 196, 70), (150, 230, 230), (246, 250, 255), (150, 150, 160), (60, 50, 80), (230, 170, 230), (235, 240, 250), (150, 250, 200)]
+                for j in range(8):
+                    x = 16 + j * 12; d.rounded_rectangle([x, 56, x + 10, 88], 3, fill=cols[j] + (255,), outline=OUTLINE, width=2)
+            elif kind == 'courses':
+                for j, cc in enumerate([(240, 150, 140), (250, 200, 120), (180, 140, 220), (140, 220, 170)]):
+                    x = 18 + j * 24; d.ellipse([x, 54, x + 20, 82], fill=cc + (255,), outline=OUTLINE, width=3)
+            elif kind == 'feast':
+                d.ellipse([40, 46, 88, 80], fill=(240, 150, 140, 255), outline=OUTLINE, width=3)
+                d.polygon([(86, 63), (104, 50), (104, 76)], fill=(240, 150, 140, 255), outline=OUTLINE)
+                for j, cc in enumerate([(240, 196, 70), (150, 230, 230), (230, 170, 230), (250, 120, 80), (110, 170, 90)]):
+                    x = 20 + j * 18; d.ellipse([x, 86, x + 14, 100], fill=cc + (255,), outline=OUTLINE, width=2)
+            elif kind == 'fillet':
+                d.rounded_rectangle([26, 52, 102, 84], 12, fill=c, outline=OUTLINE, width=4)
+                for j in range(5): d.line([(36 + j * 14, 56), (30 + j * 14, 80)], fill=(255, 220, 210, 255), width=3)
+        im.save(OUT + 'Dishes/' + tex + '.png')
+
 def imagine_icon():
     # Bank's button: a thought bubble with a fish in it
     S = 128
@@ -614,5 +720,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon', 'checkpoint_dishes')]
     for n in names: globals()[n]()
