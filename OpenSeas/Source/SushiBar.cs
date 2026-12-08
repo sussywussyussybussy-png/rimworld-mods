@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SIGN AT THE GATE (GateSign, BarProgress.GateSign; SignDraw; BarMap.DrawSigns). A signboard out of doors, beyond
+// the six cells of any bar but within forty of this one, is the sign at the gate: seen on the way in. With the bar's
+// own signboard by it (and nothing else to make it TWO SIGNS), it counts as the second board at half its draw (4%
+// more, not 8%), and it shows the dish of the house. The nearest such sign belongs to the nearest bar.
+//
 // PRICE WAR ON THE RIVAL (priceWarDay, priceWarDays; RivalPriceWar in BarTick). While the feud with the rival bar runs (it has a name
 // and the feud is not over), a bar with a signboard whose chalked price for the dish of the house is below that
 // dish's plain worth (CHALKED PRICE) takes custom from the rival: once a day, at some hour the bar is open with the
@@ -9404,11 +9409,12 @@ namespace OpenSeas
 
         public float SignDraw
         {
-            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : 1f) : 1f; }
+            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : GateSign ? 1.04f : 1f) : 1f; }
         }
 
         // TWO SIGNS: two boards, and both a fish of the day in stock and a dish of the house to show.
         public bool TwoSigns { get { return house != null && dayInStock && BarProgress.FishOfDay != null && BarProgress.SignsNear(this) >= 2; } }
+        public bool GateSign { get { return house != null && !TwoSigns && BarProgress.SignNear(this) && BarProgress.GateSign(this) != null; } }      // SIGN AT THE GATE
 
         // CHALKED PRICE
         public bool HappyCheap { get { return HappyNow && happyMarkup < markup; } }
@@ -12725,6 +12731,7 @@ if (BarProgress.FishOfDay != null)
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
             if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
+            else if (GateSign) sb.AppendLine("A sign at the gate shows the dish of the house to visitors on their way in (4% more).");      // SIGN AT THE GATE
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled.");
@@ -15365,6 +15372,15 @@ if (!DrawStars(bar, screen))
                         if (!other.Position.InHorDistOf(shownBar.Position, BarProgress.DecorRadius)) continue;
                         shown = shownBar.house;
                         break;
+                    }
+                }
+                if (shown == null)
+                {
+                    // SIGN AT THE GATE: a far sign shows the dish of the house of the bar it is the gate sign of
+                    for (int b = 0; b < bars.Count && shown == null; b++)
+                    {
+                        Building_SushiBar bar = bars[b];
+                        if (bar != null && bar.Spawned && bar.house != null && sign.Position.InHorDistOf(bar.Position, BarProgress.GateReach) && BarProgress.GateSign(bar) == sign) shown = bar.house;
                     }
                 }
                 if (shown == null || shown.uiIcon == null) continue;

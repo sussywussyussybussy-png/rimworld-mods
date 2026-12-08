@@ -1123,6 +1123,31 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, DecorRadius)) n++;
             return n;
         }
+        // SIGN AT THE GATE: a signboard out of doors, beyond the six cells of the bar but within forty, that no bar has
+        // within its own six cells. The nearest such one to the bar.
+        public const float GateReach = 40f;
+        public static Thing GateSign(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarSign");
+            if (def == null || bar == null || !bar.Spawned) return null;
+            Map map = bar.Map;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            Thing best = null;
+            float bestD = 9999f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing s = all[i];
+                if (s == null || !s.Spawned || s.Position.Roofed(map)) continue;
+                float d = s.Position.DistanceTo(bar.Position);
+                if (d <= DecorRadius || d > GateReach || d >= bestD) continue;
+                bool claimed = false;
+                foreach (Building_SushiBar other in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                    if (other.Position.InHorDistOf(s.Position, DecorRadius)) { claimed = true; break; }
+                if (claimed) continue;
+                best = s; bestD = d;
+            }
+            return best;
+        }
         public static bool LuckyCatNear(Building_SushiBar bar) { return Near(bar, "OS_LuckyCat"); }
         public static bool CakeStandNear(Building_SushiBar bar) { return Near(bar, "OS_CakeStand"); }       // CAKE STAND
         public static bool StandbyStoolNear(Building_SushiBar bar) { return Near(bar, "OS_StandbyStool"); } // STANDBY STOOL
