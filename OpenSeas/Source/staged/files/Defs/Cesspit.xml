@@ -5329,7 +5329,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PacemakerJelly</defName>
     <label>pacemaker jelly</label>
-    <description>A red jelly as big as a barrel that throbs with light, slowly, steadily, like a heartbeat. Very rarely it comes to the beating heart, and when it does, the floor beats in time with it, and the whole place is calm.\n\nFound nowhere but the cesspit. Crisp, salty, and warm all through, like nothing else from the sea.</description>
+    <description>A red jelly as big as a barrel that throbs with light, slowly, steadily, like a heartbeat. Very rarely it comes to the beating heart, and when it does, the floor beats in time with it, and the whole place is calm: nothing there turns on a diver while it is.\n\nFound nowhere but the cesspit. Crisp, salty, and warm all through, like nothing else from the sea.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PacemakerJelly</texPath>
     </graphicData>

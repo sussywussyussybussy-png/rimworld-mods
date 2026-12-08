@@ -5,6 +5,10 @@
 // is so pleased they can Imagine again at once. If the time runs out Bank gives up on it and asks for something else
 // a few days later. The bounty stands in the Pit Log's window. Rare visitors are never asked for (they come when they
 // come). Not tested in the game. C# 5.
+//
+// Round 584: harder ones pay more (a creature that hunts divers, double; one that is only out at night, half again).
+// And THE RARE VISITOR'S BOUNTY: when a dive's layer has its rare visitor (PitBiomes.Rares), Bank hears of it at
+// once (nobody knows how) and offers a great deal for it, beside the ordinary bounty, for as long as that layer lasts.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +25,8 @@ namespace OpenSeas
 
         public string want;                          // the creature (fish defName), or null
         public int until, next = -1, reward, paid;
+        public string rareWant;                      // the rare visitor Bank wants, this dive only (round 584)
+        public int rareReward;
 
         public PitBounty(Game g) { }
         public static PitBounty Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBounty>(); } }
@@ -32,6 +38,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref next, "osBountyNext", -1);
             Scribe_Values.Look(ref reward, "osBountyReward", 0);
             Scribe_Values.Look(ref paid, "osBountyPaid", 0);
+            Scribe_Values.Look(ref rareWant, "osBountyRareWant");
+            Scribe_Values.Look(ref rareReward, "osBountyRareReward", 0);
         }
 
         static Pawn Bank()
@@ -53,6 +61,7 @@ namespace OpenSeas
             Pawn bank = Bank();
             if (bank == null) return;
             int now = Find.TickManager.TicksGame;
+            Rare(bank);
             if (next < 0) { next = now + First; return; }
             if (want != null)
             {
@@ -91,37 +100,64 @@ namespace OpenSeas
             FishInfo info = FishKinds.OfFish(fish);
             float size = info != null ? info.size : 0.5f;
             int depth = home.Stratum ? 10 : home.depth;
-            reward = Mathf.Clamp(Mathf.RoundToInt((fish.BaseMarketValue * 4f + size * 60f + depth * 25f) / 10f) * 10, 60, 900);
+            bool hunts = PitCreatures.Sight(pick, false) > 0f || PitCreatures.Sight(pick, true) > 0f;
+            bool nightOnly = Array.IndexOf(home.night, pick) >= 0 && Array.IndexOf(home.day, pick) < 0;
+            float hard = (hunts ? 2f : 1f) * (nightOnly ? 1.5f : 1f);
+            reward = Mathf.Clamp(Mathf.RoundToInt((fish.BaseMarketValue * 4f + size * 60f + depth * 25f) * hard / 10f) * 10, 60, 1800);
             want = pick;
             until = now + Wait;
-            bool hunts = PitCreatures.Sight(pick, false) > 0f || PitCreatures.Sight(pick, true) > 0f;
             Find.LetterStack.ReceiveLetter("Bank wants " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label),
                 "Bank has been thinking about " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label) + ". They will not say why. They want one, killed by the colony, within seven days, and will pay "
-                + reward + " silver for it.\n\nIt lives " + PitBiomes.WhereWords(home, pick) + "." + (hunts ? " It hunts divers: go armed." : "")
+                + reward + " silver for it" + (hard > 1f ? " (more than usual: " + (hunts ? "it is dangerous" : "") + (hunts && nightOnly ? ", and " : "") + (nightOnly ? "it is only out at night" : "") + ")" : "") + ".\n\nIt lives " + PitBiomes.WhereWords(home, pick) + "." + (hunts ? " It hunts divers: go armed." : "")
                 + "\n\n" + fish.description, LetterDefOf.PositiveEvent, bank);
+        }
+
+        // THE RARE VISITOR'S BOUNTY: offered when a layer with its rare visitor is there, withdrawn when it is gone
+        void Rare(Pawn bank)
+        {
+            CesspitDive dive = CesspitDive.Get;
+            string now = dive == null || dive.layer == null ? null : PitBiomes.RareNow(dive.layer);
+            if (rareWant != null && rareWant != now)
+            {
+                ThingDef gone = DefDatabase<ThingDef>.GetNamedSilentFail(rareWant);
+                Messages.Message("The " + (gone == null ? rareWant : gone.label) + " is gone, and Bank's offer with it. Bank sighs.", bank, MessageTypeDefOf.NeutralEvent, false);
+                rareWant = null;
+            }
+            if (now == null || rareWant == now || !dive.rareCome) return;
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(now);
+            if (fish == null) return;
+            rareWant = now;
+            rareReward = Mathf.Clamp(Mathf.RoundToInt(fish.BaseMarketValue * 4f / 50f) * 50, 400, 1600);
+            Find.LetterStack.ReceiveLetter("Bank has heard something",
+                "Somehow Bank knows there is " + Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.label) + " down there this time, and they want it more than anything: " + rareReward
+                + " silver, if the colony kills it before the layer is gone. Nobody knows how Bank knew.\n\n" + fish.description, LetterDefOf.PositiveEvent, bank);
         }
 
         // from FishPawn.Kill
         public void Killed(FishPawn f, DamageInfo? dinfo)
         {
-            if (want == null || f == null || f.Fish == null || f.Fish.defName != want) return;
+            if (f == null || f.Fish == null) return;
+            bool rare = rareWant != null && f.Fish.defName == rareWant;
+            if (!rare && (want == null || f.Fish.defName != want)) return;
             Thing by = dinfo.HasValue ? dinfo.Value.Instigator : null;
             if (by == null || by.Faction != Faction.OfPlayer) return;
             Pawn bank = Bank();
             if (bank == null) return;
+            int pay = rare ? rareReward : reward;
             Thing at = bank.Spawned ? (Thing)bank : by.Spawned ? by : null;
             if (at != null)
             {
                 Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-                silver.stackCount = reward;
+                silver.stackCount = pay;
                 GenPlace.TryPlaceThing(silver, at.Position, at.Map, ThingPlaceMode.Near);
             }
             PitImagine im = PitImagine.Get;
             if (im != null) im.readyAt = Find.TickManager.TicksGame;
             paid++;
-            Find.LetterStack.ReceiveLetter("Bank is delighted", (by is Pawn ? ((Pawn)by).LabelShort : "The colony") + " has killed the " + f.Fish.label + " Bank wanted. Bank pays " + reward
+            Find.LetterStack.ReceiveLetter("Bank is delighted", (by is Pawn ? ((Pawn)by).LabelShort : "The colony") + " has killed the " + f.Fish.label + " Bank wanted. Bank pays " + pay
                 + " silver" + (at == null ? " (or would, but there is nobody about to hand it to)" : "") + ", and is so pleased they can Imagine again at once." + (paid > 1 ? " (Bounties paid so far: " + paid + ".)" : ""),
                 LetterDefOf.PositiveEvent, at == null ? new LookTargets(f) : new LookTargets(at));
+            if (rare) { rareWant = null; return; }
             want = null;
             next = Find.TickManager.TicksGame + Gap;
         }
@@ -129,10 +165,16 @@ namespace OpenSeas
         // a line for the Pit Log's window
         public string Line()
         {
-            if (want == null) return null;
+            string r = null;
+            if (rareWant != null)
+            {
+                ThingDef rd = DefDatabase<ThingDef>.GetNamedSilentFail(rareWant);
+                r = "Bank wants the " + (rd == null ? rareWant : rd.label) + " that is down there now: " + rareReward + " silver, this dive only.";
+            }
+            if (want == null) return r;
             ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(want);
             int left = until - Find.TickManager.TicksGame;
-            return "Bank wants " + (d == null ? want : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ": " + reward + " silver, " + Mathf.Max(0, left).ToStringTicksToPeriod() + " left.";
+            return (r == null ? "" : r + "\n") + "Bank wants " + (d == null ? want : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ": " + reward + " silver, " + Mathf.Max(0, left).ToStringTicksToPeriod() + " left.";
         }
     }
 }

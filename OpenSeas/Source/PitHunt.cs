@@ -109,6 +109,12 @@ namespace OpenSeas
                 if (p != null && !p.Dead && p.Faction == Faction.OfPlayer && p.RaceProps != null && p.RaceProps.Humanlike) ours.Add(p);
             }
             if (ours.Count == 0) return;
+            // the pacemaker jelly (round 584): while it is on the layer, everything is calm, and nothing turns on a diver
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn pm = all[i] as FishPawn;
+                if (pm != null && !pm.Dead && pm.Spawned && pm.Fish != null && pm.Fish.defName == "Fish_Pit_PacemakerJelly") return;
+            }
             bool night = PitBiomes.NightNow();
             var turned = new List<Pawn>();
             for (int i = 0; i < all.Count; i++)

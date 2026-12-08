@@ -315,13 +315,12 @@ What it means for the build:
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
 - The leviathan calf's mother: kill the calf and the next dive to the leviathan's road always has an enraged leviathan waiting.
 - The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
-- The pacemaker jelly calms the beating heart: while it is there, no hunter on the layer goes after divers.
 - The stone carp turns back into a statue when it stops: if it is not moving it cannot be hurt, and a still one can be hauled out as a sculpture.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
-- Bank's bounties, harder ones: now and then Bank asks for a creature by night only, or a big hunter, for double pay.
-- Bank's bounty for a rare visitor: when a dive has its rare visitor, Bank hears of it and offers a great deal for it, that dive only.
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
+- Bank's bounty streak: three bounties in a row without a miss and Bank teaches the colony's cook something (a skill boost, or a dish of the next tier imagined free).
+- A diver who has killed a rare visitor gets a title in the Pit Log (the one who took the golden manta).
 
 ## Done
 
@@ -769,3 +768,8 @@ Keepsakes of the rare visitors (PitKeepsakes.cs, from FishPawn.ButcherProducts):
 
 ### Round 583, Bank's bounties
 Bank's bounties (PitBounty.cs, a game component). A day after Bank has come, and three days after each bounty ends, Bank asks for one creature of the cesspit, chosen at random from the places the colony has already been (never a rare visitor). A letter names it, where it lives and by day or by night, warns if it hunts divers, and says what Bank will pay: by its value, size and depth, 60 to 900 silver, rounded to tens. The colony has seven days to kill one (any colonist, animal or turret of ours counts, on any map). When it does: the silver beside Bank (or beside whoever killed it if Bank is not on a map), a letter, and Bank is so pleased they can Imagine again at once. If the seven days run out, Bank gives up on it (a letter) and asks for something else three days later. The bounty stands at the top of the Pit Log's window with the time left. Hooked from FishPawn.Kill.
+
+### Round 584, the rare visitor's bounty, harder bounties, a calm heart
+Bank's bounties, harder ones pay more: a creature that hunts divers pays double, one only out at night half again (both, three times), up to 1800 silver; the letter says why it pays more.
+The rare visitor's bounty: once a dive's rare visitor has come onto its layer, Bank somehow hears of it (a letter) and offers 400 to 1600 silver for it, beside the ordinary bounty, for as long as that layer lasts; when the layer is gone, so is the offer (a message). Both stand in the Pit Log's window.
+The pacemaker jelly calms the beating heart: while one is alive on a layer, no hunter there turns on a diver (those already hunting carry on). Its description says so.
