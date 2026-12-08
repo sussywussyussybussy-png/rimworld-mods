@@ -413,6 +413,9 @@ What it means for the build:
 - The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and is gone, and turns up afterwards as a friendly visitor in the crystal water of the beach.
 - A lost umbrella: an old umbrella from the shelves, worn as a hat, keeps the rain off (a small comfort outdoors in rain).
 - The clerk crab at the sushi bar: a ticket stub in reach of the bar, and the diners' coats are checked properly (a little comfort, and a small tip).
+- A diner who leaves something behind at the bar: now and then a coat or hat is left on a seat; returned to them (the stub has the number) at their next visit, they are a regular at once.
+- The unclaimed whale claimed with a "something not lost yet" ticket: it follows the party to the hole and turns up afterwards in the crystal water of the beach.
+- A lost umbrella from the shelves, worn as a hat, keeps the rain off.
 
 ## Done
 
@@ -1112,3 +1115,6 @@ The first time each colonist sees it, a message, and their grief for that coloni
 ### Round 634, Lost recipes, and already tagged
 Lost recipes (PitLost.Found; PitImagine.FromCard now takes where the card came from): one find in eight on the lost property office's shelves is a recipe card somebody lost, tagged with who and where; the pit sushi counter learns a seen creature's next dish from it, as from the drowned kitchen's cards (the letter says where it was found). If there is nothing left to learn, it is an ordinary find.
 Already tagged (PitAquarium.Tagged, Inspect): a diver who woke up tagged in the lost property office (the night porter's tag) is labelled by the curator ray as soon as it comes near, without the long look; the letter says it saw the tag and nodded.
+
+### Round 635, The coat check
+The coat check (PitLost.CoatStars, CoatTip, Stub; SushiBar's review and tip): a claim ticket, claimed, now leaves its stub (new item OS_PitTicketStub, with art, a torn half-ticket with a perforated edge). A stub set down in reach of a sushi bar and the bar runs a coat check: the review is a quarter of a star better ("coats checked properly, a numbered stub each") and every diner tips a little more (+0.05 before the purse and the rest multiply it).

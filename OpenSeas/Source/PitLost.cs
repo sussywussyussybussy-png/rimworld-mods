@@ -32,6 +32,11 @@
 //  - LOST RECIPES (round 634). One find in eight on the shelves is a recipe card somebody lost (tagged "lost overboard
 //    by the ship's cook", and so on): the pit sushi counter learns a creature's next dish from it, as the drowned
 //    kitchen's cards teach it (PitImagine.FromCard). If there is nothing left to learn, it is an ordinary find.
+//  - THE COAT CHECK (round 635, CoatStars, CoatTip). A claim ticket, claimed, leaves its stub (OS_PitTicketStub), torn
+//    neatly along the perforation. A stub set down in reach of a sushi bar and the bar runs a coat check: every coat is
+//    hung up and every diner given a numbered stub, the way the lost property office would do it. The review is a
+//    quarter of a star better ("coats checked properly"), and diners tip a little more on the way out, when they get
+//    their coats back and find them exactly as they left them.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -252,6 +257,28 @@ namespace OpenSeas
                 }
         }
 
+        public const string StubDef = "OS_PitTicketStub";
+
+        static bool Stub(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
+            if (def == null) return false;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            return false;
+        }
+
+        // a ticket stub in reach of a sushi bar: the coat check (round 635)
+        public static float CoatStars(Building_SushiBar bar, ref string why)
+        {
+            if (!Stub(bar)) return 0f;
+            why += ", coats checked properly, a numbered stub each";
+            return 0.25f;
+        }
+
+        public static float CoatTip(Building_SushiBar bar) { return Stub(bar) ? 0.05f : 0f; }
+
         // a diver who waits by the clerk crab reports something lost (round 631)
         static void Report(Map map, PitMapMemory mem)
         {
@@ -332,6 +359,8 @@ namespace OpenSeas
                 if (ct == null || ct.punchedOn == map.uniqueID) continue;
                 Redeem(p, map, ct);
                 ticket.Destroy(DestroyMode.Vanish);
+                ThingDef stub = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
+                if (stub != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(stub), p.Position, map, ThingPlaceMode.Near);
                 return;
             }
         }

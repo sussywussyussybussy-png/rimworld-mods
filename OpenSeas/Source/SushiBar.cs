@@ -13125,6 +13125,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's label at the bar: " + e, 81224015); }
             try { stars += PitAquarium.Exhibited(this, diner, ref why); }        // THE LAST EXHIBIT AT THE NEXT TABLE (PitAquarium.cs, round 628)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last exhibit at the bar: " + e, 81224019); }
+            try { stars += PitLost.CoatStars(this, ref why); }        // THE COAT CHECK (PitLost.cs, round 635)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the coat check: " + e, 81224026); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING
@@ -13357,6 +13359,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the follower's toast: " + e, 81223646); }
+            try { tip += PitLost.CoatTip(this); }        // THE COAT CHECK: coats back exactly as left (round 635)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the coat check's tip: " + e, 81224027); }
             tip *= Diners.TipFactor(purse);
             if (ofDay) tip *= BarProgress.StaffCaughtToday ? 2.25f : 2f;       // STAFF OUTING
             if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING

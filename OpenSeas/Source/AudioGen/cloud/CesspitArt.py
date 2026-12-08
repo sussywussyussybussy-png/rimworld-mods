@@ -1170,6 +1170,21 @@ def claimticket():
     im.save(OUT + 'PitClaimTicket.png')
 
 
+def ticketstub():
+    # round 635: the torn-off half of a claim ticket, a perforated edge, half a stamped number
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = [(34, 46), (82, 40)]
+    for k in range(9):                                                                              # the perforated edge
+        pts.append((82 + (4 if k % 2 else 0), 40 + k * 5.5))
+    pts += [(86, 88), (38, 94)]
+    d.polygon(pts, fill=(222, 200, 150, 255), outline=OUTLINE)
+    d.ellipse([42, 62, 52, 72], fill=(40, 34, 30, 255), outline=OUTLINE, width=2)                   # the punched hole
+    for k, x in enumerate(range(58, 80, 9)):
+        d.rectangle([x, 56 - k, x + 6, 70 - k], outline=(150, 40, 40, 255), width=2)
+    im.save(OUT + 'PitTicketStub.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1198,5 +1213,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

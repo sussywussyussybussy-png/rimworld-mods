@@ -8031,7 +8031,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitClaimTicket</defName>
     <label>claim ticket</label>
-    <description>A stiff little card ticket, buff-coloured, punched with a hole and stamped with a number, given by the clerk crab of the lost property office to a diver who reported something lost. On the back, in no language, is what for.\n\nThe shelves have to be told, which takes time. Brought down to the lost property office on another dive and held out at the shelves, it is claimed.</description>
+    <description>A stiff little card ticket, buff-coloured, punched with a hole and stamped with a number, given by the clerk crab of the lost property office to a diver who reported something lost. On the back, in no language, is what for.\n\nThe shelves have to be told, which takes time. Brought down to the lost property office on another dive and held out at the shelves, it is claimed, and the stub is left.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitClaimTicket</texPath>
@@ -8051,6 +8051,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_ClaimTicket" />
     </comps>
+  </ThingDef>
+
+  <!-- round 635: what is left of a claim ticket, claimed: a coat check for the sushi bar (PitLost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitTicketStub</defName>
+    <label>ticket stub</label>
+    <description>The torn-off half of a claim ticket from the lost property office, left when the ticket was claimed: buff card, a stamped number, a neat perforated edge.\n\nSet down in reach of a sushi bar, the bar runs a coat check, the way the lost property office would: every diner's coat hung up and a numbered stub given for it. The review is a quarter of a star better, and diners tip a little more when they get their coats back.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTicketStub</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
