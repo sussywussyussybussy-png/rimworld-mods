@@ -292,7 +292,6 @@ What it means for the build:
 - Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
-- A bounty board at the pit bar: Bank asks for a creature not yet in the Pit Log, and pays when a diver logs it.
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
 - The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
@@ -320,6 +319,9 @@ What it means for the build:
 - The stone carp turns back into a statue when it stops: if it is not moving it cannot be hurt, and a still one can be hauled out as a sculpture.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
+- Bank's bounties, harder ones: now and then Bank asks for a creature by night only, or a big hunter, for double pay.
+- Bank's bounty for a rare visitor: when a dive has its rare visitor, Bank hears of it and offers a great deal for it, that dive only.
+- A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
 
 ## Done
 
@@ -764,3 +766,6 @@ The drifting eye sees everything: a diver within 10 cells of it, in its sight, p
 ### Round 582, rares for the strata, and what the rare ones leave
 Rare visitors for the six strata below the unbottom, with art, at half the chance (one dive in twenty, PitBiomes.StrataRareChance); every place in the cesspit now has one (38 rares). The thunder ray (a black ray crackling with white sparks; the drowned sky), the pacemaker jelly (a red jelly that throbs like a heartbeat, and the floor beats with it; the beating heart), the stone carp (a carved statue of a carp that left its plinth; the drowned hall), the bookworm (a pale worm eating through the books, with the words showing through its skin; the drowned library), the hummingfish (a tiny emerald fish hovering on blurring fins; the glass garden) and the clockwork snail (a sea snail with a ticking brass shell; each bell rings once as it passes; the field of bells). The Pit Log lists the strata's as "very rarely:".
 Keepsakes of the rare visitors (PitKeepsakes.cs, from FishPawn.ButcherProducts): butchering a crowned crab gives 6 gold, a tooth fairy 12 silver, a pearl dragon 3 sea pearls, a barnacle shark an old harpoon gun (poor, a third of its hit points), and a wishing star gives whoever butchers it an inspiration if one is to be had (a message if not). Their descriptions say so.
+
+### Round 583, Bank's bounties
+Bank's bounties (PitBounty.cs, a game component). A day after Bank has come, and three days after each bounty ends, Bank asks for one creature of the cesspit, chosen at random from the places the colony has already been (never a rare visitor). A letter names it, where it lives and by day or by night, warns if it hunts divers, and says what Bank will pay: by its value, size and depth, 60 to 900 silver, rounded to tens. The colony has seven days to kill one (any colonist, animal or turret of ours counts, on any map). When it does: the silver beside Bank (or beside whoever killed it if Bank is not on a map), a letter, and Bank is so pleased they can Imagine again at once. If the seven days run out, Bank gives up on it (a letter) and asks for something else three days later. The bounty stands at the top of the Pit Log's window with the time left. Hooked from FishPawn.Kill.

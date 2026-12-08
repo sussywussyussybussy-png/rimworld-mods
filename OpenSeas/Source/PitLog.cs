@@ -233,6 +233,9 @@ namespace OpenSeas
             sb.AppendLine(n + " of " + all.Count + " creatures seen." + (log != null && log.deepest > 0 ? " Deepest layer reached: " + CesspitLayers.Label(log.deepest) + "." : ""));
             sb.AppendLine("Each layer is a different place in each season, and its life changes at dusk and at dawn.");
             sb.AppendLine("Where a place has been visited, what is still to be seen there is hinted at.");
+            PitBounty bounty = PitBounty.Get;
+            string wanted = bounty == null ? null : bounty.Line();
+            if (wanted != null) sb.AppendLine("<b>" + wanted + "</b>");
             for (int depth = 1; depth <= CesspitLayers.Unbottom; depth++)
             {
                 sb.AppendLine();
