@@ -26,6 +26,9 @@
 //  - LETTERS ON THE COUNTER (round 695, Counter, from SushiBar's review). Letters to the drowned set out within the
 //    bar's reach, three or more different (+0.1) or six or more (+0.2): diners read them while they wait, and the
 //    review quotes one.
+//  - BY NIGHT (round 696). A sealing-wax eel within four cells of a diver posting the colony's letter at night seals
+//    it and takes it express: the answer comes back at once. An inkwell snail followed three looks writes the diver's
+//    fortune (Inkwells; once a dive each): good seven times in ten (+3), else ominous (-1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -191,6 +194,48 @@ namespace OpenSeas
     public static class PitPost
     {
         public const string ShellDef = "OS_PitPostmasterShell", BoxDef = "OS_PitPostBox";
+
+        // BY NIGHT (round 696). A sealing-wax eel within EelReach of a diver posting the colony's letter at the
+        // pigeonholes seals it and takes it away into the dark, express, and the answer comes back within the hour, on
+        // the same dive. And an inkwell snail, followed (within InkReach) three looks running, writes the diver's
+        // fortune on the desk in its looping hand: once a dive each (fortuned); seven times in ten a good one
+        // ("the inkwell wrote my fortune", +3), else an ominous one (-1).
+        public const string WaxEelDef = "Fish_Pit_SealingWaxEel", InkDef = "Fish_Pit_InkwellSnail";
+        public const float EelReach = 4f, InkReach = 2f;
+        public const int InkLooks = 3;
+        static readonly string[] Good = { "you will eat well tomorrow", "someone is about to forgive you", "the next fish is a big one", "you were right, and they will say so", "keep the blue one", "you will sleep like a stone" };
+        static readonly string[] Ill = { "mind the stairs", "not that one", "they know what you did", "count your fingers after" };
+
+        static FishPawn Near(Map map, string defName, IntVec3 at, float within)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName && f.Position.InHorDistOf(at, within)) return f;
+            }
+            return null;
+        }
+
+        static void Inkwells(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.fortuned.Contains(p.thingIDNumber)) continue;
+                FishPawn ink = Near(map, InkDef, p.Position, InkReach);
+                if (ink == null) { mem.inkFollow.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.inkFollow.TryGetValue(p.thingIDNumber, out n);
+                mem.inkFollow[p.thingIDNumber] = ++n;
+                if (n < InkLooks) { MoteMaker.ThrowText(ink.DrawPos, map, "*scritch*", 2f); continue; }
+                mem.inkFollow.Remove(p.thingIDNumber);
+                mem.fortuned.Add(p.thingIDNumber);
+                bool good = Rand.Chance(0.7f);
+                string text = good ? Good[Rand.Range(0, Good.Length)] : Ill[Rand.Range(0, Ill.Length)];
+                PitThoughts.Give(p, "OS_PitThought_Fortune", good ? 0 : 1);
+                MoteMaker.ThrowText(ink.DrawPos, map, "*" + text + "*", 4f);
+                Messages.Message(p.LabelShort + " has followed an inkwell snail across a desk in the sea's post office, and watched its trail, which writes, in a looping hand. Tonight it wrote " + p.LabelShort + "'s name, and under it: \"" + text + ".\"", new LookTargets(p), good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
 
         // LETTERS ON THE COUNTER (round 695), from the sushi bar's review: letters to the drowned set out within the bar's
         // reach, three or more different ones (+0.1), six or more (+0.2): diners read them while they wait
@@ -457,6 +502,11 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the postmaster: " + e, 81224082); }
             }
             int looks = master != null ? 1 : Looks;
+            if (night)
+            {
+                try { Inkwells(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] an inkwell snail's fortune: " + e, 81224085); }
+            }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -465,6 +515,19 @@ namespace OpenSeas
                     bool by = false;
                     for (int i = 0; i < holes.Count; i++) if (holes[i].Position.InHorDistOf(p.Position, Reach)) { by = true; break; }
                     if (by && Post(p, map, mem)) continue;
+                }
+                else
+                {
+                    bool by = false;
+                    for (int i = 0; i < holes.Count; i++) if (holes[i].Position.InHorDistOf(p.Position, Reach)) { by = true; break; }
+                    FishPawn eel = by ? Near(map, WaxEelDef, p.Position, EelReach) : null;
+                    if (eel != null && Post(p, map, mem))
+                    {
+                        mem.postedHere = false;             // sealed and sent express: the answer comes back at once
+                        MoteMaker.ThrowText(eel.DrawPos, map, "*seals it*", 3f);
+                        Answer(p, map, mem);
+                        continue;
+                    }
                 }
                 Thing rack = null;
                 for (int i = 0; i < holes.Count; i++)

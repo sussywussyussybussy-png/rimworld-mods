@@ -551,6 +551,10 @@ What it means for the build:
 - A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.
 - A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.
 - The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.
+- A fortune that comes true: "the next fish is a big one" boosts the next catch's size, "mind the stairs" gives a stumble on the next layer change.
+- The inkwell snail's trail left as a readable floor stain (a "the sea's handwriting" filth) that other divers can read for a smaller thought.
+- A wax seal item from the eel, stamped with the colony's mark, that makes the next letter from home arrive with a gift.
+- A dead-letter office: letters whose answers never come pile up in a locked room the postmaster has the key to.
 
 ## Done
 
@@ -1526,3 +1530,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 695, Letters on the counter
 - Letters on the counter (PitPost.Counter, hooked into SushiBar's review after the nightlights): letters to the drowned set out within the sushi bar's reach, three or more different ones, add +0.1 stars ("a few letters to the drowned on the counter to read while they waited"); six or more +0.2 ("the counter papered in letters to the drowned ... some of them wept into their soup, in a good way"). The review quotes the first sentence of one of them.
+
+### Round 696, the post office by night: express wax seals and inkwell fortunes
+- The post office by night: a sealing-wax eel within four cells of a diver posting the colony's letter at the pigeonholes after dark seals it and sends it express, and the answer comes back at once, on the same dive (PitPost.Tick; postedHere cleared, Answer called).
+- Inkwell snail fortunes: a diver who stays within two cells of a living inkwell snail for three looks running watches it write their name and a fortune under it ("you will eat well tomorrow", "mind the stairs"). Once a dive per diver (PitMapMemory.inkFollow, fortuned). Seven times in ten a good one, thought OS_PitThought_Fortune stage 0 (+3), else stage 1 (-1). "*scritch*" motes while it writes.
+- The drowned letter's description mentions the night express.

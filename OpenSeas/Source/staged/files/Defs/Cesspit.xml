@@ -1414,6 +1414,23 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Fortune</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the inkwell wrote my fortune</label>
+        <description>A snail at the bottom of the sea wrote my name in ink and then my fortune under it, and it was a good one. I don't believe in that sort of thing. I'm going to believe in it today.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the inkwell wrote my fortune</label>
+        <description>A snail wrote my name in ink, and then something under it I'd rather it hadn't. It's a snail. It doesn't know anything. I keep thinking about it.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9882,7 +9899,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitOwnLetter</defName>
     <label>letter</label>
-    <description>A letter a colonist has written to one of the colony's own dead, after reading a letter to the drowned from the sea's post office. It is sealed, and addressed, and has a stamp on it, though nobody can say where to.\n\nA diver carrying it to the pigeonholes of the sea's post office, by day, or setting it down on the floor beside a rack there, posts it. Then wait.</description>
+    <description>A letter a colonist has written to one of the colony's own dead, after reading a letter to the drowned from the sea's post office. It is sealed, and addressed, and has a stamp on it, though nobody can say where to.\n\nA diver carrying it to the pigeonholes of the sea's post office, by day, or setting it down on the floor beside a rack there, posts it. Then wait. At night, a sealing-wax eel near the pigeonholes will take it express.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitOwnLetter</texPath>
