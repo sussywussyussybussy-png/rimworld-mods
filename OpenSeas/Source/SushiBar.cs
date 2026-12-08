@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// YEAR PLATES (CompPlaque.years, PostPrintOnto; PlaqueYears, AddYearPlate in Anniversary; Institution; after the
+// review's clamp). Every anniversary after the first, the bar's founding plaque (within six cells, cut with its name)
+// gets one more year plate: a brass stud in a row under it, up to ten drawn. The plaque says how many years it has.
+// At five years the bar is an institution: a walk-in's review (not a regular, not a feast, not a rival) never ends
+// below two stars ("but it is an institution"), and the inspect pane says so.
+//
 // PAINTED BY HAND (paintKey, painter; PaintKey, Painted, RepaintSign; SignDraw; the "Repaint the sign" gizmo). Once a
 // season, while the bar has its signboard within six cells, a gizmo on the bar sends the colony's best free artist
 // (Artistic 8 or better, fit and on the map) to repaint it: they walk to the board, learn some Artistic, and are proud
@@ -8749,6 +8755,34 @@ namespace OpenSeas
         public int ironDay = -1;                    // THE IRON AT THE BAR: the day its story was last told
         List<int> annivFed = new List<int>();       // regulars who have had their plate on the house this anniversary (not saved)
 
+        // YEAR PLATES
+        CompPlaque OwnPlaque()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FoundingPlaque");
+            if (def == null || !Spawned) return null;
+            CompPlaque any = null;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+            {
+                if (!t.Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                CompPlaque c = t.TryGetComp<CompPlaque>();
+                if (c == null) continue;
+                if (c.bar == Label) return c;
+                if (any == null) any = c;
+            }
+            return any;
+        }
+        public int PlaqueYears { get { CompPlaque c = OwnPlaque(); return c != null ? c.years : 0; } }
+        public bool Institution { get { return PlaqueYears >= 5; } }
+        void AddYearPlate(int years)
+        {
+            CompPlaque c = OwnPlaque();
+            if (c == null || years <= c.years) return;
+            c.years = years;
+            c.Redraw();
+            MoteMaker.ThrowText(c.parent.DrawPos, Map, years + (years == 1 ? " year" : " years"), new Color(0.9f, 0.75f, 0.35f), 5f);
+            if (years == 5) Messages.Message(Label + " has its fifth year plate under its plaque. It is an institution now: no walk-in leaves it thinking it worse than two stars.", new LookTargets(c.parent), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void MakePlaque()
         {
             if (plaqueMade || !Spawned) return;
@@ -8780,6 +8814,8 @@ namespace OpenSeas
                 annivFed.Clear();
                 try { MakePlaque(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the founding plaque: " + e, 81223573); }
+                try { AddYearPlate(year - firstYear); }      // YEAR PLATES
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] year plates: " + e, 81223881); }
                 int years = year - firstYear;
                 Find.LetterStack.ReceiveLetter("The bar's anniversary",
                     "It is " + years + (years == 1 ? " year" : " years") + " to the day since " + Label + " served its first plate.\n\nEvery regular has been asked for this evening, from " + PartyHour + "h. By custom the house charges half today, and every review of the day counts double for the bar's name, for good or ill. Stock the ring well.",
@@ -11813,6 +11849,8 @@ namespace OpenSeas
             if (morningAfter) { stars = 5f; why += ", pale, over a bowl of stew the morning after"; }
             try { if (!rival && !feast) SaltSoftens(ref stars, ref why); }      // SALT AT THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt softens: " + e, 81223850); }
+            try { if (!rival && !feast && !regular && stars < 2f && Institution) { stars = 2f; why += ", but it is an institution"; } }      // YEAR PLATES
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] an institution: " + e, 81223882); }
             if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
@@ -12790,6 +12828,7 @@ if (BarProgress.FishOfDay != null)
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
+            if (PlaqueYears > 0) sb.AppendLine("Year plates under the plaque: " + PlaqueYears + (Institution ? " (an institution: walk-ins never leave less than two stars)." : "."));      // YEAR PLATES
             if (Painted) sb.AppendLine("The signboard was repainted by hand this season" + (painter != null ? " by " + painter.LabelShort : "") + " (3% more).");      // PAINTED BY HAND
             if (lemons > 0) sb.AppendLine("Fried plates with citron squeezed over at the bar: " + lemons + ".");      // LEMON ON THE SIDE
             if (sakeHand != null && sakeHand == apprentice) sb.AppendLine(sakeHand.LabelShort + " is the sake hand: pairings they pour are half a star better.");      // SOMMELIER
@@ -16371,17 +16410,47 @@ if (!DrawStars(bar, screen))
     public class CompPlaque : ThingComp
     {
         public string bar = "", date = "";
+        public int years;                           // YEAR PLATES: anniversaries kept under it
+
+        static Material stud;
+        public void Redraw()
+        {
+            if (parent.Spawned) parent.Map.mapDrawer.MapMeshDirty(parent.Position, (ulong)MapMeshFlagDefOf.Things);
+        }
+        // A row of brass studs under the plaque, one a year, ten at most.
+        public override void PostPrintOnto(SectionLayer layer)
+        {
+            base.PostPrintOnto(layer);
+            if (years <= 0) return;
+            try
+            {
+                if (stud == null) stud = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.86f, 0.68f, 0.3f));
+                int n = Mathf.Min(years, 10);
+                Vector3 c = parent.TrueCenter();
+                c.y += 0.005f;
+                c.z -= 0.36f;
+                float gap = 0.075f;
+                for (int i = 0; i < n; i++)
+                {
+                    Vector3 at = c;
+                    at.x += (i - (n - 1) / 2f) * gap;
+                    Printer_Plane.PrintPlane(layer, at, new Vector2(0.055f, 0.055f), stud, 0f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] printing year plates: " + e, 81223883); }
+        }
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref bar, "osPlaqueBar", "");
             Scribe_Values.Look(ref date, "osPlaqueDate", "");
+            Scribe_Values.Look(ref years, "osPlaqueYears", 0);
         }
 
         public string Written
         {
-            get { return bar.NullOrEmpty() ? "A brass plaque with nothing cut into it yet." : bar + ". First plate served on " + date + "."; }
+            get { return bar.NullOrEmpty() ? "A brass plaque with nothing cut into it yet." : bar + ". First plate served on " + date + "." + (years > 0 ? " " + years + (years == 1 ? " year plate" : " year plates") + " under it." : ""); }
         }
 
         public override string CompInspectStringExtra() { return Written; }
