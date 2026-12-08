@@ -8681,6 +8681,41 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 656: an interval ice cream from the drowned theatre (PitStage) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitIntervalIce</defName>
+    <label>interval ice cream</label>
+    <description>A little round waxed-paper tub of ice cream with a flat wooden spoon tucked in the lid, handed round by the curtain jellies at the drowned theatre's interval. It is sea salt and something green, and very cold, and it tastes like being nine years old at a pantomime.\n\nIt melts in a day unless it is kept frozen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitIntervalIce</texPath>
+    </graphicData>
+    <thingCategories Inherit="False">
+      <li>FoodRaw</li>
+    </thingCategories>
+    <tradeTags Inherit="False">
+      <li>OS_PitIce</li>
+    </tradeTags>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>RawTasty</preferability>
+      <joy>0.15</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Nutrition>0.12</Nutrition>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>1</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>

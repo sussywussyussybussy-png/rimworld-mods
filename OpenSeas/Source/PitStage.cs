@@ -41,6 +41,11 @@
 //    3, a nice thing to keep). It goes in their pocket. A diver who performs with a programme on them has read it, and
 //    knows the play by heart: the house counts as three more for the ovation and what is learned, and the message says
 //    so ("knew The Barnacle King by heart").
+//  - THE INTERVAL (round 656, Interval). At noon (the twelfth hour) the curtain jellies sink, slowly, all at once, and
+//    the house lights come up: the interval, an hour long. A message when it begins. Any diver within three steps of a
+//    curtain jelly during the interval is handed a little tub of drowned ice cream (OS_PitIntervalIce: sea salt and
+//    something green, with a flat wooden spoon; good to eat, a little joy), once a dive (PitMapMemory.iced). It melts
+//    in a day unless it is kept frozen.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +71,8 @@ namespace OpenSeas
             List<Thing> stages = map.listerThings.ThingsOfDef(def);
             if (stages.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            try { if (!night) Interval(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the interval: " + e, 81224049); }
             try { Understudy(map, mem, stages, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the understudy's big night: " + e, 81224045); }
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
@@ -282,6 +289,40 @@ namespace OpenSeas
                 if (c != null && !c.play.NullOrEmpty()) return c.play;
             }
             return null;
+        }
+
+        public const string CurtainDef = "Fish_Pit_CurtainJelly", IceDef = "OS_PitIntervalIce";
+
+        // at noon the curtain jellies sink: the interval, and ice cream (round 656)
+        static void Interval(Map map, PitMapMemory mem)
+        {
+            if (GenLocalDate.HourOfDay(map) != 12) return;
+            int day = GenDate.DaysPassed;
+            var curtains = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CurtainDef) curtains.Add(f);
+            }
+            if (mem.intervalDay != day)
+            {
+                mem.intervalDay = day;
+                for (int i = 0; i < curtains.Count; i++) MoteMaker.ThrowText(curtains[i].DrawPos, map, "*sinks*", 3f);
+                Messages.Message("Noon in the drowned theatre: the curtain jellies are sinking, slowly, all at once, and the house lights are coming up. The interval. The curtain jellies go round the house with something on trays.", MessageTypeDefOf.NeutralEvent, false);
+            }
+            ThingDef ice = DefDatabase<ThingDef>.GetNamedSilentFail(IceDef);
+            if (ice == null || curtains.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.iced.Contains(p.thingIDNumber)) continue;
+                FishPawn by = null;
+                for (int i = 0; i < curtains.Count; i++) if (curtains[i].Position.InHorDistOf(p.Position, 3f)) { by = curtains[i]; break; }
+                if (by == null) continue;
+                mem.iced.Add(p.thingIDNumber);
+                Thing t = ThingMaker.MakeThing(ice);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(by.DrawPos, map, "*an ice cream*", 2.5f);
+            }
         }
 
         public const string DivaDef = "Fish_Pit_Diva";

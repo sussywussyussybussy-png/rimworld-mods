@@ -471,6 +471,8 @@ What it means for the build:
 - A star's fans following them from the bar to the beach.
 - A full set of all fourteen programmes framed at home.
 - The play on the programme deciding which creatures come to watch.
+- The interval bell: anyone not back in their seat when it rings gets glared at by an usherfish.
+- Selling the colony's sushi at the interval from a tray.
 
 ## Done
 
@@ -1263,3 +1265,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Programmes (PitStage.Usher, CompPitProgramme): by day an usherfish within two and a half steps of a diver hands them tonight's programme, once a dive (PitMapMemory.programmed), into their pocket. A message the first time.
 - OS_PitProgramme (new item and art): a damp printed sheet named for one of fourteen drowned plays ("The Barnacle King", "Whale Overboard!", "The Last Bath of Lady Gristle"...), the title in its label and inspect pane. Beauty 3; stack limit 1 so each keeps its play.
 - Performing with a programme in the pocket: the house counts as three more for the ovation, Social, Artistic and recreation, and the message says they knew the play by heart. So even two fish and a programme make an ovation.
+
+### Round 656, The interval
+- The interval (PitStage.Interval): at noon on the drowned theatre layer the curtain jellies sink (motes) and the house lights come up; a message once a day when it begins.
+- During that hour, a diver within three steps of a curtain jelly is handed an interval ice cream, once a dive (PitMapMemory.iced), into their pocket.
+- OS_PitIntervalIce (new food and art): a waxed-paper tub of sea-salt and something-green ice cream with a wooden spoon. Tasty raw, a little joy, a little nutrition. It melts (rots) in a day unless kept frozen.
