@@ -1,0 +1,227 @@
+// THE PIT LOG: every creature of the cesspit a colonist has seen, layer by layer, season by season, day and night.
+//
+//  - SEEING. Every few seconds on a cesspit layer (or in its crystal shallows), a cesspit creature within 10 cells of
+//    a colonist, in their line of sight, goes into the log if it is not there yet ("New in the pit log: ...").
+//  - THE BOOK. "Pit log" on any colonist down there, or on a layer's hole: every biome of every layer, its day life and
+//    its night life, what has been seen by name and what has not as "???". The deepest layer reached is kept too.
+//  - THE COLLECTOR. At 10, 25, 50, 75 and 100 creatures seen, and at all of them, a collector of such things pays
+//    for the colony's notes, in silver, more each time.
+//
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitLog : GameComponent
+    {
+        public Dictionary<string, int> seen = new Dictionary<string, int>();   // creature (its item's defName) -> tick first seen
+        public int deepest;
+        public const float Range = 10f;
+        static readonly int[] Marks = { 10, 25, 50, 75, 100 };
+
+        public PitLog(Game g) { }
+
+        public static PitLog Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitLog>(); } }
+
+        public override void ExposeData()
+        {
+            Scribe_Collections.Look(ref seen, "osPitLogSeen", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref deepest, "osPitLogDeepest", 0);
+            if (seen == null) seen = new Dictionary<string, int>();
+        }
+
+        // every creature the cesspit has, by its biomes' day and night lists, in order
+        static List<string> all;
+        public static List<string> AllCreatures()
+        {
+            if (all != null) return all;
+            var l = new List<string>();
+            for (int i = 0; i < PitBiomes.All.Count; i++)
+            {
+                PitBiome b = PitBiomes.All[i];
+                foreach (string[] r in new string[][] { b.day, b.night })
+                    if (r != null) for (int j = 0; j < r.Length; j++) if (!l.Contains(r[j]) && DefDatabase<ThingDef>.GetNamedSilentFail(r[j]) != null) l.Add(r[j]);
+            }
+            all = l;
+            return l;
+        }
+
+        public bool Seen(string defName) { return defName != null && seen.ContainsKey(defName); }
+
+        // ---------------------------------------------------------------- called by PitHunt on a cesspit map
+        public void Look(Map map)
+        {
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth > deepest) deepest = depth;
+            List<Pawn> ours = new List<Pawn>();
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p != null && !p.Dead && !p.Downed && p.Faction == Faction.OfPlayer && p.RaceProps != null && p.RaceProps.Humanlike) ours.Add(p);
+            }
+            if (ours.Count == 0) return;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                FishPawn f = pawns[i] as FishPawn;
+                if (f == null || f.Dead || !f.Spawned || f.Fish == null || Seen(f.Fish.defName) || !CesspitFish.IsPitFish(f.Fish)) continue;
+                for (int j = 0; j < ours.Count; j++)
+                {
+                    Pawn d = ours[j];
+                    if (!d.Position.InHorDistOf(f.Position, Range) || !GenSight.LineOfSight(d.Position, f.Position, map)) continue;
+                    See(f, d);
+                    break;
+                }
+            }
+        }
+
+        void See(FishPawn f, Pawn by)
+        {
+            seen[f.Fish.defName] = Find.TickManager.TicksGame;
+            int n = seen.Count, total = AllCreatures().Count;
+            PitBiome home = PitBiomes.HomeOf(f.Fish.defName);
+            Messages.Message("New in the pit log: " + f.Fish.label + (home == null ? "" : ", " + PitBiomes.WhereWords(home, f.Fish.defName)) + ", seen by " + by.LabelShort + ". "
+                + n + " of " + total + ".", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            int mark = -1;
+            for (int i = 0; i < Marks.Length; i++) if (n == Marks[i]) mark = i;
+            bool everything = n >= total && total > 0;
+            if (mark < 0 && !everything) return;
+            int silver = everything ? 3000 : (mark + 1) * 150;
+            try
+            {
+                Thing s = ThingMaker.MakeThing(ThingDefOf.Silver);
+                s.stackCount = silver;
+                GenPlace.TryPlaceThing(s, by.Position, by.Map, ThingPlaceMode.Near);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log's collector: " + e, 81223966); }
+            Find.LetterStack.ReceiveLetter(everything ? "The pit log is complete" : "The pit log: " + n + " creatures",
+                (everything
+                    ? "Every creature of the cesspit, every layer, every season, day and night, is in the colony's log. Nobody has done this before.\n\n"
+                    : n + " creatures of the cesspit are in the colony's log now.\n\n")
+                + "A collector of such things has paid " + silver + " silver for a copy of the colony's notes; it is with " + by.LabelShort + ".",
+                LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        // ---------------------------------------------------------------- the button, on colonists in the cesspit and on its holes
+        static Texture2D icon;
+        public static Command Button()
+        {
+            if (icon == null) icon = ContentFinder<Texture2D>.Get("OpenSeas/Cesspit/PitLog", false) ?? BaseContent.BadTex;
+            PitLog me = Get;
+            int n = me == null ? 0 : me.seen.Count;
+            return new Command_Action
+            {
+                defaultLabel = "Pit log",
+                defaultDesc = "Every creature of the cesspit that a colonist has seen, layer by layer, season by season, by day and at night. " + n + " of " + AllCreatures().Count + " so far.",
+                icon = icon,
+                action = delegate { Find.WindowStack.Add(new Window_PitLog()); }
+            };
+        }
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");
+                if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(PitLog), "Gizmos_Post"));
+                else notes.Add("the pit log: the colonists' buttons were not found; it is still on the layers' holes");
+            }
+            catch (Exception e) { notes.Add("the pit log's button: NOT made: " + e.Message); }
+        }
+
+        static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            Command c = null;
+            try
+            {
+                if (__instance != null && __instance.Spawned && __instance.Faction == Faction.OfPlayer && __instance.RaceProps.Humanlike
+                    && Find.Selector.SingleSelectedThing == __instance
+                    && (CesspitLayers.DepthOf(__instance.Map) >= 1 || Cesspit.IsSurface(__instance.Map)))
+                    c = Button();
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log's button: " + e, 81223967); }
+            if (c != null) yield return c;
+        }
+    }
+
+    // ---------------------------------------------------------------- the book itself
+    public class Window_PitLog : Window
+    {
+        Vector2 scroll;
+        string text;
+        float height;
+
+        public Window_PitLog()
+        {
+            doCloseX = true;
+            closeOnClickedOutside = true;
+            absorbInputAroundWindow = false;
+            forcePause = false;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(720f, 760f); } }
+
+        string Name(string defName, PitLog log)
+        {
+            if (log == null || !log.Seen(defName)) return "???";
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            return d == null ? defName : d.label;
+        }
+
+        string Build()
+        {
+            PitLog log = PitLog.Get;
+            List<string> all = PitLog.AllCreatures();
+            int n = 0;
+            for (int i = 0; i < all.Count; i++) if (log != null && log.Seen(all[i])) n++;
+            var sb = new StringBuilder();
+            sb.AppendLine(n + " of " + all.Count + " creatures seen." + (log != null && log.deepest > 0 ? " Deepest layer reached: " + CesspitLayers.Label(log.deepest) + "." : ""));
+            sb.AppendLine("Each layer is a different place in each season, and its life changes at dusk and at dawn.");
+            int maxDepth = 0;
+            for (int i = 0; i < PitBiomes.All.Count; i++) maxDepth = Mathf.Max(maxDepth, PitBiomes.All[i].depth);
+            for (int depth = 1; depth <= maxDepth; depth++)
+            {
+                sb.AppendLine();
+                sb.AppendLine("<b>" + CesspitLayers.Label(depth).CapitalizeFirst() + "</b>");
+                for (int s = 0; s < 4; s++)
+                {
+                    PitBiome b = PitBiomes.For(depth, s);
+                    if (b == null) continue;
+                    var day = new List<string>();
+                    var night = new List<string>();
+                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log));
+                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log));
+                    sb.AppendLine("  " + PitBiomes.SeasonName(s).CapitalizeFirst() + ", " + b.name + ":");
+                    sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
+                    sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
+                }
+            }
+            return sb.ToString();
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            Text.Font = GameFont.Medium;
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 36f), "The pit log");
+            Text.Font = GameFont.Small;
+            Rect outRect = new Rect(inRect.x, inRect.y + 42f, inRect.width, inRect.height - 42f);
+            if (text == null)
+            {
+                text = Build();
+                height = Text.CalcHeight(text, outRect.width - 20f) + 12f;
+            }
+            Rect view = new Rect(0f, 0f, outRect.width - 20f, height);
+            Widgets.BeginScrollView(outRect, ref scroll, view, true);
+            Widgets.Label(view, text);
+            Widgets.EndScrollView();
+        }
+    }
+}

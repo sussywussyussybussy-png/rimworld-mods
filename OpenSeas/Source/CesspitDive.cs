@@ -818,6 +818,7 @@ namespace OpenSeas
             try { c = Spawned ? CesspitDiving.HoleButton(Map) : null; }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hole: " + e, 81223948); }
             if (c != null) yield return c;
+            yield return PitLog.Button();
         }
 
         public override string GetInspectString()

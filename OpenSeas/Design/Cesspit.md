@@ -239,6 +239,8 @@ What it means for the build:
 - Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
 - The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.
 - Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
+- The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
+- A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
 
 ## Done
 
@@ -495,3 +497,9 @@ The hollow moon gets the dust bear by day, a sheep-sized tardigrade that is very
 The black maw gets the tooth cleaner by day, a shrimp. By night it gets the viperfish, which hunts divers.
 Art: two new body plans, the spider crab and the tardigrade. The bony fish can now have a row of belly lights.
 Item 23 is done: every biome in the cesspit, all 32, has two creatures by day and two by night. Item 24 is added: thirds.
+
+### Round 552, The pit log
+The pit log is a bestiary of the cesspit. Any cesspit creature that comes within 10 cells of a colonist, in their line of sight, goes into it, with a message saying where it lives and how many of the total have been seen.
+A "Pit log" button on colonists in the cesspit and on every layer's hole opens the book. It lists every layer, every season's biome, and its day life and night life; unseen creatures show as ???. It also keeps the deepest layer reached.
+A collector pays silver at 10, 25, 50, 75 and 100 creatures seen, and 3000 for all of them.
+Art: the pit log's icon.

@@ -694,6 +694,26 @@ def checkpoint_dishes():
                 for j in range(5): d.line([(36 + j * 14, 56), (30 + j * 14, 80)], fill=(255, 220, 210, 255), width=3)
         im.save(OUT + 'Dishes/' + tex + '.png')
 
+def pitlog_icon():
+    # the pit log's button: an open book, a fish on one page and question marks on the other
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(10, 30), (62, 38), (62, 108), (10, 100)], fill=(236, 226, 200, 255), outline=OUTLINE)
+    d.polygon([(118, 30), (66, 38), (66, 108), (118, 100)], fill=(236, 226, 200, 255), outline=OUTLINE)
+    d.line([(10, 30), (62, 38), (62, 108), (10, 100), (10, 30)], fill=OUTLINE, width=4)
+    d.line([(118, 30), (66, 38), (66, 108), (118, 100), (118, 30)], fill=OUTLINE, width=4)
+    d.rectangle([60, 36, 68, 110], fill=(120, 70, 40, 255), outline=OUTLINE)
+    d.ellipse([18, 56, 48, 76], fill=(70, 150, 190, 255), outline=OUTLINE, width=3)
+    d.polygon([(46, 66), (56, 58), (56, 74)], fill=(70, 150, 190, 255), outline=OUTLINE)
+    d.ellipse([23, 62, 29, 68], fill=(255, 255, 255, 255))
+    for y in (82, 90):
+        d.line([(18, y), (54, y + 4)], fill=(150, 130, 100, 255), width=3)
+    for x, y in ((80, 52), (98, 70)):
+        d.arc([x, y, x + 14, y + 14], 180, 90, fill=(120, 80, 160, 255), width=4)
+        d.line([(x + 7, y + 14), (x + 7, y + 19)], fill=(120, 80, 160, 255), width=4)
+        d.ellipse([x + 5, y + 23, x + 9, y + 27], fill=(120, 80, 160, 255))
+    im.save(OUT + 'PitLog.png')
+
 def imagine_icon():
     # Bank's button: a thought bubble with a fish in it
     S = 128
@@ -720,5 +740,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon', 'checkpoint_dishes')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

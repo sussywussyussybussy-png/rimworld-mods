@@ -45,6 +45,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
+            try { PitLog l = PitLog.Get; if (l != null) l.Look(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit log: " + e, 81223968); }
             if (now % 2000 != 1137) return;
             try { Feed(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's carnivores: " + e, 81223954); }
