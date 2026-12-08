@@ -297,3 +297,48 @@ if __name__ == '__main__':
     sizzle('Sizzle1', 32)
     firework('Firework1', 41)
     firework('Firework2', 42)
+
+
+# ---- KETTLE ON (SushiBar.cs: tea poured in Finished, BeginCeremony): a kettle's short rising whistle, and the
+# soft rhythmic brush of a bamboo whisk for the matcha of the tea ceremony.
+
+def kettle(name, seed):
+    rnd = random.Random(seed); secs = 1.4; n = int((secs + 0.2) * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    ph = 0.0; bp = 0.0; bp2 = 0.0
+    for i in range(n):
+        t = i / float(RATE)
+        k = min(1.0, t / secs)
+        # the whistle comes in breathy and rises, then is lifted off the heat
+        env = min(1.0, t * 3.0) * (1.0 if t < secs else math.exp(-(t - secs) * 25))
+        f = 900 + 1300 * (k ** 0.6) + 25 * math.sin(2 * math.pi * 6.0 * t)
+        ph += 2 * math.pi * f / RATE
+        x = rnd.uniform(-1, 1)
+        w = 2 * math.pi * f / RATE
+        bp += w * (x - bp - 0.2 * bp2); bp2 += w * bp
+        tone = math.sin(ph) * (0.25 + 0.75 * k)
+        s = env * (tone * 0.6 + bp2 * 0.25 * (1.2 - k))
+        l[i] = s; r[i] = s * 0.95
+    save(name, l, r)
+
+def whisk(name, seed):
+    rnd = random.Random(seed); secs = 1.8; n = int(secs * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    prev = 0.0; lp = 0.0
+    for i in range(n):
+        t = i / float(RATE)
+        # quick strokes back and forth, about nine a second, slowing a little at the end
+        rate = 9.0 - 2.0 * (t / secs)
+        stroke = max(0.0, math.sin(2 * math.pi * rate * t)) ** 2
+        env = min(1.0, t * 8) * min(1.0, (secs - t) * 4)
+        x = rnd.uniform(-1, 1)
+        hp = x - prev; prev = x
+        lp += 0.35 * (hp - lp)
+        s = env * stroke * lp
+        pan = 0.5 + 0.15 * math.sin(2 * math.pi * rate * t)
+        l[i] = s * (1.2 - pan); r[i] = s * (0.2 + pan)
+    save(name, l, r)
+
+if __name__ == '__main__':
+    kettle('Kettle1', 61)
+    whisk('Whisk1', 62)

@@ -7614,4 +7614,37 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- KETTLE ON (SushiBar.cs): the kettle for tea, the whisk for matcha at the ceremony. -->
+  <SoundDef>
+    <defName>OS_Bar_Kettle</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Kettle1</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>18</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Bar_Whisk</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/Whisk1</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>20</max></volumeRange>
+        <pitchRange><min>0.95</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>30</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

@@ -1892,6 +1892,10 @@
 // review says so, and half the time one of the people they came with is so taken with it that they become a
 // regular on the spot. Banquet plates are not stamped.
 //
+// KETTLE ON (OS_Bar_Kettle, OS_Bar_Whisk; BarAudio.py's kettle() and whisk()). Tea poured for a diner is heard as
+// a kettle's short rising whistle rather than a pour, and the tea ceremony as the kettle, or for matcha the soft
+// brush of the bamboo whisk.
+//
 // THE TEA CEREMONY (BeginCeremony; teaCeremony on the menu; the driver's ceremony). A host with Social 10 and Artistic
 // 6 does not simply hand a plate to a magnate or to the critic. With a pot of tea in the ring they make tea for the
 // guest first: the service takes four times as long, the pot is used, and the review is a whole star better. One
@@ -8544,6 +8548,7 @@ namespace OpenSeas
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
+            Sound(lastMatcha ? "OS_Bar_Whisk" : "OS_Bar_Kettle");      // KETTLE ON
             if (forRegular)
             {
                 Regulars.TeaGiven(guest);
@@ -11007,7 +11012,8 @@ namespace OpenSeas
                 int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
                 if (courses >= 3 && !feast) { tip = Mathf.Max(tip, 0.1f) * 1.5f; why += ", a tasting of " + (courses == 3 ? "three" : courses == 4 ? "four" : courses == 5 ? "five" : "six") + " courses"; }
             }
-            if (tea || drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
+            if (tea) Sound("OS_Bar_Kettle");              // KETTLE ON: the kettle whistles for the tea
+            else if (drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
             if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
