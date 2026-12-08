@@ -10508,7 +10508,12 @@ namespace OpenSeas
                 if (cash > 0) { Pay(cash); why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
                 Regulars.SetCarried(diner, carryTabs && Regulars.Tab(diner) > 0);
             }
-            else if (Reviewers.Drowned(diner)) why += ", and paid in nothing but sea water";      // THE DROWNED REVIEWER (Reviewers.cs)
+            else if (Reviewers.Drowned(diner)) why += ", and paid in nothing but sea water";
+            else if (UnderwaterGuests.Applies(Map) && diner.Faction != null && UnderwaterGuests.IsSeaPeople(diner.Faction))
+            {
+                PayInSea(silver);           // PEARLS FOR SILVER
+                why += silver >= SeaCoin.PearlWorth ? ", and paid in pearls" : ", and paid in shells and sea glass";
+            }      // THE DROWNED REVIEWER (Reviewers.cs)
             else Pay(silver);
             served++;
             try { Milestone(); }
@@ -10832,6 +10837,20 @@ namespace OpenSeas
             if (n <= 0) return p.LabelShort + " is fresh.";
             if (n > SmileDays) return p.LabelShort + " has served " + n + " days running and is tired of smiling (half a star off).";
             return p.LabelShort + " has served " + n + (n == 1 ? " day" : " days") + " running" + (n == SmileDays ? ": one more and the smile wears thin." : ".");
+        }
+
+        // PEARLS FOR SILVER (SeaCoin.cs): the takings in the sea's own coin, counted as silver in the ledger
+        void PayInSea(int silver)
+        {
+            Sound("OS_Bar_Coins");
+            earned += silver;
+            int day = Find.TickManager.TicksGame / Day;
+            if (takingsDay < 0 || dayTakings.Count == 0) { takingsDay = day; dayTakings.Clear(); dayTakings.Add(0); }
+            while (takingsDay < day) { takingsDay++; dayTakings.Add(0); }
+            while (dayTakings.Count > LedgerDays) dayTakings.RemoveAt(0);
+            dayTakings[dayTakings.Count - 1] += silver;
+            List<Thing> coin = SeaCoin.Change(silver);
+            for (int i = 0; i < coin.Count; i++) GenPlace.TryPlaceThing(coin[i], InteractionCell, Map, ThingPlaceMode.Near);
         }
 
         void Pay(int silver)

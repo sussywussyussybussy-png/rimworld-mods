@@ -2026,3 +2026,35 @@ def swallowed_ring():
 
 
 swallowed_ring()
+
+
+def sea_coin():
+    # PEARLS FOR SILVER: sea glass (frosted pebbles of green, brown, blue), a tide shell with a worn hole, a pearl
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for (x, y, c) in [(170, 250, (120, 180, 140)), (280, 210, (150, 110, 70)), (320, 310, (110, 160, 200)), (200, 340, (130, 190, 150)), (250, 280, (170, 210, 190))]:
+        d.rounded_rectangle([x - 50, y - 36, x + 50, y + 36], radius=30, fill=c + (235,))
+        d.ellipse([x - 30, y - 24, x - 6, y - 8], fill=(240, 250, 245, 150))
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaGlass.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.pieslice([116, 120, 396, 400], 200, 340, fill=(236, 214, 190, 255))           # the fan of the shell
+    d.polygon([(220, 380), (292, 380), (256, 300)], fill=(220, 196, 170, 255))      # its hinge
+    for k in range(7):
+        a = 205 + k * 21
+        import math
+        d.line([(256, 300), (256 + 140 * math.cos(math.radians(a)), 260 + 140 * math.sin(math.radians(a)))], fill=(196, 160, 130, 255), width=6)
+    d.ellipse([240, 180, 272, 212], fill=(0, 0, 0, 0))                              # the worn hole
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'TideShell.png')
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([170, 330, 342, 370], fill=(0, 0, 0, 60))
+    d.ellipse([166, 160, 346, 340], fill=(236, 232, 226, 255))                      # the pearl
+    d.ellipse([196, 186, 300, 290], fill=(248, 246, 244, 255))
+    d.ellipse([214, 200, 254, 236], fill=(255, 255, 255, 255))                      # the lustre
+    d.arc([170, 164, 342, 336], 20, 110, fill=(214, 200, 220, 255), width=10)       # a pink edge
+    im.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaPearl.png')
+
+
+sea_coin()

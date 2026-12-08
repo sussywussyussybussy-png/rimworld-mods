@@ -7263,4 +7263,68 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- PEARLS FOR SILVER (SeaCoin.cs): the coin the sea's people pay in. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaGlass</defName>
+    <label>sea glass</label>
+    <description>Bits of glass worn smooth and frosted by the sea, green, brown and now and then blue. The sea's people count them out like coppers. To a trader of a sea people they are worth three times what they seem; to land folk they are pretty pebbles, worth a quarter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>500</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_TideShell</defName>
+    <label>tide shell</label>
+    <description>A small ridged shell with a hole worn through it, strung or kept in a purse. Among the sea's people five silver's worth each. To a trader of a sea people three times that; to land folk a quarter of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TideShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>200</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaPearl</defName>
+    <label>sea pearl</label>
+    <description>A pearl, lustrous and nearly round, of the kind the sea's people pay with. Sixty silver's worth to them. To a trader of a sea people three times that; to land folk, who do not know what they are looking at, a quarter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaPearl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.01</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>
