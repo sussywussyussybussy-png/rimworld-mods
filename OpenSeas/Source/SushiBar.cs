@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE REGULAR'S MORNING (morningGuest, morningDay, morningCalled; set in LockIn; MorningCall in BarTick; in
+// Finished). The regular who was locked in comes back the next day at opening, pale, for a stew too: if they are not
+// on the map at the opening hour they are brought (as a regular is), with a message. Served a stew that day, they
+// pay double and it counts as a five-star visit, whatever the plate ("pale, over a bowl of stew the morning after").
+// Served anything else, it is an ordinary visit. The next day it lapses.
+//
 // THE THIRD CHAIR (ThirdChair, from StageLockIn). If the bar's apprentice is still about when the door is locked
 // (awake, on this map, not drafted, downed or out of their mind), they are asked to sit too: they take a stool by
 // the bar for the hour, learn a little Social from the talk (300 points) and are as tired as the host next morning.
@@ -4433,6 +4439,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref ringCount, "ringCount");
             Scribe_Values.Look(ref songDay, "songDay", -1);
             Scribe_Values.Look(ref hadSake, "hadSake");
+            Scribe_References.Look(ref morningGuest, "morningGuest");
+            Scribe_Values.Look(ref morningDay, "morningDay", -1);
+            Scribe_Values.Look(ref morningCalled, "morningCalled");
             Scribe_Values.Look(ref bellDay, "bellDay", -1);
             Scribe_Values.Look(ref tunedDay, "tunedDay", -1);
             Scribe_Values.Look(ref weddingTuneDay, "weddingTuneDay", -1);
@@ -6577,6 +6586,27 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // THE REGULAR'S MORNING
+        public Pawn morningGuest;
+        public int morningDay = -1;
+        public bool morningCalled;
+        void MorningCall()
+        {
+            if (morningGuest == null) return;
+            int today = GenDate.DaysPassed;
+            if (today > morningDay || morningGuest.Dead || morningGuest.Destroyed) { morningGuest = null; return; }
+            if (today < morningDay || morningCalled || !open || GenLocalDate.HourOfDay(Map) < openHour) return;
+            morningCalled = true;
+            if (morningGuest.Spawned) return;
+            if (Regulars.Bring(this, morningGuest))
+                Messages.Message(morningGuest.LabelShort + " has come back to " + Label + " at opening, pale after last night's lock-in, and is asking for a stew.", new LookTargets(morningGuest), MessageTypeDefOf.PositiveEvent, false);
+        }
+        bool MorningAfter(Pawn diner, ThingDef def)
+        {
+            if (morningGuest == null || diner != morningGuest || morningDay != GenDate.DaysPassed || Diners.StyleOf(def) != Diners.Stew) return false;
+            morningGuest = null;
+            return true;
+        }
         // THE THIRD CHAIR
         void ThirdChair(Pawn guest)
         {
@@ -6609,6 +6639,7 @@ namespace OpenSeas
             lockDay = day;
             lockIns++;
             hangPawn = host; hangDay = GenDate.DaysPassed + 1;       // HANGOVER BREAKFAST
+            morningGuest = regular; morningDay = GenDate.DaysPassed + 1; morningCalled = false;       // THE REGULAR'S MORNING
             if (!HasStew()) Messages.Message(host.LabelShort + " will want a fish stew in the morning, and there is none in reach of " + Label + ".", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
             lockGuest = regular; lockSeat = regular.Position; lockUntil = Find.TickManager.TicksGame + 2500 + 300; lockStaged = false;      // THE LOCK-IN, SHOWN
             int bottles = Math.Min(2, sake.stackCount);
@@ -7504,6 +7535,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { MorningCall(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the regular's morning call: " + e, 81223845); }
             try { LastPour(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last pour: " + e, 81223837); }
             try { EarlyBird(); }
@@ -9925,6 +9958,7 @@ namespace OpenSeas
             if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
             if (pick == null && !BanquetOn) pick = EnvyPick(diner, stock);
             if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
+            if (pick == null && !BanquetOn && diner != null && diner == morningGuest && morningDay == GenDate.DaysPassed) pick = StewInStock();      // THE REGULAR'S MORNING: they ask for a stew
             if (pick == null && !BanquetOn && fanOf != null && diner != null && !Critic.Is(diner) && !Rival.Is(diner) && Regulars.Usual(diner) == null)
             {
                 // the admirer: anything by that cook, a named plate before a plain one
@@ -10930,6 +10964,10 @@ namespace OpenSeas
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
+            bool morningAfter = false;
+            try { morningAfter = !rival && !feast && MorningAfter(diner, def); }      // THE REGULAR'S MORNING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the regular's morning: " + e, 81223844); }
+            if (morningAfter) { stars = 5f; why += ", pale, over a bowl of stew the morning after"; }
             if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
@@ -11257,6 +11295,7 @@ namespace OpenSeas
             if (tea) Sound("OS_Bar_Kettle");              // KETTLE ON: the kettle whistles for the tea
             else if (drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
+            if (morningAfter) price *= 2f;      // THE REGULAR'S MORNING: they pay double
             if (seasonTreat) { price = 0f; tip = 0f; }           // SEASON'S CHANGE: a token coin
             int silver = Mathf.Max(1, Mathf.RoundToInt(price * (1f + tip)));
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
