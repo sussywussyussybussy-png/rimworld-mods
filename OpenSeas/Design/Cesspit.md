@@ -338,6 +338,9 @@ What it means for the build:
 - A pickling crock at the surface: the colony's own pit catch, put up in brine in one season and opened in another, keeps the counter's out-of-season dishes going.
 - A jar that is labelled with a creature nobody has ever seen in any season: opened, it is empty, and the next dive has it as a rare visitor.
 - The pale cook's ladle, left behind once in a hundred nights: a cooking tool that makes the counter's dishes better.
+- The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.
+- The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.
+- A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
 
 ## Done
 
@@ -928,3 +931,9 @@ Each drowned kitchen dresser now holds a second thing: once its recipe card has 
 The red wax will not give at the cesspit's pressure: the jar can only be opened on the surface (CompUseEffect_PitPickleJar).
 Opened, it is three to six of one cesspit creature, pickled in brine, from a layer's biome of a season that is not the current one, fresh as if just caught. The letter gives the old brown-ink label (creature, biome, season) and says when that creature can next be caught.
 A jar is not a sighting: the pit log does not count what is in it, so the collector cannot be paid twice.
+
+### Round 610, The salt cathedral
+A new stratum below the unbottom, the salt cathedral (key Salt): a nave cut out of a mountain of rock salt, floor OS_PitSaltFloor (new terrain), drifts of salt flat and brine, marble walls, 14 degrees, and 26 salt pillars (new feature OS_PitFeature_SaltPillar, lit from inside, worn into the shapes of people looking back over their shoulders).
+By day: saltfin, halite crab, salt sunfish. At night: pillar eel, brine shark (hunts divers, 2 to 6), censer jelly. The rare visitor is the rose window ray. All seven with art, map sprites and tasting notes.
+New PitSalt.cs: nothing rots on the layer (each rottable thing's rot is held where it was); a diver at a pillar chips away four to nine cathedral salt (new item OS_PitSalt, with an icon), once a pillar; from eleven to one, divers near a pillar get light through the salt (+5).
+At the sushi bar, a plate with no roe on the side gets a pinch of cathedral salt instead, a quarter-star better (PitFeast.Caviar).

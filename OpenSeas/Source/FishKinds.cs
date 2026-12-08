@@ -420,6 +420,13 @@ namespace OpenSeas
                 case "Fish_Pit_CleaverPrawn": return T(0.6f, 1.2f, 3.4f, 1, 2, true, 0.9f, 13f, FishGrade.Harpoon, "An arm-long steel-grey prawn with cleaver-sharp forelegs that hunts divers in the drowned kitchen at night.");
                 case "Fish_Pit_SteamJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A white warm jelly that rises off the drowned kitchen's stoves at night like steam.");
                 case "Fish_Pit_StockpotTurtle": return T(2.0f, 3.0f, 0.5f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A huge turtle with a simmering iron stockpot for a shell, very rarely in the drowned kitchen.");
+                case "Fish_Pit_Saltfin": return T(0.08f, 0.4f, 2.2f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A small white fish crusted in salt crystals that licks the salt cathedral's pillars by day.");
+                case "Fish_Pit_HaliteCrab": return T(0.4f, 1.0f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A long-legged pink crab whose round back grows a crust of rock salt, in the salt cathedral by day.");
+                case "Fish_Pit_SaltSunfish": return T(1.6f, 2.6f, 0.6f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A great round grey sunfish that licks the salt cathedral's pillars smooth by day.");
+                case "Fish_Pit_PillarEel": return T(0.5f, 1.4f, 1.4f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A salt-white eel coiled so still round the salt cathedral's pillars at night that it looks carved.");
+                case "Fish_Pit_BrineShark": return T(1.2f, 2.0f, 3.2f, 1, 2, true, 0.9f, 15f, FishGrade.Harpoon, "A salt-pink, rough-skinned shark whose bite cures what it touches, hunting divers in the salt cathedral at night.");
+                case "Fish_Pit_CenserJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A round red-glowing jelly that swings on a thread at night in the salt cathedral, trailing sweet smoke.");
+                case "Fish_Pit_RoseRay": return T(2.2f, 3.4f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great dark ray set with panes of red and gold like a church window, very rarely in the salt cathedral.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

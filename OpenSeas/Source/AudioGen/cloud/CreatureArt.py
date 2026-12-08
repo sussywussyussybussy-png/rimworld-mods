@@ -1594,6 +1594,16 @@ CLEAVER = dict(body=C('8a9098', 230), gut=C('5a6068'))
 STEAM_JELLY = dict(bell=C('f4f6f8', 190), thread=(240, 244, 248, 140), arm=C('e8ecf0', 180), canal=(255, 255, 255, 200), gonad=(220, 226, 232, 200), core=C('ffffff'))
 STOCKPOT = dict(shell=C('2a2826'), skin=C('6a7a5a'), seam=(150, 110, 70, 255), spot=(220, 160, 80, 220))
 
+# ---- the salt cathedral (round 610)
+SALTFIN = dict(skin=C('f4eeee'), belly=C('ffffff'), fin=C('e8d8dc'), spots=C('ffd8e0'))
+HALITE_CRAB = dict(shell=C('e8a8b0'), leg=C('d89aa0'), spot=C('fff0f2'))
+SALT_SUNFISH = dict(skin=C('8a8690'), belly=C('b8b4bc'), spot=C('e8d8dc'))
+PILLAR_EEL = dict(body=C('f4f0ec'), band=C('e0d8d4'), crest=C('ece4e0'), iris=C('302828'))
+BRINE_SHARK = dict(skin=C('c8a0a0'), belly=C('f0e0e0'), scars=C('f8f0f0'))
+CENSER_JELLY = dict(bell=C('e88060', 200), thread=(220, 200, 190, 160), arm=C('d87050', 190), canal=(255, 200, 120, 220), gonad=(255, 140, 80, 220), core=C('ff6030'))
+ROSE_RAY = dict(skin=C('3a3a5a'), belly=C('d8d0e0'), spot=C('e04050'), glow=C('f0c050'))
+SCALE['Fish_Pit_RoseRay'] = 0.42
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1859,6 +1869,13 @@ ALL = {
     'Fish_Pit_CleaverPrawn': (lambda p: shrimp_top(p, **CLEAVER), lambda p: shrimp_side(p, **CLEAVER)),
     'Fish_Pit_SteamJelly': (lambda p: lanternjelly_top(p, **STEAM_JELLY), lambda p: lanternjelly_side(p, **STEAM_JELLY)),
     'Fish_Pit_StockpotTurtle': (lambda p: frostshell_top(p, **STOCKPOT), None),
+    'Fish_Pit_Saltfin': (lambda p: bonyfish_top(p, **SALTFIN), lambda p: bonyfish_side(p, **SALTFIN)),
+    'Fish_Pit_HaliteCrab': (lambda p: spidercrab_top(p, **HALITE_CRAB), None),
+    'Fish_Pit_SaltSunfish': (lambda p: mola_top(p, **SALT_SUNFISH), lambda p: mola_side(p, **SALT_SUNFISH)),
+    'Fish_Pit_PillarEel': (lambda p: rimeserpent(p, False, **PILLAR_EEL), lambda p: rimeserpent(p, True, **PILLAR_EEL)),
+    'Fish_Pit_BrineShark': (lambda p: shark_top(p, **BRINE_SHARK), lambda p: shark_side(p, **BRINE_SHARK)),
+    'Fish_Pit_CenserJelly': (lambda p: lanternjelly_top(p, **CENSER_JELLY), lambda p: lanternjelly_side(p, **CENSER_JELLY)),
+    'Fish_Pit_RoseRay': (lambda p: ray_top(p, **ROSE_RAY), None),
 }
 
 def render(name):

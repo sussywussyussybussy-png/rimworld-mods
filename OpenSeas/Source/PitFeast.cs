@@ -103,7 +103,15 @@ namespace OpenSeas
             Thing jar = Jar(bar, Gold);
             bool gold = jar != null;
             if (jar == null) jar = Jar(bar, Pitch);
-            if (jar == null) return 0f;
+            if (jar == null)
+            {
+                // round 610: no roe, then a pinch of cathedral salt
+                Thing salt = Jar(bar, PitSalt.Salt);
+                if (salt == null) return 0f;
+                if (salt.stackCount > 1) salt.SplitOff(1).Destroy(DestroyMode.Vanish); else salt.Destroy(DestroyMode.Vanish);
+                why += ", finished with a pinch of rose salt from the cathedral below the cesspit";
+                return 0.25f;
+            }
             if (jar.stackCount > 1) jar.SplitOff(1).Destroy(DestroyMode.Vanish); else jar.Destroy(DestroyMode.Vanish);
             why += gold ? ", with a spoon of the egg mother's gold roe on the side, still warm" : ", with a spoon of pitch caviar on the side";
             return gold ? 1f : 0.5f;

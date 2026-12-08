@@ -153,6 +153,9 @@ namespace OpenSeas
             // ---- round 606
             new PitBiome(9, -1, "Kitchen", "the drowned kitchen", "A kitchen bigger than a town: cream tiles going on into the dark, shelves of jars, copper pots as big as houses, and black iron stoves in rows with their fires still lit. It smells of something cooking, always, and nobody is cooking it.",
                 A("Fish_Pit_PotHermit", "Fish_Pit_Sugarfish", "Fish_Pit_LadleEel"), A("Fish_Pit_Scullion", "Fish_Pit_CleaverPrawn", "Fish_Pit_SteamJelly")),
+            // ---- round 610
+            new PitBiome(9, -1, "Salt", "the salt cathedral", "A nave cut out of a mountain of rock salt, white and rose, so high the roof is lost; pillars of salt in rows down it, some of them worn into the shapes of people, and a light coming up through the floor as if through a window. Nothing rots here. Nothing has, for a very long time.",
+                A("Fish_Pit_Saltfin", "Fish_Pit_HaliteCrab", "Fish_Pit_SaltSunfish"), A("Fish_Pit_PillarEel", "Fish_Pit_BrineShark", "Fish_Pit_CenserJelly")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -309,6 +312,7 @@ namespace OpenSeas
             { "Orchard", "Fish_Pit_EggMother" },
             { "Underside", "Fish_Pit_EveningRay" },
             { "Kitchen", "Fish_Pit_StockpotTurtle" },
+            { "Salt", "Fish_Pit_RoseRay" },
         };
 
         // The rare visitor of this place, or null.

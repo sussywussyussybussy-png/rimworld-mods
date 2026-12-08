@@ -713,6 +713,26 @@ def _feature(kind, rnd):
         for k in range(30): fd.line([(0, 196 - k), (S, 196 - k)], fill=int(255 * k / 30.0))                                 # going faint at the feet
         fig.putalpha(Image.composite(fig.split()[3], Image.new('L', (S, S), 0), fade))
         im.alpha_composite(fig)
+    elif kind == 'SaltPillar':
+        # round 610: a pillar of rose and white rock salt, lit from inside, faceted; some worn into the shape of a person
+        # looking back over their shoulder
+        cx = rnd.randint(90, 110); w = rnd.randint(28, 36); top = rnd.randint(14, 30)
+        rose = rnd.choice([(246, 196, 196), (250, 214, 206), (240, 180, 190)])
+        glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        g.ellipse([cx - w * 2, top + 20, cx + w * 2, 196], fill=(255, 170, 140, 50))
+        im.alpha_composite(glow)
+        d.polygon([(cx - w, 192), (cx - w + 4, top + 12), (cx, top), (cx + w - 4, top + 12), (cx + w, 192)], fill=rose + (255,), outline=OUTLINE, width=5)
+        for k in range(5):                                                                            # facets
+            y = top + 24 + k * 32
+            d.line([(cx - w + 6, y), (cx + rnd.randint(-8, 8), y + 14), (cx + w - 6, y + 4)], fill=(255, 236, 232, 200), width=2)
+        d.line([(cx - w * 0.4, top + 10), (cx - w * 0.5, 188)], fill=(255, 250, 248, 170), width=4)  # the light inside
+        if rnd.random() < 0.67:
+            # a figure worn into it: a head turned back over a shoulder
+            hx = cx + rnd.choice([-1, 1]) * 4; hy = top + 34
+            d.ellipse([hx - 12, hy - 14, hx + 12, hy + 12], fill=tuple(min(255, v + 10) for v in rose) + (255,), outline=(190, 130, 130, 255), width=2)
+            d.arc([hx - 30, hy + 8, hx + 30, hy + 48], 200, 340, fill=(190, 130, 130, 255), width=3)  # the shoulders
+            d.line([(hx + 6, hy - 2), (hx + 11, hy)], fill=(170, 110, 110, 255), width=2)             # the face, turned
+        d.ellipse([cx - w - 10, 184, cx + w + 10, 198], fill=(240, 220, 220, 255), outline=OUTLINE, width=3)
     return im
 
 
@@ -941,6 +961,23 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
+def salt():
+    # round 610: a little heap of rose and white rock-salt flakes
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(610)
+    d.ellipse([22, 80, 106, 112], fill=(0, 0, 0, 50))
+    for k in range(46):
+        x, y = rnd.randint(30, 98), rnd.randint(50, 104)
+        if abs(x - 64) > (y - 40) * 0.9: continue
+        r = rnd.randint(5, 10); c = rnd.choice([(252, 248, 248), (246, 200, 204), (236, 170, 176), (255, 228, 230)])
+        a = rnd.uniform(0, 6.28)
+        pts = [(x + math.cos(a + q * 1.57) * r, y + math.sin(a + q * 1.57) * r * 0.8) for q in range(4)]
+        d.polygon(pts, fill=c + (255,), outline=OUTLINE)
+        d.line([pts[0], pts[1]], fill=(255, 255, 255, 220), width=2)
+    im.save(OUT + 'PitSalt.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -958,7 +995,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar']
 
 def features():
     import os
@@ -969,5 +1006,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

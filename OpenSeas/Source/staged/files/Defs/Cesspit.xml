@@ -740,6 +740,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SaltLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>light through the salt</label>
+        <description>At midday the light came up through the cathedral's floor, rose and gold, as if the whole place were a window and I was standing in it. I have never been anywhere so quiet.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6117,6 +6129,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Saltfin</defName>
+    <label>saltfin</label>
+    <description>A small white fish crusted all over in salt crystals, so that it glitters like frost, that licks the salt cathedral's pillars by day in little congregations. It never needs salting.\n\nFound nowhere but the cesspit. Salted already, through and through: crack off the crust and eat it. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Saltfin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HaliteCrab</defName>
+    <label>halite crab</label>
+    <description>A crab with very long pink legs whose round back grows a crust of pink rock salt, knob on knob, until it cannot carry it and sheds the lot. The salt cathedral's floor is littered with its old crusts. It walks among the pillars by day.\n\nFound nowhere but the cesspit. Sweet leg meat with its own salt; it wants nothing else. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HaliteCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SaltSunfish</defName>
+    <label>salt sunfish</label>
+    <description>A great round grey sunfish, slow and peaceable, flecked with salt, that spends its days in the salt cathedral's nave licking the pillars smooth, very patiently, one lick at a time. Some of the pillars are worn into shapes by it, and some of the shapes look like people.\n\nFound nowhere but the cesspit. Dark, rich meat, cured in its own skin; a sailor's ham. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaltSunfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>160.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PillarEel</defName>
+    <label>pillar eel</label>
+    <description>A salt-white eel that coils round the cathedral's pillars at night, so still and so white that it looks carved; only when a diver passes does it turn its head, slowly, to watch them go.\n\nFound nowhere but the cesspit. White and firm, and a little salty; good smoked. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PillarEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrineShark</defName>
+    <label>brine shark</label>
+    <description>A shark the grey-pink of rock salt, its skin rough as a salt block, that hunts the salt cathedral at night. Its bite does not bleed: the salt in it closes the wound and cures what is around it. It hunts divers.\n\nFound nowhere but the cesspit. Firm, pink, already cured; it slices like ham. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CenserJelly</defName>
+    <label>censer jelly</label>
+    <description>A little round jelly with a coal-red glow in its bell, that swings slowly to and fro on a long thread at night in the salt cathedral, trailing a smoke of its own, like a censer. The smoke smells sweet.\n\nFound nowhere but the cesspit. Smoky and sweet; eaten, it leaves the smoke in your mouth for an hour. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CenserJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RoseRay</defName>
+    <label>rose window ray</label>
+    <description>A ray as wide as the cathedral's great window, and its back is the window: dark as the leading, and set all over with little panes of red and gold that the light comes through. Very rarely it glides down the nave, and the floor under it is coloured.\n\nFound nowhere but the cesspit. Delicate, sweet, faintly coloured; it tastes of a long time ago. Found nowhere but the salt cathedral, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoseRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7230,6 +7326,30 @@
     </comps>
   </ThingDef>
 
+  <!-- round 610: salt chipped from the salt cathedral's pillars (PitSalt) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSalt</defName>
+    <label>cathedral salt</label>
+    <description>Flakes of rose and white rock salt chipped from a pillar in the salt cathedral, far below the cesspit's bottom. It tastes clean and very old, and on the tongue it is faintly sweet.\n\nKept in reach of a sushi bar, a pinch goes over a plate that has no roe on the side (a flake a plate), and the review is a quarter of a star better. Forbid it to keep it back. It never spoils.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSalt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>
@@ -8341,6 +8461,23 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltPillar</defName>
+    <label>salt pillar</label>
+    <description>A pillar of rose and white rock salt, taller than a house, lit from inside like a lamp. Some are plain. Some have been worn, by the licking of the sunfish or by something else, into the shape of a person looking back over their shoulder.\n\nA diver who chips at one brings away a handful of cathedral salt, once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltPillar</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,170,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -8704,6 +8841,38 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Kitchen</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 610: the salt cathedral -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Salt</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitSaltFloor</floor>
+      <driftHigh>OS_PitSaltFlat</driftHigh>
+      <driftLow>OS_PitBrine</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_SaltPillar</feature>
+      <features>26</features>
+      <featureCluster>2</featureCluster>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Salt</defName>
+    <label>the salt cathedral</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Salt</li>
     </genSteps>
   </MapGeneratorDef>
 
