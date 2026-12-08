@@ -156,6 +156,7 @@ namespace OpenSeas
         {
             if (d == null || d.category != ThingCategory.Item || d.ingestible == null || d.defName == null) return false;
             if (d.defName.StartsWith("OS_")) return false;                  // sashimi, trimmings, frames: not a fish that swims
+            if (d.defName == "VCE_HumanSurimi" || d.defName == "DankPyon_DriedFish") return false;      // food made of fish, not a fish
             if (d.defName.StartsWith("Fish_")) return true;
             if (d.thingCategories != null)
                 for (int i = 0; i < d.thingCategories.Count; i++)
