@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_NeverSky</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sky that never was</label>
+        <description>I looked up in a drowned planetarium and there was a constellation on the dome that isn't in any sky. Somebody named it. Somebody knew what it meant. I keep looking up at night now to see if it's there.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_ClosingDown</defName>
     <durationDays>5</durationDays>
     <stackLimit>1</stackLimit>
@@ -9262,6 +9274,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UsherCrab</defName>
+    <label>usher crab</label>
+    <description>A neat little crab in navy blue with gold flecks like buttons, that shows divers along the drowned planetarium's rows of tip-up seats by day, waving one claw like a torch, and is very particular about where you sit.\n\nFound nowhere but the cesspit. Sweet and neat; please keep to the aisles. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UsherCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DomeJelly</defName>
+    <label>dome jelly</label>
+    <description>A deep blue jelly, round as the dome it lives under, with white threads trailing like the lines that join stars on a chart, that drifts under the drowned planetarium's ceiling by day.\n\nFound nowhere but the cesspit. Cool and faintly fizzy, like night air. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DomeJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrreryFish</defName>
+    <label>orrery fish</label>
+    <description>A round little fish in dark blue, spotted all over with little pale gold dots like planets, that swims in slow circles round the drowned planetarium's projector by day, as if it were what goes round.\n\nFound nowhere but the cesspit. Mild and round; it goes round and round. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrreryFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ProjectorOctopus</defName>
+    <label>projector octopus</label>
+    <description>A dark octopus speckled all over with points of light like stars, that sits on the drowned planetarium's projector at night with its arms over the lenses, and the light comes through it and the stars it throws on the dome are the ones on its skin.\n\nFound nowhere but the cesspit. Smoky and sweet; tastes of the dark. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProjectorOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MeteorEel</defName>
+    <label>meteor eel</label>
+    <description>A slim dark eel banded along its length with bright white dashes like the trail of a shooting star, that shoots across the drowned planetarium at night, very fast, from one side of the dome to the other, and is gone before anyone can make a wish.\n\nFound nowhere but the cesspit. Quick and clean; make a wish. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MeteorEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlackoutShark</defName>
+    <label>blackout shark</label>
+    <description>A shark so black it can only be seen by the stars it covers and its fin tips, pale like the rim of an eclipse, that moves across the drowned planetarium's dome at night like a hole in the sky going by, and hunts whatever is under it.\n\nFound nowhere but the cesspit. Dark and strong; the stars went out. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlackoutShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>118.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CraterWhale</defName>
+    <label>crater whale</label>
+    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -13358,6 +13454,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 760: the drowned planetarium's star projector (PitPlanetarium) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarProjector</defName>
+    <label>star projector</label>
+    <description>A planetarium's star projector, black iron, like two great globes on a stalk, studded all over with little lenses, still turning, slowly, and throwing stars up onto the dome. They are not any stars anyone knows.\n\nA diver who stands by it a moment and looks up sees a constellation of the sky that never was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarProjector</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(200,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
   <!-- round 750: the drowned department store's escalators, down only (PitStore) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Escalator</defName>
@@ -14232,6 +14345,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Store</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 760: the drowned planetarium, a stratum below the unbottom (PitPlanetarium) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Planetarium</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitDomeCarpet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_StarProjector</feature>
+      <features>5</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Planetarium</defName>
+    <label>the drowned planetarium</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>9</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Planetarium</li>
     </genSteps>
   </MapGeneratorDef>
 

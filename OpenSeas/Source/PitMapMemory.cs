@@ -121,6 +121,8 @@ namespace OpenSeas
         public List<int> posed = new List<int>();
         public List<int> coated = new List<int>();                              // divers told they passed for a coat
         public List<int> deepFinds = new List<int>();                           // round 757: deep floors searched, this dive
+        public Dictionary<int, int> skyNear = new Dictionary<int, int>();     // round 760: diver -> looks at a star projector
+        public List<int> skyRead = new List<int>();                             // divers who have read the dome, this dive
         public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
         public bool bargained;                                                  // round 754: the bargain bin found, this dive
         public bool roofTea;                                                    // round 751: tea in the roof garden, this dive
@@ -342,6 +344,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref roofTea, "osRoofTea", false);
             Scribe_Values.Look(ref bargained, "osBargained", false);
             Scribe_Values.Look(ref liftMusic, "osLiftMusic", false);
+            Scribe_Collections.Look(ref skyNear, "osSkyNear", LookMode.Value, LookMode.Value);
+            if (skyNear == null) skyNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref skyRead, "osSkyRead", LookMode.Value);
+            if (skyRead == null) skyRead = new List<int>();
             Scribe_Collections.Look(ref deepFinds, "osDeepFinds", LookMode.Value);
             if (deepFinds == null) deepFinds = new List<int>();
             Scribe_Collections.Look(ref poseNear, "osPoseNear", LookMode.Value, LookMode.Value);

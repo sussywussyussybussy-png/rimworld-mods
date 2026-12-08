@@ -1062,6 +1062,25 @@ def _feature(kind, rnd):
             d.line([(x0 + off, y0 + 10 - off), (x1 + off, y1 + 10 - off)], fill=OUTLINE, width=14)
             d.line([(x0 + off, y0 + 10 - off), (x1 + off, y1 + 10 - off)], fill=(30, 30, 34, 255), width=9)
             d.line([(x0 + off, y0 + 7 - off), (x1 + off, y1 + 7 - off)], fill=(200, 170, 90, 255), width=3)
+    elif kind == 'StarProjector':
+        # round 760: a planetarium star projector from the side and a little above: two black iron globes studded with
+        # little bright lenses at either end of a tilted barrel, on a stalk with a round foot, and a few stars it throws
+        from math import cos as _cos, sin as _sin
+        cx, cy = 100 + rnd.randint(-5, 5), 80 + rnd.randint(-5, 5)
+        iron = rnd.choice([(40, 42, 50), (34, 36, 44), (48, 46, 54)])
+        d.ellipse([cx - 40, 160, cx + 40, 184], fill=iron + (255,), outline=OUTLINE, width=4)                    # the foot
+        d.rectangle([cx - 8, cy + 10, cx + 8, 172], fill=iron + (255,), outline=OUTLINE, width=3)                 # the stalk
+        ax, ay, bx, by = cx - 52, cy - 20, cx + 52, cy + 20
+        d.line([(ax, ay), (bx, by)], fill=OUTLINE, width=22); d.line([(ax, ay), (bx, by)], fill=iron + (255,), width=16)   # the barrel
+        for (gx, gy) in ((ax, ay), (bx, by)):                                                                    # the globes
+            d.ellipse([gx - 30, gy - 30, gx + 30, gy + 30], fill=iron + (255,), outline=OUTLINE, width=4)
+            for k in range(14):
+                ang = rnd.uniform(0, 6.283); r = rnd.uniform(6, 24)
+                lx, ly = gx + _cos(ang) * r, gy + _sin(ang) * r
+                d.ellipse([lx - 3, ly - 3, lx + 3, ly + 3], fill=(250, 246, 210, 255))
+        for k in range(10):                                                                                      # stars thrown
+            sx, sy = rnd.randint(10, 190), rnd.randint(6, 50)
+            d.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(240, 240, 255, 220))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2604,7 +2623,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector']
 
 def features():
     import os

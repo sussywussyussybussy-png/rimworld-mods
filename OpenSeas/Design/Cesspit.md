@@ -157,8 +157,8 @@ What it means for the build:
     `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, built, `PitLido.cs`: its pools are full of air; finished in 749 with the diving gala).
     ~~**The drowned department store**~~ (750, built, `PitStore.cs`: escalators that still run, down only, a voice
     calling the floors, the lift, the grotto seal's presents; finished in 759 with the closing-down sale and the till).
-    Next, in this order: **the drowned observatory's twin, the drowned planetarium**
-    (760: a dome with the stars of a sky that never was painted on it, that turn). Then **the drowned ballroom** (770: chandeliers
+    ~~**The drowned planetarium**~~ (760, building, `PitPlanetarium.cs`: the projectors throw the constellations of a
+    sky that never was). Next, in this order: **the drowned ballroom** (770: chandeliers
     swaying in the current, a band of fish on a stage, pairs of fish dancing, a dance card filled in by whoever a diver
     dances with), and **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
@@ -718,6 +718,10 @@ What it means for the build:
 - The till ringing up a specific number once a season that matches a colonist's age, and that colonist has a lucky day
 - For the planetarium: a projector octopus whose ink paints constellations on the dome, and naming a constellation after a colonist
 - For the planetarium: tip-up seats that tip a diver back to look up, and they doze off and dream the sky
+- The usher crab showing a diver to a tip-up seat, where they tip back and doze and dream the sky, waking rested
+- Wishing on a meteor eel as it shoots across: a diver who sees one makes a wish (a small random good thing at home)
+- A star chart of the sky that never was, drawn at home from the constellations seen, a wall hanging that grows more beautiful with each one
+- The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come
 
 ## Done
 
@@ -2004,3 +2008,8 @@ The closing-down sale, the end of the drowned department store: the first time a
 Every colonist everywhere is "the closing-down sale" (+5 for five days).
 The department store till is a new minified building for home with its own icon (brass, round white keys, a price window): once a day it rings itself up, ka-ching, and leaves 6 silver.
 The store is struck as built in Cesspit.md, and two more strata are planned after the planetarium: the drowned ballroom (770) and the drowned launderette (780).
+
+### Round 760, The drowned planetarium
+A new stratum, the drowned planetarium (key "Planetarium", PitPlanetarium.cs), the observatory's twin: a great dark dome over rings of tip-up seats, with a new floor (planetarium carpet, dark blue) and a new feature, the star projector (black iron, two globes studded with lenses on a stalk, throwing stars; it glows faintly; three art variants).
+The sky that never was: a diver who stands by a projector for two looks looks up, once a dive, and sees a constellation from a sky that never was, one of 24, each with what it is said to mean (the Kettle, the Drowned Horse, the Lesser Spoon, the Ladder Going Down, the Sleeping Aunt, the Empty Chair...). Unseen ones come first; the colony's tally is kept forever, and a new one is "a sky that never was" (+2).
+Seven creatures: by day the usher crab, dome jelly and orrery fish; by night the projector octopus, meteor eel and the blackout shark (a hunter); and very rarely the crater whale, which is the moon while it stays. Descriptions reworded to match the art.

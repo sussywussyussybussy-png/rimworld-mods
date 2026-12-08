@@ -193,6 +193,8 @@ namespace OpenSeas
                 A("Fish_Pit_BathingCapJelly", "Fish_Pit_CostumeMullet", "Fish_Pit_DeckchairCrab"), A("Fish_Pit_TurnstileEel", "Fish_Pit_ChlorineRay", "Fish_Pit_DrainShark")),
             new PitBiome(9, -1, "Store", "the drowned department store", "A great department store, sunk whole: six floors of it standing in the dark with the sea in all its windows, counters of glass and mahogany, rails of coats, hatstands, a grand staircase nobody uses, and the escalators, which still run, clattering softly, always and only down.",
                 A("Fish_Pit_MannequinCrab", "Fish_Pit_HatboxSnail", "Fish_Pit_PriceTagSquid"), A("Fish_Pit_LiftAngler", "Fish_Pit_FurCuttle", "Fish_Pit_FloorwalkerShark")),
+            new PitBiome(9, -1, "Planetarium", "the drowned planetarium", "A planetarium, sunk whole: a great dome, dark, over rows and rows of tip-up seats in a ring, and in the middle the star projector, a black iron thing like two globes on a stalk, studded with lenses, still turning, still throwing stars up onto the dome. They are not our stars. They are the stars of a sky that never was.",
+                A("Fish_Pit_UsherCrab", "Fish_Pit_DomeJelly", "Fish_Pit_OrreryFish"), A("Fish_Pit_ProjectorOctopus", "Fish_Pit_MeteorEel", "Fish_Pit_BlackoutShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -365,6 +367,7 @@ namespace OpenSeas
             { "Lighthouse", "Fish_Pit_Lightkeeper" },
             { "Lido", "Fish_Pit_Lifeguard" },
             { "Store", "Fish_Pit_GrottoSeal" },
+            { "Planetarium", "Fish_Pit_CraterWhale" },
         };
 
         // The rare visitor of this place, or null.

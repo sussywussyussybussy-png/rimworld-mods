@@ -532,6 +532,13 @@ namespace OpenSeas
                 case "Fish_Pit_FurCuttle": return T(0.3f, 0.8f, 1.0f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A cuttlefish ridged like an old fur coat, on the drowned department store's rails at night.");
                 case "Fish_Pit_FloorwalkerShark": return T(1.0f, 1.8f, 3.0f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A charcoal shark with pale-cuffed fins that patrols the drowned department store at night, and hunts.");
                 case "Fish_Pit_GrottoSeal": return T(2.0f, 3.2f, 1.2f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast red, snow-flecked, white-whiskered seal that very rarely sits in the drowned department store's grotto.");
+                case "Fish_Pit_UsherCrab": return T(0.2f, 0.6f, 0.9f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A navy, gold-flecked crab that ushers in the drowned planetarium by day.");
+                case "Fish_Pit_DomeJelly": return T(0.1f, 0.4f, 0.6f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A deep blue jelly with star-chart threads, under the drowned planetarium's dome by day.");
+                case "Fish_Pit_OrreryFish": return T(0.2f, 0.5f, 1.4f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A dark blue fish spotted like planets, circling the drowned planetarium's projector by day.");
+                case "Fish_Pit_ProjectorOctopus": return T(0.4f, 1.0f, 0.8f, 1, 2, false, 0.2f, 4f, FishGrade.Harpoon, "A dark octopus speckled with starlight, on the drowned planetarium's projector at night.");
+                case "Fish_Pit_MeteorEel": return T(0.3f, 0.8f, 2.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A dark eel dashed with white like a shooting star, that shoots across the drowned planetarium at night.");
+                case "Fish_Pit_BlackoutShark": return T(1.0f, 1.8f, 3.0f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A black shark like a hole in the sky, that hunts in the drowned planetarium at night.");
+                case "Fish_Pit_CraterWhale": return T(2.4f, 3.6f, 1.0f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast pale, moon-pocked whale that very rarely hangs under the drowned planetarium's dome.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen
