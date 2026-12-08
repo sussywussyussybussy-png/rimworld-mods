@@ -63,6 +63,7 @@ namespace OpenSeas
                 case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
                 case "Fish_Pit_FloorwalkerShark": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.BadgeDef), 1); break;
                 case "Fish_Pit_GrottoSeal": PitStore.Sack(body, made); break;
+                case "Fish_Pit_HatboxSnail": if (Rand.Chance(PitStore.HatboxOdds)) Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.HatboxDef), 1); break;
                 case "Fish_Pit_Wickfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.WickDef), 1); break;
                 case "Fish_Pit_WreckerAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LureDef), 1); break;
                 case "Fish_Pit_LensJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LensDef), 1); break;

@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_NewHat</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a new hat</label>
+        <description>There was a hat in a snail from a drowned department store, folded in tissue paper, never worn. A new hat. Everyone should have a new hat now and then.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SealDead</defName>
     <durationDays>4</durationDays>
     <stackLimit>1</stackLimit>
@@ -9113,7 +9125,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HatboxSnail</defName>
     <label>hatbox snail</label>
-    <description>A snail with a round shell banded in cream and dusty pink like a hatbox, that creeps along the drowned department store's counters by day and stacks itself on others of its kind.\n\nFound nowhere but the cesspit. Soft and sweet; tissue-paper-mild. Found nowhere but the drowned department store, below the unbottom.</description>
+    <description>A snail with a round shell banded in cream and dusty pink like a hatbox, that creeps along the drowned department store's counters by day and stacks itself on others of its kind. Its shell, now and then, is a hatbox with a hat in it.\n\nFound nowhere but the cesspit. Soft and sweet; tissue-paper-mild. Found nowhere but the drowned department store, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HatboxSnail</texPath>
     </graphicData>
@@ -11807,6 +11819,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+  <!-- round 756: a hatbox snail's shell, a hatbox (PitKeepsakes, PitStore, CompUseEffect_PitHatbox) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitHatbox</defName>
+    <label>hatbox</label>
+    <description>A round hatbox banded in cream and dusty pink, with a lid and a cord handle, that was the shell of a hatbox snail from the drowned department store. It is very light, and something inside it rustles.\n\nOpened at home, there is a hat in it, a good one.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHatbox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.8</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Open the hatbox</useLabel>
+        <useDuration>120</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitHatbox</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
   </ThingDef>
   <!-- round 755: the floorwalker shark's name badge (PitKeepsakes, PitStore) -->
   <ThingDef ParentName="ResourceBase">

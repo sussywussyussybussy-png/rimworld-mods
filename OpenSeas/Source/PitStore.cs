@@ -35,6 +35,9 @@
 //    (Staff, from PitHunt). The grotto seal, butchered, leaves its sack (Sack): SackPresents grotto presents, every one
 //    with a name on it, none of them the butcher's; and every colonist but the hard-hearted is "the grotto seal is
 //    dead" (-3).
+//  - MILLINERY (round 756). A hatbox snail, butchered, now and then (HatboxOdds) leaves its shell, which is a hatbox
+//    (OS_PitHatbox): opened at home (CompUseEffect_PitHatbox), tissue paper, and a hat from Hats, good or better, and
+//    whoever opened it is "a new hat" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -58,6 +61,9 @@ namespace OpenSeas
         public const int BargainFloor = 4;
         public const string BadgeDef = "OS_PitFloorwalkerBadge", FloorwalkerDef = "Fish_Pit_FloorwalkerShark";
         public const int SackPresents = 3;
+        public const string HatboxDef = "OS_PitHatbox";
+        public const float HatboxOdds = 0.4f;
+        public static readonly string[] Hats = { "Apparel_BowlerHat", "Apparel_CowboyHat", "Apparel_Tuque", "Apparel_TribalHeaddress", "Apparel_HatTop", "Apparel_Beret" };
         public const string TagSquidDef = "Fish_Pit_PriceTagSquid";
         public const float SpecialStars = 0.1f;
         static readonly string[] Bargains = { "ComponentIndustrial", "MedicineIndustrial", "Cloth", "Chocolate", "Apparel_Parka", "Apparel_CowboyHat" };
@@ -377,6 +383,36 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has opened the present from the grotto seal: red paper, gold ribbon, a little tag in brown ink with their name on it, which they had not told it. Inside: " + what, new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a grotto present: " + e, 81224135); }
+        }
+    }
+
+    // A hatbox from a hatbox snail (round 756): a hat inside.
+    public class CompUseEffect_PitHatbox : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                var can = new List<ThingDef>();
+                for (int i = 0; i < PitStore.Hats.Length; i++)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.Hats[i]);
+                    if (d != null && d.IsApparel) can.Add(d);
+                }
+                if (can.Count == 0) return;
+                ThingDef hd = can.RandomElement();
+                Thing hat = ThingMaker.MakeThing(hd, hd.MadeFromStuff ? GenStuff.DefaultStuffFor(hd) : null);
+                CompQuality q = hat.TryGetComp<CompQuality>();
+                if (q != null) q.SetQuality(Rand.Chance(0.25f) ? QualityCategory.Excellent : QualityCategory.Good, ArtGenerationContext.Outsider);
+                GenPlace.TryPlaceThing(hat, usedBy.PositionHeld, map, ThingPlaceMode.Near);
+                PitThoughts.Give(usedBy, "OS_PitThought_NewHat");
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*rustle*", 3f);
+                Messages.Message(usedBy.LabelShort + " has lifted the lid off the hatbox from the drowned department store: tissue paper, dry, rustling, and folded in it, " + Find.ActiveLanguageWorker.WithIndefiniteArticle(hat.LabelNoCount) + ", never worn, with the store's little paper label still on the band.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a hatbox: " + e, 81224139); }
         }
     }
 }

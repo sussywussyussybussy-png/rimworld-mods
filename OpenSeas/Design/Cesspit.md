@@ -704,6 +704,9 @@ What it means for the build:
 - A diver wearing the badge being asked for help by the price-tag squids and hatbox snails, and finding things for them (small finds)
 - After the grotto seal is killed, the grotto stays empty for a season and the presents stop
 - A "staff room" behind a door in the store where badge-carriers can rest and recover air
+- A milliner's octopus on the hat floor that trims a hat a diver is wearing, raising its quality one step
+- A hat stand at home that holds every cesspit hat the colony finds and is beautiful by how many
+- Hatbox snails stacking themselves into towers by day, and a diver who climbs one sees the whole store floor
 
 ## Done
 
@@ -1972,3 +1975,8 @@ At home, a price-tag squid in stock by the sushi bar puts up a specials board, e
 Staff only: a floorwalker shark, butchered, leaves its name badge (a new item with its own icon: FLOORWALKER, MAY I HELP YOU?). A diver carrying it, on any layer, is staff, and no floorwalker shark turns on them (a new check in PitHunt).
 The grotto seal, butchered, leaves its sack: three grotto presents, none with the butcher's name on, and every colonist but psychopaths is "the grotto seal is dead" (-3 for four days), with a message.
 Both creatures' descriptions say so.
+
+### Round 756, Millinery
+Millinery: a hatbox snail, butchered, leaves its shell 40% of the time, and it is a hatbox (a new item with its own icon, cream and dusty pink bands, a cord handle).
+Opened at home: tissue paper and a hat (bowler, cowboy hat, tuque, top hat, beret or tribal headdress, whichever exist in the game), Good or sometimes Excellent, never worn; "a new hat" (+2).
+The snail's description says so.
