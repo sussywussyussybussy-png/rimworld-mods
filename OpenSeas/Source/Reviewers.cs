@@ -387,6 +387,7 @@ namespace OpenSeas
                     pool.Add(d);
                 }
             if (pool.Count == 0) for (int i = 0; i < all.Count; i++) if (!Specialties.Is(all[i]) && Askable(all[i]) && !all[i].defName.StartsWith("OS_Dish_Signature")) pool.Add(all[i]);
+            BarMenu.DietPool(r.pawn, pool);        // DIET RULES (BarMenu.cs): nothing they would not eat
             if (pool.Count > 1 && r.wants != null) pool.Remove(r.wants);
             return pool.Count == 0 ? null : pool.RandomElement();
         }

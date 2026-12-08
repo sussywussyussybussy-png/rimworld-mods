@@ -5097,6 +5097,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref houseDay, "houseDay", -1);
             Scribe_Values.Look(ref seasonStyle, "seasonStyle", -1);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
+            ExposeMenu();       // THE FULL MENU (BarMenu.cs)
             Scribe_Values.Look(ref pourSake, "pourSake", true);
             Scribe_Collections.Look(ref offDrinks, "offDrinks", LookMode.Value);
             Scribe_Collections.Look(ref drinksPoured, "drinksPoured", LookMode.Value);
@@ -5735,7 +5736,7 @@ namespace OpenSeas
                 for (int i = 0; i < here.Count; i++)
                 {
                     Thing t = here[i];
-                    if (t != null && Dishes.IsDish(t.def) && t.def.defName != CakeName && t.def != gone && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
+                    if (t != null && OnTheMenu(t.def) && t.def.defName != CakeName && t.def != gone && !t.IsForbidden(Faction.OfPlayer) && !offMenu.Contains(t.def)) list.Add(t);
                 }
             }
             return list;
@@ -11887,8 +11888,10 @@ namespace OpenSeas
             if (BreakfastNow && diner != null && Diners.Purse(diner) <= Diners.Ordinary && !Critic.Is(diner) && !Rival.Is(diner))
             {
                 Thing meal = InReach(PorridgeName);       // RICE PORRIDGE: the proper breakfast first
+                if (!DietOk(diner, meal)) meal = null;      // DIET RULES (BarMenu.cs)
                 lastPorridge = meal != null;
                 if (meal == null) meal = InReach("OS_StaffMeal");
+                if (!DietOk(diner, meal)) meal = null;
                 if (meal != null)
                 {
                     def = meal.def;
@@ -11902,6 +11905,8 @@ namespace OpenSeas
                 }
             }
             List<Thing> stock = Stock();
+            if (stock.Count == 0) return false;
+            stock = DietStock(diner, stock);        // DIET RULES (BarMenu.cs): only what they would eat
             if (stock.Count == 0) return false;
             Thing pick = null;
             for (int i = 0; i < stock.Count; i++) if (Wanted(stock[i])) { pick = stock[i]; request = true; break; }
@@ -11924,10 +11929,10 @@ namespace OpenSeas
                         if (rank > bestQ) { bestQ = rank; pick = stock[i]; }
                     }
             }
-            if (pick == null && !BanquetOn) pick = DishOf(PointedAt(diner));
+            if (pick == null && !BanquetOn) pick = DietKeep(DishOf(PointedAt(diner)), stock);
             if (pick == null && !BanquetOn) { pick = EnvyPick(diner, stock); lastEnvyMissed = pick == null && EnvyOf(diner) != null; }
             if (fanOf != null && Find.TickManager.TicksGame > fanUntil) fanOf = null;
-            if (pick == null && !BanquetOn && diner != null && diner == morningGuest && morningDay == GenDate.DaysPassed) pick = StewInStock();      // THE REGULAR'S MORNING: they ask for a stew
+            if (pick == null && !BanquetOn && diner != null && diner == morningGuest && morningDay == GenDate.DaysPassed) pick = DietKeep(StewInStock(), stock);      // THE REGULAR'S MORNING: they ask for a stew
             if (pick == null && !BanquetOn && fanOf != null && diner != null && !Critic.Is(diner) && !Rival.Is(diner) && Regulars.Usual(diner) == null)
             {
                 // the admirer: anything by that cook, a named plate before a plain one
@@ -13287,6 +13292,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the matcha sweet: " + e, 81223619); }
+            try { Dessert(diner, def, purse, feast, rival, ref stars, ref price, ref tip, ref why); }       // DESSERT (BarMenu.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the dessert course: " + e, 81232040); }
             bool fanTonight = FansNight && !feast && following != null && following.Contains(diner);
             if (fanTonight) { tip *= 2f; why += ", on followers' night"; }
             try
@@ -13835,6 +13842,7 @@ namespace OpenSeas
         public void Walkout(Pawn diner, bool empty)
         {
             if (diner == null) return;
+            if (DietWalkout(diner)) return;             // DIET RULES (BarMenu.cs): nothing they could eat
             walkouts++;
             try { GuestBook.Scrawl(Map, diner); }       // A PAGE TORN OUT
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a scrawl in the guest book: " + e, 81223640); }
@@ -15651,6 +15659,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sides switchboard: " + e, 81223660); }
             l.Label("Standing orders: " + (bar.standing <= 0 ? "off" : "keep " + bar.standing + " of each dish that sold"), -1f, (TipSignal?)new TipSignal("Each morning at five the bar orders from the nearest counter or stove whatever it is short of, among the dishes it sold on the last day it sold anything. Dishes taken off the menu are not ordered." + (bar.orderLinesDay >= 0 && bar.orderLines != null && bar.orderLines.Count > 0 ? "\n\nOrdered " + (bar.orderLinesDay == GenDate.DaysPassed ? "this morning" : (GenDate.DaysPassed - bar.orderLinesDay) + " days ago") + ":\n" + bar.OrderList(0) : "")));
             bar.standing = Mathf.RoundToInt(l.Slider(bar.standing, 0f, 8f));
+            try { MenuCourses(l); }        // THE FULL MENU (BarMenu.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the menu's courses: " + e, 81232050); }
             MenuHead(l, "The dishes");
             if (l.ButtonText("Dish of the house: " + (bar.house == null ? "none" : bar.house.LabelCap + ", streak " + bar.houseStreak + " (+" + Mathf.RoundToInt((bar.HouseFactor - 1f) * 100f) + "%)")))
             {
@@ -17416,7 +17426,7 @@ if (!DrawStars(bar, screen))
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
                 if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; envyMissed = bar.lastEnvyMissed; if (envyMet || envyMissed) envy = null; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; breathed = bar.lastBreathed; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
-                else
+                else if (!DietHold(bar))        // DIET RULES (BarMenu.cs): waiting for something they can eat
                 {
                     bar.Walkout(pawn, true);
                     EndJobWith(JobCondition.Incompletable);
@@ -17950,6 +17960,8 @@ if (!DrawStars(bar, screen))
             // VE SUSHI'S TRAYS (Integration.cs)
             if (n == "VCE_Sushi_Gourmet") return Grand;
             if (n == "VCE_DeepFriedSushi") return Fried;
+            int meal = BarMenu.MealStyle(d);         // THE FULL MENU (BarMenu.cs): other meals
+            if (meal >= 0) return meal;
             return Raw;
         }
 
