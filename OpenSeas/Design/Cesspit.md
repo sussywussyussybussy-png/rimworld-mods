@@ -671,6 +671,10 @@ What it means for the build:
 - The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
 - A high-diving championship scoreboard that remembers each colonist's best dive across all dives
+- A lilo crab that a diver can float on across a pool of air, drifting with the waves
+- Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)
+- A lost-property box in the attendant's hut holding one thing from every earlier stratum
+- The diving gala finale: judges' cards held up by costume mullets, scored for every board dived off
 
 ## Done
 
@@ -1894,3 +1898,8 @@ The chlorine ray's description says so.
 Turnstile eels in the drowned lido: the first time a diver comes beside one in a dive, a ticket from the drowned station (season ticket shown, platform ticket used up) lets them through and the rusted coin box spills 12-40 silver at their feet, with a mood "let in at the turnstile" (+2).
 Without a ticket the eel winds round their ankle and holds them (a short stun).
 PitStation.Board is now public so the lido can check tickets the same way the train does.
+
+### Round 747, The wave machine
+The wave machine at the drowned lido: at three o'clock, once a dive, a siren whoops and swells of air roll down every pool of air.
+Everyone standing in a pool, diver or fish, is carried up to four cells to the far end (staying in the pool); divers carried are "rode the wave machine" (+4), and costume mullets surf.
+The costume mullet's description says so.

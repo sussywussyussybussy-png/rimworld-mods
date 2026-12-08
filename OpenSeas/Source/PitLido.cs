@@ -31,6 +31,10 @@
 //    ticket shown, a platform ticket used up) it clicks round and lets them through, and the coin box under it, rusted
 //    open, spills Change silver (a random amount) at their feet: "let in at the turnstile" (+2). Without one it winds
 //    round their ankle, CLUNK, and holds them for Held ticks.
+//  - THE WAVE MACHINE (round 747). At WaveHour, once a dive (wavesOn), a siren whoops and the wave machine starts, in
+//    pools that hold no water: a swell of AIR rolls down every pool, and everything standing in one, diver or fish,
+//    is carried up to WaveShove cells towards the far end (staying in the pool). Divers carried are "rode the wave
+//    machine" (+4); a costume mullet carried surfs (a mote).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +60,8 @@ namespace OpenSeas
         public const string DrainDef = "Fish_Pit_DrainShark";
         public const string TurnstileDef = "Fish_Pit_TurnstileEel";
         public const int Held = 240;
+        public const int WaveHour = 15, WaveShove = 4;
+        public const string MulletDef = "Fish_Pit_CostumeMullet";
         static readonly IntRange Change = new IntRange(12, 40);
 
         public static void Tick(Map map)
@@ -90,6 +96,12 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile eel: " + e, 81224131); }
             try { Chlorine(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a chlorine ray: " + e, 81224130); }
+            if (!mem.wavesOn && GenLocalDate.HourOfDay(map) == WaveHour)
+            {
+                mem.wavesOn = true;
+                try { Waves(map, boards); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the wave machine: " + e, 81224132); }
+            }
             if (!mem.lidoClosed && GenLocalDate.HourOfDay(map) == CloseHour)
             {
                 mem.lidoClosed = true;
@@ -294,6 +306,53 @@ namespace OpenSeas
                 }
             }
             Messages.Message("Six o'clock at the drowned lido: a bell on a pole by the turnstiles rang, DING DING DING, closing time, everybody out, and the lifeguard is off duty." + (shark != null ? " Down at the deep end of one of the pools of air, the drain cover lifted, and a drain shark slid out." : ""), shark != null ? new LookTargets(shark) : new LookTargets(board), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        // ---------------------------------------------------------------- the wave machine (round 747)
+        static bool InPool(IntVec3 c, Map map)
+        {
+            if (!c.InBounds(map)) return false;
+            TerrainDef t = c.GetTerrain(map);
+            return t != null && t.defName == PoolFloor;
+        }
+
+        static void Waves(Map map, List<Thing> boards)
+        {
+            for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, "*WHOOP WHOOP*", 4f);
+            var riders = new List<string>();
+            int fish = 0;
+            var all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            foreach (Pawn p in all)
+            {
+                if (p.Dead || p.Downed || !InPool(p.Position, map)) continue;
+                IntVec3 to = p.Position;
+                for (int k = 0; k < WaveShove; k++)
+                {
+                    IntVec3 next = to + IntVec3.East;
+                    if (!InPool(next, map) || !next.Standable(map)) break;
+                    to = next;
+                }
+                if (to == p.Position) continue;
+                if (p.pather != null) p.pather.StopDead();
+                p.Position = to;
+                p.Notify_Teleported(false, false);
+                FishPawn f = p as FishPawn;
+                if (p.IsColonist)
+                {
+                    PitThoughts.Give(p, "OS_PitThought_WaveMachine");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*wheee*", 3f);
+                    riders.Add(p.LabelShort);
+                }
+                else if (f != null)
+                {
+                    fish++;
+                    if (f.Fish != null && f.Fish.defName == MulletDef) MoteMaker.ThrowText(p.DrawPos, map, "*surfs*", 3f);
+                }
+            }
+            string msg = "Three o'clock at the drowned lido: a siren on the terrace whooped, WHOOP WHOOP, and the wave machine started, in pools with no water in them, and great slow swells of air came rolling down every pool, end to end.";
+            if (riders.Count > 0) msg += " " + string.Join(", ", riders.ToArray()) + (riders.Count == 1 ? " was" : " were") + " in, and rode them, shrieking, to the far end.";
+            if (fish > 0) msg += " " + (fish == 1 ? "A fish" : fish + " fish") + " went tumbling along with " + (riders.Count > 0 ? "them" : "it") + ".";
+            Messages.Message(msg, new LookTargets(boards[0]), riders.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
         static Pawn GuardOn(Map map)

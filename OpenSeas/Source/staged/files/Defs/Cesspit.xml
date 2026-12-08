@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WaveMachine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rode the wave machine</label>
+        <description>The wave machine came on at the drowned lido at three o'clock and the waves were made of air and I rode them, all the way down the pool, and I could hear myself screaming like a child. The siren was the best part.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Turnstile</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -8914,7 +8926,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CostumeMullet</defName>
     <label>costume mullet</label>
-    <description>A sleek fish, dark navy above and white beneath like an old-fashioned bathing costume, that does lengths of the drowned lido by day, up and back, up and back, in shoals.\n\nFound nowhere but the cesspit. Clean and mild; a seaside fish. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A sleek fish, dark navy above and white beneath like an old-fashioned bathing costume, that does lengths of the drowned lido by day, up and back, up and back, in shoals. When the wave machine comes on at three, they surf.\n\nFound nowhere but the cesspit. Clean and mild; a seaside fish. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CostumeMullet</texPath>
     </graphicData>
