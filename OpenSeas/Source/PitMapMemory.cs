@@ -45,6 +45,8 @@ namespace OpenSeas
         public List<int> ghosted = new List<int>();                       // divers who saw the ghosts at night (round 659)
         public bool toldGhosts;                          // divers who have performed this dive
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
+        public int wound, strikes, cuckooHour = -1;                        // the drowned clockworks (round 660)
+        public bool toldWinding;
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -129,6 +131,10 @@ namespace OpenSeas
             if (bowed == null) bowed = new List<int>();
             Scribe_Collections.Look(ref onStage, "osOnStage", LookMode.Value, LookMode.Value);
             if (onStage == null) onStage = new Dictionary<int, int>();
+            Scribe_Values.Look(ref wound, "osWound", 0);
+            Scribe_Values.Look(ref strikes, "osStrikes", 0);
+            Scribe_Values.Look(ref cuckooHour, "osCuckooHour", -1);
+            Scribe_Values.Look(ref toldWinding, "osToldWinding", false);
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

@@ -479,6 +479,9 @@ What it means for the build:
 - Ghost-light jelly shells as a lamp that only glows at night.
 - A dead colonist's ghost staying with the drowned company, and coming up for the gala.
 - The understudy recognising a ghost and stepping aside for them.
+- Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).
+- A pocket watch from the grandfather that stops time once at home.
+- The pendulum: stand under it at the wrong moment.
 
 ## Done
 
@@ -1291,3 +1294,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The ghosts (PitStage.Ghosts, ErrorOnce 81224052): at night, a diver within five steps of a ghost-light jelly that is by a stage (within six steps) sees the ghosts perform, once a dive (PitMapMemory.ghosted).
 - If the colony has dead (first one the diver has a memory of, else a random dead colonist from the world pawns), that colonist is among the ghosts in costume and takes a bow at the diver: "saw them on the ghost-lit stage" (+4 for three days), and the diver's grief for them wears off half again as fast (PitLost.Soften, now internal). A message names them.
 - With no dead, the theatre's old company performs: a message, the first time only.
+
+### Round 660, The drowned clockworks
+- A new stratum below the unbottom: THE DROWNED CLOCKWORKS (PitBiome "Clock", OS_CesspitLayer9_Clock). Brass plate floor (OS_PitBrassPlate) and mainsprings (OS_PitFeature_Mainspring: a toothed brass wheel on its side, a coiled spring, a winding key).
+- Day roster: cogfish (rivet-spotted brass), tick crab (brass, clicks once a second), pendulum ray (bronze). Night roster: cuckoo eel (pale, red-striped), ratchet shark (steel blue, hunts divers), hourglass snail (sand-shelled). Rare visitor: the grandfather, a vast wood-shelled turtle marked like a clock face.
+- Winding the clock (PitClock.cs): a diver at a mainspring winds it (Crafting XP, motes); sixteen looks of winding in all, shared, and the clock strikes: every creature on the layer, hunters too, is stunned for an hour, and the divers get "the clock struck and time stopped" (+3). A letter the first time; three strikes a dive.
+- The cuckoos: at night, on the hour, every cuckoo eel calls "cuckoo!".

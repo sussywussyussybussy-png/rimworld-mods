@@ -1,0 +1,93 @@
+// THE DROWNED CLOCKWORKS (round 660), a stratum below the unbottom. The inside of a clock the size of a cathedral:
+// brass wheels turning overhead, escapements, mainsprings in rows (OS_PitFeature_Mainspring), a pendulum somewhere in
+// the dark. By day cogfish circle the wheels, tick crabs click in time and a pendulum ray swings; at night cuckoo eels
+// come out on the hour, hourglass snails crawl, and the ratchet shark hunts (the night roster). Every 250 ticks on a
+// cesspit layer, from PitHunt:
+//  - WINDING THE CLOCK. A diver standing at a mainspring (within a step and a half) winds it, a look at a time, and
+//    learns a little Crafting doing it. The winding adds up for the whole layer (PitMapMemory.wound); at sixteen looks
+//    (about an hour and a half of winding, shared between however many are at it) the clock strikes, and while it
+//    strikes time stops: every creature on the layer, hunters included, is held where it is for an hour (stunned), and
+//    the divers, who are not, feel it ("the clock struck and time stopped", +3 for a day). A letter the first time,
+//    a message after. Three strikes a dive (PitMapMemory.strikes), and then the spring will take no more.
+//  - THE CUCKOOS. At night, on the hour, every cuckoo eel on the layer pops out and calls (PitMapMemory.cuckooHour).
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitClock
+    {
+        public const string Key = "Clock", SpringDef = "OS_PitFeature_Mainspring", CuckooDef = "Fish_Pit_CuckooEel";
+        public const float Reach = 1.9f;
+        public const int Wind = 16, MaxStrikes = 3, Held = 2500;
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            Cuckoos(map, mem);
+            if (mem.strikes >= MaxStrikes) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
+            if (def == null) return;
+            List<Thing> springs = map.listerThings.ThingsOfDef(def);
+            if (springs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing at = null;
+                for (int i = 0; i < springs.Count; i++) if (springs[i].Position.InHorDistOf(p.Position, Reach)) { at = springs[i]; break; }
+                if (at == null) continue;
+                mem.wound++;
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Crafting, 100f, true);
+                if (Rand.Chance(0.4f)) MoteMaker.ThrowText(p.DrawPos, map, "*winds*", 2f);
+                if (!mem.toldWinding)
+                {
+                    mem.toldWinding = true;
+                    Messages.Message(p.LabelShort + " has taken hold of the key standing up out of a mainspring, and turned it, and it has turned, with a deep click that everything on the layer seems to hear. The drowned clockworks are being wound.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+                if (mem.wound >= Wind) { Strike(map, mem, p); return; }
+            }
+        }
+
+        // the clock strikes, and while it strikes nothing else moves
+        static void Strike(Map map, PitMapMemory mem, Pawn winder)
+        {
+            mem.wound = 0;
+            mem.strikes++;
+            int held = 0;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null) continue;
+                f.stances.stunner.StunFor(Held, null, false, false, false);
+                held++;
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_TimeStopped");
+            MoteMaker.ThrowText(winder.DrawPos, map, "BONG", 5f);
+            string left = mem.strikes >= MaxStrikes ? " The spring is wound as tight as it will go now; it will take no more this dive." : "";
+            if (mem.strikes == 1)
+                Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\\n\\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
+            else
+                Messages.Message("The drowned clock has struck again, and time has stopped for everything on the layer but the divers, for about an hour." + left, new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // on the hour at night, the cuckoo eels
+        static void Cuckoos(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour == mem.cuckooHour) return;
+            mem.cuckooHour = hour;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CuckooDef) MoteMaker.ThrowText(f.DrawPos, map, "cuckoo!", 2.5f);
+            }
+        }
+    }
+}

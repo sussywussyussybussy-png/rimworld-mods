@@ -1653,6 +1653,16 @@ FOOTLIGHT_SNAIL = dict(shell=C('e0a030'), foot=C('c8b8a0'), band=C('fff0a0'))
 DIVA = dict(skin=C('d8d4d0'), belly=C('fbfaf6'), patch=C('f4f0e8'))
 SCALE['Fish_Pit_Diva'] = 0.46
 
+# ---- the drowned clockworks (round 660)
+COGFISH = dict(skin=C('b08a3a'), belly=C('e8d090'), fin=C('8a6a2a'), spots=C('4a3a1a'))
+TICK_CRAB = dict(shell=C('c09a40'), leg=C('a07a30'), knobbed=False, mottle=C('8a6a28'))
+PENDULUM_RAY = dict(skin=C('9a6a3a'), belly=C('e0c8a0'), spot=C('c89050'))
+CUCKOO_EEL = dict(body=C('e8d8b0'), band=C('c8a870'), crest=C('d02828'), iris=C('302010'))
+RATCHET_SHARK = dict(skin=C('4a6a8a'), belly=C('d8e0e8'), scars=C('b8c8d8'))
+HOURGLASS_SNAIL = dict(shell=C('dcc89a'), foot=C('b8a890'), band=C('8a6a3a'))
+GRANDFATHER = dict(shell=C('4a2e1a'), skin=C('7a7a5a'), seam=(220, 180, 70, 255), spot=(240, 236, 220, 240))
+SCALE['Fish_Pit_Grandfather'] = 0.44
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1960,6 +1970,13 @@ ALL = {
     'Fish_Pit_Understudy': (lambda p: shark_top(p, **UNDERSTUDY), lambda p: shark_side(p, **UNDERSTUDY)),
     'Fish_Pit_FootlightSnail': (lambda p: snail_top(p, **FOOTLIGHT_SNAIL), None),
     'Fish_Pit_Diva': (lambda p: mourningwhale_top(p, **DIVA), lambda p: mourningwhale_side(p, **DIVA)),
+    'Fish_Pit_Cogfish': (lambda p: bonyfish_top(p, **COGFISH), lambda p: bonyfish_side(p, **COGFISH)),
+    'Fish_Pit_TickCrab': (lambda p: coralback_top(p, **TICK_CRAB), None),
+    'Fish_Pit_PendulumRay': (lambda p: ray_top(p, **PENDULUM_RAY), None),
+    'Fish_Pit_CuckooEel': (lambda p: rimeserpent(p, False, **CUCKOO_EEL), lambda p: rimeserpent(p, True, **CUCKOO_EEL)),
+    'Fish_Pit_RatchetShark': (lambda p: shark_top(p, **RATCHET_SHARK), lambda p: shark_side(p, **RATCHET_SHARK)),
+    'Fish_Pit_HourglassSnail': (lambda p: snail_top(p, **HOURGLASS_SNAIL), None),
+    'Fish_Pit_Grandfather': (lambda p: frostshell_top(p, **GRANDFATHER), None),
 }
 
 def render(name):

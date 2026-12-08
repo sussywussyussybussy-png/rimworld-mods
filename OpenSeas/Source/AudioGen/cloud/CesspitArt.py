@@ -868,6 +868,26 @@ def _feature(kind, rnd):
             g.ellipse([xx - 14, y0 + h - 34, xx + 14, y0 + h - 6], fill=(255, 220, 140, 70))
             g.ellipse([xx - 6, y0 + h - 16, xx + 6, y0 + h - 4], fill=(255, 236, 170, 255))
         im.alpha_composite(glow)
+    elif kind == 'Mainspring':
+        # round 660: a great brass gear on its side, a coiled spring inside, a winding key standing up from the middle
+        cx, cy, r = 100 + rnd.randint(-5, 5), 108 + rnd.randint(-4, 4), 62
+        teeth = 18
+        pts = []
+        for k in range(teeth * 2):
+            a = k * math.pi / teeth
+            rr = r + (10 if k % 2 == 0 else 0)
+            pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.8))
+        d.polygon(pts, fill=(190, 150, 60, 255), outline=OUTLINE)
+        d.line(pts + [pts[0]], fill=OUTLINE, width=4)
+        d.ellipse([cx - r + 10, cy - (r - 10) * 0.8, cx + r - 10, cy + (r - 10) * 0.8], fill=(120, 90, 40, 255), outline=OUTLINE, width=3)
+        for k in range(5):                                                                     # the coiled spring
+            rr = 44 - k * 8
+            d.ellipse([cx - rr, cy - rr * 0.8, cx + rr, cy + rr * 0.8], outline=(170, 180, 190, 255), width=4)
+        d.rectangle([cx - 6, cy - 70, cx + 6, cy], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)     # the key's shaft
+        d.ellipse([cx - 26, cy - 98, cx - 2, cy - 62], fill=(200, 160, 70, 255), outline=OUTLINE, width=4)  # its bow
+        d.ellipse([cx + 2, cy - 98, cx + 26, cy - 62], fill=(200, 160, 70, 255), outline=OUTLINE, width=4)
+        d.ellipse([cx - 18, cy - 88, cx - 10, cy - 72], fill=(120, 90, 40, 255))
+        d.ellipse([cx + 10, cy - 88, cx + 18, cy - 72], fill=(120, 90, 40, 255))
     return im
 
 
@@ -1453,7 +1473,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring']
 
 def features():
     import os

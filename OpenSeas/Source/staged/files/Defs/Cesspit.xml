@@ -1212,6 +1212,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_TimeStopped</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the clock struck and time stopped</label>
+        <description>We wound the drowned clock and it struck, a sound I felt in my teeth, and everything stopped: the fish in the water, the sharks with their mouths open, the bubbles. Everything but us. I walked right up to a shark and looked in its eye.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -7183,6 +7195,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cogfish</defName>
+    <label>cogfish</label>
+    <description>A flat brass-coloured fish dotted all over with dark spots like rivet-heads, that swims in slow circles about the drowned clockworks' wheels by day, always the same way, always at the same speed.\n\nFound nowhere but the cesspit. Firm and faintly metallic; it keeps very good time in the pan. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cogfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TickCrab</defName>
+    <label>tick crab</label>
+    <description>A small brass-shelled crab that clicks its claws together once a second, exactly, all day, in the drowned clockworks. Hundreds of them, all in time.\n\nFound nowhere but the cesspit. Sweet, with a little bite; it goes on clicking a while. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TickCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PendulumRay</defName>
+    <label>pendulum ray</label>
+    <description>A broad bronze ray that hangs under the drowned clockworks' great pendulum by day and swings with it, side to side, side to side, never a moment out.\n\nFound nowhere but the cesspit. Rich and even; cook it for exactly as long as it says. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PendulumRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CuckooEel</defName>
+    <label>cuckoo eel</label>
+    <description>A small pale eel with red stripes down its length that lives behind the little doors in the drowned clockworks' walls at night, and pops out of them on the hour, every hour, and calls.\n\nFound nowhere but the cesspit. Light and sweet; it is surprised to be cooked. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CuckooEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RatchetShark</defName>
+    <label>ratchet shark</label>
+    <description>A steel-blue shark, tightly wound, that hunts the drowned clockworks at night, moving in jerks, click, click, click, never back. It hunts divers.\n\nFound nowhere but the cesspit. Tight, springy meat; slice it thin. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RatchetShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>125.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HourglassSnail</defName>
+    <label>hourglass snail</label>
+    <description>A snail with a pale sand-coloured shell, the colour of the sand in an hourglass, that crawls the drowned clockworks' floor at night so slowly that it seems not to move at all, and then is somewhere else.\n\nFound nowhere but the cesspit. Rich and slow; it takes its time going down. Found nowhere but the drowned clockworks, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HourglassSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Grandfather</defName>
+    <label>grandfather</label>
+    <description>A vast old turtle with a shell of dark varnished wood, seamed in gold like the hands and lines of a clock face, with pale dots round it like the hours, that very rarely walks through the drowned clockworks, slowly, checking that everything is still going.\n\nFound nowhere but the cesspit. Old, dark and rich; there is a great deal of him. Found nowhere but the drowned clockworks, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Grandfather</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -10036,6 +10132,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Mainspring</defName>
+    <label>mainspring</label>
+    <description>A great brass wheel lying on its side in the drowned clockworks, with a coiled spring inside it as thick as an arm and a winding key sticking up out of the middle, as tall as a diver.\n\nA diver standing at a mainspring winds it. Wind the clockworks enough and the clock strikes, and while it strikes, nothing else on the layer moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Mainspring</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -10588,6 +10695,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Stage</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 660: the drowned clockworks -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Clock</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBrassPlate</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Mainspring</feature>
+      <features>14</features>
+      <featureCluster>2</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Clock</defName>
+    <label>the drowned clockworks</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>16</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Clock</li>
     </genSteps>
   </MapGeneratorDef>
 
