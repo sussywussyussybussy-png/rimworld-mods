@@ -125,6 +125,7 @@ What it means for the build:
     Round 562: the drowned garden and the glass forest have three by night too, so every spring biome has three of
     each; the blazing reef (summer) has three of each as well. The other summer, autumn and winter biomes are next.
     Round 563: the sunken city, the jellyfish bloom and the lava gardens (summer) have three of each.
+    Round 565: the kelp cathedral, the amber trench and the tar pits (autumn) too.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -275,6 +276,8 @@ What it means for the build:
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - Diets in the Pit Log: once a diver has seen a creature eat, its log entry says what it eats.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
+- Pitch lampreys really fasten on: a diver bitten by one gets a "lamprey attached" hediff that drains blood slowly until a colonist cuts it off (a doctor job) or the diver surfaces.
+- Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
 
 ## Done
 
@@ -613,3 +616,11 @@ The lava gardens: pumice puffers (rough grey puffers floating over the hot crack
 Diets (PitHunt.cs): some creatures eat one thing only and go after it, predators or not, looking further for it (25 cells) than an ordinary carnivore does: the leatherback and the mola eat jellies (lantern jelly, lion's mane, box jelly, man o' war), the aurora orca hunts belugas, the sea otter cracks pearl stars and nautiluses, the sperm whale hunts squid (krakenling, glass squid, cloak squid), the shelf moray eats page lice and quillfish, the sixgill shark eats the twilight shelf's small fish. Divers nearby see what it is doing ("eating jellies", "hunting belugas", "cracking shells", "hunting squid").
 Scavengers: a big creature's fresh carcass (body size 1.5 or more, under half a day old) draws the sleeper shark, the grave hag, the spider crab, the bone-eating worm, the wreck conger and the ember isopod from up to 50 cells to gather round it. Divers within 25 cells get a word of it, once per carcass. Rival fights now leave a carcass the scavengers come to.
 ErrorOnce id 81223974.
+
+### Round 565, Thirds: the kelp cathedral, the amber trench and the tar pits fill out
+Thirds for three autumn biomes: each now has three creatures by day and three by night.
+The kelp cathedral: garibaldi (pure orange fish that farm a patch of floor and chase everything off it, by day) and horn sharks (small spotted sharks with horns on their fins that crack shells at night).
+The amber trench: orthocones (squid in straight shells longer than a boat, from before fish, by day) and liopleurodons (crocodile-headed sea reptiles with four paddles that hunt divers from 10 cells at night).
+The tar pits: spike-toothed salmon (person-long prehistoric salmon with tusk teeth, digging in the gravel by day) and pitch lampreys (black jawless lampreys that fasten onto divers at night; hunters at 2 to 4 cells).
+A new rival pair: the liopleurodon and the ichthyosaur fight when they meet in the amber trench at night.
+Scratchpad tool addc.py finds a roster by any unique member now.

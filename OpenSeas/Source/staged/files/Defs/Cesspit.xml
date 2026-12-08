@@ -4120,6 +4120,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Garibaldi</defName>
+    <label>garibaldi</label>
+    <description>A fish of pure bright orange, with nothing else on it at all, that keeps a patch of the kelp cathedral's floor clean and red with weed it farms, and chases everything else off it, however big.\n\nFound nowhere but the cesspit. Sweet and soft; the orange goes pink in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Garibaldi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HornShark</defName>
+    <label>horn shark</label>
+    <description>A small slow brown shark with black spots, a blunt pig's face and a horn in front of each fin. It lies in the kelp cathedral's crevices by day and comes out at night to crack urchins and crabs with its flat back teeth.\n\nFound nowhere but the cesspit. Firm and mild; the horns are kept as pipes and buttons.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HornShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Orthocone</defName>
+    <label>orthocone</label>
+    <description>A squid in a straight rust-coloured shell longer than a boat, pointing behind it like a spear. Things like it ruled the seas before there were fish to speak of. In the amber trench by day it drifts with its arms down, eating what it finds.\n\nFound nowhere but the cesspit. Like squid, older and stronger; the shell is a trophy for a wall.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Orthocone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Liopleurodon</defName>
+    <label>liopleurodon</label>
+    <description>A sea reptile with a head like a crocodile's as long as a person, and four great paddles. Nothing in the old seas was safe from it, and in the amber trench at night nothing is still. It hunts divers from a long way off.\n\nFound nowhere but the cesspit. A great deal of dark meat, close-grained like beef; a dish of it is told about.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Liopleurodon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>42.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpikeSalmon</defName>
+    <label>spike-toothed salmon</label>
+    <description>A salmon as long as a person, from long ago, with two spikes of teeth sticking out of the front of its jaw like tusks. It comes up the tar pits' channels by day in pairs, digging for something in the gravel with its spikes.\n\nFound nowhere but the cesspit. Pink, rich and plentiful; it smokes beautifully.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpikeSalmon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PitchLamprey</defName>
+    <label>pitch lamprey</label>
+    <description>A black eel-shaped thing with no jaws, only a round mouth full of rings of teeth, that comes out of the tar at night and fastens onto whatever is warm. A diver with one on their suit has to cut it off.\n\nFound nowhere but the cesspit. Rich and fatty, an old delicacy; cooked in its own blood, if anyone dares.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PitchLamprey</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

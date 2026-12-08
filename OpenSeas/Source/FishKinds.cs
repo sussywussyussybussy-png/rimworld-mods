@@ -303,6 +303,12 @@ namespace OpenSeas
                 case "Fish_Pit_Leatherback": return T(2.0f, 3.4f, 2.4f, 1, 1, false, 0.1f, 22f, FishGrade.Harpoon, "The biggest turtle, with a ridged leather back, that comes into the jellyfish bloom at night to eat the jellies, stings and all.");
                 case "Fish_Pit_PumiceFish": return T(0.2f, 0.7f, 1.4f, 2, 5, false, 0.05f, 2f, FishGrade.Blade, "A rough grey puffer like pumice that floats over the lava gardens' hot cracks by day.");
                 case "Fish_Pit_ObsidianRay": return T(1.0f, 2.2f, 2.8f, 1, 2, true, 0.8f, 10f, FishGrade.Harpoon, "A black glass ray with glowing orange cracks that glides over the lava gardens at night and slashes divers with its obsidian tail.");
+                case "Fish_Pit_Garibaldi": return T(0.2f, 0.7f, 2.4f, 1, 3, false, 0.25f, 2f, FishGrade.Blade, "A pure bright orange fish that farms a patch of the kelp cathedral's floor by day and chases everything off it.");
+                case "Fish_Pit_HornShark": return T(0.5f, 1.2f, 1.8f, 1, 2, false, 0.15f, 5f, FishGrade.Harpoon, "A small brown spotted shark with horns on its fins that comes out in the kelp cathedral at night to crack shells.");
+                case "Fish_Pit_Orthocone": return T(1.6f, 3.4f, 1.6f, 1, 1, false, 0.3f, 14f, FishGrade.Harpoon, "A squid in a straight rust-coloured shell longer than a boat, from the seas before fish; it drifts through the amber trench by day.");
+                case "Fish_Pit_Liopleurodon": return T(2.8f, 4.2f, 3.8f, 1, 1, true, 1.0f, 26f, FishGrade.Harpoon, "A crocodile-headed sea reptile with four paddles that hunts the amber trench at night, divers too.");
+                case "Fish_Pit_SpikeSalmon": return T(1.2f, 2.0f, 3.0f, 1, 2, false, 0.2f, 10f, FishGrade.Harpoon, "A person-long salmon from long ago with tusk-like spike teeth, digging in the tar pits' gravel by day.");
+                case "Fish_Pit_PitchLamprey": return T(0.3f, 1.0f, 3.2f, 1, 3, true, 0.7f, 3f, FishGrade.Blade, "A black jawless lamprey that comes out of the tar pits at night and fastens onto anything warm, divers too.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

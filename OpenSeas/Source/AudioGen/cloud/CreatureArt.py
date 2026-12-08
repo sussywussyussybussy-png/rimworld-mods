@@ -1428,6 +1428,14 @@ def leatherback_top(p): frostshell_top(p, C('2a2c30'), C('3a3c42'), (90, 94, 100
 PUMICE_FISH = dict(skin=C('a8a49c'), belly=C('d8d4cc'), fin=C('8a8680'), spots=C('6a665e'))
 OBSIDIAN_RAY = dict(skin=C('1a1a20'), belly=C('2a2a30'), spot=C('ff8a2a'), glow=C('ff7a1a'))
 
+# ---- thirds for the autumn layers (round 565)
+GARIBALDI = dict(skin=C('f07a1a'), belly=C('f49a3a'), fin=C('e86a10'))
+HORN_SHARK = dict(skin=C('8a6a48'), belly=C('c8b090'), tips=None, scars=None)
+ORTHOCONE = dict(mantle=C('c87a4a'), arm=C('8a5a3a'), eye=C('f0e0c0'), hooks=None)
+LIOPLEURODON = dict(skin=C('3a4a5a'), belly=C('a8b0b8'), scute=C('2a3440'))
+SPIKE_SALMON = dict(skin=C('6a7a8a'), belly=C('e8a0a0'), fin=C('5a6a7a'), spots=C('2a3038'), jaws=True)
+PITCH_LAMPREY = dict(body=C('1e1a16'), band=C('3a2e22'), crest=C('2a2218'), iris=C('d8a040'), spots=True)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1576,6 +1584,12 @@ ALL = {
     'Fish_Pit_Leatherback': (leatherback_top, None),
     'Fish_Pit_PumiceFish': (lambda p: bonyfish_top(p, **PUMICE_FISH), lambda p: bonyfish_side(p, **PUMICE_FISH)),
     'Fish_Pit_ObsidianRay': (lambda p: ray_top(p, **OBSIDIAN_RAY), None),
+    'Fish_Pit_Garibaldi': (lambda p: bonyfish_top(p, **GARIBALDI), lambda p: bonyfish_side(p, **GARIBALDI)),
+    'Fish_Pit_HornShark': (lambda p: shark_top(p, **HORN_SHARK), lambda p: shark_side(p, **HORN_SHARK)),
+    'Fish_Pit_Orthocone': (lambda p: squid_top(p, **ORTHOCONE), lambda p: squid_side(p, **ORTHOCONE)),
+    'Fish_Pit_Liopleurodon': (lambda p: croc_top(p, **LIOPLEURODON), lambda p: croc_side(p, **LIOPLEURODON)),
+    'Fish_Pit_SpikeSalmon': (lambda p: bonyfish_top(p, **SPIKE_SALMON), lambda p: bonyfish_side(p, **SPIKE_SALMON)),
+    'Fish_Pit_PitchLamprey': (lambda p: rimeserpent(p, False, **PITCH_LAMPREY), lambda p: rimeserpent(p, True, **PITCH_LAMPREY)),
 }
 
 def render(name):

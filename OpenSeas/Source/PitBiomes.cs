@@ -63,7 +63,7 @@ namespace OpenSeas
             new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
                 A("Fish_Pit_CoralbackCrab", "Fish_Pit_MimicOctopus", "Fish_Pit_ClownTrigger"), A("Fish_Pit_NightMoray", "Fish_Pit_ReefProwler", "Fish_Pit_BobbitWorm")),
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
-                A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel")),
+                A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion", "Fish_Pit_Garibaldi"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel", "Fish_Pit_HornShark")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus")),
             // ---- layer 2
@@ -81,7 +81,7 @@ namespace OpenSeas
             new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.",
                 A("Fish_Pit_LanternJelly", "Fish_Pit_Mola", "Fish_Pit_ManOWar"), A("Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_Leatherback")),
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",
-                A("Fish_Pit_AmberAmmonite", "Fish_Pit_Anomalocaris"), A("Fish_Pit_IronclawScorpion", "Fish_Pit_Ichthyosaur")),
+                A("Fish_Pit_AmberAmmonite", "Fish_Pit_Anomalocaris", "Fish_Pit_Orthocone"), A("Fish_Pit_IronclawScorpion", "Fish_Pit_Ichthyosaur", "Fish_Pit_Liopleurodon")),
             new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
                 A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca")),
             // ---- layer 4
@@ -90,7 +90,7 @@ namespace OpenSeas
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
                 A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod", "Fish_Pit_PumiceFish"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm", "Fish_Pit_ObsidianRay")),
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
-                A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus")),
+                A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey")),
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)

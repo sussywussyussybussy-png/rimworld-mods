@@ -153,6 +153,7 @@ namespace OpenSeas
             new[] { "Fish_Pit_Megalodon", "Fish_Pit_MourningWhale" },
             new[] { "Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus" },
             new[] { "Fish_Pit_AuroraOrca", "Fish_Pit_AuroraLongneck" },
+            new[] { "Fish_Pit_Liopleurodon", "Fish_Pit_Ichthyosaur" },     // round 565: the amber trench at night
         };
         public const float RivalSight = 14f;
         HashSet<int> fighting = new HashSet<int>();
