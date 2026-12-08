@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SALT AT THE DOOR (saltDay, saltUsed; SaltAtDoor in SetOutDone, SaltSoftens after the review's clamp). Setting
+// out the counter includes a pinch of salt by the door, if sea salt (OS_SeaSalt, boiled down at a stove) or another
+// mod's salt is in reach of the bar: one is used up, with a note. That day the first bad review (two stars or less,
+// not a rival's, not at a banquet) is softened by half a star. The inspect pane says whether the salt is still out.
+//
 // FIRST THROUGH THE DOOR (freshDay, firstIn, firstInDay, firstInUsed; set in SetOutDone and Seat; FirstIn in
 // Finished). On a day the counter has really been set out (OPENING UP: by the host or apprentice, not skipped), the
 // first diner seated after it finds everything fresh, the rice just made and the board just wiped: their review is
@@ -4452,6 +4457,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lockDays, "lockDays", LookMode.Value);
             Scribe_Values.Look(ref swornUntil, "swornUntil", -1);
             Scribe_Values.Look(ref freshDay, "freshDay", -1);
+            Scribe_Values.Look(ref saltDay, "saltDay", -1);
+            Scribe_Values.Look(ref saltUsed, "saltUsed");
             Scribe_Values.Look(ref firstInDay, "firstInDay", -1);
             Scribe_Values.Look(ref firstInUsed, "firstInUsed");
             Scribe_References.Look(ref firstIn, "firstIn");
@@ -5901,6 +5908,8 @@ namespace OpenSeas
         {
             setOutDay = GenDate.DaysPassed;
             freshDay = GenDate.DaysPassed;          // FIRST THROUGH THE DOOR
+            try { SaltAtDoor(); }                   // SALT AT THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] salt at the door: " + e, 81223849); }
             norenOut = true;                        // CURTAIN IN, CURTAIN OUT
             if (!Spawned) return;
             if (BarProgress.NorenNear(this)) MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 0.6f), Map, "Curtain hung", new Color(0.7f, 0.8f, 1f), 3.5f);
@@ -6604,6 +6613,27 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // SALT AT THE DOOR
+        public int saltDay = -1;
+        public bool saltUsed;
+        static readonly string[] saltNames = { "OS_SeaSalt", "Salt", "VCE_Salt", "SeaSalt" };
+        void SaltAtDoor()
+        {
+            if (!Spawned || saltDay == GenDate.DaysPassed) return;
+            Thing salt = null;
+            for (int i = 0; i < saltNames.Length && salt == null; i++) salt = InReach(saltNames[i]);
+            if (salt == null) return;
+            salt.SplitOff(1).Destroy();
+            saltDay = GenDate.DaysPassed; saltUsed = false;
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, -0.4f), Map, "Salt at the door", new Color(0.9f, 0.92f, 0.95f), 3.5f);
+        }
+        void SaltSoftens(ref float stars, ref string why)
+        {
+            if (saltDay != GenDate.DaysPassed || saltUsed || stars > 2f) return;
+            saltUsed = true;
+            stars = Mathf.Min(5f, stars + 0.5f);
+            why += ", though the salt at the door took the edge off it";
+        }
         // FIRST THROUGH THE DOOR
         public int freshDay = -1, firstInDay = -1;
         public Pawn firstIn;
@@ -11027,6 +11057,8 @@ namespace OpenSeas
             try { morningAfter = !rival && !feast && MorningAfter(diner, def); }      // THE REGULAR'S MORNING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the regular's morning: " + e, 81223844); }
             if (morningAfter) { stars = 5f; why += ", pale, over a bowl of stew the morning after"; }
+            try { if (!rival && !feast) SaltSoftens(ref stars, ref why); }      // SALT AT THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt softens: " + e, 81223850); }
             if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
@@ -11929,6 +11961,7 @@ if (BarProgress.FishOfDay != null)
             if (GrownHere) sb.AppendLine(grownBy + "'s grown cat is in a basket on the counter: a quarter star on every plate tonight.");
             if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
             if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
+            if (saltDay == GenDate.DaysPassed) sb.AppendLine(saltUsed ? "The salt at the door has done its work for today." : "Salt at the door: the day's first bad review will be half a star kinder.");      // SALT AT THE DOOR
             if (firstIn != null && firstInDay == GenDate.DaysPassed) sb.AppendLine("First through the door today: " + firstIn.LabelShort + (firstInUsed ? " (found everything fresh)." : " (half a star when they finish)."));      // FIRST THROUGH THE DOOR
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);

@@ -2141,3 +2141,24 @@ def framed_first():
 
 
 framed_first()
+
+def sea_salt():
+    # a shallow unglazed clay dish heaped with grey-white crystals of boiled sea salt, a few spilled beside it
+    S = 512; rnd = random.Random(442); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([70, 330, 450, 450], fill=(0, 0, 0, 70))
+    d.ellipse([70, 250, 442, 420], fill=(150, 92, 60, 255))
+    d.ellipse([88, 240, 424, 380], fill=(176, 112, 74, 255))
+    d.ellipse([110, 252, 402, 362], fill=(120, 74, 50, 255))
+    d.pieslice([118, 150, 394, 370], 180, 360, fill=(226, 228, 230, 255))
+    d.ellipse([112, 250, 400, 352], fill=(222, 224, 228, 255))
+    for k in range(260):
+        x, y = rnd.uniform(140, 372), rnd.uniform(170, 340)
+        if ((x - 256) / 125.0) ** 2 + ((y - 280) / 100.0) ** 2 > 1: continue
+        r = rnd.uniform(4, 10); c = rnd.choice([(246, 248, 250), (206, 210, 216), (236, 238, 242), (188, 194, 202)])
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=c + (255,))
+    for k in range(14):
+        x, y = rnd.uniform(380, 470), rnd.uniform(380, 440); r = rnd.uniform(4, 8)
+        d.polygon([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], fill=(236, 238, 242, 255))
+    img.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaSalt.png')
+
+sea_salt()

@@ -7711,4 +7711,48 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </subSounds>
   </SoundDef>
 
+
+  <!-- SALT AT THE DOOR (round 442). Sea salt boiled down at a stove; a pinch set by the door at opening softens the
+       day's first bad review (SushiBar.cs, SaltAtDoor / SaltSoftens). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SeaSalt</defName>
+    <label>sea salt</label>
+    <description>Grey-white crystals boiled out of sea water in a shallow pan and dried by the stove. A pinch of it set by a bar's door at opening keeps bad luck out, or so every sushi host believes: the day's first bad review is a little kinder for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SeaSalt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BoilSeaSalt</defName>
+    <label>boil down sea salt</label>
+    <description>Boil a pan of sea water down to its salt and dry it by the fire. Makes ten pinches of sea salt.</description>
+    <jobString>Boiling down sea salt.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>OS_Kitchen_Simmer</soundWorking>
+    <workAmount>1500</workAmount>
+    <products>
+      <OS_SeaSalt>10</OS_SeaSalt>
+    </products>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
