@@ -411,7 +411,7 @@ namespace OpenSeas
         public List<Pawn> WageStaff()
         {
             var list = new List<Pawn>();
-            Pawn[] roles = { host, apprentice, musician };
+            Pawn[] roles = { host, apprentice, musician, waiter };      // the waiter (BarTables.cs) is staff too
             for (int i = 0; i < roles.Length; i++) if (roles[i] != null && !list.Contains(roles[i])) list.Add(roles[i]);
             return list;
         }

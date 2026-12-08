@@ -526,7 +526,8 @@ namespace OpenSeas
                 for (int i = 0; i < free.Count && seat < 0; i++) if (first.CanReach(free[i], PathEndMode.OnCell, Danger.Some)) seat = i;
                 if (seat < 0) continue;
                 if (earlyIds.Remove(first.thingIDNumber)) earlySeated++;
-                if (SeatAtTable(first, free[seat])) free.RemoveAt(seat);
+                IntVec3 firstCell = free[seat];
+                if (SeatAtTable(first, firstCell)) { free.RemoveAt(seat); try { PartyAtTable(first, firstCell, free); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a party at one table: " + e, 81235001); } }
             }
             // then whoever is about
             for (int i = 0; i < free.Count; i++)
@@ -534,7 +535,8 @@ namespace OpenSeas
                 if (!Rand.Chance(chance)) continue;
                 Pawn guest = BarMap.Of(Map).PickGuest(this, free[i]);
                 if (guest == null) break;
-                if (!SeatAtTable(guest, free[i])) continue;
+                IntVec3 guestCell = free[i];
+                if (!SeatAtTable(guest, guestCell)) continue;
                 if (missed)
                 {
                     MoteMaker.ThrowText(guest.DrawPos, Map, "Missed the place", new Color(1f, 0.9f, 0.6f), 3.5f);
@@ -542,6 +544,7 @@ namespace OpenSeas
                 }
                 free.RemoveAt(i);
                 i--;
+                try { PartyAtTable(guest, guestCell, free); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a party at one table: " + e, 81235002); }
             }
             // every table taken: they queue, as at the counter
             if (free.Count == 0 && TableSeats().Count > 0 && queue.Count < QueueMost && Rand.Chance(chance * 0.5f))
