@@ -17,15 +17,15 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**State at round 730:** the cesspit runs to round 730. Below the unbottom there are new strata every ten rounds
+**State at round 731:** the cesspit runs to round 731. Below the unbottom there are new strata every ten rounds
 (lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 `PitStars.cs`, nursery 680
 `PitNursery.cs`, post office 690 `PitPost.cs`, fairground 700 `PitFair.cs`, menagerie 710 `PitMenagerie.cs`, finished
 in 719 with the last parade), each grown for nine rounds. The drowned railway station (`PitStation.cs`) was started in
 720: departures boards tell the hour the train comes in, once a dive; 721 added platform tickets (porter crabs hand them out, the guard shark punches them), 722 the tea room at four and a whistle fish kettle at the bar, 723 the night mail gives a mailbag and a season ticket, 724 riding the train with a ticket (souvenir snow globes), 725 ever-coal from coal eels (glows and warms a room at home), 726 turning a signal ray to green brings the train early, 727 lost luggage found by following a tail-lamp snail, 728 the station cat, finished in 729 with trainspotting (every station on the line, a framed map of the line) (ideas in Cesspit.md, round 720). (Check `PitBiomes.cs` for a key before planning a stratum:
 the salt cathedral and the upside-down sea already existed.) The drowned lighthouse (`PitLighthouse.cs`) was started in 730: spiral stairs
-going down to the lamp, whose beam dazzles the hunters once a dive; grow it in 731-739. Next is the drowned lido at 740 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a rare, a PitHunt
+going down to the lamp, whose beam dazzles the hunters once a dive; 731 the keeper's log (an entry a dive, read at home); grow it in 732-739. Next is the drowned lido at 740 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a rare, a PitHunt
 hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc). Free ErrorOnce ids start at
-81224120.
+81224122.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it

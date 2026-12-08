@@ -9,6 +9,11 @@
 //    the lamp, once a dive each (sawLamp): "went down to the lamp" (+4). The first time in a dive (lampDazzled), the
 //    beam goes round the whole layer: every wild hunter on it is dazzled (stunned, Dazzle ticks) and turns off
 //    whoever it was after, and the message says so.
+//  - THE KEEPER'S LOG (round 731). Every first descent to the lamp in a dive writes an entry in the keeper's log
+//    (PitLog.keeperLog), in the keeper's hand: the date, the hour, who came down, how many were dazzled, and a remark
+//    (Remarks). The first entry ever brings the logbook home (OS_PitKeeperLog, beside the diver): read at home
+//    (CompUseEffect_PitKeeperLog) it shows every entry, the last one always the latest dive, and the reader is "read the
+//    keeper's log" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +27,13 @@ namespace OpenSeas
         public const string Key = "Lighthouse", StairDef = "OS_PitFeature_SpiralStair", KeeperDef = "Fish_Pit_Lightkeeper";
         public const float Reach = 1.5f;
         public const int DownLooks = 2, Dazzle = 900;
+        public const string LogDef = "OS_PitKeeperLog";
+        static readonly string[] Remarks = {
+            "Lamp lit and turning. Glass clean.", "Wick trimmed. Oil enough.", "Fog none. Sea over everything, as usual.",
+            "No ships. There are never ships.", "Something large passed the rock at the third hour; I did not look.",
+            "The stairs are one step longer than yesterday. I counted.", "Visitor polite. Wiped feet.", "Glass cleaned twice. It is always the outside.",
+            "A wrecker's light seen to the north. Ignored it. Lamp is the only true light here.", "Wrote to the Board again. No reply.",
+            "Foghorns lowing all morning. No fog.", "Keeper well. Keeper is always well." };
 
         public static void Tick(Map map)
         {
@@ -52,8 +64,44 @@ namespace OpenSeas
                     mem.lampDazzled = true;
                     dazzled = Beam(map);
                 }
+                if (dazzled > 0 || !mem.lampLogged)
+                {
+                    mem.lampLogged = true;
+                    try { Write(p, map, dazzled); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's log: " + e, 81224120); }
+                }
                 Messages.Message(p.LabelShort + " has gone down a spiral stair in the drowned lighthouse, round and round, down, not up, to the bottom, and there is the lamp: lit, behind its great ringed glass, turning, slowly." + (dazzled > 0 ? " Its beam went out over the whole layer and round, and everything that hunts out there stopped dead in it, dazzled (" + dazzled + ")." : mem.lampDazzled ? " Its beam goes over them and away." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the keeper's log (round 731)
+        static void Write(Pawn p, Map map, int dazzled)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            Map home = CesspitDiving.Surface();
+            string date;
+            try { date = GenDate.DateFullStringAt(Find.TickManager.TicksAbs, Find.WorldGrid.LongLatOf((home ?? map).Tile)); }
+            catch (Exception) { date = "Day " + (GenDate.DaysPassed + 1); }
+            int h = GenLocalDate.HourOfDay(map);
+            string entry = date + ", " + (h < 10 ? "0" : "") + h + ":00. " + p.LabelShort + " came down the stair. "
+                + (dazzled > 0 ? dazzled + (dazzled == 1 ? " beast" : " beasts") + " in the beam. " : "")
+                + Remarks[Rand.Range(0, Remarks.Length)];
+            bool first = log.keeperLog.Count == 0;
+            log.keeperLog.Add(entry);
+            if (!first) { Messages.Message("In the drowned lighthouse, the keeper's log has a new entry, in the keeper's hand, though nobody saw the keeper: \"" + entry + "\"", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LogDef);
+            if (def == null) return;
+            Thing book = ThingMaker.MakeThing(def);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(book)) GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("The keeper's log", "At the bottom of the stair in the drowned lighthouse, on a shelf by the lamp, under a brass weight, was a logbook, open, and the ink on the last line still wet:\n\n\"" + entry + "\"\n\n" + p.LabelShort + " has it. Every time anyone goes down to the lamp, there will be another entry, in the same hand, though nobody sees who writes them. It can be read at home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        public static string LogText()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.keeperLog.Count == 0) return "The log is blank.";
+            return "THE LOG OF THE LIGHT\n\n" + string.Join("\n\n", log.keeperLog.ToArray());
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -79,6 +127,21 @@ namespace OpenSeas
                 n++;
             }
             return n;
+        }
+    }
+
+    // Reading the keeper's log at home (round 731).
+    public class CompUseEffect_PitKeeperLog : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                PitThoughts.Give(usedBy, "OS_PitThought_KeeperLog");
+                if (usedBy.Faction == Faction.OfPlayer) Find.WindowStack.Add(new Dialog_MessageBox(usedBy.LabelShort + " reads the keeper's log:\n\n" + PitLighthouse.LogText(), null, null, null, null, "The keeper's log"));
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the keeper's log: " + e, 81224121); }
         }
     }
 }

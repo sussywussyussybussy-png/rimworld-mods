@@ -1689,6 +1689,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_KeeperLog</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the keeper's log</label>
+        <description>I read the drowned lighthouse keeper's log. Every entry the same neat hand. Lamp lit and turning. The last entry is the last time one of us went down there, and it has us in it. Comforting, somehow. Somebody is keeping the light.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -11162,6 +11174,39 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <compClass>OpenSeas.CompUseEffect_PitTrunk</compClass>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+  <!-- round 731: the drowned lighthouse keeper's log (PitLighthouse) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKeeperLog</defName>
+    <label>keeper's log</label>
+    <description>A thick logbook bound in dark green cloth with a red spine, THE LOG OF THE LIGHT on the cover in faded gold, from a shelf by the lamp at the bottom of the drowned lighthouse's stair. Its pages are dry. Every time a diver goes down to the lamp a new entry appears in it, in the same neat hand, though nobody sees who writes them.\n\nRead at home, it shows every entry.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperLog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.8</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Read the keeper's log</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitKeeperLog</compClass>
+      </li>
     </comps>
   </ThingDef>
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
