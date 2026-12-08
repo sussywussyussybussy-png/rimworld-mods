@@ -113,8 +113,9 @@ What it means for the build:
     seal, whale, long-necked reptile, sea scorpion, ammonite, serpent), and animal defs that are not fish items.
 17. ~~**Hostile life**~~ Done in round 534.: hunters that attack divers on sight (permanent manhunters by roster), and carnivores that
     hunt the other life.
-18. **The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
-    city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
+18. ~~**The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
+    city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.~~ Done in rounds 536 and 544 to 547 (two by day and two by night in each).
+23. **Second creatures for the twelve deep biomes** (layers 5 to 8), day and night, a few rounds.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -227,6 +228,8 @@ What it means for the build:
 - The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
 - Box jelly stings as a real hediff that slows the heart, treated with vinegar (an Open Seas condiment).
 - Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.
+- The scaly-foot snail's iron scales as a harvest that can be smelted, a little steel from the pit.
+- The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
 
 ## Done
 
@@ -446,3 +449,11 @@ The amber trench gets the anomalocaris by day, the hunter of the first seas. By 
 The aurora shelf gets the beluga by day. By night it gets the aurora orca, whose white patches glow green, and which hunts divers.
 Art: two new body plans, the ocean sunfish and the anomalocaris. The whale can now be drawn plain, with eye patches and a tall dorsal fin, and the shark can have a long snout.
 A check over every biome finds no creature in both the day and night lists. Every biome of layers 1 to 3 now has at least two of each.
+
+### Round 547, Second creatures for the lava, the tar and the sulphur
+A second day creature and a second night creature for the lava gardens, the tar pits and the sulphur springs, all drawn.
+The lava gardens get the ember isopod by day, a giant sea-woodlouse with glowing seams. By night they get the magma wyrm, a red-banded serpent that hunts divers.
+The tar pits get the pitch conch by day, a glossy black snail. By night they get the basilosaurus, an early serpent-thin whale that hunts divers.
+The sulphur springs get the sulphur slug by day, a yellow sea slug. By night they get the scaly-foot snail, which wears iron.
+Art: three new body plans, the isopod, the sea slug and the snail.
+Item 18 is done: every season's biome in layers 1 to 4 has two creatures by day and two by night. Item 23 is added for the deep biomes.

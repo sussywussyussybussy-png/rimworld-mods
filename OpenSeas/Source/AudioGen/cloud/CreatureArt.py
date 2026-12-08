@@ -1016,6 +1016,87 @@ ICHTHYOSAUR = dict(skin=C('5a6e8a'), belly=C('d8dce4'), snout=True)
 BELUGA = dict(skin=C('e8eef2'), belly=C('f6f8fa'), plain=True)
 AURORA_ORCA = dict(skin=C('141820'), belly=C('e8f0ec'), plain=True, patch=C('c8ffe0'), dorsal=True, stars=C('6dffb0'))
 
+# ---- a giant isopod, from above (round 547): a plated oval, seven pairs of short legs, a fan of a tail, long feelers
+def isopod_top(p, shell=C('c8b8a0'), leg=C('a89880'), seam=None, glow=None):
+    seam = seam or dim(shell, 0.3)
+    for k in range(7):
+        y = 0.4 - k * 0.13
+        for s in (-1, 1):
+            p.part(tube([(s * 0.26, y), (s * 0.42, y - 0.04), (s * 0.48, y - 0.1)], [0.03, 0.025, 0.012]), leg, rim=0.05)
+    for s in (-1, 1):
+        p.part(ell(s * 0.12, -0.76, 0.09, 0.05, s * 0.5), dim(shell, 0.1), rim=0.05)
+        p.line([(s * 0.1, 0.72), (s * 0.24, 0.86), (s * 0.36, 0.98)], leg, 5)
+    def deco(d, p):
+        for k in range(9):
+            y = 0.5 - k * 0.13
+            p.line([(-0.36, y), (-0.2, y + 0.03), (0.2, y + 0.03), (0.36, y)], seam, 6, d)
+    p.part(ell(0, -0.04, 0.37, 0.7), shell, deco)
+    p.part(ell(0, 0.66, 0.24, 0.1), lit(shell, 0.08))
+    for s in (-1, 1):
+        p.part(ell(s * 0.17, 0.64, 0.05, 0.03), C('1a1a1e'), shade=False)
+    if glow:
+        for k in range(9):
+            y = 0.5 - k * 0.13
+            for s in (-1, 1):
+                p.shine(s * 0.33, y, 0.014, glow)
+
+# ---- a sea slug, from above (round 547): a soft body edged in colour, rows of finger-like gills along the back
+def nudibranch_top(p, body=C('f2d84a'), cerata=C('f08a2a'), tip=C('fff4c0'), edge=C('ffffff')):
+    for s in (-1, 1):
+        p.part(tube([(s * 0.06, 0.66), (s * 0.08, 0.78), (s * 0.1, 0.88)], [0.035, 0.03, 0.02]), dim(cerata, 0.1), rim=0.05)
+    def deco(d, p):
+        d.polygon(p.Q(ell(0, 0, 0.22, 0.72)), outline=edge, width=8)
+    p.part(ell(0, 0, 0.24, 0.74), body, deco)
+    for k in range(8):
+        y = 0.46 - k * 0.12
+        for s in (-1, 1):
+            for j in range(2):
+                x = s * (0.06 + j * 0.08)
+                p.part(ell(x, y, 0.04, 0.07, s * 0.3), cerata, rim=0.05)
+                p.dot(x, y + 0.05, 0.018, tip)
+    for k in range(5):
+        a = -0.8 + k * 0.4
+        p.line([(0, -0.62), (0.12 * math.sin(a), -0.62 - 0.14 * math.cos(a))], tip, 5)
+
+# ---- a sea snail (round 547): a coiled shell on a long foot, two feelers; a scaled foot for the one that wears iron
+def snail_side(p, shell=C('2a2622'), foot=C('d8702a'), band=None, scales=None):
+    foot_pts = spindle(-0.78, 0.78, lambda t: 0.08 * hump(t, 0.7, 0.6) + 0.01, lambda t: 0.1 * hump(t, 0.6, 0.6) + 0.01)
+    p.part(move(foot_pts, 0, 0.42), foot)
+    for s in (0.0, 0.05):
+        p.part(tube([(0.62, 0.36), (0.72 + s, 0.16), (0.78 + s, 0.04)], [0.03, 0.022, 0.014]), dim(foot, 0.1), rim=0.05)
+        p.dot(0.78 + s, 0.03, 0.02, OL)
+    if scales:
+        for k in range(10):
+            x = -0.62 + k * 0.12
+            p.part(ell(x, 0.4, 0.06, 0.05), scales, rim=0.05)
+    def deco(d, p):
+        pts = [(-0.05 + 0.42 * (1 - t) * math.cos(t * 12.0), -0.05 + 0.42 * (1 - t) * math.sin(t * 12.0)) for t in [i / 80.0 for i in range(81)]]
+        p.line(pts, lit(shell, 0.25), 7, d)
+        if band:
+            p.line([(-0.46, 0.05), (-0.2, -0.3), (0.2, -0.38), (0.36, -0.1)], band, 10, d)
+    p.part(ell(-0.05, -0.05, 0.46, 0.44), shell, deco)
+
+def snail_top(p, shell=C('2a2622'), foot=C('d8702a'), band=None, scales=None):
+    p.part(ell(0, 0.05, 0.22, 0.78), foot)
+    for s in (-1, 1):
+        p.part(tube([(s * 0.06, 0.74), (s * 0.12, 0.88), (s * 0.16, 0.98)], [0.03, 0.022, 0.014]), dim(foot, 0.1), rim=0.05)
+        if scales:
+            for k in range(8):
+                p.part(ell(s * 0.2, 0.5 - k * 0.14, 0.05, 0.06), scales, rim=0.05)
+    def deco(d, p):
+        pts = [(0.42 * (1 - t) * math.cos(t * 12.0), -0.1 + 0.42 * (1 - t) * math.sin(t * 12.0)) for t in [i / 80.0 for i in range(81)]]
+        p.line(pts, lit(shell, 0.25), 7, d)
+        if band:
+            p.line([(-0.3, -0.42), (0.0, -0.5), (0.3, -0.42)], band, 10, d)
+    p.part(ell(0, -0.1, 0.46, 0.46), shell, deco)
+
+EMBER_ISOPOD = dict(shell=C('3a2a26'), leg=C('2a1e1a'), seam=C('ff6a20'), glow=C('ffa040'))
+MAGMA_WYRM = dict(body=C('2a1a14'), band=C('c8401a'), crest=C('ff7a2a'), iris=C('ffe070'), glow=C('ff8a30'))
+PITCH_CONCH = dict(shell=C('1a1816'), foot=C('c8682a'), band=C('4a3a2a'))
+BASILOSAURUS = dict(body=C('6a6050'), band=C('4e4638'), crest=C('8a7e6a'), iris=C('e8d8a0'), spots=False)
+SULPHUR_SLUG = dict(body=C('f4dc3a'), cerata=C('f07a1a'), tip=C('fff6c8'), edge=C('ffffff'))
+SCALY_FOOT = dict(shell=C('5a5a62'), foot=C('c8301e'), band=C('8a8a94'), scales=C('3a3a42'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1088,6 +1169,12 @@ ALL = {
     'Fish_Pit_Ichthyosaur': (lambda p: shark_top(p, **ICHTHYOSAUR), lambda p: shark_side(p, **ICHTHYOSAUR)),
     'Fish_Pit_Beluga': (lambda p: mourningwhale_top(p, **BELUGA), lambda p: mourningwhale_side(p, **BELUGA)),
     'Fish_Pit_AuroraOrca': (lambda p: mourningwhale_top(p, **AURORA_ORCA), lambda p: mourningwhale_side(p, **AURORA_ORCA)),
+    'Fish_Pit_EmberIsopod': (lambda p: isopod_top(p, **EMBER_ISOPOD), None),
+    'Fish_Pit_MagmaWyrm': (lambda p: rimeserpent(p, False, **MAGMA_WYRM), lambda p: rimeserpent(p, True, **MAGMA_WYRM)),
+    'Fish_Pit_PitchConch': (lambda p: snail_top(p, **PITCH_CONCH), lambda p: snail_side(p, **PITCH_CONCH)),
+    'Fish_Pit_Basilosaurus': (lambda p: rimeserpent(p, False, **BASILOSAURUS), lambda p: rimeserpent(p, True, **BASILOSAURUS)),
+    'Fish_Pit_SulphurSlug': (lambda p: nudibranch_top(p, **SULPHUR_SLUG), None),
+    'Fish_Pit_ScalyFoot': (lambda p: snail_top(p, **SCALY_FOOT), lambda p: snail_side(p, **SCALY_FOOT)),
 }
 
 def render(name):

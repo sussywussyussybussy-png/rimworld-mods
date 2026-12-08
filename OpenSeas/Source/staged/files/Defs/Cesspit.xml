@@ -3192,6 +3192,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EmberIsopod</defName>
+    <label>ember isopod</label>
+    <description>A giant woodlouse of the sea, as long as an arm, plated in black with seams that glow orange from the heat it lives in. By day it trundles over the lava gardens eating what the heat has cooked.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberIsopod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MagmaWyrm</defName>
+    <label>magma wyrm</label>
+    <description>A black sea serpent banded in glowing red, that sleeps in the lava's cracks by day and swims out at night hot enough to boil the water around it. It hunts divers, and its bite burns.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MagmaWyrm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PitchConch</defName>
+    <label>pitch conch</label>
+    <description>A sea snail with a shell as black and glossy as the tar it lives in, and an orange foot. By day it slides over the tar pits without sticking, grazing whatever is caught there.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PitchConch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Basilosaurus</defName>
+    <label>basilosaurus</label>
+    <description>A whale from before whales were whale-shaped: as long and thin as a serpent, with tiny back legs and a long-toothed jaw. It hunts the tar pits at night, and anything that is stuck is easy.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Basilosaurus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SulphurSlug</defName>
+    <label>sulphur slug</label>
+    <description>A sea slug as yellow as the crusts it crawls on, frilled with orange fingers along its back, each tipped with the stings it takes from what it eats. Very pretty, and nothing touches it twice.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurSlug</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ScalyFoot</defName>
+    <label>scaly-foot snail</label>
+    <description>A snail that wears iron: a shell plated with metal and a red foot covered in iron scales, grown from the springs it lives on. It comes out at night, and steel struggles to get through it.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScalyFoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
