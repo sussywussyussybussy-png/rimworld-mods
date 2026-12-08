@@ -7822,4 +7822,14 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </researchPrerequisites>
   </ThingDef>
 
+
+  <!-- OUTING, ACTED OUT (round 448; Building_SushiBar.Outing, JobDriver_StaffFish): the two stand at the water with rods. -->
+  <JobDef>
+    <defName>OS_StaffFish</defName>
+    <driverClass>OpenSeas.JobDriver_StaffFish</driverClass>
+    <reportString>out fishing on the day off.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+
 </Defs>

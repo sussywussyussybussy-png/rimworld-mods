@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// OUTING, ACTED OUT (ShoreFor, OS_StaffFish, JobDriver_StaffFish; in Outing). The staff outing is no longer taken
+// as done: the host and the apprentice walk to the nearest spot of shore (a standable cell beside water, within
+// fifty cells of the bar, that both can reach) and stand there side by side, facing the water, until the four hours
+// are up, with now and then a word or a "Bite!" over their heads, and a little recreation all the while. With no
+// water in reach the outing happens off the map, as before. Drafting either of them, or a raid, ends their part
+// early; the catch still comes back.
+//
 // THE ONE THAT GOT AWAY (storyUntil, storyFish; in OutingBack; StoryOn in the tip and the review). One staff outing
 // in five (STAFF OUTING) comes back with nothing: no fish, no fish of the day, only a story of the one that got away,
 // and it gets bigger every time it is told. For seven days after, a diner served while the host is at the post tips
@@ -5871,6 +5878,60 @@ namespace OpenSeas
                 if (th != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th, two[1 - i]);
             }
             Messages.Message(host.LabelShort + " and " + apprentice.LabelShort + " of " + Label + " are taking rods to the water on their day off. What they catch will be at the bar in four hours.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            try       // OUTING, ACTED OUT
+            {
+                IntVec3 a, b, wa, wb;
+                JobDef fishDef = DefDatabase<JobDef>.GetNamedSilentFail("OS_StaffFish");
+                if (fishDef != null && ShoreFor(out a, out wa, out b, out wb))
+                {
+                    host.jobs.StartJob(JobMaker.MakeJob(fishDef, this, a, wa), JobCondition.InterruptForced, null, false, true);
+                    apprentice.jobs.StartJob(JobMaker.MakeJob(fishDef, this, b, wb), JobCondition.InterruptForced, null, false, true);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the outing, acted out: " + e, 81223858); }
+        }
+
+        // OUTING, ACTED OUT: two shore cells side by side (each beside water) that host and apprentice can both reach
+        static bool Watery(IntVec3 c, Map m)
+        {
+            if (!c.InBounds(m)) return false;
+            TerrainDef t = c.GetTerrain(m);
+            return t != null && t.IsWater;
+        }
+        bool WaterBeside(IntVec3 c, out IntVec3 water)
+        {
+            water = IntVec3.Invalid;
+            for (int k = 0; k < 4; k++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[k];
+                if (Watery(n, Map)) { water = n; return true; }
+            }
+            return false;
+        }
+        bool Shore(IntVec3 c)
+        {
+            return c.InBounds(Map) && !Watery(c, Map) && c.Standable(Map) && !c.Fogged(Map) && c.GetFirstPawn(Map) == null;
+        }
+        bool ShoreFor(out IntVec3 a, out IntVec3 wa, out IntVec3 b, out IntVec3 wb)
+        {
+            a = b = wa = wb = IntVec3.Invalid;
+            int n = GenRadial.NumCellsInRadius(Mathf.Min(50f, GenRadial.MaxRadialPatternRadius - 1f));
+            for (int i = 0; i < n; i++)
+            {
+                IntVec3 c = Position + GenRadial.RadialPattern[i];
+                if (!Shore(c) || !WaterBeside(c, out wa)) continue;
+                if (!host.CanReach(c, PathEndMode.OnCell, Danger.Some) || !apprentice.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                for (int k = 0; k < 8; k++)
+                {
+                    IntVec3 d = c + GenAdj.AdjacentCells[k];
+                    if (!Shore(d) || !WaterBeside(d, out wb)) continue;
+                    a = c; b = d;
+                    return true;
+                }
+                a = c; b = c; wb = wa;          // only one spot: they share it
+                return true;
+            }
+            return false;
         }
 
         void OutingBack()
@@ -15444,6 +15505,33 @@ if (!DrawStars(bar, screen))
             play.defaultCompleteMode = ToilCompleteMode.Never;
             play.handlingFacing = true;
             yield return play;
+        }
+    }
+
+    // OUTING, ACTED OUT: stand on the shore (target B) facing the water (target C) until the bar's outing is back.
+    public class JobDriver_StaffFish : JobDriver
+    {
+        static readonly string[] words = { "Shh", "Bite!", "Nothing", "Was that one?", "Patience", "Ha!", "Cast again", "Lovely day for it" };
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed) { return true; }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            Toil fish = ToilMaker.MakeToil("OS_StaffFish");
+            fish.tickAction = delegate
+            {
+                Building_SushiBar bar = job.targetA.Thing as Building_SushiBar;
+                if (bar == null || bar.outBack < 0 || Find.TickManager.TicksGame >= bar.outBack) { EndJobWith(JobCondition.Succeeded); return; }
+                pawn.rotationTracker.FaceCell(job.targetC.Cell);
+                if (pawn.needs != null && pawn.needs.joy != null) pawn.needs.joy.GainJoy(0.00008f, JoyKindDefOf.Meditative);
+                if (pawn.IsHashIntervalTick(900) && pawn.Map != null)
+                    MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, words[Rand.Range(0, words.Length)], new Color(0.8f, 0.9f, 1f), 3f);
+            };
+            fish.defaultCompleteMode = ToilCompleteMode.Never;
+            fish.handlingFacing = true;
+            yield return fish;
         }
     }
 
