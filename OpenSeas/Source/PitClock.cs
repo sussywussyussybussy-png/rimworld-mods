@@ -28,6 +28,12 @@
 //    hourglass at home (OS_PitHourglass, Misc, once the cesspit is known), brass-framed, taller than a colonist. Its
 //    command turns it over: the last hour unhappens for every colonist on the map (wounds under an hour old gone), and
 //    then the sand must run through, fifteen days, before it can be turned again (Building_PitHourglass.turned).
+//  - UNDER THE PENDULUM (round 665, Pendulum). By day, a diver who stands within two and a half steps of a pendulum ray
+//    as it swings, three looks running, is mesmerised: they sleep on their feet for what feels like a second, and
+//    wake fully rested ("slept under the pendulum", +3), and a message says they lost an hour somewhere. Once a dive
+//    (PitMapMemory.mesmerised; the count, swung, resets if they step away).
+//  - CLICK, CLICK, CLICK. At night a ratchet shark that is hunting clicks as it comes (a mote now and then), so a diver
+//    can hear it coming.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -55,6 +61,8 @@ namespace OpenSeas
             Cuckoos(map, mem);
             try { Grandfather(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather: " + e, 81224055); }
+            try { Pendulum(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] under the pendulum: " + e, 81224058); }
             if (mem.strikes >= MaxStrikes) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
             if (def == null) return;
@@ -134,6 +142,41 @@ namespace OpenSeas
                 MoteMaker.ThrowText(g.DrawPos, map, "*nods*", 3f);
                 Messages.Message("The grandfather has come slowly over to " + p.LabelShort + ", and looked at them for a long time, the way you look at someone who has wound your clock for you. Then he coughed up a gold pocket watch, still going, and pushed it over to them with his nose. It will stop time once, at home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        public const string PendulumDef = "Fish_Pit_PendulumRay", RatchetDef = "Fish_Pit_RatchetShark";
+
+        // by day the pendulum ray swings and a diver under it is mesmerised; at night the ratchet shark clicks (round 665)
+        static void Pendulum(Map map, PitMapMemory mem)
+        {
+            bool night = PitBiomes.NightNow();
+            var rays = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Fish == null) continue;
+                if (!night && f.Fish.defName == PendulumDef && !f.Downed) rays.Add(f);
+                if (night && f.Fish.defName == RatchetDef && (f.MentalStateDef == MentalStateDefOf.Manhunter || f.MentalStateDef == MentalStateDefOf.ManhunterPermanent) && Rand.Chance(0.5f))
+                    MoteMaker.ThrowText(f.DrawPos, map, "click, click", 2f);
+            }
+            if (night) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.mesmerised.Contains(p.thingIDNumber)) continue;
+                bool under = false;
+                for (int i = 0; i < rays.Count && !under; i++) under = rays[i].Position.InHorDistOf(p.Position, 2.5f);
+                if (!under) { mem.swung.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.swung.TryGetValue(p.thingIDNumber, out n);
+                mem.swung[p.thingIDNumber] = ++n;
+                if (n < 3) { MoteMaker.ThrowText(p.DrawPos, map, "...", 2f); continue; }
+                mem.swung.Remove(p.thingIDNumber);
+                mem.mesmerised.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = 1f;
+                PitThoughts.Give(p, "OS_PitThought_Pendulum");
+                MoteMaker.ThrowText(p.DrawPos, map, "*wakes with a start*", 3f);
+                Messages.Message(p.LabelShort + " has been standing under a pendulum ray, watching it swing, side to side, side to side, and has slept on their feet for what felt like a second. They are wide awake and fully rested. They are not sure where the hour went.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

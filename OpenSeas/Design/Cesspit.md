@@ -487,6 +487,7 @@ What it means for the build:
 - Hourglass sand poured on a crop to give it back the hour of growth a blight took.
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
+- A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
 
 ## Done
 
@@ -1324,3 +1325,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 664, The great hourglass
 - The great hourglass (OS_PitHourglass, new building and art, Misc tab, hidden until the cesspit is unlocked, minifiable): 10 hourglass sand and 40 steel; Beauty 10.
 - Its "Turn the hourglass" command (Building_PitHourglass, ErrorOnce 81224057): every wound less than an hour old on every colonist on the map is gone; a message counts them. Then it is disabled for fifteen days while the sand runs (saved; the inspect pane and the disabled reason say how long).
+
+### Round 665, Under the pendulum
+- Under the pendulum (PitClock.Pendulum, ErrorOnce 81224058): by day, a diver within two and a half steps of a pendulum ray for three looks running is mesmerised ("..." motes while it builds): rest set to full, "slept under the pendulum" (+3 for a day), a message. Once a dive per diver (PitMapMemory.mesmerised; the count resets if they step away, swung).
+- Click, click: at night a hunting ratchet shark throws "click, click" motes now and then, so divers can hear it coming.
