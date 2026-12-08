@@ -124,6 +124,7 @@ What it means for the build:
     Round 559: the bone choir, the mirror floor and the unbottom too: every spring biome from layer 3 down has three of each.
     Round 562: the drowned garden and the glass forest have three by night too, so every spring biome has three of
     each; the blazing reef (summer) has three of each as well. The other summer, autumn and winter biomes are next.
+    Round 563: the sunken city, the jellyfish bloom and the lava gardens (summer) have three of each.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -270,6 +271,9 @@ What it means for the build:
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 - Firefly squid nights: on the drowned garden, a night with a big firefly squid swarm lights the layer a little (a faint blue glow on the floor) and gives divers a "saw the sea sparkle" thought.
 - Clown triggerfish nests: by day a triggerfish guards a small sand ring; a diver who steps into it is bitten even though it is not a hunter.
+- Leatherbacks really eat jellies: at night a leatherback near a jelly (lantern jelly, lion's mane, box jelly, man o' war) eats it, with the game's own predator hunt.
+- Pumice puffer as a cooking risk: a dish of it made by a cook below skill 10 has a chance of food poisoning for everyone who eats it.
+- A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 
 ## Done
 
@@ -597,3 +601,9 @@ The drowned garden at night: firefly squid (finger-long squid covered in blue li
 The glass forest at night: flashlightfish (small black fish with lidded lights under their eyes that blink among the spires).
 The blazing reef: clown triggerfish by day (black with white spots, a yellow back and an orange mouth; they guard their patch and bite) and bobbit worms at night (worms two people long buried in the sand with their jaws up).
 The bobbit worm is an ambusher (PitAmbush.cs): hidden and still in the sand, a warning ("Some of the weed near Ana is not moving with the water."), and a strike with a stun at 1 cell by day, 2 at night.
+
+### Round 563, Thirds: the sunken city, the jellyfish bloom and the lava gardens fill out
+Thirds for three summer biomes: each now has three creatures by day and three by night.
+The sunken city: sergeant majors (little barred fish that guard their eggs on the walls by day, darting at divers) and spanish dancers (red sea slugs that dance up and down the streets at night).
+The jellyfish bloom: men o' war (blue-purple floating colonies with ship-long stinging threads, by day) and leatherbacks (the biggest turtles, that come in at night to eat the jellies, stings and all).
+The lava gardens: pumice puffers (rough grey puffers floating over the hot cracks by day; only a skilled cook should cut one) and obsidian rays (black glass rays with glowing orange cracks that slash divers with their tails at night; hunters at 3 cells by day, 6 at night).

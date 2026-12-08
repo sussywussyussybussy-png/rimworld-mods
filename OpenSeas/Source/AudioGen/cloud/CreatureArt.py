@@ -1420,6 +1420,14 @@ FLASHLIGHTFISH = dict(skin=C('1a1c24'), belly=C('2a2c34'), eye=C('d0ffe8'), ligh
 CLOWN_TRIGGER = dict(skin=C('1a1a1e'), belly=C('f4f4f0'), fin=C('f0c830'), spots=C('f4f4f0'), beak=C('f07a2a'))
 BOBBIT_WORM = dict(body=C('8a5a3a'), band=C('c8a040'), crest=C('a0703a'), iris=C('101010'), spots=True)
 
+# ---- thirds for the summer layers (round 563)
+SERGEANT_MAJOR = dict(skin=C('e8d040'), belly=C('e8ecf0'), fin=C('c8b040'), stripes=[C('e8d040'), C('1a1a1e'), C('e8d040'), C('1a1a1e'), C('e8d040'), C('1a1a1e'), C('e8d040')])
+SPANISH_DANCER = dict(body=C('d82a3a'), cerata=C('f05060'), tip=C('ffffff'), edge=C('ffffff'))
+MAN_O_WAR = dict(bell=C('8a70e8', 190), thread=(80, 120, 255, 170), arm=C('5a4ac8', 200), canal=(200, 160, 255, 200), gonad=(255, 120, 200, 200), core=C('c0a0ff'))
+def leatherback_top(p): frostshell_top(p, C('2a2c30'), C('3a3c42'), (90, 94, 100, 255), (230, 230, 235, 220))
+PUMICE_FISH = dict(skin=C('a8a49c'), belly=C('d8d4cc'), fin=C('8a8680'), spots=C('6a665e'))
+OBSIDIAN_RAY = dict(skin=C('1a1a20'), belly=C('2a2a30'), spot=C('ff8a2a'), glow=C('ff7a1a'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1562,6 +1570,12 @@ ALL = {
     'Fish_Pit_Flashlightfish': (lambda p: bonyfish_top(p, **FLASHLIGHTFISH), lambda p: bonyfish_side(p, **FLASHLIGHTFISH)),
     'Fish_Pit_ClownTrigger': (lambda p: bonyfish_top(p, **CLOWN_TRIGGER), lambda p: bonyfish_side(p, **CLOWN_TRIGGER)),
     'Fish_Pit_BobbitWorm': (lambda p: rimeserpent(p, False, **BOBBIT_WORM), lambda p: rimeserpent(p, True, **BOBBIT_WORM)),
+    'Fish_Pit_SergeantMajor': (lambda p: bonyfish_top(p, **SERGEANT_MAJOR), lambda p: bonyfish_side(p, **SERGEANT_MAJOR)),
+    'Fish_Pit_SpanishDancer': (lambda p: nudibranch_top(p, **SPANISH_DANCER), None),
+    'Fish_Pit_ManOWar': (lambda p: lanternjelly_top(p, **MAN_O_WAR), lambda p: lanternjelly_side(p, **MAN_O_WAR)),
+    'Fish_Pit_Leatherback': (leatherback_top, None),
+    'Fish_Pit_PumiceFish': (lambda p: bonyfish_top(p, **PUMICE_FISH), lambda p: bonyfish_side(p, **PUMICE_FISH)),
+    'Fish_Pit_ObsidianRay': (lambda p: ray_top(p, **OBSIDIAN_RAY), None),
 }
 
 def render(name):

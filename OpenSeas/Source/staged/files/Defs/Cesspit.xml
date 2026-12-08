@@ -4048,6 +4048,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SergeantMajor</defName>
+    <label>sergeant major</label>
+    <description>A little yellow and silver fish with five black bars down its side, like a soldier's stripes. By day in the sunken city they lay their eggs on the walls in purple patches and guard them, darting at anything that comes near, divers too.\n\nFound nowhere but the cesspit. Small and sweet; fried by the dozen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SergeantMajor</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpanishDancer</defName>
+    <label>spanish dancer</label>
+    <description>A sea slug as big as a hand, red as a flamenco skirt with a white hem. By night it comes out of the sunken city's doorways and swims slowly up and down the streets, its whole body rippling like a dancer's skirt.\n\nFound nowhere but the cesspit. Bitter, and nobody eats it twice; it is caught to be watched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpanishDancer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ManOWar</defName>
+    <label>man o' war</label>
+    <description>Not one animal but a colony of them, under a blue-purple float like a sail. It drifts across the jellyfish bloom by day trailing blue threads longer than a ship, and its sting is the worst in the bloom.\n\nFound nowhere but the cesspit. Not for eating. The float is dried for a pretty blue lamp shade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ManOWar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Leatherback</defName>
+    <label>leatherback</label>
+    <description>The biggest turtle there is, with no shell plates but a ridged black leather back spotted white, and a throat lined with spines pointing down. It comes into the jellyfish bloom at night and eats jellyfish all night long, stings and all.\n\nFound nowhere but the cesspit. Dark, oily meat with a taste of the jellies it has eaten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Leatherback</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PumiceFish</defName>
+    <label>pumice puffer</label>
+    <description>A puffer of light grey, rough as pumice and as full of holes, that floats in the lava gardens by day over the hot cracks without ever getting cooked. Frightened, it swells up and floats to the top of whatever water it is in.\n\nFound nowhere but the cesspit. Only for a skilled cook; badly cut, it is poison. Well cut, it tastes of smoke.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PumiceFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ObsidianRay</defName>
+    <label>obsidian ray</label>
+    <description>A ray of black glass with cracks of orange light running all through it, that glides over the lava gardens at night like a piece of the floor that came loose. Its tail is a shard of obsidian, sharp as a knife, and it uses it on divers.\n\nFound nowhere but the cesspit. The meat under the glass is white and hot, and keeps warm on the plate a long while.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ObsidianRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
