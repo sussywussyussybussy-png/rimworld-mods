@@ -220,6 +220,13 @@ namespace OpenSeas
                 case "Fish_Pit_Megalodon": return T(5.0f, 6.5f, 5.0f, 1, 1, true, 1.0f, 30f, FishGrade.Harpoon, "The great prehistoric shark, scarred, longer than a whale; it comes to the whale fall at night and eats anything there, divers included.");
                 case "Fish_Pit_FrostRay": return T(0.5f, 1.3f, 2.4f, 1, 3, false, 0.05f, 4f, FishGrade.Blade, "A pale blue skate dotted with white that lies invisible on the brinicle field's salt by day.");
                 case "Fish_Pit_LeopardSeal": return T(1.4f, 2.2f, 4.6f, 1, 1, true, 0.8f, 12f, FishGrade.Harpoon, "A long spotted grey seal with a reptile's head that hunts the brinicle field at night, divers too.");
+                case "Fish_Pit_Mola": return T(1.6f, 2.4f, 1.4f, 1, 2, false, 0f, 14f, FishGrade.Harpoon, "A tall grey sunfish that is all head, drifting through the bloom by day and eating jellies.");
+                case "Fish_Pit_LionsMane": return T(1.2f, 2.0f, 0.8f, 1, 2, true, 0.1f, 3f, FishGrade.Blade, "The biggest jelly there is, red-gold, trailing tentacles longer than a whale through the bloom at night. It stings.");
+                case "Fish_Pit_BoxJelly": return T(0.15f, 0.8f, 2.0f, 2, 5, true, 0.4f, 1f, FishGrade.Blade, "A clear, nearly invisible jelly with eyes and a sting that stops hearts; at night it swims toward divers' lights.");
+                case "Fish_Pit_Anomalocaris": return T(0.7f, 1.4f, 3.0f, 1, 2, true, 0.5f, 6f, FishGrade.Harpoon, "The hunter of the first seas: flapped red body, fan tail, two spiked arms. It hunts the amber trench by day.");
+                case "Fish_Pit_Ichthyosaur": return T(1.8f, 2.8f, 5.0f, 1, 3, true, 0.4f, 14f, FishGrade.Harpoon, "A dolphin-shaped sea reptile from before people, needle-snouted and huge-eyed, hunting the amber trench at night.");
+                case "Fish_Pit_Beluga": return T(2.0f, 3.0f, 3.2f, 2, 4, false, 0.05f, 16f, FishGrade.Harpoon, "A small white whale with a smiling face that sings under the aurora shelf by day.");
+                case "Fish_Pit_AuroraOrca": return T(3.6f, 4.8f, 5.0f, 1, 3, true, 1.0f, 24f, FishGrade.Harpoon, "A black whale whose white patches glow green, hunting the aurora shelf in packs at night, divers too.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

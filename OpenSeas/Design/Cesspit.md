@@ -225,6 +225,8 @@ What it means for the build:
 - A shark tooth necklace from the reef prowler, worn by a diver, that makes the reef's smaller life keep away.
 - A megalodon tooth as a rare drop, set into a pit bar decoration or a harpoon head.
 - The gargoyle ray could really be mistaken for a carving: unseen until a diver comes within 3 cells by day.
+- Box jelly stings as a real hediff that slows the heart, treated with vinegar (an Open Seas condiment).
+- Aurora orcas hunting in a pack: when one sees a diver, the others in the layer come too.
 
 ## Done
 
@@ -436,3 +438,11 @@ The city gets the archelon by day, a cart-wide prehistoric sea turtle. By night 
 The whale fall gets the sleeper shark by day, slow and very old. By night it gets the megalodon, which hunts divers and sees them at 12 cells.
 The brinicle field gets the frost ray by day, nearly invisible on the salt. By night it gets the leopard seal, which hunts divers.
 Art: a new ray body plan with options for spots, horns and lights. The seal can now take colours and spots, and the shark can have scars.
+
+### Round 546, Second creatures for the bloom, the amber trench and the aurora
+A second day creature and a second night creature for the jellyfish bloom, the amber trench and the aurora shelf, all drawn.
+The bloom had the lantern jelly in both its day and night lists. Night now has its own life: the lion's mane jelly and the box jelly. By day the lantern jelly is joined by the ocean sunfish, which eats them.
+The amber trench gets the anomalocaris by day, the hunter of the first seas. By night it gets the ichthyosaur.
+The aurora shelf gets the beluga by day. By night it gets the aurora orca, whose white patches glow green, and which hunts divers.
+Art: two new body plans, the ocean sunfish and the anomalocaris. The whale can now be drawn plain, with eye patches and a tall dorsal fin, and the shark can have a long snout.
+A check over every biome finds no creature in both the day and night lists. Every biome of layers 1 to 3 now has at least two of each.

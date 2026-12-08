@@ -3108,6 +3108,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mola</defName>
+    <label>ocean sunfish</label>
+    <description>A grey fish that is all head and no tail, as tall as a person with its fins out, that drifts through the jellyfish bloom by day eating jellies as fast as it can. It is gentle and very stupid.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mola</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LionsMane</defName>
+    <label>lion's mane jelly</label>
+    <description>The biggest jelly there is, red-gold, with a curtain of tentacles longer than a whale that fills the bloom at night. Brushing them stings for hours.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LionsMane</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoxJelly</defName>
+    <label>box jelly</label>
+    <description>A small jelly, clear as glass, nearly invisible, with four eyes and a sting that stops hearts. It swims rather than drifts, and at night it comes to the lights of divers.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoxJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Anomalocaris</defName>
+    <label>anomalocaris</label>
+    <description>The hunter of the very first seas, before there were fish: a long red body edged with rippling flaps, a fan of a tail, and two spiked arms curled in front of a round mouth. It hunts the amber trench by day.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Anomalocaris</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ichthyosaur</defName>
+    <label>ichthyosaur</label>
+    <description>A sea reptile from before people, shaped like a dolphin with a long thin snout full of needle teeth and eyes as big as plates, for the dark. It hunts fish and squid in the amber trench at night.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ichthyosaur</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Beluga</defName>
+    <label>beluga</label>
+    <description>A small white whale with a round forehead and a face that seems to smile, that sings under the aurora shelf by day in clicks and whistles.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Beluga</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AuroraOrca</defName>
+    <label>aurora orca</label>
+    <description>A black and white whale whose white patches glow green like the aurora overhead. They hunt the aurora shelf in packs at night, everything in it, divers included.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraOrca</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
