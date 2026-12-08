@@ -341,6 +341,9 @@ What it means for the build:
 - The pillars that are people: a diver who stays beside one long enough hears who it was, a diver of the old town, and the pit history learns a line from it.
 - The brine shark's bite cures: a diver it bites does not bleed, but the wound salts and they are thirsty for a day.
 - A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
+- Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
+- A diver who has heard every voice is asked, by the last one, not to look back on the way up: if their dive ends with them fleeing, a new pillar is in the cathedral next time, with their face.
+- A salt-baked dish: a pit creature packed in cathedral salt and baked whole at the counter, cracked open at the table.
 
 ## Done
 
@@ -937,3 +940,7 @@ A new stratum below the unbottom, the salt cathedral (key Salt): a nave cut out 
 By day: saltfin, halite crab, salt sunfish. At night: pillar eel, brine shark (hunts divers, 2 to 6), censer jelly. The rare visitor is the rose window ray. All seven with art, map sprites and tasting notes.
 New PitSalt.cs: nothing rots on the layer (each rottable thing's rot is held where it was); a diver at a pillar chips away four to nine cathedral salt (new item OS_PitSalt, with an icon), once a pillar; from eleven to one, divers near a pillar get light through the salt (+5).
 At the sushi bar, a plate with no roe on the side gets a pinch of cathedral salt instead, a quarter-star better (PitFeast.Caviar).
+
+### Round 611, Voices in the salt pillars
+The salt cathedral's pillars were people. A diver who stays by the same pillar for ten looks (about forty seconds) hears it: a voice in the salt, one of the old town's divers, who says who they were and how they came to be standing there. All of them looked back. Twelve voices, in order across all dives (counted in the Pit Log, so a new dive does not start them again).
+Each pillar speaks once (PitMapMemory.heard). The voice comes as a letter, the diver is shaken (-2 for two days, stacking to three; psychopaths are not), and what was said is the next piece of what the cesspit remembers (PitHistory.Learn): a third way to learn the history, after the mosaics and the bookworm, and so a third road to the open eye.

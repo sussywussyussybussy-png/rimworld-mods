@@ -3,7 +3,9 @@
 //  - from the drowned hall's mosaics: each time a diver has looked at the pictures the mosaic fish have cleaned long
 //    enough to be inspired by them (PitTricks.Mosaics), they make out the next picture;
 //  - from the bookworm: whoever eats a dish of it tastes the story written on its skin (PitFeast.Ate), and the story is
-//    the next piece.
+//    the next piece;
+//  - from the salt cathedral's pillars (round 611): a diver who stands by one long enough hears its voice (PitSalt), and
+//    learns the next piece.
 // A message gives the piece as it is learned. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
