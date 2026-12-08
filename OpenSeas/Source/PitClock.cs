@@ -34,6 +34,10 @@
 //    (PitMapMemory.mesmerised; the count, swung, resets if they step away).
 //  - CLICK, CLICK, CLICK. At night a ratchet shark that is hunting clicks as it comes (a mote now and then), so a diver
 //    can hear it coming.
+//  - A TICK CRAB TIMER (round 666, OnTime). A tick crab's shell, butchered, goes on clicking once a second, exactly
+//    (OS_PitTickTimer, PitKeepsakes): a kitchen timer. One in reach of a sushi bar (its stock radius) and every dish
+//    comes out exactly on time: a little better review. And if the grandfather's watch is there too, still going, the
+//    bar keeps the drowned clockworks' own time: better still.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -47,6 +51,34 @@ namespace OpenSeas
     {
         public const string WatchDef = "OS_PitPocketWatch", SandDef = "OS_PitHourglassSand";
         public const int Hour = 2500;
+        public const string TimerDef = "OS_PitTickTimer";
+
+        // a tick crab timer, and perhaps the grandfather's watch, at the sushi bar (round 666)
+        public static float OnTime(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef timer = DefDatabase<ThingDef>.GetNamedSilentFail(TimerDef), watch = DefDatabase<ThingDef>.GetNamedSilentFail(WatchDef);
+            if (timer == null || !Near(bar, timer, false)) return 0f;
+            if (watch != null && Near(bar, watch, true))
+            {
+                why += ", and the bar kept the drowned clockworks' own time: every dish came out on the tick of a gold watch nobody could match";
+                return 0.3f;
+            }
+            why += ", and every dish came out exactly on time, to the click of a crab's shell";
+            return 0.15f;
+        }
+
+        static bool Near(Building_SushiBar bar, ThingDef def, bool going)
+        {
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                if (going) { CompPitPocketWatch w = all[i].TryGetComp<CompPitPocketWatch>(); if (w != null && w.spent) continue; }
+                return true;
+            }
+            return false;
+        }
         public const string HourglassDef = "OS_PitHourglass";
         public const string Key = "Clock", SpringDef = "OS_PitFeature_Mainspring", CuckooDef = "Fish_Pit_CuckooEel";
         public const float Reach = 1.9f;

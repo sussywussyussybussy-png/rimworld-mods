@@ -488,6 +488,7 @@ What it means for the build:
 - A whole hourglass built from enough sand, that turns back a raid's first hour.
 - Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).
 - A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.
+- A tick crab timer by a cook's stove making them work in time, a little faster.
 
 ## Done
 
@@ -1329,3 +1330,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 665, Under the pendulum
 - Under the pendulum (PitClock.Pendulum, ErrorOnce 81224058): by day, a diver within two and a half steps of a pendulum ray for three looks running is mesmerised ("..." motes while it builds): rest set to full, "slept under the pendulum" (+3 for a day), a message. Once a dive per diver (PitMapMemory.mesmerised; the count resets if they step away, swung).
 - Click, click: at night a hunting ratchet shark throws "click, click" motes now and then, so divers can hear it coming.
+
+### Round 666, Tick crab timers
+- Tick crab timers (OS_PitTickTimer, new item and art): one from every tick crab butchered (PitKeepsakes); the empty shell goes on clicking once a second.
+- At the bar (PitClock.OnTime, review hook, ErrorOnce 81224059): a timer within a sushi bar's stock radius and the review is +0.15 ("every dish came out exactly on time, to the click of a crab's shell"); with a going grandfather's watch there too, +0.3 ("the bar kept the drowned clockworks' own time"). A stopped watch does not count.

@@ -40,6 +40,8 @@ namespace OpenSeas
                 // round 642: the soapfish's lather and the loofah crab's sponge, dried: bath salts
                 case "Fish_Pit_Soapfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 3); break;
                 case "Fish_Pit_LoofahCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 2); break;
+                // round 666: the tick crab's shell, still clicking once a second
+                case "Fish_Pit_TickCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.TimerDef), 1); break;
                 // round 663: the pale sand in the hourglass snail's shell
                 case "Fish_Pit_HourglassSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.SandDef), 2); break;
                 // round 661: the gold pocket watch the grandfather swallowed long ago, still going
