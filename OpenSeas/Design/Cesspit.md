@@ -291,7 +291,6 @@ What it means for the build:
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
-- Tooth hermits that are not: one in ten "tooth hermits" in the black maw is a maw newt pretending, and bites.
 - Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
@@ -299,9 +298,7 @@ What it means for the build:
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
 - Asphalt sturgeon caviar: butchering it also gives a jar of black caviar, a luxury ingredient for the pit bar.
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
-- The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
-- The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
 - Bank's bounty streak: three bounties in a row without a miss and Bank teaches the colony's cook something (a skill boost, or a dish of the next tier imagined free).
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
@@ -313,6 +310,8 @@ What it means for the build:
 - Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.
 - The sextons' heap as a place: bones pile up there over many dives and, on later visits, there is a small bone mound with bone worms on it.
 - Leatherback escort: a diver can follow a leatherback through the bloom (it stays slow while a colonist is near it).
+- Things that are not what they seem, more of them: a "rock" in the fossil bed that is a sleeping dunkleosteus; a "sponge" in the sponge cathedral that is the sponge hermit (already rare).
+- Save the countdowns (a map component instead of static dictionaries) if the user finds them restarting after a load.
 
 ## Done
 
@@ -789,3 +788,8 @@ The stone carp is a statue when it stands still: damage to it while it is not mo
 The sextons tidy the hall (PitTidy.cs): at night on the drowned hall, each sexton crab carries off a carcass lying within 8 cells of it (never a person's body) while no colonist is within 16 cells, to one heap somewhere on the layer (chosen once per layer). A message the first time: something is tidying the hall, and a diver who went looking might find where it all went.
 The leatherback's shadow: a diver within 4 cells of a leatherback is never stung by a jelly (or caught by a ghost net). Its description says so.
 The looking-glass ray: a diver in sight of it sees their own face; by their beauty, "saw myself in the looking-glass ray" +2 or -3 for a day. Its description says so.
+
+### Round 590, tricks of the deep, and a pearl hoard
+Tricks of the deep (PitTricks.cs). Some tooth hermits are not: the first time a diver comes beside a tooth hermit in the black maw, one in ten is a viperfish hiding in the tooth, and it comes out hunting (a message). The clockwork snail's countdown: half a day after a clockwork snail is first on its layer it stops ticking, every bell on the field rings at once, and the rare visitor of another stratum comes to see, somewhere out of sight on the layer. (Both are remembered only while the game runs: after a load the countdown starts again.)
+The pearl dragon's hoard: when the pearl dragon comes to the pearl beds, a heap of 4 to 8 sea pearls is put somewhere out of sight on the layer for a diver to find.
+The three descriptions say so.

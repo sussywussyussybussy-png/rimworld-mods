@@ -292,10 +292,24 @@ namespace OpenSeas
             FishGrade.Give(p, grade, FishGrade.RollLook(grade));
             GenSpawn.Spawn(p, at, map, Rot4.Random);
             d.rareCome = true;
+            // the pearl dragon's hoard (round 590): its pearls are somewhere on the layer, out of sight, for a diver to find
+            if (rare == "Fish_Pit_PearlDragon")
+            {
+                ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+                IntVec3 hoard;
+                if (pearl != null && Spot(out hoard))
+                {
+                    Thing t = ThingMaker.MakeThing(pearl);
+                    t.stackCount = Rand.RangeInclusive(4, 8);
+                    GenPlace.TryPlaceThing(t, hoard, map, ThingPlaceMode.Near);
+                }
+            }
             // the blue whale is heard before it is seen (round 580)
             if (rare == "Fish_Pit_BlueWhale")
                 Messages.Message("A sound so low the divers feel it in their chests before they hear it: something enormous has come onto the shelf.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
+
+        public bool SpotFor(out IntVec3 at) { return Spot(out at); }
 
         // a crystal-water cell out of every colonist's sight
         bool Spot(out IntVec3 at)

@@ -4886,7 +4886,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ToothHermit</defName>
     <label>tooth hermit</label>
-    <description>A hermit crab that lives in a fallen tooth from the black maw, one as big as a barrel, hollowed out. At night the maw's floor is full of teeth walking slowly about, and some of them are hermits, and some of them, it is said, are not.\n\nFound nowhere but the cesspit. Sweet, rich crab; the tooth is kept, and it makes a good stool.</description>
+    <description>A hermit crab that lives in a fallen tooth from the black maw, one as big as a barrel, hollowed out. At night the maw's floor is full of teeth walking slowly about, and some of them are hermits, and some of them, it is said, are not: one in ten has a viperfish in it.\n\nFound nowhere but the cesspit. Sweet, rich crab; the tooth is kept, and it makes a good stool.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToothHermit</texPath>
     </graphicData>
@@ -5342,7 +5342,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PearlDragon</defName>
     <label>pearl dragon</label>
-    <description>A slender little sea dragon with scales of mother-of-pearl, pink and blue and white as they turn, that comes now and then to the pearl beds and goes from clam to clam taking their pearls. It keeps them somewhere. Nobody has found where; but there are always a few still in its crop.\n\nFound nowhere but the cesspit. Rich, sweet and delicate; its scales come away like pearl buttons, and are sold as such.</description>
+    <description>A slender little sea dragon with scales of mother-of-pearl, pink and blue and white as they turn, that comes now and then to the pearl beds and goes from clam to clam taking their pearls. It keeps them somewhere on the pearl beds, a little heap of them, for a diver to find; and there are always a few still in its crop.\n\nFound nowhere but the cesspit. Rich, sweet and delicate; its scales come away like pearl buttons, and are sold as such.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PearlDragon</texPath>
     </graphicData>
@@ -5486,7 +5486,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ClockworkSnail</defName>
     <label>clockwork snail</label>
-    <description>A big sea snail whose shell has turned to brass, warm and polished, that ticks. Very rarely it comes creeping across the field of bells, and as it passes each bell rings once, softly, as if counting the hours. Nobody knows what it is counting down to.\n\nFound nowhere but the cesspit. The flesh is sweet, and the shell keeps ticking long after it is empty.</description>
+    <description>A big sea snail whose shell has turned to brass, warm and polished, that ticks. Very rarely it comes creeping across the field of bells, and as it passes each bell rings once, softly, as if counting the hours. Nobody knows what it is counting down to; but half a day after it comes it stops, and every bell rings at once, and something comes to see.\n\nFound nowhere but the cesspit. The flesh is sweet, and the shell keeps ticking long after it is empty.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClockworkSnail</texPath>
     </graphicData>
