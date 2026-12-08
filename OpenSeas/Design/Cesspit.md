@@ -484,6 +484,8 @@ What it means for the build:
 - The pendulum: stand under it at the wrong moment.
 - A stopped watch taken back down to the clockworks and set going again by the grandfather.
 - The grandfather following a diver who wound his clock three times, all the way up the cesspit, to sit on the beach.
+- Hourglass sand poured on a crop to give it back the hour of growth a blight took.
+- A whole hourglass built from enough sand, that turns back a raid's first hour.
 
 ## Done
 
@@ -1313,3 +1315,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - ...carrying a stopped watch of his: he sets it going again (CompPitPocketWatch.spent cleared), so it can stop time once more. A message.
 - ...otherwise, if the clock has struck this dive: he gives them his own watch, into their pocket, once a dive (PitMapMemory.grandfatherGave). The watch without butchering him.
 - The watch's description now says both.
+
+### Round 663, Hourglass sand
+- Hourglass sand (OS_PitHourglassSand, new item and art): two pinches from every hourglass snail butchered (PitKeepsakes).
+- Used by a wounded colonist anywhere, at home or down a dive (two seconds): every injury less than an hour old (ageTicks under 2500) is removed; older wounds and scars stay. Only usable by someone with such a wound. A message counts them.

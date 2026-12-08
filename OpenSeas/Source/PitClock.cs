@@ -20,6 +20,10 @@
 //    turns something inside with one claw, and hands it back going again (it will stop time once more); otherwise, if
 //    the clock has struck this dive (somebody wound it: he approves), he gives them his own watch, once a dive
 //    (PitMapMemory.grandfatherGave): the watch without the butchering.
+//  - HOURGLASS SAND (round 663, CompUseEffect_PitHourglassSand). The hourglass snail's shell, butchered, holds a pinch
+//    of pale sand, two pinches a snail (OS_PitHourglassSand, PitKeepsakes). A wounded colonist, anywhere (at home or
+//    down a dive), can pour one out and the last hour unhappens for them: every injury less than an hour old is gone
+//    (Hediff.ageTicks under 2500), scars and older wounds untouched. It can be used only by someone with such a wound.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -30,7 +34,8 @@ namespace OpenSeas
 {
     public static class PitClock
     {
-        public const string WatchDef = "OS_PitPocketWatch";
+        public const string WatchDef = "OS_PitPocketWatch", SandDef = "OS_PitHourglassSand";
+        public const int Hour = 2500;
         public const string Key = "Clock", SpringDef = "OS_PitFeature_Mainspring", CuckooDef = "Fish_Pit_CuckooEel";
         public const float Reach = 1.9f;
         public const int Wind = 16, MaxStrikes = 3, Held = 2500;
@@ -193,6 +198,38 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has wound the grandfather's watch and clicked it shut, and time has stopped: " + (held == 0 ? "nothing hostile was here to stop, but the birds hang still in the air and the smoke stands up like a pillar" : held + " hostile " + (held == 1 ? "thing is" : "things are") + " standing frozen where they were") + ", for about an hour. The watch has stopped for good.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather's watch: " + e, 81224054); }
+        }
+    }
+
+    // a pinch of hourglass sand: the last hour unhappens (round 663)
+    public class CompUseEffect_PitHourglassSand : CompUseEffect
+    {
+        static List<Hediff_Injury> Fresh(Pawn p)
+        {
+            var hurt = new List<Hediff_Injury>();
+            if (p.health == null || p.health.hediffSet == null) return hurt;
+            p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+            hurt.RemoveAll(h => h.ageTicks >= PitClock.Hour);
+            return hurt;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (Fresh(p).Count == 0) return "No wounds less than an hour old.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                List<Hediff_Injury> fresh = Fresh(usedBy);
+                for (int i = 0; i < fresh.Count; i++) usedBy.health.RemoveHediff(fresh[i]);
+                if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*the hour unhappens*", 3.5f);
+                Messages.Message(usedBy.LabelShort + " has poured out a pinch of hourglass sand, and the last hour has unhappened for them: " + (fresh.Count == 1 ? "a wound" : fresh.Count + " wounds") + " less than an hour old " + (fresh.Count == 1 ? "is" : "are") + " simply not there any more.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] hourglass sand: " + e, 81224056); }
         }
     }
 }
