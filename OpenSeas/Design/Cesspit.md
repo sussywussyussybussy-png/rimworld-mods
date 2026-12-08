@@ -549,6 +549,8 @@ What it means for the build:
 - The scales on the post office counter: a diver who weighs something on them learns what it is worth.
 - The scales on the post office counter: a diver who sets something on them learns what it would fetch, and the stampfish stick a price on it.
 - A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.
+- A full mailbag: once twenty letters have been sorted out of the pigeonholes, the counter's brass grille opens on a back room of parcels.
+- The scales on the counter: whatever a diver sets on them, the stampfish stick a price on.
 
 ## Done
 
@@ -1521,3 +1523,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 694, The dead-letter shark's stomach
 - The dead-letter shark's stomach (PitPost.Stomach, from PitKeepsakes): butchered, it gives up the letters it swallowed, one or two letters to the drowned; and one time in three a dead letter addressed to one of the colonists by name, from somebody they left behind long ago (four letters; CompPitLetter.custom and addressee, saved). A message says who it is for. Read by them: "a letter for me, from the deep" (+5, two days); by anyone else, as any letter to the drowned.
+
+### Round 695, Letters on the counter
+- Letters on the counter (PitPost.Counter, hooked into SushiBar's review after the nightlights): letters to the drowned set out within the sushi bar's reach, three or more different ones, add +0.1 stars ("a few letters to the drowned on the counter to read while they waited"); six or more +0.2 ("the counter papered in letters to the drowned ... some of them wept into their soup, in a good way"). The review quotes the first sentence of one of them.

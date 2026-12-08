@@ -23,6 +23,9 @@
 //  - THE DEAD-LETTER SHARK'S STOMACH (round 694, Stomach). Butchered, it gives up one or two letters to the drowned,
 //    and one time in three a dead letter addressed to a colonist by name, from somebody they left behind: read by
 //    them, "a letter for me, from the deep" (+5, two days).
+//  - LETTERS ON THE COUNTER (round 695, Counter, from SushiBar's review). Letters to the drowned set out within the
+//    bar's reach, three or more different (+0.1) or six or more (+0.2): diners read them while they wait, and the
+//    review quotes one.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -188,6 +191,35 @@ namespace OpenSeas
     public static class PitPost
     {
         public const string ShellDef = "OS_PitPostmasterShell", BoxDef = "OS_PitPostBox";
+
+        // LETTERS ON THE COUNTER (round 695), from the sushi bar's review: letters to the drowned set out within the bar's
+        // reach, three or more different ones (+0.1), six or more (+0.2): diners read them while they wait
+        public static float Counter(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
+            if (def == null) return 0f;
+            var seen = new List<string>();
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                CompPitLetter c = all[i].TryGetComp<CompPitLetter>();
+                string t = c != null ? c.Text : null;
+                if (t != null && !seen.Contains(t)) seen.Add(t);
+            }
+            if (seen.Count < 3) return 0f;
+            string one = seen[Rand.Range(0, seen.Count)];
+            int cut = one.IndexOf('.');
+            string bit = cut > 0 && cut < 70 ? one.Substring(0, cut + 1) : one;
+            if (seen.Count >= 6)
+            {
+                why += ", with the counter papered in letters to the drowned (" + seen.Count + "), which the diners read while they waited, and some of them wept into their soup, in a good way (\"" + bit + "\")";
+                return 0.2f;
+            }
+            why += ", with a few letters to the drowned on the counter to read while they waited (\"" + bit + "\")";
+            return 0.1f;
+        }
 
         // THE DEAD-LETTER SHARK'S STOMACH (round 694, from PitKeepsakes): butchered, it gives up the letters it
         // swallowed, one or two letters to the drowned; and one time in three, a dead letter addressed to one of the

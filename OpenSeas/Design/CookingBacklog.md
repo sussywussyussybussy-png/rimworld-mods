@@ -22,7 +22,7 @@ TaggedString ternary: cast LabelCap to string).
 `PitNursery.cs`), each grown for nine rounds; the sea's post office is at round 690 (`PitPost.cs`), grown in 691 to
 699, then the salt cathedral at 700 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a rare, a
 PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc). Free ErrorOnce ids start
-at 81224084.
+at 81224085.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it
