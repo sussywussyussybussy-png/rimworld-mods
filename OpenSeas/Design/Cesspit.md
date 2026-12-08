@@ -626,6 +626,9 @@ What it means for the build:
 - Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.
 - A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.
 - Peanut crabs thrown to old jumbo, as the bags on the floor once were meant for.
+- Jumbo fed peanuts on three dives follows the diver who threw them, and lies down by them when they rest.
+- A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.
+- The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.
 
 ## Done
 
@@ -1702,3 +1705,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 716, fed at seven: feeding the man-eater
 - Fed at seven (PitMenagerie.Feed): at night a menagerie tiger shark that comes within three cells of a diver carrying raw meat or fish in their pack takes the meat instead: up to five of it is gone from the pack, the shark drifts off full (stunned about an hour, its hunting state ended), "*gulp*".
 - The diver gets "fed the man-eater" (+2, two days), once a dive each (fedShark); at seven in the evening exactly it is feeding time ("*fed at seven*") and the thought is "fed the man-eater at seven" (+4).
+
+### Round 717, peanuts: bar snacks and old jumbo
+- Peanut crabs at the sushi bar (PitMenagerie.Snacks, hooked into SushiBar's review before the menagerie board): stocked within the bar's reach they go out salted in a bowl on the counter, free with drinks (+0.1), and the review says so.
+- Peanuts for old jumbo (PitMenagerie.Peanut): a diver carrying peanut crabs in their pack within four cells of old jumbo throws him one (one crab used), he catches it ("*catches it*"), and the diver gets "threw old jumbo a peanut" (+3), once a dive each (threwPeanut).

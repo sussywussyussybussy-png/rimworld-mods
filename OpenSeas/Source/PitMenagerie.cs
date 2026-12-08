@@ -31,6 +31,10 @@
 //    raw meat (or fish) takes the meat instead of the diver: up to FeedAmount is gone from the diver's pack, and the
 //    shark, fed, drifts off full (stunned Full ticks). "fed the man-eater" (+2), once a dive each; at seven in the
 //    evening exactly it is on time, the way it was always fed, and the thought is the better one (+4).
+//  - PEANUTS (round 717, Snacks, Peanut). Peanut crabs stocked within the sushi bar's reach go out salted in a bowl
+//    on the counter, free with drinks (+0.1, from SushiBar's review). And a diver carrying peanut crabs within
+//    ThrowReach of old jumbo throws him one, the way the bags on the floor were sold for: he catches it, and the diver
+//    gets "threw old jumbo a peanut" (+3), once a dive each.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -171,6 +175,8 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("Old jumbo", "Old jumbo has come back to the drowned menagerie: a vast old grey seal, mottled and long-whiskered, who has gone to the biggest cage, whose door stands open, and lain down in front of it with a sigh that blew the straw about.\n\nWhile he is here the man-eater keeps its distance" + (cowed > 0 ? ", and is keeping it now" : "") + ", and no cage a diver opens will have it inside. He doesn't mind being patted. He seems to have missed it.", LetterDefOf.PositiveEvent, new LookTargets(jumbo));
             }
             if (Rand.Chance(0.15f)) MoteMaker.ThrowText(jumbo.DrawPos, map, Rand.Bool ? "*huff*" : "*a long sigh*", 2.5f);
+            try { Peanut(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a peanut for old jumbo: " + e, 81224108); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.patted.Contains(p.thingIDNumber)) continue;
@@ -301,6 +307,41 @@ namespace OpenSeas
                 mem.fedShark.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_FedManEater", onTime ? 1 : 0);
                 Messages.Message("The man-eater came at " + p.LabelShort + " out of the dark of the drowned menagerie, and " + p.LabelShort + " held out the " + what + " from their pack, and it took that instead, and went off with it, slow and full" + (onTime ? ". It was seven o'clock exactly: feeding time, the way it was always fed, and it seemed to know." : ". It's fed at seven, by the board; it was hungry early."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public const string PeanutDef = "Fish_Pit_PeanutCrab";
+        public const float ThrowReach = 4f, SnackStars = 0.1f;
+
+        public static float Snacks(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PeanutDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and there were peanut crabs from the drowned menagerie in a bowl on the counter, salted, free with drinks, and nobody believed they tasted of peanuts until they tried one";
+                return SnackStars;
+            }
+            return 0f;
+        }
+
+        static void Peanut(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.threwPeanut.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(jumbo.Position, ThrowReach) || p.inventory == null) continue;
+                Thing crab = null;
+                ThingOwner<Thing> inv = p.inventory.innerContainer;
+                for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == PeanutDef) { crab = inv[i]; break; }
+                if (crab == null) continue;
+                if (crab.stackCount <= 1) crab.Destroy(DestroyMode.Vanish); else crab.SplitOff(1).Destroy(DestroyMode.Vanish);
+                mem.threwPeanut.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Peanut");
+                MoteMaker.ThrowText(jumbo.DrawPos, map, "*catches it*", 3f);
+                Messages.Message(p.LabelShort + " has thrown old jumbo a peanut crab, underarm, the way the bags on the drowned menagerie's floor were sold for, and he lifted his great head and caught it, and ate it, and looked at " + p.LabelShort + " for another.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

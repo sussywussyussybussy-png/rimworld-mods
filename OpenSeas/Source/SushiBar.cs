@@ -13143,6 +13143,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] nightlights at the bar: " + e, 81224073); }
             try { stars += PitFair.Afters(this, ref why); }        // CANDYFLOSS FOR AFTERS (PitFair.cs, round 702)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] candyfloss at the bar: " + e, 81224091); }
+            try { stars += PitMenagerie.Snacks(this, ref why); }        // PEANUT CRABS ON THE COUNTER (PitMenagerie.cs, round 717)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] peanut crabs at the bar: " + e, 81224107); }
             try { stars += PitMenagerie.Sign(this, ref why); }        // A MENAGERIE BOARD OVER THE BAR (PitMenagerie.cs, round 711)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a menagerie board at the bar: " + e, 81224101); }
             try { stars += PitPost.Counter(this, ref why); }        // LETTERS ON THE COUNTER (PitPost.cs, round 695)
