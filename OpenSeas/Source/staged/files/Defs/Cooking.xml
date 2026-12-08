@@ -7694,4 +7694,21 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </subSounds>
   </SoundDef>
 
+  <!-- WEDDING TUNE (SushiBar.cs): the phrase kept for wedding parties. -->
+  <SoundDef>
+    <defName>OS_Bar_ShamisenWedding</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/ShamisenWedding1</clipPath></li>
+        </grains>
+        <volumeRange><min>40</min><max>46</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+        <distRange><min>8</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

@@ -342,3 +342,15 @@ def whisk(name, seed):
 if __name__ == '__main__':
     kettle('Kettle1', 61)
     whisk('Whisk1', 62)
+
+
+# ---- WEDDING TUNE (SushiBar.cs: Tune, at a wedding party): a fourth phrase, kept for weddings. Slow and stately,
+# in the brighter scale, each note struck with its octave, rising to a held close.
+def wedding_tune():
+    D, E, Fs, A, B = 293.7, 329.6, 370.0, 440.0, 493.9
+    tune('ShamisenWedding1', 5.0, [(0.00, D, 0.9, 1.0), (0.02, D / 2, 0.9, 0.5), (0.70, Fs, 0.7, 0.9), (1.30, A, 0.8, 1.0),
+                                   (1.32, A / 2, 0.8, 0.4), (2.00, B, 0.6, 0.9), (2.50, A, 0.6, 0.9), (3.00, Fs, 0.5, 0.8),
+                                   (3.40, E, 0.5, 0.8), (3.80, D * 2, 1.2, 1.0), (3.82, D, 1.2, 0.6), (3.84, A, 1.2, 0.4)])
+
+if __name__ == '__main__':
+    wedding_tune()

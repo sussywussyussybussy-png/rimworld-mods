@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// WEDDING TUNE (OS_Bar_ShamisenWedding, ShamisenWedding1.wav from BarAudio.py's wedding_tune(); weddingTuneDay; in
+// Finished and Tune). A fourth phrase kept for wedding parties: slow, stately, rising to a held close. When the first
+// plate of a wedding party is served (the couple have sat down) the musician, if playing, plays it at once, with a
+// note over them; for the rest of the wedding it comes round turn about with the usual phrases.
+//
 // A REQUEST FROM THE FLOOR (requestTune, requestBy; in Finished and Tune; OS_Bar_ShamisenSlow, _Bright). While the
 // musician is playing, a diner with a gold card asks one time in three for the slow tune or the bright one (their
 // pick, by a coin toss). It is played next, with a note over the musician naming who asked, and they tip a tenth
@@ -2940,7 +2945,7 @@ namespace OpenSeas
         public int lockDay = -1, lockIns;           // the last day it was, and how often in all
         public Pawn musician;                       // plays at the bar of an evening
         public int musicTips;                       // what their playing has brought in
-        float nextTune;                             // real time; not saved
+        public float nextTune;                      // real time; not saved
         public bool familyMeal;                     // host and apprentice eat a staff meal together before opening
         public int familyDay = -1;                  // the day it was last seen to
         public List<string> dayCooks = new List<string>();     // TEA FOR THE COOK: today's cooks by name
@@ -4420,6 +4425,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadSake, "hadSake");
             Scribe_Values.Look(ref bellDay, "bellDay", -1);
             Scribe_Values.Look(ref tunedDay, "tunedDay", -1);
+            Scribe_Values.Look(ref weddingTuneDay, "weddingTuneDay", -1);
             Scribe_Values.Look(ref playDay, "playDay", -1);
             Scribe_Values.Look(ref snapDay, "snapDay", -1);
             Scribe_Values.Look(ref snapStopped, "snapStopped");
@@ -6655,6 +6661,9 @@ namespace OpenSeas
             musician.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
         }
 
+        // WEDDING TUNE
+        public int weddingTuneDay = -1;
+        bool weddingTurn;
         // A REQUEST FROM THE FLOOR (not saved: a request is played within seconds)
         int requestTune;
         string requestBy;
@@ -6737,6 +6746,7 @@ namespace OpenSeas
                 nextTune = real + 5.5f;
                 return;
             }
+            if (WeddingNow) { weddingTurn = !weddingTurn; if (weddingTurn) { Sound("OS_Bar_ShamisenWedding"); nextTune = real + 6f; return; } }      // WEDDING TUNE
             Sound(festTune ? "OS_Bar_ShamisenFestival" : "OS_Bar_Shamisen");
         }
 
@@ -10894,6 +10904,13 @@ namespace OpenSeas
                 if (wed != null)
                 {
                     wed.weddingServed++; wed.weddingStars += stars;
+                    if (wed.weddingServed == 1 && wed.MusicNow && wed.weddingTuneDay != GenDate.DaysPassed)      // WEDDING TUNE: the couple have sat down
+                    {
+                        wed.weddingTuneDay = GenDate.DaysPassed;
+                        wed.Sound("OS_Bar_ShamisenWedding");
+                        MoteMaker.ThrowText(wed.musician.DrawPos, wed.Map, "The wedding tune", new Color(1f, 0.85f, 0.9f), 5f);
+                        wed.nextTune = Time.realtimeSinceStartup + 6f;
+                    }
                     if (q == QualityCategory.Legendary && !wed.weddingCake) { wed.weddingCake = true; why += ", the centrepiece of the wedding"; Messages.Message("The wedding's centrepiece has been served: a legendary " + def.label + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false); }
                     else why += ", at the wedding";
                 }
