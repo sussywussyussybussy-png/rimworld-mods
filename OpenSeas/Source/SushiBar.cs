@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// CREST ON THE PLATE (lastCrests, CrestOf; in the review's bookkeeping; the ledger's ReviewCard; the scroll's note).
+// Every review the bar writes down also keeps the house colour the bar had when the plate was served (none, if it had
+// none). In the ledger each such review card carries a small crest of that colour at its top right corner, so an old
+// review keeps the colour it was served under after the colour is changed. A dish's first serving written on the hall
+// of fame (WHO ATE IT) adds "under the red crest" (or whichever) to its note. Reviews from before keep no crest.
+//
 // LATE HANG (LateHangDue, LateHanger, SendLateHang, LateHang; JobDriver_HangNoren, OS_HangNoren; the "Hang the curtain"
 // gizmo). A bar that opened in its hours with its curtain still inside (the host slept through the opening hour, or
 // nobody set the counter out) can hang it late from a gizmo on the bar: the host if fit, else the apprentice, else the
@@ -2802,6 +2808,8 @@ namespace OpenSeas
         public float starSum;
         public List<Pawn> seats = new List<Pawn>();
         public List<string> lastReviews = new List<string>();
+        public List<int> lastCrests = new List<int>();      // CREST ON THE PLATE: the house colour of each review, -1 before it was kept
+        public int CrestOf(int i) { return lastCrests != null && i >= 0 && i < lastCrests.Count && lastCrests[i] > 0 && lastCrests[i] < HouseColours.Length ? lastCrests[i] : 0; }
         public int nextDiners, nextRequest;
         // the special request, if one is standing
         public ThingDef wantDef;
@@ -4764,6 +4772,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref starSum, "starSum");
             Scribe_Collections.Look(ref seats, "seats", LookMode.Reference);
             Scribe_Collections.Look(ref lastReviews, "lastReviews", LookMode.Value);
+            Scribe_Collections.Look(ref lastCrests, "lastCrests", LookMode.Value);
             Scribe_Values.Look(ref nextDiners, "nextDiners");
             Scribe_Values.Look(ref nextRequest, "nextRequest");
             Scribe_Defs.Look(ref wantDef, "wantDef");
@@ -5212,6 +5221,9 @@ namespace OpenSeas
                 while (queued.Count < queue.Count) queued.Add(0);
                 while (queued.Count > queue.Count) queued.RemoveAt(queued.Count - 1);
                 if (lastReviews == null) lastReviews = new List<string>();
+                if (lastCrests == null) lastCrests = new List<int>();
+                while (lastCrests.Count < lastReviews.Count) lastCrests.Insert(0, -1);
+                while (lastCrests.Count > lastReviews.Count) lastCrests.RemoveAt(0);
                 if (offMenu == null) offMenu = new List<ThingDef>();
                 if (dayTakings == null) dayTakings = new List<int>();
                 if (soldDefs == null) soldDefs = new List<ThingDef>();
@@ -12449,7 +12461,7 @@ namespace OpenSeas
                 // THE DINER SIGNS TOO (FameScroll.cs): the critic or a magnate who gives five stars signs beside the name
                 bool signs = stars >= 5f && (critic || purse == Diners.Magnate);
                 if (scrollWorld != null && !dishName.NullOrEmpty())
-                    if (scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : "") + (signs ? BarWorld.SignedMark + diner.LabelShort + (critic ? ", the critic" : ", a magnate") : "")) && signs)
+                    if (scrollWorld.FameNote(dishName, (scrollCook.NullOrEmpty() ? "" : "cooked by " + scrollCook + ", ") + "eaten by " + diner.LabelShort + " at " + Label + (HouseColourNow > 0 ? " under the " + HouseColourNames[HouseColourNow] + " crest" : "") + ", " + stars.ToString("0.#") + " stars" + (setDriver != null && setDriver.flight && setDriver.flightFish != null ? ", in a flight of " + setDriver.flightFish.label + " nose to tail" : "") + (signs ? BarWorld.SignedMark + diner.LabelShort + (critic ? ", the critic" : ", a magnate") : "")) && signs)
                         Messages.Message(diner.LabelShort + (critic ? ", the critic," : ", a magnate,") + " has signed the scroll of names beside \"" + dishName + "\". A signed name is worth two points of beauty.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] who ate it: " + e, 81223468); }
@@ -12648,8 +12660,12 @@ namespace OpenSeas
                 else reputation += d * 2.2f;
             }
             reputation = Mathf.Clamp(reputation, 0f, 100f);
+            if (lastCrests == null) lastCrests = new List<int>();
+            while (lastCrests.Count < lastReviews.Count) lastCrests.Insert(0, -1);
             lastReviews.Add(line);
+            lastCrests.Add(HouseColourNow);      // CREST ON THE PLATE
             while (lastReviews.Count > LedgerReviews) lastReviews.RemoveAt(0);
+            while (lastCrests.Count > lastReviews.Count) lastCrests.RemoveAt(0);
         }
 
         // ---- the ledger's entries
@@ -14584,6 +14600,15 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             Widgets.Label(new Rect(card.x + 120f, card.y + 3f, textW, 22f), who);
             GUI.color = BarStyle.Cream;
             Widgets.Label(new Rect(card.x + 120f, card.y + 23f, textW, h - 24f), rest);
+            int crest = bar.CrestOf(i);      // CREST ON THE PLATE
+            if (crest > 0)
+            {
+                Rect cr = new Rect(card.xMax - 24f, card.y + 5f, 18f, 18f);
+                Texture2D tex = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/HouseCrest", false);
+                GUI.color = Building_SushiBar.HouseColours[crest];
+                if (tex != null) GUI.DrawTexture(cr, tex); else Widgets.DrawBoxSolid(cr, Building_SushiBar.HouseColours[crest]);
+                TooltipHandler.TipRegion(cr, "Served under the " + Building_SushiBar.HouseColourNames[crest] + " crest.");
+            }
             GUI.color = was;
             Text.Font = font;
             l.Gap(4f);
