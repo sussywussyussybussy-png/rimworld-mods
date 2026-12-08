@@ -147,6 +147,15 @@ namespace OpenSeas
         }
 
         // Do this map's waters list this fish as a catch?
+        // THE WHALE'S PLATE, RETURNED (SushiBar.cs): a fish some biome lists as a catch, but not this map's
+        public static bool FromOtherWaters(ThingDef d, Map map)
+        {
+            if (d == null || IsSashimi(d)) return false;
+            Ensure();
+            List<string> names;
+            return waters.TryGetValue(d, out names) && names.Count > 0 && !SwimsHere(d, map);
+        }
+
         public static bool SwimsHere(ThingDef d, Map map)
         {
             if (d == null || map == null || map.Biome == null) return false;

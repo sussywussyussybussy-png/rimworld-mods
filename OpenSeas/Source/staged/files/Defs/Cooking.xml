@@ -8164,4 +8164,26 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_ScarredScale</defName>
+    <label>shard of scarred scale</label>
+    <description>A shard of the scarred whale's scale, as broad as a hand and grey-blue, ridged with old wounds and worn smooth at the edge. It came back from the sea on the plate that was left at the whale's stool. Set out on a shelf it catches the light like still water; a collector would pay well for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/ScarredScale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Mass>0.4</Mass>
+      <Beauty>8</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

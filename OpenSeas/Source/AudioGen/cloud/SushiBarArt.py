@@ -2372,3 +2372,27 @@ def scroll_seal():
     d.polygon([(40, 32), (47, 26), (47, 38)], fill=(120, 14, 18, 255))
     d.ellipse([25, 29, 28, 32], fill=(216, 176, 74, 255))
     im.save(OUT + 'ScrollSeal.png')
+
+
+def scarred_scale():
+    # THE WHALE'S PLATE, RETURNED (leviathan round 510): a broad grey-blue shard of scale, ridged, with an old
+    # pale scar across it and a wet gleam at the top edge
+    import math
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    random.seed(510)
+    pts = []
+    for k in range(14):
+        a = math.pi * (0.95 + k / 13.0 * 1.1)                  # a fan-shaped shard, round on top, broken below
+        r = 52 + random.randint(-3, 3)
+        pts.append((64 + r * math.cos(a) * 1.05, 84 + r * math.sin(a)))
+    pts += [(112, 92), (94, 104), (82, 98), (66, 112), (50, 100), (34, 108), (16, 92)]
+    d.polygon(pts, fill=(78, 102, 122, 255), outline=(40, 54, 70, 255))
+    for k in range(5):                                       # the growth ridges
+        r = 12 + k * 9
+        d.arc([64 - r * 1.05, 84 - r, 64 + r * 1.05, 84 + r], 200, 340, fill=(54, 74, 92, 255), width=3)
+    d.line([(30, 56), (52, 66), (70, 60), (96, 76)], fill=(206, 214, 214, 255), width=4)   # the old scar
+    d.line([(30, 56), (52, 66), (70, 60), (96, 76)], fill=(150, 160, 166, 255), width=1)
+    d.arc([22, 34, 106, 120], 215, 250, fill=(150, 236, 220, 220), width=4)                # the wet gleam
+    im.save(OUT + 'ScarredScale.png')

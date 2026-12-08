@@ -1206,6 +1206,14 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE WHALE'S PLATE, RETURNED (PlateReturned, in WhaleTable; platesReturned; OS_ScarredScale). One morning in
+// ten that the plate left at the whale's stool is found gone, it is not gone but back: set down on the stool's
+// cell, washed by the sea, with something on it. Either one or two sea pearls; or a shard of the scarred
+// whale's scale (a new curio: worth three hundred silver and pretty on a shelf); or a fish nobody has ever
+// caught here, a fish some other water lists as a catch and this map's does not, the best of those the whale
+// could have found (rare and legendary first), a handful of it lying in a puddle of seawater. The message says
+// what came back, and the inspect pane counts how many times the whale has returned the plate.
+//
 // BLOW IT OUT (BlowOut, from Finished on the birthday plate). When the regular whose birthday it is finishes their
 // plate at a bar where their candle was lit that day, the candle is blown out: a small puff of smoke over their
 // place, everyone else seated turns to look at them, and each of them who is a friend (an opinion of the guest of
@@ -4968,6 +4976,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref leftoverDay, "leftoverDay", -1);
             Scribe_Values.Look(ref whaleStool, "whaleStool");
             Scribe_Values.Look(ref whalePlateDay, "whalePlateDay", -1);
+            Scribe_Values.Look(ref platesReturned, "osPlatesReturned");
             Scribe_Values.Look(ref whaleFedTold, "whaleFedTold");
             Scribe_References.Look(ref promiseTo, "promiseTo");
             Scribe_Values.Look(ref promiseDay, "promiseDay", -1);
@@ -10248,6 +10257,8 @@ namespace OpenSeas
             {
                 whaleFedTold = true;
                 sea.fedAtTable = true;
+                try { if (Rand.Chance(0.1f) && PlateReturned()) return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale's plate, returned: " + e, 81223930); }
                 MoteMaker.ThrowText(SeatCell(SeatCount - 1).ToVector3Shifted(), Map, "The plate is gone", new Color(0.7f, 0.85f, 1f), 5f);
                 Messages.Message("The plate left at the whale's stool at " + Label + " is gone this morning, licked clean. The sea feels nearer. The whale will come sooner, and leave its ambergris.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 return;
@@ -10264,6 +10275,62 @@ namespace OpenSeas
             MoteMaker.ThrowText(SeatCell(SeatCount - 1).ToVector3Shifted(), Map, "A plate for the whale", new Color(0.7f, 0.85f, 1f), 5f);
             Messages.Message("The whale is passing. The host at " + Label + " has set a " + what + " at its stool, facing the sea.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
+        // THE WHALE'S PLATE, RETURNED: the plate comes back from the sea with something on it
+        public int platesReturned;
+
+        bool PlateReturned()
+        {
+            IntVec3 cell = SeatCell(SeatCount - 1);
+            if (!cell.InBounds(Map)) cell = InteractionCell;
+            Thing gift = null;
+            string what = null;
+            int roll = Rand.Range(0, 3);
+            if (roll == 2)
+            {
+                List<ThingDef> far = new List<ThingDef>();
+                int best = -1;
+                List<ThingDef> all = FishTiers.AllFish;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    ThingDef f = all[i];
+                    if (!FishTiers.FromOtherWaters(f, Map)) continue;
+                    int t = FishTiers.Of(f);
+                    if (t > best) { best = t; far.Clear(); }
+                    if (t == best) far.Add(f);
+                }
+                if (far.Count > 0)
+                {
+                    ThingDef f = far.RandomElement();
+                    gift = ThingMaker.MakeThing(f);
+                    gift.stackCount = Mathf.Clamp(Rand.RangeInclusive(4, 10), 1, f.stackLimit);
+                    what = "a fish nobody here has ever caught: " + f.label + " (" + FishTiers.Label(best) + "), still wet, lying in a puddle of seawater";
+                    ThingDef wet = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Water") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Slime");
+                    if (wet != null) FilthMaker.TryMakeFilth(cell, Map, wet, 2);
+                }
+                else roll = 0;
+            }
+            if (roll == 1)
+            {
+                ThingDef scale = DefDatabase<ThingDef>.GetNamedSilentFail("OS_ScarredScale");
+                if (scale != null) { gift = ThingMaker.MakeThing(scale); what = "a shard of the scarred whale's scale, grey-blue and old"; }
+                else roll = 0;
+            }
+            if (gift == null)
+            {
+                ThingDef pearl = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+                if (pearl == null) return false;
+                gift = ThingMaker.MakeThing(pearl);
+                gift.stackCount = Rand.RangeInclusive(1, 2);
+                what = gift.stackCount == 1 ? "a sea pearl" : "two sea pearls";
+            }
+            if (!GenPlace.TryPlaceThing(gift, cell, Map, ThingPlaceMode.Near)) return false;
+            platesReturned++;
+            FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), Map, 1.2f, new Color(0.6f, 0.8f, 0.95f));
+            MoteMaker.ThrowText(cell.ToVector3Shifted(), Map, "The plate came back", new Color(0.7f, 0.85f, 1f), 6f);
+            Messages.Message("The plate left at the whale's stool at " + Label + " is not gone this morning: it is back, washed clean by the sea, and on it is " + what + ". The whale is fed all the same, and will come sooner.", new LookTargets(gift), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
         // CHALK THE DAY'S CATCH (and THE SIGN OF THE DAY): is a dish of the fish of the day in the stock now
         void RefreshDayInStock()
         {
@@ -13808,7 +13875,7 @@ if (BarProgress.FishOfDay != null)
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
-            if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
+            if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".") + (platesReturned > 0 ? " It has sent the plate back " + (platesReturned == 1 ? "once" : platesReturned + " times") + ", with something on it." : "")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
             if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             if (lastReviews.Count > 0) sb.AppendLine("Last review: " + lastReviews[lastReviews.Count - 1]);

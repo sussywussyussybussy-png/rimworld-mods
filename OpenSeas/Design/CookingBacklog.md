@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 510 is a LEVIATHAN round** (the top open idea in the leviathan list, "The whale's plate, returned"). After it, Part 6 goes on with round 511 from the top of the backlog at the bottom.
+**Next: Part 6, round 511** (the top idea in the backlog at the bottom, "Candles in stock"). The next
+leviathan round is round 520 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -75,22 +76,23 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 35. ~~**The whale's own table.**~~ Done in round 480.
 36. ~~**Mending the nets.**~~ Done in round 490.
 37. ~~**The whale-oil lamp.**~~ Done in round 500.
-38. **The whale's plate, returned.** One morning in ten after the whale is fed at its stool, the plate is not gone
-    but back, washed by the sea, with something on it: a pearl, a shard of the scarred whale's scale, or a fish no
-    one has ever caught, alive in a puddle of seawater.
+38. ~~**The whale's plate, returned.**~~ Done in round 510.
 39. **The tooth on the net.** A whale-mended net out at sea now and then hauls up something that is not a fish but
     the whale's: a shed tooth, a scrap of scarred hide, a barnacle as big as a head. Brought to the bar, each is hung
     on the wall behind the counter, and diners who sit facing it order the house dish more often, to be brave.
 40. **The lamp that answers.** On a night the Devil Whale passes, every whale-oil lamp on the map flares at the same
     moment its call is heard, and the whale turns a little towards the brightest; a bar whose lamp it turned to is
     left a gift on the shore by morning (a whale-oil jar, a scale, or a fish that should not be this far up).
+41. **The whale's chair.** The scarred whale's scale, set on the whale's stool in place of a plate, keeps the
+    stool warm between passings: a diner at the next stool talks to it as if to a neighbour, and the whale, passing,
+    surfaces just off that bar's shore to look, close enough that the whole counter stands up.
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 510: the top idea in the backlog at the bottom** (it is "Candles in stock"). Rounds 1 to
-509 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 511: the top idea in the backlog at the bottom** (it is "Candles in stock"). Rounds 1 to
+510 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5716,6 +5718,16 @@ When the birthday regular finishes their plate at a bar where their candle was l
 friend at the counter (opinion of ten or more, or one of the guest's own people) leaves a five-silver coin on the bill,
 paid in with the takings. The guest gets OS_BlewOutTheCandle (+3, +5 with one friend, +7 with two or more) and a message.
 
+### Round 510 (leviathan round), the whale's plate, returned
+One morning in ten that the plate left at the whale's stool is found gone, it is back instead (PlateReturned in
+WhaleTable, SushiBar.cs; `platesReturned` saved, counted in the inspect pane), washed by the sea, set down on the
+stool's cell with one of: one or two sea pearls; a shard of the scarred whale's scale (new curio OS_ScarredScale,
+300 silver, beauty 8, art ScarredScale.png from SushiBarArt.py scarred_scale); or 4 to 10 of a fish that some other
+biome lists as a catch and this map's does not, the best tier of those (FishTiers.FromOtherWaters, Cooking.cs), in a
+puddle of water filth. The whale is fed all the same. A message says what came back.
+Check: with a whale stool kept, let a plate be left on a pass day; next morning, one time in ten (dev mode helps:
+reload the morning) the plate is back with a gift on the stool cell and the message names it; the pane counts it.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6296,3 +6308,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     small comes true at the bar (the fish they love turns up in the catch, a friend visits, the rain stops).
 **The candle stub.** The blown-out candle is kept: a stub on the shelf behind the bar, one per birthday, and a
     regular who sees their own stub there when they sit down smiles about it.
+**A pearl in the soup.** Now and then a diner served the house dish finds a sea pearl in it: a cry over their
+    head, they keep it, and their review is a full star better; their tab is not touched.
+**Fish from away on the menu.** A dish made from a fish that does not swim in these waters is chalked up as
+    "from away": diners who have never seen it pay half again and talk about it, but a regular who likes the
+    usual eyes it with suspicion.
