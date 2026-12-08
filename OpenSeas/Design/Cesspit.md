@@ -541,6 +541,8 @@ What it means for the build:
 - Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).
 - Writing back: a colonist at home writes a letter to one of the colony's own dead, and a diver posts it in the sea's post office; dives later, an answer.
 - The postmaster, alive: he hands each diver who comes to his counter a letter addressed to them.
+- The postmaster, alive: he hands each diver who comes near him a letter addressed to them, from someone at home.
+- Parcels: the scales on the counter weigh what a diver sets on them, and the post office sends it home, postage paid in stamps.
 
 ## Done
 
@@ -1496,3 +1498,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Day roster: stampfish (red and cream, sticks itself to letters), franking crab (ink blue-black, thumps every letter), envelope ray (paper cream, lies folded). Night roster: sealing-wax eel (wax red), dead-letter shark (grey-blue, guards the undeliverable letters, hunts divers), inkwell snail (glossy black shell, writes on the desks). Rare visitor: the postmaster, a vast old green-brown turtle with map-fold seams who sorts the post. Stampfish description reworded to match its art.
 - Sorting the post (PitPost.cs): by day a diver who stays by a rack of pigeonholes two looks running finds a letter that can still be read (OS_PitDrownedLetter, one of sixteen letters to the drowned, kept on it by CompPitLetter; the label quotes its first words, the inspect pane the whole letter). One per rack a dive, three a dive at most. At home any colonist can read it once: "read a letter to the drowned" (+1). By night the addresses cannot be read (a message the first time).
 - Cesspit.md: the post office struck. CookingBacklog.md: state at round 690.
+
+### Round 691, Writing back
+- Writing back (PitPost.cs): a colonist who reads a letter to the drowned, when the colony has dead colonists they have not yet written to, writes one of their own to the one longest gone (OS_PitOwnLetter, "letter to <them>", white with a black border; PitLog.written).
+- Posting: a diver carrying it to a rack of pigeonholes in the sea's post office by day, or anyone setting it down on the floor beside a rack, posts it (PitLog.posted; PitMapMemory.postedHere). It goes in among the thousands.
+- The answer: on a later dive (not the one it was posted on), the first letter sorted out of the pigeonholes is the answer, in the dead colonist's voice (five answers): a letter, "An answer from <them>"; the writer gets "an answer from the dead" (+6, four days), and their grief for that colonist wears off faster (PitLost.Soften).

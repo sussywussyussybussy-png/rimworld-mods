@@ -1378,6 +1378,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Answered</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an answer from the dead</label>
+        <description>I wrote to them, and they wrote back. From the bottom of the sea. It was in their handwriting. I don't care how. I've read it fifty times.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9802,6 +9814,33 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_UseEffect">
         <compClass>OpenSeas.CompUseEffect_PitLetter</compClass>
       </li>
+    </comps>
+  </ThingDef>
+
+  <!-- round 691: a letter a colonist wrote to the colony's own dead (PitPost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitOwnLetter</defName>
+    <label>letter</label>
+    <description>A letter a colonist has written to one of the colony's own dead, after reading a letter to the drowned from the sea's post office. It is sealed, and addressed, and has a stamp on it, though nobody can say where to.\n\nA diver carrying it to the pigeonholes of the sea's post office, by day, or setting it down on the floor beside a rack there, posts it. Then wait.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOwnLetter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>1</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitOwnLetter" />
     </comps>
   </ThingDef>
 

@@ -10,6 +10,10 @@
 //    CompPitLetter, its label the first words). One letter from each rack a dive (sortedHoles), three a dive at most.
 //    At home any colonist can read it once (the readers are kept): "read a letter to the drowned" (+1). By night the
 //    hall is too dark to read the addresses (a message the first time, toldPost).
+//  - WRITING BACK (round 691). A colonist who reads a letter to the drowned writes one of their own to the colony's
+//    longest-dead colonist they have not written to (OS_PitOwnLetter; PitLog.written). A diver carrying it to the
+//    pigeonholes by day, or setting it down on the floor beside a rack, posts it (PitLog.posted, postedHere). On a later dive the first letter sorted is the answer, in
+//    the dead colonist's voice: a letter, "an answer from" them (+6) for the writer, and their grief wears off faster.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -68,6 +72,8 @@ namespace OpenSeas
                 CompPitLetter c = parent.TryGetComp<CompPitLetter>();
                 if (c != null) c.readers.Add(usedBy.thingIDNumber);
                 PitThoughts.Give(usedBy, "OS_PitThought_DrownedLetter");
+                try { PitPost.Write(usedBy); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] writing to the dead: " + e, 81224081); }
                 string t = c != null ? c.Text : null;
                 Messages.Message(usedBy.LabelShort + " has read a letter to the drowned" + (t != null ? ": \"" + t + "\"" : "."), new LookTargets(usedBy), MessageTypeDefOf.NeutralEvent, false);
             }
@@ -75,8 +81,142 @@ namespace OpenSeas
         }
     }
 
+    // a letter a colonist has written to one of the colony's own dead (round 691), waiting to be posted
+    public class CompPitOwnLetter : ThingComp
+    {
+        public int writer = -1, dead = -1;
+        public string writerName, deadName;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref writer, "osOwnWriter", -1);
+            Scribe_Values.Look(ref dead, "osOwnDead", -1);
+            Scribe_Values.Look(ref writerName, "osOwnWriterName", null);
+            Scribe_Values.Look(ref deadName, "osOwnDeadName", null);
+        }
+
+        public override string TransformLabel(string label) { return deadName.NullOrEmpty() ? label : label + " to " + deadName; }
+
+        public override string CompInspectStringExtra()
+        {
+            if (deadName.NullOrEmpty()) return null;
+            return "From " + (writerName ?? "someone") + " to " + deadName + ". A diver carrying it to the pigeonholes of the sea's post office, by day, posts it.";
+        }
+    }
+
+    public class CompProperties_PitOwnLetter : CompProperties { public CompProperties_PitOwnLetter() { compClass = typeof(CompPitOwnLetter); } }
+
     public static class PitPost
     {
+        // WRITING BACK (round 691). A colonist who reads a letter to the drowned, when the colony has dead of its own
+        // they have not written to yet, writes one: OS_PitOwnLetter, "letter to <the dead>" (the one longest gone first).
+        // A diver carrying it to a rack of pigeonholes by day posts it (PitLog.posted; postedHere for this dive). On a
+        // later dive, the first letter sorted out of the pigeonholes is the answer: a letter in the dead colonist's
+        // voice, "an answer from <them>" (+6, four days) for the writer, and the grief for them wears off faster
+        // (PitLost.Soften).
+        public const string OwnDef = "OS_PitOwnLetter";
+        public static readonly string[] Answers =
+        {
+            "Dear {W}, I got your letter. It's quiet here, and not as cold as you'd think. Stop worrying about me and eat something. {D}",
+            "{W}, of course I'm not angry. I never was. Look after the others for me. All my love, {D}",
+            "Dear {W}, thank you for writing. I read it three times. There are fish here that glow; you'd like them. {D}",
+            "{W}, I'm fine. Better than fine. Go to bed at a decent hour. I mean it. {D}",
+            "Dear {W}, I keep your letter in the pocket over my heart, which still works, just about. Don't come down too soon. {D}"
+        };
+
+        static Pawn Find_(int id, bool dead)
+        {
+            foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+                if (p != null && p.thingIDNumber == id && p.Dead == dead) return p;
+            return null;
+        }
+
+        public static void Write(Pawn reader)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || reader.MapHeld == null || !reader.RaceProps.Humanlike) return;
+            Pawn to = null;
+            foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            {
+                if (p == null || !p.Dead || p.Faction != Faction.OfPlayer || !p.RaceProps.Humanlike) continue;
+                if (log.written.Contains(reader.thingIDNumber + "|" + p.thingIDNumber)) continue;
+                if (to == null || p.thingIDNumber < to.thingIDNumber) to = p;
+            }
+            if (to == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OwnDef);
+            if (def == null) return;
+            log.written.Add(reader.thingIDNumber + "|" + to.thingIDNumber);
+            Thing t = ThingMaker.MakeThing(def);
+            CompPitOwnLetter c = t.TryGetComp<CompPitOwnLetter>();
+            if (c != null) { c.writer = reader.thingIDNumber; c.dead = to.thingIDNumber; c.writerName = reader.LabelShort; c.deadName = to.LabelShort; }
+            GenPlace.TryPlaceThing(t, reader.PositionHeld, reader.MapHeld, ThingPlaceMode.Near);
+            Messages.Message(reader.LabelShort + " has put down the letter to the drowned and sat a while, and then written one of their own: to " + to.LabelShort + ". A diver can post it in the sea's post office.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a diver at the pigeonholes with a letter of the colony's own in their pocket posts it
+        static bool Post(Pawn p, Map map, PitMapMemory mem)
+        {
+            if (p.inventory == null) return false;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++)
+            {
+                if (inv[i].TryGetComp<CompPitOwnLetter>() == null) continue;
+                Posted(inv[i], p.DrawPos, map, mem, p.LabelShort);
+                return true;
+            }
+            return false;
+        }
+
+        // or one set down on the floor by a rack (round 691): it is posted all the same
+        static void Dropped(Map map, PitMapMemory mem, List<Thing> holes)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OwnDef);
+            if (def == null) return;
+            List<Thing> lying = map.listerThings.ThingsOfDef(def);
+            for (int i = lying.Count - 1; i >= 0; i--)
+            {
+                Thing t = lying[i];
+                if (!t.Spawned) continue;
+                for (int k = 0; k < holes.Count; k++)
+                    if (holes[k].Position.InHorDistOf(t.Position, Reach + 1f)) { Posted(t, t.DrawPos, map, mem, null); break; }
+            }
+        }
+
+        static void Posted(Thing letter, UnityEngine.Vector3 at, Map map, PitMapMemory mem, string by)
+        {
+            CompPitOwnLetter c = letter.TryGetComp<CompPitOwnLetter>();
+            PitLog log = PitLog.Get;
+            if (c != null && log != null) log.posted.Add(c.dead + "|" + c.writer + "|" + c.deadName + "|" + c.writerName);
+            mem.postedHere = true;
+            string to = c != null && c.deadName != null ? c.deadName : "the dead";
+            letter.Destroy(DestroyMode.Vanish);
+            MoteMaker.ThrowText(at, map, "*posted*", 3f);
+            Messages.Message((by != null ? by + " has posted" : "The pigeonholes have taken") + " the colony's letter to " + to + " in the sea's post office. It went in among the thousands, and was gone. Come back another time.", MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // the answer, sorted out of the pigeonholes on a later dive
+        static bool Answer(Pawn p, Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || mem.postedHere || log.posted.Count == 0) return false;
+            string[] f = log.posted[0].Split('|');
+            log.posted.RemoveAt(0);
+            if (f.Length < 4) return false;
+            int deadId, writerId;
+            int.TryParse(f[0], out deadId); int.TryParse(f[1], out writerId);
+            string text = Answers[Rand.Range(0, Answers.Length)].Replace("{W}", f[3]).Replace("{D}", f[2]);
+            Pawn writer = Find_(writerId, false), dead = Find_(deadId, true);
+            if (writer != null)
+            {
+                PitThoughts.Give(writer, "OS_PitThought_Answered");
+                if (dead != null) PitLost.Soften(writer, dead);
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, "*an answer*", 4f);
+            Find.LetterStack.ReceiveLetter("An answer from " + f[2], p.LabelShort + " was sorting through the pigeonholes of the sea's post office and found a letter addressed to " + f[3] + ", at the colony, in a hand everyone knows:\n\n\"" + text + "\"" + (writer == null ? "\n\n" + f[3] + " is not there to read it." : ""), LetterDefOf.PositiveEvent, new LookTargets(p));
+            return true;
+        }
+
         public const string Key = "Post", HolesDef = "OS_PitFeature_Pigeonholes", LetterDef = "OS_PitDrownedLetter";
         public const float Reach = 1.9f;
         public const int Looks = 2, PerDive = 3;
@@ -112,9 +252,16 @@ namespace OpenSeas
             List<Thing> holes = map.listerThings.ThingsOfDef(def);
             if (holes.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            if (!night) Dropped(map, mem, holes);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
+                if (!night)
+                {
+                    bool by = false;
+                    for (int i = 0; i < holes.Count; i++) if (holes[i].Position.InHorDistOf(p.Position, Reach)) { by = true; break; }
+                    if (by && Post(p, map, mem)) continue;
+                }
                 Thing rack = null;
                 for (int i = 0; i < holes.Count; i++)
                     if (holes[i].Position.InHorDistOf(p.Position, Reach) && !mem.sortedHoles.Contains(holes[i].thingIDNumber)) { rack = holes[i]; break; }
@@ -134,6 +281,7 @@ namespace OpenSeas
                 if (n < Looks) { MoteMaker.ThrowText(rack.DrawPos, map, "*sorting*", 2f); continue; }
                 mem.sorting.Remove(p.thingIDNumber);
                 mem.sortedHoles.Add(rack.thingIDNumber);
+                if (Answer(p, map, mem)) continue;
                 Letter(p, map);
             }
         }
