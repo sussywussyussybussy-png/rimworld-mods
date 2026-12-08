@@ -2219,6 +2219,28 @@ def seasonticket():
     im.save(OUT + 'PitSeasonTicket.png')
 
 
+def souvenirglobe():
+    # round 724: a glass snow globe on a red-brown wooden base with a cream label band; inside, a tiny station (a grey
+    # building with a green pitched roof and a lit window), snow flecks, and a white highlight on the glass
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(30, 110), (98, 110), (90, 86), (38, 86)], fill=(140, 70, 50, 255), outline=OUTLINE)
+    d.rectangle([40, 94, 88, 102], fill=(244, 232, 200, 255))
+    for k in range(5): d.rectangle([46 + k * 8, 97, 50 + k * 8, 99], fill=OUTLINE)
+    d.ellipse([28, 18, 100, 90], fill=(180, 214, 230, 200), outline=OUTLINE, width=4)
+    d.rectangle([48, 58, 80, 80], fill=(150, 150, 156, 255), outline=OUTLINE, width=2)
+    d.polygon([(44, 60), (64, 44), (84, 60)], fill=(70, 130, 90, 255), outline=OUTLINE)
+    d.rectangle([60, 64, 68, 72], fill=(250, 210, 110, 255))
+    d.rectangle([36, 80, 92, 84], fill=(236, 240, 244, 255))
+    import random
+    r = random.Random(724)
+    for k in range(18):
+        x, y = r.randint(40, 88), r.randint(28, 76)
+        if (x - 64) ** 2 + (y - 54) ** 2 < 900: d.ellipse([x - 1, y - 1, x + 1, y + 1], fill=(255, 255, 255, 255))
+    d.arc([36, 26, 92, 82], 200, 250, fill=(255, 255, 255, 230), width=4)
+    im.save(OUT + 'PitSouvenirGlobe.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2247,5 +2269,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -20,6 +20,11 @@
 //  - THE NIGHT MAIL (round 723). Butchered, the night mail gives a sack of drowned post (the post office's mailbag,
 //    OS_PitMailbag) and a season ticket (OS_PitSeasonTicket, PitKeepsakes): carried down, the guard shark lets its
 //    holder by every dive, and never punches it.
+//  - ALL ABOARD (round 724). When the train comes in, a diver on a platform with a ticket gets on: a platform ticket
+//    is used up, a season ticket is not. The train takes them out into the dark and sets them down at the far end of
+//    the station (the departures board furthest from where they got on), with a souvenir snow globe from a place
+//    nobody has heard of (OS_PitSouvenirGlobe, CompPitSouvenir: the place and the rider) and "rode the drowned train"
+//    (+6) instead of only seeing it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -33,7 +38,7 @@ namespace OpenSeas
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
         public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
-        public const string SeasonDef = "OS_PitSeasonTicket";
+        public const string SeasonDef = "OS_PitSeasonTicket", GlobeDef = "OS_PitSouvenirGlobe";
         public const string WhistleDef = "Fish_Pit_WhistleFish";
         public const float KettleStars = 0.1f;
         public const float Reach = 2f, Platform = 5f;
@@ -192,16 +197,93 @@ namespace OpenSeas
         static void Train(Map map, List<Thing> boards)
         {
             var saw = new List<Pawn>();
+            var rode = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || Near(boards, p.Position, Platform) == null) continue;
+                if (Board(p))
+                {
+                    try { if (Ride(p, map, boards)) { rode.Add(p); continue; } }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a ride on the drowned train: " + e, 81224115); }
+                }
                 saw.Add(p);
                 PitThoughts.Give(p, "OS_PitThought_Train");
             }
             for (int i = 0; i < boards.Count; i++) if (Rand.Chance(0.3f)) MoteMaker.ThrowText(boards[i].DrawPos, map, "*toot toot*", 4f);
-            string names = "";
-            for (int i = 0; i < saw.Count; i++) names += (i == 0 ? "" : i == saw.Count - 1 ? " and " : ", ") + saw[i].LabelShort;
-            Find.LetterStack.ReceiveLetter("The train comes in", "Right on time, at " + Hour(GenLocalDate.HourOfDay(map)) + ", out of the dark at the end of the platforms of the drowned railway station came a light, and a sound like a long breath, and then the train: an engine black and green and brass, and carriages behind it lit warm yellow, every window, gliding in through the water as if it were air, and stopping.\n\nThe doors opened all along it. Nobody got off. Nobody got on. A whistle went, somewhere, and the doors shut, and it pulled out again, slowly, into the dark at the other end, and the lights went with it.\n\n" + (saw.Count > 0 ? names + (saw.Count == 1 ? " was" : " were") + " on the platform to see it." : "None of the divers was on a platform to see it close, only the light of it, going."), LetterDefOf.PositiveEvent, saw.Count > 0 ? new LookTargets(saw[0]) : new LookTargets(boards[0]));
+            string names = Names(saw), riders = Names(rode);
+            Find.LetterStack.ReceiveLetter("The train comes in", "Right on time, at " + Hour(GenLocalDate.HourOfDay(map)) + ", out of the dark at the end of the platforms of the drowned railway station came a light, and a sound like a long breath, and then the train: an engine black and green and brass, and carriages behind it lit warm yellow, every window, gliding in through the water as if it were air, and stopping.\n\nThe doors opened all along it. Nobody got off. " + (rode.Count > 0 ? riders + " showed " + (rode.Count == 1 ? "a ticket" : "their tickets") + " at the nearest door, and got on." : "Nobody got on.") + " A whistle went, somewhere, and the doors shut, and it pulled out again, slowly, into the dark at the other end, and the lights went with it.\n\n" + (saw.Count > 0 ? names + (saw.Count == 1 ? " was" : " were") + " on the platform to see it." : rode.Count > 0 ? "" : "None of the divers was on a platform to see it close, only the light of it, going.")
+                + (rode.Count > 0 ? (saw.Count > 0 ? "\n\n" : "") + "A little later, at the far end of the station, the train came out of the dark again just long enough to stop and set down " + riders + ", blinking, with a souvenir from somewhere nobody has heard of, and went." : ""),
+                LetterDefOf.PositiveEvent, rode.Count > 0 ? new LookTargets(rode[0]) : saw.Count > 0 ? new LookTargets(saw[0]) : new LookTargets(boards[0]));
+        }
+
+        static string Names(List<Pawn> ps)
+        {
+            string s = "";
+            for (int i = 0; i < ps.Count; i++) s += (i == 0 ? "" : i == ps.Count - 1 ? " and " : ", ") + ps[i].LabelShort;
+            return s;
+        }
+
+        // ---------------------------------------------------------------- all aboard (round 724)
+        // A ticket to get on: a season ticket is shown, a platform ticket is used up.
+        static bool Board(Pawn p)
+        {
+            if (p.inventory == null) return false;
+            ThingOwner held = p.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++) if (held[i].def.defName == SeasonDef) return true;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != TicketDef) continue;
+                held[i].SplitOff(1).Destroy(DestroyMode.Vanish);
+                return true;
+            }
+            return false;
+        }
+
+        static bool Ride(Pawn p, Map map, List<Thing> boards)
+        {
+            Thing far = null; float best = -1f;
+            for (int i = 0; i < boards.Count; i++)
+            {
+                float dist = boards[i].Position.DistanceToSquared(p.Position);
+                if (dist > best) { best = dist; far = boards[i]; }
+            }
+            IntVec3 at;
+            if (far == null || !CellFinder.TryFindRandomCellNear(far.Position, map, 3, c => c.Standable(map) && !c.Fogged(map), out at)) return false;
+            if (p.pather != null) p.pather.StopDead();
+            p.Position = at;
+            p.Notify_Teleported(false, false);
+            PitThoughts.Give(p, "OS_PitThought_TrainRide");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GlobeDef);
+            if (def != null)
+            {
+                Thing globe = ThingMaker.MakeThing(def);
+                CompPitSouvenir c = globe.TryGetComp<CompPitSouvenir>();
+                if (c != null) { c.place = Places[Rand.Range(0, Places.Length)]; c.rider = p.LabelShort; }
+                if (!p.inventory.innerContainer.TryAdd(globe)) GenPlace.TryPlaceThing(globe, p.Position, map, ThingPlaceMode.Near);
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, "*all aboard*", 4f);
+            return true;
+        }
+    }
+
+    // A souvenir snow globe from the drowned train (round 724): which place nobody has heard of, and who brought it.
+    public class CompPitSouvenir : ThingComp
+    {
+        public string place, rider;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref place, "osSouvenirPlace", null);
+            Scribe_Values.Look(ref rider, "osSouvenirRider", null);
+        }
+
+        public override string TransformLabel(string label) { return place.NullOrEmpty() ? label : label + " (" + place + ")"; }
+
+        public override string CompInspectStringExtra()
+        {
+            if (place.NullOrEmpty()) return null;
+            return "A present from " + place + (rider.NullOrEmpty() ? "." : ", brought back on the drowned train by " + rider + ".");
         }
     }
 }

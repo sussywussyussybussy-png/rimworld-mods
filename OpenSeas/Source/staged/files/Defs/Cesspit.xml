@@ -1653,6 +1653,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_TrainRide</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rode the drowned train</label>
+        <description>I showed my ticket and got on the drowned train. The seats were green plush and dry. There was a man asleep in the corner with his hat over his face and I didn't look under it. Out of the window, in the dark, there were lit stations going by with names on them I couldn't read, and then one I could, and I got off there, and bought a present, and got back on, and then I was at the other end of the platform with it in my hand. I want to go again.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -10915,6 +10927,35 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+  <!-- round 724: a souvenir from the drowned train (PitStation, CompPitSouvenir) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSouvenirGlobe</defName>
+    <label>souvenir snow globe</label>
+    <description>A glass globe on a little painted wooden base, full of water (sea water, from the bottom of the cesspit), with a tiny railway station inside it under a tiny green roof, and when it is shaken it snows. A PRESENT FROM, says the base, and the name of a place nobody has heard of.\n\nBrought back by a diver who rode the drowned train.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSouvenirGlobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>12</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPitSouvenir</compClass>
+      </li>
+    </comps>
   </ThingDef>
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
