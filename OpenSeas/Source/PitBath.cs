@@ -49,6 +49,12 @@
 //    then (+6 for three days, in place of the plain spring). And she cannot abide the state of the
 //    place: she tidies up every bit of filth within four steps of the spring before she goes back down, harrumphing.
 //    The first time, a letter.
+//  - BATHHOUSE TOKENS (round 649, PitBath.Token, CompUseEffect_PitBathToken). The gold that comes out of the drains (a
+//    pulled plug, the spring's burp) is the bathhouse's own entry tokens (OS_PitBathToken: gold with a brass rim, a pool
+//    on one side and the matron's face on the other; they sell). A colonist can drop one down the crack in a beach hot
+//    spring, the old way of paying: the pipes knock their thanks, the spring runs hot for a day (PitLog.springHotUntil,
+//    as if the furnace below had been stoked), and its next burp is generous (springTipped: more coins, a token back
+//    for certain, salts for certain, and a much better chance of a ring).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -141,6 +147,16 @@ namespace OpenSeas
         }
 
         public const string SaltsDef = "OS_PitBathSalts";
+        public const string TokenDef = "OS_PitBathToken";
+
+        // bathhouse tokens, or plain gold if the def is missing (round 649)
+        public static Thing Token(int n)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef) ?? ThingDefOf.Gold;
+            Thing t = ThingMaker.MakeThing(def);
+            t.stackCount = Math.Max(1, n);
+            return t;
+        }
 
         // bath salts in reach of a sushi bar: the washroom (round 642)
         public static float Washroom(Building_SushiBar bar, ref string why)
@@ -296,8 +312,7 @@ namespace OpenSeas
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = Rand.RangeInclusive(15, 45);
             if (GenPlace.TryPlaceThing(silver, pool.Position, map, ThingPlaceMode.Near)) found.Add(silver.LabelNoCount + " in coins");
-            Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
-            gold.stackCount = Rand.RangeInclusive(1, 3);
+            Thing gold = Token(Rand.RangeInclusive(1, 3));
             if (GenPlace.TryPlaceThing(gold, pool.Position, map, ThingPlaceMode.Near)) found.Add(gold.stackCount == 1 ? "a gold bathhouse token" : gold.stackCount + " gold bathhouse tokens");
             ThingDef ringDef = DefDatabase<ThingDef>.GetNamedSilentFail(Swallowed.RingName);
             if (ringDef != null && Rand.Chance(0.33f))
@@ -385,6 +400,8 @@ namespace OpenSeas
         public static bool Stoked()
         {
             int now = Find.TickManager.TicksGame;
+            PitLog log = PitLog.Get;
+            if (log != null && now < log.springHotUntil) return true;          // a token down the crack (round 649)
             List<Map> maps = Find.Maps;
             for (int i = 0; i < maps.Count; i++)
             {
@@ -397,7 +414,7 @@ namespace OpenSeas
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
-            string add = Stoked() ? "Running hot: somebody below has stoked the furnace." : "Warm, and steaming a little.";
+            string add = Stoked() ? "Running hot: somebody has stoked the furnace below, or paid the pipes a token." : "Warm, and steaming a little.";
             return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
         }
 
@@ -464,23 +481,26 @@ namespace OpenSeas
             int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
             if (day == lastBurp || GenLocalDate.HourOfDay(Map) != 12) return;
             lastBurp = day;
+            PitLog log = PitLog.Get;
+            bool generous = log != null && log.springTipped;
+            if (generous) log.springTipped = false;
             var found = new List<string>();
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-            silver.stackCount = Rand.RangeInclusive(3, 12);
+            silver.stackCount = generous ? Rand.RangeInclusive(20, 50) : Rand.RangeInclusive(3, 12);
             if (GenPlace.TryPlaceThing(silver, Position, Map, ThingPlaceMode.Near)) found.Add(silver.stackCount + " coins");
-            if (Rand.Chance(0.4f))
+            if (generous || Rand.Chance(0.4f))
             {
-                Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
-                if (GenPlace.TryPlaceThing(gold, Position, Map, ThingPlaceMode.Near)) found.Add("a gold bathhouse token");
+                Thing gold = PitBath.Token(generous ? 2 : 1);
+                if (GenPlace.TryPlaceThing(gold, Position, Map, ThingPlaceMode.Near)) found.Add(gold.stackCount == 1 ? "a gold bathhouse token" : gold.stackCount + " gold bathhouse tokens");
             }
             ThingDef salts = DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef);
-            if (salts != null && Rand.Chance(0.5f))
+            if (salts != null && (generous || Rand.Chance(0.5f)))
             {
                 Thing h = ThingMaker.MakeThing(salts);
                 if (GenPlace.TryPlaceThing(h, Position, Map, ThingPlaceMode.Near)) found.Add("a handful of bath salts");
             }
             ThingDef ringDef = DefDatabase<ThingDef>.GetNamedSilentFail(Swallowed.RingName);
-            if (ringDef != null && Rand.Chance(0.08f))
+            if (ringDef != null && Rand.Chance(generous ? 0.3f : 0.08f))
             {
                 Thing ring = ThingMaker.MakeThing(ringDef);
                 if (GenPlace.TryPlaceThing(ring, Position, Map, ThingPlaceMode.Near)) found.Add("a ring somebody lost in the bath");
@@ -489,6 +509,41 @@ namespace OpenSeas
             FleckMaker.WaterSplash(DrawPos, Map, 2f, 3f);
             MoteMaker.ThrowText(DrawPos, Map, "blorp", 3f);
             Messages.Message("The pipes under the hot spring have coughed, and the spring has burped up something that went down a drain in the drowned bathhouse: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+    }
+
+    // a bathhouse token dropped down the beach spring's crack (round 649)
+    public class CompUseEffect_PitBathToken : CompUseEffect
+    {
+        static Thing Spring(Map map)
+        {
+            if (map == null) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitHotSpring");
+            if (def == null) return null;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            return all.Count > 0 ? all[0] : null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (Spring(p.MapHeld) == null) return "There is no hot spring here to pay.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                PitLog log = PitLog.Get;
+                if (log == null) return;
+                log.springHotUntil = Find.TickManager.TicksGame + 60000;
+                log.springTipped = true;
+                Thing spring = Spring(usedBy.MapHeld);
+                if (spring != null) MoteMaker.ThrowText(spring.DrawPos, spring.Map, "knock knock knock", 3f);
+                Messages.Message(usedBy.LabelShort + " has dropped a bathhouse token down the crack in the hot spring. Far below, the pipes knock three times, and the water comes up hotter. For a day the spring runs hot.", new LookTargets(spring != null ? spring : (Thing)usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bathhouse token: " + e, 81224041); }
         }
     }
 }

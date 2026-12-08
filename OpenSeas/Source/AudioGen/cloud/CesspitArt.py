@@ -1286,6 +1286,22 @@ def hotspring():
     im.save(OUT + 'PitHotSpring.png')
 
 
+def bathtoken():
+    # round 649: two gold discs with brass rims, a steaming pool stamped on the top one (the matron's face is on the back)
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, (ox, oy) in enumerate(((22, 40), (44, 30))):                                                    # two tokens, one behind
+        d.ellipse([ox, oy, ox + 62, oy + 62], fill=(196, 150, 60, 255), outline=OUTLINE, width=4)          # brass rim
+        d.ellipse([ox + 8, oy + 8, ox + 54, oy + 54], fill=(240, 200, 80, 255) if k else (214, 176, 70, 255))
+    cx, cy = 75, 61
+    d.ellipse([cx - 14, cy + 2, cx + 14, cy + 12], outline=(150, 100, 30, 255), width=3)                   # the pool
+    for k in range(3):                                                                                     # its steam
+        x = cx - 8 + k * 8
+        d.line([(x, cy - 2), (x + 3, cy - 8), (x, cy - 14)], fill=(150, 100, 30, 255), width=2)
+    d.line([(52, 92), (70, 94)], fill=(255, 240, 180, 255), width=2)                                       # shine
+    im.save(OUT + 'PitBathToken.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1314,5 +1330,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

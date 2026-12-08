@@ -3160,7 +3160,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHotSpring</defName>
     <label>pit hot spring</label>
-    <description>A round pool sunk in the cesspit's beach, lined with stone and packed with bath salts, over a crack where the drowned bathhouse's pipes come up. The water is hot and smells of soap and old tiles. It can be built only on the cesspit's beach.\n\nAnyone standing in it has their wounds close a little every few seconds, their cold go, and feels wonderful. While somebody down in the drowned bathhouse has stoked its furnace, the spring runs hot too and heals twice as fast. And about midday, once a day, the pipes cough and the spring burps up something that went down a bathhouse drain.\n\nThe bath matron, far below, remembers everyone she has scrubbed. Once a day, when one of them sits in the spring, she comes up the pipe and scrubs them again, and tidies up the filth around the spring while she is at it.</description>
+    <description>A round pool sunk in the cesspit's beach, lined with stone and packed with bath salts, over a crack where the drowned bathhouse's pipes come up. The water is hot and smells of soap and old tiles. It can be built only on the cesspit's beach.\n\nAnyone standing in it has their wounds close a little every few seconds, their cold go, and feels wonderful. While somebody down in the drowned bathhouse has stoked its furnace, the spring runs hot too and heals twice as fast. And about midday, once a day, the pipes cough and the spring burps up something that went down a bathhouse drain. Drop a bathhouse token down its crack and it runs hot for a day.\n\nThe bath matron, far below, remembers everyone she has scrubbed. Once a day, when one of them sits in the spring, she comes up the pipe and scrubs them again, and tidies up the filth around the spring while she is at it.</description>
     <thingClass>OpenSeas.Building_PitHotSpring</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHotSpring</texPath>
@@ -8371,6 +8371,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li Class="CompProperties_UseEffect">
         <compClass>OpenSeas.CompUseEffect_PitBathSalts</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 649: a bathhouse token, from the drains (PitBath) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBathToken</defName>
+    <label>bathhouse token</label>
+    <description>A heavy little disc of gold with a brass rim, stamped on one side with a steaming pool and on the other with a seal's whiskered face. The drowned bathhouse's entry token, fished out of its drains.\n\nWorth its gold to a trader. Or a colonist can drop one down the crack in the beach hot spring, the old way of paying, and the pipes knock their thanks: for a day the spring runs hot and heals twice as fast, and its next burp is a generous one.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBathToken</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Drop a token down the hot spring's crack</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitBathToken</compClass>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
