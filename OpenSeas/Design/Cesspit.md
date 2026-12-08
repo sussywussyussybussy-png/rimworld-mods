@@ -264,8 +264,6 @@ What it means for the build:
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
-- Brass crabs could drop old helmet scrap when killed.
-- Item 24 "Thirds" is still open.
 - Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
 - Mosaic fish uncover pictures: a floor cell they have cleaned shows an old mosaic, and a colonist who sees enough of them gets an inspiration.
 - Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
@@ -273,7 +271,6 @@ What it means for the build:
 - Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
 - Yeti crab farming: a tamed or penned yeti crab near a heat source could be "milked" for a little vent bacteria paste, a pit bar ingredient.
 - Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
-- Cookiecutter bites leave a mark: a small round scar hediff on a diver that one bit, which heals slowly and is a story.
 - A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
 - A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
 - A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
@@ -284,7 +281,6 @@ What it means for the build:
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
-- A cookiecutter bite leaves a round scar: a permanent cosmetic hediff ("cookiecutter scar") and a small "survived the pit" mood once.
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
 - Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
@@ -295,17 +291,13 @@ What it means for the build:
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
 - The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
-- Money cowrie shells as trade goods: butchering one gives a cowrie shell item that traders buy, a little silver each.
 - A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
-- Meteor snail shells as iron: butchering one gives a little steel, as the description says.
 - Leedsichthys as a leviathan-sized catch: hauling one up the cesspit needs several colonists, like the kraken.
 - Earthshine nights: a diver who sees an earthshine shoal at night is reluctant to come up (a small chance they stay a little longer on their own) and gets the "saw the sea sparkle" mood.
 - Tooth hermits that are not: one in ten "tooth hermits" in the black maw is a maw newt pretending, and bites.
-- White cells gather: when one turns on a diver, every white cell in the beating heart comes, like a pack (the heart defending itself).
 - Sexton crabs tidy up: at night on the drowned hall, corpses and dropped items slowly vanish, carried off by the sextons; a diver who follows one finds a pile of them.
 - Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- Rare visitors for the other thirty places, a few a round (the kelp cathedral, the glass forest, the brinicle field, the strata...).
 - The phoenix fish rises again: its corpse burns to ash after a day, and a new one swims in the lava gardens on the next dive.
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
@@ -321,6 +313,8 @@ What it means for the build:
 - Bank's bounty streak: three bounties in a row without a miss and Bank teaches the colony's cook something (a skill boost, or a dish of the next tier imagined free).
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
+- Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
+- A diver with three or more scars from the pit (cookiecutter, lamprey, stings) is "pit-hardened": less afraid down there (a small permanent mood while diving).
 
 ## Done
 
@@ -777,3 +771,9 @@ The pacemaker jelly calms the beating heart: while one is alive on a layer, no h
 ### Round 585, taken by, and the calf's mother
 Taken by: the first colonist to kill each rare visitor is remembered in the Pit Log by name ("first taken by Ana"), gets "took a rare visitor" (+5, 5 days), and a message says so (PitLog.taken, saved as osPitLogTaken; from FishPawn.Kill).
 The calf's mother: when the colony kills the leviathan calf, a message says something far below has stopped and is listening (CesspitDive.calfKilled). The next time a party comes to the leviathan's road, by day or by night, the leviathan is waiting there out of sight, already hunting divers, with a big threat letter (CesspitLife.Mother).
+
+### Round 586, the cookiecutter's plug, white cell packs, more keepsakes
+The cookiecutter's plug (PitScars.cs): a cookiecutter shark beside a colonist may (12% every 250 ticks) twist out a little round plug (a 5-point bite) and dart a few cells off. The first time, the diver keeps a harmless round scar for good (OS_CookiecutterScar, on the torso) and gets "a cookiecutter's scar" (+3, 4 days: a story to tell).
+White cells hunt as a pack: when one turns on a diver, every white cell near it does too (the heart defending itself); its description says so.
+Keepsakes from three that are not rare: the meteor snail's iron shell gives 4 steel, the money cowrie's shell 3 silver, the brass crab's helmet 3 steel (its description now says so).
+The ideas list tidied: items already built (the thirds, the other thirty rares, cowrie, meteor snail, brass scrap, cookiecutter scar, white cells) are taken off.

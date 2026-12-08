@@ -67,6 +67,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's stings: " + e, 81223978); }
             try { PitLamprey.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a pitch lamprey: " + e, 81223976); }
+            try { PitScars.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter's plug: " + e, 81223985); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }
@@ -144,7 +146,7 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- packs
-        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler", "Fish_Pit_HumboldtSquid" };
+        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler", "Fish_Pit_HumboldtSquid", "Fish_Pit_WhiteCell" };     // white cells: the heart defending itself (round 586)
         public const float PackRange = 30f;
 
         static int Pack(FishPawn first, IReadOnlyList<Pawn> all)

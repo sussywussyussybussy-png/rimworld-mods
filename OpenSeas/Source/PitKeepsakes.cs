@@ -6,6 +6,8 @@
 //  - the barnacle shark: one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
 //  - the wishing star: no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
 //    (an inspiration, if one is to be had).
+// Round 586, three that are not rare: the meteor snail's iron shell (steel), the money cowrie's shell (a little
+// silver) and the brass crab's helmet scrap (steel).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,6 +29,10 @@ namespace OpenSeas
                 case "Fish_Pit_PearlDragon": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"), 3); break;
                 case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
                 case "Fish_Pit_WishingStar": Wish(butcher); break;
+                // round 586: not rare, but they leave something too
+                case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its shell is iron from the sky
+                case "Fish_Pit_Cowrie": Add(made, ThingDefOf.Silver, 3); break;           // the money cowrie's shell, traded as coin
+                case "Fish_Pit_BrassCrab": Add(made, ThingDefOf.Steel, 3); break;         // old helmet scrap it wears
             }
         }
 

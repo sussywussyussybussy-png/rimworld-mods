@@ -351,6 +351,17 @@
     </stages>
   </HediffDef>
 
+  <!-- ============================================================ the cookiecutter's plug (PitScars.cs, round 586) -->
+  <HediffDef>
+    <defName>OS_CookiecutterScar</defName>
+    <label>cookiecutter scar</label>
+    <description>A neat round scar where a cookiecutter shark twisted out a plug, in the cesspit. It healed long ago, and it is a story.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.7, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
   <!-- ============================================================ moods from the deep (PitThoughts.cs, round 568) -->
   <ThoughtDef>
     <defName>OS_PitThought_KnowsDeep</defName>
@@ -445,6 +456,18 @@
         <label>took a rare visitor</label>
         <description>Nobody had ever taken one before. I did. It is in the pit log under my name now.</description>
         <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Cookiecutter</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a cookiecutter's scar</label>
+        <description>A little shark took a perfectly round bite out of me down there. It will scar. Nobody else has one like it, and I have a story now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
@@ -3889,7 +3912,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrassCrab</defName>
     <label>brass crab</label>
-    <description>A crab that has grown its shell inside an old brass diving helmet and kept growing, so that it wears the helmet now. The field of bells is full of them by day.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <description>A crab that has grown its shell inside an old brass diving helmet and kept growing, so that it wears the helmet now. The field of bells is full of them by day.\n\nFound nowhere but the cesspit, below the unbottom. Butchered, the helmet comes off as scrap brass and steel.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrassCrab</texPath>
     </graphicData>
@@ -4837,7 +4860,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WhiteCell</defName>
     <label>white cell</label>
-    <description>A pale, soft, shapeless thing as big as a dog that drifts through the beating heart at night, and engulfs anything that does not belong there. A diver does not belong there.\n\nFound nowhere but the cesspit. Nobody will eat it.</description>
+    <description>A pale, soft, shapeless thing as big as a dog that drifts through the beating heart at night, and engulfs anything that does not belong there. A diver does not belong there, and when one white cell turns on a diver, every white cell near it comes too.\n\nFound nowhere but the cesspit. Nobody will eat it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhiteCell</texPath>
     </graphicData>
