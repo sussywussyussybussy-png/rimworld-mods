@@ -2295,6 +2295,26 @@ namespace OpenSeas
             return true;
         }
 
+        // REFILL (SushiBar.cs): pours left in this keeper's bottle (0: none kept)
+        public static int BottleLeftOf(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return 0;
+            BottleSync(w);
+            int at = w.bottleKeepers.IndexOf(p);
+            return at >= 0 ? w.bottleLeft[at] : 0;
+        }
+
+        // REFILL: the next bottle takes the old one's place on the shelf, full
+        public static void RefillBottle(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            BottleSync(w);
+            int at = w.bottleKeepers.IndexOf(p);
+            if (at >= 0) w.bottleLeft[at] = BottlePours;
+        }
+
         public static int BottleLeft(int at)
         {
             BarWorld w = BarWorld.Get;

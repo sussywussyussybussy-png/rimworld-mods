@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// REFILL (in Finished, the kept bottle's pour; Regulars.BottleLeftOf, RefillBottle). A regular pouring the last of
+// their kept bottle buys the next one on that visit if there is sake in the bar's stock: one bottle is taken from
+// the stock and charged with the drink at the bottle's price, and the new bottle takes the old one's place on the
+// shelf, full, so the shelf never shows a gap. Without sake in stock the bottle is finished as before.
+//
 // TALLY ON THE COUNTER (Print; BarTally.png). A bar past its first mark of plates (100, 500, 1000, 5000) has small
 // notches cut into the lacquer along its diners' edge, at the left end, one for each mark passed, turning with the
 // bar. A new notch is cut the moment the mark is reached.
@@ -12527,7 +12532,27 @@ namespace OpenSeas
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a round for the bar: " + e, 81223475); }
-                if (!round && Regulars.PourFromBottle(diner)) why += " (the last of it)";      // NAME TAGS ON THE BOTTLES: eight pours a bottle
+                bool refilled = false;
+                try
+                {
+                    if (!round && Regulars.BottleLeftOf(diner) == 1)       // REFILL
+                    {
+                        Thing next = Sake();
+                        if (next != null)
+                        {
+                            drink += next.MarketValue * 2f;
+                            UseNote(next);
+                            Thing nb = next.stackCount > 1 ? next.SplitOff(1) : next;
+                            if (!nb.Destroyed) nb.Destroy(DestroyMode.Vanish);
+                            Regulars.RefillBottle(diner);
+                            refilled = true;
+                            why += ", the last pour of their bottle, and they bought the next one there and then";
+                            Messages.Message(diner.LabelShort + " poured the last of their bottle at " + Label + " and bought the next one on the spot. It is on the shelf in the old one's place, full.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the refill: " + e, 81223939); }
+                if (!round && !refilled && Regulars.PourFromBottle(diner)) why += " (the last of it)";      // NAME TAGS ON THE BOTTLES: eight pours a bottle
             }
             else if (tea)
             {
