@@ -1374,6 +1374,14 @@ HEART_JELLY = dict(bell=C('c01a2a', 200), thread=(220, 60, 80, 150), arm=C('8a0a
 HALL_WARDEN = dict(skin=C('8a8680'), belly=C('c8c4bc'), scute=C('6a6660'))
 def marblecrab_top(p): coralback_top(p, C('e8e4dc'), C('b8b4ac'), False, C('a8a4a0'))
 
+# ---- more strata (round 555)
+INK_SQUID = dict(mantle=C('2a2232'), arm=C('3a3044'))
+PETAL_ANGEL = dict(body=C('ffe0f0', 160), gut=C('ffd040'), wing=C('ffc0e0', 180))
+SHARD_MANTIS = dict(body=C('e0f4ff', 150), gut=C('80e0ff'), glow=C('c0f0ff'))
+HELMET_EEL = dict(body=C('4a6a4a'), band=C('b08840'), crest=C('8aa070'), iris=C('ffe0a0'), spots=True)
+def pagelouse_top(p): isopod_top(p, C('d8d4c8'), C('b8b4a8'), C('9a968a'), None)
+def brasscrab_top(p): coralback_top(p, C('b08840'), C('8a6a30'), True, C('d8b060'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1482,6 +1490,12 @@ ALL = {
     'Fish_Pit_HeartJelly': (lambda p: lanternjelly_top(p, **HEART_JELLY), lambda p: lanternjelly_side(p, **HEART_JELLY)),
     'Fish_Pit_MarbleCrab': (marblecrab_top, None),
     'Fish_Pit_HallWarden': (lambda p: croc_top(p, **HALL_WARDEN), lambda p: croc_side(p, **HALL_WARDEN)),
+    'Fish_Pit_PageLouse': (pagelouse_top, None),
+    'Fish_Pit_InkSquid': (lambda p: squid_top(p, **INK_SQUID), lambda p: squid_side(p, **INK_SQUID)),
+    'Fish_Pit_PetalAngel': (None, lambda p: seaangel_side(p, **PETAL_ANGEL)),
+    'Fish_Pit_ShardMantis': (lambda p: shrimp_top(p, **SHARD_MANTIS), lambda p: shrimp_side(p, **SHARD_MANTIS)),
+    'Fish_Pit_BrassCrab': (brasscrab_top, None),
+    'Fish_Pit_HelmetEel': (lambda p: rimeserpent(p, False, **HELMET_EEL), lambda p: rimeserpent(p, True, **HELMET_EEL)),
 }
 
 def render(name):

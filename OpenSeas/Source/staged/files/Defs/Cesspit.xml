@@ -3624,6 +3624,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PageLouse</defName>
+    <label>page louse</label>
+    <description>A pale silver louse as long as an arm that eats the drowned library's books by day, slowly, from the spines in. What it has eaten it seems to remember: it always goes to the same shelves.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PageLouse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_InkSquid</defName>
+    <label>ink squid</label>
+    <description>A squid as black as ink with pale eyes, that writes on the drowned library's floor at night with its own ink: long lines of marks that are not any writing anyone knows, and are gone by morning.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PetalAngel</defName>
+    <label>petal angel</label>
+    <description>A little clear creature with pink wings like petals and a gold heart, that drinks from the glass garden's flowers by day the way a bee does.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PetalAngel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShardMantis</defName>
+    <label>shard mantis</label>
+    <description>A mantis shrimp of clear glass with a cold blue light in it, that hides among the glass flowers at night. Its punch goes through a diving suit's glass as if it were not there.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShardMantis</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BrassCrab</defName>
+    <label>brass crab</label>
+    <description>A crab that has grown its shell inside an old brass diving helmet and kept growing, so that it wears the helmet now. The field of bells is full of them by day.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrassCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HelmetEel</defName>
+    <label>helmet eel</label>
+    <description>A green eel banded with brass that lives in the field of bells' sunken bells by day and comes out of their portholes at night. It knows the shape of a diver very well, and it hunts them.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HelmetEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -5643,6 +5715,58 @@
     </genSteps>
   </MapGeneratorDef>
 
+  <!-- ============================================================ features of the strata (round 555) -->
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bookshelf</defName>
+    <label>drowned bookshelf</label>
+    <description>A toppled shelf of books that have been under water longer than anyone has been alive. The pages still hold together, somehow; nobody can read them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bookshelf</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DivingBell</defName>
+    <label>old diving bell</label>
+    <description>A brass diving bell from long ago, lying on its side with its portholes dark and its chain gone up into nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DivingBell</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassFlower</defName>
+    <label>glass flower</label>
+    <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassFlower</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Statue</defName>
+    <label>statue of a diver</label>
+    <description>A stone statue of a diver in an old suit, facing down. Nobody knows who made them, or who they are of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Statue</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
   <!-- ============================================================ below the unbottom (round 554): the strata, one at random on every floor past layer 8 -->
 
   <GenStepDef>
@@ -5725,7 +5849,7 @@
       <boulders>3</boulders>
       <ruins>8</ruins>
       <ruinFloor>OS_PitRuinTile</ruinFloor>
-<feature>OS_PitFeature_Column</feature>
+      <feature>OS_PitFeature_Statue</feature>
       <features>45</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_MirrorPearlweed</plant>
@@ -5745,6 +5869,107 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Hall</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Library</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitRuinTile</floor>
+      <driftHigh>OS_PitDarkSilt</driftHigh>
+      <driftLow>OS_PitRuinTile</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <ruins>6</ruins>
+      <ruinFloor>OS_PitRuinTile</ruinFloor>
+      <feature>OS_PitFeature_Bookshelf</feature>
+      <features>50</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Library</defName>
+    <label>the drowned library</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>10</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Library</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_GlassGarden</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitGlassSand</floor>
+      <driftHigh>OS_PitMirror</driftHigh>
+      <driftLow>OS_PitGlassSand</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <feature>OS_PitFeature_GlassFlower</feature>
+      <features>55</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_GlassKelp</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_GlassGarden</defName>
+    <label>the glass garden</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>16</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_GlassGarden</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_BellField</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitShingle</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <boulders>3</boulders>
+      <feature>OS_PitFeature_DivingBell</feature>
+      <features>30</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_DeepLantern</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_BellField</defName>
+    <label>the field of bells</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>6</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_BellField</li>
     </genSteps>
   </MapGeneratorDef>
 

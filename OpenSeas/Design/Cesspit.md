@@ -247,6 +247,9 @@ What it means for the build:
 - Scavengers come to a fight's loser: the sleeper shark, the grave hag and the spider crab make for a fresh giant corpse on their layer.
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
+- - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
+- - Brass crabs could drop old helmet scrap when killed.
+- - Item 24 "Thirds" is still open.
 
 ## Done
 
@@ -522,3 +525,8 @@ The beating heart has a warm red floor that swells and settles. The bloodworm li
 The drowned hall is endless, with no roof and rows of statues of divers. The marble crab lives there by day, and at night the hall warden, which lies among the statues like one, hunts divers.
 Each stratum has its own floor, features, plant and temperature, made by its own generator. The hole on layer 8 only says "somewhere below the unbottom" until the party arrives.
 The pit log has a "Below the unbottom" section, and pit-log messages say "below the unbottom" for these creatures.
+
+### Round 555, More strata: the library, the glass garden, the field of bells
+- Three more strata below the unbottom: the drowned library (page lice by day, ink squid writing on the floor by night), the glass garden (petal angels by day, glass shard mantises by night) and the field of bells (brass crabs living in old diving helmets by day, helmet eels hunting from the bells' portholes by night).
+- Six new creatures with art and stats; the shard mantis and the helmet eel hunt divers.
+- Four new floor features: drowned bookshelves, old diving bells, glowing glass flowers and statues of divers (the hall's columns are now statues).

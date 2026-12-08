@@ -537,6 +537,65 @@ def _feature(kind, rnd):
         d.polygon(body, fill=(236, 226, 200, 255), outline=OUTLINE, width=5)
         d.polygon([(x - w * 0.5, 190), (x - w * 0.4 + lean * h * 0.5, 192 - h * 0.45), (x - w * 0.1 + lean * h * 0.8, 192 - h * 0.8), (x - w * 0.1, 190)], fill=(255, 250, 236, 255))
         d.line([(x - w * 0.6, 182), (x + w * 0.6, 186)], fill=(150, 130, 100, 255), width=4)
+    elif kind == 'Bookshelf':
+        # a toppled shelf of drowned books, and a few loose ones
+        x0, y0 = rnd.randint(20, 40), rnd.randint(60, 90)
+        w, h = rnd.randint(130, 150), rnd.randint(60, 70)
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=(96, 66, 42, 255), outline=OUTLINE, width=5)
+        d.line([(x0, y0 + h // 2), (x0 + w, y0 + h // 2)], fill=(70, 46, 28, 255), width=5)
+        for row in (0, 1):
+            x = x0 + 6
+            while x < x0 + w - 10:
+                bw = rnd.randint(7, 13)
+                c = rnd.choice([(150, 50, 40), (50, 80, 120), (70, 110, 60), (170, 140, 70), (90, 60, 100), (120, 110, 100)])
+                d.rectangle([x, y0 + 5 + row * (h // 2), x + bw, y0 + h // 2 - 3 + row * (h // 2)], fill=c + (255,), outline=OUTLINE, width=2)
+                x += bw + 1
+        for k in range(rnd.randint(2, 4)):
+            bx, by = rnd.randint(30, 160), rnd.randint(140, 180)
+            c = rnd.choice([(150, 50, 40), (50, 80, 120), (170, 140, 70)])
+            d.polygon([(bx, by), (bx + 22, by - 6), (bx + 26, by + 10), (bx + 4, by + 16)], fill=c + (255,), outline=OUTLINE)
+            d.line([(bx + 2, by + 4), (bx + 22, by - 1)], fill=(236, 226, 200, 255), width=3)
+    elif kind == 'DivingBell':
+        # an old brass diving bell on its side in the silt, portholes dark, a length of chain
+        cx, cy = rnd.randint(90, 110), rnd.randint(95, 110)
+        brass = rnd.choice([(176, 136, 62), (160, 120, 56), (140, 120, 70)])
+        d.pieslice([cx - 62, cy - 70, cx + 62, cy + 54], 180, 360, fill=brass + (255,), outline=OUTLINE, width=5)
+        d.rectangle([cx - 62, cy - 8, cx + 62, cy + 40], fill=brass + (255,), outline=OUTLINE, width=5)
+        d.rectangle([cx - 68, cy + 34, cx + 68, cy + 46], fill=tuple(int(v * 0.75) for v in brass) + (255,), outline=OUTLINE, width=4)
+        for px in (-30, 0, 30):
+            d.ellipse([cx + px - 12, cy - 22, cx + px + 12, cy + 2], fill=(30, 40, 50, 255), outline=OUTLINE, width=4)
+            d.ellipse([cx + px - 6, cy - 18, cx + px, cy - 12], fill=(120, 150, 170, 255))
+        for k in range(10):
+            a = 3.4 + k * 0.28
+            d.ellipse([cx + math.cos(a) * 54 - 3, cy - 8 + math.sin(a) * 54 - 3, cx + math.cos(a) * 54 + 3, cy - 8 + math.sin(a) * 54 + 3], fill=(90, 70, 40, 255))
+        for k in range(rnd.randint(4, 7)):
+            d.ellipse([cx - 4 + k * 10, cy - 80 - k * 12, cx + 8 + k * 10, cy - 70 - k * 12], outline=(110, 100, 90, 255), width=4)
+        d.line([(cx - 60, cy + 10), (cx - 40, cy + 30)], fill=(90, 150, 90, 255), width=4)
+    elif kind == 'GlassFlower':
+        # tall flowers of glass, each with a light in its cup
+        for k in range(rnd.randint(3, 5)):
+            x = rnd.randint(40, 160); top = rnd.randint(30, 90)
+            d.line([(x, 192), (x + rnd.randint(-14, 14), top + 20)], fill=(160, 230, 220, 200), width=6)
+            c = rnd.choice([(255, 170, 220), (180, 220, 255), (255, 230, 150), (200, 170, 255)])
+            for j in range(5):
+                a = j * 1.256 + rnd.uniform(0, 0.3)
+                px, py = x + math.cos(a) * 20, top + math.sin(a) * 20
+                d.polygon([(x, top), (px + math.cos(a + 0.6) * 10, py + math.sin(a + 0.6) * 10), (px, py), (px + math.cos(a - 0.6) * 10, py + math.sin(a - 0.6) * 10)], fill=c + (170,), outline=OUTLINE)
+            d.ellipse([x - 7, top - 7, x + 7, top + 7], fill=(255, 255, 240, 255), outline=OUTLINE, width=2)
+    elif kind == 'Statue':
+        # a statue of a diver in an old suit, round helmet and porthole, worn and weedy
+        x = rnd.randint(85, 115); stone = rnd.choice([(170, 168, 160), (150, 150, 146), (186, 180, 168)])
+        dark = tuple(int(v * 0.7) for v in stone)
+        d.rectangle([x - 40, 170, x + 40, 192], fill=dark + (255,), outline=OUTLINE, width=4)
+        d.rounded_rectangle([x - 30, 90, x + 30, 172], 12, fill=stone + (255,), outline=OUTLINE, width=5)
+        for ax in (x - 46, x + 28):
+            d.rounded_rectangle([ax, 96, ax + 18, 150], 6, fill=stone + (255,), outline=OUTLINE, width=4)
+        d.ellipse([x - 32, 36, x + 32, 100], fill=stone + (255,), outline=OUTLINE, width=5)
+        d.ellipse([x - 16, 52, x + 16, 84], fill=dark + (255,), outline=OUTLINE, width=4)
+        d.line([(x - 26, 120), (x + 26, 120)], fill=dark + (255,), width=4)
+        for k in range(rnd.randint(2, 4)):
+            wx = x + rnd.randint(-28, 28)
+            d.line([(wx, 172), (wx + rnd.randint(-8, 8), 140)], fill=(80, 130, 70, 255), width=4)
     return im
 
 def eggs():
@@ -729,7 +788,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue']
 
 def features():
     import os

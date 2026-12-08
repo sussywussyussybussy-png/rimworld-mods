@@ -134,6 +134,12 @@ namespace OpenSeas
                 A("Fish_Pit_Bloodworm"), A("Fish_Pit_HeartJelly")),
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
                 A("Fish_Pit_MarbleCrab"), A("Fish_Pit_HallWarden")),
+            new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
+                A("Fish_Pit_PageLouse"), A("Fish_Pit_InkSquid")),
+            new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
+                A("Fish_Pit_PetalAngel"), A("Fish_Pit_ShardMantis")),
+            new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
+                A("Fish_Pit_BrassCrab"), A("Fish_Pit_HelmetEel")),
         };
 
         // ---- now, at the cesspit
