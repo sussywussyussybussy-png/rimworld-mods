@@ -590,6 +590,9 @@ What it means for the build:
 - The someone in the mirror is one of the colony's dead, named, if there are any: and seeing them is not only sad.
 - A mirror carp's scales, polished, make a hand mirror at home; colonists check themselves in it (a vanity thought for the ones who care).
 - The ghost train has a car: a feature at night that a diver can sit in and be carried round the layer.
+- The goldfish dies one day, years on, and whoever won it is sad, and the colony holds a little funeral.
+- A colonist who sees the goldfish bowl first thing each morning gets "said good morning to Big Steve".
+- Two goldfish bowls in one room: they swim to the near side of their bowls to look at each other.
 
 ## Done
 
@@ -1615,3 +1618,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Night at the drowned fairground (PitFair.Ghosts, Mirrors). A ghost-train eel coming within two cells of a diver at night makes them jump ("jumped out of my skin", -1, once a dive each, "*AAH*"). A diver who follows one, within three cells for four looks running, has ridden the ghost train ("rode the ghost train", +4, once a dive), with a message.
 - The hall of mirrors: a diver at night with three or more mirror carp within three cells is in it, once a dive. Seven times in ten they laugh at themselves stretched and squashed ("the hall of mirrors", +2); otherwise one reflection is somebody else ("someone else in the mirror", -2).
 - New memory: ghostFollow, ghostRode, jumped, mirrored.
+
+### Round 706, the goldfish grows: names and a bowl
+- The goldfish grows: a goldfish won at hoopla now has a name from the day it is won (Captain, Goldie, Mr Bubbles, Big Steve, Marmalade...), shown in its label. Its inspect line says when it is getting big for the bag.
+- After thirty days lying somewhere (the item now ticks rarely, CompPitGoldfish.CompTickRare), it has outgrown its bag: it becomes a goldfish bowl (OS_PitGoldfishBowl, Building_PitGoldfishBowl), minified where it was, keeping its name, who won it and when. Beauty 15, worth 120, blows bubbles ("*blub*").
+- Art: PitGoldfishBowl, a round bowl on a wooden stand with weed, pebbles, a bigger goldfish and bubbles.

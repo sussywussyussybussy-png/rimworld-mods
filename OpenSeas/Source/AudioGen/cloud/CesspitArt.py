@@ -2006,6 +2006,29 @@ def steamorgan():
     im.save(OUT + 'PitSteamOrgan.png')
 
 
+def goldfishbowl():
+    # round 706: a round glass bowl of water on a little wooden stand, a sprig of green weed and two pebbles, a bigger
+    # orange goldfish, bubbles rising, the rim at the top
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(38, 104), (90, 104), (98, 120), (30, 120)], fill=(140, 96, 60, 255), outline=OUTLINE)      # the stand
+    d.line([(38, 104), (90, 104), (98, 120), (30, 120), (38, 104)], fill=OUTLINE, width=3)
+    d.ellipse([16, 16, 112, 110], fill=(200, 228, 244, 150), outline=OUTLINE, width=4)                     # the bowl
+    d.chord([18, 28, 110, 108], 0, 180, fill=(140, 196, 234, 180))                                           # the water
+    d.chord([18, 36, 110, 108], -10, 190, fill=(140, 196, 234, 120))
+    d.ellipse([40, 18, 88, 30], fill=(40, 48, 56, 0), outline=OUTLINE, width=3)                            # the rim
+    for x, h in ((44, 30), (52, 22)):                                                                       # weed
+        d.line([(x, 102), (x - 4, 102 - h // 2), (x + 2, 102 - h)], fill=(70, 150, 70, 255), width=4)
+    d.ellipse([70, 94, 82, 104], fill=(150, 140, 130, 255), outline=OUTLINE); d.ellipse([82, 96, 92, 104], fill=(190, 170, 140, 255), outline=OUTLINE)
+    d.ellipse([46, 60, 86, 84], fill=(240, 130, 40, 255), outline=OUTLINE, width=2)                       # the goldfish
+    d.polygon([(84, 72), (102, 60), (100, 84)], fill=(240, 150, 60, 255), outline=OUTLINE)
+    d.polygon([(60, 62), (68, 52), (74, 62)], fill=(240, 150, 60, 255), outline=OUTLINE)
+    d.ellipse([52, 66, 58, 72], fill=OUTLINE)
+    for bx, by, r in ((44, 56, 3), (40, 46, 4), (44, 36, 2)): d.ellipse([bx - r, by - r, bx + r, by + r], outline=(255, 255, 255, 230), width=1)
+    d.arc([24, 30, 64, 100], 130, 200, fill=(255, 255, 255, 200), width=3)                                  # shine
+    im.save(OUT + 'PitGoldfishBowl.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2034,5 +2057,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

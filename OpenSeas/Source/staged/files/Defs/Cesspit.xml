@@ -3848,6 +3848,38 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- round 706: the hoopla goldfish's bowl (PitFair); not built, only grown -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGoldfishBowl</defName>
+    <label>goldfish bowl</label>
+    <description>A round glass bowl of clear water on a little wooden stand, with a sprig of weed and a pebble or two in the bottom, and in it a goldfish won at hoopla at the bottom of the sea, a month ago, grown too big for its bag. It goes round and round, and blows bubbles.</description>
+    <thingClass>OpenSeas.Building_PitGoldfishBowl</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGoldfishBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>15</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 699: the full stamp album, framed (PitPost); not built, only won -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitStampFrame</defName>
@@ -10261,7 +10293,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitGoldfish</defName>
     <label>goldfish in a bag</label>
-    <description>A little orange goldfish in a clear bag of water knotted at the top, the prize for a ring over a hoopla crab at the drowned fairground. Nobody knows what water it is in, at the bottom of the sea, or how it stays in the bag. It goes round and round.\n\nNice to have about the place.</description>
+    <description>A little orange goldfish in a clear bag of water knotted at the top, the prize for a ring over a hoopla crab at the drowned fairground. Nobody knows what water it is in, at the bottom of the sea, or how it stays in the bag. It goes round and round.\n\nNice to have about the place. Left out somewhere for a month, it outgrows the bag, and gets a bowl.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitGoldfish</texPath>
@@ -10269,6 +10301,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>0.7</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
     <tradeability>Sellable</tradeability>
     <statBases>
       <MarketValue>40</MarketValue>

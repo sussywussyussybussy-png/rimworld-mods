@@ -28,6 +28,9 @@
 //    looks running has ridden the ghost train ("rode the ghost train", +4, once a dive). A diver at night among
 //    MirrorCount or more mirror carp (within MirrorReach) is in the hall of mirrors, once a dive: seven times in ten
 //    they laugh at themselves stretched and squashed (+2); otherwise one of the reflections is not them (-2).
+//  - THE GOLDFISH GROWS (round 706). A goldfish won at hoopla has a name (Names) from the day it is won. After
+//    Outgrow days it has outgrown its bag, and somebody puts it in a bowl: it becomes a goldfish bowl
+//    (OS_PitGoldfishBowl, minified where it was), named and remembering who won it, Beauty 15, blowing bubbles.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -279,7 +282,7 @@ namespace OpenSeas
                 if (def == null) continue;
                 Thing fish = ThingMaker.MakeThing(def);
                 CompPitGoldfish c = fish.TryGetComp<CompPitGoldfish>();
-                if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; }
+                if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; c.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
                 GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
                 Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -333,24 +336,80 @@ namespace OpenSeas
         }
     }
 
+    // a goldfish bowl, the hoopla goldfish grown out of its bag (round 706)
+    public class Building_PitGoldfishBowl : Building
+    {
+        public string fishName, winner;
+        public int wonTick = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref fishName, "osBowlName", null);
+            Scribe_Values.Look(ref winner, "osBowlWinner", null);
+            Scribe_Values.Look(ref wonTick, "osBowlWon", -1);
+        }
+
+        public override string LabelNoCount { get { return fishName.NullOrEmpty() ? base.LabelNoCount : base.LabelNoCount + " (" + fishName + ")"; } }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            if (Spawned && Rand.Chance(0.05f)) MoteMaker.ThrowText(DrawPos, Map, "*blub*", 1.5f);
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string mine = (fishName.NullOrEmpty() ? "A goldfish" : fishName) + ", won at hoopla at the bottom of the sea" + (winner.NullOrEmpty() ? "" : " by " + winner) + (wonTick >= 0 ? ", " + (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay + " days ago" : "") + ". It goes round and round, and blows bubbles.";
+            return s.NullOrEmpty() ? mine : s + "\n" + mine;
+        }
+    }
+
     // a fairground goldfish in a bag, won at hoopla in the drowned fairground (round 701)
     public class CompPitGoldfish : ThingComp
     {
+        public const int Outgrow = 30;
+        public const string BowlDef = "OS_PitGoldfishBowl";
+        public static readonly string[] Names = { "Captain", "Goldie", "Mr Bubbles", "Wobble", "Lucky", "Tango", "Admiral", "Sunny", "Nibbles", "Big Steve", "Marmalade", "Duchess" };
         public int wonTick = -1;
-        public string winner;
+        public string winner, name;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref wonTick, "osGoldfishWon", -1);
             Scribe_Values.Look(ref winner, "osGoldfishWinner", null);
+            Scribe_Values.Look(ref name, "osGoldfishName", null);
+        }
+
+        public override string TransformLabel(string label) { return name.NullOrEmpty() ? label : label + " (" + name + ")"; }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (wonTick < 0 || !parent.Spawned || (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay < Outgrow) return;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BowlDef);
+                if (def == null) return;
+                Map map = parent.Map; IntVec3 at = parent.Position;
+                Building_PitGoldfishBowl bowl = ThingMaker.MakeThing(def) as Building_PitGoldfishBowl;
+                if (bowl == null) return;
+                bowl.fishName = name; bowl.winner = winner; bowl.wonTick = wonTick;
+                parent.Destroy(DestroyMode.Vanish);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(bowl) : (Thing)bowl;
+                GenPlace.TryPlaceThing(mini, at, map, ThingPlaceMode.Near);
+                Messages.Message((name.NullOrEmpty() ? "The fairground goldfish" : name + ", the fairground goldfish,") + " has outgrown the bag it was won in" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", a month ago, at the bottom of the sea, and somebody has found it a proper bowl. Put it somewhere it can be seen.", new LookTargets(mini), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the goldfish outgrowing its bag: " + e, 81224095); }
         }
 
         public override string CompInspectStringExtra()
         {
             if (wonTick < 0) return null;
             int days = (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay;
-            return "Won at hoopla" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", " + (days == 0 ? "today" : days == 1 ? "a day ago" : days + " days ago") + ". It is still going round its bag.";
+            return "Won at hoopla" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", " + (days == 0 ? "today" : days == 1 ? "a day ago" : days + " days ago") + ". It is still going round its bag" + (days >= Outgrow - 5 ? ", and it is getting rather big for it." : ".");
         }
     }
 }
