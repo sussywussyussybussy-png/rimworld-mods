@@ -48,6 +48,7 @@ namespace OpenSeas
         public ThingDef fishOfDay;
         public ThingDef outingFish;         // STAFF OUTING: what the staff caught on the day off, to be tomorrow's fish of the day
         public int outingDay = -1;          // the day (as fishDay counts) whose fish of the day is the staff's own catch
+        public ThingDef wholeFish;          // WHOLE FISH, WHOLE TABLE: a fish every diner ate of last night, to be tomorrow's fish of the day
         public int fishDay = -1;
         public List<Pawn> regulars = new List<Pawn>();
         public List<int> regularSeen = new List<int>();        // when each last came, by the game's ticks
@@ -504,6 +505,13 @@ namespace OpenSeas
                     Messages.Message("The fish of the day is " + fishOfDay.label + ", which the bar's own staff caught on their day off. Diners tip double and a quarter for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
+                if (wholeFish != null)
+                {
+                    // WHOLE FISH, WHOLE TABLE: by popular demand
+                    fishOfDay = wholeFish; wholeFish = null;
+                    Messages.Message("The fish of the day is " + fishOfDay.label + ", by popular demand: every diner at the bar ate of it last night. Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
                 Messages.Message("The fish of the day is " + fishOfDay.label + ". Diners tip double for a dish made of it and think half a star better of the bar.", new LookTargets(any), MessageTypeDefOf.NeutralEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] picking the fish of the day: " + e, 81223380); }
@@ -517,6 +525,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref fishOfDay, "fishOfDay");
             Scribe_Defs.Look(ref outingFish, "outingFish");
             Scribe_Values.Look(ref outingDay, "outingDay", -1);
+            Scribe_Defs.Look(ref wholeFish, "wholeFish");
             Scribe_Values.Look(ref fishDay, "fishDay", -1);
             Scribe_Collections.Look(ref regulars, "regulars", LookMode.Reference);
             Scribe_Collections.Look(ref regularSeen, "regularSeen", LookMode.Value);

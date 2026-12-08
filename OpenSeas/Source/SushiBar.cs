@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// WHOLE FISH, WHOLE TABLE (wholeFor; WholeTable in ClosedUp; BarWorld.wholeFish). When the bar closes up after an
+// evening in which every plate cut from a fish was of the same one kind, and at least four were sold, the host
+// announces the fish is finished: "the whole fish, the whole table". The bar's reputation goes up by one, and that
+// fish is the next day's fish of the day for every bar, by popular demand (the staff's own catch from an outing
+// comes first if there is one). Once for each day's sales.
+//
 // WELCOME BACK (awayPawns, awayAt, welcomed; WelcomeBack in BarTick; OS_WelcomeBack). The bar keeps an eye on which
 // colonists are away in the colony's caravans. When some of them come home to the bar's map while the bar is open,
 // in its hours and with a host fit to serve, each (up to the bar's seats) is put a plate down on the house: the
@@ -4581,6 +4587,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref storyUntil, "storyUntil", -1);
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
             Scribe_Values.Look(ref packLunch, "packLunch", true);
+            Scribe_Values.Look(ref wholeFor, "wholeFor", -1);
             Scribe_Values.Look(ref invalidDay, "invalidDay", -1);
             Scribe_Values.Look(ref invalidAt, "invalidAt", -1);
             Scribe_Values.Look(ref storyFish, "storyFish");
@@ -5954,6 +5961,21 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // WHOLE FISH, WHOLE TABLE
+        public int wholeFor = -1;
+        public const int WholeTablePlates = 4;
+        void WholeTable()
+        {
+            if (fishNow == null || fishNowN == null || fishDay < 0 || wholeFor == fishDay || GenDate.DaysPassed - fishDay > 1) return;
+            if (fishNow.Count != 1 || fishNowN.Count != 1 || fishNowN[0] < WholeTablePlates || fishNow[0] == null) return;
+            wholeFor = fishDay;
+            ThingDef fish = fishNow[0];
+            reputation = Mathf.Min(100f, reputation + 1f);
+            BarWorld w = BarWorld.Get;
+            if (w != null && w.outingFish == null) w.wholeFish = fish;
+            if (host != null && host.Spawned) MoteMaker.ThrowText(host.DrawPos, Map, "The " + fish.label + " is finished!", new Color(1f, 0.9f, 0.6f), 5f);
+            Messages.Message("Every plate of fish at " + Label + " tonight was " + fish.label + ", " + fishNowN[0] + " of them: " + (host != null ? host.LabelShort : "the host") + " announces the whole fish is finished, to the whole table. The bar is a little better thought of" + (w != null && w.wholeFish == fish ? ", and " + fish.label + " will be tomorrow's fish of the day by popular demand." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // WELCOME BACK
         List<Pawn> awayPawns = new List<Pawn>();        // not saved: refreshed as the bar watches
         int awayAt = -99999;
@@ -6843,6 +6865,8 @@ namespace OpenSeas
         public void ClosedUp(Pawn by)
         {
             if (!Spawned) return;
+            try { WholeTable(); }      // WHOLE FISH, WHOLE TABLE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] whole fish, whole table: " + e, 81223864); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
