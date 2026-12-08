@@ -323,7 +323,7 @@
   <HediffDef>
     <defName>OS_PitAmbush</defName>
     <label>lying in wait</label>
-    <description>Still, and part of what is around it: the floor, a statue, a shelf of books, the dark. Nothing sees it until it moves.</description>
+    <description>Still, and part of what is around it: the floor, a statue, a shelf of books, a stone, a log in the tar, the dark. Nothing sees it until it moves.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>

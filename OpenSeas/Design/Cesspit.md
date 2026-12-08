@@ -264,9 +264,9 @@ What it means for the build:
 - Sixgill sharks rise with the dark: at dusk they could arrive from the map edge rather than spawn in place.
 - Cookiecutter bites leave a mark: a small round scar hediff on a diver that one bit, which heals slowly and is a story.
 - Thirds for the drowned garden and the glass forest by night (they have three by day and two by night).
-- More ambushers: the mimic octopus by day in the blazing reef as a rock, the tar croc in the tar pits as a log.
 - A diver with a lamp, or one who has seen an ambusher's kind before (the Pit Log), spots it at 1 cell further off and is not stunned.
-- A "something is watching" message when an ambusher is within 10 cells of a diver, once per dive, so careful players can pull back.
+- A diver carrying a lamp spots hidden ambushers 1 cell further off and gets the feeling at 14 cells instead of 10.
+- A pit bar dish of an ambusher's meat ("caught off guard" stew) that gives diners a small "keen-eyed" mood.
 
 ## Done
 
@@ -580,3 +580,10 @@ The reflection and the plinth octopus also keep perfectly still while hidden.
 When one sees a diver it comes out of hiding with its own message ("The statue beside Ana moves: it was a plinth octopus."). The reflection, the plinth octopus and the shelf moray stun the diver for a moment ("Ambush!"); the dragonfish, which sees from further off, only gives itself away.
 They are revealed for good once hunting, hurt, downed or dead (FishPawn.PostApplyDamage and Kill), and hide again after a calm spell of about a game hour.
 ErrorOnce ids 81223970 to 81223973.
+
+### Round 561, Ambushers, part two: a feeling, known creatures, the tar croc and the mimic octopus
+Ambushers, part two (PitAmbush.cs).
+A feeling: the first time a diver comes within 10 cells of a hidden ambusher, in sight of it, they get a vague warning, once per creature ("Ana has the feeling that one of the statues nearby is not a statue."), so a careful player can pull back.
+Known creatures: if the Pit Log already has the kind, the diver knows what to look for and is not stunned when it strikes ("Ana knew what to look for, and is ready.").
+Two more ambushers: the tar croc lies in the tar pits as a log until it strikes; the mimic octopus, which is harmless, lies as a stone and only shows itself when a diver comes within 2.5 cells, then swims off.
+Once seen, an ambusher stays visible for about a game hour before it can hide again.
