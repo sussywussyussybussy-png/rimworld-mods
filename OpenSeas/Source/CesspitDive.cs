@@ -42,6 +42,11 @@ namespace OpenSeas
         {
             if (depth == 0) return names[0];
             PitBiome b = PitBiomes.Of(depth);
+            if (b != null && b.Stratum)
+            {
+                CesspitDive dv = CesspitDive.Get;
+                if (dv == null || dv.depth != depth || dv.biome != b.key) return "somewhere below the unbottom";
+            }
             if (b != null) return b.name;
             return depth >= 0 && depth < names.Length ? names[depth] : "the unbottom";
         }
@@ -133,6 +138,8 @@ namespace OpenSeas
             Clone("Mud", "OS_PitTar", "tar", "Black tar that seeps up from below and holds on.", new Color(0.09f, 0.08f, 0.08f));
             Clone("Sand", PitLandmarks.AirFloor, "air pocket", "A bubble of air trapped under the rock. A diver standing here can take off their mask and breathe.", new Color(0.82f, 0.96f, 1f));
             Clone("Mud", "OS_PitBrine", "brine pool", "Brine so heavy it lies on the sea floor like a lake of its own, with a shining surface. Wading in it is slow, and it pickles what it touches.", new Color(0.42f, 0.55f, 0.6f));
+            Clone("Sand", "OS_PitCloudSilt", "cloud silt", "White silt as soft as a cloud, that billows up around a diver's legs and takes a long time to settle.", new Color(0.94f, 0.96f, 1f));
+            Clone("Mud", "OS_PitFlesh", "warm red floor", "A red floor, warm, that gives underfoot and swells and settles every few seconds.", new Color(0.62f, 0.16f, 0.2f));
             Clone("Sand", "OS_PitMoondust", "moon dust", "Fine pale grey dust, pitted with little craters, that floats up at a step and hangs.", new Color(0.74f, 0.74f, 0.78f));
             Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
         }
@@ -517,6 +524,7 @@ namespace OpenSeas
 
         static Map Make(int depth, Map surface, out string biome)
         {
+            PitBiomes.Reroll();
             PitBiome b = PitBiomes.For(depth, PitBiomes.SeasonNow());
             biome = b == null ? null : b.key;
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);

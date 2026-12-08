@@ -123,6 +123,8 @@ What it means for the build:
     is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
     dusk and dawn is quick (most of a layer changes within an hour or two of game time, still out of sight).
 21. ~~**Seasons for layers 5 to 7 and the unbottom**~~ Done in round 539 (twelve biomes, their life still borrowed), then **more layers**.
+    Round 554: **below the unbottom**, the strata. Every floor past layer 8 is one of them, picked at random each time
+    a party goes down, all year: the drowned sky, the beating heart, the drowned hall so far. More strata to come.
 22. ~~**Life of their own for the twelve deep biomes**~~ Done in round 541., day and night (curtain, brine lake, sponges; graveyard, kraken,
     pearls; prism, fossil (the prehistoric), starfall; leviathan, hollow moon, maw).
 
@@ -243,6 +245,8 @@ What it means for the build:
 - A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
 - A rival fight seen to its end by a colonist gives a thought: "Saw the sperm whale kill the kraken".
 - Scavengers come to a fight's loser: the sleeper shark, the grave hag and the spider crab make for a fresh giant corpse on their layer.
+- More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
+- The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 
 ## Done
 
@@ -510,3 +514,11 @@ Art: the pit log's icon.
 Packs: when an aurora orca or a reef prowler turns on a diver, every other one of its kind within 30 cells comes too, and the message says how many.
 Rivals: six pairs of giants fight to the death when they meet in sight (14 cells). They are the sperm whale and the kraken, the sperm whale and the colossal squid, the kraken and the colossal squid, the megalodon and the mourning whale, the mosasaur and the xiphactinus, and the aurora orca and the aurora longneck. Divers get a word of it, and the loser is left to be picked over.
 The day and night rivals, like the sperm whale and the kraken, meet in the hour or two when the day's life and the night's overlap at dusk and dawn.
+
+### Round 554, Below the unbottom: the strata
+Below the unbottom: every floor past layer 8 is now one of the strata, picked at random each time a party goes down and the same all year. There are three so far.
+The drowned sky has a floor white as cloud. The sky ray glides over it by day, and the storm eel hunts divers at night.
+The beating heart has a warm red floor that swells and settles. The bloodworm lives there by day, and the heart jelly at night.
+The drowned hall is endless, with no roof and rows of statues of divers. The marble crab lives there by day, and at night the hall warden, which lies among the statues like one, hunts divers.
+Each stratum has its own floor, features, plant and temperature, made by its own generator. The hole on layer 8 only says "somewhere below the unbottom" until the party arrives.
+The pit log has a "Below the unbottom" section, and pit-log messages say "below the unbottom" for these creatures.

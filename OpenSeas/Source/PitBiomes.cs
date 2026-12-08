@@ -34,7 +34,8 @@ namespace OpenSeas
             this.day = day ?? new string[0]; this.night = night ?? new string[0];
         }
 
-        public string GeneratorName { get { return "OS_CesspitLayer" + Mathf.Min(depth, CesspitLayers.Unbottom) + (season <= 0 ? "" : "_" + key); } }
+        public bool Stratum { get { return depth > CesspitLayers.Unbottom; } }
+        public string GeneratorName { get { return Stratum ? "OS_CesspitLayer9_" + key : "OS_CesspitLayer" + Mathf.Min(depth, CesspitLayers.Unbottom) + (season <= 0 ? "" : "_" + key); } }
         public MapGeneratorDef Generator { get { return DefDatabase<MapGeneratorDef>.GetNamedSilentFail(GeneratorName); } }
 
         public float Temperature
@@ -126,6 +127,13 @@ namespace OpenSeas
                 A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish")),
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
                 A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish")),
+            // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
+            new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
+                A("Fish_Pit_SkyRay"), A("Fish_Pit_StormEel")),
+            new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
+                A("Fish_Pit_Bloodworm"), A("Fish_Pit_HeartJelly")),
+            new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
+                A("Fish_Pit_MarbleCrab"), A("Fish_Pit_HallWarden")),
         };
 
         // ---- now, at the cesspit
@@ -172,6 +180,11 @@ namespace OpenSeas
         // The biome a layer at this depth would be now.
         public static PitBiome For(int depth, int season)
         {
+            if (depth > CesspitLayers.Unbottom)
+            {
+                List<PitBiome> st = Strata();
+                if (st.Count > 0) return st[roll % st.Count];
+            }
             int d = Mathf.Min(depth, CesspitLayers.Unbottom);
             PitBiome any = null;
             for (int i = 0; i < All.Count; i++)
@@ -183,6 +196,20 @@ namespace OpenSeas
             }
             return any;
         }
+
+        // ---- below the unbottom (round 554): strange floors, all year, one picked afresh each time a party goes down
+        static List<PitBiome> strata;
+        static int roll;
+        public static List<PitBiome> Strata()
+        {
+            if (strata != null) return strata;
+            var l = new List<PitBiome>();
+            for (int i = 0; i < All.Count; i++) if (All[i].Stratum) l.Add(All[i]);
+            strata = l;
+            return l;
+        }
+        // a new roll of the strata, before a layer is made
+        public static void Reroll() { roll = Rand.Range(0, 1000); }
 
         public static PitBiome Named(string key)
         {
@@ -219,6 +246,7 @@ namespace OpenSeas
         public static string WhereWords(PitBiome b, string defName)
         {
             bool day = Array.IndexOf(b.day, defName) >= 0, night = Array.IndexOf(b.night, defName) >= 0;
+            if (b.Stratum) return "in " + b.name + " (below the unbottom)" + (day && !night ? ", by day" : night && !day ? ", at night" : "");
             return "in " + b.name + " (layer " + b.depth + (b.season < 0 ? "" : ", in " + SeasonName(b.season)) + ")" + (day && !night ? ", by day" : night && !day ? ", at night" : "");
         }
 
@@ -226,6 +254,7 @@ namespace OpenSeas
         {
             if (b == null) return null;
             string[] r = night ? b.night : b.day;
+            if (b.Stratum) return r.Length > 0 ? r : null;
             PitBiome first = For(b.depth, 0);
             if (first == null || first == b || r.Length >= Full) return r.Length > 0 ? r : null;
             // still few of its own: the layer's first biome's life fills it out

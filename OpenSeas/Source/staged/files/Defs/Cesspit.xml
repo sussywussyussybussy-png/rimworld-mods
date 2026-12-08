@@ -3552,6 +3552,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SkyRay</defName>
+    <label>sky ray</label>
+    <description>A sky-blue ray dotted with white like clouds, that glides over the drowned sky's white floor by day as if it were flying, and does not seem to know it is under water.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkyRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StormEel</defName>
+    <label>storm eel</label>
+    <description>A black eel banded with yellow light that crackles, and when it strikes the water lights up white around it. It hunts the drowned sky at night, and it hunts divers; a suit is no help against it.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StormEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bloodworm</defName>
+    <label>bloodworm</label>
+    <description>A red worm as thick as a leg and as long as a cart, ringed and soft, that slides through the beating heart's floor by day, in and out of it. Nobody has seen either end of a big one.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bloodworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HeartJelly</defName>
+    <label>heart jelly</label>
+    <description>A deep red jelly with a light in the middle that beats in time with the layer. At night the beating heart is full of them, and they sting.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeartJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MarbleCrab</defName>
+    <label>marble crab</label>
+    <description>A white crab veined grey like marble that sits on the drowned hall's statues by day, and is very hard to tell from them.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarbleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HallWarden</defName>
+    <label>hall warden</label>
+    <description>A long stone-grey reptile, scaled like weathered carving, that lies among the drowned hall's statues and is taken for one. At night it walks the hall, and it does not let divers leave.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HallWarden</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -5568,6 +5640,111 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer8_Maw</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- ============================================================ below the unbottom (round 554): the strata, one at random on every floor past layer 8 -->
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_DrownedSky</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitCloudSilt</floor>
+      <driftHigh>OS_PitSaltFlat</driftHigh>
+      <driftLow>OS_PitMoondust</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <feature>OS_PitFeature_Column</feature>
+      <features>30</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_ChoirLily</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_DrownedSky</defName>
+    <label>the drowned sky</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_DrownedSky</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Heart</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitFlesh</floor>
+      <driftHigh>OS_PitBrine</driftHigh>
+      <driftLow>OS_PitFlesh</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>3</boulders>
+      <pools>6</pools>
+      <poolFloor>OS_PitBrine</poolFloor>
+      <feature>OS_PitFeature_Tentacle</feature>
+      <features>40</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_InkMoss</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Heart</defName>
+    <label>the beating heart</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>36</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Heart</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Hall</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitRuinTile</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitBoneSand</driftLow>
+      <rock>Marble</rock>
+      <boulders>3</boulders>
+      <ruins>8</ruins>
+      <ruinFloor>OS_PitRuinTile</ruinFloor>
+<feature>OS_PitFeature_Column</feature>
+      <features>45</features>
+      <featureCluster>3</featureCluster>
+      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plantPatches>5</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Hall</defName>
+    <label>the drowned hall</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Hall</li>
     </genSteps>
   </MapGeneratorDef>
 

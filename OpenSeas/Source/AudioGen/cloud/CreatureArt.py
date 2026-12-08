@@ -1366,6 +1366,14 @@ MOONFISH = dict(skin=C('b8b0c0'), belly=C('e0c8d0'), fin=C('e0302a'), spots=C('f
 CLEANER = dict(body=C('f4f0ea', 230), gut=C('e0302a'), glow=None)
 VIPERFISH = dict(skin=C('1a2028'), belly=C('2a3440'), fin=C('2a3038'), jaws=True, lights=C('80c0ff'), eye=C('d0e0ff'))
 
+# ---- below the unbottom (round 554)
+SKY_RAY = dict(skin=C('8ec8f0'), belly=C('f4faff'), spot=C('ffffff'))
+STORM_EEL = dict(body=C('2a2e3a'), band=C('f0e040'), crest=C('ffe060'), iris=C('ffffff'), glow=C('fff070'))
+BLOODWORM = dict(body=C('c83a4a'), band=C('e86a7a'), crest=C('a02a3a'), iris=C('200a0a'), spots=True)
+HEART_JELLY = dict(bell=C('c01a2a', 200), thread=(220, 60, 80, 150), arm=C('8a0a1a', 200), canal=(255, 140, 150, 200), gonad=(120, 0, 20, 220), core=C('ff6070'))
+HALL_WARDEN = dict(skin=C('8a8680'), belly=C('c8c4bc'), scute=C('6a6660'))
+def marblecrab_top(p): coralback_top(p, C('e8e4dc'), C('b8b4ac'), False, C('a8a4a0'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1468,6 +1476,12 @@ ALL = {
     'Fish_Pit_Moonfish': (lambda p: bonyfish_top(p, **MOONFISH), lambda p: bonyfish_side(p, **MOONFISH)),
     'Fish_Pit_ToothCleaner': (lambda p: shrimp_top(p, **CLEANER), lambda p: shrimp_side(p, **CLEANER)),
     'Fish_Pit_Viperfish': (lambda p: bonyfish_top(p, **VIPERFISH), lambda p: bonyfish_side(p, **VIPERFISH)),
+    'Fish_Pit_SkyRay': (lambda p: ray_top(p, **SKY_RAY), None),
+    'Fish_Pit_StormEel': (lambda p: rimeserpent(p, False, **STORM_EEL), lambda p: rimeserpent(p, True, **STORM_EEL)),
+    'Fish_Pit_Bloodworm': (lambda p: rimeserpent(p, False, **BLOODWORM), lambda p: rimeserpent(p, True, **BLOODWORM)),
+    'Fish_Pit_HeartJelly': (lambda p: lanternjelly_top(p, **HEART_JELLY), lambda p: lanternjelly_side(p, **HEART_JELLY)),
+    'Fish_Pit_MarbleCrab': (marblecrab_top, None),
+    'Fish_Pit_HallWarden': (lambda p: croc_top(p, **HALL_WARDEN), lambda p: croc_side(p, **HALL_WARDEN)),
 }
 
 def render(name):

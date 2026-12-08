@@ -185,9 +185,7 @@ namespace OpenSeas
             var sb = new StringBuilder();
             sb.AppendLine(n + " of " + all.Count + " creatures seen." + (log != null && log.deepest > 0 ? " Deepest layer reached: " + CesspitLayers.Label(log.deepest) + "." : ""));
             sb.AppendLine("Each layer is a different place in each season, and its life changes at dusk and at dawn.");
-            int maxDepth = 0;
-            for (int i = 0; i < PitBiomes.All.Count; i++) maxDepth = Mathf.Max(maxDepth, PitBiomes.All[i].depth);
-            for (int depth = 1; depth <= maxDepth; depth++)
+            for (int depth = 1; depth <= CesspitLayers.Unbottom; depth++)
             {
                 sb.AppendLine();
                 sb.AppendLine("<b>" + CesspitLayers.Label(depth).CapitalizeFirst() + "</b>");
@@ -200,6 +198,23 @@ namespace OpenSeas
                     for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log));
                     for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log));
                     sb.AppendLine("  " + PitBiomes.SeasonName(s).CapitalizeFirst() + ", " + b.name + ":");
+                    sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
+                    sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
+                }
+            }
+            List<PitBiome> st = PitBiomes.Strata();
+            if (st.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("<b>Below the unbottom</b> (one of these on every floor past layer 8, at random, all year)");
+                for (int k = 0; k < st.Count; k++)
+                {
+                    PitBiome b = st[k];
+                    var day = new List<string>();
+                    var night = new List<string>();
+                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log));
+                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log));
+                    sb.AppendLine("  " + b.name.CapitalizeFirst() + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
                 }
