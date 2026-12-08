@@ -731,6 +731,9 @@ What it means for the build:
 - Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it
 - The finale at all 24 seen: the projector shows a 25th constellation, new, in the shape of one of the colonists, and the dome names it
 - The crater whale alive giving the layer moonlight, and the blackout shark staying away while it hangs there
+- The crater whale butchered leaving a piece of the moon, a pale stone that glows softly at home and makes night work easier nearby
+- Tides: while the crater whale is up, the cesspit's water moves, and everything not tied down drifts one way across the layer
+- Moon phases: the crater whale shows a different amount of its face each dive, and a full moon brings something out
 
 ## Done
 
@@ -2035,3 +2038,7 @@ Both creatures' descriptions say so.
 ### Round 763, The celestial globe
 The celestial globe of the sky that never was: once the colony has seen six of the planetarium's constellations, the next diver to look up is given, once ever, a celestial globe (a new minified art building with its own icon, dark blue with gold stars on a brass stand), with a letter.
 At home it shows, on inspection, how many of the 24 constellations the colony has seen and their names; near a sushi bar it adds 0.01 stars per constellation seen, up to 0.2 (a new review hook).
+
+### Round 764, The moon
+The moon: while the crater whale (the drowned planetarium's rare visitor) is alive on the layer, it is the moon. The first time in a dive, a message, and every diver is "a moon under the sea" (+3).
+While it hangs there, no blackout shark hunts anyone (a new check in PitHunt). Both creatures' descriptions say so.

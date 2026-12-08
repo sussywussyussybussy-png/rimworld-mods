@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SeaMoon</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a moon under the sea</label>
+        <description>A whale came up under the dome of a drowned planetarium and hung there, round and pale and pocked, and it was the moon. I sat in the moonlight at the bottom of the sea. It was very quiet.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_StarNap</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -9392,7 +9404,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BlackoutShark</defName>
     <label>blackout shark</label>
-    <description>A shark so black it can only be seen by the stars it covers and its fin tips, pale like the rim of an eclipse, that moves across the drowned planetarium's dome at night like a hole in the sky going by, and hunts whatever is under it.\n\nFound nowhere but the cesspit. Dark and strong; the stars went out. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A shark so black it can only be seen by the stars it covers and its fin tips, pale like the rim of an eclipse, that moves across the drowned planetarium's dome at night like a hole in the sky going by, and hunts whatever is under it. While the crater whale hangs under the dome, it does not hunt.\n\nFound nowhere but the cesspit. Dark and strong; the stars went out. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlackoutShark</texPath>
     </graphicData>
@@ -9404,7 +9416,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CraterWhale</defName>
     <label>crater whale</label>
-    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
+    <description>A vast pale whale, grey-white and pocked all over with round grey marks like the face of the moon, that very rarely hangs under the drowned planetarium's dome, quite still, and is the moon, for as long as it stays. While it is there, the blackout sharks do not hunt.\n\nFound nowhere but the cesspit. Pale and rich; tastes of a cold night. Found nowhere but the drowned planetarium, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CraterWhale</texPath>
     </graphicData>

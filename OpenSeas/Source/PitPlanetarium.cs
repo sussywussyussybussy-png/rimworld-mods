@@ -21,6 +21,9 @@
 //    (OS_PitNeverGlobe, minified, Building_PitNeverGlobe): dark blue, gold stars, on a brass stand. At home it shows the
 //    constellations the colony has seen, gold, and the rest are blank; set near a sushi bar it adds GlobeStarEach stars
 //    a constellation seen (Globe, a review hook), up to GlobeStarMax.
+//  - THE MOON (round 764). While the crater whale (the rare visitor) is alive on the layer it is the moon: the first
+//    time in a dive (moonRose) every diver is "a moon under the sea" (+3), and while it hangs there no blackout shark
+//    hunts anyone (Moonlit, from PitHunt): a hole in the sky is no use with the moon up.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,7 +42,7 @@ namespace OpenSeas
         public const string UsherDef = "Fish_Pit_UsherCrab", DomeJellyDef = "Fish_Pit_DomeJelly";
         public const int UsherLooks = 2;
         public const float SeatRest = 0.35f, DomeStars = 0.1f;
-        public const string GlobeDef = "OS_PitNeverGlobe";
+        public const string GlobeDef = "OS_PitNeverGlobe", BlackoutDef = "Fish_Pit_BlackoutShark";
         public const int GlobeAt = 6;
         public const float GlobeStarEach = 0.01f, GlobeStarMax = 0.2f;
 
@@ -83,6 +86,14 @@ namespace OpenSeas
             if (mem == null) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ProjectorDef);
             if (def == null) return;
+            if (!mem.moonRose && Whale(map) != null)
+            {
+                mem.moonRose = true;
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(d, "OS_PitThought_SeaMoon");
+                Pawn w = Whale(map);
+                MoteMaker.ThrowText(w.DrawPos, map, "*the moon*", 4f);
+                Messages.Message("Something vast and pale has come up under the dome of the drowned planetarium and hung there, quite still, round and grey-white and pocked all over: the crater whale. It is the moon, for as long as it stays. Its light lies over all the tip-up seats, and the blackout sharks, which are holes in the sky, are no use at all with the moon up.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+            }
             try { Seats(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an usher crab: " + e, 81224146); }
             try { Wishes(map, mem); }
@@ -129,6 +140,26 @@ namespace OpenSeas
             MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
             int seen = log != null ? log.skySeen.Count : 0;
             Messages.Message(p.LabelShort + " has stood by the star projector in the drowned planetarium and looked up, and on the dome, among stars nobody knows, there was a constellation: " + Name(c) + ", " + Meaning(c) + "." + (fresh ? " The colony has seen " + seen + " of the " + Constellations.Length + " constellations of the sky that never was." : " The colony has seen it before."), new LookTargets(p), fresh ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the moon (round 764)
+        static Pawn Whale(Map map)
+        {
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == WhaleDef) return f;
+            }
+            return null;
+        }
+
+        // From PitHunt: true if this hunter is a blackout shark and the moon is up.
+        public static bool Moonlit(FishPawn f, Map map)
+        {
+            if (f == null || f.Fish == null || f.Fish.defName != BlackoutDef || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            return Whale(map) != null;
         }
 
         // ---------------------------------------------------------------- the tip-up seats (round 762)
