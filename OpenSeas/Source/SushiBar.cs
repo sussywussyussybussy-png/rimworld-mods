@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SHY COOKS (ShyCook, ShyTraits; in CookBow, which now gives back a line for the review). A cook with a shy or
+// abrasive trait (Abrasive, or a shy trait from a trait mod: Recluse, Introvert, Shy) who would otherwise come out
+// to take a bow does not. The host, if at hand, makes their excuses (a note over the host), and the diner's review
+// says the cook "would not be drawn from the kitchen". No bow, so no applause and no memory for the diner.
+//
 // APPLAUSE (starsToday, starsDay; NoteStars after the post-clamp lines in Finished; in BowTaken; OS_TookABow). The
 // bar keeps, for the day, the stars each diner gave (not saved). When a cook takes a bow, everyone seated at the bar
 // turns to face them, and each who gave four stars or more today (the diner the bow is for too, if they are still
@@ -9299,17 +9304,37 @@ namespace OpenSeas
 
         // ---- the cook comes out
         // THE COOK COMES OUT: send an idle cook nearby to the bar to take a bow before this diner.
-        void CookBow(Pawn cook, Pawn diner)
+        // SHY COOKS: the traits that keep a cook in the kitchen (those the game has).
+        static readonly string[] ShyTraits = { "Abrasive", "Recluse", "VTE_Introvert", "Introvert", "Shy", "VTE_Shy" };
+        static bool ShyCook(Pawn cook)
         {
-            if (cook == null || diner == null || cook == host || cook == apprentice || !cook.Spawned || cook.Map != Map) return;
-            if (cook.Downed || cook.Drafted || cook.InMentalState || !cook.Awake() || cook.jobs == null) return;
-            if (!cook.Position.InHorDistOf(Position, 25f)) return;
+            if (cook == null || cook.story == null || cook.story.traits == null) return false;
+            for (int i = 0; i < ShyTraits.Length; i++)
+            {
+                TraitDef t = DefDatabase<TraitDef>.GetNamedSilentFail(ShyTraits[i]);
+                if (t != null && cook.story.traits.HasTrait(t)) return true;
+            }
+            return false;
+        }
+
+        // Gives back a line for the review: empty, or the shy cook's excuse.
+        string CookBow(Pawn cook, Pawn diner)
+        {
+            if (cook == null || diner == null || cook == host || cook == apprentice || !cook.Spawned || cook.Map != Map) return "";
+            if (cook.Downed || cook.Drafted || cook.InMentalState || !cook.Awake() || cook.jobs == null) return "";
+            if (!cook.Position.InHorDistOf(Position, 25f)) return "";
             JobDef bow = DefDatabase<JobDef>.GetNamedSilentFail("OS_TakeBow");
-            if (bow == null) return;
+            if (bow == null) return "";
             Job cur = cook.CurJob;
             bool free = cur == null || cur.def == JobDefOf.Wait_Wander || cur.def == JobDefOf.GotoWander || cur.def == JobDefOf.Wait
                 || (cur.def.joyKind != null) || (cook.mindState != null && cook.mindState.IsIdle);
-            if (!free || cur != null && cur.def == bow) return;
+            if (!free || cur != null && cur.def == bow) return "";
+            if (ShyCook(cook))      // SHY COOKS
+            {
+                Thing by = HostAvailable ? (Thing)host : this;
+                MoteMaker.ThrowText(by.DrawPos, Map, (HostAvailable ? "" : "The bar: ") + cook.LabelShort + " sends apologies from the kitchen", new Color(0.9f, 0.9f, 0.8f), 4f);
+                return ", but the cook, " + cook.LabelShort + ", would not be drawn from the kitchen";
+            }
             IntVec3 stand = IntVec3.Invalid;
             foreach (IntVec3 c in GenRadial.RadialCellsAround(InteractionCell, 2.9f, true))
             {
@@ -9317,9 +9342,10 @@ namespace OpenSeas
                 if (!cook.CanReach(c, PathEndMode.OnCell, Danger.None)) continue;
                 stand = c; break;
             }
-            if (!stand.IsValid) return;
+            if (!stand.IsValid) return "";
             Job go = JobMaker.MakeJob(bow, this, stand, diner);
             cook.jobs.StartJob(go, JobCondition.InterruptForced, null, false, true);
+            return "";
         }
 
         // APPLAUSE: the stars each diner gave today.
@@ -12822,7 +12848,7 @@ namespace OpenSeas
                     foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == dining.fanOf) { praised = c; break; }
                     ThoughtDef askedFor = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AskedForByName");
                     if (praised != null && askedFor != null && praised.needs != null && praised.needs.mood != null) praised.needs.mood.thoughts.memories.TryGainMemory(askedFor);
-                    try { CookBow(praised, diner); }
+                    try { why += CookBow(praised, diner); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook comes out: " + e, 81223582); }
                 }
                 else if (!dishName.NullOrEmpty() && !by.NullOrEmpty()) why += ", cooked by " + by;
@@ -12868,7 +12894,7 @@ namespace OpenSeas
                         if (th != null && c.needs != null && c.needs.mood != null) c.needs.mood.thoughts.memories.TryGainMemory(th);
                         if (c.skills != null) c.skills.Learn(SkillDefOf.Cooking, 250f, false, false);
                         MoteMaker.ThrowText(c.DrawPos, Map, "Compliments from the bar", new Color(1f, 0.95f, 0.7f), 3.5f);
-                        CookBow(c, diner);
+                        why += CookBow(c, diner);
                         break;
                     }
                 }
