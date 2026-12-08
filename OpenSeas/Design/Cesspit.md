@@ -121,7 +121,7 @@ What it means for the build:
     is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
     dusk and dawn is quick (most of a layer changes within an hour or two of game time, still out of sight).
 21. ~~**Seasons for layers 5 to 7 and the unbottom**~~ Done in round 539 (twelve biomes, their life still borrowed), then **more layers**.
-22. **Life of their own for the twelve deep biomes**, day and night (curtain, brine lake, sponges; graveyard, kraken,
+22. ~~**Life of their own for the twelve deep biomes**~~ Done in round 541., day and night (curtain, brine lake, sponges; graveyard, kraken,
     pearls; prism, fossil (the prehistoric), starfall; leviathan, hollow moon, maw).
 
 ## Ideas (add to this every round)
@@ -214,6 +214,9 @@ What it means for the build:
 - The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
 - A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
 - The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.
+- A bestiary (the catch board's other page): every creature met, where, when, and whether it was taken; a letter when it is complete for a biome.
+- The leviathan as an event: once a season it passes along its road even by day, and the layer shakes.
+- The star whale's song: a diver who hears it gets a lasting good mood, "heard the star whale".
 
 ## Done
 
@@ -394,3 +397,6 @@ Seasons for the deep layers. Layers 5 to 8 now change with the seasons like the 
 
 ### Round 540, life for the deep biomes of layers 5 and 6
 Life of their own for the six deep biomes of layers 5 and 6, day and night (To-build 22, half). The glowing curtain: the veil jelly by day, the cloak squid at night. The brine lake: the brine shrimp by day, the brine leech at night (it goes for divers within 4 cells, 6 at night). The sponge cathedral: the lattice crab (it wears sponge) by day, the glass octopus at night. The ship graveyard: the barnacle turtle by day, the wreck conger at night (5 and 7 cells). The kraken's garden: krakenlings by day, and at night the kraken itself, an octopus bigger than a boat that hunts divers from 9 cells, 12 at night. The pearl beds: the pearl starfish by day, the pearl nautilus at night. Twelve new creatures with art, made as colour and shape variants of the existing body plans.
+
+### Round 541, life for the deep biomes of layers 7 and 8
+Life of their own for the six deep biomes of layers 7 and 8, day and night (To-build 22 done; a new body plan, the trilobite). The prism caves: the prism mantis shrimp (it punches, 3 cells) by day, the comb jelly at night. The fossil bed: trilobites by day, the mosasaur at night (a sea reptile as long as a boat; hunts divers from 8 cells, 11 at night). The fallen stars: the comet crab by day, the star whale at night (a whale the colour of the night sky with stars along its back). The leviathan's road: the bone sea scorpion by day (5 and 7 cells), and at night the leviathan itself, black and gold, the biggest thing in the cesspit, which sees divers from 10 cells, 14 at night. The hollow moon: the moon sea spider by day, the moon jelly at night. The black maw: the maw newt by day, the black gulper at night (mostly mouth; 6 and 9 cells). Every one of the cesspit's 32 biomes now has life of its own by day and by night; 51 creatures that are not fish.

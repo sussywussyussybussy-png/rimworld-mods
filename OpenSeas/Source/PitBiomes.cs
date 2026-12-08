@@ -101,7 +101,7 @@ namespace OpenSeas
                 A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar")),
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm")),
-            // ---- the deeper layers' summer, autumn and winter (round 539); their life borrows spring's until its own comes
+            // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
                 A("Fish_Pit_VeilJelly"), A("Fish_Pit_CloakSquid")),
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
@@ -114,12 +114,18 @@ namespace OpenSeas
                 A("Fish_Pit_Krakenling"), A("Fish_Pit_Kraken")),
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",
                 A("Fish_Pit_PearlStar"), A("Fish_Pit_Nautilus")),
-            new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.", null, null),
-            new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.", null, null),
-            new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.", null, null),
-            new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.", null, null),
-            new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.", null, null),
-            new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.", null, null),
+            new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
+                A("Fish_Pit_MantisShrimp"), A("Fish_Pit_CombJelly")),
+            new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
+                A("Fish_Pit_Trilobite"), A("Fish_Pit_Mosasaur")),
+            new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.",
+                A("Fish_Pit_CometCrab"), A("Fish_Pit_StarWhale")),
+            new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
+                A("Fish_Pit_BoneScorpion"), A("Fish_Pit_Leviathan")),
+            new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
+                A("Fish_Pit_MoonSpider"), A("Fish_Pit_MoonJelly")),
+            new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
+                A("Fish_Pit_MawNewt"), A("Fish_Pit_Gulper")),
         };
 
         // ---- now, at the cesspit

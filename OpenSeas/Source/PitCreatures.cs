@@ -24,12 +24,14 @@ namespace OpenSeas
             "Fish_Pit_MoonCuttle", "Fish_Pit_GhostShrimp", "Fish_Pit_ChoirSpider", "Fish_Pit_MirrorStar", "Fish_Pit_UnbottomWyrm", "Fish_Pit_NightMoray", "Fish_Pit_KelpDragon", "Fish_Pit_FrostKrill", "Fish_Pit_CobbleCrab", "Fish_Pit_GraveHag", "Fish_Pit_AuroraStar",
             "Fish_Pit_CinderCrab", "Fish_Pit_LavaNewt", "Fish_Pit_TarBeetle", "Fish_Pit_TarCroc", "Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurBell",
             "Fish_Pit_VeilJelly", "Fish_Pit_CloakSquid", "Fish_Pit_BrineShrimp", "Fish_Pit_BrineLeech", "Fish_Pit_LatticeCrab", "Fish_Pit_GlassOctopus", "Fish_Pit_BarnacleTurtle", "Fish_Pit_WreckConger", "Fish_Pit_Krakenling", "Fish_Pit_Kraken", "Fish_Pit_PearlStar", "Fish_Pit_Nautilus",
+            "Fish_Pit_MantisShrimp", "Fish_Pit_CombJelly", "Fish_Pit_Trilobite", "Fish_Pit_Mosasaur", "Fish_Pit_CometCrab", "Fish_Pit_StarWhale", "Fish_Pit_BoneScorpion", "Fish_Pit_Leviathan", "Fish_Pit_MoonSpider", "Fish_Pit_MoonJelly", "Fish_Pit_MawNewt", "Fish_Pit_Gulper",
         };
 
         // Every creature that hunts divers on sight (Sight above 0), for a lair that needs a keeper.
         public static readonly string[] Hunters =
         {
-            "Fish_Pit_RimeSerpent", "Fish_Pit_UnbottomWyrm", "Fish_Pit_TarCroc", "Fish_Pit_Kraken", "Fish_Pit_WreckConger", "Fish_Pit_BrineLeech", "Fish_Pit_LavaNewt", "Fish_Pit_IronclawScorpion",
+            "Fish_Pit_RimeSerpent", "Fish_Pit_UnbottomWyrm", "Fish_Pit_TarCroc", "Fish_Pit_Kraken", "Fish_Pit_WreckConger", "Fish_Pit_BrineLeech",
+            "Fish_Pit_Leviathan", "Fish_Pit_Mosasaur", "Fish_Pit_Gulper", "Fish_Pit_BoneScorpion", "Fish_Pit_LavaNewt", "Fish_Pit_IronclawScorpion",
             "Fish_Pit_LampJaw", "Fish_Pit_Glassjaw", "Fish_Pit_BlindMaw", "Fish_Pit_VentEel",
         };
 
@@ -45,6 +47,11 @@ namespace OpenSeas
                 case "Fish_Pit_UnbottomWyrm": return night ? 13f : 8f;
                 case "Fish_Pit_TarCroc": return night ? 10f : 7f;
                 case "Fish_Pit_Kraken": return night ? 12f : 9f;
+                case "Fish_Pit_Leviathan": return night ? 14f : 10f;
+                case "Fish_Pit_Mosasaur": return night ? 11f : 8f;
+                case "Fish_Pit_Gulper": return night ? 9f : 6f;
+                case "Fish_Pit_BoneScorpion": return night ? 7f : 5f;
+                case "Fish_Pit_MantisShrimp": return 3f;
                 case "Fish_Pit_WreckConger": return night ? 7f : 5f;
                 case "Fish_Pit_BrineLeech": return night ? 6f : 4f;
                 case "Fish_Pit_LavaNewt": return night ? 7f : 5f;
@@ -72,6 +79,18 @@ namespace OpenSeas
                 case "Fish_Pit_RimeSerpent": return i == 0 ? "fangs" : "coils";
                 case "Fish_Pit_AmberAmmonite": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_AuroraLongneck": return i == 0 ? "teeth" : "flipper";
+                case "Fish_Pit_MantisShrimp": return i == 0 ? "club" : "feelers";
+                case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
+                case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";
+                case "Fish_Pit_Mosasaur": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_CometCrab": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_StarWhale": return i == 0 ? "flukes" : "head";
+                case "Fish_Pit_BoneScorpion": return i == 0 ? "toothed claw" : "tail spike";
+                case "Fish_Pit_Leviathan": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_MoonSpider": return i == 0 ? "proboscis" : "legs";
+                case "Fish_Pit_MoonJelly": return i == 0 ? "sting" : "sting";
+                case "Fish_Pit_MawNewt": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_Gulper": return i == 0 ? "maw" : "coils";
                 case "Fish_Pit_VeilJelly": return i == 0 ? "sting" : "sting";
                 case "Fish_Pit_CloakSquid": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_BrineShrimp": return i == 0 ? "feelers" : "feelers";

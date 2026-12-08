@@ -2820,6 +2820,150 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MantisShrimp</defName>
+    <label>prism mantis shrimp</label>
+    <description>A bright green shrimp with stalked eyes that see colours nobody has names for. By day it sits in the mouths of the prism caves, and what comes too close it punches, hard enough to crack a shell or a diving mask.\n\nFound nowhere but the cesspit. Sweet, and worth the bruises.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MantisShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CombJelly</defName>
+    <label>comb jelly</label>
+    <description>A clear jelly with eight rows of tiny combs that flash every colour as they beat. At night the prism caves are full of them, and the crystals pass the colours on.\n\nFound nowhere but the cesspit. Clear and crisp, and it shimmers for a while on the plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CombJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Trilobite</defName>
+    <label>trilobite</label>
+    <description>A trilobite, alive: a ridged brown shell in three lobes, a head shield with crescent eyes and long cheek spines, a kind gone from every other sea before there were fish. By day they crawl over the fossil bed, over the stone shapes of their own kind.\n\nFound nowhere but the cesspit. Like a small lobster; a curiosity anyone would pay for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Trilobite</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mosasaur</defName>
+    <label>mosasaur</label>
+    <description>A sea reptile as long as a boat, grey-green, with long toothed jaws, paddles and a fin on its tail. Its kind ruled the old seas. At night it hunts the fossil bed, and it hunts divers.\n\nFound nowhere but the cesspit. Dense, dark meat with a taste of the deep; a dish of it is a story.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mosasaur</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CometCrab</defName>
+    <label>comet crab</label>
+    <description>A deep blue crab with gold spots like stars. By day it picks over the fallen stars and the silver dust between them, eating the little lights.\n\nFound nowhere but the cesspit. Sweet, and the shell keeps a faint glow after cooking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CometCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarWhale</defName>
+    <label>star whale</label>
+    <description>A whale the colour of the night sky, with small lights along its back like stars. It comes down among the fallen stars at night and moves from one to the next, slowly, as if looking for a particular one.\n\nFound nowhere but the cesspit. A whale's worth of meat that tastes of cold air; people who have eaten it do not forget.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>25.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoneScorpion</defName>
+    <label>bone sea scorpion</label>
+    <description>A sea scorpion as pale as the bones it walks among, plated and clawed. By day it picks over the leviathan's leavings on the road, and it goes for divers who come near.\n\nFound nowhere but the cesspit. Like lobster under the plates, pale and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneScorpion</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Leviathan</defName>
+    <label>leviathan</label>
+    <description>A sea serpent black and gold, with lights along its whole length, longer than anyone has seen the end of. At night it passes along the road it has worn through the stone, and it eats what is on it. It sees divers from very far away.\n\nFound nowhere but the cesspit. Nobody has eaten one and said what it tasted of; those who have, will not.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Leviathan</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonSpider</defName>
+    <label>moon sea spider</label>
+    <description>A silver sea spider with a thread of a body and eight long legs. By day it stalks over the grey dust of the hollow moon, leaving a line of tracks like stitches.\n\nFound nowhere but the cesspit. Little meat, and it tastes faintly of metal.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonSpider</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonJelly</defName>
+    <label>moon jelly</label>
+    <description>A pale white jellyfish with four violet rings inside. At night they rise over the hollow moon in hundreds, like a sky of little moons.\n\nFound nowhere but the cesspit. Cool and crisp; the sting is mild.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MawNewt</defName>
+    <label>maw newt</label>
+    <description>A pale, almost white newt marked with red, with red feathery gills. By day it lives between the great teeth of the black maw, and picks at whatever they have caught.\n\nFound nowhere but the cesspit. Pale and tender, faintly sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MawNewt</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Gulper</defName>
+    <label>black gulper</label>
+    <description>A black eel that is mostly mouth, with red lights along it to draw things in. At night it comes out of the black maw, and it will try to swallow a diver whole.\n\nFound nowhere but the cesspit. Black, rich, and there is a lot of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Gulper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ landmarks (PitLandmarks.cs) -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Wreck</defName>

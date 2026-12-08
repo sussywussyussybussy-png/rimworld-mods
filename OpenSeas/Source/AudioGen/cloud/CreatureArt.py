@@ -315,9 +315,9 @@ def kelpseal_top(p):
         p.line([(s * 0.04, 0.74), (s * 0.18, 0.8)], (240, 236, 220, 230), 4)
         p.line([(s * 0.04, 0.76), (s * 0.16, 0.86)], (240, 236, 220, 230), 4)
 
-def mourningwhale_side(p):
+def mourningwhale_side(p, skin=None, belly=None, stars=None):
     # the mourning whale, from the side: slate and white, a long white fin, pale streaks from its eye like tears
-    skin, belly = C('3f4a5a'), C('c9d0d8')
+    skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(-0.76, -0.02), (-0.98, -0.16), (-0.93, -0.03), (-0.99, 0.08), (-0.76, 0.03)], skin, rim=0.05)
     body = spindle(-0.82, 0.9, lambda t: 0.27 * hump(t, 0.62, 0.45) + 0.012, lambda t: 0.3 * hump(t, 0.6, 0.5) + 0.012)
     def deco(d, p):
@@ -334,12 +334,15 @@ def mourningwhale_side(p):
     p.part(tube(path(lambda t: (0.32 - 0.36 * t, 0.16 + 0.42 * t - 0.05 * t * t), 20), [0.07 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), belly, rim=0.05)
     p.part([(-0.05, -0.23), (-0.16, -0.36), (-0.2, -0.25)], skin, rim=0.05)
     p.eye(0.53, 0.02, 0.028, white=False)
+    if stars:
+        for x, y in ((-0.5, -0.08), (-0.3, -0.16), (-0.1, -0.2), (0.1, -0.18), (0.3, -0.12), (-0.2, -0.05), (0.0, -0.1), (0.2, -0.04), (-0.6, 0.0)):
+            p.shine(x, y, 0.014, stars)
 
-def mourningwhale_top(p):
-    skin = C('3f4a5a')
+def mourningwhale_top(p, skin=None, belly=None, stars=None):
+    skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(0, -0.74), (-0.36, -0.98), (-0.1, -0.9), (0, -0.82), (0.1, -0.9), (0.36, -0.98)], skin, rim=0.05)
     for s in (-1, 1):
-        p.part(tube(path(lambda t, s=s: (s * (0.16 + 0.58 * t), 0.22 - 0.32 * t), 20), [0.055 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), C('c9d0d8'), rim=0.05)
+        p.part(tube(path(lambda t, s=s: (s * (0.16 + 0.58 * t), 0.22 - 0.32 * t), 20), [0.055 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), belly, rim=0.05)
     body = swapxy(spindle(-0.82, 0.92, lambda t: 0.2 * hump(t, 0.6, 0.45) + 0.01, lambda t: 0.2 * hump(t, 0.6, 0.45) + 0.01))
     def deco(d, p):
         for x, y in ((0.03, 0.7), (-0.04, 0.74), (0.06, 0.62), (-0.08, 0.66), (0.0, 0.8)):
@@ -349,6 +352,9 @@ def mourningwhale_top(p):
     p.part(body, skin, deco)
     for s in (-1, 1):
         p.line([(s * 0.13, 0.55), (s * 0.15, 0.4), (s * 0.17, 0.2)], (215, 225, 235, 200), 6)
+    if stars:
+        for x, y in ((-0.06, -0.5), (0.05, -0.3), (-0.08, -0.1), (0.07, 0.05), (-0.03, 0.2), (0.04, -0.62), (0.0, 0.35), (-0.1, -0.35)):
+            p.shine(x, y, 0.014, stars)
 
 def rimeserpent(p, side, body=None, band=None, crest=None, iris=None, spots=False, glow=None):
     # the rime serpent: long and frost-white, dark bands, a pale crest, red eyes; it bites (and others of its shape)
@@ -586,9 +592,9 @@ def ammonite_top(p, shell=None, stripe=None, flesh=None):
         p.line([(0, -0.7), (0, 0.42)], lit(shell, 0.3), 8, d)
     p.part(ell(0, -0.12, 0.22, 0.56), shell, deco)
 
-def seascorpion_top(p):
+def seascorpion_top(p, plate=None, leg=None):
     # the ironclaw sea scorpion, from above: plated, tapering to a spike, paddles behind, long toothed claws in front
-    plate, leg = C('7a5a48'), C('5e4436')
+    plate, leg = plate or C('7a5a48'), leg or C('5e4436')
     for s in (-1, 1):
         for k in range(3):
             y = 0.44 - k * 0.07
@@ -782,6 +788,42 @@ def kraken_top(p): lamplighter_top(p, C('6a1424'), C('ffcf80'), True)
 def pearlstar_top(p): star_top(p, C('f0c8d0'), C('fff4f6'))
 NAUTILUS = dict(shell=C('f2ead8'), stripe=C('a0522d'), flesh=C('d89a80'))
 
+# ---- a trilobite: a head shield with crescent eyes and long cheek spines, a ridged body in three lobes
+def trilobite_top(p, shell=C('8a7458'), rib=C('5e4c38'), eye=C('2a2420')):
+    for s in (-1, 1):
+        p.part(tube([(s * 0.34, 0.34), (s * 0.42, 0.05), (s * 0.4, -0.3)], [0.04, 0.028, 0.008]), shell, rim=0.05)
+    def head(d, p):
+        p.dot(0, 0.42, 0.1, lit(shell, 0.12), d)
+        for s in (-1, 1):
+            p.line([(s * 0.1, 0.5), (s * 0.13, 0.32)], rib, 6, d)
+    p.part(ell(0, 0.36, 0.42, 0.22), shell, head)
+    def deco(d, p):
+        for k in range(11):
+            y = 0.18 - k * 0.07
+            w = 0.34 - k * 0.016
+            p.line([(-w, y + 0.02), (-0.1, y), (0.1, y), (w, y + 0.02)], rib, 7, d)
+        for s in (-1, 1):
+            p.line([(s * 0.11, 0.22), (s * 0.06, -0.62)], rib, 6, d)
+    p.part(ell(0, -0.2, 0.35, 0.46), shell, deco)
+    for s in (-1, 1):
+        p.part(ell(s * 0.21, 0.4, 0.065, 0.035, s * 0.6), eye, shade=False)
+        p.dot(s * 0.2, 0.39, 0.012, (220, 220, 200, 255))
+
+# ---- variants for the deepest biomes (round 541)
+MANTIS = dict(body=C('6ad0a0', 230), gut=C('ff5a7a'), glow=C('ffe066'))
+COMB = dict(bell=C('e8f4ff', 140), thread=(200, 230, 255, 140), arm=C('c8e8ff', 150), canal=(255, 120, 200, 230), gonad=(120, 220, 255, 220), core=C('ffffff'))
+MOON = dict(bell=C('eef0f4', 150), thread=(230, 234, 240, 130), arm=C('dde0ea', 160), canal=(240, 244, 255, 200), gonad=(190, 170, 230, 230), core=C('f4f4ff'))
+MOSA = dict(skin=C('3e5a5e'), belly=C('b8c8b8'), scute=C('5e7a7e'))
+LEVIATHAN = dict(body=C('1e1a16'), band=C('8a6a20'), crest=C('c8a040'), iris=C('ffd060'), glow=C('ffc040'))
+GULPER = dict(body=C('14141a'), band=C('24242e'), crest=C('2a2a36'), iris=C('ff5050'), glow=C('ff7090'))
+def comet_top(p): coralback_top(p, C('2a2840'), C('1e1c2e'), False, C('e8c860'))
+def starwhale_side(p): mourningwhale_side(p, C('1a2448'), C('3a4a78'), C('fff0b0'))
+def starwhale_top(p): mourningwhale_top(p, C('1a2448'), C('3a4a78'), C('fff0b0'))
+def bonescorp_top(p): seascorpion_top(p, C('d8ccb0'), C('a89878'))
+def moonspider_top(p): seaspider_top(p, C('c8ccd8'), C('8a90a8'))
+def mawnewt_top(p): newt_top(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
+def mawnewt_side(p): newt_side(p, C('e8d8d0'), C('c02a2a'), C('e05a6a'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -823,6 +865,18 @@ ALL = {
     'Fish_Pit_Kraken': (kraken_top, None),
     'Fish_Pit_PearlStar': (pearlstar_top, None),
     'Fish_Pit_Nautilus': (lambda p: ammonite_top(p, **NAUTILUS), lambda p: ammonite_side(p, **NAUTILUS)),
+    'Fish_Pit_MantisShrimp': (lambda p: shrimp_top(p, **MANTIS), lambda p: shrimp_side(p, **MANTIS)),
+    'Fish_Pit_CombJelly': (lambda p: lanternjelly_top(p, **COMB), lambda p: lanternjelly_side(p, **COMB)),
+    'Fish_Pit_Trilobite': (trilobite_top, None),
+    'Fish_Pit_Mosasaur': (lambda p: croc_top(p, **MOSA), lambda p: croc_side(p, **MOSA)),
+    'Fish_Pit_CometCrab': (comet_top, None),
+    'Fish_Pit_StarWhale': (starwhale_top, starwhale_side),
+    'Fish_Pit_BoneScorpion': (bonescorp_top, None),
+    'Fish_Pit_Leviathan': (lambda p: rimeserpent(p, False, **LEVIATHAN), lambda p: rimeserpent(p, True, **LEVIATHAN)),
+    'Fish_Pit_MoonSpider': (moonspider_top, None),
+    'Fish_Pit_MoonJelly': (lambda p: lanternjelly_top(p, **MOON), lambda p: lanternjelly_side(p, **MOON)),
+    'Fish_Pit_MawNewt': (mawnewt_top, mawnewt_side),
+    'Fish_Pit_Gulper': (lambda p: rimeserpent(p, False, **GULPER), lambda p: rimeserpent(p, True, **GULPER)),
 }
 
 def render(name):
