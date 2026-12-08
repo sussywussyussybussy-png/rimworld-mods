@@ -1219,6 +1219,23 @@ def leftbehind():
     im.save(OUT + 'PitLeftBehind.png')
 
 
+def bathsalts():
+    # round 642: a squat glass jar of pale green crystals, a cork, a few crystals spilled
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(642)
+    d.rounded_rectangle([34, 44, 94, 110], 12, fill=(220, 240, 236, 150), outline=OUTLINE, width=4)        # the jar
+    d.rounded_rectangle([40, 62, 88, 104], 8, fill=(170, 226, 200, 255))                                   # the salts
+    for k in range(26):
+        x, y = rnd.randint(42, 86), rnd.randint(64, 102)
+        d.rectangle([x, y, x + 3, y + 3], fill=(236, 252, 244, 255))
+    d.rectangle([46, 32, 82, 46], fill=(180, 140, 90, 255), outline=OUTLINE, width=3)                     # cork
+    d.line([(40, 52), (40, 96)], fill=(255, 255, 255, 180), width=3)                                       # shine
+    for x, y in ((100, 106), (106, 112), (24, 110)):
+        d.rectangle([x, y, x + 4, y + 4], fill=(170, 226, 200, 255), outline=OUTLINE)
+    im.save(OUT + 'PitBathSalts.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1247,5 +1264,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

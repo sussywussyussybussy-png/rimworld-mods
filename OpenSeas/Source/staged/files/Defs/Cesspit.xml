@@ -1032,6 +1032,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SaltBath</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a soak with bath salts</label>
+        <description>A long soak with a handful of the salts from the drowned bathhouse. They fizzed, and smelled of hot water and soap and somewhere very far down, and for an hour I was back there, pink and easy, with the pipes knocking.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6748,7 +6760,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Soapfish</defName>
     <label>soapfish</label>
-    <description>A small brown fish with pale spots that lives in the drowned bathhouse by day, and when it is frightened its skin froths up in a soft white lather, like soap. The bathhouse's pools are full of it, and very clean.\n\nFound nowhere but the cesspit. Mild and soft; rinse it well first. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <description>A small brown fish with pale spots that lives in the drowned bathhouse by day, and when it is frightened its skin froths up in a soft white lather, like soap. The bathhouse's pools are full of it, and very clean. Butchered, its lather dries into bath salts.\n\nFound nowhere but the cesspit. Mild and soft; rinse it well first. Found nowhere but the drowned bathhouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Soapfish</texPath>
     </graphicData>
@@ -8219,6 +8231,40 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
     <comps>
       <li Class="OpenSeas.CompProperties_LeftBehind" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 642: bath salts, the soapfish's lather dried (PitBath) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBathSalts</defName>
+    <label>bath salts</label>
+    <description>Pale green crystals, the soapfish's lather from the drowned bathhouse scraped off and dried. They smell of hot water and soap and somewhere very far down.\n\nA colonist at home can take a long soak with a handful: a good deal of recreation, a little rest, and the bathhouse comes back to them. A jar of them in reach of a sushi bar, and the washroom smells of it: diners like that.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBathSalts</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Take a long soak with bath salts</useLabel>
+        <useDuration>2500</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitBathSalts</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>
   </ThingDef>
 

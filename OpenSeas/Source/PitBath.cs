@@ -11,6 +11,11 @@
 //    and anything already hunting gives it up and behaves (a message the first time). And a diver who soaks in a hot
 //    pool in her sight (within eight steps) is scrubbed, thoroughly, by a seal, which nobody forgets (+6 for three
 //    days, in place of the plain hot bath).
+//  - BATH SALTS (round 642, CompUseEffect_PitBathSalts, Washroom). The soapfish's lather, scraped off and dried, is bath
+//    salts (OS_PitBathSalts: three from every soapfish butchered, PitKeepsakes; two from a loofah crab's sponge). A
+//    colonist can take a long soak with a handful, anywhere at home (an hour): a good deal of recreation, a little rest,
+//    and the bathhouse comes back to them (+4 for a day). And a jar of them in reach of a sushi bar and the washroom
+//    smells of the drowned bathhouse: a little better review ("the washroom smelled of hot water and soap").
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -82,6 +87,24 @@ namespace OpenSeas
             }
         }
 
+        public const string SaltsDef = "OS_PitBathSalts";
+
+        // bath salts in reach of a sushi bar: the washroom (round 642)
+        public static float Washroom(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SaltsDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius))
+                {
+                    why += ", and the washroom smelled of hot water and soap";
+                    return 0.15f;
+                }
+            return 0f;
+        }
+
         // anything hunting gives it up while she is here
         static void Behave(Map map, FishPawn matron, PitMapMemory mem)
         {
@@ -110,6 +133,26 @@ namespace OpenSeas
             p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
             for (int i = 0; i < hurt.Count; i++)
                 if (!hurt[i].IsPermanent() && hurt[i].Severity > 0f) hurt[i].Heal(Heal);
+        }
+    }
+
+    // a handful of bath salts in a long soak (round 642)
+    public class CompUseEffect_PitBathSalts : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (p.MapHeld == null || !p.MapHeld.IsPlayerHome) return "Only at home, where there is a bath to be had.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            if (usedBy == null || usedBy.needs == null) return;
+            if (usedBy.needs.joy != null) usedBy.needs.joy.GainJoy(0.4f, JoyKindDefOf.Meditative);
+            if (usedBy.needs.rest != null) usedBy.needs.rest.CurLevel = Math.Min(1f, usedBy.needs.rest.CurLevel + 0.1f);
+            PitThoughts.Give(usedBy, "OS_PitThought_SaltBath");
+            MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "a long soak", 3f);
         }
     }
 }

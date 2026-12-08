@@ -434,6 +434,9 @@ What it means for the build:
 - Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
 - Bath salts: the soapfish's lather, scraped off and dried, a joy item for the colony's own baths.
 - The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed (cold and wet no longer count against them for a while).
+- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
+- The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed.
+- A bathhouse for the colony: a hot spring dug on the cesspit's beach with bath salts in it, a joy building.
 
 ## Done
 
@@ -1161,3 +1164,7 @@ New PitBath.cs: by day a diver standing in or beside a pool soaks: every open in
 ### Round 641, The bath matron
 The bath matron (PitBath.Matron, Order, Behave; PitHunt.Watch): while the bath matron is on the drowned bathhouse, alive and up, she keeps order. Nothing turns on a diver (hunting stops, as for the pacemaker jelly), and anything already hunting gives it up and behaves, with a message the first time.
 A diver soaking in a hot pool within eight steps of her, in sight, is scrubbed by her (scrubbed by the bath matron, +6 for three days, in place of the plain hot bath). Her description says so.
+
+### Round 642, Bath salts
+Bath salts (PitBath.Washroom, CompUseEffect_PitBathSalts; PitKeepsakes; SushiBar): the soapfish's lather dried, new item OS_PitBathSalts (with art, a jar of pale green crystals): three from every soapfish butchered, two from a loofah crab.
+A colonist at home can take a long soak with a handful (an hour's use): a good deal of recreation (meditative), a little rest, and a soak with bath salts (+4 for a day). A jar in reach of a sushi bar and the washroom smells of the bathhouse: a slightly better review (+0.15).
