@@ -536,6 +536,8 @@ What it means for the build:
 - Mobile jellies drifting home in a bucket: one hung over a bed turns all night, and the sleeper wakes rested early.
 - Cradle fry: rocked to sleep in a cradle by day, a cloud of them settles in it, and a diver can lift the cradle's whole sleeping catch out at once.
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
+- Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.
+- A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
 
 ## Done
 
@@ -1477,3 +1479,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 687, A nap under the mobile
 - A nap under the mobile (PitNursery.Mobiles): by day a tired diver (rest below 90%, not drafted) within two and a half cells of a mobile jelly in the drowned nursery watches it turn, slowly, over the cradles, and rests as if dozing: 3% rest each look until rested ("*watches it turn*"). A message the first time (PitMapMemory.toldMobile). A way to rest on a long dive.
+
+### Round 688, Rocked to sleep
+- Rocked to sleep (PitNursery.Settle): by day, a diver who rocks a drowned nursery cradle (two looks) with a cloud of cradle fry over it (three or more within five cells) lulls them: they come down into the cradle and go to sleep on the faded blanket, and the diver lifts the whole sleeping catch out at once, two cradle fry for each fish in the cloud ("*shh*", a message). The fry are gone from the water, and the cradle is spent for the dive (rocked). A gentle way to fish the nursery.

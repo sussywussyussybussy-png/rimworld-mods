@@ -29,6 +29,9 @@
 //  - A NAP UNDER THE MOBILE (round 687, Mobiles). By day a tired diver (rest below 90%) within two and a half cells of
 //    a mobile jelly watches it turn and rests as if dozing, a little each look ("*watches it turn*"); a message the
 //    first time (toldMobile).
+//  - ROCKED TO SLEEP (round 688, Settle). By day, a diver rocking a cradle (two looks) with three or more cradle fry
+//    within five cells lulls them down into it, asleep, and lifts the whole catch out at once: two fish for each fry
+//    (the fry are gone from the water). The cradle is spent for the dive.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -195,6 +198,18 @@ namespace OpenSeas
                 if (!night)
                 {
                     if (!mem.blanketTaken && Rand.Chance(BlanketChance)) { mem.blanketTaken = true; Blanket(p, cradle, map); continue; }
+                    List<FishPawn> fry = Fry(map, cradle.Position);
+                    if (fry.Count >= FryCloud)
+                    {
+                        int k;
+                        mem.rocking.TryGetValue(p.thingIDNumber, out k);
+                        mem.rocking[p.thingIDNumber] = ++k;
+                        if (k < FryLooks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
+                        mem.rocking.Remove(p.thingIDNumber);
+                        mem.rocked.Add(cradle.thingIDNumber);
+                        Settle(p, cradle, map, fry);
+                        continue;
+                    }
                     if (!mem.toldNursery)
                     {
                         mem.toldNursery = true;
@@ -342,6 +357,41 @@ namespace OpenSeas
             }
             why += ", by the glow of a few nightlight shells, warm and low";
             return 0.1f;
+        }
+
+        // ROCKED TO SLEEP (round 688): by day, a diver who rocks a cradle (two looks) with a cloud of cradle fry over it
+        // (FryCloud or more within FryReach) lulls them: they settle into the cradle, asleep, and the diver lifts the
+        // whole sleeping catch out at once, two for each fish. The cradle is spent for the dive (rocked).
+        public const string FryDef = "Fish_Pit_CradleFry";
+        public const float FryReach = 5f;
+        public const int FryCloud = 3, FryLooks = 2;
+
+        static List<FishPawn> Fry(Map map, IntVec3 at)
+        {
+            var list = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == FryDef && f.Position.InHorDistOf(at, FryReach)) list.Add(f);
+            }
+            return list;
+        }
+
+        static void Settle(Pawn p, Thing cradle, Map map, List<FishPawn> fry)
+        {
+            ThingDef item = fry[0].Fish;
+            int n = fry.Count;
+            for (int i = 0; i < fry.Count; i++) if (!fry[i].Destroyed) fry[i].Destroy(DestroyMode.Vanish);
+            int left = n * 2;
+            while (left > 0)
+            {
+                Thing t = ThingMaker.MakeThing(item);
+                t.stackCount = Math.Min(left, item.stackLimit);
+                left -= t.stackCount;
+                GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            }
+            MoteMaker.ThrowText(cradle.DrawPos, map, "*shh*", 3f);
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle fry over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle fry.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
