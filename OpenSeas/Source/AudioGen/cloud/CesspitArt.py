@@ -2641,6 +2641,24 @@ def moonpiece():
     im.save(OUT + 'PitMoonPiece.png')
 
 
+def projectorlens():
+    # round 767: a squat black iron stand with a round lens in a collar on top, faint stars spilling up out of it
+    S = 128
+    rnd = random.Random(767)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    iron = (40, 42, 52, 255)
+    d.polygon([(64, 64), (20, 6), (108, 6)], fill=(140, 160, 240, 50))                                     # the beam
+    for k in range(14):
+        x, y = rnd.randint(26, 102), rnd.randint(6, 46)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(236, 240, 255, 230))
+    d.ellipse([34, 104, 94, 120], fill=iron, outline=OUTLINE, width=3)                                    # the foot
+    d.polygon([(52, 108), (76, 108), (70, 80), (58, 80)], fill=iron, outline=OUTLINE)                     # the stand
+    d.ellipse([40, 54, 88, 88], fill=iron, outline=OUTLINE, width=4)                                      # the collar
+    d.ellipse([48, 58, 80, 80], fill=(150, 176, 240, 255), outline=OUTLINE, width=2)                       # the lens
+    d.ellipse([54, 61, 64, 68], fill=(236, 244, 255, 255))                                                # its shine
+    im.save(OUT + 'PitProjectorLens.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -2669,5 +2687,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -29,6 +29,10 @@
 //  - THE SHOW (round 766). At ShowHour, once a dive (showOn), the projectors dim and a voice from the dome tells the
 //    story of a constellation the colony has not seen (Endings close it), while it is drawn across the dome: every
 //    diver on the layer sees it (it counts as seen) and is "the planetarium show" (+2).
+//  - STARS ON THE CEILING (round 767). A projector octopus, butchered, now and then (LensOdds) leaves the lens it sat
+//    on (OS_PitProjectorLens, minified, Building_PitProjectorLens): set down in a room at home it throws the sky that
+//    never was onto the ceiling, a faint blue light, and every colonist asleep in that room is "stars on the ceiling"
+//    (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +46,8 @@ namespace OpenSeas
         public const string Key = "Planetarium", ProjectorDef = "OS_PitFeature_StarProjector", Carpet = "OS_PitDomeCarpet", WhaleDef = "Fish_Pit_CraterWhale";
         public const float Reach = 1.5f;
         public const int LookLooks = 2, ShowHour = 19;
+        public const string LensDef = "OS_PitProjectorLens";
+        public const float LensOdds = 0.5f;
         static readonly string[] Endings =
         {
             "and nobody has ever said what happened after that, and the stars do not say either",
@@ -325,6 +331,27 @@ namespace OpenSeas
             string mine = "Constellations in gold: " + n + " of " + PitPlanetarium.Constellations.Length;
             if (n > 0 && log != null) mine += "\n" + string.Join(", ", log.skySeen.ToArray());
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A projector lens from the drowned planetarium (round 767): the sky that never was on the ceiling of a room.
+    public class Building_PitProjectorLens : Building
+    {
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_CeilingStars");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a projector lens: " + e, 81224150); }
         }
     }
 }

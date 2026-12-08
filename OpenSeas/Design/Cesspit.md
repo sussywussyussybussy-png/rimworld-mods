@@ -740,6 +740,9 @@ What it means for the build:
 - A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded
 - The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)
 - The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most
+- A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
+- Children (or the youngest colonist) sleeping better under it, a cure for night terrors
+- Several lenses in one room joining their skies into one constellation of the real sky, the colony's own
 
 ## Done
 
@@ -2056,3 +2059,7 @@ The crater whale's description says so.
 ### Round 766, The planetarium show
 The show: at seven in the evening, once a dive, the drowned planetarium's projectors dim and a voice from the dome tells the story of a constellation the colony has not seen yet, with one of six endings, while its stars are drawn across the dome. It counts as seen, every diver on the layer is "the planetarium show" (+2), and it can bring the celestial globe if that was the sixth.
 The globe gift was moved into its own method so both the projectors and the show can give it.
+
+### Round 767, Stars on the ceiling
+Stars on the ceiling: a projector octopus, butchered, leaves the lens it sat on half the time: the star projector lens, a new minified building with its own icon (black iron, a blue lens, a faint beam of stars) that glows faint blue (radius 6).
+Set down in a room at home it throws the sky that never was onto the ceiling, and every colonist asleep in that room is "stars on the ceiling" (+3). The octopus's description says so.

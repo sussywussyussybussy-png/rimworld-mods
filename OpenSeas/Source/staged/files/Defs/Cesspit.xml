@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_CeilingStars</defName>
+    <durationDays>0.6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stars on the ceiling</label>
+        <description>I fell asleep under the stars of a sky that never was, turning slowly on the ceiling. I dreamed I knew all their names.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_PlanetariumShow</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -4557,6 +4569,44 @@
     <thingCategories>
       <li>BuildingsArt</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 767: a projector lens from the drowned planetarium (PitKeepsakes, Building_PitProjectorLens) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitProjectorLens</defName>
+    <label>star projector lens</label>
+    <description>One of the little lenses off the drowned planetarium's star projector, set in a black iron collar on a squat stand, that a projector octopus sat over, night after night, until its own stars were in it. Set down, it throws the sky that never was up onto the ceiling, faint and blue and slowly turning.\n\nAnyone asleep in the same room sleeps under those stars.</description>
+    <thingClass>OpenSeas.Building_PitProjectorLens</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitProjectorLens</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(120,140,230,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- round 763: the celestial globe of the sky that never was (PitPlanetarium, Building_PitNeverGlobe); not built, only given -->
@@ -9392,7 +9442,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ProjectorOctopus</defName>
     <label>projector octopus</label>
-    <description>A dark octopus speckled all over with points of light like stars, that sits on the drowned planetarium's projector at night with its arms over the lenses, and the light comes through it and the stars it throws on the dome are the ones on its skin.\n\nFound nowhere but the cesspit. Smoky and sweet; tastes of the dark. Found nowhere but the drowned planetarium, below the unbottom.</description>
+    <description>A dark octopus speckled all over with points of light like stars, that sits on the drowned planetarium's projector at night with its arms over the lenses, and the light comes through it and the stars it throws on the dome are the ones on its skin. Cut up, it sometimes leaves the lens it sat on.\n\nFound nowhere but the cesspit. Smoky and sweet; tastes of the dark. Found nowhere but the drowned planetarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProjectorOctopus</texPath>
     </graphicData>
