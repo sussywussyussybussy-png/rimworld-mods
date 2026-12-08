@@ -500,6 +500,8 @@ What it means for the build:
 - The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.
 - A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.
 - The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
+- Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.
+- A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
 
 ## Done
 
@@ -1365,3 +1367,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Day roster: lensfish (pale, nearly clear), orrery crab (dark blue with coloured planets set in its shell), chart ray (night blue, spotted like a star map). Night roster: comet eel (white, blue-banded), eclipse shark (black, hunts divers), moon snail (pale glowing shell). Rare visitor: the astronomer, a vast grey squid who looks through the biggest telescope.
 - Charting (PitStars.cs): at night a diver at a telescope four looks running charts a constellation in the floor, one of twelve the colony has not charted (PitLog.charted): "the Kettle", "the Little Diver", "the Eel and Ladder"... 2000 Intellectual, "charted a constellation in the floor" (+3), a message with the count. Once a dive per diver. By day the floor is too faint (a message the first time).
 - Cesspit.md's strata plan: the observatory struck.
+
+### Round 671, Star charts
+- Star charts (PitStars.cs): charting a constellation in the drowned observatory now leaves a star chart of it at the diver's feet (OS_PitStarChart, named for the constellation: "star chart: the Kettle").
+- At home any colonist can study a chart once (CompPitStarChart keeps the readers; the inspect pane counts them): 1200 Intellectual and "studied a star chart" (+2 for a day). The chart is not used up, so one dive's chart teaches the whole colony.
+- Icon: a dark blue sheet, white stars joined in pencil, a curling corner and a name strip.
+- CookingBacklog.md's state note brought up to date (round 671; free ErrorOnce ids from 81224064).

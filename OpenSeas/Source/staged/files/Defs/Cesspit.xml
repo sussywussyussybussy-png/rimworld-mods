@@ -1260,6 +1260,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_ReadStarChart</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>studied a star chart</label>
+        <description>A sheet of stars somebody drew at the bottom of the sea, looking down. I traced it with my finger until I had it. There are stars under the water as well as over it. I find that a comfort, somehow.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9157,6 +9169,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+  </ThingDef>
+
+  <!-- round 671: a star chart of a constellation in the observatory's floor (PitStars) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitStarChart</defName>
+    <label>star chart</label>
+    <description>A sheet of damp, heavy paper, dark blue, with a constellation pricked out on it in white dots and joined up in pencil: one of the shapes in the lights of the drowned observatory's floor, drawn by the diver who found it, with its name written underneath.\n\nAny colonist can study it, once, and learn something of the stars; it is not used up. Hung on a wall, or not, it is a nice thing to keep.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStarChart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitStarChart" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Study the star chart</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitStarChart</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

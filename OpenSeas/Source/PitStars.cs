@@ -9,6 +9,9 @@
 //    deal of Intellectual learned, and "charted a constellation in the floor" (+3 for two days). Once a dive for each
 //    diver (charting). With all twelve charted, they find only old friends: the learning, and no new name. Stepping away
 //    loses the count. By day the floor is too faint: the first time, a message says to come back at night.
+//  - STAR CHARTS (round 671). Charting leaves a star chart of that constellation at the diver's feet
+//    (OS_PitStarChart, named for it). At home any colonist can study it once (CompPitStarChart keeps the readers):
+//    Intellectual, and "studied a star chart" (+2 for a day). The chart is not used up.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -77,7 +80,74 @@ namespace OpenSeas
             if (log != null) log.charted.Add(name);
             PitThoughts.Give(p, "OS_PitThought_Charted");
             MoteMaker.ThrowText(p.DrawPos, map, "*" + name + "*", 4f);
-            Messages.Message(p.LabelShort + " has kept their eye to a telescope in the drowned observatory long enough to see a shape in the lights of the floor, and has charted it: " + name + " (" + (log != null ? log.charted.Count : 1) + " of " + Constellations.Length + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has kept their eye to a telescope in the drowned observatory long enough to see a shape in the lights of the floor, and has charted it: " + name + " (" + (log != null ? log.charted.Count : 1) + " of " + Constellations.Length + "). They have drawn it out on a sheet, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            try { Drop(name, p.Position, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] star chart: " + e, 81224062); }
+        }
+
+        // round 671: the diver draws the constellation out, and the chart comes home in their hands
+        public const string ChartDef = "OS_PitStarChart";
+        public const float ReadXp = 1200f;
+
+        public static void Drop(string name, IntVec3 at, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChartDef);
+            if (def == null) return;
+            Thing chart = ThingMaker.MakeThing(def);
+            CompPitStarChart c = chart.TryGetComp<CompPitStarChart>();
+            if (c != null) c.constellation = name;
+            GenPlace.TryPlaceThing(chart, at, map, ThingPlaceMode.Near);
+        }
+    }
+
+    // a star chart of one of the floor's constellations (round 671): each colonist may read it once
+    public class CompPitStarChart : ThingComp
+    {
+        public string constellation;
+        public List<int> readers = new List<int>();
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref constellation, "osConstellation", null);
+            Scribe_Collections.Look(ref readers, "osChartReaders", LookMode.Value);
+            if (readers == null) readers = new List<int>();
+        }
+
+        public override string TransformLabel(string label) { return constellation.NullOrEmpty() ? label : label + ": " + constellation; }
+
+        public override string CompInspectStringExtra()
+        {
+            if (constellation.NullOrEmpty()) return null;
+            return "The constellation " + constellation + ", charted in the floor of the drowned observatory. Read by " + readers.Count + (readers.Count == 1 ? " colonist." : " colonists.");
+        }
+    }
+
+    public class CompProperties_PitStarChart : CompProperties { public CompProperties_PitStarChart() { compClass = typeof(CompPitStarChart); } }
+
+    public class CompUseEffect_PitStarChart : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitStarChart c = parent.TryGetComp<CompPitStarChart>();
+            if (c != null && c.readers.Contains(p.thingIDNumber)) return "Has already read this chart.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitStarChart c = parent.TryGetComp<CompPitStarChart>();
+                if (c != null) c.readers.Add(usedBy.thingIDNumber);
+                string name = c != null && !c.constellation.NullOrEmpty() ? c.constellation : "a constellation";
+                if (usedBy.skills != null) usedBy.skills.Learn(SkillDefOf.Intellectual, PitStars.ReadXp, true);
+                PitThoughts.Give(usedBy, "OS_PitThought_ReadStarChart");
+                if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*" + name + "*", 3f);
+                Messages.Message(usedBy.LabelShort + " has studied a star chart of " + name + ", drawn from the lights in the floor of the drowned observatory, and could find it now with their eyes shut.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading a star chart: " + e, 81224063); }
         }
     }
 }

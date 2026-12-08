@@ -1587,6 +1587,26 @@ def musicbox():
     im.save(OUT + 'PitMusicBox.png')
 
 
+def starchart():
+    # round 671: a dark blue sheet, one corner curling, white stars joined up in pencil grey, a label strip beneath
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(14, 18), (112, 12), (116, 112), (18, 116)], fill=(30, 44, 96, 255), outline=OUTLINE)
+    d.line([(14, 18), (112, 12), (116, 112), (18, 116), (14, 18)], fill=OUTLINE, width=4)
+    d.polygon([(116, 112), (96, 113), (114, 92)], fill=(200, 196, 180, 255), outline=OUTLINE)            # the curling corner
+    stars = [(34, 36), (56, 30), (74, 46), (66, 70), (88, 64), (44, 66), (96, 34)]
+    for a, b in ((0, 1), (1, 2), (2, 3), (3, 5), (2, 4), (4, 6)):
+        d.line([stars[a], stars[b]], fill=(150, 160, 190, 255), width=2)
+    for i, (x, y) in enumerate(stars):
+        r = 4 if i % 3 == 0 else 3
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(250, 250, 240, 255))
+    for x, y in ((26, 90), (100, 80), (50, 50), (84, 92), (30, 56)):
+        d.point((x, y), fill=(200, 210, 230, 255)); d.point((x + 1, y), fill=(200, 210, 230, 255))
+    d.rectangle([34, 94, 86, 104], fill=(226, 220, 200, 255), outline=OUTLINE, width=2)                  # the name strip
+    d.line([(40, 99), (78, 99)], fill=(90, 90, 100, 255), width=2)
+    im.save(OUT + 'PitStarChart.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1615,5 +1635,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
