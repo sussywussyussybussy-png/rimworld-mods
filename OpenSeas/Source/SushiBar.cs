@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// RUBBED OUT (houseOut, set in BarTick beside HouseCheck; BarMap.MapComponentOnGUI; in Finished). While the bar is
+// open and its dish of the house is not in the stock ring (sold out, or not made yet), the chalked price under the
+// signboard is drawn struck through in red with "sold out" under it, until a plate is back. A walk-in (not a
+// regular) served at a bar with a signboard while it is struck through is a little put out: a quarter of a star
+// less, "having come for the ... on the sign". Not at a feast.
+//
 // SEASONAL REGULAR (seasonRegs, seasonFrom; NoteSeasonal in Finished, SeasonalCall in BarTick; BarProgress.
 // FirstDayOfSeason). A regular served on the first day of a season takes it as an occasion: on the first day of the
 // next season they come back without being asked, once the bar is open, in its hours and with a host fit to serve,
@@ -6075,6 +6081,9 @@ namespace OpenSeas
             if (diner != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Nose to tail", new Color(1f, 0.92f, 0.75f), 3f);
             return true;
         }
+        // RUBBED OUT (not saved: looked at again within seconds)
+        public bool houseOut;
+        public bool RubbedOut { get { return houseOut && house != null && open && Spawned && Hours && !BanquetOn; } }
         // SEASONAL REGULAR
         public List<Pawn> seasonRegs = new List<Pawn>();
         public List<int> seasonFrom = new List<int>();
@@ -8275,6 +8284,13 @@ namespace OpenSeas
             if (AnySeated) CallHost();
             List<Thing> stock = Stock();
             HouseCheck(stock);
+            try       // RUBBED OUT
+            {
+                bool there = false;
+                if (house != null) for (int i = 0; i < stock.Count && !there; i++) if (stock[i].def == house) there = true;
+                houseOut = house != null && !there;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] rubbed out: " + e, 81223877); }
             if (stock.Count == 0) return;
             if (now >= nextDiners && !BanquetOn) CallDiners(now);
             if (!BanquetOn && Rand.Chance(0.25f))
@@ -11586,6 +11602,8 @@ namespace OpenSeas
                 if (sharedN > 0) why += ", and shared the hotpot with " + sharedN + (sharedN == 1 ? " neighbour" : " neighbours");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shared pot: " + e, 81223868); }
+            try { if (!regular && !feast && RubbedOut && BarProgress.SignNear(this)) { stars -= 0.25f; why += ", having come for the " + house.label + " on the sign and found it sold out"; } }      // RUBBED OUT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] rubbed out, the review: " + e, 81223878); }
             try { if (regular && !feast && BarProgress.FirstDayOfSeason(Map)) NoteSeasonal(diner); }      // SEASONAL REGULAR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the seasonal regular, noted: " + e, 81223875); }
             try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
@@ -15169,7 +15187,24 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     under.z -= 0.45f;
                     Vector2 at = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
                     at.y = UI.screenHeight - at.y;
-                    GenMapUI.DrawThingLabel(at, near.ChalkPrice + " silver", near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
+                    string chalked = near.ChalkPrice + " silver";
+                    bool rubbed = near.RubbedOut;      // RUBBED OUT
+                    GenMapUI.DrawThingLabel(at, chalked, rubbed ? new Color(0.65f, 0.65f, 0.62f) : near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
+                    if (rubbed)
+                    {
+                        Text.Font = GameFont.Tiny;
+                        float w = Text.CalcSize(chalked).x;
+                        Text.Font = GameFont.Small;
+                        Color was = GUI.color;
+                        GUI.color = new Color(0.9f, 0.25f, 0.2f);
+                        Widgets.DrawLineHorizontal(at.x - w / 2f - 2f, at.y + 6f, w + 4f);
+                        GUI.color = was;
+                        Vector3 under2 = under; under2.z -= 0.25f;
+                        Vector2 atOut = Find.Camera.WorldToScreenPoint(under2) / Prefs.UIScale;
+                        atOut.y = UI.screenHeight - atOut.y;
+                        GenMapUI.DrawThingLabel(atOut, "sold out", new Color(1f, 0.5f, 0.4f));
+                        under.z -= 0.25f;
+                    }
                     if (near.LimitOn)
                     {
                         // LIMITED ON THE SIGN
