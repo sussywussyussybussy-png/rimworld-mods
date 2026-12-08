@@ -58,6 +58,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
+            try { PitLamprey.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a pitch lamprey: " + e, 81223976); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

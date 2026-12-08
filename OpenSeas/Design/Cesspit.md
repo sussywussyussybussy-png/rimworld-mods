@@ -276,8 +276,9 @@ What it means for the build:
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
 - Diets in the Pit Log: once a diver has seen a creature eat, its log entry says what it eats.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
-- Pitch lampreys really fasten on: a diver bitten by one gets a "lamprey attached" hediff that drains blood slowly until a colonist cuts it off (a doctor job) or the diver surfaces.
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
+- A cookiecutter bite leaves a round scar: a permanent cosmetic hediff ("cookiecutter scar") and a small "survived the pit" mood once.
+- Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
 
 ## Done
 
@@ -624,3 +625,8 @@ The amber trench: orthocones (squid in straight shells longer than a boat, from 
 The tar pits: spike-toothed salmon (person-long prehistoric salmon with tusk teeth, digging in the gravel by day) and pitch lampreys (black jawless lampreys that fasten onto divers at night; hunters at 2 to 4 cells).
 A new rival pair: the liopleurodon and the ichthyosaur fight when they meet in the amber trench at night.
 Scratchpad tool addc.py finds a roster by any unique member now.
+
+### Round 566, The pitch lamprey fastens on
+The pitch lamprey fastens on (PitLamprey.cs): a pitch lamprey hunting a diver, once beside them, has a 35% chance each check (every 250 ticks) to fasten onto their suit. It leaves the water and the diver gets OS_PitLamprey ("pitch lamprey attached"): a little pain, and blood loss every 600 ticks (about 0.1 an hour).
+It is tendable: a doctor, or the diver themself, tending it cuts it off, and the lamprey drops beside them as a fish. Out of the cesspit's water it lets go by itself. A diver carries only one at a time.
+ErrorOnce ids 81223975 and 81223976.

@@ -335,6 +335,22 @@
     </comps>
   </HediffDef>
 
+  <!-- ============================================================ the pitch lamprey (PitLamprey.cs, round 566) -->
+  <HediffDef>
+    <defName>OS_PitLamprey</defName>
+    <label>pitch lamprey attached</label>
+    <description>A black, jawless pitch lamprey has fastened onto the suit, found a way through it, and is drinking. It does not let go by itself under water. Someone has to cut it off (tend it), or the diver has to get out of the water.</description>
+    <hediffClass>OpenSeas.Hediff_PitLamprey</hediffClass>
+    <defaultLabelColor>(0.9, 0.4, 0.35)</defaultLabelColor>
+    <tendable>true</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painOffset>0.1</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ air and pressure (CesspitBody.cs) -->
   <HediffDef>
     <defName>OS_PitBreath</defName>
