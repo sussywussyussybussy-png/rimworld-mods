@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SCROLL IN THE QUEUE (queueRead, ScrollsInSight, ReadsScroll; in QueueTidy). Those queueing within eight cells of a
+// scroll of names, with a clear line of sight to it, read it while they wait: a note the first time ("reading the
+// scroll"), and they wait half as long again before giving up, on top of what a bench or a ticket gives. A scroll
+// with nothing written on it holds nobody.
+//
 // ASKED FOR BY NAME (ScrollPick; in Serve, straight after a request the bar is answering). A diner at a bar with the
 // scroll of names in its reach has read it while they waited. If a plate of a name written on it is in the stock,
 // they ask for it, and are served it before any other plate, whatever their taste: a signed name first, then the
@@ -4115,6 +4120,7 @@ namespace OpenSeas
         Dictionary<int, int> ticketLost = new Dictionary<int, int>();     // LOST TICKET: ids of those who did not come back, and when (not saved)
         public int ticketsLost;
         List<int> queueSnack = new List<int>();             // SNACK BOWL ON THE COUNTER: ids of queuers who have had a portion (not saved)
+        List<int> queueRead = new List<int>();              // SCROLL IN THE QUEUE: ids of queuers who have read the scroll (not saved)
         public int bowlOffers;
         List<int> queueTea = new List<int>();               // ids of those in the queue who have had their cup (not saved)
         int benchCups;                                      // cups poured at the bench since the last pot was used up
@@ -8326,6 +8332,36 @@ namespace OpenSeas
             return found;
         }
 
+        // SCROLL IN THE QUEUE: the scrolls of names on this map with anything written on them, near the bar.
+        List<Thing> ScrollsInSight()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.famed == null || w.famed.Count == 0) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FameScroll");
+            if (def == null) return null;
+            List<Thing> found = null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && all[i].Position.InHorDistOf(Position, 20f)) { if (found == null) found = new List<Thing>(); found.Add(all[i]); }
+            return found;
+        }
+        bool ReadsScroll(Pawn p, List<Thing> scrolls)
+        {
+            if (p == null || !p.Spawned || scrolls == null) return false;
+            for (int i = 0; i < scrolls.Count; i++)
+            {
+                Thing s = scrolls[i];
+                if (!p.Position.InHorDistOf(s.Position, 8f) || !GenSight.LineOfSight(p.Position, s.Position, Map, true)) continue;
+                if (!queueRead.Contains(p.thingIDNumber))
+                {
+                    queueRead.Add(p.thingIDNumber);
+                    MoteMaker.ThrowText(p.DrawPos, Map, "Reading the scroll", new Color(0.95f, 0.9f, 0.75f), 3.5f);
+                }
+                return true;
+            }
+            return false;
+        }
+
         // ASKED FOR BY NAME: a plate of a name on the scroll, for a diner who has read it; null if none.
         Thing ScrollPick(Pawn diner, List<Thing> stock)
         {
@@ -8973,6 +9009,10 @@ namespace OpenSeas
             if (queue.Count == 0 && menuGoing.Count > 0) menuGoing.Clear();
             if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
             if (queue.Count == 0 && queueSnack.Count > 0) queueSnack.Clear();
+            if (queue.Count == 0 && queueRead.Count > 0) queueRead.Clear();
+            List<Thing> scrolls = null;
+            try { scrolls = queue.Count > 0 ? ScrollsInSight() : null; }       // SCROLL IN THE QUEUE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll in the queue: " + e, 81223925); }
             bool bowl = false;
             try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
@@ -9021,7 +9061,8 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl in the queue: " + e, 81223731); }
                 bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
-                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1))
+                float reads = ReadsScroll(p, scrolls) ? 1.5f : 1f;         // SCROLL IN THE QUEUE: half as long again
+                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads)
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     Building_SushiBar over = Sister;        // SISTER BARS
