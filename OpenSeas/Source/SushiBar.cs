@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// STAFF EAT THE STRAGGLERS (Stragglers in ClosedUp; CompDish.straggler, Cooking.cs). Whatever the menu says, when the
+// bar is closed up, a named plate in its stock ring with under a tenth of its freshness left (and still going off) is
+// released by itself and marked a straggler, and it is offered to the host: if they are fit and could eat, they are
+// sent to eat it then and there. Eaten by the host or any of the colony's own, a straggler is not written on the
+// scroll as never served: the staff saw it off. A message names the plates.
+//
 // SERVE IT FIRST (FadingNamed; in Serve's choice by taste). When the bar picks a plate by the diner's taste and purse,
 // a named plate that is past its best (under a quarter of its freshness left and still going off, as the "named dish
 // past its best" alert counts it) among the plates that suit them is served before any other, the most faded first,
@@ -7343,6 +7349,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] whole fish, whole table: " + e, 81223864); }
             try { CountLeftovers(); }      // LEFTOVER LIMITED PLATES
             catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover limited plates, counted: " + e, 81223901); }
+            try { Stragglers(); }      // STAFF EAT THE STRAGGLERS (before the menu's own release, which would take them unmarked)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] staff eat the stragglers: " + e, 81223928); }
             try { if (releaseAtClose) ReleaseFading(); }      // RELEASE AT CLOSING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] release at closing: " + e, 81223926); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
@@ -8353,6 +8361,37 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
                 if (all[i] != null && all[i].Spawned && all[i].Position.InHorDistOf(Position, StockRadius)) found.Add(all[i]);
             return found;
+        }
+
+        // STAFF EAT THE STRAGGLERS: almost gone named plates, released and offered to the host.
+        void Stragglers()
+        {
+            var plates = new List<Thing>();
+            var names = new List<string>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    CompDish d = t == null ? null : t.TryGetComp<CompDish>();
+                    if (d == null || d.name.NullOrEmpty() || d.straggler) continue;
+                    if (FishTiers.Freshness(t) >= 0.1f || GenTemperature.RotRateAtTemperature(t.Position.GetTemperature(Map)) <= 0f) continue;
+                    d.released = true; d.straggler = true;
+                    plates.Add(t);
+                    if (!names.Contains(d.name)) names.Add(d.name);
+                }
+            }
+            if (plates.Count == 0) return;
+            bool offered = false;
+            if (HostAvailable && host.needs != null && host.needs.food != null && host.needs.food.CurLevelPercentage < 0.9f && host.CanReserveAndReach(plates[0], PathEndMode.Touch, Danger.Some))
+            {
+                Job eat = JobMaker.MakeJob(JobDefOf.Ingest, plates[0]);
+                eat.count = 1;
+                offered = host.jobs.TryTakeOrderedJob(eat, JobTag.Misc);
+            }
+            Messages.Message(Label + " is closed up, and " + (names.Count == 1 ? "a named plate" : names.Count + " named plates") + " almost gone (\"" + string.Join("\", \"", names.ToArray()) + "\") " + (names.Count == 1 ? "is" : "are") + " let go to the staff" + (offered ? ": " + host.LabelShort + " is eating the first of them now." : ".") + " Eaten by the colony's own, they are not lost to the scroll.", new LookTargets(offered ? (Thing)host : this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // SERVE IT FIRST: the most faded named plate past its best among these, or null.

@@ -292,6 +292,7 @@ namespace OpenSeas
         public string name;             // a masterwork or better is given a name (Dishes.Name); null on the rest
         public string cook;             // who made a named dish, by their short name; null on the rest
         public bool released;           // RESERVED FOR THE BAR: a named dish the colony may eat at home after all
+        public bool straggler;          // STAFF EAT THE STRAGGLERS (SushiBar.cs): released at closing, almost gone; eaten, it is not lost
         public string madeBy;           // who cooked it, named or not, for the tips jar; null on old dishes
         public bool boat;               // CATCH OF THE HOUR (SushiBar.cs): its fish was landed within the hour of cooking, and was not from a tank
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
@@ -311,6 +312,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref madeBy, "osMadeBy");
             Scribe_Values.Look(ref released, "osReleased");
+            Scribe_Values.Look(ref straggler, "osStraggler");
             Scribe_Values.Look(ref grade, "osSpecimen", FishGrade.Ordinary);
             Scribe_Values.Look(ref age, "osAge", -1f);
             Scribe_Values.Look(ref boat, "osBoat");
@@ -335,14 +337,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked && o.breathed == breathed;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked && o.breathed == breathed && o.straggler == straggler;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.breathed = breathed; o.madeOn = madeOn; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.breathed = breathed; o.madeOn = madeOn; o.straggler = straggler; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -406,6 +408,11 @@ namespace OpenSeas
             try
             {
                 BarWorld w = name.NullOrEmpty() ? null : BarWorld.Get;
+                if (straggler && ingester != null && ingester.Faction == Faction.OfPlayer)      // STAFF EAT THE STRAGGLERS: the staff's, not lost
+                {
+                    if (ingester.Spawned) MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "The last of \"" + name + "\"", new Color(0.9f, 0.85f, 0.6f), 3.5f);
+                    w = null;
+                }
                 if (w != null && ingester != null) w.Lost(name, "eaten by " + ingester.LabelShort);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost dish eaten: " + e, 81223469); }
