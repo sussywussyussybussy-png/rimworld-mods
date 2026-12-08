@@ -56,6 +56,13 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// SLIP TO A BOAT (SlipToBoat, NearestShip, Aboard from TickRare; in SendDiver). When none of the fish on the dive slip
+// swims in this map's waters, a dive here is no use: the slip names the nearest of the colony's ships on this map
+// instead (one with a deck), and the diver is sent to walk to its side. When they get there (within a few seconds'
+// look), they step aboard onto its deck, and a message says so with where the first fish on the slip does swim (the
+// nearest water, as the board reads it), so the ship can be sailed there. With no ship, the slip says so, and names
+// the water all the same. An order not reached within two hours is dropped. Not saved.
+//
 // SLIP REMEMBERED (TickOff: Slip, SlipMet, Surfaced; from SendDiver, Landed and Diving.Cross). The colonist given the
 // dive slip is remembered as holding it for the rest of that day (not saved). When they land one of the fish the dive
 // list asked for, or come up from the sea floor carrying one (in hand or in their pack), they are pleased to have
@@ -487,6 +494,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] prep at dawn: " + e, 81223580); }
+            try { if (Spawned) Aboard(); }       // SLIP TO A BOAT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slip, aboard: " + e, 81223912); }
             try { if (cookAlert && Spawned && Faction == Faction.OfPlayer) CookAlert(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's cook alert: " + e, 81223579); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
@@ -598,6 +607,7 @@ namespace OpenSeas
             try
             {
                 if (p == null || !p.Spawned || p.Map != Map) return;
+                if (!Diving.Underwater(Map) && SlipToBoat(p, list)) return;     // SLIP TO A BOAT
                 if (Diving.Underwater(Map)) { TickOff.Slip(p); Messages.Message("This is the sea floor already: " + p.LabelShort + " need only look for " + list + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false); return; }
                 IntVec3 at = IntVec3.Invalid;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(p.Position, 56f, true))
@@ -615,6 +625,87 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has the dive slip (" + list + ") and is going to the water. Press Dive when they are in.", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the dive slip: " + e, 81223581); }
+        }
+
+        // SLIP TO A BOAT: who is walking to which ship, the cell they walk to, and until when.
+        Dictionary<Pawn, Pawn> boatFor = new Dictionary<Pawn, Pawn>();
+        Dictionary<Pawn, IntVec3> boatCell = new Dictionary<Pawn, IntVec3>();
+        Dictionary<Pawn, int> boatUntil = new Dictionary<Pawn, int>();
+
+        Pawn NearestShip(Pawn p)
+        {
+            Pawn best = null; float bestD = 0f;
+            foreach (Pawn v in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (v == null || v == p || !Mover.IsVehicle(v) || v.Faction != Faction.OfPlayer || Decks.DeckOf(v) == null) continue;
+                float d = v.Position.DistanceToSquared(p.Position);
+                if (best != null && d >= bestD) continue;
+                best = v; bestD = d;
+            }
+            return best;
+        }
+
+        // True when the slip went to a boat (or was told there is none), and no dive is to be ordered here.
+        bool SlipToBoat(Pawn p, string list)
+        {
+            List<ThingDef> fish = DiveFish(Map);
+            if (fish == null || fish.Count == 0) return false;
+            Map root = Decks.Root(Map) ?? Map;
+            for (int i = 0; i < fish.Count; i++) if (FishTiers.SwimsHere(fish[i], root)) return false;
+            string water = null;
+            for (int i = 0; i < fish.Count && water == null; i++) water = FishTiers.NearestWater(fish[i], root);
+            string where = water != null ? " (" + fish[0].label + ", " + water + ")" : "";
+            TickOff.Slip(p);
+            if (Decks.IsDeck(Map))
+            {
+                Pawn own = Decks.ShipOf(Map);
+                Messages.Message("None of " + list + " swims in these waters. " + p.LabelShort + " is aboard " + (own != null ? own.LabelShort : "the ship") + " already, and holds the slip: sail where it swims" + where + ".", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return true;
+            }
+            Pawn ship = NearestShip(p);
+            if (ship == null)
+            {
+                Messages.Message("None of " + list + " swims in these waters, and the colony has no ship here to go after it" + where + ".", new LookTargets(p), MessageTypeDefOf.RejectInput, false);
+                return true;
+            }
+            IntVec3 to = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(ship.Position, 9f, false))
+            {
+                if (!c.InBounds(Map) || !c.Standable(Map) || !p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                to = c; break;
+            }
+            if (!to.IsValid) { Messages.Message("None of " + list + " swims in these waters, and " + p.LabelShort + " cannot reach the side of " + ship.LabelShort + "" + where + ".", new LookTargets(ship), MessageTypeDefOf.RejectInput, false); return true; }
+            Job go = JobMaker.MakeJob(JobDefOf.Goto, to);
+            go.playerForced = true;
+            p.jobs.TryTakeOrderedJob(go, JobTag.Misc);
+            boatFor[p] = ship; boatCell[p] = to; boatUntil[p] = Find.TickManager.TicksGame + 5000;
+            MoteMaker.ThrowText(p.DrawPos, Map, "Dive slip: to the " + ship.LabelShort, new Color(0.8f, 0.95f, 1f), 5f);
+            Messages.Message("None of " + list + " swims in these waters, so the slip names a ship: " + p.LabelShort + " is going aboard " + ship.LabelShort + where + ".", new LookTargets(p), MessageTypeDefOf.TaskCompletion, false);
+            return true;
+        }
+
+        // From TickRare: those who reached the ship's side step aboard.
+        void Aboard()
+        {
+            if (boatFor.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in new List<Pawn>(boatFor.Keys))
+            {
+                Pawn ship = boatFor[p];
+                IntVec3 to = boatCell[p];
+                bool gone = p == null || !p.Spawned || p.Dead || p.Downed || ship == null || !ship.Spawned || p.Map != Map || now > boatUntil[p];
+                if (!gone && p.Position.DistanceToSquared(to) > 2) continue;
+                boatFor.Remove(p); boatCell.Remove(p); boatUntil.Remove(p);
+                if (gone) continue;
+                Map deck = Decks.DeckOf(ship);
+                if (deck == null) continue;
+                IntVec3 mid = Decks.Mid(deck), on = IntVec3.Invalid;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, 12f, true))
+                    if (c.InBounds(deck) && Decks.On(deck, c) && c.Standable(deck)) { on = c; break; }
+                if (!on.IsValid) continue;
+                Decks.StepOnto(p, deck, on);
+                Messages.Message(p.LabelShort + " has gone aboard " + ship.LabelShort + " with the dive slip.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         // COOK ALERT: a letter for each line new to the "to cook" list. A banquet course that is short is known by
