@@ -924,6 +924,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_FedAtTheDoor</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>somebody brought it to the door</label>
+        <description>For a few hundred years it came through the glass at noon. Today a person brought it, and stood there while I ate it. I do not need to wait any more.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FedTheExhibit</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fed the last exhibit</label>
+        <description>I handed them my lunch in the doorway and they ate it looking at it the whole time, and then thanked me as if I had let them out all over again.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

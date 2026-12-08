@@ -36,6 +36,12 @@
 //    find it unsettling (-2). But at a sushi bar it is the best show in the place: with the last exhibit within reach of
 //    the bar, diners spend the meal watching them sit very still and be looked at, and the review is a quarter of a star
 //    better (half a star for the impresario, who has never seen a better act).
+//  - FED AT THE DOOR (round 629, Fed, Cooks). If, while the last exhibit is waiting at noon, somebody sets a meal down by
+//    them (within two steps), or a colonist stands beside them with a meal in their pockets, at one o'clock they eat it,
+//    and that is the end of it: somebody brought it to the door. The habit is broken for good (+8 for them, +4 for
+//    whoever had the meal on them). If nobody does, a hint says what might. After that, on about half the days at noon,
+//    the last exhibit cooks instead: a simple meal, left by the door for whoever is waiting there, and a little cooking
+//    learned (unless they cannot cook, in which case they only lay a place).
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -152,7 +158,12 @@ namespace OpenSeas
         {
             Map m = CesspitDiving.Surface();
             Pawn p = LastExhibit(m);
-            if (p == null || GenLocalDate.HourOfDay(m) != 12 || !Rand.Chance(0.5f)) return;
+            if (p == null) return;
+            PitLog lg = PitLog.Get;
+            int hour = GenLocalDate.HourOfDay(m);
+            if (hour == 13 && lg.noonDay == GenDate.DaysPassed && !lg.noonFed) { Fed(p, m, lg); return; }
+            if (hour != 12 || !Rand.Chance(0.5f)) return;
+            if (lg.noonFed) { Cooks(p, m); return; }
             if (p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.InBed()) return;
             Building_Door door = null;
             float best = 15f * 15f;
@@ -162,6 +173,8 @@ namespace OpenSeas
                 if (dist < best && p.CanReach(d, PathEndMode.OnCell, Danger.None)) { best = dist; door = d; }
             }
             IntVec3 at = door != null ? door.Position : p.Position;
+            lg.noonDay = GenDate.DaysPassed;
+            lg.noonCell = at;
             Job wait = JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture);
             wait.expiryInterval = 2500;
             if (at != p.Position)
@@ -178,6 +191,65 @@ namespace OpenSeas
                 log.noonTold = true;
                 Messages.Message("It is noon, and " + p.LabelShort + " has stopped what they were doing and gone to stand in " + (door != null ? "the doorway" : "one place") + ", very still, hands at their sides, looking out. For a few hundred years somebody fed them at noon through the glass. They will wait an hour, and then remember, and go back to work.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        static bool IsMeal(Thing t)
+        {
+            return t != null && t.def.IsIngestible && t.def.ingestible.preferability >= FoodPreferability.MealAwful && t.def.ingestible.preferability <= FoodPreferability.MealLavish && !t.def.IsDrug;
+        }
+
+        // one o'clock: was the last exhibit fed at the door? (round 629)
+        static void Fed(Pawn p, Map m, PitLog lg)
+        {
+            Thing meal = null;
+            Pawn giver = null;
+            IntVec3 at = lg.noonCell.IsValid ? lg.noonCell : p.Position;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 2f, true))
+            {
+                if (!c.InBounds(m)) continue;
+                List<Thing> here = c.GetThingList(m);
+                for (int i = 0; i < here.Count && meal == null; i++) if (IsMeal(here[i]) && !here[i].IsForbidden(Faction.OfPlayer)) meal = here[i];
+                if (meal != null) break;
+            }
+            if (meal == null)
+                foreach (Pawn o in m.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == p || o.inventory == null || !o.Position.InHorDistOf(p.Position, 1.9f)) continue;
+                    foreach (Thing t in o.inventory.innerContainer) if (IsMeal(t)) { meal = t; giver = o; break; }
+                    if (meal != null) break;
+                }
+            if (meal == null)
+            {
+                if (!lg.noonHint)
+                {
+                    lg.noonHint = true;
+                    Messages.Message("One o'clock. Nobody fed " + p.LabelShort + ", and they have remembered where they are and gone back to work, a little quieter. (A meal set down by them while they wait, or somebody standing beside them with one in their pocket, might be what they are waiting for.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+                return;
+            }
+            Thing one = meal.SplitOff(1);
+            if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel = p.needs.food.MaxLevel;
+            string what = one.LabelNoCount;
+            one.Destroy(DestroyMode.Vanish);
+            lg.noonFed = true;
+            PitThoughts.Give(p, "OS_PitThought_FedAtTheDoor");
+            if (giver != null) PitThoughts.Give(giver, "OS_PitThought_FedTheExhibit");
+            Find.LetterStack.ReceiveLetter("Fed at the door",
+                (giver != null ? giver.LabelShort + " stood beside " + p.LabelShort + " in the doorway and handed them " + Find.ActiveLanguageWorker.WithIndefiniteArticle(what) : "Somebody left " + Find.ActiveLanguageWorker.WithIndefiniteArticle(what) + " by the door where " + p.LabelShort + " waits at noon, and at one o'clock they bent and picked it up")
+                + ", and they ate it standing there, slowly, looking at it the whole time.\n\nThen they said, quite clearly, \"Thank you. That is enough now.\" They will not wait at the door again. They have a feeling, though, that somebody ought to be fed at noon, and they mean to see to it.",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
+        // after: at noon the last exhibit cooks, for whoever is waiting (round 629)
+        static void Cooks(Pawn p, Map m)
+        {
+            if (p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.InBed()) return;
+            SkillRecord sk = p.skills != null ? p.skills.GetSkill(SkillDefOf.Cooking) : null;
+            if (sk == null || sk.TotallyDisabled) return;
+            Thing meal = ThingMaker.MakeThing(ThingDefOf.MealSimple);
+            if (!GenPlace.TryPlaceThing(meal, p.Position, m, ThingPlaceMode.Near)) return;
+            sk.Learn(400f);
+            MoteMaker.ThrowText(p.DrawPos, m, "noon", 3f);
         }
 
         // the last exhibit within reach of a sushi bar: the best show in the place (round 628)

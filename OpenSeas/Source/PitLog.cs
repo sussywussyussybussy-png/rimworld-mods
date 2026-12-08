@@ -29,7 +29,9 @@ namespace OpenSeas
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
-        public bool noonTold;
+        public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
+        public int noonDay = -1;
+        public IntVec3 noonCell = IntVec3.Invalid;
         public int tanks;                                                          // dry tanks opened with the turnkey's key (PitAquarium, round 627)
         public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
         public const float Range = 10f;
@@ -52,6 +54,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);
             Scribe_Values.Look(ref noonTold, "osPitLogNoonTold", false);
+            Scribe_Values.Look(ref noonFed, "osPitLogNoonFed", false);
+            Scribe_Values.Look(ref noonHint, "osPitLogNoonHint", false);
+            Scribe_Values.Look(ref noonDay, "osPitLogNoonDay", -1);
+            Scribe_Values.Look(ref noonCell, "osPitLogNoonCell", IntVec3.Invalid);
             Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
         }
 

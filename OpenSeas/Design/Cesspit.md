@@ -395,6 +395,9 @@ What it means for the build:
 - Feeding the last exhibit at noon: a colonist who brings them a meal in the doorway breaks the habit for good, and both get a good thought; the exhibit then cooks at noon instead.
 - The painted town behind a later painted door, as a small dry layer of its own.
 - The curator ray seeing the last exhibit on a dive: it knows them, and they get their old label back.
+- The noon meal the exhibit cooks is an "exhibit's lunch": eaten by someone at a door at noon, a small good thought.
+- The painted town behind a later painted door, as a small dry layer of its own.
+- The curator ray seeing the last exhibit on a dive: it knows them, and the aquarium's fish all come to the glass.
 
 ## Done
 
@@ -1068,3 +1071,7 @@ Every later door has only the furnished room: a standing lamp and an armchair (m
 ### Round 628, The last exhibit, after
 The last exhibit, after (PitAquarium.Noon, Exhibited, LastExhibit; PitBottles' hourly tick; SushiBar; PitLog.exhibit, noonTold): the person out of the tank misses the glass. On the surface, on about half the days at noon, they stop what they are doing, walk to the nearest doorway and stand very still for an hour, waiting to be fed (a message the first time). Colonists in sight of the door find it unsettling (-2).
 At a sushi bar it is the best show in the place: with the last exhibit within reach of the bar, the review is a quarter of a star better, "watching (name), the last exhibit, sit very still at the next table and be looked at" (half a star for the impresario).
+
+### Round 629, Fed at the door
+Fed at the door (PitAquarium.Fed, Cooks; PitLog.noonFed, noonHint, noonDay, noonCell): while the last exhibit waits at noon, a meal set down within two steps of them (not forbidden), or a colonist standing beside them with a meal in their inventory, is eaten at one o'clock: a letter, the habit broken for good (somebody brought it to the door, +8; fed the last exhibit, +4 for the one who had it on them). If nobody does, a hint says what might, once.
+After that, on about half the days at noon, the last exhibit cooks instead: a simple meal set down where they stand, for whoever is waiting, and some cooking learned (not if they cannot cook).
