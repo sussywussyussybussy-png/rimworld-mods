@@ -110,6 +110,12 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// EEL CHOIR (ChoirOn, Choir from BarTick, choirTold; BarProgress.Choir; OS_EelDream). Three or more glowing fish
+// (a luminous, rainbow or stormborn counterpart) in the show tanks by a bar hum together at night (20h to 5h).
+// While they do, every diner's patience is a quarter longer and a review now and then mentions the humming (a
+// quarter star). Once an hour of the night every colonist asleep within ten cells of the loudest tank dreams
+// strangely: a memory for a day, good or bad by chance (OS_EelDream). The first night it happens, a message.
+//
 // THE MIMIC ON THE PLATE (PlatesWalk from BarTick, hourly; platesFled; CompDish.restless in Cooking.cs). Each hour,
 // every stack of restless plates in the stock ring has one chance in eight that a plate of it gets up: the plate
 // is gone, and where it lay there is a live fish animal of its fish (FishKinds.OfFish), wild, small and in a
@@ -4282,6 +4288,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref followNames, "followNames", LookMode.Value);
             Scribe_Values.Look(ref ringsReturned, "ringsReturned");
             Scribe_Values.Look(ref platesFled, "platesFled");
+            Scribe_Values.Look(ref choirTold, "choirTold");
             Scribe_Values.Look(ref fishOrderDay, "fishOrderDay", -1);
             Scribe_Values.Look(ref glowUntil, "glowUntil", -1);
             Scribe_Values.Look(ref glowFish, "glowFish");
@@ -4947,6 +4954,8 @@ namespace OpenSeas
             if (MusicNow) p = p * (100 + MusicPct) / 100;
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
             if (FishGlowing) p = p * 4 / 3;       // THE FISH THAT ORDERS
+            try { if (ChoirOn) p = p * 5 / 4; }        // EEL CHOIR
+            catch (Exception) { }
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
             return p;
@@ -5752,6 +5761,45 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // EEL CHOIR
+        public bool choirTold;
+        public bool ChoirOn
+        {
+            get
+            {
+                if (!Spawned) return false;
+                int h = GenLocalDate.HourOfDay(Map);
+                if (h >= 5 && h < 20) return false;
+                Thing loud;
+                return BarProgress.Choir(this, out loud) >= 3;
+            }
+        }
+        void Choir(int now)
+        {
+            if (now % 2500 >= 250) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 5 && h < 20) return;
+            Thing loud;
+            int n = BarProgress.Choir(this, out loud);
+            if (n < 3 || loud == null) return;
+            FleckMaker.ThrowLightningGlow(loud.DrawPos, Map, 1f);
+            if (!choirTold)
+            {
+                choirTold = true;
+                Messages.Message("The " + n + " glowing fish in the show tank by " + Label + " have begun to hum together in the dark. Diners will wait the longer for it; those who sleep near it may dream.", new LookTargets(loud), MessageTypeDefOf.NeutralEvent, false);
+            }
+            ThoughtDef dream = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_EelDream");
+            if (dream == null) return;
+            List<Pawn> col = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                Pawn p = col[i];
+                if (p == null || p.Awake() || !p.Position.InHorDistOf(loud.Position, 10f) || p.needs == null || p.needs.mood == null) continue;
+                if (p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(dream) != null) continue;
+                Thought_Memory m = ThoughtMaker.MakeThought(dream, Rand.RangeInclusive(0, 3));
+                p.needs.mood.thoughts.memories.TryGainMemory(m, null);
+            }
+        }
         // THE MIMIC ON THE PLATE
         public int platesFled;
         void PlatesWalk(int now)
@@ -6776,6 +6824,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { Choir(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the eel choir: " + e, 81223813); }
             try { PlatesWalk(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the mimic on the plate: " + e, 81223810); }
             try { FishOrders(now); }
@@ -10055,6 +10105,8 @@ namespace OpenSeas
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
+            try { if (!feast && ChoirOn && Rand.Chance(0.5f)) { stars += 0.25f; why += ", the glowing fish in the tank humming in the dark"; } }      // EEL CHOIR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the eel choir, the review: " + e, 81223814); }
             if (FishGlowing && !feast)
             {
                 // THE FISH THAT ORDERS

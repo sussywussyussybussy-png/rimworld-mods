@@ -881,6 +881,37 @@ namespace OpenSeas
             return tankDefs;
         }
 
+        // EEL CHOIR (SushiBar.cs): how many glowing fish (luminous, rainbow, stormborn) lie in the show tanks by this
+        // bar, and the tank with most of them.
+        public static int Choir(Building_SushiBar bar, out Thing loudest)
+        {
+            loudest = null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+            if (def == null || bar == null || !bar.Spawned) return 0;
+            int total = 0, best = 0;
+            List<Thing> tanks = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                int here = 0;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> things = c.GetThingList(bar.Map);
+                    for (int k = 0; k < things.Count; k++)
+                    {
+                        Thing t = things[k];
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                        if (g != null && Counterparts.Has(g.look, Counterparts.Glows)) here += t.stackCount;
+                    }
+                }
+                total += here;
+                if (here > best) { best = here; loudest = tank; }
+            }
+            return total;
+        }
+
         // THE FISH THAT ORDERS (SushiBar.cs): a legendary fish lying in a show tank by this bar, or null.
         public static Thing LegendaryInShowTank(Building_SushiBar bar)
         {

@@ -7327,4 +7327,33 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
+
+  <!-- EEL CHOIR (SushiBar.cs): sleeping near the humming tank. -->
+  <ThoughtDef>
+    <defName>OS_EelDream</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamt of the drowned bells</label>
+        <description>All night the fish in the tank hummed, and I dreamt of bells ringing under the sea, very far down, for somebody I never met.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt I could breathe water</label>
+        <description>I dreamt I swam down past the tank's glass and kept going, and I was not afraid, and I did not need to breathe.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt of the eyes in the deep</label>
+        <description>The humming went on and on. In the dream something enormous looked up at me through black water, and knew my name.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamt of a glowing city</label>
+        <description>The fish sang me down to a city of light on the sea floor. Everybody there was kind. I woke up homesick for a place that is not there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
