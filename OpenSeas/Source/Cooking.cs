@@ -546,7 +546,7 @@ namespace OpenSeas
                 }
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) { made.madeBy = cook.LabelShort; try { if (cook.MapHeld != null) made.madeOn = "day " + (GenLocalDate.DayOfYear(cook.MapHeld) + 1) + " of the year " + GenLocalDate.Year(cook.MapHeld); } catch (Exception) { } } try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } } }
+                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) { made.madeBy = cook.LabelShort; try { Building_SushiBar.DishCooked(cook); } catch (Exception) { } try { if (cook.MapHeld != null) made.madeOn = "day " + (GenLocalDate.DayOfYear(cook.MapHeld) + 1) + " of the year " + GenLocalDate.Year(cook.MapHeld); } catch (Exception) { } } try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                     try { HouseLabel.Mark(t, cook == null ? null : cook.MapHeld); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the house label: " + e, 81223528); }

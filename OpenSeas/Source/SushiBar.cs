@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// RUNG TOO OFTEN (bellDay, bellNames, bellCounts, cooksToday; DishCooked from the cooking postfix in Cooking.cs;
+// RangFor in DinnerBell; OS_RunOffFeet). Each time the dinner bell is rung for a plate, the plate's cook is
+// counted for the day. A cook who rings five times in one day is "run off their feet" (a small mood penalty for
+// half a day, a note over them) unless another cook has also cooked a dish on this map that day: then the work was
+// shared, and nothing is said.
+//
 // RUNNER (Runner, in DinnerBell). With a dinner bell and an apprentice, the apprentice runs for the plate when the
 // cook rings, if they are awake, free and not already hauling or cooking, so the host stays at the counter and
 // service does not stop. Otherwise the host goes, as before.
@@ -4396,6 +4402,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref ringCount, "ringCount");
             Scribe_Values.Look(ref songDay, "songDay", -1);
             Scribe_Values.Look(ref hadSake, "hadSake");
+            Scribe_Values.Look(ref bellDay, "bellDay", -1);
+            Scribe_Collections.Look(ref bellNames, "bellNames", LookMode.Value);
+            Scribe_Collections.Look(ref bellCounts, "bellCounts", LookMode.Value);
+            Scribe_Collections.Look(ref cooksToday, "cooksToday", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (bellNames == null) bellNames = new List<string>(); if (bellCounts == null) bellCounts = new List<int>(); if (cooksToday == null) cooksToday = new List<string>(); if (bellNames.Count != bellCounts.Count) { bellNames.Clear(); bellCounts.Clear(); } }
             Scribe_Values.Look(ref sakeOut, "sakeOut");
             Scribe_Values.Look(ref songEarlyDay, "songEarlyDay", -1);
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
@@ -6994,6 +7005,51 @@ namespace OpenSeas
             teaPending = true;
         }
 
+        // RUNG TOO OFTEN
+        public int bellDay = -1;
+        public List<string> bellNames = new List<string>();
+        public List<int> bellCounts = new List<int>();
+        public List<string> cooksToday = new List<string>();
+        void BellDayCheck()
+        {
+            int today = GenDate.DaysPassed;
+            if (bellDay == today) return;
+            bellDay = today;
+            if (bellNames == null) bellNames = new List<string>(); else bellNames.Clear();
+            if (bellCounts == null) bellCounts = new List<int>(); else bellCounts.Clear();
+            if (cooksToday == null) cooksToday = new List<string>(); else cooksToday.Clear();
+        }
+        public static void DishCooked(Pawn cook)
+        {
+            Map m = cook == null ? null : cook.MapHeld;
+            if (m == null) return;
+            foreach (Building_SushiBar b in m.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (b == null) continue;
+                b.BellDayCheck();
+                if (!b.cooksToday.Contains(cook.LabelShort)) b.cooksToday.Add(cook.LabelShort);
+            }
+        }
+        void RangFor(Thing plate)
+        {
+            CompDish d = plate == null ? null : plate.TryGetComp<CompDish>();
+            if (d == null || d.madeBy.NullOrEmpty()) return;
+            BellDayCheck();
+            int at = bellNames.IndexOf(d.madeBy);
+            if (at < 0) { bellNames.Add(d.madeBy); bellCounts.Add(0); at = bellNames.Count - 1; }
+            bellCounts[at]++;
+            if (bellCounts[at] != 5) return;
+            for (int i = 0; i < cooksToday.Count; i++) if (cooksToday[i] != d.madeBy) return;      // a second cook worked today
+            List<Pawn> col = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++)
+            {
+                if (col[i].LabelShort != d.madeBy) continue;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_RunOffFeet");
+                if (th != null && col[i].needs != null && col[i].needs.mood != null) col[i].needs.mood.thoughts.memories.TryGainMemory(th);
+                MoteMaker.ThrowText(col[i].DrawPos, Map, "Run off their feet", new Color(1f, 0.75f, 0.6f), 4f);
+                return;
+            }
+        }
         // SECOND HELPING: who last cooked a staff meal on this bar's map
         public Pawn staffCook;
         public static void StaffCooked(Pawn cook)
@@ -12196,6 +12252,8 @@ if (BarProgress.FishOfDay != null)
             job.playerForced = true;
             if (!runner.jobs.TryTakeOrderedJob(job, JobTag.Misc)) return;
             bellAt = now;
+            try { RangFor(best); }      // RUNG TOO OFTEN
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] rung too often: " + e, 81223838); }
             Sound("OS_Bar_HandBell");
             MoteMaker.ThrowText(best.DrawPos, map, "Order up!", new Color(1f, 0.9f, 0.5f), 3.5f);
             MoteMaker.ThrowText(runner.DrawPos, map, runner == host ? "Coming" : "Running for it", new Color(0.9f, 0.9f, 0.9f), 3.5f);

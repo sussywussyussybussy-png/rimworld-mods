@@ -7647,4 +7647,18 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </subSounds>
   </SoundDef>
 
+  <!-- RUNG TOO OFTEN (SushiBar.cs): a cook who rang the dinner bell five times in a day with nobody to share the work. -->
+  <ThoughtDef>
+    <defName>OS_RunOffFeet</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>run off my feet</label>
+        <description>Five times today I rang that bell because a plate was stuck at the far stove. One pair of hands cannot be everywhere.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
