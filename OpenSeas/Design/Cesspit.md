@@ -514,6 +514,8 @@ What it means for the build:
 - Moon snails waxing and waning with the real moon phase: a full-moon dive brings them out in dozens.
 - A full-moon tide: on the observatory's full-moon nights the water rises in the layer and the shallow places flood for a while.
 - A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.
+- Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
+- Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.
 
 ## Done
 
@@ -1411,3 +1413,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 677, The drowned moon
 - The drowned moon (PitStars.MoonDay/Phase/Full/DaysToFull): the moon snails of the drowned observatory wax and wane together through each quadrum, new on its first and last days, full on the middle three. At full moon the floor is bright, and charting a constellation at night takes one look fewer (with the astronomer's help too, down to one).
 - The moon shell (OS_PitMoonShell, from a butchered moon snail in PitKeepsakes; CompPitMoonShell): a pale glowing shell that goes on waxing and waning wherever it is. Its label gives the phase ("moon shell (waxing)"), and its inspect pane says how many days until full: a calendar of the drowned moon. Icon: a pale shell, a crescent lit, the rest in shadow.
+
+### Round 678, The observatory by day
+- The observatory's day life gets something to do (PitStars.cs):
+- Lensfish: one hanging in the water within three cells of a telescope by day magnifies the floor through it, and the diver there can chart a constellation even by day ("*magnified*"; a message the first time, PitMapMemory.toldLens).
+- Chart rays: one lying still is spotted like a star map. The first diver of a dive to stand over one by day copies its spots: a star chart of a constellation the colony already knows (the Shark's Shadow too, once found), or a nameless one before any are charted ("*holds still*"; once a dive, PitMapMemory.rayCopied). More charts for the bar's planetarium and for colonists to study.

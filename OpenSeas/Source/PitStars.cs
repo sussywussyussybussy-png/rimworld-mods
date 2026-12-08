@@ -31,6 +31,9 @@
 //  - THE DROWNED MOON (round 677, MoonDay/Phase/Full). The moon snails wax and wane through each quadrum (new on the
 //    first and last days, full on the middle three). At full moon, charting at night takes one look fewer. A moon
 //    snail's shell (OS_PitMoonShell, CompPitMoonShell) shows the phase in its label and days to full: a calendar.
+//  - THE DAY LIFE (round 678). A lensfish within three cells of a telescope magnifies the floor by day, so a diver
+//    there can chart ("*magnified*"; toldLens). A chart ray lying still is spotted like a star map: the first diver of
+//    a dive to stand over one by day copies it, a star chart of a constellation already known (Ray; rayCopied).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -55,6 +58,8 @@ namespace OpenSeas
             if (mem == null) return;
             try { Comet(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish on a comet: " + e, 81224067); }
+            try { Ray(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a chart ray's spots: " + e, 81224068); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScopeDef);
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
@@ -70,7 +75,17 @@ namespace OpenSeas
                 Thing scope = null;
                 for (int i = 0; i < scopes.Count; i++) if (scopes[i].Position.InHorDistOf(p.Position, Reach)) { scope = scopes[i]; break; }
                 if (scope == null) { mem.gazing.Remove(p.thingIDNumber); continue; }
-                if (!lit)
+                bool lens = !lit && Nearest(map, LensDef, scope.Position, LensReach) != null;
+                if (lens)
+                {
+                    MoteMaker.ThrowText(scope.DrawPos, map, "*magnified*", 2f);
+                    if (!mem.toldLens)
+                    {
+                        mem.toldLens = true;
+                        Messages.Message("A lensfish has come to hang in the water at the end of the telescope " + p.LabelShort + " is looking through, as lensfish do, and through the two of them the faint lights of the floor are big enough to chart, even by day.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+                else if (!lit)
                 {
                     if (!mem.toldStars)
                     {
@@ -253,6 +268,48 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("A thirteenth constellation", "An eclipse shark passed over the floor of the drowned observatory, and every light in it went out but a few, and " + p.LabelShort + " kept looking anyway. The few that were left made a shape: a shark, swimming, drawn in the only stars its own shadow does not cover. It cannot be seen at any other time.\n\n" + p.LabelShort + " has charted " + Hidden + ", the thirteenth constellation, and drawn it out on a sheet to bring home.", LetterDefOf.PositiveEvent, new LookTargets(p));
             try { Drop(Hidden, p.Position, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shark's shadow: " + e, 81224065); }
+        }
+
+        // THE DAY LIFE (round 678). A lensfish within LensReach of a telescope by day magnifies the floor through it, so
+        // the diver there can chart (a message the first time, toldLens). And a chart ray lying still is spotted like a
+        // star map: the first diver of the dive to stand over one by day copies its spots into a star chart of a
+        // constellation the colony already knows (or a nameless one, before any are charted); once a dive (rayCopied).
+        public const string LensDef = "Fish_Pit_Lensfish", RayDef = "Fish_Pit_ChartRay";
+        public const float LensReach = 3f, RayReach = 1.6f;
+
+        static FishPawn Nearest(Map map, string defName, IntVec3 at, float within)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == defName && f.Position.InHorDistOf(at, within)) return f;
+            }
+            return null;
+        }
+
+        static void Ray(Map map, PitMapMemory mem)
+        {
+            if (mem.rayCopied || PitBiomes.NightNow()) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Awake()) continue;
+                FishPawn ray = Nearest(map, RayDef, p.Position, RayReach);
+                if (ray == null || (ray.pather != null && ray.pather.Moving)) continue;
+                mem.rayCopied = true;
+                var known = new List<string>();
+                for (int i = 0; i < Constellations.Length; i++) if (Known(Constellations[i])) known.Add(Constellations[i]);
+                if (Known(Hidden)) known.Add(Hidden);
+                string name = known.Count > 0 ? known[Rand.Range(0, known.Count)] : null;
+                MoteMaker.ThrowText(ray.DrawPos, map, "*holds still*", 3f);
+                Messages.Message(p.LabelShort + " has found a chart ray lying still on the floor of the drowned observatory, its back spotted like a star map, and has copied the spots onto a sheet before it moved: " + (name != null ? "it is " + name + ", the very same, spot for spot." : "a constellation nobody has charted yet, and no name to give it.") + " A star chart, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (name != null) Drop(name, p.Position, map);
+                else
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChartDef);
+                    if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.Position, map, ThingPlaceMode.Near);
+                }
+                return;
+            }
         }
 
         // the astronomer, alive (round 672): while it is on the layer, its own glow lights the floor, by day too, and
