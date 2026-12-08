@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// SHARED POT (SharePot in Finished; the driver's sharedPot, sharedBy). A fish hotpot finished by one diner while two
+// or more sit at the bar is passed along: each neighbour seated who has been served already is given a bowlful,
+// and when they finish their own plate their review is half a star better ("shared a hotpot with ..."). The one
+// who ordered it tips a tenth more for every neighbour it went round, and their review says so. Not at a feast.
+//
 // SOMMELIER (pairFor, pairPoured, sakeHand; in Finished's pairing; the "Name the sake hand" gizmo). A sake pairing
 // (PAIRING) poured while the apprentice is at their own post counts as theirs. Once an apprentice has poured twenty,
 // a gizmo on the bar lets them be named its sake hand (a message and a note). From then on every pairing poured while
@@ -5983,6 +5988,25 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // SHARED POT: pass the hotpot along to the neighbours who have their plates
+        int SharePot(Pawn diner)
+        {
+            int seated = 0;
+            for (int i = 0; i < seats.Count; i++) if (seats[i] != null) seated++;
+            if (seated < 2) return 0;
+            int n = 0;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || p == diner || p.jobs == null) continue;
+                JobDriver_DineAtBar d = p.jobs.curDriver as JobDriver_DineAtBar;
+                if (d == null || !d.HasPlate || d.sharedPot) continue;
+                d.sharedPot = true; d.sharedBy = diner.LabelShort;
+                n++;
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, p.Map, "A bowl of hotpot", new Color(1f, 0.85f, 0.65f), 3f);
+            }
+            return n;
+        }
         // SOMMELIER
         public Pawn pairFor, sakeHand;
         public int pairPoured;
@@ -11481,6 +11505,14 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wake's catch at the bar: " + e, 81223860); }
             if (StoryOn && !feast && HostAtPost && Rand.Chance(0.25f)) why += ", told the story of the " + storyFish + " that got away (" + storySizes.RandomElement() + ")";      // THE ONE THAT GOT AWAY
+            int sharedN = 0;      // SHARED POT
+            try
+            {
+                if (!feast && setDriver != null && setDriver.sharedPot) { stars += 0.5f; why += ", given a bowl of " + (setDriver.sharedBy ?? "a neighbour") + "'s hotpot"; }
+                if (!feast && def != null && def.defName == "OS_Dish_Hotpot") sharedN = SharePot(diner);
+                if (sharedN > 0) why += ", and shared the hotpot with " + sharedN + (sharedN == 1 ? " neighbour" : " neighbours");
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the shared pot: " + e, 81223868); }
             try { FirstIn(diner, ref stars, ref why); }      // FIRST THROUGH THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first through the door: " + e, 81223848); }
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
@@ -11935,6 +11967,7 @@ namespace OpenSeas
             else if (drank) Sound("OS_Bar_Pour");         // SIMMER AND POUR: the cup is filled
             if (tea) tip *= 1.15f;
             if (cookCame) tip *= 1.1f;      // THE COOK EXPLAINS
+            if (sharedN > 0) tip *= 1f + 0.1f * sharedN;      // SHARED POT
             try { if (StoryOn && HostAtPost && !feast) tip *= 1.1f; }      // THE ONE THAT GOT AWAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81223857); }
             if (morningAfter) price *= 2f;      // THE REGULAR'S MORNING: they pay double
@@ -15411,6 +15444,7 @@ if (!DrawStars(bar, screen))
         public ThingDef envy;               // RING ON THE TICKET: the dish they saw beside them and want
         public bool envyMet;                // and they were given it
         public bool FinePlate { get { return dish != null && quality >= (int)QualityCategory.Masterwork; } }
+        public bool HasPlate { get { return dish != null; } }      // SHARED POT
         public ThingDef pointed;            // the fish in the tank they pointed at, if they did
         bool ready;                         // its dish has been seen in the stock
         public bool corner;                 // THE REGULARS' CORNER: sat in the seat kept for regulars
@@ -15430,6 +15464,8 @@ if (!DrawStars(bar, screen))
         public bool tasted;                 // TASTING PLATE: they were sold one while they waited
         public bool menu;                   // THE TASTING MENU: they took it, and paid up front
         public List<int> courseAt = new List<int>();     // COURSE PACING: the tick of each course
+        public bool sharedPot;              // SHARED POT: a neighbour passed them a bowl of their hotpot
+        public string sharedBy;
         bool menuAsked;
         public bool sawShow;                // THE COUNTER SHOW: they watched the host cook a rushed order
         public bool liveCut;                // their plate was cut from live fish
@@ -15493,6 +15529,8 @@ if (!DrawStars(bar, screen))
             Scribe_Values.Look(ref matcha, "matcha");
             Scribe_Values.Look(ref flight, "flight");
             Scribe_Defs.Look(ref flightFish, "flightFish");
+            Scribe_Values.Look(ref sharedPot, "sharedPot");
+            Scribe_Values.Look(ref sharedBy, "sharedBy");
             Scribe_Values.Look(ref breakfast, "breakfast");
             Scribe_Values.Look(ref soupAsked, "soupAsked");
             Scribe_Values.Look(ref menu, "menu");
