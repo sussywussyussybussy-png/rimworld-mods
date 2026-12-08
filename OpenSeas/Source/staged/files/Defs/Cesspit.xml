@@ -3480,6 +3480,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pilotfish</defName>
+    <label>pilotfish</label>
+    <description>A small fish banded dark and pale that swims along the leviathan's road by day in tight schools, waiting. When the leviathan passes at night they go with it, just ahead of its mouth, and it never eats them.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pilotfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpiderCrab</defName>
+    <label>giant spider crab</label>
+    <description>An orange crab with a body no bigger than a helmet and legs longer than a person, that picks its way along the leviathan's road at night, cleaning the bones. It lives a hundred years.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpiderCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DustBear</defName>
+    <label>dust bear</label>
+    <description>A plump pale animal the size of a sheep, on eight stubby clawed legs, that ambles over the hollow moon's dust by day sucking at it through a round mouth. The creature it resembles is smaller than a grain of sand and cannot be killed; this one can, but only just.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DustBear</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Moonfish</defName>
+    <label>moonfish</label>
+    <description>A round silver fish speckled white like the moon, with bright red fins, and warm blood where every other fish is cold. It rises over the hollow moon at night and swims faster than anything that hunts it.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Moonfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>19.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ToothCleaner</defName>
+    <label>tooth cleaner</label>
+    <description>A white shrimp with a red line down its back that lives on the black maw's teeth by day, picking them clean. The maw does not close on them; nobody knows if it could.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToothCleaner</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Viperfish</defName>
+    <label>viperfish</label>
+    <description>A black fish with fangs so long they do not fit in its mouth, and a row of blue lights along its belly. It comes out between the maw's teeth at night, and it strikes at divers.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Viperfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

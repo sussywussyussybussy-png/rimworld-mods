@@ -1109,7 +1109,7 @@ SCALY_FOOT = dict(shell=C('5a5a62'), foot=C('c8301e'), band=C('8a8a94'), scales=
 
 # ---- a bony fish (round 548), for the cesspit's odder fish: lobed fins (the coelacanth), a lure and a mouth of
 # needles (the angler), a clear dome over its head (the barreleye)
-def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None):
+def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None, lights=None):
     belly, fin = belly or lit(skin, 0.3), fin or dim(skin, 0.1)
     p.part([(-0.62, 0.0), (-0.98, -0.34), (-0.88, 0.0), (-0.98, 0.34)], fin, rim=0.05)
     if lobes:
@@ -1145,6 +1145,9 @@ def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=F
         pts = path(lambda t: (0.5 + 0.5 * t, -0.26 - 0.34 * math.sin(t * 2.4)), 20)
         p.line(pts, dim(skin, 0.1), 5)
         p.shine(pts[-1][0], pts[-1][1], 0.04, lure)
+    if lights:
+        for k in range(9):
+            p.shine(-0.6 + k * 0.15, 0.2 - 0.04 * abs(k - 4) * 0.5, 0.014, lights)
     if dome:
         p.part(ell(0.5, -0.18, 0.26, 0.2), dome, rim=0.05)
         for x in (0.44, 0.58):
@@ -1153,7 +1156,7 @@ def bonyfish_side(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=F
     else:
         p.eye(0.58, -0.08, 0.05, iris=eye or (10, 10, 14, 255))
 
-def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None):
+def bonyfish_top(p, skin=C('2a3a5a'), belly=None, fin=None, spots=None, lobes=False, lure=None, jaws=False, dome=None, eye=None, stripes=None, beak=None, lights=None):
     fin = fin or dim(skin, 0.1)
     p.part([(0, -0.62), (-0.24, -0.98), (0, -0.88), (0.24, -0.98)], fin, rim=0.05)
     for s in (-1, 1):
@@ -1302,6 +1305,67 @@ FEATHERSTAR = dict(arm=C('c86a2a'), pinnule=C('f0b070'), cup=C('8a4018'))
 XIPHACTINUS = dict(skin=C('8a98a8'), belly=C('e0e4ea'), fin=C('6a7888'), jaws=True)
 NEBULA_EEL = dict(body=C('1a1438'), band=C('4a2a7a'), crest=C('8a5ad8'), iris=C('fff0b0'), glow=C('fff0b0'))
 
+# ---- a spider crab (round 551): a small knobbed body on eight legs longer than a person, and two thin claws
+def spidercrab_top(p, shell=C('d8762a'), leg=C('c8682a'), spot=C('f4e8d8')):
+    for k in range(4):
+        for s in (-1, 1):
+            a = -0.5 + k * 0.36
+            knee = (s * (0.2 + 0.42 * math.cos(a)), 0.05 - 0.42 * math.sin(a) - 0.1)
+            foot = (s * (0.22 + 0.76 * math.cos(a - 0.25)), 0.05 - 0.82 * math.sin(a - 0.25) + 0.04)
+            p.part(tube([(s * 0.14, -0.02 + k * 0.0), knee], [0.045, 0.04]), leg, rim=0.05)
+            p.part(tube([knee, foot], [0.04, 0.022]), leg, rim=0.05)
+            p.dot(knee[0], knee[1], 0.03, spot)
+    for s in (-1, 1):
+        p.part(tube([(s * 0.1, 0.2), (s * 0.2, 0.46), (s * 0.16, 0.7)], [0.03, 0.026, 0.02]), leg, rim=0.05)
+        p.part(ell(s * 0.16, 0.74, 0.035, 0.06), lit(leg, 0.2), rim=0.05)
+    def deco(d, p):
+        for x, y in ((-0.08, -0.06), (0.08, -0.04), (0.0, 0.08), (-0.1, 0.1), (0.1, 0.12), (0.0, -0.14)):
+            p.dot(x, y, 0.022, spot, d)
+    p.part(ell(0, 0.0, 0.2, 0.22, bump=lambda t: 1 + 0.05 * math.cos(9 * t)), shell, deco)
+    for s in (-1, 1):
+        p.eye(s * 0.06, 0.22, 0.022, white=False)
+
+# ---- a tardigrade grown huge (round 551): a plump barrel in four folds on eight stubby clawed legs, a round mouth
+def tardigrade_side(p, body=C('e0cca8', 230), claw=C('4a3a2a')):
+    for k in range(4):
+        x = 0.42 - k * 0.3
+        p.part(tube([(x, 0.18), (x - 0.02, 0.36), (x - 0.04, 0.44)], [0.07, 0.065, 0.05]), dim(body, 0.08), rim=0.05)
+        for j in (-1, 0, 1):
+            p.line([(x - 0.04, 0.46), (x - 0.04 + j * 0.05, 0.54)], claw, 4)
+    def deco(d, p):
+        for k in range(3):
+            x = 0.26 - k * 0.3
+            p.line([(x, -0.32), (x + 0.03, 0.0), (x, 0.3)], dim(body, 0.2), 5, d)
+        for x, y in ((0.3, -0.1), (0.0, -0.18), (-0.3, -0.12), (-0.5, 0.0), (0.1, 0.1)):
+            p.dot(x, y, 0.03, lit(body, 0.3), d)
+    p.part(ell(-0.04, 0.0, 0.66, 0.34), body, deco)
+    p.part(ell(0.66, -0.02, 0.1, 0.12), lit(body, 0.1), rim=0.05)
+    p.dot(0.74, 0.0, 0.04, dim(body, 0.5), ol=OL)
+    p.dot(0.6, -0.1, 0.018, OL)
+
+def tardigrade_top(p, body=C('e0cca8', 230), claw=C('4a3a2a')):
+    for k in range(4):
+        y = 0.4 - k * 0.28
+        for s in (-1, 1):
+            p.part(tube([(s * 0.26, y), (s * 0.4, y - 0.02), (s * 0.46, y - 0.04)], [0.06, 0.055, 0.045]), dim(body, 0.08), rim=0.05)
+            for j in (-1, 0, 1):
+                p.line([(s * 0.48, y - 0.04), (s * 0.54, y - 0.04 + j * 0.04)], claw, 4)
+    def deco(d, p):
+        for k in range(3):
+            y = 0.26 - k * 0.28
+            p.line([(-0.3, y), (0, y + 0.03), (0.3, y)], dim(body, 0.2), 5, d)
+    p.part(ell(0, -0.02, 0.32, 0.66), body, deco)
+    p.part(ell(0, 0.66, 0.12, 0.1), lit(body, 0.1), rim=0.05)
+    p.dot(0, 0.72, 0.04, dim(body, 0.5), ol=OL)
+    for s in (-1, 1):
+        p.dot(s * 0.08, 0.58, 0.018, OL)
+
+PILOTFISH = dict(skin=C('8a98b0'), belly=C('d8e0ea'), fin=C('5a6880'), stripes=[C('8a98b0'), C('2a3448'), C('8a98b0'), C('2a3448'), C('8a98b0'), C('2a3448'), C('8a98b0')])
+SPIDER_CRAB = dict(shell=C('d8762a'), leg=C('c8682a'), spot=C('f4e8d8'))
+MOONFISH = dict(skin=C('b8b0c0'), belly=C('e0c8d0'), fin=C('e0302a'), spots=C('f4f4f8'))
+CLEANER = dict(body=C('f4f0ea', 230), gut=C('e0302a'), glow=None)
+VIPERFISH = dict(skin=C('1a2028'), belly=C('2a3440'), fin=C('2a3038'), jaws=True, lights=C('80c0ff'), eye=C('d0e0ff'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1398,6 +1462,12 @@ ALL = {
     'Fish_Pit_Xiphactinus': (lambda p: bonyfish_top(p, **XIPHACTINUS), lambda p: bonyfish_side(p, **XIPHACTINUS)),
     'Fish_Pit_SeaAngel': (None, seaangel_side),
     'Fish_Pit_NebulaEel': (lambda p: rimeserpent(p, False, **NEBULA_EEL), lambda p: rimeserpent(p, True, **NEBULA_EEL)),
+    'Fish_Pit_Pilotfish': (lambda p: bonyfish_top(p, **PILOTFISH), lambda p: bonyfish_side(p, **PILOTFISH)),
+    'Fish_Pit_SpiderCrab': (lambda p: spidercrab_top(p, **SPIDER_CRAB), None),
+    'Fish_Pit_DustBear': (tardigrade_top, tardigrade_side),
+    'Fish_Pit_Moonfish': (lambda p: bonyfish_top(p, **MOONFISH), lambda p: bonyfish_side(p, **MOONFISH)),
+    'Fish_Pit_ToothCleaner': (lambda p: shrimp_top(p, **CLEANER), lambda p: shrimp_side(p, **CLEANER)),
+    'Fish_Pit_Viperfish': (lambda p: bonyfish_top(p, **VIPERFISH), lambda p: bonyfish_side(p, **VIPERFISH)),
 }
 
 def render(name):

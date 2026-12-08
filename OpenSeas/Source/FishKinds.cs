@@ -251,6 +251,12 @@ namespace OpenSeas
                 case "Fish_Pit_Xiphactinus": return T(2.0f, 3.0f, 4.6f, 1, 1, true, 0.9f, 16f, FishGrade.Harpoon, "A boat-long silver fish with a fanged bulldog jaw from the age of the great reptiles; it hunts the fossil bed at night, divers too.");
                 case "Fish_Pit_SeaAngel": return T(0.05f, 0.5f, 1.4f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A tiny clear winged creature with a glowing orange heart that hangs over the fallen stars by day like sparks.");
                 case "Fish_Pit_NebulaEel": return T(1.6f, 2.6f, 3.8f, 1, 2, true, 1.0f, 12f, FishGrade.Harpoon, "A violet eel lit like a constellation that hunts among the fallen stars at night, divers too.");
+                case "Fish_Pit_Pilotfish": return T(0.1f, 0.6f, 3.6f, 4, 9, false, 0f, 1f, FishGrade.Blade, "A small dark-banded fish that schools on the leviathan's road by day and swims just ahead of the leviathan's mouth.");
+                case "Fish_Pit_SpiderCrab": return T(0.9f, 1.8f, 1.4f, 1, 3, false, 0.1f, 6f, FishGrade.Harpoon, "An orange crab with a helmet-sized body and legs longer than a person that cleans the leviathan's bones at night.");
+                case "Fish_Pit_DustBear": return T(0.6f, 1.4f, 0.8f, 1, 3, false, 0.05f, 8f, FishGrade.Harpoon, "A plump sheep-sized eight-legged animal with a round mouth that ambles over the hollow moon's dust by day, very hard to kill.");
+                case "Fish_Pit_Moonfish": return T(0.9f, 1.6f, 4.0f, 1, 2, false, 0f, 10f, FishGrade.Harpoon, "A round silver warm-blooded fish speckled like the moon, with red fins, rising over the hollow moon at night.");
+                case "Fish_Pit_ToothCleaner": return T(0.05f, 0.5f, 2.0f, 3, 7, false, 0f, 1f, FishGrade.Blade, "A red-striped white shrimp that picks the black maw's teeth clean by day.");
+                case "Fish_Pit_Viperfish": return T(0.4f, 1.2f, 3.0f, 1, 2, true, 0.9f, 4f, FishGrade.Harpoon, "A black fish with fangs too long for its mouth and blue belly lights that strikes from the maw's teeth at night, divers too.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

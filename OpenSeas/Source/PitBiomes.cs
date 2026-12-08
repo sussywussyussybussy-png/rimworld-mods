@@ -121,11 +121,11 @@ namespace OpenSeas
             new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.",
                 A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel")),
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
-                A("Fish_Pit_BoneScorpion"), A("Fish_Pit_Leviathan")),
+                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab")),
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
-                A("Fish_Pit_MoonSpider"), A("Fish_Pit_MoonJelly")),
+                A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish")),
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
-                A("Fish_Pit_MawNewt"), A("Fish_Pit_Gulper")),
+                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish")),
         };
 
         // ---- now, at the cesspit

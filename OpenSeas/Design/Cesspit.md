@@ -115,7 +115,8 @@ What it means for the build:
     hunt the other life.
 18. ~~**The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.~~ Done in rounds 536 and 544 to 547 (two by day and two by night in each).
-23. **Second creatures for the twelve deep biomes** (layers 5 to 8), day and night, a few rounds.
+23. ~~**Second creatures for the twelve deep biomes** (layers 5 to 8), day and night, a few rounds.~~ Done in rounds 548 to 551.
+24. **Thirds**: a third creature by day and by night for the biomes that feel thinnest, and the spring biomes' own extra life.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -236,6 +237,8 @@ What it means for the build:
 - The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
 - Prism sand: what the parrotfish leaves behind, a fine glittering sand that can be made into glass windows for the pit bar.
 - Sea angels drawn to a diver's lamp: a little cloud that follows a diver at night by the fallen stars and gives light.
+- The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.
+- Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
 
 ## Done
 
@@ -484,3 +487,11 @@ The prism caves get the prism parrotfish by day, which bites the crystal into sa
 The fossil bed gets the feather star by day, alive among the stone ones of its kind. By night it gets the xiphactinus, which hunts divers.
 The fallen stars get the sea angel by day, little winged sparks. By night they get the nebula eel, which hunts divers.
 Art: two new body plans, the feather star and the sea angel. The bony fish can now have colour bands and a beak, and the squid can have lights.
+
+### Round 551, Second creatures for the leviathan's road, the hollow moon and the maw
+A second day creature and a second night creature for layer 8's deep biomes, all drawn.
+The leviathan's road gets the pilotfish by day, which swim just ahead of the leviathan's mouth. By night it gets the giant spider crab, which cleans the bones.
+The hollow moon gets the dust bear by day, a sheep-sized tardigrade that is very hard to kill. By night it gets the moonfish, warm-blooded, silver and red.
+The black maw gets the tooth cleaner by day, a shrimp. By night it gets the viperfish, which hunts divers.
+Art: two new body plans, the spider crab and the tardigrade. The bony fish can now have a row of belly lights.
+Item 23 is done: every biome in the cesspit, all 32, has two creatures by day and two by night. Item 24 is added: thirds.
