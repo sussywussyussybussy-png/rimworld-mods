@@ -8797,6 +8797,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a price war: " + e, 81223645); }
             try { StarCheck(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a new star: " + e, 81223644); }
+            try { PartiesTick(now); }        // TAKEAWAY and DELIVERY ORDERS (BarParties.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] takeaway and deliveries: " + e, 81234020); }
             try { ApologyBack(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host back from the apology: " + e, 81223637); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
@@ -9423,6 +9425,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a diner pointing at the tank: " + e, 81223397); }
             }
             BarMap.Of(Map).Dined(guest);
+            try { PartySitTogether(guest, i); }      // SITTING TOGETHER (BarParties.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a party sitting together: " + e, 81234010); }
             ThingDef usual = Regulars.Usual(guest);
             MoteMaker.ThrowText(guest.DrawPos, Map, Diners.Describe(guest) + (usual == null ? "" : ", the usual: " + usual.label) + (pointedAt == null ? "" : ", points at the " + pointedAt.label), new Color(0.85f, 0.95f, 1f), 4f);
             CallHost();
@@ -9660,6 +9664,7 @@ namespace OpenSeas
             {
                 // UNDERWATER DINERS (UnderwaterGuests.cs): under the sea the guests are the sea's own people, or divers
                 if (UnderwaterGuests.Applies(Map)) return UnderwaterGuests.Invite(this, from);
+                if (BarParties.Arrive(this, from)) return true;      // VARIED PARTIES (BarParties.cs); the game's own group if none
                 IncidentDef visit = DefDatabase<IncidentDef>.GetNamedSilentFail("VisitorGroup");
                 if (visit == null || visit.Worker == null) return false;
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(DefDatabase<IncidentCategoryDef>.GetNamed("FactionArrival"), Map);
@@ -14133,6 +14138,8 @@ if (BarProgress.FishOfDay != null)
             if (LateShiftNow) sb.AppendLine("THE LATE SHIFT, until " + LateShiftEnd + "h: the night trade");
             if (Spawned && open && Hours) sb.AppendLine("The trade now: " + BarHours.Names[BarHours.Now(this)] + " (prices " + Mathf.RoundToInt(HourPrice * 100f) + "%)" + (BarHours.Now(this) == BarHours.Night ? (NightTrade.Guarded(this) ? ", a guard at the door" : ", no guard at the door") : ""));
             if (exportDef != null) sb.AppendLine("Export order: " + exportCount + " " + ExportWhat + " for " + (exportFaction == null ? "a buyer" : exportFaction.Name) + ", " + exportPay + " silver (" + (Mathf.Max(0, exportUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days left)");
+            try { PartiesInspect(sb); }      // TAKEAWAY and DELIVERY ORDERS (BarParties.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] takeaway and deliveries, inspected: " + e, 81234040); }
             if (wantDef != null)
             {
                 int left = wantUntil - Find.TickManager.TicksGame;
@@ -14600,6 +14607,7 @@ if (BarProgress.FishOfDay != null)
                 if (!cratePacked && ready < exportCount) send.Disable("Only " + ready + " of " + exportCount + " " + ExportWhat + " are within the bar's stock ring.");
                 yield return send;
             }
+            foreach (Gizmo pg in PartyGizmos()) yield return pg;      // DELIVERY ORDERS (BarParties.cs)
             if (nameIcon == null) nameIcon = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/BarName", false) ?? BaseContent.BadTex;
             yield return new Command_Action
             {
