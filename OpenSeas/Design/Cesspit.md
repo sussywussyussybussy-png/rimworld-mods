@@ -675,6 +675,9 @@ What it means for the build:
 - Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)
 - A lost-property box in the attendant's hut holding one thing from every earlier stratum
 - The diving gala finale: judges' cards held up by costume mullets, scored for every board dived off
+- A lost-property clerk crab that swaps any keepsake handed in for a different one from the lost-property list
+- Odd socks as a joke item, always one, never a pair, that can be stitched together at a tailoring bench into a pair
+- The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup
 
 ## Done
 
@@ -1903,3 +1906,7 @@ PitStation.Board is now public so the lido can check tickets the same way the tr
 The wave machine at the drowned lido: at three o'clock, once a dive, a siren whoops and swells of air roll down every pool of air.
 Everyone standing in a pool, diver or fish, is carried up to four cells to the far end (staying in the pool); divers carried are "rode the wave machine" (+4), and costume mullets surf.
 The costume mullet's description says so.
+
+### Round 748, Lost property
+Lost property: the drain shark lives in the drowned lido's drain, where everything dropped in a pool went, and butchered it gives up two gold (wedding rings) and one thing a bather lost, picked from a pocket watch, a rattle, a season ticket, a tank key or a wishing coin from earlier strata.
+A message tells what was in it, and the drain shark's description says so.

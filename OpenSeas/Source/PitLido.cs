@@ -35,6 +35,9 @@
 //    pools that hold no water: a swell of AIR rolls down every pool, and everything standing in one, diver or fish,
 //    is carried up to WaveShove cells towards the far end (staying in the pool). Divers carried are "rode the wave
 //    machine" (+4); a costume mullet carried surfs (a mote).
+//  - LOST PROPERTY (round 748). Everything ever dropped in a pool went down the drain, and the drain shark lives in
+//    the drain. Butchered (PitKeepsakes), it gives up the lido's lost property: wedding rings (RingGold gold) and one
+//    thing a bather lost, from LostThings (a pocket watch, a rattle, a season ticket, a tank key or a wishing coin).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -62,6 +65,8 @@ namespace OpenSeas
         public const int Held = 240;
         public const int WaveHour = 15, WaveShove = 4;
         public const string MulletDef = "Fish_Pit_CostumeMullet";
+        public const int RingGold = 2;
+        static readonly string[] LostThings = { PitClock.WatchDef, PitNursery.RattleDef, PitStation.SeasonDef, PitAquarium.KeyDef, PitWishes.Coin };
         static readonly IntRange Change = new IntRange(12, 40);
 
         public static void Tick(Map map)
@@ -353,6 +358,27 @@ namespace OpenSeas
             if (riders.Count > 0) msg += " " + string.Join(", ", riders.ToArray()) + (riders.Count == 1 ? " was" : " were") + " in, and rode them, shrieking, to the far end.";
             if (fish > 0) msg += " " + (fish == 1 ? "A fish" : fish + " fish") + " went tumbling along with " + (riders.Count > 0 ? "them" : "it") + ".";
             Messages.Message(msg, new LookTargets(boards[0]), riders.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- lost property (round 748)
+        public static void LostProperty(Pawn shark, List<Thing> made)
+        {
+            Thing rings = ThingMaker.MakeThing(ThingDefOf.Gold);
+            rings.stackCount = RingGold;
+            made.Add(rings);
+            var can = new List<ThingDef>();
+            for (int i = 0; i < LostThings.Length; i++)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(LostThings[i]);
+                if (d != null) can.Add(d);
+            }
+            ThingDef lost = can.Count > 0 ? can.RandomElement() : null;
+            if (lost != null)
+            {
+                Thing t = ThingMaker.MakeThing(lost, lost.MadeFromStuff ? GenStuff.DefaultStuffFor(lost) : null);
+                made.Add(t);
+            }
+            Messages.Message("Opened up, the drain shark from the drowned lido held the lido's lost property: a hundred years of everything dropped in a pool and gone down the drain. Wedding rings" + (lost != null ? ", and " + Find.ActiveLanguageWorker.WithIndefiniteArticle(lost.label) + " somebody cried about once" : "") + ".", shark != null && shark.Spawned ? new LookTargets(shark) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Pawn GuardOn(Map map)

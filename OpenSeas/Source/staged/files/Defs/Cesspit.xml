@@ -8974,7 +8974,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DrainShark</defName>
     <label>drain shark</label>
-    <description>A long grey-green shark, slick and pale-bellied, that comes up out of the drowned lido's deep-end drain at night and goes round the edge of the pool, and hunts any diver still in after closing.\n\nFound nowhere but the cesspit. Dark and strong; no running by the pool. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A long grey-green shark, slick and pale-bellied, that comes up out of the drowned lido's deep-end drain at night and goes round the edge of the pool, and hunts any diver still in after closing. Everything ever dropped in a pool went down the drain, and it lives in the drain: cut one open and there is the lost property.\n\nFound nowhere but the cesspit. Dark and strong; no running by the pool. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DrainShark</texPath>
     </graphicData>

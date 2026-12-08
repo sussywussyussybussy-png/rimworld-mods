@@ -60,6 +60,7 @@ namespace OpenSeas
                 // round 713: old jumbo's whiskers, bound into a broom
                 case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;
+                case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
                 case "Fish_Pit_Wickfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.WickDef), 1); break;
                 case "Fish_Pit_WreckerAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LureDef), 1); break;
                 case "Fish_Pit_LensJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LensDef), 1); break;
