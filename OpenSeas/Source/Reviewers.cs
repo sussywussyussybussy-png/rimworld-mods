@@ -19,7 +19,7 @@
 // THE IMPRESARIO (round 613, preset ImpresarioPreset; in Judge). A ninth pen, for "The Limelight", a paper about
 // shows. They ask for whatever the house is known for, and they judge the plate as a performance: a dish cracked open
 // at the table (the salt-baked pit catch, PitSalt) brings the house down; a live cut, music, and a creature from the
-// cesspit (better yet a rare one) all count; a plate on which nothing happens is the worst thing they can say. Older
+// cesspit (better yet a rare one) and, from round 614, a plate that glows in its creature's own light (PitGlow) all count; a plate on which nothing happens is the worst thing they can say. Older
 // saves get them from Fill, like any missing pen.
 using System;
 using System.Collections.Generic;
@@ -579,6 +579,7 @@ namespace OpenSeas
                         if (def != null && def.defName == PitSalt.Baked) { s += 1f; any = true; why += ", cracked open at the table, to a gasp"; }
                         if (d != null && d.liveCut) { s += 0.75f; any = true; why += ", cut live before their eyes"; }
                         if (bar.MusicNow) { s += 0.25f; any = true; why += ", with music"; }
+                        if (PitGlow.Lit(def)) { s += 0.5f; any = true; why += ", glowing on the plate in its own light"; }
                         ThingDef c = null;
                         try { c = PitFeast.CreatureOf(def); } catch (Exception) { }
                         if (c != null)

@@ -141,6 +141,8 @@ namespace OpenSeas
         public static void Ate(Pawn p, Thing eaten)
         {
             if (p == null || p.Dead || eaten == null) return;
+            try { PitGlow.Ate(p, eaten); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a glowing dish eaten: " + e, 81224008); }
             try { PitSalt.Cracked(p, eaten); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt-baked dish: " + e, 81224006); }
             ThingDef c = CreatureOf(eaten.def);

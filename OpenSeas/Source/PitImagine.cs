@@ -441,6 +441,8 @@ namespace OpenSeas
                 d.comps = new List<CompProperties>();
                 for (int i = 0; i < pattern.comps.Count; i++) d.comps.Add(Copy(pattern.comps[i]));
             }
+            try { PitGlow.Light(d, fish); }       // DISHES THAT GLOW (round 614)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a glowing dish: " + e, 81224007); }
             if (pattern.thingCategories != null) d.thingCategories = new List<ThingCategoryDef>(pattern.thingCategories);
             if (pattern.modExtensions != null) d.modExtensions = new List<DefModExtension>(pattern.modExtensions);
             if (pattern.tradeTags != null) d.tradeTags = new List<string>(pattern.tradeTags);
