@@ -563,6 +563,9 @@ What it means for the build:
 - The misprinted Shark's Shadow sells for ten times the others to the right trader.
 - A stamp stuck on the colony's own letter before posting gets it there faster, or gets an answer from someone further away.
 - Franking crabs that follow a diver carrying stamps and cancel them, halving their value, a nuisance creature.
+- A second album of misprints: the Shark's Shadow is only the first; rarer upside-down and colour-error versions of each stamp from stampfish caught at night.
+- A philatelist visitor who comes to see the framed album and offers a fortune for it.
+- The framed album's stamps slowly fade unless kept out of the light, a room condition to manage.
 
 ## Done
 
@@ -1554,3 +1557,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - "Stick it in the album" (CompUseEffect_PitStamp): if the colony's album (PitLog.stamps) hasn't got that design, it goes in, the sticker gets "a new stamp for the album" (+2, stacks to three at half), and a message counts the album out of twelve. Duplicates are refused and are for selling.
 - The stamp's label shows its design; its inspect line says whether the album has it and the album's count.
 - Art: PitStamp, a perforated cream stamp with a red field and a little cream fish.
+
+### Round 699, the full stamp album, framed
+- The full album, the post office's finale: the twelfth stamp stuck in (PitPost.Full) gives everyone on the map "the stamp album is full" (+5, two days), sends a letter, and puts the album behind glass: a framed stamp album (OS_PitStampFrame, Beauty 30, value 900, minified beside the one who finished it; won, not built).
+- Set within the sushi bar's reach, the framed album adds +0.15 to the bar's review ("the diners kept getting up to look at the framed stamps", naming one), through PitPost.Counter, which now adds the frame to the letters on the counter (OnCounter).
+- Art: PitStampFrame, a dark wooden frame on a stand with twelve little stamps in a grid, each a different colour, the last white, and a shine on the glass.
+- CookingBacklog's state note now stands at round 699: the salt cathedral next at 700, then the upside-down sea at 710.

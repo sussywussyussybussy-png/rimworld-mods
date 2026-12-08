@@ -33,6 +33,8 @@
 //    mailbag from a back room behind the racks: opened, it spills four letters, the postage in silver and one parcel.
 //  - THE STAMP ALBUM (round 698). A stampfish butchered peels off as a drowned stamp, one of twelve designs (the Last
 //    Letter rare); stuck into the colony's album (PitLog.stamps, each once) for "a new stamp for the album" (+2).
+//  - THE FULL ALBUM (round 699). The twelfth stamp in: "the stamp album is full" (+5) for everyone on the map, a
+//    letter, and the album framed (OS_PitStampFrame, minified), which near the sushi bar adds +0.15 to its review.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -247,6 +249,24 @@ namespace OpenSeas
         public static float Counter(Building_SushiBar bar, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
+            float framed = 0f;
+            ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (fd != null)
+            {
+                List<Thing> frames = bar.Map.listerThings.ThingsOfDef(fd);
+                for (int i = 0; i < frames.Count; i++)
+                    if (frames[i].Spawned && frames[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius))
+                    {
+                        framed = FrameStars;
+                        why += ", and the diners kept getting up to look at the framed stamps from the bottom of the sea (\"" + Stamps[Rand.Range(0, Stamps.Length)] + "\")";
+                        break;
+                    }
+            }
+            return framed + OnCounter(bar, ref why);
+        }
+
+        static float OnCounter(Building_SushiBar bar, ref string why)
+        {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
             if (def == null) return 0f;
             var seen = new List<string>();
@@ -602,6 +622,28 @@ namespace OpenSeas
             "the Last Letter, white, no value printed, never issued"
         };
 
+        // THE FULL ALBUM (round 699), the post office's finale. The twelfth stamp in, the album is full: every colonist
+        // on the map is told and gets "the stamp album is full" (+5, two days), and the album, taken out of its covers,
+        // goes behind glass in a frame (OS_PitStampFrame, minified, beside the one who finished it). The frame set
+        // within the sushi bar's reach adds to the bar's review (Counter, +0.15): the diners get up to look at it.
+        public const string FrameDef = "OS_PitStampFrame";
+        public const float FrameStars = 0.15f;
+
+        public static void Full(Pawn by)
+        {
+            Map map = by.MapHeld;
+            if (map == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_AlbumFull");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FrameDef);
+            if (def != null)
+            {
+                Thing frame = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                Thing mini = def.Minifiable ? MinifyUtility.MakeMinified(frame) : frame;
+                GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("The album is full", by.LabelShort + " has stuck the last stamp into the colony's album, the twelfth, and there it is, every one, from the Drowned Queen at a halfpenny to the Last Letter that was never issued, from the bottom of the sea, lined up in their little squares.\n\nNobody wanted to shut it again. So the pages have come out of the covers and gone behind glass, in a frame, to be hung up where people can look at it. Put it near the sushi bar, and the diners will get up from their soup to look.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
         public static void Peel(List<Thing> made)
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StampDef);
@@ -726,6 +768,7 @@ namespace OpenSeas
                 log.stamps.Add(c.design);
                 PitThoughts.Give(usedBy, "OS_PitThought_Stamp");
                 Messages.Message(usedBy.LabelShort + " has licked the back of a drowned stamp, " + c.Name + ", and stuck it in the colony's album, in its own little square. That's " + log.stamps.Count + " of the " + PitPost.Stamps.Length + ".", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                if (log.stamps.Count >= PitPost.Stamps.Length) PitPost.Full(usedBy);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] sticking a stamp in the album: " + e, 81224088); }
         }

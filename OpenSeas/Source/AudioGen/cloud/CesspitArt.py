@@ -1897,6 +1897,24 @@ def stamp():
     im.save(OUT + 'PitStamp.png')
 
 
+def stampframe():
+    # round 699: a dark wooden frame on a little stand, glass with a shine across it, and inside on cream a grid of
+    # twelve tiny stamps in four by three, each a different colour (the twelve designs), the last one white
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(52, 100), (76, 100), (88, 122), (40, 122)], fill=(92, 58, 36, 255), outline=OUTLINE)       # the stand
+    d.line([(52, 100), (76, 100), (88, 122), (40, 122), (52, 100)], fill=OUTLINE, width=3)
+    d.rectangle([14, 14, 114, 104], fill=(92, 58, 36, 255), outline=OUTLINE, width=4)                     # the frame
+    d.rectangle([24, 24, 104, 94], fill=(244, 236, 214, 255), outline=OUTLINE, width=2)
+    cols = [(150, 90, 190), (70, 150, 80), (40, 40, 44), (60, 100, 200), (130, 130, 136), (120, 130, 60),
+            (220, 180, 60), (150, 110, 70), (230, 140, 170), (60, 60, 140), (200, 50, 48), (252, 252, 252)]
+    for i, c in enumerate(cols):
+        x = 30 + (i % 4) * 18; y = 30 + (i // 4) * 21
+        d.rectangle([x, y, x + 14, y + 16], fill=c + (255,), outline=OUTLINE, width=1)
+    d.line([(30, 88), (96, 30)], fill=(255, 255, 255, 110), width=5)                                       # the shine on the glass
+    im.save(OUT + 'PitStampFrame.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1925,5 +1943,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

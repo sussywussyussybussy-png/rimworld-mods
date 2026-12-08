@@ -1444,6 +1444,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_AlbumFull</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the stamp album is full</label>
+        <description>All twelve stamps from the bottom of the sea, in the album, every one. Who'd have thought it. We're going to frame it.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3736,6 +3748,37 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 699: the full stamp album, framed (PitPost); not built, only won -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStampFrame</defName>
+    <label>framed stamp album</label>
+    <description>The colony's stamp album, full, all twelve stamps from the bottom of the sea taken out of the covers and put behind glass in a dark wooden frame on a little stand: the Drowned Queen, the Lighthouse, the Whale's Eye, and all the way along to the Shark's Shadow, misprinted upside down, and the Last Letter, never issued.\n\nBeautiful to have in a room. Near the sushi bar, the diners get up from their soup to look at it, and the bar's reviews say so.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStampFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
     </thingCategories>
   </ThingDef>
 
