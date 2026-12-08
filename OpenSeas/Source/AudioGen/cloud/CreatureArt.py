@@ -189,9 +189,10 @@ def coralback_top(p, shell=None, leg=None, knobbed=True, mottle=None):
             p.dot(x - r * 0.4, y - r * 0.45, r * 0.22, (255, 255, 255, 200), d)
     p.part(ell(0, 0, 0.43, 0.31, bump=lambda t: 1 + (0.05 * math.cos(9 * t) if math.sin(t) > 0.2 else 0)), shell, deco)
 
-def lamplighter_top(p):
+def lamplighter_top(p, skin=None, light=None, glow=True):
     # the lamplighter octopus, from above: mantle at the back, eight arms curling forward, lights along them
-    skin = C('22707a')
+    skin = skin or C('22707a')
+    light = light or C('ffe27a')
     spots = []
     angles = [-150, -120, -80, -45, 45, 80, 120, 150]
     for k, a in enumerate(angles):
@@ -211,11 +212,13 @@ def lamplighter_top(p):
             p.dot(x, y, r * 1.6, dim(skin, 0.3), d)
     p.part(ell(0, -0.3, 0.27, 0.42, bump=lambda t: 1 + 0.06 * math.cos(2 * t)), skin, deco)
     for s in (-1, 1):
-        p.eye(s * 0.17, 0.12, 0.065, iris=C('ffcc33'))
+        p.eye(s * 0.17, 0.12, 0.065, iris=lit(light, 0.1))
     for x, y, r in spots:
-        p.shine(x, y, r, C('ffe27a'))
+        if glow: p.shine(x, y, r, light)
+        else: p.dot(x, y, r, light)
     for x, y in ((-0.1, -0.3), (0.08, -0.42), (0.12, -0.18), (-0.06, -0.55), (0.0, -0.08)):
-        p.shine(x, y, 0.025, C('fff0a0'))
+        if glow: p.shine(x, y, 0.025, lit(light, 0.4))
+        else: p.dot(x, y, 0.025, lit(light, 0.4))
 
 JELLY = dict(bell=C('ffa6d6', 205), thread=(255, 170, 215, 150), arm=C('e861a8', 200), canal=(255, 210, 235, 200), gonad=(214, 70, 170, 220), core=C('fff0b0'))
 SULPHUR_BELL = dict(bell=C('e8e070', 190), thread=(230, 230, 120, 150), arm=C('b8c040', 200), canal=(250, 250, 200, 200), gonad=(150, 170, 40, 220), core=C('f4ff9a'))
@@ -259,9 +262,9 @@ def lanternjelly_side(p, bell=None, thread=None, arm=None, canal=None, gonad=Non
     p.part(pts, bell, deco)
     p.shine(0.26, 0, 0.09, core)
 
-def frostshell_top(p):
+def frostshell_top(p, shell=None, skin=None, seam=(228, 244, 252, 255), spot=(240, 250, 255, 200)):
     # the frostshell turtle, from above: a pale blue shell of plates, wide front flippers, head down
-    shell, skin = C('9fc6d8'), C('5f8494')
+    shell, skin = shell or C('9fc6d8'), skin or C('5f8494')
     for s in (-1, 1):
         p.part(tube(path(lambda t, s=s: (s * (0.28 + 0.6 * t), 0.22 + 0.1 * t - 0.42 * t * t), 18), [0.1 * math.sin(math.pi * (0.15 + 0.85 * i / 17.0)) + 0.02 for i in range(18)]), skin, rim=0.06,
                deco=lambda d, p, s=s: [p.dot(s * (0.4 + 0.1 * k), 0.2 - 0.05 * k, 0.018, lit(skin, 0.4), d) for k in range(4)])
@@ -274,9 +277,9 @@ def frostshell_top(p):
         lines = [[(-0.14, -0.38), (-0.14, 0.38)], [(0.14, -0.38), (0.14, 0.38)], [(-0.14, -0.13), (0.14, -0.13)], [(-0.14, 0.13), (0.14, 0.13)],
                  [(-0.14, -0.13), (-0.4, -0.1)], [(0.14, -0.13), (0.4, -0.1)], [(-0.14, 0.13), (-0.38, 0.18)], [(0.14, 0.13), (0.38, 0.18)]]
         for l in lines:
-            p.line(l, (228, 244, 252, 255), 9, d)
+            p.line(l, seam, 9, d)
         for x, y, r in ((-0.25, -0.3, 0.05), (0.27, 0.0, 0.04), (0.02, 0.0, 0.05), (-0.28, 0.28, 0.035), (0.22, -0.32, 0.03), (0.05, 0.3, 0.03)):
-            p.dot(x, y, r, (240, 250, 255, 200), d)
+            p.dot(x, y, r, spot, d)
     p.part(ell(0, -0.04, 0.42, 0.5, bump=lambda t: 1 + 0.02 * math.cos(12 * t)), shell, deco)
 
 def kelpseal_side(p):
@@ -539,9 +542,9 @@ def kelpdragon_side(p, body=C('c8a040'), leaf=C('8aa83a')):
     p.part(ell(hx - 0.06, hy - 0.08, 0.09, 0.035, -0.8), leaf, rim=0.08)
     p.eye(hx + 0.04, hy - 0.02, 0.035)
 
-def ammonite_side(p):
+def ammonite_side(p, shell=None, stripe=None, flesh=None):
     # the amber ammonite, from the side: a coiled striped shell, the animal looking out of its mouth to the right
-    shell, stripe, flesh = C('d99a3b'), C('8a4f1d'), C('c86b5a')
+    shell, stripe, flesh = shell or C('d99a3b'), stripe or C('8a4f1d'), flesh or C('c86b5a')
     cx, cy, R = -0.18, 0.0, 0.62
     for k in range(7):
         a = 0.35 - k * 0.11
@@ -567,8 +570,8 @@ def ammonite_side(p):
     p.part(ell(0.34, -0.1, 0.17, 0.08, -0.25), dim(flesh, 0.25))
     p.eye(0.42, -0.01, 0.045, iris=C('2a1a10'))
 
-def ammonite_top(p):
-    shell, stripe, flesh = C('d99a3b'), C('8a4f1d'), C('c86b5a')
+def ammonite_top(p, shell=None, stripe=None, flesh=None):
+    shell, stripe, flesh = shell or C('d99a3b'), stripe or C('8a4f1d'), flesh or C('c86b5a')
     for k in range(7):
         x0 = -0.12 + k * 0.04
         sp = path(lambda t, x0=x0: (x0 * (1 + 2.2 * t) + 0.04 * math.sin(t * 5 + k), 0.42 + 0.5 * t), 18)
@@ -765,6 +768,20 @@ def croc_side(p, skin=C('3b3226'), belly=C('8a7a5a'), scute=C('594a36')):
 def cinder_top(p): coralback_top(p, C('2a2422'), C('1e1a18'), False, C('ff6a20'))
 BRIMSTONE = dict(body=C('f2e27a', 190), gut=C('c06020'), glow=C('fff0a0'))
 
+# ---- variants for the deep biomes (round 540)
+VEIL = dict(bell=C('b8a0ff', 170), thread=(190, 170, 255, 150), arm=C('8a6ae0', 190), canal=(230, 220, 255, 200), gonad=(120, 80, 220, 220), core=C('e8dcff'))
+CLOAK = dict(body=C('5a1a24'), band=C('2a0a10'), fin=C('7a2a34', 220))
+BRINE = dict(body=C('f07a6a', 180), gut=C('7a2a20'))
+LEECH = dict(body=C('4a1a1e'), band=C('7a2a30'), crest=C('6a2228'), iris=C('ffb070'), spots=True)
+CONGER = dict(body=C('6a6e72'), band=C('4a4e52'), crest=C('8a8e92'), iris=C('d8d8b0'), spots=True)
+def lattice_top(p): coralback_top(p, C('d8d4c4'), C('a8a090'), True, None)
+def glassoct_top(p): lamplighter_top(p, C('d8ecf4', 150), C('f8f8ff'), False)
+def barnacle_top(p): frostshell_top(p, C('7a6a4a'), C('5a5040'), (60, 52, 40, 255), (230, 226, 210, 255))
+def krakenling_top(p): lamplighter_top(p, C('b83a3a'), C('f0c0a0'), False)
+def kraken_top(p): lamplighter_top(p, C('6a1424'), C('ffcf80'), True)
+def pearlstar_top(p): star_top(p, C('f0c8d0'), C('fff4f6'))
+NAUTILUS = dict(shell=C('f2ead8'), stripe=C('a0522d'), flesh=C('d89a80'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -794,6 +811,18 @@ ALL = {
     'Fish_Pit_TarCroc': (croc_top, croc_side),
     'Fish_Pit_BrimstoneShrimp': (lambda p: shrimp_top(p, **BRIMSTONE), lambda p: shrimp_side(p, **BRIMSTONE)),
     'Fish_Pit_SulphurBell': (lambda p: lanternjelly_top(p, **SULPHUR_BELL), lambda p: lanternjelly_side(p, **SULPHUR_BELL)),
+    'Fish_Pit_VeilJelly': (lambda p: lanternjelly_top(p, **VEIL), lambda p: lanternjelly_side(p, **VEIL)),
+    'Fish_Pit_CloakSquid': (lambda p: cuttle_top(p, **CLOAK), lambda p: cuttle_side(p, **CLOAK)),
+    'Fish_Pit_BrineShrimp': (lambda p: shrimp_top(p, **BRINE), lambda p: shrimp_side(p, **BRINE)),
+    'Fish_Pit_BrineLeech': (lambda p: rimeserpent(p, False, **LEECH), lambda p: rimeserpent(p, True, **LEECH)),
+    'Fish_Pit_LatticeCrab': (lattice_top, None),
+    'Fish_Pit_GlassOctopus': (glassoct_top, None),
+    'Fish_Pit_BarnacleTurtle': (barnacle_top, None),
+    'Fish_Pit_WreckConger': (lambda p: rimeserpent(p, False, **CONGER), lambda p: rimeserpent(p, True, **CONGER)),
+    'Fish_Pit_Krakenling': (krakenling_top, None),
+    'Fish_Pit_Kraken': (kraken_top, None),
+    'Fish_Pit_PearlStar': (pearlstar_top, None),
+    'Fish_Pit_Nautilus': (lambda p: ammonite_top(p, **NAUTILUS), lambda p: ammonite_side(p, **NAUTILUS)),
 }
 
 def render(name):

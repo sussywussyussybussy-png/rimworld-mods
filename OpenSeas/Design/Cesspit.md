@@ -211,6 +211,9 @@ What it means for the build:
 - The brine lake pickles: fish left in a brine pool keep for ever and become a pickled delicacy.
 - The black maw closes: once a visit, the teeth shift and a few cells of floor become rock, so stay near the hole.
 - The leviathan's road: now and then the ground shakes as something passes far below, and loose things move.
+- The kraken's arms: the great tentacles of its garden move when it is near, and one can grab a diver who passes.
+- A krakenling raised from small (tamed) grows, over years, into something nobody should keep.
+- The glass octopus is all but invisible: hunters' sight halves for divers looking for it, and it slips away easily.
 
 ## Done
 
@@ -388,3 +391,6 @@ Night below (PitLight.cs). A layer's light now follows the cesspit's day: full b
 
 ### Round 539, seasons for the deep layers
 Seasons for the deep layers. Layers 5 to 8 now change with the seasons like the first four: their old biomes are spring's, and each has three more, none like the others. Layer 5: the glowing curtain (living chains of violet light), the brine lake (a lake of heavy brine on the sea floor) and the sponge cathedral (glass sponges like pillars). Layer 6: the ship graveyard (wrecks in heaps and rows), the kraken's garden (great tentacles out of the floor) and the pearl beds (giant clams). Layer 7: the prism caves (crystals that split the light), the fossil bed (slabs of shells and bones) and the fallen stars (glowing meteor stones on silver dust). The unbottom: the leviathan's road (a worn trench and bones), the hollow moon (cratered grey dust) and the black maw (great teeth, warm water, tar). Eight new features with art (three of them glow), two new floors (brine pool, moon dust), and the three glowing biomes are never black at night. Their life is borrowed from spring's until their own comes (To-build 22).
+
+### Round 540, life for the deep biomes of layers 5 and 6
+Life of their own for the six deep biomes of layers 5 and 6, day and night (To-build 22, half). The glowing curtain: the veil jelly by day, the cloak squid at night. The brine lake: the brine shrimp by day, the brine leech at night (it goes for divers within 4 cells, 6 at night). The sponge cathedral: the lattice crab (it wears sponge) by day, the glass octopus at night. The ship graveyard: the barnacle turtle by day, the wreck conger at night (5 and 7 cells). The kraken's garden: krakenlings by day, and at night the kraken itself, an octopus bigger than a boat that hunts divers from 9 cells, 12 at night. The pearl beds: the pearl starfish by day, the pearl nautilus at night. Twelve new creatures with art, made as colour and shape variants of the existing body plans.
