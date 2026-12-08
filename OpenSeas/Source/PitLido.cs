@@ -20,6 +20,9 @@
 //  - CLOSING TIME (round 743). The lido is open from OpenHour to CloseHour. At CloseHour, once a dive (lidoClosed),
 //    the closing bell rings: a message, and a drain shark comes up out of the deep end of a pool (spawned there). The
 //    lifeguard keeps the pools only while the lido is open (Open): after closing, anyone still in is on their own.
+//  - THE CAFÉ (round 744). At IceHour, once a dive (iceUp), the café on the terrace opens: every diver on the layer has
+//    an ice ("an ice at the lido", +3). At home, a bathing-cap jelly in stock by the sushi bar makes jelly ices for
+//    afters (Ices, a review hook): IceStars.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -36,7 +39,9 @@ namespace OpenSeas
         public const float PoolEdge = 2f;
         public const string WhistleDef = "OS_PitLifeguardWhistle", ChairDef = "OS_PitDeckchair";
         public const float ChairOdds = 0.35f;
-        public const int OpenHour = 8, CloseHour = 18;
+        public const int OpenHour = 8, CloseHour = 18, IceHour = 11;
+        public const string CapJellyDef = "Fish_Pit_BathingCapJelly";
+        public const float IceStars = 0.1f;
         public const string DrainDef = "Fish_Pit_DrainShark";
 
         public static void Tick(Map map)
@@ -53,6 +58,19 @@ namespace OpenSeas
             {
                 mem.poolsLaid = true;
                 for (int i = 0; i < boards.Count; i++) Lay(map, boards[i].Position);
+            }
+            if (!mem.iceUp && GenLocalDate.HourOfDay(map) == IceHour)
+            {
+                mem.iceUp = true;
+                var had = new List<string>();
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (d.Downed) continue;
+                    PitThoughts.Give(d, "OS_PitThought_LidoIce");
+                    MoteMaker.ThrowText(d.DrawPos, map, "*lick*", 3f);
+                    had.Add(d.LabelShort);
+                }
+                if (had.Count > 0) Messages.Message("Eleven o'clock at the drowned lido: the shutters of the café on the terrace went up, rattling, and there was a freezer, humming, at the bottom of the sea, and ices in it. " + string.Join(", ", had.ToArray()) + (had.Count == 1 ? " had one" : " had one each") + ": a wafer, or a cone, or a lolly on a stick that tasted of strawberries and salt.", MessageTypeDefOf.PositiveEvent, false);
             }
             if (!mem.lidoClosed && GenLocalDate.HourOfDay(map) == CloseHour)
             {
@@ -138,6 +156,22 @@ namespace OpenSeas
                 return true;
             }
             return false;
+        }
+
+        // ---------------------------------------------------------------- the café (round 744)
+        public static float Ices(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CapJellyDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and for afters there were jelly ices made from a bathing-cap jelly from the drowned lido, pink and white and frilled, that tasted of strawberries and the seaside";
+                return IceStars;
+            }
+            return 0f;
         }
 
         public static bool Open(Map map)

@@ -1761,6 +1761,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_LidoIce</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an ice at the lido</label>
+        <description>The café at the drowned lido opened at eleven, at the bottom of the sea, and there were ices. I had one. It tasted of strawberries and salt. I don't know how it was cold. Everything's cold down there. That's how.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8866,7 +8878,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BathingCapJelly</defName>
     <label>bathing-cap jelly</label>
-    <description>A round pink-and-white jelly with a frilled rim like the rubber flowers on an old bathing cap, that bobs about over the drowned lido's pool by day, quite pleased with itself.\n\nFound nowhere but the cesspit. Cool and sweet, like a lolly. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A round pink-and-white jelly with a frilled rim like the rubber flowers on an old bathing cap, that bobs about over the drowned lido's pool by day, quite pleased with itself. In stock by the sushi bar it makes jelly ices for afters.\n\nFound nowhere but the cesspit. Cool and sweet, like a lolly. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BathingCapJelly</texPath>
     </graphicData>

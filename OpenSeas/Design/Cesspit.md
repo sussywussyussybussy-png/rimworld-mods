@@ -661,6 +661,7 @@ What it means for the build:
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once.
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area.
 - Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning.
+- Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd.
 
 ## Done
 
@@ -1870,3 +1871,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Closing time. The drowned lido is open from eight till six. At six o'clock, once a dive, the closing bell rings on every diving board (*DING DING DING*), with a small-threat message.
 - A drain shark comes up out of the deep end of one of the pools of air: it's spawned at the far end of a random board's pool, and it's a hunter.
 - The lifeguard only keeps the pools while the lido is open (PitLido.Open). After closing, anyone still in a pool is on their own, though a carried lifeguard's whistle still works. The lifeguard's description gives the hours.
+
+### Round 744, The lido café at eleven, and jelly ices at the sushi bar
+- The café. At eleven o'clock, once a dive, the café on the drowned lido's terrace opens. Every diver on the layer has an ice (*lick*): a wafer, a cone, or a lolly tasting of strawberries and salt, and "an ice at the lido" (+3).
+- Jelly ices. At home, a bathing-cap jelly in stock by the sushi bar makes jelly ices for afters. It's a new review hook (+0.1 stars), placed before the lens glass rainbows. The jelly's description mentions it.
