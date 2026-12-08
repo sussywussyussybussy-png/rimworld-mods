@@ -459,6 +459,7 @@ namespace OpenSeas
             MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");
             if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(CesspitDiving), "Gizmos_Post"));
             else notes.Add("the cesspit: the colonists' buttons were not found, so nobody can dive it");
+            PitLight.Patch(h, notes);       // night below (PitLight.cs)
         }
 
         public static Map Surface()

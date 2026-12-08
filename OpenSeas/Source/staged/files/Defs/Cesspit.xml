@@ -311,6 +311,12 @@
       <claimable>false</claimable>
       <deconstructible>false</deconstructible>
     </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(140,230,240,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ============================================================ air and pressure (CesspitBody.cs) -->
@@ -2053,6 +2059,12 @@
       <visualSizeRange>0.8~1.25</visualSizeRange>
       <purpose>Food</purpose>
     </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(90,240,220,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitHarvestBase">
@@ -2583,6 +2595,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(170,220,255,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -2605,6 +2623,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(110,255,170,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -2616,6 +2640,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,130,50,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -2627,6 +2657,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(240,230,110,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">

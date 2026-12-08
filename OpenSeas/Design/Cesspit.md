@@ -116,7 +116,7 @@ What it means for the build:
 18. **The rosters of the twelve new biomes**, day and night, a few rounds of new creatures: reef, kelp, ice;
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
-20. **Night below**: darker layers at night, things that glow, things that only come out then.
+20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
     is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
     dusk and dawn is quick (most of a layer changes within an hour or two of game time, still out of sight).
@@ -202,6 +202,9 @@ What it means for the build:
 - More landmarks: a sunken shrine (a mood for divers who visit it), a shell midden (shells and pearls), a geyser that throws divers up a layer, a cage of a creature that can be freed and tamed.
 - A wreck's logbook: a letter with a story of who went down the cesspit before, and a hint of something deeper.
 - A lair's keeper, killed, leaves a trophy (a skull, a fang) for a display case or the pit bar's wall.
+- A diver's lamp (a helmet light) that lights the way at night but makes the hunters see them from further.
+- Glowing night creatures: a soft light that moves with the lantern jelly, frost krill and lamplighter octopus.
+- Flares: thrown down at night to light a patch of a layer for an hour, and to scare off the smaller hunters.
 
 ## Done
 
@@ -373,3 +376,6 @@ The lava gardens, the tar pits and the sulphur springs have life of their own, b
 
 ### Round 537, landmarks per visit
 Landmarks per visit (PitLandmarks.cs): one or two rolled fresh every time a layer is made (three possible from layer 5), away from the hole and each other. A wreck (a broken hull of timbers, planked inside, with salvage: silver, steel, components, medicine, sometimes gold); an air pocket (a diver standing in it breathes again, their air comes back and drowning eases; likelier deeper); a nest (clutches of pit eggs, a new egg ingredient, guarded by two or three of the biome's own predators, who turn on anyone within five cells); a lair (from layer 2: a ring of rock round a floor of bones with a rare or epic hunter of divers in it, the biome's own if it has one, with gold, silver and sometimes a pit charm). Each is found when a colonist first comes within ten cells of it, with a message saying what it is.
+
+### Round 538, night below
+Night below (PitLight.cs). A layer's light now follows the cesspit's day: full by day, fading from 19 to 21, dark at night, back from 5 to 7. Deeper is darker by day too (a little less light each layer) and tinted blue-green. The aurora shelf, the lava gardens and the jellyfish bloom glow on their own, so their nights are never black. Things glow: aurora crystals (green), black glass (orange), sulphur chimneys (yellow), brinicles (pale blue), deep lanterns (teal) and the hole itself (so divers can find their way back in the dark). Divers on a layer get a message when night comes down (the day's life slips away and the night's comes up, some of it hunting) and when it lifts.

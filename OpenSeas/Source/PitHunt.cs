@@ -20,6 +20,7 @@ namespace OpenSeas
     public class PitHunt : MapComponent
     {
         int pit = -1;      // -1 not known yet, 0 not the cesspit, 1 the cesspit
+        int wasNight = -1; // for the message at dusk and at dawn
 
         public PitHunt(Map map) : base(map) { }
 
@@ -40,6 +41,8 @@ namespace OpenSeas
             int now = Find.TickManager.TicksGame;
             if (now % 250 != 137) return;
             if (!IsPit()) return;
+            try { Dusk(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
             if (now % 2000 != 1137) return;
@@ -50,6 +53,19 @@ namespace OpenSeas
         static bool Wild(Pawn p)
         {
             return p != null && p.Spawned && !p.Dead && !p.Downed && p.Faction == null && !p.InMentalState;
+        }
+
+        // a word to the divers when night comes down on the layer, and when it lifts
+        void Dusk()
+        {
+            if (CesspitLayers.DepthOf(map) < 1) return;
+            int night = PitBiomes.NightNow() ? 1 : 0;
+            if (wasNight >= 0 && night != wasNight && map.mapPawns.FreeColonistsSpawnedCount > 0)
+                Messages.Message(night == 1
+                    ? "Night on the layer: the water goes dark, the day's life slips away, and the night's is coming up. Some of it hunts."
+                    : "Day again on the layer: the light comes back down, and the night's life goes wherever it goes.",
+                    MessageTypeDefOf.NeutralEvent, false);
+            wasNight = night;
         }
 
         // a hunter that sees a diver turns on them
