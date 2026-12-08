@@ -1713,6 +1713,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_CountedSteps</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>counted the lighthouse steps</label>
+        <description>I followed a stair eel down the drowned lighthouse and counted every step to the lamp. One more than last time. It's always one more. I counted twice.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8690,7 +8702,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StairEel</defName>
     <label>stair eel</label>
-    <description>A long white eel banded in red, red and white the whole length of it like the tower of a lighthouse, that winds down the drowned lighthouse's spiral stair by day, round and round, always down.\n\nFound nowhere but the cesspit. Sweet and firm; it unwinds on the plate. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <description>A long white eel banded in red, red and white the whole length of it like the tower of a lighthouse, that winds down the drowned lighthouse's spiral stair by day, round and round, always down. Follow one down and count: there is always one more step than last time.\n\nFound nowhere but the cesspit. Sweet and firm; it unwinds on the plate. Found nowhere but the drowned lighthouse, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StairEel</texPath>
     </graphicData>

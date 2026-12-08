@@ -102,7 +102,9 @@ namespace OpenSeas
         public bool wickTrimmed;                                              // the wick is trimmed: the beam goes round every hour
         public int beamHour = -1;
         public int fogHour = -1;                                              // round 735: the hour the fog comes in on the drowned lighthouse
-        public int fogState;                                                  // 0 not yet, 1 in, 2 lifted                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
+        public int fogState;
+        public Dictionary<int, int> eelNear = new Dictionary<int, int>();    // round 738: diver -> looks beside a stair eel
+        public bool stepsCounted;                                                  // 0 not yet, 1 in, 2 lifted                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug snail (round 644)
         public bool toldBath, toldColdBath, toldMatron;                                // the drowned bathhouse (round 640)
         public int porterNight = -1;                                       // the night the porter last went round (round 632)
@@ -299,6 +301,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref beamHour, "osBeamHour", -1);
             Scribe_Values.Look(ref fogHour, "osFogHour", -1);
             Scribe_Values.Look(ref fogState, "osFogState", 0);
+            Scribe_Collections.Look(ref eelNear, "osEelNear", LookMode.Value, LookMode.Value);
+            if (eelNear == null) eelNear = new Dictionary<int, int>();
+            Scribe_Values.Look(ref stepsCounted, "osStepsCounted", false);
             Scribe_Collections.Look(ref lured, "osLured", LookMode.Value);
             if (lured == null) lured = new List<int>();
             Scribe_Collections.Look(ref punched, "osPunched", LookMode.Value);

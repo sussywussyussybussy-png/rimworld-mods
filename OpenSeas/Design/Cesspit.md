@@ -654,6 +654,7 @@ What it means for the build:
 - Round 735 ideas: a foghorn cod brought home alive in the aquarium lows when raiders are coming, a few hours early; a diver lost in the fog who wanders out of it somewhere else on the layer, with a mood; the lamp's beam in fog, a great white bar going round through it, that dazzles twice as long; fog-bottled, a jar of the lighthouse's fog that, opened at home, hides the colony from a raid for an hour.
 - Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one.
 - Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks.
+- Round 738 ideas: at a round number of steps (150, 200) something new is at the bottom, a second lamp room below the first; a colonist who counts and gets a different number from the keeper's log, and the log corrects itself; the steps counted at home, a stair built down into the cesspit that is one step longer every season.
 
 ## Done
 
@@ -1832,3 +1833,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 737, Wick octopuses light the stairs in the fog, and leave wick-lights
 - Wick octopuses light the stairs. At night, in the lighthouse's fog, a spiral stair with a wick octopus within 3 of it is lit and can be found and gone down, as if a foghorn cod were lowing by it. So fog at night has two kinds of help.
 - Wick-lights. A wick octopus, butchered, leaves a wick-light (OS_PitWickLight): a thumb-sized flame on a curl of dark wick that doesn't go out in water. A diver carrying one can always find a stair in fog. The wick octopus's description mentions both.
+
+### Round 738, Counting the steps behind a stair eel: always one more than last time
+- Counting the steps. By day, a diver who keeps beside a stair eel (within 3) for two looks follows it down a spiral stair, counting, once a dive. There are 112 steps plus one for every count before: always one more than the last time anyone counted (PitLog.stairSteps, kept forever).
+- The count floats up over the diver, a message gives it and the last count, they get "counted the lighthouse steps" (+2), and the keeper's log notes it ("I make it 117 too. It was 116."). The stair eel's description mentions it.

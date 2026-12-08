@@ -36,6 +36,9 @@
 //  - WICK-LIGHTS (round 737). The wick octopuses go round at night lighting the lamps: in fog, a stair with a wick
 //    octopus by it (within WickReach) is lit and can be found, as if a foghorn cod were lowing there. Butchered, a wick
 //    octopus leaves a wick-light (OS_PitWickLight, PitKeepsakes): a diver carrying one can always find a stair in fog.
+//  - COUNTING THE STEPS (round 738). By day, a diver who keeps beside a stair eel (within Reach + 1) EelLooks looks
+//    goes down with it, counting, once a dive (stepsCounted): there are BaseSteps + PitLog.stairSteps steps, one more
+//    than the last time anyone counted, every time. "counted the lighthouse steps" (+2), and the keeper's log notes it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -52,6 +55,8 @@ namespace OpenSeas
         public const string LogDef = "OS_PitKeeperLog", LensDef = "OS_PitLensGlass";
         public const float RainbowStars = 0.1f, LureSight = 9f;
         public const string WreckerDef = "Fish_Pit_WreckerAngler", LureDef = "OS_PitFalseLight";
+        public const int EelLooks = 2, BaseSteps = 112;
+        public const string EelDef = "Fish_Pit_StairEel";
         public const int KeeperLooks = 2, FogFrom = 3, FogTo = 20, FogHours = 3;
         public const float FogSight = 0.5f, CodReach = 6f, WickReach = 3f;
         public const string WickOctDef = "Fish_Pit_Wickfish", WickDef = "OS_PitWickLight";
@@ -78,6 +83,7 @@ namespace OpenSeas
             bool fog = mem.fogState == 1;
             var cods = fog ? Cods(map) : null;
             if (fog) cods.AddRange(Wicks(map));
+            if (!mem.stepsCounted) Steps(map, mem);
             if (!mem.wickTrimmed) Keeper(map, mem);
             else
             {
@@ -218,6 +224,44 @@ namespace OpenSeas
             ThingOwner held = p.inventory.innerContainer;
             for (int i = 0; i < held.Count; i++) if (held[i].def.defName == defName) return true;
             return false;
+        }
+
+        // ---------------------------------------------------------------- counting the steps (round 738)
+        static void Steps(Map map, PitMapMemory mem)
+        {
+            var eels = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == EelDef) eels.Add(f);
+            }
+            if (eels.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn eel = null;
+                for (int i = 0; i < eels.Count; i++) if (eels[i].Position.InHorDistOf(p.Position, Reach + 1f)) { eel = eels[i]; break; }
+                if (eel == null) { mem.eelNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.eelNear.TryGetValue(p.thingIDNumber, out n);
+                mem.eelNear[p.thingIDNumber] = ++n;
+                if (n < EelLooks) { MoteMaker.ThrowText(eel.DrawPos, map, "*round and down*", 2f); continue; }
+                mem.eelNear.Clear();
+                mem.stepsCounted = true;
+                PitLog log = PitLog.Get;
+                int before = log != null ? log.stairSteps : 0;
+                if (log != null) log.stairSteps++;
+                int steps = BaseSteps + before + 1;
+                PitThoughts.Give(p, "OS_PitThought_CountedSteps");
+                MoteMaker.ThrowText(p.DrawPos, map, steps.ToString(), 4f);
+                if (log != null && log.keeperLog.Count > 0)
+                {
+                    int h = GenLocalDate.HourOfDay(map);
+                    log.keeperLog.Add("Same day, " + (h < 10 ? "0" : "") + h + ":00. " + p.LabelShort + " counted the stair: " + steps + ". I make it " + steps + " too. It was " + (steps - 1) + ".");
+                }
+                Messages.Message(p.LabelShort + " has gone down a spiral stair of the drowned lighthouse behind a stair eel, red and white, round and round, counting: " + steps + " steps to the lamp." + (before > 0 ? " Last time anybody counted, it was " + (steps - 1) + ". It is always one more." : " Somebody should count again next time."), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- trimming the wick (round 734)
