@@ -20,6 +20,9 @@
 //  - THE POSTMASTER, DEAD (round 693). Butchered, he leaves his shell (OS_PitPostmasterShell, PitKeepsakes); with
 //    steel it makes a post box at home (OS_PitPostBox, Building_PitPostBox, behind the bar unlock): every five days at
 //    midday a parcel comes in it, from nobody knows where: silver, medicine, a sea pearl, fine meals, or a letter.
+//  - THE DEAD-LETTER SHARK'S STOMACH (round 694, Stomach). Butchered, it gives up one or two letters to the drowned,
+//    and one time in three a dead letter addressed to a colonist by name, from somebody they left behind: read by
+//    them, "a letter for me, from the deep" (+5, two days).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -33,16 +36,20 @@ namespace OpenSeas
     {
         public int which = -1;
         public List<int> readers = new List<int>();
+        public string custom;               // round 694: a dead letter from a shark's stomach addressed to a colonist
+        public int addressee = -1;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref which, "osLetter", -1);
+            Scribe_Values.Look(ref custom, "osLetterCustom", null);
+            Scribe_Values.Look(ref addressee, "osLetterTo", -1);
             Scribe_Collections.Look(ref readers, "osLetterReaders", LookMode.Value);
             if (readers == null) readers = new List<int>();
         }
 
-        public string Text { get { return which >= 0 && which < PitPost.Letters.Length ? PitPost.Letters[which] : null; } }
+        public string Text { get { if (!custom.NullOrEmpty()) return custom; return which >= 0 && which < PitPost.Letters.Length ? PitPost.Letters[which] : null; } }
 
         public override string TransformLabel(string label)
         {
@@ -77,7 +84,8 @@ namespace OpenSeas
             {
                 CompPitLetter c = parent.TryGetComp<CompPitLetter>();
                 if (c != null) c.readers.Add(usedBy.thingIDNumber);
-                PitThoughts.Give(usedBy, "OS_PitThought_DrownedLetter");
+                bool mine = c != null && c.addressee == usedBy.thingIDNumber;
+                PitThoughts.Give(usedBy, mine ? "OS_PitThought_DeadLetterMine" : "OS_PitThought_DrownedLetter");
                 try { PitPost.Write(usedBy); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] writing to the dead: " + e, 81224081); }
                 string t = c != null ? c.Text : null;
@@ -180,6 +188,42 @@ namespace OpenSeas
     public static class PitPost
     {
         public const string ShellDef = "OS_PitPostmasterShell", BoxDef = "OS_PitPostBox";
+
+        // THE DEAD-LETTER SHARK'S STOMACH (round 694, from PitKeepsakes): butchered, it gives up the letters it
+        // swallowed, one or two letters to the drowned; and one time in three, a dead letter addressed to one of the
+        // colonists by name, from somebody they left behind long ago (Old). Read by the one it is for: "a letter for
+        // me, from the deep" (+5, two days).
+        static readonly string[] Old =
+        {
+            "Dear {C}, you left without saying where. I'm not angry. I only want to know you're all right. Write if you can. Your old friend",
+            "{C}, your mother kept your room as it was. She's gone now. She said to tell you she was proud. Your sister",
+            "Dear {C}, I still have the knife you lent me. I'll give it back when you come home. You'd better come home. B.",
+            "{C}, the dog waited at the gate for a year. Then she went looking. I like to think she found you. Love always"
+        };
+
+        public static void Stomach(List<Thing> made)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LetterDef);
+            if (def == null) return;
+            int n = Rand.Range(1, 3);
+            for (int i = 0; i < n; i++)
+            {
+                Thing t = ThingMaker.MakeThing(def);
+                CompPitLetter c = t.TryGetComp<CompPitLetter>();
+                if (c != null) c.which = Rand.Range(0, Letters.Length);
+                made.Add(t);
+            }
+            if (!Rand.Chance(1f / 3f)) return;
+            var ours = new List<Pawn>();
+            foreach (Map m in Find.Maps) foreach (Pawn p in m.mapPawns.FreeColonistsSpawned) if (p.RaceProps.Humanlike) ours.Add(p);
+            if (ours.Count == 0) return;
+            Pawn to = ours[Rand.Range(0, ours.Count)];
+            Thing mine = ThingMaker.MakeThing(def);
+            CompPitLetter mc = mine.TryGetComp<CompPitLetter>();
+            if (mc != null) { mc.custom = Old[Rand.Range(0, Old.Length)].Replace("{C}", to.LabelShort); mc.addressee = to.thingIDNumber; }
+            made.Add(mine);
+            Messages.Message("There was a letter in the dead-letter shark's stomach addressed to " + to.LabelShort + ", by name, in a hand " + to.LabelShort + " might remember.", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+        }
         // WRITING BACK (round 691). A colonist who reads a letter to the drowned, when the colony has dead of its own
         // they have not written to yet, writes one: OS_PitOwnLetter, "letter to <the dead>" (the one longest gone first).
         // A diver carrying it to a rack of pigeonholes by day posts it (PitLog.posted; postedHere for this dive). On a

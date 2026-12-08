@@ -57,6 +57,8 @@ namespace OpenSeas
                 case "Fish_Pit_RattleCrab": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNursery.RattleDef), 1); break;
                 // round 693: the postmaster's shell, which makes a post box
                 case "Fish_Pit_Postmaster": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.ShellDef), 1); break;
+                // round 694: the letters in the dead-letter shark's stomach
+                case "Fish_Pit_DeadLetterShark": PitPost.Stomach(made); break;
                 case "Fish_Pit_MoonSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.MoonShellDef), 1); break;
                 case "Fish_Pit_Astronomer": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStars.EyeDef), 1); break;
                 case "Fish_Pit_Grandfather": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.WatchDef), 1); Add(made, ThingDefOf.Gold, 4); break;

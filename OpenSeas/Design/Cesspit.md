@@ -547,6 +547,8 @@ What it means for the build:
 - The dead-letter shark, dead: in its stomach, letters that were never delivered, one of them addressed to the colony.
 - The dead-letter shark, dead: in its stomach, letters never delivered, one of them, sometimes, addressed to a colonist by name.
 - The scales on the post office counter: a diver who weighs something on them learns what it is worth.
+- The scales on the post office counter: a diver who sets something on them learns what it would fetch, and the stampfish stick a price on it.
+- A full mailbag: once a colony has sorted twenty letters, the post office's counter grille opens, and there is a back room.
 
 ## Done
 
@@ -1516,3 +1518,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The post box (OS_PitPostBox, Building_PitPostBox in PitPost.cs): the shell on its side on an iron post, a slot and a little door; shell and 30 steel, Misc, behind the bar unlock (PitBar). Every five days at midday a parcel comes in it, from nowhere anybody has heard of: 80-160 silver, three industrial medicine, a sea pearl, four fine meals, or a letter to the drowned readdressed to the colony; set down beside it, "Post!". The inspect pane says when the next post is due.
 - Fixed round 692: the postmaster's letter from home now looks for the sender on every map up top (the colony and the cesspit's edge), not only the cesspit site's.
 - Icons for the shell and the post box.
+
+### Round 694, The dead-letter shark's stomach
+- The dead-letter shark's stomach (PitPost.Stomach, from PitKeepsakes): butchered, it gives up the letters it swallowed, one or two letters to the drowned; and one time in three a dead letter addressed to one of the colonists by name, from somebody they left behind long ago (four letters; CompPitLetter.custom and addressee, saved). A message says who it is for. Read by them: "a letter for me, from the deep" (+5, two days); by anyone else, as any letter to the drowned.
