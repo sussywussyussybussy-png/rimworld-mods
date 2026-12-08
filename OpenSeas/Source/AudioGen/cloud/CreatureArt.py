@@ -1604,6 +1604,15 @@ CENSER_JELLY = dict(bell=C('e88060', 200), thread=(220, 200, 190, 160), arm=C('d
 ROSE_RAY = dict(skin=C('3a3a5a'), belly=C('d8d0e0'), spot=C('e04050'), glow=C('f0c050'))
 SCALE['Fish_Pit_RoseRay'] = 0.42
 
+# ---- the wishing floor (round 618)
+COINFISH = dict(skin=C('e8b840'), belly=C('f8e090'), fin=C('d8a030'), spots=C('fff0b0'))
+BUCKET_CRAB = dict(shell=C('8a6a44'), leg=C('c8804a'), knobbed=False, mottle=C('5a5a5a'))
+ROPE_EEL = dict(body=C('8a6a44'), band=C('6a5034'), crest=C('a08058'), iris=C('201810'))
+WISH_JELLY = dict(bell=C('e8f0f4', 150), thread=(230, 236, 240, 130), arm=C('e0e8ee', 150), canal=(255, 230, 150, 200), gonad=(240, 200, 80, 255), core=C('f0c040'))
+PENNY_SHARK = dict(skin=C('5a9a84'), belly=C('a8d0c0'), scars=C('c88a50'))
+GRUBBER = dict(shell=C('8a8a90'), leg=C('a0a0a8'), spot=C('e8c050'))
+PENNY_TURTLE = dict(shell=C('b07a3a'), skin=C('6a7a5a'), seam=(240, 200, 90, 255), spot=(250, 220, 120, 230))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1876,6 +1885,13 @@ ALL = {
     'Fish_Pit_BrineShark': (lambda p: shark_top(p, **BRINE_SHARK), lambda p: shark_side(p, **BRINE_SHARK)),
     'Fish_Pit_CenserJelly': (lambda p: lanternjelly_top(p, **CENSER_JELLY), lambda p: lanternjelly_side(p, **CENSER_JELLY)),
     'Fish_Pit_RoseRay': (lambda p: ray_top(p, **ROSE_RAY), None),
+    'Fish_Pit_Coinfish': (lambda p: bonyfish_top(p, **COINFISH), lambda p: bonyfish_side(p, **COINFISH)),
+    'Fish_Pit_BucketCrab': (lambda p: coralback_top(p, **BUCKET_CRAB), None),
+    'Fish_Pit_RopeEel': (lambda p: rimeserpent(p, False, **ROPE_EEL), lambda p: rimeserpent(p, True, **ROPE_EEL)),
+    'Fish_Pit_WishJelly': (lambda p: lanternjelly_top(p, **WISH_JELLY), lambda p: lanternjelly_side(p, **WISH_JELLY)),
+    'Fish_Pit_PennyShark': (lambda p: shark_top(p, **PENNY_SHARK), lambda p: shark_side(p, **PENNY_SHARK)),
+    'Fish_Pit_Grubber': (lambda p: spidercrab_top(p, **GRUBBER), None),
+    'Fish_Pit_PennyTurtle': (lambda p: frostshell_top(p, **PENNY_TURTLE), None),
 }
 
 def render(name):

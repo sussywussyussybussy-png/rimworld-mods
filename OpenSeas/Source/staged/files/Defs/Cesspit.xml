@@ -816,6 +816,18 @@
   </HediffDef>
 
   <ThoughtDef>
+    <defName>OS_PitThought_TookWish</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>took somebody's wish</label>
+        <description>I picked up a coin on the wishing floor and there was a wish scratched on it, and I kept it anyway. Somebody up there threw it in hoping. I keep thinking about them.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6277,6 +6289,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Coinfish</defName>
+    <label>coinfish</label>
+    <description>A slim fish as golden as a new coin, flecked paler as if stamped, that turns over and over in the light above the wishing floor by day so that the whole shoal flickers like money thrown into water.\n\nFound nowhere but the cesspit. Mild and buttery; the scales come off like gold leaf. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Coinfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BucketCrab</defName>
+    <label>bucket crab</label>
+    <description>A broad crab whose round brown back is like the bottom of an old wooden well bucket, studded grey where the iron rivets were, that sidles over the coins of the wishing floor by day. Turned over, it sounds hollow.\n\nFound nowhere but the cesspit. Sweet, clean claw meat; it tastes faintly of well water. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BucketCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RopeEel</defName>
+    <label>rope eel</label>
+    <description>A long brown eel, twisted and fibrous like old well rope, that hangs down out of the dark above the wishing floor by day as if it had been let down for somebody. Divers have grabbed it, thinking it was.\n\nFound nowhere but the cesspit. Chewy, smoky, good braised a long time. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RopeEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WishJelly</defName>
+    <label>wish jelly</label>
+    <description>A little clear jelly with a coin in it, that rises off the wishing floor at night, carrying the coin up and up as if to take it back to whoever threw it. Nobody has seen one reach the top.\n\nFound nowhere but the cesspit. Crisp and cool; mind the coin. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PennyShark</defName>
+    <label>penny shark</label>
+    <description>A shark the green of old copper, its skin all over verdigris, that hunts the wishing floor at night with its mouth open, swallowing coins and divers alike. Its stomach rattles. It hunts divers.\n\nFound nowhere but the cesspit. Firm and metallic at the edges; the coins in it pay for the cooking. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PennyShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>110.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Grubber</defName>
+    <label>coin grubber</label>
+    <description>A long-legged grey crab that comes out on the wishing floor at night and turns the coins over one by one, reading them, and keeping the ones it likes under its shell. Nobody knows what it likes.\n\nFound nowhere but the cesspit. Sweet leg meat, if you can get it out of the legs. Found nowhere but the wishing floor, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Grubber</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PennyTurtle</defName>
+    <label>penny turtle</label>
+    <description>A huge old turtle whose shell is paved with coins, thousands of them, every one stuck there by a wish that came true. Very rarely it lumbers across the wishing floor, and where it walks, coins fall off it.\n\nFound nowhere but the cesspit. Rich, dark meat; the coins on its shell are worth more than the meal. Found nowhere but the wishing floor, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PennyTurtle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -8599,6 +8695,18 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WellBucket</defName>
+    <label>well bucket</label>
+    <description>An old wooden well bucket, iron-hooped, hanging on a rope that goes up out of sight into the dark above the wishing floor. Now and then the rope jerks, as if somebody far up had taken hold of it.\n\nA diver who waits by one may find that something has been let down in it, once.</description>
+    <passability>PassThroughOnly</passability>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WellBucket</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -8994,6 +9102,38 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Salt</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 618: the wishing floor -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Wishes</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitCoinFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitDarkSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>2</boulders>
+      <feature>OS_PitFeature_WellBucket</feature>
+      <features>22</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Wishes</defName>
+    <label>the wishing floor</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>11</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Wishes</li>
     </genSteps>
   </MapGeneratorDef>
 

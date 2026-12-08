@@ -156,6 +156,9 @@ namespace OpenSeas
             // ---- round 610
             new PitBiome(9, -1, "Salt", "the salt cathedral", "A nave cut out of a mountain of rock salt, white and rose, so high the roof is lost; pillars of salt in rows down it, some of them worn into the shapes of people, and a light coming up through the floor as if through a window. Nothing rots here. Nothing has, for a very long time.",
                 A("Fish_Pit_Saltfin", "Fish_Pit_HaliteCrab", "Fish_Pit_SaltSunfish"), A("Fish_Pit_PillarEel", "Fish_Pit_BrineShark", "Fish_Pit_CenserJelly")),
+            // ---- round 618
+            new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",
+                A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -313,6 +316,7 @@ namespace OpenSeas
             { "Underside", "Fish_Pit_EveningRay" },
             { "Kitchen", "Fish_Pit_StockpotTurtle" },
             { "Salt", "Fish_Pit_RoseRay" },
+            { "Wishes", "Fish_Pit_PennyTurtle" },
         };
 
         // The rare visitor of this place, or null.

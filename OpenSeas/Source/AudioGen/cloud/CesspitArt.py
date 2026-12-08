@@ -733,6 +733,22 @@ def _feature(kind, rnd):
             d.arc([hx - 30, hy + 8, hx + 30, hy + 48], 200, 340, fill=(190, 130, 130, 255), width=3)  # the shoulders
             d.line([(hx + 6, hy - 2), (hx + 11, hy)], fill=(170, 110, 110, 255), width=2)             # the face, turned
         d.ellipse([cx - w - 10, 184, cx + w + 10, 198], fill=(240, 220, 220, 255), outline=OUTLINE, width=3)
+    elif kind == 'WellBucket':
+        # round 618: an old wooden well bucket hanging on a rope out of the dark, iron-hooped, coins glinting in it
+        cx = rnd.randint(86, 114); by = rnd.randint(112, 132); sway = rnd.randint(-10, 10)
+        d.line([(cx + sway, 0), (cx, by - 40)], fill=OUTLINE, width=7); d.line([(cx + sway, 0), (cx, by - 40)], fill=(150, 120, 80, 255), width=4)   # the rope
+        d.arc([cx - 30, by - 52, cx + 30, by + 4], 200, 340, fill=(60, 60, 64, 255), width=4)          # the handle
+        wood = rnd.choice([(130, 92, 56), (112, 80, 50), (146, 104, 62)])
+        d.polygon([(cx - 30, by - 24), (cx + 30, by - 24), (cx + 24, by + 34), (cx - 24, by + 34)], fill=wood + (255,), outline=OUTLINE)
+        d.line([(cx - 30, by - 24), (cx + 30, by - 24), (cx + 24, by + 34), (cx - 24, by + 34), (cx - 30, by - 24)], fill=OUTLINE, width=4)
+        for y in (by - 10, by + 20): d.line([(cx - 28 + (y - by + 24) * 0.1, y), (cx + 28 - (y - by + 24) * 0.1, y)], fill=(70, 70, 76, 255), width=4)   # hoops
+        for x in range(-22, 24, 8): d.line([(cx + x, by - 22), (cx + x * 0.8, by + 32)], fill=tuple(max(0, v - 24) for v in wood) + (255,), width=1)
+        d.ellipse([cx - 30, by - 30, cx + 30, by - 18], fill=(40, 34, 30, 255), outline=OUTLINE, width=3)   # its mouth
+        for k in range(5):
+            x = cx + rnd.randint(-20, 20); d.ellipse([x - 4, by - 28, x + 4, by - 22], fill=rnd.choice([(230, 190, 80, 255), (200, 200, 210, 255), (120, 170, 130, 255)]))
+        for k in range(rnd.randint(14, 22)):                                                           # coins on the floor under it
+            x, y = rnd.randint(30, 170), rnd.randint(176, 196)
+            d.ellipse([x - 5, y - 3, x + 5, y + 3], fill=rnd.choice([(220, 180, 70, 255), (150, 110, 60, 255), (110, 160, 130, 255), (190, 190, 200, 255)]), outline=(60, 50, 30, 255))
     return im
 
 
@@ -1017,7 +1033,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket']
 
 def features():
     import os

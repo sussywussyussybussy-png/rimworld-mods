@@ -362,6 +362,9 @@ What it means for the build:
 - Squinting by day: a diver with the light-eater's eyes in bright surface sun works slower and is glad to go back down.
 - A glowing-dish menu board: the bar's sign lights up in the colour of whatever glowing dish is stocked most.
 - The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
+- Throwing a wish: a colonist at the surface beach throws a coin in, with a wish; dives later, a diver finds that same coin on the wishing floor, and the wish comes true, or does not.
+- The penny shark's stomach: butchered, it gives the coins it swallowed, and one has the colony's own wish on it.
+- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes.
 
 ## Done
 
@@ -989,3 +992,8 @@ The impresario gives a whole star for a plate nobody can see.
 ### Round 617, Unseen in the dark
 The light-eater's eyes on a dive (PitHunt.Watch, PitGlow.Unseen): at night on a cesspit layer, a diver who has eaten the light-eater's dish is as dark as the water, and the hunters on sight do not see them at all (they skip that diver; others they still see). Once a dive a message says who slipped past what (PitMapMemory.toldDark). Header notes in PitHunt.cs and PitGlow.cs.
 So a bar's light-eater dish is now also a dive's night ration: eat it before going down after dark.
+
+### Round 618, The wishing floor
+A new stratum below the unbottom, the wishing floor (key Wishes): every coin ever thrown down a well, ankle-deep (new terrain OS_PitCoinFloor), with old well buckets hanging down on ropes out of the dark (new feature OS_PitFeature_WellBucket, pass-through, with its own art), 11 degrees.
+By day: coinfish, bucket crab, rope eel. At night: wish jelly, penny shark (hunts divers, 2 to 6), coin grubber. The rare visitor is the penny turtle, its shell paved with coins. All seven with art, map sprites and tasting notes.
+New PitWishes.cs: a diver standing still on the coins now and then scoops up a handful of silver (eight a dive) and reads the wish scratched on one (sixteen wishes); keeping it is a -2 thought (psychopaths do not mind). A diver waiting by a hanging bucket finds something let down in it, once a bucket: a ring's worth of gold, herbs "for whoever is sick down there", a bottle with a note (the round 604 bottles), a warm meal, a falling pearl, or a purse thrown away on purpose.

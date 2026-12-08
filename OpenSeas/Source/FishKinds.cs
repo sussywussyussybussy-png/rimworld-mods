@@ -427,6 +427,13 @@ namespace OpenSeas
                 case "Fish_Pit_BrineShark": return T(1.2f, 2.0f, 3.2f, 1, 2, true, 0.9f, 15f, FishGrade.Harpoon, "A salt-pink, rough-skinned shark whose bite cures what it touches, hunting divers in the salt cathedral at night.");
                 case "Fish_Pit_CenserJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A round red-glowing jelly that swings on a thread at night in the salt cathedral, trailing sweet smoke.");
                 case "Fish_Pit_RoseRay": return T(2.2f, 3.4f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great dark ray set with panes of red and gold like a church window, very rarely in the salt cathedral.");
+                case "Fish_Pit_Coinfish": return T(0.06f, 0.35f, 2.4f, 4, 10, false, 0f, 1f, FishGrade.Blade, "A slim fish as golden as a new coin that flickers in shoals over the wishing floor by day.");
+                case "Fish_Pit_BucketCrab": return T(0.3f, 0.8f, 0.8f, 2, 5, false, 0.1f, 4f, FishGrade.Blade, "A broad crab with a back like the bottom of a wooden well bucket, on the wishing floor by day.");
+                case "Fish_Pit_RopeEel": return T(0.5f, 1.5f, 1.5f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A brown eel twisted like old well rope that hangs down out of the dark over the wishing floor by day.");
+                case "Fish_Pit_WishJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A clear jelly carrying a coin up off the wishing floor at night.");
+                case "Fish_Pit_PennyShark": return T(1.1f, 1.9f, 3.2f, 1, 2, true, 0.9f, 14f, FishGrade.Harpoon, "A verdigris-green shark that swallows coins and hunts divers on the wishing floor at night.");
+                case "Fish_Pit_Grubber": return T(0.3f, 0.8f, 1.0f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A long-legged grey crab that turns the wishing floor's coins over at night and keeps some.");
+                case "Fish_Pit_PennyTurtle": return T(2.0f, 3.0f, 0.5f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A huge turtle whose shell is paved with coins, very rarely on the wishing floor.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen
