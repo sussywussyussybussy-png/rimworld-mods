@@ -261,7 +261,7 @@ namespace OpenSeas
                 if (s.role == Gourmand) { GiveTrait(p, "Gourmand"); s.purse = Diners.Wealthy; }
                 if (s.role == Creep) GiveTrait(p, "CreepyBreathing");
                 if (s.role == Psychopath) GiveTrait(p, "Psychopath");
-                if (s.role == Whim) s.whim = PickWhim(bar);
+                if (s.role == Whim) s.whim = BarMenu.DietDef(p, PickWhim(bar));     // DIET RULES (BarMenu.cs)
                 said = p.LabelShort + " has come in off the night road to " + bar.Label + ".";
                 if (s.role == Whim && s.whim != null) said += " They want the " + s.whim.label + ", and nothing else will do.";
                 else if (s.role == Gourmand) said += " They look over the bar as if they have eaten in better.";
