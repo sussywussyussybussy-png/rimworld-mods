@@ -617,6 +617,27 @@ def _feature(kind, rnd):
         for k in range(rnd.randint(2, 4)):              # a fallen egg or two in the silt
             fx = rnd.randint(30, 170); r = rnd.randint(5, 9)
             d.ellipse([fx - r, 182 - r, fx + r, 182 + r], fill=(236, 236, 214, 200), outline=OUTLINE, width=2)
+    elif kind == 'Keel':
+        # the bottom of a boat floating on the upside-down sea, seen from below: planked hull, keel, oars dipping
+        cx, cy = rnd.randint(92, 108), rnd.randint(92, 108); L = rnd.randint(70, 86); W = rnd.randint(26, 34)
+        wood = rnd.choice([(120, 84, 52), (98, 72, 50), (136, 96, 60), (70, 90, 110)])
+        dark = tuple(int(v * 0.7) for v in wood)
+        if rnd.random() < 0.7:
+            for s_ in (-1, 1):
+                ox = cx + rnd.randint(-10, 10)
+                d.line([(ox, cy + s_ * W * 0.6), (ox + rnd.randint(-14, 14), cy + s_ * (W + 40))], fill=OUTLINE, width=8)
+                d.line([(ox, cy + s_ * W * 0.6), (ox + rnd.randint(-14, 14), cy + s_ * (W + 40))], fill=(200, 170, 120, 255), width=4)
+        hull = [(cx - L, cy)] + [(cx - L + t * 2 * L / 12.0, cy - W * math.sin(math.pi * t / 12.0) ** 0.6) for t in range(1, 12)] + [(cx + L, cy)] \
+             + [(cx + L - t * 2 * L / 12.0, cy + W * math.sin(math.pi * t / 12.0) ** 0.6) for t in range(1, 12)]
+        d.polygon(hull, fill=wood + (255,), outline=OUTLINE)
+        for k in (-2, -1, 1, 2):
+            pts = [(cx - L + t * 2 * L / 12.0, cy + k * W * 0.3 * math.sin(math.pi * t / 12.0) ** 0.6) for t in range(0, 13)]
+            d.line(pts, fill=dark + (255,), width=2)
+        d.line([(cx - L + 4, cy), (cx + L - 4, cy)], fill=OUTLINE, width=7); d.line([(cx - L + 6, cy), (cx + L - 6, cy)], fill=dark + (255,), width=4)
+        for k in range(rnd.randint(4, 9)):          # barnacles and weed on the bottom
+            bx = cx + rnd.randint(-L + 16, L - 16); by = cy + rnd.randint(-W + 10, W - 10)
+            d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=(220, 220, 200, 255), outline=OUTLINE)
+        d.line([(cx + L - 20, cy + 4), (cx + L - 8, cy + 30)], fill=(80, 140, 80, 255), width=3)
     return im
 
 
@@ -810,7 +831,7 @@ def imagine_icon():
         d.arc([x, 38, x + 10, 60], 300, 60, fill=(110, 80, 190, 255), width=2)
     im.save(OUT + 'Imagine.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel']
 
 def features():
     import os

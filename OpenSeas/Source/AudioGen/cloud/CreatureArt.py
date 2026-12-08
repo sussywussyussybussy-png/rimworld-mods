@@ -1568,6 +1568,15 @@ EGG_WARDEN = dict(skin=C('6a6e72'), belly=C('d8dadc'), whorl=True)
 SCALE['Fish_Pit_EggMother'] = 0.36
 EGG_MOTHER = dict(skin=C('e4dccc'), belly=C('f6f2ea'), spot=C('c0a468'))
 
+# ---- the upside-down sea (round 597)
+UPSIDE_CATFISH = dict(skin=C('6a5034'), belly=C('2a2018'), fin=C('5a4430'), spots=C('2a2018'))
+BLUE_DRAGON = dict(body=C('c8d8e8'), cerata=C('2050c0'), tip=C('80b0ff'), edge=C('1a2a60'))
+BLUE_BUTTON = dict(bell=C('2a70e0', 220), thread=(80, 160, 255, 170), arm=C('3a90f0', 200), canal=(200, 230, 255, 220), gonad=(40, 80, 200, 230), core=C('e0f0ff'))
+CASSIOPEA = dict(bell=C('c0a880', 210), thread=(140, 200, 160, 150), arm=C('6a9a70', 220), canal=(220, 240, 200, 200), gonad=(90, 150, 210, 220), core=C('f0f0e0'))
+KEEL_SHARK = dict(skin=C('e8ecf0'), belly=C('2a3440'))
+MOON_GAZER = dict(skin=C('b8c4cc'), belly=C('e8eef2'), fin=C('98a4ac'), dome=C('e0f4ff', 120), eye=C('f8f0b0'))
+EVENING_RAY = dict(skin=C('e08068'), belly=C('8a5aa0'), spot=C('f8c860'), glow=C('ffb060'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1813,6 +1822,13 @@ ALL = {
     'Fish_Pit_BroodEel': (lambda p: rimeserpent(p, False, **BROOD_EEL), lambda p: rimeserpent(p, True, **BROOD_EEL)),
     'Fish_Pit_EggWarden': (lambda p: shark_top(p, **EGG_WARDEN), lambda p: shark_side(p, **EGG_WARDEN)),
     'Fish_Pit_EggMother': (lambda p: mola_top(p, **EGG_MOTHER), lambda p: mola_side(p, **EGG_MOTHER)),
+    'Fish_Pit_UpsideDownCatfish': (lambda p: bonyfish_top(p, **UPSIDE_CATFISH), lambda p: bonyfish_side(p, **UPSIDE_CATFISH)),
+    'Fish_Pit_BlueDragon': (lambda p: nudibranch_top(p, **BLUE_DRAGON), None),
+    'Fish_Pit_BlueButton': (lambda p: lanternjelly_top(p, **BLUE_BUTTON), lambda p: lanternjelly_side(p, **BLUE_BUTTON)),
+    'Fish_Pit_CassiopeaJelly': (lambda p: lanternjelly_top(p, **CASSIOPEA), lambda p: lanternjelly_side(p, **CASSIOPEA)),
+    'Fish_Pit_KeelShark': (lambda p: shark_top(p, **KEEL_SHARK), lambda p: shark_side(p, **KEEL_SHARK)),
+    'Fish_Pit_MoonGazer': (lambda p: bonyfish_top(p, **MOON_GAZER), lambda p: bonyfish_side(p, **MOON_GAZER)),
+    'Fish_Pit_EveningRay': (lambda p: ray_top(p, **EVENING_RAY), None),
 }
 
 def render(name):

@@ -400,6 +400,13 @@ namespace OpenSeas
                 case "Fish_Pit_BroodEel": return T(0.8f, 1.8f, 2.0f, 1, 3, false, 0.6f, 6f, FishGrade.Harpoon, "A pale red-banded eel that coils around the egg orchard's eggs by night and bites to keep them.");
                 case "Fish_Pit_EggWarden": return T(1.6f, 2.6f, 3.6f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A grey shark with whorled cheeks that guards the egg orchard by night and hunts whatever is near the eggs.");
                 case "Fish_Pit_EggMother": return T(3.0f, 4.5f, 0.6f, 1, 1, false, 0f, 6f, FishGrade.Harpoon, "A house-sized pale fish with eggs stuck all over her like beads, drifting very rarely through the egg orchard.");
+                case "Fish_Pit_UpsideDownCatfish": return T(0.1f, 0.5f, 2.0f, 3, 8, false, 0f, 2f, FishGrade.Blade, "A small spotted catfish that swims belly-up, the right way up for the upside-down sea, by day.");
+                case "Fish_Pit_BlueDragon": return T(0.02f, 0.3f, 0.8f, 2, 6, false, 0f, 2f, FishGrade.Blade, "A finger-long blue and silver sea slug that floats belly-up on the upside-down sea by day, and stings.");
+                case "Fish_Pit_BlueButton": return T(0.03f, 0.3f, 0.4f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A coin-sized blue disc with a tentacle fringe, drifting on the upside-down sea by day.");
+                case "Fish_Pit_CassiopeaJelly": return T(0.2f, 0.7f, 0.4f, 2, 6, false, 0f, 2f, FishGrade.Blade, "A jelly that lies on its back with its frilled arms up, on the upside-down sea by night.");
+                case "Fish_Pit_KeelShark": return T(1.4f, 2.4f, 3.8f, 1, 2, true, 0.85f, 11f, FishGrade.Harpoon, "A shark that swims belly-up and comes up out of the dark below to hunt divers on the upside-down sea at night.");
+                case "Fish_Pit_MoonGazer": return T(0.3f, 0.8f, 1.6f, 1, 4, false, 0f, 3f, FishGrade.Blade, "A silver fish with great upturned eyes that hangs head-down all night on the upside-down sea, gazing below.");
+                case "Fish_Pit_EveningRay": return T(2.2f, 3.4f, 1.2f, 1, 1, false, 0.1f, 6f, FishGrade.Harpoon, "A great sunset-coloured ray that turns the upside-down sea golden and thickens its falling bubbles, very rarely.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

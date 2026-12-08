@@ -293,6 +293,19 @@ namespace OpenSeas
             else h.Severity += add;
         }
 
+        // A breath caught on a layer (the upside-down sea's falling bubbles, PitUnderside, round 597): some of the air
+        // used comes back. False if they had none to get back (or breathe water).
+        public static bool Gulp(Pawn p, float amount)
+        {
+            Defs();
+            if (p == null || p.health == null || breathDef == null || Breathes(p)) return false;
+            Hediff b = p.health.hediffSet.GetFirstHediffOfDef(breathDef);
+            if (b == null || b.Severity < amount * 0.5f) return false;
+            b.Severity -= amount;
+            if (b.Severity <= 0.001f) p.health.RemoveHediff(b);
+            return true;
+        }
+
         // Out of the cesspit's layers: breath comes back at once.
         public static void Breathe(Pawn p)
         {

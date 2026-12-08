@@ -3,7 +3,8 @@
 // dive, so what is here lasts one dive: the tooth hermits a diver has been beside and the clockwork snails' countdowns
 // (PitTricks), how long each diver has looked at the mosaics (PitTricks), the sextons' heap (PitTidy), the edge the
 // snow crabs march to tonight (PitMarch), whether the triggerfish have been explained (PitScars), and the egg orchard's
-// hatchlings, how long each has been about and how many have grown up (PitOrchard, round 595). C# 5.
+// hatchlings, how long each has been about and how many have grown up (PitOrchard, round 595); and on the upside-down sea, how long
+// each diver has gazed with the moon-gazers and whether the falling bubbles have been explained (PitUnderside, 597). C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -21,6 +22,8 @@ namespace OpenSeas
         public IntVec3 marchTo = IntVec3.Invalid;                           // the snow crabs' edge tonight
         public int marchNight = -1;
         public Dictionary<int, int> hatched = new Dictionary<int, int>();   // the egg orchard's hatchlings: first seen tick (round 595)
+        public Dictionary<int, int> gazed = new Dictionary<int, int>();     // the upside-down sea: steps by the moon-gazers, or -1 (round 597)
+        public bool toldBubbles;
         public int grown;                                                   // how many of them have grown up this dive
 
         public PitMapMemory(Map map) : base(map) { }
@@ -40,12 +43,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref marchNight, "osMarchNight", -1);
             Scribe_Collections.Look(ref hatched, "osHatched", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref grown, "osGrown", 0);
+            Scribe_Collections.Look(ref gazed, "osGazed", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref toldBubbles, "osToldBubbles", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tried == null) tried = new List<int>();
                 if (ticking == null) ticking = new Dictionary<int, int>();
                 if (looked == null) looked = new Dictionary<int, int>();
                 if (hatched == null) hatched = new Dictionary<int, int>();
+                if (gazed == null) gazed = new Dictionary<int, int>();
             }
         }
     }

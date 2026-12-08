@@ -668,6 +668,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_MoonBelow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the moon below</label>
+        <description>I looked down into the dark with the silver fish for a long time, the way it does, and then there was a moon down there. A real one, and full. I don't care what anyone says.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -5701,6 +5713,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UpsideDownCatfish</defName>
+    <label>upside-down catfish</label>
+    <description>A small brown catfish with dark spots that swims belly-up, as catfish in some rivers of the old world did. Everywhere else in the cesspit it would look wrong. In the upside-down sea it is the only fish swimming the right way up, and it seems to know it.\n\nFound nowhere but the cesspit. Sweet, muddy, and good fried. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UpsideDownCatfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlueDragon</defName>
+    <label>blue dragon</label>
+    <description>A sea slug no longer than a finger, silver and deep blue, with fingered wings, that floats belly-up against the underside of the sea by day and eats the blue buttons. It keeps their stings for its own: a diver who picks one up barehanded will remember it.\n\nFound nowhere but the cesspit. Eaten in a pinch of salt, sting and all; the tongue goes numb for an hour. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlueDragon</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlueButton</defName>
+    <label>blue button</label>
+    <description>A disc of blue the size of a coin, with a fringe of blue tentacles, that hangs from the underside of the sea by day in great drifts, like buttons spilled on a floor.\n\nFound nowhere but the cesspit. Crunchy, like a cracker that tastes of the sea. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlueButton</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CassiopeaJelly</defName>
+    <label>upside-down jelly</label>
+    <description>A jelly that lies on its back on the floor at night, its frilled arms in the air and its bell pulsing, as it would on the floor of any shallow sea. But here the floor is the sea's surface, so it lies there looking down into the dark where the bottom should be.\n\nFound nowhere but the cesspit. Sliced thin, it is crisp, and tastes faintly of mushrooms. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CassiopeaJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KeelShark</defName>
+    <label>keel shark</label>
+    <description>A shark that swims on its back, its white belly up and its dark back down towards the dark, so that from where the divers walk it is the colour of the sea. It hunts them at night, coming up out of the black below.\n\nFound nowhere but the cesspit. Firm and pale; it eats much like any shark, which is a relief. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeelShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonGazer</defName>
+    <label>moon-gazer</label>
+    <description>A silver fish with great round upturned eyes, that hangs head-down in the water all night looking into the black below, as if there were a moon down there. Some divers have looked down with it, a long while, and say that after a while there is.\n\nFound nowhere but the cesspit. Mild and silver, best poached; the eyes are the treat. Found nowhere but the upside-down sea, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonGazer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EveningRay</defName>
+    <label>evening ray</label>
+    <description>A great ray the colour of a sunset, rose and gold above and violet beneath, that comes very rarely to the upside-down sea. While it is there the whole sea goes golden, the light comes from below like evening, and the falling bubbles come down thick as rain.\n\nFound nowhere but the cesspit. Sweet, faintly smoky, and warm in the mouth long after; diners say it tastes like the end of a good day. Found nowhere but the upside-down sea, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EveningRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>330.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -7762,6 +7858,17 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Keel</defName>
+    <label>keel of a boat</label>
+    <description>The bottom of a boat, floating on the upside-down sea with its keel down towards the divers: planked, barnacled, its oars sometimes dipping through. Nobody is in it. Nobody can get up into it either: there is no up, here, to get to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Keel</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -8025,6 +8132,39 @@
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Orchard</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Underside</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitUnderside</floor>
+      <driftHigh>OS_PitCloudSilt</driftHigh>
+      <driftLow>OS_PitMirror</driftLow>
+      <rock>Limestone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Keel</feature>
+      <features>14</features>
+      <featureCluster>1</featureCluster>
+      <plant>OS_PitPlant_BellKelp</plant>
+      <plantPatches>4</plantPatches>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Underside</defName>
+    <label>the upside-down sea</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Underside</li>
     </genSteps>
   </MapGeneratorDef>
 

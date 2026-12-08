@@ -1,7 +1,8 @@
 // STINGS (round 572). The cesspit's jellies sting a diver who brushes against one (within a cell): OS_PitSting, a
 // hediff that hurts and, worse, clouds the head and the breath, and fades over about a day. How much depends on who:
 // the box jelly worst by far, then the man o' war, the lion's mane, the ghost net and the rain jelly. A diver is stung
-// by the same one at most every half hour or so.
+// by the same one at most every half hour or so. Round 597: the blue dragon too, sharper than a lion's mane, with the
+// blue buttons' stings it keeps for its own.
 //  - THE GHOST NET also TANGLES (round 572): a diver it catches is held a few seconds, unless another diver is beside
 //    them to cut them out.
 // Not tested in the game. C# 5.
@@ -19,6 +20,7 @@ namespace OpenSeas
         {
             { "Fish_Pit_BoxJelly", 0.5f }, { "Fish_Pit_ManOWar", 0.35f }, { "Fish_Pit_LionsMane", 0.2f },
             { "Fish_Pit_GhostNet", 0.15f }, { "Fish_Pit_RainJelly", 0.08f },
+            { "Fish_Pit_BlueDragon", 0.25f },      // round 597: it keeps the stings of the blue buttons it eats
         };
         public const int Again = 1250;          // the same jelly, the same diver: not again for half an hour
         public const int TangleTicks = 300, CutOutTicks = 60;

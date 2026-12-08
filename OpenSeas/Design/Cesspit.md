@@ -316,6 +316,9 @@ What it means for the build:
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).
 - A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
+- Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).
+- Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.
+- Egg orchard: picking an egg tree for pit eggs (OS_PitEggs already exists as an ingredient), at the risk of a brood eel's bite.
 
 ## Done
 
@@ -826,3 +829,12 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 ### Round 596, Reviewers ask for the rare ones; Bank's bounty streak
 - A reviewer asks for a rare dish (PitFeast.RareAsk, called from Reviewers.PickDish). When a reviewer writes ahead to a bar whose map has the meat of a cesspit rare in store, half the time they ask for that rare's sea specialty instead of what their paper usually asks for. It is never the drifting eye's dish, and only ever something the reviewer would eat. The booking letter says word has got about. Served it, they score it the usual half star for getting what they wrote ahead for, plus the rare dish's star from round 592.
 - Bank's bounty streak (PitBounty): each ordinary bounty brought in one after another pays 10% more than the last, up to 50% more at six in a row. From three in a row, Bank asks for the next one after a day instead of three. A bounty Bank gives up on ends the streak, and the letter says how long it was. Rare bounties neither count towards it nor break it. The Pit Log's window shows the streak and the pay with the streak included, and the bounty letter gives both prices.
+
+### Round 597, The upside-down sea: an eighth stratum, where the bubbles fall
+- An eighth stratum below the unbottom: **the upside-down sea**. The floor is the underside of the sea's own surface: bright, rippling and walkable, a new terrain with drifts of foam (cloud silt) and mirror floor. The keels of boats float on it, seen from below: a new feature, three art variants, with barnacles and sometimes oars. It is 18°C. Bubbles fall here instead of rising.
+- By day: upside-down catfish (a real fish that swims belly-up, the only one here the right way up), blue dragons (real: a silver-and-blue sea slug that eats blue buttons and keeps their stings) and blue buttons (real: coin-sized blue discs in drifts).
+- By night: upside-down jellies (real: Cassiopea, lying on their backs), keel sharks (swimming belly-up and coming up out of the dark below to hunt divers; they see 2 cells by day and 7 by night) and moon-gazers (silver fish hanging head-down, staring into the dark below).
+- The rare is **the evening ray**, a sunset-coloured ray that turns the whole sea golden.
+- The bubbles fall (PitUnderside.cs): each 250 ticks, each of the colony's pawns on the layer has one chance in twelve of catching a falling bubble, which gives back 3% of their used air (CesspitBody.Gulp, new). A message explains it the first time on a dive. While the evening ray is there, the bubbles fall twice as thick.
+- The moon below: at night, a diver who stays within 3 cells of a moon-gazer for about an hour in total sees a moon down in the dark ("saw the moon below", +5 for a day), once a dive.
+- The blue dragon stings (PitStings), at 0.25, between the man o' war and the lion's mane.
