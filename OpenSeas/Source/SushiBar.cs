@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// STOLEN LUCK (stolenCoin; Pocket from Finished for the rival's diner; CoinForSale from BarTick). The rival's
+// paid diner (A RIVAL'S DINER) now and then (one visit in two) tries to pocket the framed coin hanging within six
+// cells of the bar. A host at their post may catch them at it: more likely the better their eyes and the higher
+// their Social skill (three in ten, and three more in a hundred for each level, times their sight). Caught, the
+// coin stays and a message says so. Not caught, the coin is gone, and a message says it is missing. It turns up
+// again in the packs of the next trader who comes onto this map (a pawn trader of another faction), for sale
+// with their other goods: a message says who has it. Buying it back and hanging it again brings its luck back.
+//
 // WALL OF FIRSTS (framedFirsts; FrameFirst after the plate is paid; CompFramedFirst on OS_FramedFirst;
 // BarProgress.Frames). Other firsts are framed too, once each for each bar, like the good-luck coin: the first
 // five-star review (a clipping), the first plate eaten by the critic (the critic's card) and the first banquet
@@ -4344,6 +4352,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref grownUntil, "grownUntil", -1);
             Scribe_Values.Look(ref grownBy, "grownBy");
             Scribe_Values.Look(ref framedFirsts, "framedFirsts");
+            Scribe_Deep.Look(ref stolenCoin, "stolenCoin");
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (grownNames == null) grownNames = new List<string>(); if (grownYears == null) grownYears = new List<int>(); if (grownYears.Count != grownNames.Count) { grownNames.Clear(); grownYears.Clear(); } }
@@ -5822,6 +5831,48 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // STOLEN LUCK
+        public Thing stolenCoin;
+        void Pocket(Pawn diner)
+        {
+            if (stolenCoin != null || !Rand.Chance(0.5f)) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_LuckCoin");
+            if (def == null) return;
+            Thing coin = null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(Position, BarProgress.DecorRadius)) { coin = all[i]; break; }
+            if (coin == null) return;
+            if (HostAtPost && host != null && host.health != null && host.health.capacities != null)
+            {
+                float sight = host.health.capacities.GetLevel(PawnCapacityDefOf.Sight);
+                int social = host.skills == null ? 0 : host.skills.GetSkill(SkillDefOf.Social).Level;
+                if (Rand.Chance(Mathf.Clamp01((0.3f + 0.03f * social) * sight)))
+                {
+                    MoteMaker.ThrowText(host.DrawPos, Map, "Caught them at it", new Color(1f, 0.85f, 0.6f), 4f);
+                    Messages.Message(host.LabelShort + " saw " + diner.LabelShort + " reach for the framed coin by " + Label + " and stopped them with a look. The coin stays where it hangs.", new LookTargets(host), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+            }
+            IntVec3 was = coin.Position;
+            coin.DeSpawn();
+            stolenCoin = coin.def.Minifiable ? (Thing)MinifyUtility.MakeMinified(coin) : coin;
+            Messages.Message("The framed coin by " + Label + " is gone from where it hung. " + diner.LabelShort + " was sitting nearest it, and has left.", new LookTargets(was, Map), MessageTypeDefOf.NegativeEvent, false);
+        }
+        void CoinForSale(int now)
+        {
+            if (stolenCoin == null || now % 2500 >= 250) return;
+            IReadOnlyList<Pawn> all = Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p.trader == null || p.trader.traderKind == null || p.Faction == null || p.Faction == Faction.OfPlayer || p.inventory == null || p.Dead || p.Downed) continue;
+                Thing coin = stolenCoin;
+                stolenCoin = null;
+                if (!p.inventory.innerContainer.TryAdd(coin)) { stolenCoin = coin; return; }
+                Messages.Message(p.LabelShort + ", trading for " + p.Faction.Name + ", has a framed coin among their goods, and it is the one taken from " + Label + ". It can be bought back.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
         // WALL OF FIRSTS
         public int framedFirsts;        // bits: 1 the first five stars, 2 the critic's card, 4 the first banquet
         static readonly string[] firstKinds = { "the first five-star review", "the critic's card", "the menu of the first banquet" };
@@ -7120,6 +7171,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { CoinForSale(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stolen coin for sale: " + e, 81223831); }
             try { CatGift(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a present from the cat: " + e, 81223821); }
             try { Choir(now); }
@@ -10534,6 +10587,7 @@ namespace OpenSeas
             stars = Mathf.Clamp(Mathf.Round(stars * 2f) / 2f, 1f, 5f);
             bool rival = Rival.Is(diner);
             if (rival) { stars = 1f; why = ", and complained from the first bite to the last"; }
+            if (rival && !feast) { try { Pocket(diner); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stolen luck: " + e, 81223830); } }      // STOLEN LUCK
             if (feast) { banquetStars += stars; banquetPlates++; }
             if (FestivalNow) { int fcount = FestivalDish(def) ? 2 : 1; festivalStars += stars * fcount; festivalPlates += fcount; }
             try
@@ -11400,6 +11454,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (stolenCoin != null) sb.AppendLine("The framed coin was stolen: it will turn up with the next trader to come here.");
             if (GrownHere) sb.AppendLine(grownBy + "'s grown cat is in a basket on the counter: a quarter star on every plate tonight.");
             if (giftAt.IsValid && GiftLying() != null) sb.AppendLine("A dead rat lies on the floor, the cat's present: half a star off every plate until it is cleaned up.");
             if (boxSilver > 0) sb.AppendLine("In the strongbox: " + boxSilver + " silver (emptied at closing).");
