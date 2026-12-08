@@ -431,6 +431,9 @@ What it means for the build:
 - The bath matron: while she is on the layer, nothing in the bathhouse hunts (she keeps order), and a diver who soaks in her sight is scrubbed so clean it is a mood for days.
 - Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
 - Bath salts: the soapfish's lather, scraped off and dried, a bath additive for the colony's own baths (a joy item, or a hot spring on the beach).
+- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
+- Bath salts: the soapfish's lather, scraped off and dried, a joy item for the colony's own baths.
+- The towel ray's hug: a diver coming out of a pool with a towel ray near is wrapped and warmed (cold and wet no longer count against them for a while).
 
 ## Done
 
@@ -1154,3 +1157,7 @@ A colonist who fell on a layer and was left there has their weapon taken off the
 A new stratum below the unbottom, the drowned bathhouse (key Bath): a bathhouse bigger than a town, tiled green and white, round deep pools in rows. Bathhouse tiles (new terrain OS_PitBathTile), 26 degrees, and 22 hot pools (new feature OS_PitFeature_HotPool, softly lit, with art: a tiled rim, a brass rail, a plughole, steam).
 By day: soapfish, loofah crab, towel ray. At night: steam eel, scald shark (hunts divers, 2 to 6), plug snail. The rare visitor is the bath matron, a vast whiskered grey seal. All seven with art, map sprites and tasting notes.
 New PitBath.cs: by day a diver standing in or beside a pool soaks: every open injury heals a little each look (permanent scars aside), and "a hot bath at the bottom of the sea" (+5 for half a day), with a message the first time. At night the pools are cold and do nothing (a message the first time).
+
+### Round 641, The bath matron
+The bath matron (PitBath.Matron, Order, Behave; PitHunt.Watch): while the bath matron is on the drowned bathhouse, alive and up, she keeps order. Nothing turns on a diver (hunting stops, as for the pacemaker jelly), and anything already hunting gives it up and behaves, with a message the first time.
+A diver soaking in a hot pool within eight steps of her, in sight, is scrubbed by her (scrubbed by the bath matron, +6 for three days, in place of the plain hot bath). Her description says so.

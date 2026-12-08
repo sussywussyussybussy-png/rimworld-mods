@@ -148,6 +148,7 @@ namespace OpenSeas
                 if (pm != null && !pm.Dead && pm.Spawned && pm.Fish != null && pm.Fish.defName == "Fish_Pit_PacemakerJelly") return;
             }
             if (PitChoir.Hushed(map)) return;        // the bone choir is singing (round 599)
+            if (PitBath.Order(map)) return;          // the bath matron keeps order (round 641)
             bool night = PitBiomes.NightNow();
             var turned = new List<Pawn>();
             for (int i = 0; i < all.Count; i++)

@@ -1020,6 +1020,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Scrubbed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>scrubbed by the bath matron</label>
+        <description>I was soaking in a hot pool at the bottom of the sea when an enormous old seal came over and scrubbed me, behind the ears and everything, with a loofah crab, very firmly, and then looked at me until I said thank you. I have never been so clean.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6808,7 +6820,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BathMatron</defName>
     <label>bath matron</label>
-    <description>A vast old grey seal, whiskered and spotted, that very rarely heaves herself through the drowned bathhouse, checking the water's heat with one flipper and the bathers with a long look. Everything in the place behaves while she is there.\n\nFound nowhere but the cesspit. Rich, dark and warming; there is a great deal of her. Found nowhere but the drowned bathhouse, very rarely, below the unbottom.</description>
+    <description>A vast old grey seal, whiskered and spotted, that very rarely heaves herself through the drowned bathhouse, checking the water's heat with one flipper and the bathers with a long look. Everything in the place behaves while she is there: nothing hunts in her bathhouse, and a diver who soaks in her sight gets scrubbed.\n\nFound nowhere but the cesspit. Rich, dark and warming; there is a great deal of her. Found nowhere but the drowned bathhouse, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BathMatron</texPath>
     </graphicData>
