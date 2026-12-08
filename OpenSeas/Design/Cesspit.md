@@ -232,6 +232,8 @@ What it means for the build:
 - The magma wyrm's bite sets a diver's suit smouldering (a small burn hediff, put out by surfacing).
 - The deep angler's lure really leads divers on: at night a diver not on a tether drifts a cell toward a lure in sight.
 - The coelacanth as a museum piece: a stuffed one for the pit bar's wall, a big beauty bonus.
+- A sea otter that is killed or tamed sometimes drops the pearl it was keeping.
+- The sperm whale and the kraken fight when both are in the layer at dawn: a short battle a diver can watch, and pick over afterwards.
 
 ## Done
 
@@ -466,3 +468,10 @@ The glowing curtain gets the chain siphon by day, a ship-long string of lit bell
 The brine lake gets the coelacanth by day. By night it gets the goblin shark, which hunts divers.
 The sponge cathedral gets the sea pig by day, herds of them. By night it gets the deep angler, which hunts divers with its lure.
 Art: three new body plans. A general bony fish has options for lobed fins, a lure with needle jaws, or a clear dome. There is also a siphonophore chain and a sea pig.
+
+### Round 549, Second creatures for the graveyard, the kraken's garden and the pearls
+A second day creature and a second night creature for layer 6's deep biomes, all drawn.
+The ship graveyard gets the goliath grouper by day, one to a wreck. By night it gets the wreck wraith, a nearly see-through ray with blue lights.
+The kraken's garden gets the sperm whale by day, which hunts the kraken's young. By night it gets the colossal squid, which hunts divers.
+The pearl beds get the sea otter by day, which keeps the pearls. By night they get the oarfish, a street-long silver ribbon with a red mane.
+Art: a new squid body plan with eight arms, two clubbed tentacles and an option for hooks. The whale can now have round sucker scars.

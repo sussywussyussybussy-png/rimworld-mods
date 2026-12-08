@@ -316,7 +316,7 @@ def kelpseal_top(p, fur=None, belly=None, spot=None):
         p.line([(s * 0.04, 0.74), (s * 0.18, 0.8)], (240, 236, 220, 230), 4)
         p.line([(s * 0.04, 0.76), (s * 0.16, 0.86)], (240, 236, 220, 230), 4)
 
-def mourningwhale_side(p, skin=None, belly=None, stars=None, tusk=None, mottle=None, plain=False, patch=None, dorsal=False):
+def mourningwhale_side(p, skin=None, belly=None, stars=None, tusk=None, mottle=None, plain=False, patch=None, dorsal=False, scars=None):
     # the mourning whale, from the side: slate and white, a long white fin, pale streaks from its eye like tears
     skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(-0.76, -0.02), (-0.98, -0.16), (-0.93, -0.03), (-0.99, 0.08), (-0.76, 0.03)], skin, rim=0.05)
@@ -337,6 +337,12 @@ def mourningwhale_side(p, skin=None, belly=None, stars=None, tusk=None, mottle=N
         p.dot(-0.05, -0.2, 0.045, lit(skin, 0.2), d)
     p.part(body, skin, deco)
     p.part(tube(path(lambda t: (0.32 - 0.36 * t, 0.16 + 0.42 * t - 0.05 * t * t), 20), [0.07 * math.sin(math.pi * (0.2 + 0.8 * i / 19.0)) + 0.012 for i in range(20)]), belly, rim=0.05)
+    if scars:
+        for x, y in ((0.6, -0.14), (0.7, -0.06), (0.46, -0.2), (0.3, -0.18), (0.78, 0.0)):
+            p.dot(x, y, 0.03, scars, ol=None)
+            p.dot(x, y, 0.018, skin)
+        for x, y in ((0.0, -0.18), (-0.25, -0.14), (0.2, -0.2)):
+            p.line([(x, y), (x + 0.14, y + 0.05)], scars, 4)
     if dorsal:
         p.part([(-0.16, -0.22), (-0.06, -0.7), (0.06, -0.24)], skin, rim=0.05)
     elif not plain:
@@ -354,7 +360,7 @@ def mourningwhale_side(p, skin=None, belly=None, stars=None, tusk=None, mottle=N
             x = 0.92 + k * 0.065
             p.line([(x, -0.02 - 0.006 * k), (x + 0.03, 0.06 - 0.006 * k)], dim(tusk, 0.35), 5)
 
-def mourningwhale_top(p, skin=None, belly=None, stars=None, tusk=None, mottle=None, plain=False, patch=None, dorsal=False):
+def mourningwhale_top(p, skin=None, belly=None, stars=None, tusk=None, mottle=None, plain=False, patch=None, dorsal=False, scars=None):
     skin, belly = skin or C('3f4a5a'), belly or C('c9d0d8')
     p.part([(0, -0.74), (-0.36, -0.98), (-0.1, -0.9), (0, -0.82), (0.1, -0.9), (0.36, -0.98)], skin, rim=0.05)
     for s in (-1, 1):
@@ -372,6 +378,10 @@ def mourningwhale_top(p, skin=None, belly=None, stars=None, tusk=None, mottle=No
     p.part(body, skin, deco)
     if dorsal:
         p.part(ell(0, -0.05, 0.04, 0.2), dim(skin, 0.2), rim=0.05)
+    if scars:
+        for x, y in ((0.05, 0.6), (-0.06, 0.7), (0.07, 0.45), (-0.05, 0.3)):
+            p.dot(x, y, 0.028, scars)
+            p.dot(x, y, 0.016, skin)
     for s in (-1, 1):
         if not plain: p.line([(s * 0.13, 0.55), (s * 0.15, 0.4), (s * 0.17, 0.2)], (215, 225, 235, 200), 6)
     if stars:
@@ -1198,6 +1208,52 @@ BARRELEYE = dict(skin=C('2a2a30'), belly=C('4a4a52'), dome=C('d8f4ff', 90), eye=
 ANGLER = dict(skin=C('1e1a1e'), belly=C('2e2830'), lure=C('a0ffe0'), jaws=True, eye=C('d0d0ff'))
 GOBLIN_SHARK = dict(skin=C('d8a0a0'), belly=C('ecc8c8'), snout=True)
 
+# ---- a squid (round 549): a long mantle with fins at its point, an eye like a plate, eight arms and two longer
+# tentacles with clubs, all trailing forward
+def squid_side(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None):
+    for k in range(4):
+        y0 = 0.0 + (k - 1.5) * 0.04
+        pts = path(lambda t, k=k, y0=y0: (0.32 + 0.6 * t, y0 + (k - 1.5) * 0.06 * t + 0.05 * math.sin(t * 6 + k)), 16)
+        p.part(tube(pts, [0.05 - 0.04 * i / 15.0 for i in range(16)]), dim(arm, 0.08 * (k % 2)), rim=0.05)
+    for k in (-1, 1):
+        pts = path(lambda t, k=k: (0.32 + 0.74 * t, k * (0.06 + 0.14 * t) + 0.04 * math.sin(t * 5)), 20)
+        p.part(tube(pts, [0.025] * 18 + [0.06, 0.03]), arm, rim=0.05)
+        if hooks:
+            x, y = pts[-2]
+            for j in range(3):
+                p.line([(x - 0.06 + j * 0.04, y - 0.03), (x - 0.05 + j * 0.04, y + 0.03)], hooks, 3)
+    p.part([(-0.62, 0.0), (-0.98, -0.24), (-1.0, 0.0), (-0.98, 0.24)], dim(mantle, 0.1), rim=0.05)
+    def deco(d, p):
+        for x, y in ((-0.5, -0.04), (-0.3, -0.1), (-0.1, -0.06), (-0.2, 0.06), (0.05, 0.04), (-0.6, 0.06)):
+            p.dot(x, y, 0.03, lit(mantle, 0.2), d)
+    p.part(spindle(-0.96, 0.2, lambda t: 0.17 * hump(t, 0.7, 0.6) + 0.01, lambda t: 0.17 * hump(t, 0.7, 0.6) + 0.01), mantle, deco)
+    p.part(ell(0.26, 0.0, 0.13, 0.15), dim(mantle, 0.05))
+    p.eye(0.26, -0.03, 0.09, iris=(20, 20, 40, 255))
+
+def squid_top(p, mantle=C('a8302a'), arm=C('8a2420'), eye=C('f0f0d0'), hooks=None):
+    for k in range(8):
+        a = (k - 3.5) * 0.11
+        pts = path(lambda t, a=a: (math.sin(a) * (0.1 + 0.5 * t) + 0.03 * math.sin(t * 6 + a * 10), 0.36 + 0.5 * t), 14)
+        p.part(tube(pts, [0.045 - 0.035 * i / 13.0 for i in range(14)]), dim(arm, 0.08 * (k % 2)), rim=0.05)
+    for k in (-1, 1):
+        pts = path(lambda t, k=k: (k * (0.04 + 0.1 * t), 0.36 + 0.66 * t), 18)
+        p.part(tube(pts, [0.022] * 16 + [0.05, 0.025]), arm, rim=0.05)
+    for s in (-1, 1):
+        p.part([(0, -0.98), (s * 0.3, -0.72), (0, -0.56)], dim(mantle, 0.1), rim=0.05)
+    def deco(d, p):
+        for x, y in ((-0.05, -0.5), (0.06, -0.3), (-0.06, -0.1), (0.05, 0.1)):
+            p.dot(x, y, 0.03, lit(mantle, 0.2), d)
+    p.part(swapxy(spindle(-0.96, 0.3, lambda t: 0.16 * hump(t, 0.7, 0.6) + 0.01, lambda t: 0.16 * hump(t, 0.7, 0.6) + 0.01)), mantle, deco)
+    for s in (-1, 1):
+        p.eye(s * 0.13, 0.34, 0.06, iris=(20, 20, 40, 255))
+
+GOLIATH = dict(skin=C('6a5a3e'), belly=C('9a8a66'), spots=C('3e3426'))
+WRAITH = dict(skin=C('d8e8f0', 120), belly=C('f0f8ff', 100), spot=C('f8ffff', 140), glow=C('a0e0ff'))
+SPERM_WHALE = dict(skin=C('4a4a50'), belly=C('6a6a72'), plain=True, scars=C('d8d4cc'))
+COLOSSAL = dict(mantle=C('a8302a'), arm=C('8a2420'), hooks=C('f4f0e0'))
+SEA_OTTER = dict(fur=C('5a3e2a'), belly=C('c8b090'), spot=C('4a3220'))
+OARFISH = dict(body=C('d8dce4'), band=C('a8aeb8'), crest=C('e83a3a'), iris=C('202020'), spots=False)
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1282,6 +1338,12 @@ ALL = {
     'Fish_Pit_GoblinShark': (lambda p: shark_top(p, **GOBLIN_SHARK), lambda p: shark_side(p, **GOBLIN_SHARK)),
     'Fish_Pit_SeaPig': (None, seapig_side),
     'Fish_Pit_DeepAngler': (lambda p: bonyfish_top(p, **ANGLER), lambda p: bonyfish_side(p, **ANGLER)),
+    'Fish_Pit_GoliathGrouper': (lambda p: bonyfish_top(p, **GOLIATH), lambda p: bonyfish_side(p, **GOLIATH)),
+    'Fish_Pit_WreckWraith': (lambda p: ray_top(p, **WRAITH), None),
+    'Fish_Pit_SpermWhale': (lambda p: mourningwhale_top(p, **SPERM_WHALE), lambda p: mourningwhale_side(p, **SPERM_WHALE)),
+    'Fish_Pit_ColossalSquid': (lambda p: squid_top(p, **COLOSSAL), lambda p: squid_side(p, **COLOSSAL)),
+    'Fish_Pit_SeaOtter': (lambda p: kelpseal_top(p, **SEA_OTTER), lambda p: kelpseal_side(p, **SEA_OTTER)),
+    'Fish_Pit_Oarfish': (lambda p: rimeserpent(p, False, **OARFISH), lambda p: rimeserpent(p, True, **OARFISH)),
 }
 
 def render(name):

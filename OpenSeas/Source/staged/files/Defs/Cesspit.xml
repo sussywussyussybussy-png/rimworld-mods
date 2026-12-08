@@ -3336,6 +3336,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GoliathGrouper</defName>
+    <label>goliath grouper</label>
+    <description>A brown-spotted fish as big as a cow that lives in the holds of the ship graveyard's wrecks, one to a wreck, and booms at anything that comes in. It is gentle unless its wreck is entered.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoliathGrouper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WreckWraith</defName>
+    <label>wreck wraith</label>
+    <description>A ray so pale it is nearly see-through, edged with cold blue lights, that lifts off the wrecks at night and sails between their masts. The sailors who saw them said they were the ghosts of sails.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckWraith</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpermWhale</defName>
+    <label>sperm whale</label>
+    <description>A grey whale with a head like a battering ram, scarred all over with round sucker marks. It comes down to the kraken's garden by day to hunt the kraken's young, and the kraken remembers.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpermWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ColossalSquid</defName>
+    <label>colossal squid</label>
+    <description>A red squid longer than the kraken's arms, with eyes like dinner plates and hooks that turn on its tentacles' clubs. It hunts the kraken's garden at night, and it hunts divers.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ColossalSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaOtter</defName>
+    <label>sea otter</label>
+    <description>A brown otter with a pale face that floats on its back over the pearl beds by day, breaking clams on a stone on its chest. Now and then the clam has a pearl in it, and the otter keeps it.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaOtter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Oarfish</defName>
+    <label>oarfish</label>
+    <description>A silver ribbon of a fish as long as a street, with a red crest like a mane all along its back, that rises over the pearl beds at night and hangs there upright. Old stories say it comes up before earthquakes.\n\nFound nowhere but the cesspit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Oarfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
