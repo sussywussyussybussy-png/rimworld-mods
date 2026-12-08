@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE THOUSANDTH DINER (MarkPlateNext; in Finished, beside the milestone). Whoever eats the plate that reaches one
+// of the bar's marks (the 100th, 500th, 1000th, 5000th plate) eats free: they are charged only the tip, a note and
+// a message tell them which plate it was, their review is half a star better for the fuss, and when the plate has
+// been counted they are made a regular on the spot if the colony's bars have room (the mark itself makes a little).
+// A feast plate does not count for it; the mark is then reached by the next ordinary plate.
+//
 // ANNIVERSARY MENU CARD (AnnivYears; in BarMap.MapComponentOnGUI's chalked price). On the bar's anniversary each
 // signboard by it chalks "N years" in gold under the price, and the fish of the day gives its line up to the first
 // dish the bar ever sold: "since day one: <dish>" (the dish of the house, for a bar from before the first dish was
@@ -10057,6 +10063,9 @@ namespace OpenSeas
         public int milestoneTold;                   // TEN THOUSAND PLATES: how many of the four milestones have been marked
         public static readonly int[] MilestoneAt = { 100, 500, 1000, 5000 };
 
+        // THE THOUSANDTH DINER: does the next plate counted reach a mark not yet told?
+        public bool MarkPlateNext { get { return milestoneTold < MilestoneAt.Length && served + 1 >= MilestoneAt[milestoneTold]; } }
+
         void Milestone()
         {
             int reached = 0;
@@ -13396,6 +13405,17 @@ namespace OpenSeas
                 illUntil = 0; illFaction = null;
                 Messages.Message(host.LabelShort + " put " + diner.LabelShort + "'s plate on the house at " + Label + ", to make amends for the one their people complained of. Word of that has gone back to town too, and the bad talk has stopped.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
+            bool markPlate = false;     // THE THOUSANDTH DINER
+            if (!feast && MarkPlateNext)
+            {
+                markPlate = true;
+                silver = Mathf.Max(0, Mathf.RoundToInt(price * tip));
+                stars += 0.5f;
+                int markN = MilestoneAt[milestoneTold];
+                why += ", the bar's " + markN + "th plate, on the house";
+                MoteMaker.ThrowText(diner.DrawPos, Map, "The " + markN + "th plate!", new Color(1f, 0.85f, 0.4f), 5f);
+                Messages.Message(diner.LabelShort + " has eaten the " + markN + "th plate served at " + Label + ". The host tells them so, and it is on the house.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
             if (request) silver += wantReward;
             bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
             bool onTab = runTabs && regular && !feast && !request && !cashNow;
@@ -13438,6 +13458,12 @@ namespace OpenSeas
             served++;
             try { Milestone(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plates milestone: " + e, 81223596); }
+            try
+            {
+                if (markPlate && !regular && diner.RaceProps.Humanlike && diner.Faction != Faction.OfPlayer && Regulars.Welcome(this, diner, def))      // THE THOUSANDTH DINER
+                    Messages.Message(diner.LabelShort + " is a regular at " + Label + " from tonight, for having eaten its mark plate.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thousandth diner: " + e, 81223937); }
             try { FirstCoin(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin: " + e, 81223555); }
             if (firstYear < 0)
