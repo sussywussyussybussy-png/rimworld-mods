@@ -881,6 +881,31 @@ namespace OpenSeas
             return tankDefs;
         }
 
+        // THE FISH THAT ORDERS (SushiBar.cs): a legendary fish lying in a show tank by this bar, or null.
+        public static Thing LegendaryInShowTank(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShowTankName);
+            if (def == null || bar == null || !bar.Spawned) return null;
+            List<Thing> tanks = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                Thing tank = tanks[i];
+                if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(bar.Position, DecorRadius)) continue;
+                foreach (IntVec3 c in tank.OccupiedRect())
+                {
+                    List<Thing> here = c.GetThingList(bar.Map);
+                    for (int k = 0; k < here.Count; k++)
+                    {
+                        Thing t = here[k];
+                        if (t == null || t.def.category != ThingCategory.Item || FishTiers.Of(t.def) < 0) continue;
+                        CompFishGrade g = t.TryGetComp<CompFishGrade>();
+                        if (g != null && g.grade >= FishGrade.Legendary) return t;
+                    }
+                }
+            }
+            return null;
+        }
+
         // A rare fish in a show tank by this bar that nobody has come to see yet; it is marked as seen.
         public static ThingDef ShowCrowd(Building_SushiBar bar)
         {

@@ -110,6 +110,14 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE FISH THAT ORDERS (fishOrderDay, glowUntil, glowFish, glowCannibal; FishOrders from BarTick; in PatienceAt
+// and Finished; BarProgress.LegendaryInShowTank). A legendary fish in a show tank by an open bar, once a day at
+// some moment in opening hours, taps the glass at the host and is fed a plate from the stock ring: a plate of its
+// own kind when there is one, half the time (it asks for it), any plate otherwise. The plate is gone. Then it
+// glows for a day (a flash at the tank now and then): every diner's patience is a third longer, and every review
+// is a quarter star better ("the legendary <fish> in the tank glowing"). If it ate its own kind the line says so,
+// and the glow is a sickly one: half a star instead, and the diner was unsettled. No plate, no glow.
+//
 // SWALLOWED WHOLE, AT THE BAR (RingReturned, in Finished; rings, the ledger's count). A ring found in a fish's belly
 // (Swallowed.cs) and kept in the stock ring is given back to the next regular who sits down: it was theirs, lost at
 // sea long ago. The ring is used up; the review is a whole star better ("and the host gave back a ring a fish had
@@ -4268,6 +4276,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref praisedTonight, "praisedTonight", LookMode.Value);
             Scribe_Collections.Look(ref followNames, "followNames", LookMode.Value);
             Scribe_Values.Look(ref ringsReturned, "ringsReturned");
+            Scribe_Values.Look(ref fishOrderDay, "fishOrderDay", -1);
+            Scribe_Values.Look(ref glowUntil, "glowUntil", -1);
+            Scribe_Values.Look(ref glowFish, "glowFish");
+            Scribe_Values.Look(ref glowCannibal, "glowCannibal");
             Scribe_Collections.Look(ref followN, "followN", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && (followNames == null || followN == null)) { followNames = new List<string>(); followN = new List<int>(); }
             if (Scribe.mode == LoadSaveMode.PostLoadInit && praisedTonight == null) praisedTonight = new List<string>();
@@ -4928,6 +4940,7 @@ namespace OpenSeas
             int p = BarProgress.SeatAt(Map, seat) ? Patience * 3 / 2 : Patience;
             if (MusicNow) p = p * (100 + MusicPct) / 100;
             if (LeviathanSea.OmenOver(Map)) p /= 2;       // THE OMEN ON THE BOARD (Leviathan.cs): the wail has been heard
+            if (FishGlowing) p = p * 4 / 3;       // THE FISH THAT ORDERS
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
             return p;
@@ -5733,6 +5746,46 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE FISH THAT ORDERS
+        public int fishOrderDay = -1, glowUntil = -1;
+        public string glowFish;
+        public bool glowCannibal;
+        public bool FishGlowing { get { return glowUntil > Find.TickManager.TicksGame && !glowFish.NullOrEmpty(); } }
+        void FishOrders(int now)
+        {
+            if (FishGlowing && now % 750 < 250)
+            {
+                Thing lit = BarProgress.LegendaryInShowTank(this);
+                if (lit != null) FleckMaker.ThrowLightningGlow(lit.DrawPos, Map, glowCannibal ? 0.8f : 1.4f);
+            }
+            if (!open || !Hours || fishOrderDay == GenDate.DaysPassed || !HostAtPost || !Rand.Chance(0.03f)) return;
+            Thing fish = BarProgress.LegendaryInShowTank(this);
+            if (fish == null) return;
+            fishOrderDay = GenDate.DaysPassed;
+            List<Thing> stock = Stock();
+            Thing plate = null;
+            if (Rand.Chance(0.5f))
+                for (int i = 0; i < stock.Count && plate == null; i++)
+                {
+                    CompDish cd = stock[i].TryGetComp<CompDish>();
+                    if (cd != null && cd.fish == fish.def) plate = stock[i];
+                }
+            bool own = plate != null;
+            if (plate == null && stock.Count > 0) plate = stock.RandomElement();
+            MoteMaker.ThrowText(fish.DrawPos, Map, "Tap. Tap. Tap.", new Color(0.7f, 0.95f, 1f), 4f);
+            if (plate == null)
+            {
+                Messages.Message("The legendary " + fish.def.label + " in the show tank at " + Label + " tapped the glass at " + host.LabelShort + ", but there was not a plate in the stock to give it. It sank to the bottom and sulked.", new LookTargets(fish), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            string what = plate.def.label;
+            UseNote(plate);
+            Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            glowUntil = now + 60000; glowFish = fish.def.label; glowCannibal = own;
+            FleckMaker.ThrowLightningGlow(fish.DrawPos, Map, 2f);
+            Messages.Message("The legendary " + fish.def.label + " in the show tank at " + Label + " tapped the glass at " + host.LabelShort + " until it was given a plate of " + what + (own ? ". It wanted its own kind, and ate it slowly, watching the diners." : ".") + " It is glowing, and will for a day.", new LookTargets(fish), own ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+        }
         // SWALLOWED WHOLE, AT THE BAR
         public int ringsReturned;
         void RingReturned(Pawn diner, bool regular, ref float stars, ref string why)
@@ -6690,6 +6743,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { FishOrders(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fish that orders: " + e, 81223808); }
             try { WordAtDoor(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a word at the door: " + e, 81223728); }
             try { CornerTagVisit(); }
@@ -9965,6 +10020,12 @@ namespace OpenSeas
                 if (stoolDining != null && stoolDining.booked) { stars -= 0.5f; why += ", on a folding stool, their seat having been given away"; }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the standby stool at the plate: " + e, 81223712); }
+            if (FishGlowing && !feast)
+            {
+                // THE FISH THAT ORDERS
+                if (glowCannibal) { stars -= 0.5f; why += ", unsettled by the legendary " + glowFish + " in the tank, glowing a sick green after eating its own kind"; }
+                else { stars += 0.25f; why += ", the legendary " + glowFish + " in the tank glowing"; }
+            }
             try { RingReturned(diner, regular, ref stars, ref why); }          // SWALLOWED WHOLE, AT THE BAR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring given back: " + e, 81223807); }
             try
