@@ -707,6 +707,9 @@ What it means for the build:
 - A milliner's octopus on the hat floor that trims a hat a diver is wearing, raising its quality one step
 - A hat stand at home that holds every cesspit hat the colony finds and is beautiful by how many
 - Hatbox snails stacking themselves into towers by day, and a diver who climbs one sees the whole store floor
+- The store's finale: a closing-down sale, the last dive where every floor's bin is full, and the store's great clock stops
+- A customer-complaints desk on the deep floors where a diver can hand in a bad item for a random better one
+- Escalator eels that sometimes run a diver up instead of down, the only time it happens
 
 ## Done
 
@@ -1980,3 +1983,7 @@ Both creatures' descriptions say so.
 Millinery: a hatbox snail, butchered, leaves its shell 40% of the time, and it is a hatbox (a new item with its own icon, cream and dusty pink bands, a cord handle).
 Opened at home: tissue paper and a hat (bowler, cowboy hat, tuque, top hat, beret or tribal headdress, whichever exist in the game), Good or sometimes Excellent, never worn; "a new hat" (+2).
 The snail's description says so.
+
+### Round 757, The deep floors
+The deep floors of the drowned department store: below the bargain basement each floor has its own bin, searched the first time an escalator ride lands there in a dive.
+Under the bargain basement, a till drawer of change (30-70 silver); odd gloves and lids, a bin of tin lids (10-20 steel); things nobody wanted, a fruitcake (a fine meal, still good, it always is); returns, one thing from an earlier stratum (lens glass, ever-coal, a whistle, a calliope pipe, a cog, a moon shell or a platform ticket) with a returns slip; and on the floor with no bottom, a bin with no bottom, "the floor with no bottom" (-1).

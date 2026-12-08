@@ -1773,6 +1773,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_NoBottom</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the floor with no bottom</label>
+        <description>I looked into a bin on the last floor of a drowned shop and there was no bottom to it. I keep thinking about it. Where does it go? What did they sell down there?</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_NewHat</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>

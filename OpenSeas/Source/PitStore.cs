@@ -38,6 +38,11 @@
 //  - MILLINERY (round 756). A hatbox snail, butchered, now and then (HatboxOdds) leaves its shell, which is a hatbox
 //    (OS_PitHatbox): opened at home (CompUseEffect_PitHatbox), tissue paper, and a hat from Hats, good or better, and
 //    whoever opened it is "a new hat" (+2).
+//  - THE DEEP FLOORS (round 757). Below the bargain basement each floor has its own bin, searched the first time a
+//    ride lands on that floor in a dive (deepFinds): under the bargain basement, change (DeepChange silver); odd gloves
+//    and lids without jars, lids (steel); things nobody wanted, a fruitcake (a fine meal, still good, it always is);
+//    returns brought back by the sea, one thing the colony has had from an earlier stratum (Returns); and on the floor
+//    with no bottom, nothing at all, and a long way down, "the floor with no bottom" (-1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -63,6 +68,8 @@ namespace OpenSeas
         public const int SackPresents = 3;
         public const string HatboxDef = "OS_PitHatbox";
         public const float HatboxOdds = 0.4f;
+        static readonly string[] Returns = { PitLighthouse.LensDef, PitStation.CoalDef, PitLido.WhistleDef, PitFair.PipeDef, PitClock.CogDef, PitStars.MoonShellDef, PitStation.TicketDef };
+        public static readonly IntRange DeepChange = new IntRange(30, 70);
         public static readonly string[] Hats = { "Apparel_BowlerHat", "Apparel_CowboyHat", "Apparel_Tuque", "Apparel_TribalHeaddress", "Apparel_HatTop", "Apparel_Beret" };
         public const string TagSquidDef = "Fish_Pit_PriceTagSquid";
         public const float SpecialStars = 0.1f;
@@ -138,6 +145,12 @@ namespace OpenSeas
             int floor = mem.storeFloor++;
             string called = floor < Floors.Length ? Floors[floor] : "Floor " + (floor + 1) + " below the ground: nothing for sale, and the escalator goes on down";
             PitThoughts.Give(p, "OS_PitThought_Escalator");
+            if (floor > BargainFloor && floor < Floors.Length && !mem.deepFinds.Contains(floor))
+            {
+                mem.deepFinds.Add(floor);
+                try { Deep(p, map, floor); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a deep floor's bin: " + e, 81224140); }
+            }
             if (floor >= BargainFloor && !mem.bargained)
             {
                 mem.bargained = true;
@@ -296,6 +309,36 @@ namespace OpenSeas
             if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(p.DrawPos, map, "*bargain*", 3f);
             Messages.Message("Down in the drowned department store's bargain basement there was a bin, EVERYTHING MUST GO, and in it, under the water, " + p.LabelShort + " found " + (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + " with a price tag on: " + was + ", crossed out, " + (was / 2) + ", crossed out, " + (was / 10) + ", crossed out, and at the bottom, in a different pen, FREE.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the deep floors (round 757)
+        static void Deep(Pawn p, Map map, int floor)
+        {
+            ThingDef d = null; int n = 1; string what;
+            switch (floor)
+            {
+                case 5: d = ThingDefOf.Silver; n = DeepChange.RandomInRange; what = "a till drawer, left open, full of everybody's change: " + n + " silver"; break;
+                case 6: d = ThingDefOf.Steel; n = Rand.RangeInclusive(10, 20); what = "a bin of lids without jars, tin, hundreds of them, and " + n + " were worth taking (steel)"; break;
+                case 7: d = DefDatabase<ThingDef>.GetNamedSilentFail("MealFine"); what = "a fruitcake in a tin, that nobody wanted, ever, at any price. It is still good. It always is"; break;
+                case 8:
+                {
+                    var can = new List<ThingDef>();
+                    for (int i = 0; i < Returns.Length; i++) { ThingDef r = DefDatabase<ThingDef>.GetNamedSilentFail(Returns[i]); if (r != null) can.Add(r); }
+                    d = can.Count > 0 ? can.RandomElement() : null;
+                    what = d == null ? "nothing" : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label) + ", brought back by the sea from somewhere else in the cesspit, with a returns slip on it: REASON FOR RETURN: none given";
+                    break;
+                }
+                default:
+                    PitThoughts.Give(p, "OS_PitThought_NoBottom");
+                    Messages.Message("On the floor with no bottom in the drowned department store, " + p.LabelShort + " found the bin, and looked in, and it went down, and down, and there was nothing in it, and no bottom to it either, and they stood there a long time looking.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    return;
+            }
+            if (d == null) return;
+            Thing t = ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null);
+            t.stackCount = Math.Max(1, Math.Min(n, d.stackLimit));
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            MoteMaker.ThrowText(p.DrawPos, map, "*rummage*", 3f);
+            Messages.Message("Every floor below the drowned department store's bargain basement has its own bin. On this one " + p.LabelShort + " found " + what + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static float Specials(Building_SushiBar bar, ref string why)
