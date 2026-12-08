@@ -8851,6 +8851,41 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- round 661: the grandfather's pocket watch (PitKeepsakes, PitClock) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPocketWatch</defName>
+    <label>grandfather's watch</label>
+    <description>A heavy gold pocket watch, its case worn smooth, found inside the grandfather from the drowned clockworks, who must have swallowed it a very long time ago. It is still going. It keeps a time nobody can match to any clock up here.\n\nWound and clicked shut at home, once, it stops time: everything hostile on the map is held where it stands for about an hour. Then the watch stops for good.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPocketWatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>6</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitPocketWatch" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Wind the watch and stop time</useLabel>
+        <useDuration>60</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitPocketWatch</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

@@ -10,6 +10,11 @@
 //    the divers, who are not, feel it ("the clock struck and time stopped", +3 for a day). A letter the first time,
 //    a message after. Three strikes a dive (PitMapMemory.strikes), and then the spring will take no more.
 //  - THE CUCKOOS. At night, on the hour, every cuckoo eel on the layer pops out and calls (PitMapMemory.cuckooHour).
+//  - THE GRANDFATHER'S WATCH (round 661, CompUseEffect_PitPocketWatch). Inside the grandfather, butchered, is a gold
+//    pocket watch he swallowed long ago, still going (OS_PitPocketWatch, PitKeepsakes; and a little gold). Wound and
+//    clicked shut at home, once, it stops time on that map: everything hostile there is held where it stands for about
+//    an hour (stunned), and the colonists, who are not, feel it. Then it stops for good, and is only a lovely old watch
+//    (it is not used up: it keeps its value, but will not stop time again; CompPitPocketWatch.spent).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -20,6 +25,7 @@ namespace OpenSeas
 {
     public static class PitClock
     {
+        public const string WatchDef = "OS_PitPocketWatch";
         public const string Key = "Clock", SpringDef = "OS_PitFeature_Mainspring", CuckooDef = "Fish_Pit_CuckooEel";
         public const float Reach = 1.9f;
         public const int Wind = 16, MaxStrikes = 3, Held = 2500;
@@ -88,6 +94,61 @@ namespace OpenSeas
                 FishPawn f = x as FishPawn;
                 if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == CuckooDef) MoteMaker.ThrowText(f.DrawPos, map, "cuckoo!", 2.5f);
             }
+        }
+    }
+
+    // the grandfather's watch: stops time once, at home (round 661)
+    public class CompPitPocketWatch : ThingComp
+    {
+        public bool spent;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref spent, "osSpent", false);
+        }
+
+        public override string TransformLabel(string label) { return spent ? label + " (stopped)" : label; }
+
+        public override string CompInspectStringExtra()
+        {
+            return spent ? "It has stopped, for good, at the moment it stopped time." : "Still going. It will stop time once.";
+        }
+    }
+
+    public class CompProperties_PitPocketWatch : CompProperties { public CompProperties_PitPocketWatch() { compClass = typeof(CompPitPocketWatch); } }
+
+    public class CompUseEffect_PitPocketWatch : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitPocketWatch w = parent.TryGetComp<CompPitPocketWatch>();
+            if (w != null && w.spent) return "It has stopped for good.";
+            if (p.MapHeld == null || !p.MapHeld.IsPlayerHome) return "Only at home.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitPocketWatch w = parent.TryGetComp<CompPitPocketWatch>();
+                if (w != null) w.spent = true;
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                int held = 0;
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (x.Dead || x.stances == null || x.stances.stunner == null || !x.HostileTo(Faction.OfPlayer)) continue;
+                    x.stances.stunner.StunFor(PitClock.Held, usedBy, false, false, false);
+                    held++;
+                }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_TimeStopped");
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*click*", 4f);
+                Messages.Message(usedBy.LabelShort + " has wound the grandfather's watch and clicked it shut, and time has stopped: " + (held == 0 ? "nothing hostile was here to stop, but the birds hang still in the air and the smoke stands up like a pillar" : held + " hostile " + (held == 1 ? "thing is" : "things are") + " standing frozen where they were") + ", for about an hour. The watch has stopped for good.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather's watch: " + e, 81224054); }
         }
     }
 }

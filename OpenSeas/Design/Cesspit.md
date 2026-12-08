@@ -482,6 +482,7 @@ What it means for the build:
 - Winding the clock backwards: the layer goes back an hour (wounds reopen? fish un-caught?).
 - A pocket watch from the grandfather that stops time once at home.
 - The pendulum: stand under it at the wrong moment.
+- A stopped watch taken back down to the clockworks and set going again by the grandfather.
 
 ## Done
 
@@ -1300,3 +1301,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Day roster: cogfish (rivet-spotted brass), tick crab (brass, clicks once a second), pendulum ray (bronze). Night roster: cuckoo eel (pale, red-striped), ratchet shark (steel blue, hunts divers), hourglass snail (sand-shelled). Rare visitor: the grandfather, a vast wood-shelled turtle marked like a clock face.
 - Winding the clock (PitClock.cs): a diver at a mainspring winds it (Crafting XP, motes); sixteen looks of winding in all, shared, and the clock strikes: every creature on the layer, hunters too, is stunned for an hour, and the divers get "the clock struck and time stopped" (+3). A letter the first time; three strikes a dive.
 - The cuckoos: at night, on the hour, every cuckoo eel calls "cuckoo!".
+
+### Round 661, The grandfather's watch
+- The grandfather's watch: butchering the grandfather (the clockworks' rare visitor) gives a gold pocket watch he swallowed long ago, still going (OS_PitPocketWatch, new item and art, worth 400), and 4 gold (PitKeepsakes).
+- Used at home ("Wind the watch and stop time"), once: every hostile pawn on that map is stunned for about an hour, and the colonists get "the clock struck and time stopped". A message counts what froze.
+- The watch is not used up: it stops for good (CompPitPocketWatch.spent, saved; label "(stopped)"), keeps its value and Beauty 6, and can't be used again.
