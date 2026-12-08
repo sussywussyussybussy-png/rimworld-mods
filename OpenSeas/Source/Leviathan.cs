@@ -91,6 +91,14 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE HORN THAT WAS NOT BLOWN (silentPass, tornNets; SilentTarget in Arrive; TearNets while passing). If the traders'
+// word of the kin stood (THE TRADER'S OWN TALE) and nobody answered it on the horn before the whale came, the whale
+// remembers the silence. It does not cross wherever it likes: it comes in through the colony's own fishing nets if
+// there are any (one at random), else through the water nearest a colonist, and as it passes it tears any of the
+// colony's nets within four and a half cells of its head (each destroyed; one message says so). A message on
+// arrival says the shore was silent. Not under the sea, not when the scarred whale comes, not for a dev summon
+// through a chosen cell. Answering the word on the horn (by chance or by the board's order) prevents it.
+//
 // THE WAKE'S CATCH AT THE BAR (wakeKinds, wakeKindDay; set in WakeCatch; WakeKindToday, from Building_SushiBar's
 // review). A kind of fish landed double in a spared ship's wake (THE SPARED SHIP'S WAKE) is remembered for the rest of
 // that day. A dish cut from that kind of fish and served the same day at a sushi bar on the map is told of on the
@@ -512,6 +520,53 @@ namespace OpenSeas
             if (wakeTold) return;
             wakeTold = true;
             Messages.Message("The fish the Devil Whale stirred up as it turned aside from " + ship.LabelShort + " are trailing after the ship. " + p.LabelShort + " has brought up a second fish beside the first: fishing near the ship today, one catch in four comes double.", new LookTargets(more), MessageTypeDefOf.PositiveEvent, false);
+        }
+        // THE HORN THAT WAS NOT BLOWN
+        public bool silentPass;
+        public int tornNets;
+        bool SilentTarget(out Vector2 at)
+        {
+            at = Vector2.zero;
+            var nets = new List<Building_FishingNet>();
+            foreach (Building_FishingNet n in map.listerBuildings.AllBuildingsColonistOfClass<Building_FishingNet>()) nets.Add(n);
+            if (nets.Count > 0)
+            {
+                Building_FishingNet pick = nets.RandomElement();
+                at = new Vector2(pick.Position.x + 0.5f, pick.Position.z + 0.5f);
+                return true;
+            }
+            List<Pawn> col = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (col.Count == 0) return false;
+            Pawn p = col.RandomElement();
+            int cells = GenRadial.NumCellsInRadius(Mathf.Min(50f, GenRadial.MaxRadialPatternRadius - 1f));
+            for (int i = 0; i < cells; i++)
+            {
+                IntVec3 c = p.Position + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map)) continue;
+                TerrainDef t = c.GetTerrain(map);
+                if (t == null || !t.IsWater) continue;
+                at = new Vector2(c.x + 0.5f, c.z + 0.5f);
+                return true;
+            }
+            return false;
+        }
+        void TearNets()
+        {
+            var torn = new List<Building_FishingNet>();
+            foreach (Building_FishingNet n in map.listerBuildings.AllBuildingsColonistOfClass<Building_FishingNet>())
+            {
+                float dx = n.Position.x + 0.5f - head.x, dz = n.Position.z + 0.5f - head.z;
+                if (dx * dx + dz * dz <= 4.5f * 4.5f) torn.Add(n);
+            }
+            for (int i = 0; i < torn.Count; i++)
+            {
+                if (torn[i].Destroyed) continue;
+                IntVec3 at = torn[i].Position;
+                torn[i].Destroy(DestroyMode.KillFinalize);
+                tornNets++;
+                MoteMaker.ThrowText(at.ToVector3Shifted(), map, "Net torn", new Color(1f, 0.5f, 0.4f), 4f);
+                if (tornNets == 1) Messages.Message("The Devil Whale has torn through the colony's fishing nets on its way in. It remembers the silence.", new TargetInfo(at, map), MessageTypeDefOf.NegativeEvent, false);
+            }
         }
         // THE WAKE'S CATCH AT THE BAR
         public List<ThingDef> wakeKinds = new List<ThingDef>();
@@ -1044,6 +1099,8 @@ namespace OpenSeas
             Scribe_References.Look(ref noseShip, "noseShip");
             Scribe_Collections.Look(ref wakeKinds, "wakeKinds", LookMode.Def);
             Scribe_Values.Look(ref wakeKindDay, "wakeKindDay", -1);
+            Scribe_Values.Look(ref silentPass, "silentPass");
+            Scribe_Values.Look(ref tornNets, "tornNets");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && wakeKinds == null) wakeKinds = new List<ThingDef>();
             Scribe_Values.Look(ref noseLumps, "noseLumps");
             Scribe_Collections.Look(ref wakeShips, "wakeShips", LookMode.Reference);
@@ -1175,6 +1232,19 @@ namespace OpenSeas
             if (through.HasValue) through = Bands.ToSurface(map, through.Value);      // the sea level of a stacked map
             Vector2 c = through.HasValue ? new Vector2(through.Value.x + 0.5f, through.Value.z + 0.5f)
                                          : Bands.SeaCenter(map) + new Vector2(Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Width, Rand.Range(-0.3f, 0.3f) * Bands.SeaRect(map).Height);
+            bool silence = false;       // THE HORN THAT WAS NOT BLOWN
+            try
+            {
+                OceanWorld sw = OceanWorld.Get;
+                bool scarredNow = forceScarred || (sw != null && sw.leviathanScarred && !sw.leviathanSlain);
+                if (kinWord && !songAnswered && !through.HasValue && !Under && !scarredNow)
+                {
+                    silence = true;
+                    Vector2 near;
+                    if (SilentTarget(out near)) c = near;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn that was not blown, the course: " + e, 81223870); }
             float a = Rand.Range(0f, Mathf.PI * 2f);
             if (Under) a = DeepCourse(c, a);          // under the sea: the way across with the least rock on it
             Vector2 d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
@@ -1204,6 +1274,8 @@ namespace OpenSeas
             if (OpenSeasMod.Settings.fightMusic > 0.001f) FightMusic.Prepare(scarredRun);
             calmPass = songAnswered && !scarredRun; songAnswered = false;       // ANSWERING THE SONG
             kinWord = false;                                                    // THE TRADER'S OWN TALE: the word is spent
+            silentPass = silence; tornNets = 0;                                 // THE HORN THAT WAS NOT BLOWN
+            if (silence) Messages.Message("The traders' word was that the kin were near, and nobody answered it on the horn. The Devil Whale remembers the silence: it is coming in close to the shore, through whatever is in its way.", MessageTypeDefOf.ThreatSmall, false);
             calmCall = calmPass ? (Voices >= 2 ? 300 : 500) : 0;                // THE WHALE ANSWERS BACK (THE HORN HANDED ON: sooner for two voices)
             ironKnown = false; ironLoop = 0; ironBest = 99999f;
             try
@@ -1823,6 +1895,11 @@ namespace OpenSeas
                     }
                     surfaceTarget = 0f; jawTarget = 0f; tailTarget = 0f;
                     if (modeTick % 15 == 0) { Thing t = InPath(); if (t != null) Provoke(t); }
+                    if (silentPass && modeTick % 15 == 4)
+                    {
+                        try { TearNets(); }      // THE HORN THAT WAS NOT BLOWN
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the horn that was not blown, the nets: " + e, 81223871); }
+                    }
                     if (modeTick % 30 == 7 && mode == Mode.Passing)
                     {
                         try { PilotCheck(); }
