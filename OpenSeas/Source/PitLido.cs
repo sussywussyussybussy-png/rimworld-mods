@@ -9,6 +9,11 @@
 //    board (poolsLaid), on open floor only.
 //  - DIVING IN. A diver who stands on a diving board (within Reach) BoardLooks looks dives off it into the pool of air,
 //    once a dive each (dived): they land in the pool (moved there), breathe, and are "dived into a pool of air" (+5).
+//  - THE LIFEGUARD (round 741). While the lifeguard (the rare visitor) is alive on the layer, nothing that hunts turns
+//    on a diver in a pool of air or at its edge (within PoolEdge): it blows its whistle, PHWEEE, and they keep away
+//    (Guarded, from PitHunt). Butchered, it leaves its whistle (OS_PitLifeguardWhistle, PitKeepsakes): a diver carrying
+//    it, on any layer, blows it once a dive (whistled) the first time something turns on them, and that hunter is
+//    stopped and stunned for WhistleStun ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,7 +26,9 @@ namespace OpenSeas
     {
         public const string Key = "Lido", BoardDef = "OS_PitFeature_DivingBoard", PoolFloor = "OS_PitLidoPool", GuardDef = "Fish_Pit_Lifeguard";
         public const float Reach = 1.5f;
-        public const int BoardLooks = 2, PoolW = 7, PoolH = 4;
+        public const int BoardLooks = 2, PoolW = 7, PoolH = 4, WhistleStun = 600;
+        public const float PoolEdge = 2f;
+        public const string WhistleDef = "OS_PitLifeguardWhistle";
 
         public static void Tick(Map map)
         {
@@ -89,6 +96,54 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_DiveIntoAir");
             MoteMaker.ThrowText(p.DrawPos, map, "*SPLOSH*", 4f);
             Messages.Message(p.LabelShort + " has climbed the diving board at the drowned lido, at the bottom of the sea, walked to the end, bounced once, twice, and dived: through the water, and into the pool, which is full of air, and come up gasping, laughing, breathing. A diver in the pool of air breathes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the lifeguard (round 741)
+        // From PitHunt: true if this hunter is not to turn on this diver.
+        public static bool Guarded(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd != null && cd.layer == map && cd.biome == Key && NearPool(d.Position, map) && GuardOn(map) != null)
+            {
+                if (Rand.Chance(0.2f)) { Pawn g = GuardOn(map); MoteMaker.ThrowText(g.DrawPos, map, "*PHWEEE*", 3f); }
+                return true;
+            }
+            if (d.inventory == null) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null || mem.whistled.Contains(d.thingIDNumber)) return false;
+            ThingOwner held = d.inventory.innerContainer;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != WhistleDef) continue;
+                mem.whistled.Add(d.thingIDNumber);
+                f.stances.stunner.StunFor(WhistleStun, d, false, false, false);
+                MoteMaker.ThrowText(d.DrawPos, map, "*PHWEEEEEE*", 4f);
+                Messages.Message("The " + f.LabelNoCount + " came at " + d.LabelShort + ", and " + d.LabelShort + " blew the lifeguard's whistle, long and shrill, and it stopped dead in the water as if it had been told off, and stayed stopped. (Once a dive.)", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                return true;
+            }
+            return false;
+        }
+
+        static Pawn GuardOn(Map map)
+        {
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == GuardDef) return f;
+            }
+            return null;
+        }
+
+        static bool NearPool(IntVec3 at, Map map)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(at, PoolEdge, true))
+            {
+                if (!c.InBounds(map)) continue;
+                TerrainDef t = c.GetTerrain(map);
+                if (t != null && t.defName == PoolFloor) return true;
+            }
+            return false;
         }
     }
 }

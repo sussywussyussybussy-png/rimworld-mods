@@ -8889,7 +8889,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Lifeguard</defName>
     <label>lifeguard</label>
-    <description>A great sea lion, red-brown with a pale cream chest and dark spots, sleek and enormous, that very rarely hauls itself up into the drowned lido's high wooden chair and sits there, watching the pool, as if on duty.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned lido, very rarely, below the unbottom.</description>
+    <description>A great sea lion, red-brown with a pale cream chest and dark spots, sleek and enormous, that very rarely hauls itself up into the drowned lido's high wooden chair and sits there, watching the pool, as if on duty. While it is about, nothing hunts a diver at the pools; butchered, its whistle is in it.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned lido, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lifeguard</texPath>
     </graphicData>
@@ -11495,6 +11495,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <MarketValue>25</MarketValue>
       <Mass>0.02</Mass>
       <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <!-- round 741: the lifeguard's whistle (PitKeepsakes, PitLido) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLifeguardWhistle</defName>
+    <label>lifeguard's whistle</label>
+    <description>A chrome whistle on a red cord, found in the lifeguard, the great sea lion that sits in the drowned lido's high chair. It still works. It is very loud.\n\nA diver carrying it, on any layer of the cesspit, blows it the first time something turns on them in a dive, and that thing stops dead, as if it had been told off, and stays stopped a while. Once a dive.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLifeguardWhistle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
       <Flammability>0</Flammability>
     </statBases>
     <thingCategories Inherit="False">
