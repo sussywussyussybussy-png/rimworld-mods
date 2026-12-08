@@ -1306,6 +1306,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_WholeSky</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the drowned sky is mapped</label>
+        <description>All twelve of them, charted and named, every shape in the floor at the bottom of the sea. They say the telescopes all turned and looked up when the last one was done. We did that. Our colony did that.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9335,6 +9347,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_PitMoonShell" />
     </comps>
+  </ThingDef>
+
+  <!-- round 679: the great star chart, all twelve on one sheet (PitStars) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGreatStarChart</defName>
+    <label>great star chart</label>
+    <description>A great sheet of dark blue paper, as wide as a man's arms, with every one of the twelve constellations of the drowned observatory's floor pricked out on it in white and joined up in pencil, each with its name: the whole drowned sky, drawn by the diver who charted the last of them.\n\nSet out near a sushi bar, it is the whole planetarium on one wall. It is a very fine thing to keep.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGreatStarChart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>14</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

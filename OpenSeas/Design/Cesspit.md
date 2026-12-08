@@ -516,6 +516,8 @@ What it means for the build:
 - A moon shell on the sushi bar's counter at full moon: "moon-viewing sushi", diners lingering over their plates.
 - Orrery crabs: twice a season their planets line up in a row, a conjunction, and every telescope in the observatory shows the floor at its brightest for an hour.
 - Round 679, the observatory's last: a letter when all twelve constellations are charted, and the observatory's dome opening on something.
+- The drowned nursery (680): a stratum of cradles and mobiles hanging in the water, where young sea creatures are reared, and a nurse shark that minds them.
+- The observatory, revisited later: after all twelve, the dome stays open a crack, and once a season something comes down through it.
 
 ## Done
 
@@ -1418,3 +1420,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The observatory's day life gets something to do (PitStars.cs):
 - Lensfish: one hanging in the water within three cells of a telescope by day magnifies the floor through it, and the diver there can chart a constellation even by day ("*magnified*"; a message the first time, PitMapMemory.toldLens).
 - Chart rays: one lying still is spotted like a star map. The first diver of a dive to stand over one by day copies its spots: a star chart of a constellation the colony already knows (the Shark's Shadow too, once found), or a nameless one before any are charted ("*holds still*"; once a dive, PitMapMemory.rayCopied). More charts for the bar's planetarium and for colonists to study.
+
+### Round 679, The whole drowned sky
+- The whole drowned sky (PitStars.Whole), the observatory's last round: charting the twelfth constellation makes every telescope swing round and up at once ("*swings up*"), and the dome opens on lights far above, answering the floor's: a letter, "The whole drowned sky". Every colonist on every map: "the drowned sky is mapped" (+4 for five days).
+- The great star chart (OS_PitGreatStarChart): all twelve on one gold-bordered sheet, drawn by the diver who charted the last; Beauty 14, worth 400. Near a sushi bar, the planetarium (PitStars.Dining) counts it as all twelve. Icon: a wide blue sheet rolled at both ends, twelve little constellations with their names.
+- CookingBacklog.md's state note: the observatory is finished; the drowned nursery is next, at round 680.

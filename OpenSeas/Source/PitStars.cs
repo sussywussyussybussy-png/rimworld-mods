@@ -34,6 +34,9 @@
 //  - THE DAY LIFE (round 678). A lensfish within three cells of a telescope magnifies the floor by day, so a diver
 //    there can chart ("*magnified*"; toldLens). A chart ray lying still is spotted like a star map: the first diver of
 //    a dive to stand over one by day copies it, a star chart of a constellation already known (Ray; rayCopied).
+//  - THE WHOLE DROWNED SKY (round 679, Whole). Charting the twelfth: every telescope swings up, the dome opens on
+//    lights far above, a letter; every colonist everywhere "the drowned sky is mapped" (+4, five days); and the great
+//    star chart (OS_PitGreatStarChart), all twelve on one sheet, which the bar's planetarium counts as all twelve.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -212,6 +215,17 @@ namespace OpenSeas
                     if (c != null && !c.constellation.NullOrEmpty() && !seen.Contains(c.constellation)) seen.Add(c.constellation);
                 }
             }
+            ThingDef greatDef = DefDatabase<ThingDef>.GetNamedSilentFail(GreatChartDef);       // round 679: the great chart is all twelve
+            if (greatDef != null)
+            {
+                List<Thing> great = bar.Map.listerThings.ThingsOfDef(greatDef);
+                for (int i = 0; i < great.Count; i++)
+                    if (great[i].Spawned && great[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius))
+                    {
+                        for (int k = 0; k < Constellations.Length; k++) if (!seen.Contains(Constellations[k])) seen.Add(Constellations[k]);
+                        break;
+                    }
+            }
             bool wall = seen.Count >= 3;
             if (lamp && wall)
             {
@@ -312,6 +326,24 @@ namespace OpenSeas
             }
         }
 
+        // THE WHOLE DROWNED SKY (round 679): when the twelfth constellation is charted, every telescope in the
+        // observatory swings round and up at once, the dome above opens, and down through it, for a moment, the lights in
+        // the floor are answered by lights above: a letter. Every colonist, everywhere, is glad of it (+4 for five days,
+        // OS_PitThought_WholeSky), and the diver who charted the last one draws all twelve onto one great sheet
+        // (OS_PitGreatStarChart): a whole wall of stars for the bar's planetarium (Dining counts it as all twelve).
+        public const string GreatChartDef = "OS_PitGreatStarChart";
+
+        static void Whole(Pawn p, Map map)
+        {
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_WholeSky");
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GreatChartDef);
+            if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.Position, map, ThingPlaceMode.Near);
+            List<Thing> scopes = map.listerThings.ThingsOfDef(DefDatabase<ThingDef>.GetNamedSilentFail(ScopeDef));
+            for (int i = 0; i < scopes.Count; i++) MoteMaker.ThrowText(scopes[i].DrawPos, map, "*swings up*", 4f);
+            Find.LetterStack.ReceiveLetter("The whole drowned sky", p.LabelShort + " has charted the last of the twelve, and as they took their eye from the telescope, every telescope in the drowned observatory swung round on its tripod, all at once, with a long grinding of old brass, and pointed up.\n\nThe dome above, that has opened on nothing for as long as anyone knows, opened on something: far up, through all that water, little lights, in patterns, answering the ones in the floor. Then the water went dark again.\n\nEvery one of the twelve is charted. " + p.LabelShort + " has drawn them all onto one great sheet, to bring home.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         // the astronomer, alive (round 672): while it is on the layer, its own glow lights the floor, by day too, and
         // it leans over the diver's telescope and points; charting takes two looks instead of four
         public const string AstronomerDef = "Fish_Pit_Astronomer";
@@ -354,6 +386,8 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has kept their eye to a telescope in the drowned observatory long enough to see a shape in the lights of the floor, and has charted it: " + name + " (" + Charted() + " of " + Constellations.Length + "). They have drawn it out on a sheet, to bring home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             try { Drop(name, p.Position, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] star chart: " + e, 81224062); }
+            try { if (Charted() == Constellations.Length) Whole(p, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whole drowned sky: " + e, 81224069); }
         }
 
         // round 671: the diver draws the constellation out, and the chart comes home in their hands

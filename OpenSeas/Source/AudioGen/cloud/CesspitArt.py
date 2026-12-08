@@ -1656,6 +1656,28 @@ def moonshell():
     im.save(OUT + 'PitMoonShell.png')
 
 
+def greatstarchart():
+    # round 679: a wide dark blue sheet, rolled at both ends, many little constellations pricked out in white with
+    # pencil lines and tiny name strips, a gold border
+    S = 128
+    rnd = random.Random(679)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([14, 22, 114, 106], fill=(28, 40, 92, 255), outline=OUTLINE, width=4)
+    d.rectangle([20, 28, 108, 100], outline=(200, 160, 70, 255), width=2)                                 # the gold border
+    for x in (8, 112):                                                                                    # the rolled ends
+        d.rectangle([x, 18, x + 8, 110], fill=(210, 206, 190, 255), outline=OUTLINE, width=3)
+    for gx in range(4):
+        for gy in range(3):
+            ox, oy = 25 + gx * 20, 32 + gy * 22
+            pts = [(ox + rnd.randint(0, 14), oy + rnd.randint(0, 11)) for _ in range(4)]
+            for a_, b_ in zip(pts, pts[1:]):
+                d.line([a_, b_], fill=(150, 160, 190, 255), width=1)
+            for x, y in pts:
+                d.ellipse([x - 1, y - 1, x + 1, y + 1], fill=(250, 250, 240, 255))
+            d.line([(ox + 2, oy + 16), (ox + 13, oy + 16)], fill=(226, 220, 200, 255), width=2)          # a name
+    im.save(OUT + 'PitGreatStarChart.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1684,5 +1706,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

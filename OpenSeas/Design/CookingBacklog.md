@@ -17,10 +17,11 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**State at round 675:** the cesspit runs to round 675. Below the unbottom there are new strata every ten rounds
-(lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670, `PitStars.cs`), each grown for nine
-rounds; rounds 672 to 679 grow the observatory, then the drowned nursery at round 680 (Cesspit.md "To build" item 25
-has the plan). Free ErrorOnce ids start at 81224069.
+**State at round 679:** the cesspit runs to round 679. Below the unbottom there are new strata every ten rounds
+(lost property 630, bathhouse 640, theatre 650, clockworks 660, observatory 670 to 679, `PitStars.cs`, finished), each
+grown for nine rounds; next is the drowned nursery at round 680 (Cesspit.md "To build" item 25 has the plan: clone a
+floor, a PitBiome, a rare, a PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by
+addc). Free ErrorOnce ids start at 81224070.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it
