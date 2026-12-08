@@ -8088,6 +8088,32 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+  <!-- round 637: something a diner left behind at the sushi bar (PitLost) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_LeftBehind</defName>
+    <label>left-behind thing</label>
+    <description>Something a diner left on the seat at a sushi bar: a scarf, a hat, an umbrella, one glove. It is theirs.\n\nKept in reach of a sushi bar, it is handed back the next time they dine at any of the colony's bars, and a house that keeps your things is a house you come back to.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLeftBehind</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>2</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_LeftBehind" />
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

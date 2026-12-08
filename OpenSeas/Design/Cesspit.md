@@ -419,6 +419,9 @@ What it means for the build:
 - Riding the whale down: with the whale claimed, a party diving from the beach can go down holding on to it, and arrives two layers deeper in one go.
 - Diners leave things behind at the bar: a coat or hat left on a seat, returned at their next visit, and they are a regular at once.
 - A lost umbrella worn as a hat keeps the rain off.
+- Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
+- A left-behind thing never called for (its owner dead, or gone hostile) goes, in the end, to the lost property office: it turns up on the shelves with the colony's tag on it.
+- The last exhibit as a coat-check attendant: standing very still by the coats, they are the best attendant there ever was (another quarter star).
 
 ## Done
 
@@ -1125,3 +1128,7 @@ The coat check (PitLost.CoatStars, CoatTip, Stub; SushiBar's review and tip): a 
 ### Round 636, The unclaimed whale, claimed
 The unclaimed whale, claimed (PitLost.ClaimWhale, Dawn, Gift, Tag; hourly from PitBottles; PitLog.whale): a diver holding out a claim ticket for "something not lost yet" within three steps of the unclaimed whale (the rare visitor of the lost property office; any such ticket, even one punched that same dive) claims it: a letter, the ticket's stub, and the whale leaves the layer up the hole.
 From then on it lives in the crystal water of the cesspit's beach. Every dawn (six o'clock) it comes up and blows (a splash and "the whale blows"), and colonists awake within twenty steps are glad (+3 for a day). About one dawn in three it leaves something from the lost property office's shelves at the water's edge, tag and all. The whale's description hints at how to claim it.
+
+### Round 637, Left behind
+Left behind (PitLost.LeftBehind, CompLeftBehind; SushiBar's review): now and then (3%, 6% with a coat check running) a visiting diner at a sushi bar leaves something on the seat, a scarf, hat, umbrella, glove, coat, spectacles, walking stick or shawl (new item OS_LeftBehind, with art, named "(name)'s scarf").
+Kept in reach of any of the colony's bars, it is handed back the next time they dine: three quarters of a star better, "given back the scarf they left last time", and they are made a regular at once if the book has room (with the dish they had as their usual).

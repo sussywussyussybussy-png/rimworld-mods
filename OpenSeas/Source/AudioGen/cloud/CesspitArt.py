@@ -1185,6 +1185,22 @@ def ticketstub():
     im.save(OUT + 'PitTicketStub.png')
 
 
+def leftbehind():
+    # round 637: a striped woollen scarf, folded over, with a little numbered stub pinned to it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(24, 70), (96, 46), (104, 62), (32, 86)], fill=(170, 50, 60, 255), outline=OUTLINE)       # the fold
+    d.polygon([(32, 86), (104, 62), (100, 92), (40, 108)], fill=(150, 40, 50, 255), outline=OUTLINE)
+    for k in range(3):                                                                                    # stripes
+        x = 46 + k * 18
+        d.line([(x, 66 - k * 6), (x + 6, 100 - k * 6)], fill=(236, 220, 180, 255), width=4)
+    for k in range(6):                                                                                    # fringe
+        d.line([(40 + k * 11, 108 - k * 4), (38 + k * 11, 118 - k * 4)], fill=(150, 40, 50, 255), width=3)
+    d.polygon([(78, 30), (100, 26), (102, 44), (80, 48)], fill=(222, 200, 150, 255), outline=OUTLINE)       # the stub
+    d.line([(86, 40), (96, 38)], fill=(150, 40, 40, 255), width=2)
+    im.save(OUT + 'PitLeftBehind.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1213,5 +1229,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

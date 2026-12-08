@@ -44,6 +44,12 @@
 //    (PitLog.whale) it lives in the crystal water of the cesspit's beach: at dawn it comes up and blows, and everybody
 //    awake within twenty steps of the water is glad to see it (+3); and about one dawn in three it has brought something
 //    up from the lost property office's shelves, tag and all, and leaves it at the water's edge.
+//  - LEFT BEHIND (round 637, LeftBehind; from the sushi bar's review). Now and then a visiting diner gets up from a
+//    sushi bar and leaves something on the seat: a scarf, a hat, an umbrella, one glove (OS_LeftBehind, CompLeftBehind
+//    remembers whose). Kept in reach of the bar, it is there the next time they dine, at any of the colony's bars, and
+//    is handed back: three quarters of a star better ("given back the scarf they left last time"), and a diner whose
+//    things are kept for them comes back: they are a regular from then on, if the book has room. Twice as often with a
+//    coat check running (round 635): checked coats are the ones people forget.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -350,6 +356,44 @@ namespace OpenSeas
             return 0.25f;
         }
 
+        public const string LeftDef = "OS_LeftBehind";
+        static readonly string[] Forgotten = { "scarf", "hat", "umbrella", "glove", "coat", "pair of spectacles", "walking stick", "shawl" };
+
+        // a diner at a sushi bar: their thing handed back, or something left on the seat (round 637)
+        public static float LeftBehind(Building_SushiBar bar, Pawn diner, ThingDef dish, ref string why)
+        {
+            if (bar == null || !bar.Spawned || diner == null || diner.Faction == Faction.OfPlayer || !diner.RaceProps.Humanlike) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LeftDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                CompLeftBehind lb = all[i].TryGetComp<CompLeftBehind>();
+                if (lb == null || lb.owner != diner.thingIDNumber || !all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                string what = lb.what ?? "thing";
+                all[i].Destroy(DestroyMode.Vanish);
+                why += ", and was given back the " + what + " they left last time, kept for them with a stub on it";
+                MoteMaker.ThrowText(diner.DrawPos, bar.Map, "My " + what + "!", 4f);
+                BarWorld w = BarWorld.Get;
+                bool made = false;
+                if (w != null && !w.regulars.Contains(diner) && w.regulars.Count < Regulars.MostNow)
+                {
+                    w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
+                    Regulars.Keep(diner, true);
+                    made = true;
+                }
+                Messages.Message(diner.LabelShort + " has been handed back the " + what + " they left at " + bar.Label + " last time, kept safe for them." + (made ? " A house that keeps your things is a house you come back to: they are a regular from now on." : ""), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                return 0.75f;
+            }
+            if (!Rand.Chance(Stub(bar) ? 0.06f : 0.03f)) return 0f;
+            Thing t = ThingMaker.MakeThing(def);
+            CompLeftBehind c = t.TryGetComp<CompLeftBehind>();
+            if (c != null) { c.owner = diner.thingIDNumber; c.who = diner.LabelShort; c.what = Forgotten.RandomElement(); }
+            if (GenPlace.TryPlaceThing(t, diner.Position, bar.Map, ThingPlaceMode.Near))
+                Messages.Message(diner.LabelShort + " has left their " + (c != null ? c.what : "things") + " behind at " + bar.Label + ". Keep it in reach of a bar: if they come back, they will be glad of it.", new LookTargets(t), MessageTypeDefOf.NeutralEvent, false);
+            return 0f;
+        }
+
         public static float CoatTip(Building_SushiBar bar) { return Stub(bar) ? 0.05f : 0f; }
 
         // a diver who waits by the clerk crab reports something lost (round 631)
@@ -572,6 +616,31 @@ namespace OpenSeas
         }
 
         public override string TransformLabel(string label) { return label + " no. " + number; }
+
+        public override bool AllowStackWith(Thing other) { return false; }
+    }
+
+    // something a diner left at the bar (round 637)
+    public class CompProperties_LeftBehind : CompProperties { public CompProperties_LeftBehind() { compClass = typeof(CompLeftBehind); } }
+
+    public class CompLeftBehind : ThingComp
+    {
+        public int owner = -1;
+        public string who, what;
+
+        public override void PostExposeData()
+        {
+            Scribe_Values.Look(ref owner, "osLeftOwner", -1);
+            Scribe_Values.Look(ref who, "osLeftWho");
+            Scribe_Values.Look(ref what, "osLeftWhat");
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return who.NullOrEmpty() ? null : "Left at the bar by " + who + ". Kept in reach of a sushi bar, it is handed back when they next dine.";
+        }
+
+        public override string TransformLabel(string label) { return who.NullOrEmpty() || what.NullOrEmpty() ? label : who + "'s " + what; }
 
         public override bool AllowStackWith(Thing other) { return false; }
     }

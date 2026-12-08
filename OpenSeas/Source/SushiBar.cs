@@ -13127,6 +13127,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last exhibit at the bar: " + e, 81224019); }
             try { stars += PitLost.CoatStars(this, ref why); }        // THE COAT CHECK (PitLost.cs, round 635)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the coat check: " + e, 81224026); }
+            try { stars += PitLost.LeftBehind(this, diner, def, ref why); }        // LEFT BEHIND (PitLost.cs, round 637)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] left behind at the bar: " + e, 81224030); }
             try { if (Reviewers.Is(diner)) stars += Reviewers.Judge(this, diner, def, q, cutFrom, waited, setDriver, ref why); }        // REVIEWERS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a reviewer's judgement: " + e, 81223750); }
             try { stars += NightTrade.Judge(this, diner, def, q, drank, ref why); }        // THE HOURS AND WHO THEY BRING
