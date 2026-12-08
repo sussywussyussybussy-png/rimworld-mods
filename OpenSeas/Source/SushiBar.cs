@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// A HUNDRED NIGHTS (keyHolder, keyDay; GiveKey in ClosedUp, KeyOpens in SetOutDone; OS_GivenTheKey,
+// OS_KeyOpened; keyFor, keyNights count each apprentice's own nights). The hundredth night an apprentice closes up (THE APPRENTICE SWEEPS), the host gives them the key:
+// a message, and a memory for the apprentice (+8 for fifteen days). From then on, when the host is late at
+// opening (not fit to serve, so the apprentice is standing in) and the key holder sets out the counter alone, they
+// open up "with their own key": the late host remembers it kindly (+3 for a day) and the key holder learns a little
+// Social from running the morning. The inspect pane says who holds the key. A new apprentice must earn their own.
+//
 // SALT AT THE DOOR (saltDay, saltUsed; SaltAtDoor in SetOutDone, SaltSoftens after the review's clamp). Setting
 // out the counter includes a pinch of salt by the door, if sea salt (OS_SeaSalt, boiled down at a stove) or another
 // mod's salt is in reach of the bar: one is used up, with a note. That day the first bad review (two stars or less,
@@ -4458,6 +4465,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref swornUntil, "swornUntil", -1);
             Scribe_Values.Look(ref freshDay, "freshDay", -1);
             Scribe_Values.Look(ref saltDay, "saltDay", -1);
+            Scribe_References.Look(ref keyHolder, "keyHolder");
+            Scribe_Values.Look(ref keyDay, "keyDay", -1);
+            Scribe_References.Look(ref keyFor, "keyFor");
+            Scribe_Values.Look(ref keyNights, "keyNights");
             Scribe_Values.Look(ref saltUsed, "saltUsed");
             Scribe_Values.Look(ref firstInDay, "firstInDay", -1);
             Scribe_Values.Look(ref firstInUsed, "firstInUsed");
@@ -5908,6 +5919,8 @@ namespace OpenSeas
         {
             setOutDay = GenDate.DaysPassed;
             freshDay = GenDate.DaysPassed;          // FIRST THROUGH THE DOOR
+            try { KeyOpens(by); }                   // A HUNDRED NIGHTS
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] opened with the key: " + e, 81223852); }
             try { SaltAtDoor(); }                   // SALT AT THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] salt at the door: " + e, 81223849); }
             norenOut = true;                        // CURTAIN IN, CURTAIN OUT
@@ -6560,6 +6573,8 @@ namespace OpenSeas
             {
                 // THE APPRENTICE SWEEPS
                 sweeps++;
+                try { GiveKey(by); }      // A HUNDRED NIGHTS
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a hundred nights: " + e, 81223851); }
                 if (by.skills != null) { by.skills.Learn(SkillDefOf.Cooking, 120f); by.skills.Learn(SkillDefOf.Social, 80f); }
             }
             try { ClosingDrink(); }
@@ -6613,6 +6628,34 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the third chair: " + e, 81223843); }
         }
 
+        // A HUNDRED NIGHTS
+        public Pawn keyHolder, keyFor;
+        public int keyDay = -1, keyNights;
+        public const int KeyNights = 100;
+        void GiveKey(Pawn by)
+        {
+            if (by == null) return;
+            if (keyFor == null) { keyFor = by; keyNights = Mathf.Max(0, sweeps - 1); }       // an old save: the nights so far count
+            if (keyFor != by) { keyFor = by; keyNights = 0; }       // each apprentice earns their own
+            keyNights++;
+            if (keyNights < KeyNights || keyHolder == by) return;
+            keyHolder = by;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_GivenTheKey");
+            if (th != null && by.needs != null && by.needs.mood != null) by.needs.mood.thoughts.memories.TryGainMemory(th);
+            if (by.Spawned) MoteMaker.ThrowText(by.DrawPos, by.Map, "Given the key", new Color(1f, 0.85f, 0.4f), 5f);
+            Find.LetterStack.ReceiveLetter("The key to " + Label, by.LabelShort + " has closed up " + Label + " a hundred nights" + (host != null ? ", and " + host.LabelShort + " has given them the key" : ", and has been given the key") + ".\n\nFrom now on, when the host is late at opening, " + by.LabelShort + " opens up alone, with their own key.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+        void KeyOpens(Pawn by)
+        {
+            if (by == null || by != keyHolder || !covering || apprentice == null || apprentice == by || Fit(apprentice, Map) || keyDay == GenDate.DaysPassed) return;
+            keyDay = GenDate.DaysPassed;
+            Pawn late = apprentice;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KeyOpened");
+            if (th != null && late.needs != null && late.needs.mood != null) late.needs.mood.thoughts.memories.TryGainMemory(th, by);
+            if (by.skills != null) by.skills.Learn(SkillDefOf.Social, 150f);
+            if (by.Spawned) MoteMaker.ThrowText(by.DrawPos, by.Map, "Opened with their own key", new Color(1f, 0.85f, 0.4f), 4f);
+            Messages.Message(late.LabelShort + " is late, and " + by.LabelShort + " has opened up " + Label + " alone, with their own key.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // SALT AT THE DOOR
         public int saltDay = -1;
         public bool saltUsed;
@@ -12049,7 +12092,7 @@ if (BarProgress.FishOfDay != null)
             if (WornNow) sb.AppendLine(wornWho.LabelShort + " is worn out by yesterday's rushing: the first plate will be slow.");
             if (JourneymanOn) sb.AppendLine(journeyman.LabelShort + " is a host in their own right (" + SoloPlates + " plates served alone).");
             else if (soloPlates > 0 && soloFor != null && (soloFor == apprentice || (covering && soloFor == host))) sb.AppendLine(soloFor.LabelShort + " has served " + soloPlates + " of " + SoloPlates + " plates alone.");
-            if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far.");
+            if (sweeps > 0 && apprentice != null) sb.AppendLine("The apprentice closes up: " + sweeps + (sweeps == 1 ? " night" : " nights") + " so far." + (keyHolder != null && !keyHolder.Dead ? " " + keyHolder.LabelShort + " holds the key." : keyFor == apprentice && keyNights > 0 ? " " + keyNights + " of the " + KeyNights + " nights to earn the key." : ""));
             if (hangPawn != null) sb.AppendLine(hangPawn.LabelShort + " wants a stew the morning after the lock-in: " + (HasStew() ? "there is one in reach." : "none in reach."));
             if (kittens > 0) sb.AppendLine("Kittens in the box behind the bar: " + kittens + " (a gold-card regular who eats well will ask for one).");
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));

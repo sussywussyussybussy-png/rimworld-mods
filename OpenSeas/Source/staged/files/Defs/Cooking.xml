@@ -7755,4 +7755,32 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- A HUNDRED NIGHTS (round 443; SushiBar.cs GiveKey, KeyOpens). -->
+  <ThoughtDef>
+    <defName>OS_GivenTheKey</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given the key to the bar</label>
+        <description>A hundred nights I have wiped the counter and put the stools up, and tonight I was handed the key. It is only a key. I keep touching my pocket to make sure it is there.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_KeyOpened</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the apprentice opened up for me</label>
+        <description>I was late, and the bar was open anyway: the counter set, the cloths folded the way I fold them. That is what the key was for.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
