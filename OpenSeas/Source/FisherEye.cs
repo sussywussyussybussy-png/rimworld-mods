@@ -96,6 +96,8 @@ namespace OpenSeas
                 if (who == null || got == null || !who.IsColonist) return;
                 try { LeviathanSea sea = who.Map == null ? null : LeviathanSea.For(who.Map); if (sea != null) { sea.FollowedCatch(who, got); sea.WakeCatch(who, got); } }      // FOLLOWING THE NOSE, THE SPARED SHIP'S WAKE
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] following the nose: " + e, 81223819); }
+                try { TickOff.Landed(who, got); }      // TICK IT OFF (CatchBoard.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] ticking off the board: " + e, 81223905); }
                 for (int i = 0; i < got.Count; i++)
                 {
                     Thing t = got[i];

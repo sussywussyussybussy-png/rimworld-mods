@@ -56,6 +56,11 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// TICK IT OFF (TickOff: Wanted, Landed, Line; registered in DiveFish, landed from FisherEye.Catches_Post). A fish the
+// dive list asked for today is remembered for the rest of the day. When a colonist lands one, a note over them says
+// so and the board's reading carries it under the dive list as ticked off, "landed by" them; one that came in another
+// way (bought from a trader, found, carried home) is ticked off as "came in". Not saved: a load forgets who.
+//
 // NEAREST WATER (FishTiers.NearestWater, Cooking.cs; in Lines). Beside a fish to dive for that does not swim in this
 // map's waters, the board also names the nearest world tile whose waters do hold it (by its biome; a settlement's name
 // when one stands there), how many tiles off it is, and about how many days' sail (five tiles a day). It is searched
@@ -70,6 +75,52 @@ using Verse.AI;
 
 namespace OpenSeas
 {
+    // TICK IT OFF: the fish the dive list wanted today, and who landed each
+    public static class TickOff
+    {
+        static int day = -1;
+        static readonly List<ThingDef> wanted = new List<ThingDef>();
+        static readonly Dictionary<ThingDef, string> by = new Dictionary<ThingDef, string>();
+        static void Today()
+        {
+            if (day == GenDate.DaysPassed) return;
+            day = GenDate.DaysPassed; wanted.Clear(); by.Clear();
+        }
+        public static void Wanted(ThingDef fish)
+        {
+            if (fish == null) return;
+            Today();
+            if (!wanted.Contains(fish)) wanted.Add(fish);
+        }
+        public static void Landed(Pawn who, List<Thing> got)
+        {
+            if (who == null || got == null) return;
+            Today();
+            for (int i = 0; i < got.Count; i++)
+            {
+                Thing t = got[i];
+                if (t == null || !wanted.Contains(t.def) || by.ContainsKey(t.def)) continue;
+                by[t.def] = who.LabelShortCap;
+                if (who.Spawned) MoteMaker.ThrowText(who.DrawPos, who.Map, "Ticked off the board: " + t.def.label, new Color(0.75f, 1f, 0.75f), 4f);
+            }
+        }
+        // The board's line: the wanted fish now in, and who brought each; null when none.
+        public static string Line(Map map)
+        {
+            Today();
+            List<string> parts = new List<string>();
+            for (int i = 0; i < wanted.Count; i++)
+            {
+                ThingDef f = wanted[i];
+                int live;
+                if (f == null || Building_CatchBoard.Count(map, f, out live) == 0) continue;
+                string who;
+                parts.Add(f.LabelCap + (by.TryGetValue(f, out who) ? " (landed by " + who + ")" : " (came in)"));
+            }
+            return parts.Count == 0 ? null : "TICKED OFF: " + string.Join("; ", parts.ToArray()) + ".";
+        }
+    }
+
     public class Building_CatchBoard : Building
     {
         static Texture2D readIcon;
@@ -108,10 +159,11 @@ namespace OpenSeas
             int live;
             ThingDef today = BarProgress.FishOfDay;
             if (today != null && Count(map, today, out live) == 0) fish.Add(today);
+            for (int i = 0; i < fish.Count; i++) TickOff.Wanted(fish[i]);      // TICK IT OFF
             foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
             {
                 if (bar == null || !bar.Spawned || bar.banquetStage < 2 || bar.banquetFish == null) continue;
-                if (Count(map, bar.banquetFish, out live) == 0 && !fish.Contains(bar.banquetFish)) fish.Add(bar.banquetFish);
+                if (Count(map, bar.banquetFish, out live) == 0 && !fish.Contains(bar.banquetFish)) { fish.Add(bar.banquetFish); TickOff.Wanted(bar.banquetFish); }
             }
             return fish;
         }
@@ -474,6 +526,8 @@ namespace OpenSeas
                     if (wantedFish[i] != null) { string nearest = FishTiers.NearestWater(wantedFish[i], map); lines.Add("  " + wantedFish[i].LabelCap + " " + FishTiers.Where(wantedFish[i], map) + (nearest != null ? "; " + nearest : "") + "."); }      // NEAREST WATER
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
+            try { string ticked = TickOff.Line(map); if (ticked != null) lines.Add(ticked); }      // TICK IT OFF
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ticked off the board: " + e, 81223904); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
