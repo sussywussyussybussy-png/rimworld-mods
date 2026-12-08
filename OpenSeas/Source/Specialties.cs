@@ -106,6 +106,7 @@ namespace OpenSeas
         {
             public string[] keys;
             public string format, tex, line;
+            public bool ownFish;        // one fish's own dish (FishStyle): its picture is named for the fish
             public int style;
             public float nutrition, value;
         }
@@ -177,20 +178,20 @@ namespace OpenSeas
         {
             switch (fish.defName)
             {
-                case "Fish_Tuna": return S("", "{0} tataki", "SashimiPlatter", Diners.Raw, 0f, 1.35f, "The loin seared for a moment on every side and sliced, raw within a ring of grey.");
-                case "Fish_Salmon": return S("", "cedar-planked {0}", "GrilledFish", Diners.Grilled, 0.05f, 1.15f, "A side of it roasted on a soaked plank, so that it steams and smokes at once.");
-                case "Fish_Cod": return S("", "{0} and chips", "Tempura", Diners.Fried, 0.25f, 0.9f, "Thick white flakes in a crisp batter, with fried potatoes. Plain and very filling.");
-                case "Fish_Bass": return S("", "steamed {0}", "Hotpot", Diners.Stew, 0f, 1.15f, "Steamed whole with ginger and scallion, then hot oil poured over at the table.");
-                case "Fish_Tilapia": return S("", "blackened {0}", "GrilledFish", Diners.Grilled, 0f, 1f, "The fillets crusted with spice and seared in an iron pan until black.");
-                case "Fish_Bluefish": return S("", "smoked {0}", "PickledFish", Diners.Raw, 0f, 1.1f, "Hot-smoked over green wood: a strong fish made gentle.");
-                case "Fish_Guppy": return S("", "{0} fritters", "Karaage", Diners.Fried, 0.05f, 0.95f, "A handful of the little fish fried whole in batter and eaten bones and all.");
-                case "Fish_Frostfish": return S("", "{0} on ice", "SashimiPlatter", Diners.Raw, -0.05f, 1.3f, "Sliced paper-thin and served on shaved ice, so it stays as cold as the water it came from.");
-                case "Fish_Catfish": return S("", "cornmeal {0}", "Karaage", Diners.Fried, 0.15f, 0.95f, "Dredged in cornmeal and fried golden. A river dish, and a good one.");
-                case "Fish_Piranha": return S("", "{0} broth", "FishStew", Diners.Stew, 0.1f, 1.05f, "Simmered whole into a peppery broth that is said to make a body strong.");
-                case "Fish_Dogfish": return S("", "battered {0}", "Tempura", Diners.Fried, 0.15f, 0.95f, "Firm, boneless pieces in batter. Sold under kinder names in most ports.");
-                case "Fish_Marlin": return S("", "{0} steak", "GrilledFish", Diners.Grilled, 0.15f, 1.3f, "A thick steak off the great fish, grilled quickly and served pink.");
-                case "Fish_Flounder": return S("", "{0} in brown butter", "GrilledFish", Diners.Grilled, 0f, 1.2f, "Dusted with flour and fried whole in butter taken just to brown, with lemon.");
-                case "Fish_Toxfish": return S("", "{0} usuzukuri", "SashimiPlatter", Diners.Raw, -0.1f, 1.7f, "Cut so thin the plate shows through, by a hand that knows where the poison lies. A dare, and a delicacy.");
+                case "Fish_Tuna": { Style_ own = S("", "{0} tataki", "SashimiPlatter", Diners.Raw, 0f, 1.35f, "The loin seared for a moment on every side and sliced, raw within a ring of grey."); own.ownFish = true; return own; }
+                case "Fish_Salmon": { Style_ own = S("", "cedar-planked {0}", "GrilledFish", Diners.Grilled, 0.05f, 1.15f, "A side of it roasted on a soaked plank, so that it steams and smokes at once."); own.ownFish = true; return own; }
+                case "Fish_Cod": { Style_ own = S("", "{0} and chips", "Tempura", Diners.Fried, 0.25f, 0.9f, "Thick white flakes in a crisp batter, with fried potatoes. Plain and very filling."); own.ownFish = true; return own; }
+                case "Fish_Bass": { Style_ own = S("", "steamed {0}", "Hotpot", Diners.Stew, 0f, 1.15f, "Steamed whole with ginger and scallion, then hot oil poured over at the table."); own.ownFish = true; return own; }
+                case "Fish_Tilapia": { Style_ own = S("", "blackened {0}", "GrilledFish", Diners.Grilled, 0f, 1f, "The fillets crusted with spice and seared in an iron pan until black."); own.ownFish = true; return own; }
+                case "Fish_Bluefish": { Style_ own = S("", "smoked {0}", "PickledFish", Diners.Raw, 0f, 1.1f, "Hot-smoked over green wood: a strong fish made gentle."); own.ownFish = true; return own; }
+                case "Fish_Guppy": { Style_ own = S("", "{0} fritters", "Karaage", Diners.Fried, 0.05f, 0.95f, "A handful of the little fish fried whole in batter and eaten bones and all."); own.ownFish = true; return own; }
+                case "Fish_Frostfish": { Style_ own = S("", "{0} on ice", "SashimiPlatter", Diners.Raw, -0.05f, 1.3f, "Sliced paper-thin and served on shaved ice, so it stays as cold as the water it came from."); own.ownFish = true; return own; }
+                case "Fish_Catfish": { Style_ own = S("", "cornmeal {0}", "Karaage", Diners.Fried, 0.15f, 0.95f, "Dredged in cornmeal and fried golden. A river dish, and a good one."); own.ownFish = true; return own; }
+                case "Fish_Piranha": { Style_ own = S("", "{0} broth", "FishStew", Diners.Stew, 0.1f, 1.05f, "Simmered whole into a peppery broth that is said to make a body strong."); own.ownFish = true; return own; }
+                case "Fish_Dogfish": { Style_ own = S("", "battered {0}", "Tempura", Diners.Fried, 0.15f, 0.95f, "Firm, boneless pieces in batter. Sold under kinder names in most ports."); own.ownFish = true; return own; }
+                case "Fish_Marlin": { Style_ own = S("", "{0} steak", "GrilledFish", Diners.Grilled, 0.15f, 1.3f, "A thick steak off the great fish, grilled quickly and served pink."); own.ownFish = true; return own; }
+                case "Fish_Flounder": { Style_ own = S("", "{0} in brown butter", "GrilledFish", Diners.Grilled, 0f, 1.2f, "Dusted with flour and fried whole in butter taken just to brown, with lemon."); own.ownFish = true; return own; }
+                case "Fish_Toxfish": { Style_ own = S("", "{0} usuzukuri", "SashimiPlatter", Diners.Raw, -0.1f, 1.7f, "Cut so thin the plate shows through, by a hand that knows where the poison lies. A dare, and a delicacy."); own.ownFish = true; return own; }
             }
             Style_ s = NameStyle(Words(fish));
             return s ?? S("", "{0} donburi", "Chirashi", Diners.Raw, 0f, 1.05f, "The fish cut and laid over a bowl of rice with a little sauce.");
@@ -280,6 +281,42 @@ namespace OpenSeas
         }
 
         static readonly MethodInfo cloner = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
+        // A PLATE OF ITS OWN: each specialty has its own picture, OpenSeas/Cooking/Specialty/<Dish>[_<Creature>], named
+        // from the dish ("{0} blubber stew" of the walrus: BlubberStew_Walrus). Where there is no such file yet, the
+        // plate of the dish it is most like is used.
+        static string Pascal(string s)
+        {
+            var sb = new StringBuilder();
+            bool up = true;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (!char.IsLetter(c)) { up = true; continue; }
+                sb.Append(up ? char.ToUpperInvariant(c) : c);
+                up = false;
+            }
+            return sb.ToString();
+        }
+        static string texRoot;
+        static string ArtOf(Style_ s, ThingDef ingredient)
+        {
+            try
+            {
+                string who = s.keys != null && s.keys.Length > 0 && s.keys[0].Length > 0 ? Pascal(s.keys[0])
+                    : s.ownFish && ingredient != null && ingredient.defName.StartsWith("Fish_") ? ingredient.defName.Substring(5) : "";
+                string name = "Specialty/" + Pascal(s.format.Replace("{0}", " ")) + (who.Length > 0 ? "_" + who : "");
+                if (texRoot == null)
+                {
+                    texRoot = "";
+                    foreach (ModContentPack m in LoadedModManager.RunningModsListForReading)
+                        if (m != null && m.assemblies != null && m.assemblies.loadedAssemblies != null && m.assemblies.loadedAssemblies.Contains(typeof(Specialties).Assembly)) { texRoot = System.IO.Path.Combine(m.RootDir, "Textures", "OpenSeas", "Cooking"); break; }
+                }
+                if (texRoot.Length > 0 && System.IO.File.Exists(System.IO.Path.Combine(texRoot, name.Replace('/', System.IO.Path.DirectorySeparatorChar) + ".png"))) return name;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a specialty's own plate: " + e, 81236001); }
+            return s.tex;
+        }
+
         static T Copy<T>(T o) where T : class { return o == null ? null : (T)cloner.Invoke(o, null); }
 
         static void Make()
@@ -415,7 +452,7 @@ namespace OpenSeas
             d.inspectorTabsResolved = null;
             var g = new GraphicData();
             if (pattern.graphicData != null) g.CopyFrom(pattern.graphicData);
-            g.texPath = "OpenSeas/Cooking/" + s.tex;
+            g.texPath = "OpenSeas/Cooking/" + ArtOf(s, ingredient);
             d.graphicData = g;
             d.descriptionHyperlinks = new List<DefHyperlink> { new DefHyperlink(ingredient) };
 
