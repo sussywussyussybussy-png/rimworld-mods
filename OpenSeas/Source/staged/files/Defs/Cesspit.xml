@@ -888,6 +888,30 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_OpenedTank</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>opened a painted door</label>
+        <description>I put a crab's key into a door somebody painted on a wall, and it turned, and the door opened. I do not know what to do with that, except feel very pleased about it.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_OutOfTheTank</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out of the tank</label>
+        <description>The sky goes all the way up. Nobody is looking at me through glass. I can walk further than the rug. I keep stopping to touch things.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6484,7 +6508,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Turnkey</defName>
     <label>turnkey crab</label>
-    <description>A long-legged iron-grey crab, its legs knobbed at every joint like a ring of old keys, that walks the upturned aquarium at night trying the tanks, and catches whatever is outside one after closing. It hunts divers.\n\nFound nowhere but the cesspit. Rich and sweet, if you can get it out of the legs. Found nowhere but the upturned aquarium, below the unbottom.</description>
+    <description>A long-legged iron-grey crab, its legs knobbed at every joint like a ring of old keys, that walks the upturned aquarium at night trying the tanks, and catches whatever is outside one after closing. It hunts divers, and a tank does not stop it.\n\nSomewhere on it is the key it tries the tanks with. Butchered, it gives it up.\n\nFound nowhere but the cesspit. Rich and sweet, if you can get it out of the legs. Found nowhere but the upturned aquarium, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Turnkey</texPath>
     </graphicData>
@@ -7798,6 +7822,43 @@
     </comps>
   </ThingDef>
 
+  <!-- round 627: the turnkey crab's key, which opens a dry tank's painted door (PitAquarium) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitTankKey</defName>
+    <label>turnkey's key</label>
+    <description>A heavy iron key, as long as a hand, with a ring bow and a bit like a little castle, bent in the middle to fit a crab's claw. It came out of a turnkey crab, the one thing in the upturned aquarium that a tank does not stop.
+
+Brought down to the upturned aquarium (it comes round again) and used beside one of the dry tanks, it opens the little painted door on the tank's back wall, which a painted door should not do. What is behind it has been waiting a long time.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTankKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Open the dry tank's painted door</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitTankKey</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitCaviar</defName>
     <label>pitch caviar</label>
@@ -8940,7 +9001,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DryTank</defName>
     <label>dry tank</label>
-    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall. A label on the glass in no language. Nobody is in it.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.\n\nAnd a diver with their back to the glass is an exhibit, and exhibits are not food: nothing in the aquarium will turn on them there, except the turnkey crab, which has the key.</description>
+    <description>A tank of thick old glass with a brass rail along the front, and inside it, behind the glass, a dry room full of air: a chair, a lamp, a rug, a little painted town on the back wall, with a little painted door in it. A label on the glass in no language. Nobody is in it, that you can see.\n\nThere is a crack in the glass, low down. A diver standing against the tank can breathe the air that comes through it.\n\nAnd a diver with their back to the glass is an exhibit, and exhibits are not food: nothing in the aquarium will turn on them there, except the turnkey crab, which has the key.\n\nThe turnkey's key, if a diver has it, opens the painted door.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DryTank</texPath>
       <graphicClass>Graphic_Random</graphicClass>

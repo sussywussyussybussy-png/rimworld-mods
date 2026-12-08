@@ -21,6 +21,15 @@
 //    (PitHunt.Watch), and any hunter already after something that comes within five cells of them loses interest and
 //    swims off. Except the turnkey crab, which has the key: it is the one thing in the aquarium a tank does not stop,
 //    and a message says so the first time it comes for a diver at the glass.
+//  - THE TURNKEY'S KEY (round 627, Open, CompUseEffect_PitTankKey). The turnkey crab, butchered, gives up its key
+//    (PitKeepsakes): a heavy iron key, bent to fit a claw. Brought back down to the upturned aquarium (it comes round
+//    again) and used within two steps of a dry tank, it opens it. The painted town on the back wall has a painted
+//    door, and the key fits it. The first time, behind that door, there is somebody: the last exhibit, a person who has
+//    sat in the dry room so long that nobody remembers putting them there. They join the colony, and are found sitting
+//    on the cesspit's beach when the divers come up (they do not need to be carried: they have never once got wet),
+//    with their own label and a few hundred years on their age that their body did not notice. After that (PitLog
+//    keeps count), the rooms behind the doors are only furnished: the lamp, the chair, and the label of whoever lived
+//    there before, all brought out, and the room's air comes out in a rush that every diver near the tank breathes.
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -85,6 +94,71 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        public const string KeyDef = "OS_PitTankKey";
+        static readonly string[] Former = { "THE LAMPLIGHTER", "A WIDOW, VERY PATIENT", "TWO BROTHERS (ONE LEFT)", "THE MAN WHO HUMMED", "A CLERK, STILL CLERKING", "THE GIRL WITH THE KITE", "A SAILOR, DRY AT LAST", "THE LAST POSTMAN" };
+        static readonly string[] FormerFeeds = { "lamp oil and patience", "letters, read twice", "biscuits, one a day", "nothing, for a long time", "whatever the town brought", "the light, mostly" };
+
+        // the key turned in a dry tank's painted door (round 627)
+        public static void Open(Pawn by, Thing tank)
+        {
+            Map map = tank.Map;
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.tanks == 0;
+            if (log != null) log.tanks++;
+            PitThoughts.Give(by, "OS_PitThought_OpenedTank");
+            if (first && Exhibit(by, tank)) return;
+            var made = new List<Thing>();
+            ThingDef lamp = DefDatabase<ThingDef>.GetNamedSilentFail("StandingLamp");
+            if (lamp != null && lamp.Minifiable) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(lamp)));
+            ThingDef chair = DefDatabase<ThingDef>.GetNamedSilentFail("Armchair");
+            if (chair != null && chair.Minifiable) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(chair, chair.MadeFromStuff ? GenStuff.DefaultStuffFor(chair) : null)));
+            ThingDef labelDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+            string who = Former.RandomElement();
+            if (labelDef != null)
+            {
+                Thing l = ThingMaker.MakeThing(labelDef);
+                CompCuratorLabel cl = l.TryGetComp<CompCuratorLabel>();
+                if (cl != null) { cl.who = who; cl.kind = "Diver, land-dwelling (long ago)"; cl.feeds = FormerFeeds.RandomElement(); }
+                made.Add(l);
+            }
+            for (int i = 0; i < made.Count; i++) GenPlace.TryPlaceThing(made[i], tank.Position, map, ThingPlaceMode.Near);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (p.Position.InHorDistOf(tank.Position, 6f)) CesspitBody.Gulp(p, 1f);
+            Find.LetterStack.ReceiveLetter("The painted door",
+                by.LabelShort + " has turned the turnkey's key in the little painted door on the back wall of the tank, and it opened, which a painted door should not. Behind it the dry room goes on: a lamp, an armchair, a rug worn through at the place where feet rest. Nobody. On the glass outside is the old label: " + who + ".\n\n"
+                + "The room's air came out all at once in a great silver bubble, and every diver near the tank got a lungful. " + by.LabelShort + " has brought out the lamp, the chair and the label. Whoever lived there will not mind now.",
+                LetterDefOf.PositiveEvent, new LookTargets(tank));
+        }
+
+        // the first door: somebody behind it
+        static bool Exhibit(Pawn by, Thing tank)
+        {
+            Map up = CesspitDiving.Surface();
+            if (up == null) return false;
+            Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Villager, Faction.OfPlayer, PawnGenerationContext.NonPlayer, -1, true));
+            if (p == null) return false;
+            p.ageTracker.AgeChronologicalTicks += 3600000L * Rand.RangeInclusive(180, 420);
+            Thing hole = CesspitDiving.HoleOn(up);
+            IntVec3 at = hole != null ? hole.Position : up.Center, cell;
+            if (!CellFinder.TryFindRandomCellNear(at, up, 6, c => c.Standable(up) && !c.Fogged(up), out cell)) cell = CellFinder.RandomClosewalkCellNear(at, up, 8);
+            GenSpawn.Spawn(p, cell, up);
+            PitThoughts.Give(p, "OS_PitThought_OutOfTheTank");
+            ThingDef labelDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+            if (labelDef != null)
+            {
+                Thing l = ThingMaker.MakeThing(labelDef);
+                CompCuratorLabel cl = l.TryGetComp<CompCuratorLabel>();
+                if (cl != null) { cl.who = p.LabelShort; cl.kind = Kind(p); cl.feeds = "what it was given, through the glass, at noon"; }
+                GenPlace.TryPlaceThing(l, cell, up, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("The last exhibit",
+                by.LabelShort + " has turned the turnkey's key in the little painted door on the back wall of the tank, and it opened, which a painted door should not, and somebody was sitting just behind it, in an armchair, with their hands in their lap. " + p.LabelShort + ".\n\n"
+                + "They do not know how long they were in there. Their label says " + p.LabelShort.ToUpper() + ", " + Kind(p) + ", and the brass is green with age. Their body is " + p.ageTracker.AgeBiologicalYears + "; the calendar says " + p.ageTracker.AgeChronologicalYears + ".\n\n"
+                + "They stood up, said thank you, and walked out through the water as if it were not there. When the divers come up, " + p.LabelShort + " will be sitting on the beach by the hole, perfectly dry, waiting to be told where they sleep. They have joined the colony.",
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+            return true;
         }
 
         // a curator's label in reach of a sushi bar: diners read it (round 625)
@@ -268,5 +342,36 @@ namespace OpenSeas
         public override string TransformLabel(string label) { return who.NullOrEmpty() ? label : label + " (" + who + ")"; }
 
         public override bool AllowStackWith(Thing other) { return false; }
+    }
+
+    // the turnkey crab's key (round 627): used at a dry tank on the upturned aquarium
+    public class CompUseEffect_PitTankKey : CompUseEffect
+    {
+        Thing TankNear()
+        {
+            Map m = parent.MapHeld;
+            CesspitDive cd = CesspitDive.Get;
+            if (m == null || cd == null || cd.layer != m || cd.biome != PitAquarium.Key) return null;
+            ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(PitAquarium.Tank);
+            if (tankDef == null) return null;
+            List<Thing> tanks = m.listerThings.ThingsOfDef(tankDef);
+            for (int i = 0; i < tanks.Count; i++) if (tanks[i].Spawned && tanks[i].Position.InHorDistOf(parent.PositionHeld, 2.9f)) return tanks[i];
+            return null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (TankNear() == null) return "Only beside a dry tank, in the upturned aquarium.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            Thing tank = TankNear();
+            if (tank == null || usedBy == null) return;
+            try { PitAquarium.Open(usedBy, tank); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the painted door: " + e, 81224017); }
+        }
     }
 }

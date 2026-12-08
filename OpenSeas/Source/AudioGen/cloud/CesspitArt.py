@@ -1086,6 +1086,21 @@ def curatorlabel():
     im.save(OUT + 'PitCuratorLabel.png')
 
 
+def tankkey():
+    # round 627: a heavy iron key, ring bow, a castle-toothed bit, bent in the middle to fit a claw
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    iron, dark = (110, 112, 118, 255), (70, 72, 78, 255)
+    d.ellipse([14, 30, 50, 66], fill=iron, outline=OUTLINE, width=4)                         # the bow
+    d.ellipse([24, 40, 40, 56], fill=(0, 0, 0, 0), outline=OUTLINE, width=3)
+    d.line([(48, 50), (74, 56), (104, 80)], fill=OUTLINE, width=13)                            # the shank, bent
+    d.line([(48, 50), (74, 56), (104, 80)], fill=iron, width=7)
+    d.polygon([(92, 78), (100, 70), (108, 76), (104, 84), (112, 90), (104, 100), (96, 92), (90, 98), (84, 90)], fill=iron, outline=OUTLINE)   # the bit
+    d.line([(20, 40), (32, 34)], fill=(200, 204, 210, 220), width=3)                            # shine
+    d.ellipse([70, 52, 78, 60], fill=dark)                                                     # the knuckle where it bends
+    im.save(OUT + 'PitTankKey.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1114,5 +1129,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

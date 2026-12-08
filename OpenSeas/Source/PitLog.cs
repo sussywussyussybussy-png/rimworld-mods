@@ -28,6 +28,7 @@ namespace OpenSeas
         public Dictionary<string, string> taken = new Dictionary<string, string>();  // rare visitor -> who first took one (round 585)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public int voices;                                                         // salt pillars heard, all dives (PitSalt, round 611)
+        public int tanks;                                                          // dry tanks opened with the turnkey's key (PitAquarium, round 627)
         public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
         public const float Range = 10f;
         public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
@@ -46,6 +47,7 @@ namespace OpenSeas
             if (taken == null) taken = new Dictionary<string, string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
+            Scribe_Values.Look(ref tanks, "osPitLogTanks", 0);
             Scribe_Values.Look(ref answered, "osPitLogAnswered", false);
         }
 

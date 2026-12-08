@@ -438,7 +438,7 @@ namespace OpenSeas
                 case "Fish_Pit_GlassLicker": return T(0.15f, 0.5f, 1.2f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A speckled brown sucker-mouthed fish that cleans the upturned aquarium's glass by day.");
                 case "Fish_Pit_Docent": return T(0.4f, 1.0f, 1.6f, 1, 3, false, 0.1f, 4f, FishGrade.Blade, "A solemn slate-blue fish that leads shoals from tank to tank in the upturned aquarium by day.");
                 case "Fish_Pit_TankJelly": return T(0.05f, 0.5f, 0.5f, 3, 8, false, 0f, 1f, FishGrade.Blade, "A clear jelly that presses itself flat against the upturned aquarium's glass at night.");
-                case "Fish_Pit_Turnkey": return T(0.6f, 1.2f, 2.4f, 1, 2, true, 0.9f, 13f, FishGrade.Harpoon, "A long-legged iron-grey crab, knobbed like a ring of keys, that hunts divers in the upturned aquarium at night.");
+                case "Fish_Pit_Turnkey": return T(0.6f, 1.2f, 2.4f, 1, 2, true, 0.9f, 13f, FishGrade.Harpoon, "A long-legged iron-grey crab, knobbed like a ring of keys, that hunts divers in the upturned aquarium at night. It carries a key.");
                 case "Fish_Pit_Snorer": return T(0.8f, 1.6f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A fat speckled grouper that sleeps all night on the upturned aquarium's floor, snoring.");
                 case "Fish_Pit_CuratorRay": return T(2.2f, 3.2f, 0.6f, 1, 1, false, 0.2f, 8f, FishGrade.Harpoon, "A great pale horned ray that very rarely inspects the upturned aquarium, tank by tank.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
