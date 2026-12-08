@@ -2351,3 +2351,24 @@ def whale_oil():
     d.line([(44, 36), (84, 36)], fill=(96, 62, 36, 255), width=2)                                 # the cord round the neck
     d.polygon([(84, 36), (94, 50), (88, 52)], fill=(96, 62, 36, 255))
     im.save(OUT + 'WhaleOil.png')
+
+
+def scroll_seal():
+    # SIGNED IN GOLD (round 501): a red wax seal with a gold rim and a fish pressed into it, for the scroll's paper
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    random.seed(501)
+    pts = []
+    import math
+    for k in range(18):
+        a = k / 18.0 * 2 * math.pi
+        r = 28 + random.randint(-3, 2)
+        pts.append((32 + r * math.cos(a), 32 + r * math.sin(a)))
+    d.polygon(pts, fill=(160, 24, 28, 255))                              # the spill of wax
+    d.ellipse([10, 10, 54, 54], fill=(186, 34, 36, 255), outline=(216, 176, 74, 255), width=3)     # the gold rim
+    d.ellipse([16, 16, 48, 48], outline=(130, 16, 20, 255), width=2)
+    d.ellipse([22, 26, 40, 38], fill=(120, 14, 18, 255))                 # a fish pressed in
+    d.polygon([(40, 32), (47, 26), (47, 38)], fill=(120, 14, 18, 255))
+    d.ellipse([25, 29, 28, 32], fill=(216, 176, 74, 255))
+    im.save(OUT + 'ScrollSeal.png')

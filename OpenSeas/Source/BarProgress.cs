@@ -108,6 +108,7 @@ namespace OpenSeas
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
+        public string sealName;                                     // SIGNED IN GOLD (FameScroll.cs): the name the scroll's seal is beside
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
         public List<int> noteIds = new List<int>();                // LAPSED REGULARS: those a cook has written to, until they next eat
@@ -780,6 +781,7 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && threeHouses == null) threeHouses = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
+            Scribe_Values.Look(ref sealName, "osSealName");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
             Scribe_References.Look(ref guestCook, "guestCook");
