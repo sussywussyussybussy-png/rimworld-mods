@@ -10620,6 +10620,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 715: the keeper's keys (PitMenagerie) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitKeeperKeys</defName>
+    <label>keeper's keys</label>
+    <description>A big iron ring of keys from the drowned menagerie, every one with a little brass tag stamped with the name of a cage: THE SEA SERPENT, THE MERMAID, THE MAN-EATER. A keeper wrasse knew where they were.\n\nA diver carrying them opens any cage in the drowned menagerie at once, by day or by night.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKeeperKeys</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

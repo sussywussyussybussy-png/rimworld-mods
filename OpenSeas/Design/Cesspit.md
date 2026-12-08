@@ -620,6 +620,9 @@ What it means for the build:
 - The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.
 - Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.
 - An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
+- The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.
+- The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
+- A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.
 
 ## Done
 
@@ -1687,3 +1690,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 714, the menagerie by night: the escapologist and the bars eel
 - The drowned menagerie by night. An escapologist octopus within three cells of a cage picks its lock for a diver working at it: cages can be opened at night after all, and in one look ("*click*"; a message the first time, toldEscape). Without one, the locks still can't be worked in the dark.
 - A diver at night within a cell and a half of a bars eel grabs it for a cage bar: "*the bar moved!*", "the bar moved" (-1, half a day), once a dive each (grabbedBar).
+
+### Round 715, the keeper's round and the keeper's keys
+- The keeper's round (PitMenagerie.Keeper): by day a diver who keeps within two and a half cells of a keeper wrasse three looks running is led to a cage, the nearest unopened one to the wrasse ("*this one*", a message; keeperCage, once a dive).
+- That cage, opened, always holds the keeper's keys (OS_PitKeeperKeys), an iron ring of keys with brass tags. A diver carrying them opens any cage in the drowned menagerie in one look, by day or by night, without an escapologist.
+- Art: PitKeeperKeys.

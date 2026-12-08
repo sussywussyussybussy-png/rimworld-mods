@@ -23,6 +23,10 @@
 //    working at it: the cage opens at night after all, and in one look ("*click*"; a message the first time,
 //    toldEscape). And a diver who reaches for a cage bar at night beside a bars eel (within GrabReach) gets hold of the
 //    eel instead: "*the bar moved!*", "the bar moved" (-1), once a dive each.
+//  - THE KEEPER'S ROUND (round 715, Keeper). By day a diver who follows a keeper wrasse (within FollowReach)
+//    FollowLooks looks running is led to a cage, the nearest unopened one to the wrasse (keeperCage, once a dive). That
+//    cage, opened, has the keeper's keys in it (OS_PitKeeperKeys), always: a diver carrying the keys opens any cage in
+//    the drowned menagerie in one look, by day or by night.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -51,6 +55,11 @@ namespace OpenSeas
             if (cages.Count == 0) return;
             bool night = PitBiomes.NightNow();
             jumbo = null;
+            if (!night)
+            {
+                try { Keeper(map, mem, cages); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's round: " + e, 81224105); }
+            }
             if (night)
             {
                 try { Bars(map, mem); }
@@ -65,8 +74,9 @@ namespace OpenSeas
                 for (int i = 0; i < cages.Count; i++)
                     if (cages[i].Position.InHorDistOf(p.Position, Reach) && !mem.opened.Contains(cages[i].thingIDNumber)) { cage = cages[i]; break; }
                 if (cage == null) { mem.unlocking.Remove(p.thingIDNumber); continue; }
-                FishPawn picker = night ? Near(map, EscDef, cage.Position, PickReach) : null;
-                if (night && picker == null)
+                bool keys = Carrying(p, KeysDef);
+                FishPawn picker = night && !keys ? Near(map, EscDef, cage.Position, PickReach) : null;
+                if (night && picker == null && !keys)
                 {
                     if (!mem.toldMenagerie)
                     {
@@ -78,7 +88,7 @@ namespace OpenSeas
                 int n;
                 mem.unlocking.TryGetValue(p.thingIDNumber, out n);
                 mem.unlocking[p.thingIDNumber] = ++n;
-                if (n < (picker != null ? 1 : Looks)) { MoteMaker.ThrowText(cage.DrawPos, map, "*click, scrape*", 2f); continue; }
+                if (n < (picker != null || keys ? 1 : Looks)) { MoteMaker.ThrowText(cage.DrawPos, map, "*click, scrape*", 2f); continue; }
                 if (picker != null)
                 {
                     MoteMaker.ThrowText(picker.DrawPos, map, "*click*", 3f);
@@ -90,6 +100,7 @@ namespace OpenSeas
                 }
                 mem.unlocking.Remove(p.thingIDNumber);
                 mem.opened.Add(cage.thingIDNumber);
+                if (cage.thingIDNumber == mem.keeperCage) { Keys(p, map, cage); continue; }
                 Open(p, map, cage);
             }
         }
@@ -195,6 +206,54 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, "*the bar moved!*", 3f);
                 Messages.Message(p.LabelShort + " reached for a cage bar in the dark of the drowned menagerie to steady themselves, and got hold of it, and it was cold and smooth, and it moved, and slid out of their hand, and went off along the bars. It was a bars eel.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        public const string WrasseDef = "Fish_Pit_KeeperWrasse", KeysDef = "OS_PitKeeperKeys";
+        public const float FollowReach = 2.5f;
+        public const int FollowLooks = 3;
+
+        static bool Carrying(Pawn p, string defName)
+        {
+            if (p.inventory == null) return false;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++) if (inv[i].def.defName == defName) return true;
+            return p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def.defName == defName;
+        }
+
+        static void Keeper(Map map, PitMapMemory mem, List<Thing> cages)
+        {
+            if (mem.keeperCage >= 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                FishPawn w = Near(map, WrasseDef, p.Position, FollowReach);
+                if (w == null) { mem.keeperFollow.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.keeperFollow.TryGetValue(p.thingIDNumber, out n);
+                mem.keeperFollow[p.thingIDNumber] = ++n;
+                if (n < FollowLooks) continue;
+                Thing best = null; float bd = float.MaxValue;
+                for (int i = 0; i < cages.Count; i++)
+                {
+                    if (mem.opened.Contains(cages[i].thingIDNumber)) continue;
+                    float dd = cages[i].Position.DistanceToSquared(w.Position);
+                    if (dd < bd) { bd = dd; best = cages[i]; }
+                }
+                mem.keeperFollow.Clear();
+                if (best == null) return;
+                mem.keeperCage = best.thingIDNumber;
+                MoteMaker.ThrowText(best.DrawPos, map, "*this one*", 4f);
+                Messages.Message(p.LabelShort + " has followed a keeper wrasse on its round of the drowned menagerie, in and out of the bars, cage to cage, until it stopped at one and went in and came out and went in again, and waited. That cage, then.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        static void Keys(Pawn p, Map map, Thing cage)
+        {
+            MoteMaker.ThrowText(cage.DrawPos, map, "*creak*", 3f);
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KeysDef);
+            if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), cage.Position, map, ThingPlaceMode.Near);
+            Messages.Message(p.LabelShort + " has opened the cage the keeper wrasse led them to, and there's nothing in it but straw and, on a nail at the back, a big iron ring of keys, every one with a little brass tag: the keeper's keys. Whoever carries them can open any cage here at once, day or night.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static FishPawn Spawn(string defName, Map map, IntVec3 at)
