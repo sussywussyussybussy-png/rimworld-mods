@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// THE FIRST DINER RETURNS (firstDiner, firstDinerYear, firstDinerAte; in Finished, Anniversary). The bar remembers
+// who ate its first plate (from now on: a bar that served its first plate before this has nobody to remember), and
+// the world is asked to keep them. On each anniversary evening, if they are alive and not already here, they are
+// brought with whoever is visiting, as a regular is, and a message says who they are. The plate they eat that day is
+// a full star better, and it is written on the scroll of names in gold: the dish's name "for the bar's first diner",
+// so many years on. A colonist who ate the first plate counts too: they are simply at home.
+//
 // BELATED CANDLE (BelatedCandle from Candle; BarWorld.belated, belatedBar, belatedDay, belatedLit; in CardAnswer and
 // Finished). A regular who comes back after the bar's card is owed their candle. Once they are seated at the
 // counter of the bar that missed their birthday, a candle is taken from its stock and lit for them, a day (or a
@@ -4909,6 +4916,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref paintKey, "paintKey", -1);
             Scribe_References.Look(ref painter, "painter");
             Scribe_References.Look(ref founder, "founder", true);
+            Scribe_References.Look(ref firstDiner, "osFirstDiner", true);
+            Scribe_Values.Look(ref firstDinerYear, "osFirstDinerYear", -1);
+            Scribe_Values.Look(ref firstDinerAte, "osFirstDinerAte", -1);
             Scribe_Values.Look(ref toastYear, "toastYear", -1);
             Scribe_Values.Look(ref priceWarDay, "priceWarDay", -1);
             Scribe_Values.Look(ref priceWarDays, "priceWarDays");
@@ -9432,6 +9442,26 @@ namespace OpenSeas
             Messages.Message("A brass plaque has been made for " + Label + " with the day of its first plate on it. Hang it near the bar: reviews on every anniversary kept under it are half a star better.", new LookTargets(boxed), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE FIRST DINER RETURNS
+        public Pawn firstDiner;
+        public int firstDinerYear = -1, firstDinerAte = -1;
+
+        void FirstDinerCalled(int year)
+        {
+            if (firstDiner == null || firstDinerYear == year || firstDiner.Dead || firstDiner.Destroyed) return;
+            int years = year - firstYear;
+            if (firstDiner.Spawned)
+            {
+                if (firstDiner.Map != Map) return;
+                firstDinerYear = year;
+                Messages.Message(firstDiner.LabelShort + ", who ate the very first plate at " + Label + " " + years + (years == 1 ? " year" : " years") + " ago, is here for its anniversary.", new LookTargets(firstDiner), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (!Regulars.Bring(this, firstDiner)) return;
+            firstDinerYear = year;
+            Messages.Message(firstDiner.LabelShort + ", who ate the very first plate at " + Label + " " + years + (years == 1 ? " year" : " years") + " ago, has come back for its anniversary. Whatever they eat today will be written in gold.", new LookTargets(firstDiner), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public bool AnniversaryOn
         {
             get { return Spawned && firstYear >= 0 && GenLocalDate.DayOfYear(Map) == firstDoy && GenLocalDate.Year(Map) > firstYear; }
@@ -9472,6 +9502,8 @@ namespace OpenSeas
                     if (w.regulars[i] != null && !w.regulars[i].Dead) from = w.regulars[i].Faction;
                 Invite(from);
             }
+            try { FirstDinerCalled(year); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first diner returns: " + e, 81223935); }
             int came = 0;
             for (int i = 0; i < w.regulars.Count; i++)
             {
@@ -12953,6 +12985,21 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the anniversary plate: " + e, 81223594); }
+            try
+            {
+                int fy = GenLocalDate.Year(Map);        // THE FIRST DINER RETURNS: their anniversary plate, in gold
+                if (AnniversaryOn && diner != null && diner == firstDiner && firstDinerAte != fy)
+                {
+                    firstDinerAte = fy;
+                    int yearsOn = fy - firstYear;
+                    stars += 1f; why += ", the bar's first diner, back for its anniversary";
+                    string written = (dishName.NullOrEmpty() ? def.label : dishName) + ", for the bar's first diner, " + yearsOn + (yearsOn == 1 ? " year on" : " years on");
+                    BarWorld gw = BarWorld.Get;
+                    if (gw != null && gw.Fame(written)) gw.FameNote(written, "eaten by " + diner.LabelShort + BarWorld.GoldMark + ", at " + Label);
+                    MoteMaker.ThrowText(diner.DrawPos, Map, "Written in gold", new Color(0.85f, 0.69f, 0.29f), 4f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first diner's plate: " + e, 81223936); }
             if (AnniversaryOn)
             {
                 // THE ANNIVERSARY EVENING: a regular's first plate is on the house
@@ -13387,7 +13434,13 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plates milestone: " + e, 81223596); }
             try { FirstCoin(diner); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the good-luck coin: " + e, 81223555); }
-            if (firstYear < 0) { firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; founder = host; }
+            if (firstYear < 0)
+            {
+                firstYear = GenLocalDate.Year(Map); firstDoy = GenLocalDate.DayOfYear(Map); firstDish = def; founder = host;
+                firstDiner = diner;         // THE FIRST DINER RETURNS
+                try { if (diner != null && diner.Faction != Faction.OfPlayer) Regulars.Keep(diner, true); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping the first diner: " + e, 81223934); }
+            }
             BarProgress.Served(this);
             bool critic = Critic.Is(diner);
             try { if (!feast && quality >= (int)QualityCategory.Masterwork) Ringed(); }      // RING OF THE HOUSE

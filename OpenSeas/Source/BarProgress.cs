@@ -190,6 +190,7 @@ namespace OpenSeas
 
         // THE DINER SIGNS TOO: how many names on the scroll carry a signature (the note says "signed by").
         public const string SignedMark = ", signed by ";
+        public const string GoldMark = ", the bar's first diner";      // THE FIRST DINER RETURNS: such a note is written in gold
         public int FameSigned()
         {
             if (famedNote == null) return 0;
@@ -2066,7 +2067,7 @@ namespace OpenSeas
         }
 
         // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).
-        static void Keep(Pawn p, bool keep)
+        public static void Keep(Pawn p, bool keep)
         {
             try
             {

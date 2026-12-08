@@ -159,7 +159,7 @@ namespace OpenSeas
                     {
                         string note = w == null ? null : w.NoteOf(i);
                         string line = (names.Count - i) + ".  \"" + names[i] + "\"" + (note == null ? "" : "  -  " + note);
-                        text.AppendLine(CriticSigned(note) ? "<color=#d8b04a>" + line + "</color>" : line);      // SIGNED IN GOLD
+                        text.AppendLine(CriticSigned(note) || (note != null && note.Contains(BarWorld.GoldMark)) ? "<color=#d8b04a>" + line + "</color>" : line);      // SIGNED IN GOLD
                     }
                     if (w != null && w.lost != null && w.lost.Count > 0)
                     {
