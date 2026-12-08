@@ -375,6 +375,15 @@ namespace OpenSeas
 
         public bool CookOffOn { get { return offUntil >= 0 && offA != null && offB != null; } }
 
+        // COOK-OFF CROWD (SushiBar.cs): which of the two cooked it, by name, while one is being judged; null if neither.
+        public Pawn InCookOff(string cook)
+        {
+            if (!CookOffOn || cook.NullOrEmpty()) return null;
+            if (offA.LabelShort == cook) return offA;
+            if (offB.LabelShort == cook) return offB;
+            return null;
+        }
+
         // Why a cook-off cannot be called here now; null if it can.
         public string CookOffBlocked(Map map)
         {

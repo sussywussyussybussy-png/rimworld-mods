@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// COOK-OFF CROWD (in CallDiners; in Finished beside the cook-off's vote; BarWorld.InCookOff in BarProgress.cs). While
+// a cook-off is being judged, word is out: the parties that come for each bar on the map come a fifth sooner. And a
+// diner whose plate is a vote, the fish of the day by one of the two, says whose it was over their head ("I had
+// X's"), and the plate's stars with it, so the room can keep its own score.
+//
 // THE RUNNER-UP (runnerUp, runnerUntil, runnerTable; in MonthRoll; RunnerUp, RunnerAt; StatPart_RunnerUp on
 // CookSpeed, added at startup; OS_RunnerUpRivalry). When the month is rolled and a cook came second to the cook of the
 // month by a single five-star mention, the runner-up takes it to heart: a rivalry memory towards the winner (an
@@ -9056,6 +9061,8 @@ namespace OpenSeas
         void CallDiners(int now)
         {
             float days = Mathf.Lerp(3.2f, 1.1f, reputation / 100f);
+            try { BarWorld crowd = BarWorld.Get; if (crowd != null && crowd.CookOffOn) days *= 0.8f; }      // COOK-OFF CROWD: a fifth sooner
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook-off crowd: " + e, 81223917); }
             nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
             if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
             if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
@@ -12961,7 +12968,12 @@ namespace OpenSeas
             {
                 // THE COOK-OFF (BarProgress.cs): a plate of the fish of the day by one of the two is a vote
                 BarWorld offWorld = BarWorld.Get;
-                if (offWorld != null && offWorld.CookOffOn && ofDay && !feast && dining != null) offWorld.CookOffVote(dining.cookName, stars, this);
+                if (offWorld != null && offWorld.CookOffOn && ofDay && !feast && dining != null)
+                {
+                    Pawn judged = offWorld.InCookOff(dining.cookName);       // COOK-OFF CROWD: the judge says whose
+                    if (judged != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.5f), Map, "Judging: I had " + judged.LabelShort + "'s, " + stars.ToString("0.#") + " stars", new Color(1f, 0.9f, 0.6f), 5f);
+                    offWorld.CookOffVote(dining.cookName, stars, this);
+                }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook-off's vote: " + e, 81223587); }
             try
