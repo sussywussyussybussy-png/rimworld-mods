@@ -1006,6 +1006,27 @@ def _feature(kind, rnd):
                 x += w + 8
         d.ellipse([cx - 14, top - 26, cx + 14, top + 2], fill=(244, 240, 228, 255), outline=OUTLINE, width=3)   # the clock
         d.line([(cx, top - 12), (cx, top - 22)], fill=OUTLINE, width=2); d.line([(cx, top - 12), (cx + 7, top - 12)], fill=OUTLINE, width=2)
+    elif kind == 'SpiralStair':
+        # round 730: from above, a round well cut in dark rock, an iron rail round its rim, wedge-shaped steps going
+        # round and down (each a little darker), a black centre, and a warm light glowing up from the very bottom
+        import math
+        cx, cy = 100 + rnd.randint(-5, 5), 100 + rnd.randint(-5, 5)
+        R = 78
+        d.ellipse([cx - R - 8, cy - R - 8, cx + R + 8, cy + R + 8], fill=(70, 72, 78, 255), outline=OUTLINE, width=4)   # the rim
+        d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(20, 20, 24, 255), outline=OUTLINE, width=3)
+        start = rnd.randint(0, 359)
+        for k in range(16):                                                                              # the steps
+            a0, a1 = start + k * 22, start + k * 22 + 20
+            r = R - k * 3.2
+            shade = max(30, 170 - k * 9)
+            d.pieslice([cx - r, cy - r, cx + r, cy + r], a0, a1, fill=(shade, shade - 6, shade - 14, 255), outline=OUTLINE, width=1)
+        d.ellipse([cx - 24, cy - 24, cx + 24, cy + 24], fill=(14, 14, 18, 255))
+        for r, al in ((22, 70), (14, 130), (7, 220)):                                                     # the lamp, far down
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 214, 120, al))
+        for k in range(12):                                                                              # the rail posts
+            a = math.radians(k * 30)
+            x, y = cx + (R + 4) * math.cos(a), cy + (R + 4) * math.sin(a)
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(40, 40, 44, 255))
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2315,7 +2336,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair']
 
 def features():
     import os

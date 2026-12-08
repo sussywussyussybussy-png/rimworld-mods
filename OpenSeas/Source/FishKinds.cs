@@ -511,6 +511,13 @@ namespace OpenSeas
                 case "Fish_Pit_GuardShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A navy-blue shark that patrols the drowned railway station's platforms at night and hunts divers.");
                 case "Fish_Pit_TailLampSnail": return T(0.1f, 0.4f, 0.3f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A snail with a glowing red shell like a tail lamp, on the drowned railway station's rails at night.");
                 case "Fish_Pit_NightMail": return T(2.6f, 3.8f, 0.7f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast navy whale lit along its flanks like a night train, very rarely in the drowned railway station.");
+                case "Fish_Pit_LensJelly": return T(0.1f, 0.4f, 0.6f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A glassy jelly with a lamp at its middle, in the drowned lighthouse by day.");
+                case "Fish_Pit_FoghornCod": return T(0.5f, 1.2f, 1.0f, 1, 4, false, 0.1f, 3f, FishGrade.Blade, "A fat grey cod that lows like a foghorn, in the drowned lighthouse by day.");
+                case "Fish_Pit_StairEel": return T(0.3f, 0.9f, 1.4f, 1, 3, false, 0f, 1f, FishGrade.Blade, "A red-and-white banded eel that winds down the drowned lighthouse's spiral stair by day.");
+                case "Fish_Pit_WreckerAngler": return T(0.8f, 1.6f, 2.6f, 1, 2, true, 0.9f, 11f, FishGrade.Harpoon, "A black anglerfish with a false yellow light, that lures and hunts divers in the drowned lighthouse at night.");
+                case "Fish_Pit_Wickfish": return T(0.05f, 0.3f, 1.4f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A small dark octopus with arms full of little wick-lights, going round the drowned lighthouse at night.");
+                case "Fish_Pit_BeamRay": return T(0.8f, 1.5f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A dark ray whose small white lights go round like a lighthouse beam, in the drowned lighthouse at night.");
+                case "Fish_Pit_Lightkeeper": return T(2.2f, 3.4f, 0.6f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "An enormous old oilskin-yellow grouper, dark-spotted, very rarely in the drowned lighthouse at dusk.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

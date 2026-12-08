@@ -1677,6 +1677,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Lamp</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went down to the lamp</label>
+        <description>I went down the lighthouse stairs at the bottom of the sea, round and round, down, not up, and at the bottom there was the lamp, lit, behind its great glass, turning, slowly, and the beam went over me and away across the dark. Somebody is still keeping it. I didn't see who.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -8583,6 +8595,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LensJelly</defName>
+    <label>lens jelly</label>
+    <description>A round glassy jelly, grey-blue, with a bright warm light at its middle like the lamp behind a lighthouse's lens, and fine curling threads all round it. It drifts up and down the drowned lighthouse's stairwell by day.\n\nFound nowhere but the cesspit. Cool and clean, and faintly fizzy. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LensJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FoghornCod</defName>
+    <label>foghorn cod</label>
+    <description>A fat grey cod, dark-spotted, with a great deep chest, that lows by day in the drowned lighthouse, a long low note like a foghorn, and the water shakes with it.\n\nFound nowhere but the cesspit. Thick white flakes; a big honest fish. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FoghornCod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StairEel</defName>
+    <label>stair eel</label>
+    <description>A long white eel banded in red, red and white the whole length of it like the tower of a lighthouse, that winds down the drowned lighthouse's spiral stair by day, round and round, always down.\n\nFound nowhere but the cesspit. Sweet and firm; it unwinds on the plate. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StairEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WreckerAngler</defName>
+    <label>wrecker angler</label>
+    <description>A long black angler with a mouth full of needle teeth that hangs a false light off its head on a thin line, warm and yellow like a lit window on a shore, and swings it in the drowned lighthouse at night to lure divers onto the rocks; then it hunts them.\n\nFound nowhere but the cesspit. Dark and rich; mind the teeth. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckerAngler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>110.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Wickfish</defName>
+    <label>wick octopus</label>
+    <description>A small dark octopus with two bright eyes and tiny flames of light all along its curling arms, like the wicks of oil lamps, that goes round the drowned lighthouse at night in twos and threes as if lighting the lamps.\n\nFound nowhere but the cesspit. Smoky and sweet, like lamp oil, but nice. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wickfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BeamRay</defName>
+    <label>beam ray</label>
+    <description>A wide dark ray with a scatter of small white lights on its back that brighten and dim in turn, slowly, round and round, like a lighthouse beam going over, that glides over the drowned lighthouse's rocks at night.\n\nFound nowhere but the cesspit. Firm and clean; bright on the tongue. Found nowhere but the drowned lighthouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BeamRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lightkeeper</defName>
+    <label>lightkeeper</label>
+    <description>An enormous old grouper, yellow-brown like an oilskin coat, heavy-lipped, spotted dark all over, with small, patient eyes, that very rarely comes up the drowned lighthouse's stair at dusk, slowly, as if to see to the lamp.\n\nFound nowhere but the cesspit. Rich and white; there is a great deal of it. Found nowhere but the drowned lighthouse, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lightkeeper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -12425,6 +12521,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 730: the drowned lighthouse's spiral stairs, going down (PitLighthouse) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiralStair</defName>
+    <label>spiral stair</label>
+    <description>A round well in the lighthouse rock with an iron spiral stair going down it, round and round, worn smooth in the middle of every step, into the dark; and at the bottom, a long way down, a light going round.\n\nA diver who goes down it a while reaches the lamp, still lit and still turning, and its beam goes out over the whole layer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiralStair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -13195,6 +13302,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Station</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 730: the drowned lighthouse, a stratum below the unbottom (PitLighthouse) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Lighthouse</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitLighthouseFloor</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>2</boulders>
+      <feature>OS_PitFeature_SpiralStair</feature>
+      <features>8</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Lighthouse</defName>
+    <label>the drowned lighthouse</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>7</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Lighthouse</li>
     </genSteps>
   </MapGeneratorDef>
 

@@ -187,6 +187,8 @@ namespace OpenSeas
                 A("Fish_Pit_KeeperWrasse", "Fish_Pit_PeanutCrab", "Fish_Pit_SawdustFlounder"), A("Fish_Pit_Escapologist", "Fish_Pit_TigerShark", "Fish_Pit_BarsEel")),
             new PitBiome(9, -1, "Station", "the drowned railway station", "A railway station, sunk whole under an iron and glass roof gone green: platforms going off into the dark, a big round clock stopped at a quarter to, benches, a tea room with its shutters down, and over every platform a departures board whose letters still turn over, clack-clack, for trains to places nobody has heard of.",
                 A("Fish_Pit_PorterCrab", "Fish_Pit_SignalRay", "Fish_Pit_WhistleFish"), A("Fish_Pit_CoalEel", "Fish_Pit_GuardShark", "Fish_Pit_TailLampSnail")),
+            new PitBiome(9, -1, "Lighthouse", "the drowned lighthouse", "A lighthouse, drowned whole and standing on its rock, red and white bands gone pink and grey, and it is upside down: its door is at the top, and inside, the spiral stairs go down, not up, round and round into the dark, and at the bottom of every one of them the great lamp is still lit, and still turning, slowly, behind its glass.",
+                A("Fish_Pit_LensJelly", "Fish_Pit_FoghornCod", "Fish_Pit_StairEel"), A("Fish_Pit_WreckerAngler", "Fish_Pit_Wickfish", "Fish_Pit_BeamRay")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -356,6 +358,7 @@ namespace OpenSeas
             { "Fair", "Fish_Pit_CalliopeWhale" },
             { "Menagerie", "Fish_Pit_SeaElephant" },
             { "Station", "Fish_Pit_NightMail" },
+            { "Lighthouse", "Fish_Pit_Lightkeeper" },
         };
 
         // The rare visitor of this place, or null.

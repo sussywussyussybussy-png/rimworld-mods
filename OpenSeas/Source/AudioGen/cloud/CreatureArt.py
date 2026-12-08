@@ -1723,6 +1723,16 @@ TAIL_LAMP_SNAIL = dict(shell=C('c8201e'), foot=C('6a5a54'), band=C('ff6a5a'))
 NIGHT_MAIL = dict(skin=C('1a2240'), belly=C('34406a'), stars=C('ffd870'))
 SCALE['Fish_Pit_NightMail'] = 0.5
 
+# ---- the drowned lighthouse (round 730)
+LENS_JELLY = dict(bell=C('c8e8f0', 150), thread=C('e0f0f8', 160), arm=C('d8ecf4', 170), canal=C('f0a0d0', 200), gonad=C('a0d8ff', 200), core=C('fff4c0', 230))
+FOGHORN_COD = dict(skin=C('7a8088'), belly=C('d4d8dc'), fin=C('5a6068'), spots=C('3a4048'), lobes=True)
+STAIR_EEL = dict(body=C('f0ece4'), band=C('c8302a'), crest=C('d8d0c4'), iris=C('202020'))
+WRECKER_ANGLER = dict(skin=C('16161a'), belly=C('2a2a30'), fin=C('101014'), lure=C('ffd060'), jaws=True)
+WICKFISH = dict(skin=C('2a2420'), light=C('ffb040'))
+BEAM_RAY = dict(skin=C('22262e'), belly=C('9098a4'), glow=C('f4f8ff'))
+LIGHTKEEPER = dict(skin=C('b08c3a'), belly=C('e8dcb0'), fin=C('8a6a28'), spots=C('6a5020'))
+SCALE['Fish_Pit_Lightkeeper'] = 0.5
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2079,6 +2089,13 @@ ALL = {
     'Fish_Pit_GuardShark': (lambda p: shark_top(p, **GUARD_SHARK), lambda p: shark_side(p, **GUARD_SHARK)),
     'Fish_Pit_TailLampSnail': (lambda p: snail_top(p, **TAIL_LAMP_SNAIL), None),
     'Fish_Pit_NightMail': (lambda p: mourningwhale_top(p, **NIGHT_MAIL), lambda p: mourningwhale_side(p, **NIGHT_MAIL)),
+    'Fish_Pit_LensJelly': (lambda p: lanternjelly_top(p, **LENS_JELLY), lambda p: lanternjelly_side(p, **LENS_JELLY)),
+    'Fish_Pit_FoghornCod': (lambda p: bonyfish_top(p, **FOGHORN_COD), lambda p: bonyfish_side(p, **FOGHORN_COD)),
+    'Fish_Pit_StairEel': (lambda p: rimeserpent(p, False, **STAIR_EEL), lambda p: rimeserpent(p, True, **STAIR_EEL)),
+    'Fish_Pit_WreckerAngler': (lambda p: bonyfish_top(p, **WRECKER_ANGLER), lambda p: bonyfish_side(p, **WRECKER_ANGLER)),
+    'Fish_Pit_Wickfish': (lambda p: lamplighter_top(p, **WICKFISH), None),
+    'Fish_Pit_BeamRay': (lambda p: ray_top(p, **BEAM_RAY), None),
+    'Fish_Pit_Lightkeeper': (lambda p: bonyfish_top(p, **LIGHTKEEPER), lambda p: bonyfish_side(p, **LIGHTKEEPER)),
 }
 
 def render(name):

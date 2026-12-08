@@ -153,10 +153,10 @@ What it means for the build:
     hook, something for the rare visitor alive and dead, a night thing). ~~**The drowned observatory**~~ (670, built).
     ~~**The drowned nursery**~~ (680, built, `PitNursery.cs`). ~~**The sea's post office**~~ (690, built, `PitPost.cs`). (The salt cathedral and the upside-down sea were already built, at 610 and 597, so they come off this list.)
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
-    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). Next, in this order:
-    **the drowned lighthouse** (730: a spiral stair going down, not up, and a lamp at the bottom that still turns),
-    **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
-    lifeguard's chair with something in it).
+    `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, building,
+    `PitLighthouse.cs`). Next, in this order: **the drowned lido** (740: a diving board over nothing, a tiled pool full of a different, clearer water, and a
+    lifeguard's chair with something in it), **the drowned department store** (750: escalators
+    that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -646,6 +646,7 @@ What it means for the build:
 - Round 727 ideas: a name and address on a trunk's label, and returning it to the post office for a reward; a trunk that, opened, has a drowned cat in it, alive and cross, the station cat; the luggage heap at the siding grows each dive and one day there's a trunk with the colony's own name on it.
 - Round 728 ideas: the station cat sits by the ever-coal if there is one; the cat knows when the train will come and goes to wait by the colony's front door at that hour on dive days; the cat fights rats the way station cats did, with a little bonus against vermin animals; the cat's name read off a board in the station a later dive, PLATFORM 9 CAT, ON TIME.
 - Round 729 ideas: the unnamed circle at the end of the line on the map, which one day has a name, and that name is the colony's; the map near the sushi bar lets diners plan trips (a review hook); the line map unlocks a "ninth station" on a later dive, a lone platform with one bench in the dark, where the man with his hat over his face is waiting.
+- Round 730 ideas for the drowned lighthouse (731-739): the lamp's lens, a lens jelly brought home and kept, that throws rainbows on a room's walls (beauty); the foghorn cod's low note at home as an alarm when raiders come; the wrecker angler's false light, a keepsake lamp that draws animals in; the keeper's logbook at the bottom of a stair, entries in the keeper's hand, one per dive, and the last page is today; the lightkeeper alive at dusk, who leads a diver up (down) to trim the wick, and the lamp burns brighter all dive; a fog that comes in on the layer, and the foghorn cods' lowing is the only way to tell where the stairs are; the lighthouse at home, a little lamp built by the cesspit that keeps divers from being lost.
 
 ## Done
 
@@ -1786,3 +1787,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Trainspotting, the drowned railway station's finale. Every place a diver reads off a departures board or rides the train to is spotted, and kept forever in PitLog.stationsSeen. Boards now lean 60% towards places the colony hasn't spotted yet. Each new one gets a message: "A new station on the drowned line, spotted: Undertown. That's 3 of 8."
 - When all eight are spotted (once ever, lineDone): a letter (every board in the station turns over at once to THANK YOU), "every station on the drowned line" (+5) for every colonist, and a framed map of the drowned line (OS_PitLineMap, beauty 30, minified, in the spotter's pack). It's a cream sheet with a red main line, blue and black branches, every station marked, and an unnamed circle at the end of the line.
 - The station is struck in the strata plan as built. Next is the drowned lighthouse at 730.
+
+### Round 730, The drowned lighthouse: spiral stairs going down to a lamp that still turns
+- A new stratum, the drowned lighthouse (key "Lighthouse"). A lighthouse drowned whole on its rock and upside down: its door is at the top, the spiral stairs go down, not up, and at the bottom the great lamp is still lit and turning. The floor is new black lighthouse rock with iron rings and whitewash splashes; slate rock; 7C.
+- Spiral stairs (OS_PitFeature_SpiralStair, three drawn variants): from above, a round well with an iron rail, wedge steps going round and down into the dark, and a warm light glowing up from the bottom.
+- Seven creatures. By day: the lens jelly, the foghorn cod and the stair eel (red and white like the tower). By night: the wick octopus, the beam ray and the wrecker angler, which swings a false light and hunts. Rarely the lightkeeper, an enormous old oilskin-yellow grouper. Descriptions were reworded to match the art; the wickfish became the wick octopus.
+- Down to the lamp (PitLighthouse.cs). A diver who stands on a spiral stair for two looks goes down to the lamp, once a dive each, and gets "went down to the lamp" (+4). The first time each dive, the beam goes round the whole layer: every wild hunter is dazzled (stunned for 15 seconds) and stops hunting whoever it was after.
