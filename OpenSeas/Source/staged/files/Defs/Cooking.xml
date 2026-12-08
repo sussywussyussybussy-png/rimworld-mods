@@ -7977,4 +7977,35 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- TWO MONTHS RUNNING (round 494; Building_SushiBar.HangPortrait, Building_CookPortrait): made by the bar, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_CookPortrait</defName>
+    <label>cook's portrait</label>
+    <description>A small framed portrait of a cook in a white cap, painted after they were the bar's cook of the month two quadrums running. Admirers who come asking for their cooking stop in front of it, and tip a little more.</description>
+    <thingClass>OpenSeas.Building_CookPortrait</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CookPortrait</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <MarketValue>180</MarketValue>
+      <Mass>3</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
 </Defs>

@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// TWO MONTHS RUNNING (portraits; in MonthRoll; HangPortrait; Building_CookPortrait, OS_CookPortrait; in Finished's
+// admirer tip). A cook who is the bar's cook of the month two quadrums in a row has their portrait hung by the bar:
+// a small framed picture (beauty), set on a free cell within a few steps of the bar, or left beside it to be moved
+// and installed where one likes when there is none. Each cook's portrait is made once a bar (portraits, saved). An
+// admirer who comes asking for anything by a cook with a portrait tips a tenth more, and says so in the review.
+//
 // SHY COOKS (ShyCook, ShyTraits; in CookBow, which now gives back a line for the review). A cook with a shy or
 // abrasive trait (Abrasive, or a shy trait from a trait mod: Recluse, Introvert, Shy) who would otherwise come out
 // to take a bow does not. The host, if at hand, makes their excuses (a note over the host), and the diner's review
@@ -3038,6 +3044,7 @@ namespace OpenSeas
         public List<int> monthFives = new List<int>();
         public int monthOf = -1, cookOfMonthFives;              // the quadrum being counted (days passed / 15)
         public string cookOfMonth;                              // last quadrum's winner, or null
+        public List<string> portraits = new List<string>();     // TWO MONTHS RUNNING: the cooks whose portrait hangs here
         public List<string> praiseNames = new List<string>();   // cooks named in five-star reviews
         public List<int> praiseFives = new List<int>();         // and how many such reviews each has
         public string fanOf;                        // an admirer is coming for anything by this cook
@@ -4967,6 +4974,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref monthOf, "monthOf", -1);
             Scribe_Values.Look(ref cookOfMonth, "cookOfMonth");
             Scribe_Values.Look(ref cookOfMonthFives, "cookOfMonthFives");
+            Scribe_Collections.Look(ref portraits, "osPortraits", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && portraits == null) portraits = new List<string>();
             Scribe_Values.Look(ref fanOf, "fanOf");
             Scribe_Values.Look(ref fanUntil, "fanUntil");
             Scribe_Values.Look(ref firstDoy, "firstDoy", -1);
@@ -7803,6 +7812,7 @@ namespace OpenSeas
             for (int i = 0; i < monthNames.Count && i < monthFives.Count; i++)
                 if (monthFives[i] > most) { most = monthFives[i]; best = monthNames[i]; }
             monthNames.Clear(); monthFives.Clear();
+            string was = cookOfMonth;       // TWO MONTHS RUNNING
             cookOfMonth = next ? best : null;
             cookOfMonthFives = cookOfMonth == null ? 0 : most;
             if (cookOfMonth == null || !Spawned) return;
@@ -7811,6 +7821,35 @@ namespace OpenSeas
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_CookOfTheMonth");
             if (cook != null && th != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(th);
             Messages.Message(cookOfMonth + " is " + Label + "'s cook of the month, named in " + most + (most == 1 ? " five-star review" : " five-star reviews") + " last quadrum. Their name is chalked on the sign.", cook != null ? new LookTargets(cook) : new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            try { if (was != null && was == cookOfMonth) HangPortrait(cookOfMonth); }      // TWO MONTHS RUNNING
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the portrait by the bar: " + e, 81223915); }
+        }
+
+        // TWO MONTHS RUNNING: the cook's portrait, once.
+        public bool HasPortrait(string cook) { return !cook.NullOrEmpty() && portraits != null && portraits.Contains(cook); }
+        void HangPortrait(string cook)
+        {
+            if (portraits == null) portraits = new List<string>();
+            if (HasPortrait(cook) || !Spawned) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_CookPortrait");
+            if (def == null) return;
+            portraits.Add(cook);
+            Building_CookPortrait pic = ThingMaker.MakeThing(def) as Building_CookPortrait;
+            if (pic == null) return;
+            pic.cook = cook; pic.bar = Label;
+            pic.SetFactionDirect(Faction.OfPlayer);
+            IntVec3 at = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, 4.9f, false))
+            {
+                if (!c.InBounds(Map) || c == InteractionCell || !c.Standable(Map) || c.GetEdifice(Map) != null || c.GetFirstItem(Map) != null || c.GetFirstPawn(Map) != null) continue;
+                if (c.GetThingList(Map).Count > 0) continue;
+                at = c; break;
+            }
+            Thing put = pic;
+            if (at.IsValid) GenSpawn.Spawn(pic, at, Map);
+            else { put = MinifyUtility.MakeMinified(pic); if (put == null || !GenPlace.TryPlaceThing(put, Position, Map, ThingPlaceMode.Near)) return; }
+            MoteMaker.ThrowText(put.DrawPos, Map, "Cook of the month, twice", new Color(1f, 0.85f, 0.45f), 5f);
+            Messages.Message(cook + " has been " + Label + "'s cook of the month two quadrums running, and a portrait of them now hangs by the bar" + (at.IsValid ? "" : " (or will, once someone installs it)") + ". Admirers who come for them will tip a little more.", new LookTargets(put), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // For the ledger: the cooks the reviews have named.
@@ -12841,9 +12880,10 @@ namespace OpenSeas
                 if (dining != null && !dining.fanOf.NullOrEmpty())
                 {
                     stars = Mathf.Min(5f, stars + 0.5f);
-                    int extra = Mathf.Max(1, Mathf.RoundToInt(value * 0.2f));
+                    bool pictured = HasPortrait(dining.fanOf);       // TWO MONTHS RUNNING: a tenth more
+                    int extra = Mathf.Max(1, Mathf.RoundToInt(value * 0.2f * (pictured ? 1.1f : 1f)));
                     Pay(extra);
-                    why += ", having asked for anything by " + dining.fanOf + " (" + extra + " silver left on top)";
+                    why += ", having asked for anything by " + dining.fanOf + (pictured ? ", whose portrait hangs by the bar" : "") + " (" + extra + " silver left on top)";
                     Pawn praised = null;
                     foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == dining.fanOf) { praised = c; break; }
                     ThoughtDef askedFor = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_AskedForByName");
@@ -16686,6 +16726,25 @@ if (!DrawStars(bar, screen))
     }
 
     // OPENING UP: go to the post and set out the counter.
+    // TWO MONTHS RUNNING: the portrait of a cook who was cook of the month twice in a row.
+    public class Building_CookPortrait : Building
+    {
+        public string cook, bar;
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref cook, "osCook");
+            Scribe_Values.Look(ref bar, "osBar");
+        }
+        public override string LabelNoCount { get { return cook.NullOrEmpty() ? base.LabelNoCount : "portrait of " + cook; } }
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = cook.NullOrEmpty() ? "" : cook + ", cook of the month two quadrums running" + (bar.NullOrEmpty() ? "." : " at " + bar + ".");
+            return b.NullOrEmpty() ? mine : b + "\n" + mine;
+        }
+    }
+
     // THE COOK COMES OUT: A the bar, B where to stand, C the diner. Walk out, face the diner, bow, go back to the day.
     public class JobDriver_TakeBow : JobDriver
     {

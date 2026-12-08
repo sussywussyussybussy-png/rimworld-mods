@@ -2294,3 +2294,24 @@ def net_mended():
     d.polygon([(92, 22), (104, 24), (96, 48)], fill=(30, 28, 36, 255), outline=(90, 90, 100, 255))     # the tooth
     d.line([(98, 24), (90, 14)], fill=(236, 226, 196, 255), width=2)
     im.save('Textures/OpenSeas/Fishing/NetMended.png')
+
+
+def cook_portrait():
+    # TWO MONTHS RUNNING (round 494): a small framed portrait of a cook in a white cap, on a little easel foot
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(64, 100), (48, 122)], fill=(92, 62, 36, 255), width=4)        # easel legs
+    d.line([(64, 100), (80, 122)], fill=(92, 62, 36, 255), width=4)
+    d.rectangle([30, 14, 98, 104], fill=(150, 108, 44, 255), outline=(96, 66, 26, 255), width=3)     # gilt frame
+    d.rectangle([38, 22, 90, 96], fill=(58, 74, 96, 255))                  # the painted ground
+    d.rectangle([40, 24, 88, 94], outline=(196, 160, 80, 255))
+    d.chord([44, 78, 84, 118], 180, 360, fill=(236, 236, 230, 255))        # white coat shoulders, inside the frame
+    d.rectangle([38, 97, 90, 104], fill=(150, 108, 44, 255))
+    d.ellipse([52, 48, 76, 76], fill=(222, 178, 140, 255))                  # face
+    d.ellipse([57, 58, 60, 61], fill=(40, 30, 30, 255)); d.ellipse([67, 58, 70, 61], fill=(40, 30, 30, 255))
+    d.arc([58, 62, 70, 70], 20, 160, fill=(120, 60, 50, 255), width=2)      # a proud little smile
+    d.rectangle([52, 40, 76, 50], fill=(248, 248, 244, 255))                # the cook's cap
+    d.ellipse([48, 26, 80, 46], fill=(248, 248, 244, 255))
+    d.ellipse([60, 8, 68, 16], fill=(214, 172, 66, 255))                    # a gold star on the frame's top
+    im.save(OUT + 'CookPortrait.png')
