@@ -284,8 +284,8 @@ namespace OpenSeas
         void ExposeMenu()
         {
             Scribe_Values.Look(ref menuSea, "menuSea", true);
-            Scribe_Values.Look(ref menuMeals, "menuMeals", false);         // a bar from before keeps to its dishes until told
-            Scribe_Values.Look(ref menuDesserts, "menuDesserts", false);
+            Scribe_Values.Look(ref menuMeals, "menuMeals", true);          // a bar from before opens its full menu too
+            Scribe_Values.Look(ref menuDesserts, "menuDesserts", true);
             Scribe_Values.Look(ref dessertsSold, "dessertsSold");
             Scribe_Values.Look(ref dessertsMissed, "dessertsMissed");
             Scribe_Values.Look(ref dietAway, "dietAway");
