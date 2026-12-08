@@ -65,7 +65,7 @@ before every commit, nothing tested in the game until it is built locally. New d
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
 8. ~~**The cesspit's fish, parts 2 and 3.**~~ Done in rounds 528 and 529: the fish of layers 1 to 7 and the unbottom.
 9. ~~**The cesspit's plants**~~ Done in round 530., layer by layer: harvested, worth something, cooked with.
-10. **The pit sushi bar unlocked**: the message when the ordinary bar is far enough along; the pit sushi bar and the
+10. ~~**The pit sushi bar unlocked**~~ Done in round 531.: the message when the ordinary bar is far enough along; the pit sushi bar and the
     pit sushi counter, only on the cesspit's beach.
 11. **Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).
 12. **Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.
@@ -127,6 +127,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - Snow anemone stings: harvesting one without gloves (or a pit suit) gives a numb hand for an hour.
 - Bell kelp floats lift: a diver carrying 10+ bell kelp uses 10% less air (buoyancy), a cute way to save breath.
 - A beach planter for crystal shallows plants (a sixth plant, "sunglass weed", that grows only on the cesspit's beach), so a pit sushi bar can be supplied from above.
+- Show PitBar.Progress on the catch board (and on the old bar's inspect pane) so the player sees the plates counting up to the pit bar.
+- Diners who eat at the pit bar wade out to it: they arrive by caravan to the cesspit's tile, a new kind of visitor (the "pit pilgrims").
+- The pit counter's crystal-water case: fish kept on a pit counter's shelf stay "live" twice as long.
+- A sign for the pit bar that names it after the deepest layer the colony has reached ("The Glass Forest Counter").
+- The first plate served at the pit bar sends a letter and a small fame burst ("they came to the edge of the sea to eat").
 
 ## Done
 
@@ -271,3 +276,12 @@ Each layer is stocked with its own four as soon as it is made (about eighteen, o
 - Wild only: there are no sow tags, so they cannot be planted anywhere, and they grow nowhere but their layer. Each layer is made with nine patches of its plant already grown, ready to harvest (the middle round the hole is kept clear). The plants never blight, need no light, and do not die leafless in the cold layers.
 - The harvests are raw plant food (`PlantFoodRaw`, vegetable), so ordinary meals can already use them. They are the ingredients the pit sushi counter's plant recipes will need (item 13: the first fish imagined opens five recipes that use them).
 - Three drawn variants of each plant, and an icon for each harvest.
+
+### Round 531, the pit sushi bar unlocked
+**The pit sushi bar, unlocked** (`PitBar.cs`; defs at the foot of `Defs/Cesspit.xml`):
+
+- **The unlock**: once the colony's bars have served 50 plates between them, or any bar reaches a reputation of 60, a letter ("A bar for the cesspit") says word has come back of a sea where the fish are like no others. It checks every in-game hour, once, and the unlock is saved. `PitBar.Progress()` gives the line for a readout.
+- **Hidden until then**: both buildings are kept out of the build menu (`Designator_Build.Visible` postfix) until the unlock.
+- **The pit sushi bar** (`OS_PitSushiBar`): a port of the old bar. It is the same `Building_SushiBar` (host, diners, reviews, reputation), re-cut in the cesspit's pale stone with teal for red and a little whirlpool on the front (`PitSushiBar.png`, made from the old texture by `CesspitArt.py` `pit_bar`). It costs some silver besides.
+- **The pit sushi counter** (`OS_PitSushiCounter`): a port of the old counter. Its recipe list is the old counter's (`ThingDef.AllRecipes` postfix, cached) plus any of its own. It has none yet: "none are known yet", as the user asked, until dishes are imagined.
+- **Only on the cesspit's beach** (`PlaceWorker_CesspitBeach`): on the cesspit's surface map, and only on dry ground there (the sand patches at the edges), never in the crystal water.

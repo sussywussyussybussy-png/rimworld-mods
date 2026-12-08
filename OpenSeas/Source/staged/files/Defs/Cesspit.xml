@@ -2068,4 +2068,106 @@
     </statBases>
   </ThingDef>
 
+
+  <!-- ============================================================ the pit sushi bar and counter (PitBar.cs): ports of the old ones,
+       hidden until the ordinary bar is far enough along, and built only on the cesspit's beach -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSushiBar</defName>
+    <label>pit sushi bar</label>
+    <description>The old sushi bar, carved again from the pale stone of the cesspit's floor, with a runner of teal and lamps of sea glass. It works like any other sushi bar: pick a host, keep dishes within reach, and diners come, sit, eat, pay and review. It can be built only on the cesspit's beach.\n\nWhat it serves is what the pit sushi counter makes: at first nothing the old counter does not, but the cesspit's fish can be imagined into dishes nobody has eaten before.</description>
+    <thingClass>OpenSeas.Building_SushiBar</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSushiBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,1.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <WoodLog>80</WoodLog>
+      <Steel>40</Steel>
+      <Cloth>40</Cloth>
+      <Silver>150</Silver>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>OS_PitSushiCounter</defName>
+    <label>pit sushi counter</label>
+    <description>The old sushi counter, made again of the cesspit's pale stone, with a case of crystal water at one end where a fish stays as fresh as when it came up. It makes everything the old counter does. It can be built only on the cesspit's beach.\n\nIt will also make the cesspit's own dishes, once someone has imagined them: none are known yet.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSushiCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,1.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Steel>60</Steel>
+      <Silver>100</Silver>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>6</Beauty>
+      <Cleanliness>-3</Cleanliness>
+    </statBases>
+    <size>(3,1)</size>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+    </building>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
 </Defs>

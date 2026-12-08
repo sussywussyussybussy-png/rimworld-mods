@@ -260,6 +260,7 @@ namespace OpenSeas
                 MethodInfo can = AccessTools.Method(typeof(IncidentWorker), "CanFireNow");
                 if (can != null) h.Patch(can, new HarmonyMethod(typeof(Cesspit), "CanFire_Pre"));
                 CesspitDiving.Patch(h, notes);
+                PitBarPatches.Patch(h, notes);
                 notes.Add("the cesspit: on");
             }
             catch (Exception e) { Log.Error("[Open Seas] the cesspit: " + e); notes.Add("the cesspit: FAILED"); }

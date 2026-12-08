@@ -306,6 +306,26 @@ def plants():
         os.makedirs(OUT + 'Harvest/', exist_ok=True)
         out.save(OUT + 'Harvest/' + kind + '.png')
 
+def pit_bar():
+    # the pit sushi bar and counter: the old ones, re-cut in the cesspit's pale stone with teal for the red and the wood
+    import colorsys
+    for src, dst in (('Textures/OpenSeas/Cooking/SushiBar.png', 'PitSushiBar.png'), ('Textures/OpenSeas/Cooking/SushiCounter.png', 'PitSushiCounter.png')):
+        im = Image.open(src).convert('RGBA'); px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = px[x, y]
+                if a == 0: continue
+                h, l, sat = colorsys.rgb_to_hls(r / 255.0, g / 255.0, b / 255.0)
+                if sat > 0.25 and l > 0.12:
+                    h = 0.48; sat = min(1.0, sat * 0.9); l = min(0.9, l * 1.08)          # colour: teal
+                else:
+                    l = 0.25 + l * 0.75; sat = sat * 0.3; h = 0.5                       # wood and dark: pale stone
+                rr, gg, bb = colorsys.hls_to_rgb(h, l, sat)
+                px[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), a)
+        sp = spiral(int(im.height * 0.2), 3, 1.2, [(90, 200, 190), (170, 250, 240), (255, 255, 255)], 2)
+        im.alpha_composite(sp, (int(im.width / 2 - sp.width / 2), int(im.height * 0.86 - sp.height / 2)))
+        im.save(OUT + dst)
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar')]
     for n in names: globals()[n]()
