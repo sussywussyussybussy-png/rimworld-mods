@@ -1641,6 +1641,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_StationTea</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tea at the drowned station</label>
+        <description>At four o'clock the shutters of the tea room on the drowned platform went up by themselves, rattling, and there was the counter, and the urn, and a plate of buns under a glass dome, and a cup of tea poured out and steaming, at the bottom of the sea. It was stewed. The bun was stale. It was exactly right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>

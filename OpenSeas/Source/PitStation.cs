@@ -14,6 +14,9 @@
 //    waving them through on trust if not. At night the guard shark checks tickets (Ticketed, from PitHunt): a diver
 //    carrying one has it punched, used up, the first time the guard would have hunted them, and the guard leaves them
 //    be for the rest of that dive (punched). Without one, it hunts as before.
+//  - THE TEA ROOM (round 722). At TeaHour (four o'clock), once a dive (teaUp), the shutters of the tea room go up: a
+//    message, and every diver on a platform (within Platform of a board) gets "tea at the drowned station" (+3). At
+//    home, a whistle fish in stock by the sushi bar (Kettle, a sushi bar review hook) whistles like a kettle: KettleStars.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -26,7 +29,9 @@ namespace OpenSeas
     {
         public const string Key = "Station", BoardDef = "OS_PitFeature_Departures", MailDef = "Fish_Pit_NightMail";
         public const string TicketDef = "OS_PitPlatformTicket", PorterDef = "Fish_Pit_PorterCrab", GuardDef = "Fish_Pit_GuardShark";
-        public const int PorterLooks = 2, Fare = 5;
+        public const int PorterLooks = 2, Fare = 5, TeaHour = 16;
+        public const string WhistleDef = "Fish_Pit_WhistleFish";
+        public const float KettleStars = 0.1f;
         public const float Reach = 2f, Platform = 5f;
         public const int ReadLooks = 2, TrainFrom = 6, TrainTo = 22;
         static readonly string[] Places = { "Lowmarsh", "Saltings Halt", "Fathom Junction", "Undertown", "Bellwether", "Kelp Street", "the Sunken Quay", "Grey Haven Sidings" };
@@ -57,6 +62,11 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has stood under a departures board in the drowned railway station while its letters turned over, clack-clack, and settled: " + Places[Rand.Range(0, Places.Length)].ToUpper() + ", " + Hour(mem.trainHour) + ", ON TIME." + (mem.trainCame ? " It has been and gone." : mem.trainHour == now ? " That's now." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
             Porters(map, mem);
+            if (!mem.teaUp && GenLocalDate.HourOfDay(map) == TeaHour)
+            {
+                mem.teaUp = true;
+                Tea(map, boards);
+            }
             if (!mem.trainCame && GenLocalDate.HourOfDay(map) == mem.trainHour)
             {
                 mem.trainCame = true;
@@ -126,6 +136,37 @@ namespace OpenSeas
                 return true;
             }
             return false;
+        }
+
+        // ---------------------------------------------------------------- the tea room (round 722)
+        static void Tea(Map map, List<Thing> boards)
+        {
+            var had = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || Near(boards, p.Position, Platform) == null) continue;
+                had.Add(p);
+                PitThoughts.Give(p, "OS_PitThought_StationTea");
+                MoteMaker.ThrowText(p.DrawPos, map, "*sip*", 3f);
+            }
+            string names = "";
+            for (int i = 0; i < had.Count; i++) names += (i == 0 ? "" : i == had.Count - 1 ? " and " : ", ") + had[i].LabelShort;
+            Messages.Message("Four o'clock in the drowned railway station: the shutters of the tea room went up by themselves, rattling, and the urn was steaming. " + (had.Count > 0 ? names + (had.Count == 1 ? " was" : " were") + " on the platform, and had a cup, stewed, and a stale bun." : "Nobody was on the platform to have a cup; the shutters came down again at five past."), had.Count > 0 ? new LookTargets(had[0]) : new LookTargets(boards[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static float Kettle(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(WhistleDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", and a whistle fish from the drowned railway station in the stock whistled through its gills like a kettle coming to the boil, so that somebody always got up and made the tea";
+                return KettleStars;
+            }
+            return 0f;
         }
 
         static string Hour(int h) { return (h < 10 ? "0" : "") + h + ":00"; }
