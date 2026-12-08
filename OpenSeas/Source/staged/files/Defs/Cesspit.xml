@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE CESSPIT (Part 8; Source/Cesspit*.cs; Design/Cesspit.md). One ocean tile in every world; its map of crystal
+     water; the layers under it. Crystal water itself (OS_CrystalWater) is made at startup from the game's own
+     shallow ocean water (Cesspit.Implied_Pre), so it is not written here. -->
+<Defs>
+
+  <!-- ============================================================ on the world map -->
+  <WorldObjectDef>
+    <defName>OS_Cesspit</defName>
+    <label>cesspit</label>
+    <description>A patch of ocean unlike any other in the world: the water there is crystal clear and dead still, a few scraps of sand break it at the edges, and in the middle of it something turns slowly, like water going down a drain. Things live in it that live nowhere else.\n\nA caravan on the shore beside it can wade out to it.</description>
+    <worldObjectClass>OpenSeas.CesspitSite</worldObjectClass>
+    <texture>OpenSeas/Cesspit/World</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>OpenSeas/Cesspit/WorldIcon</expandingIconTexture>
+    <expandingIconPriority>70</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <mapGenerator>OS_CesspitSurface</mapGenerator>
+    <allowCaravanIncidentsWhichGenerateMap>false</allowCaravanIncidentsWhichGenerateMap>
+  </WorldObjectDef>
+
+  <!-- ============================================================ its map -->
+  <GenStepDef>
+    <defName>OS_CesspitSurface</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitSurface" />
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitSurface</defName>
+    <label>cesspit</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <genSteps>
+      <li>OS_CesspitSurface</li>
+      <li>FindPlayerStartSpot</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+</Defs>

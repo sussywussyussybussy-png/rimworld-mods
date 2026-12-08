@@ -1,0 +1,101 @@
+# Part 8: the cesspit
+
+Asked for on 8 December: "you're gonna add a feature and keep growing it more and more and more and more". Every
+round from now on is a cesspit round. Same rules as before: C# 5, compile with `sh OpenSeas/Source/cloud-build.sh`
+before every commit, nothing tested in the game until it is built locally. New defs go in
+`Source/staged/files/Defs/Cesspit.xml` (installed by `Source/staged/install.ps1` with the rest); new art in
+`Textures/OpenSeas/Cesspit/`, drawn by `Source/AudioGen/cloud/CesspitArt.py`; new code in `Source/Cesspit*.cs`.
+
+## The brief, as the user gave it (keep to it)
+- Exactly **one ocean tile in each world** is the cesspit. On the world map: an ocean tile with a whirlpool overlay.
+- Its map: **crystal water** over the whole of it, with a few tiny patches of land **only around the edges** (the
+  beach). A unique variety of fish lives in it.
+- The **Dive** button in that water never asks Ocean Floor or Ocean Overhaul: it only ever goes to a layer of the
+  cesspit's own.
+- **Layer 1** is chill, like the other sea floors, but all its life is the cesspit's own. **No leviathan of any kind
+  comes near the cesspit**, under the water or above it.
+- Cesspit fish and plants are found **nowhere else** and are worth more than ordinary fish; the deeper, the more.
+- In the **centre of every layer is a hole** that goes down to the next. As many layers as can be made, each with
+  its own life.
+- **Layers do not last.** Going down a hole makes the next layer and deletes the last; the only way up is the
+  **Surface** button, which makes the layer above again. **Each surfacing has a one-minute cooldown** (two layers
+  down: surface, layer one is made again, wait a minute, surface again). Going deep is a risk: drowning.
+- **Pressure and drowning** matter, and **temperature** differs by layer. **Upgrades, unique suits and
+  countermeasures** for each layer.
+- Cesspit fish make sushi as usual and each has a **sea specialty** of its own (the existing Specialties pattern
+  makes those). But some dishes are **cesspit exclusives** and need a **pit sushi bar**.
+- The pit sushi bar is announced by a message once the ordinary sushi bar has come far enough. It can only be built
+  **on the cesspit's beach**.
+- With it comes a special world pawn, **Bank**, with an ability, **Imagine**, used on corpses (5-day cooldown).
+- At first the pit sushi bar and the **pit sushi counter** show nothing new: a port of the old bar. Each carcass
+  brought up and imagined makes a new dish appear; the same carcass kind imagined again gives a better dish of the
+  same fish. **At least three dishes for each fish.** Imagining a set number of dishes unlocks general dishes
+  exclusive to the pit counter (e.g. at three dishes, a plant-and-fish meal); **the first fish imagined unlocks five
+  recipes built on the cesspit's plants.**
+
+## The layers (the plan; adjust as they are built)
+| # | Name | Temp | Pressure | Light | Life |
+|---|------|------|----------|-------|------|
+| 0 | The crystal shallows (the tile's own map) | as the tile | none | sun | glass minnow, prism perch, sunsucker, crystal ribbon, bubble carp |
+| 1 | The drowned garden | 22 C | 1 | green-gold | velvet ray, coral-eye snapper, sleepy grouper, weed sprite, bell kelp, glass coral |
+| 2 | The glass forest | 14 C | 2 | blue | shard pike, mirror gar, bellfish, hollow cod, glass kelp |
+| 3 | The twilight shelf | 4 C | 3 | dim | lumenfish, lamp-jaw, frost hake, ghost sole, snow anemone |
+| 4 | The brine vents | 48 C | 4 | red glow | ember goby, vent eel, ash tetra, boiling bream, smoke fern |
+| 5 | The pressing dark | 1 C | 6 | none | blind maw, needle angler, inkwing, hush ray |
+| 6 | The bone choir | 6 C | 7 | faint | chorister, bone carp, marrow eel |
+| 7 | The mirror floor | 10 C | 8 | silver | twinfish, glassjaw, the pale sole |
+| 8+ | The unbottom | colder | +1 a layer | none | the deeper life, rarer and dearer each layer |
+
+## To build, in order (strike when done; add more each round)
+1. ~~**The cesspit on the world.**~~ Done in round 521. One coastal ocean tile per world (chosen once, saved), a whirlpool world object
+   on it, its own map: crystal water over all of it, tiny beach patches only at the edges. Reached by a caravan on
+   a land tile next to it ("Wade out to the cesspit"), and by anything that can reach a map on a tile. No leviathan
+   or other sea life of the mods' own on that map.
+2. **The cesspit's fish, part 1.** The five fish of the crystal shallows as fish items (so FishKinds makes their
+   animals and Specialties their sea dishes), each with a hand-drawn design (FishArt spec), dearer than ordinary
+   fish. They swim in the crystal water, and only there.
+3. **Layer 1 and the dive.** Dive in crystal water goes only to the cesspit's layer 1 (no choice). A layer is a
+   pocket map made fresh each time; the Surface button goes back up; a one-minute surfacing cooldown.
+4. **The hole.** In the centre of each layer, a hole down to the next; going down makes the next layer and deletes
+   the last. Surfacing from layer N makes layer N-1 again. Layers 2 to 7 with their own terrain and life.
+5. **Pressure.** Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
+   grows), and drowning in the cesspit's water without a way to breathe.
+6. **Temperature by layer**, and what it does to a diver.
+7. **Pit suits and countermeasures**: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
+   liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
+8. **The cesspit's fish, part 2**: the fish of layers 1 to 4. **Part 3**: layers 5 to 7 and the unbottom.
+9. **The cesspit's plants**, layer by layer: harvested, worth something, cooked with.
+10. **The pit sushi bar unlocked**: the message when the ordinary bar is far enough along; the pit sushi bar and the
+    pit sushi counter, only on the cesspit's beach.
+11. **Bank** arrives, with **Imagine** (on a cesspit fish corpse, five-day cooldown).
+12. **Imagined dishes**: three a fish (one per imagining of that kind), the pit counter's recipes, locked until then.
+13. **Checkpoints**: the first fish imagined opens five plant recipes; every three dishes, a general pit dish.
+14. Then: keep growing it (ideas below, and new ones every round).
+
+## Ideas (add to this every round)
+- A depth gauge on the screen while under (layer, pressure, temperature, the surfacing cooldown).
+- A tether line from the surface: a diver on it surfaces without the cooldown, but it only reaches two layers.
+- The hole breathes: now and then a current comes up out of it and pushes swimmers away from it.
+- A lost diver's gear, found on a deeper layer, from someone who never came up.
+- A catch log of the cesspit: each fish seen, the deepest layer reached, by whom.
+- Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
+- Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
+- The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
+- Message bottles wash up on the cesspit's beach from divers who went down and wrote before they did.
+
+## Done
+
+### Round 521, the cesspit on the world
+Built: Cesspit.cs. CesspitWorld (a WorldComponent, saved `osCesspitTile`) chooses one coastal ocean tile per world
+once the colony has a home: by a breadth-first walk out from home, a random one (by the world's seed) of the first
+forty that are 4 to 25 tiles away, else the nearest; and stands the world object OS_Cesspit (CesspitSite, a MapParent;
+whirlpool art World.png and WorldIcon.png from CesspitArt.py) on it. Its map (OS_CesspitSurface: GenStep_CesspitSurface
+then FindPlayerStartSpot) is crystal water everywhere (OS_CrystalWater: cloned at startup from WaterOceanShallow,
+tinted green, waded) with five to eight small sand patches only near the edges. A caravan on a land tile beside it
+has "Wade out to the cesspit" (it enters from the edge, drafted; a letter the first time). The map lasts while the
+colony's people or buildings are there. Sea.IsSeaMap says no for it (no swells, tsunamis, surfacing sea life,
+leviathans) and none of Open Seas' own incidents fire there (IncidentWorker.CanFireNow; OS_Pit... ones excepted).
+Defs: Source/staged/files/Defs/Cesspit.xml.
+Check: start a game by the sea; within an hour of game time a whirlpool shows on an ocean tile near home (the log
+says which tile). Form a caravan, walk to a land tile beside it: the button, the map, the letter. The water should
+look clearer/greener than ordinary shallow water (the tint is a guess: the water shader may ignore it).

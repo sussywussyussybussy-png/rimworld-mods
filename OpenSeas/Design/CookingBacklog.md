@@ -17,8 +17,9 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: Part 6, round 521** (the top idea in the backlog at the bottom, "The house bottle on the shelf"). The next
-leviathan round is round 530 (the top open idea in the leviathan list).
+**Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
+cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it
+under its "Done", add ideas. Leviathan rounds and the Part 6 backlog below are paused.
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;

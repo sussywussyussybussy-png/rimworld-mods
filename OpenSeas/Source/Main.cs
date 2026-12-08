@@ -78,6 +78,7 @@ namespace OpenSeas
             Ripsaw.Patch(h, notes);
             Envoy.Patch(h, notes);
             Cooking.Patch(h, notes);
+            Cesspit.Patch(h, notes);       // THE CESSPIT (Cesspit.cs): before the fish, so its terrain is there first
             FishKinds.Patch(h, notes);
             Specialties.Patch(h, notes);
             FishGrade.Patch(h, notes);

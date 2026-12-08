@@ -37,6 +37,7 @@ namespace OpenSeas
             try
             {
                 if (IsDeckMap(map)) return false;
+                if (Cesspit.IsPit(map)) return false;      // THE CESSPIT: calm, not a sea of the mods' own
                 if (map.generatorDef != null && (map.generatorDef.defName == "MVO_MapGeneratorSea" || map.generatorDef.defName == OceanOverhaulShips.SeaBattleMap)) return true;
                 Tile t = map.TileInfo;
                 if (t != null && t.WaterCovered) return true;
