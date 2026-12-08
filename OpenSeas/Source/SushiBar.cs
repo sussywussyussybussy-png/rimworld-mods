@@ -1206,6 +1206,13 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// WELCOME BACK (awayPawns, awayAt, welcomed; WelcomeBack in BarTick; OS_WelcomeBack). The bar keeps an eye on which
+// colonists are away in the colony's caravans. When some of them come home to the bar's map while the bar is open,
+// in its hours and with a host fit to serve, each (up to the bar's seats) is put a plate down on the house: the
+// plainest dish in the stock ring, eaten there and then. They are fed by it and remember it kindly for two days
+// (+5); nothing goes in the till. One message names them. If the bar was not watching (shut, or just loaded), the
+// list is only refreshed: nobody is welcomed late.
+//
 // PACKED LUNCH (packLunch on the menu; in SendOff). A caravan sent off from the bar (the breakfast for the road)
 // also takes a boxed plate a person: the plainest dish in the bar's stock ring (the least worth, not the cake, not
 // the one just eaten) is put in each traveller's pack, to eat on the road as a fine meal. The menu's "Pack a
@@ -5947,6 +5954,57 @@ namespace OpenSeas
             if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // WELCOME BACK
+        List<Pawn> awayPawns = new List<Pawn>();        // not saved: refreshed as the bar watches
+        int awayAt = -99999;
+        void WelcomeBack()
+        {
+            int now = Find.TickManager.TicksGame;
+            bool watching = now - awayAt <= 600;
+            var back = new List<Pawn>();
+            if (watching && open && Hours && HostAvailable && !BanquetOn && !WeddingNow)
+                for (int i = 0; i < awayPawns.Count; i++)
+                {
+                    Pawn p = awayPawns[i];
+                    if (p != null && !p.Dead && p.Spawned && p.Map == Map && p.IsColonist && !p.Downed && !p.InMentalState) back.Add(p);
+                }
+            awayPawns.Clear();
+            List<RimWorld.Planet.Caravan> caravans = Find.WorldObjects.Caravans;
+            for (int i = 0; i < caravans.Count; i++)
+            {
+                if (caravans[i] == null || !caravans[i].IsPlayerControlled) continue;
+                List<Pawn> ps = caravans[i].PawnsListForReading;
+                for (int k = 0; k < ps.Count; k++) if (ps[k] != null && ps[k].IsColonist) awayPawns.Add(ps[k]);
+            }
+            awayAt = now;
+            if (back.Count == 0) return;
+            var names = new List<string>();
+            int seats = Mathf.Max(1, SeatCount);
+            for (int i = 0; i < back.Count && names.Count < seats; i++)
+            {
+                Pawn p = back[i];
+                List<Thing> stock = Stock();
+                Thing plate = null;
+                float least = float.MaxValue;
+                for (int s = 0; s < stock.Count; s++)
+                {
+                    Thing t = stock[s];
+                    if (t == null || t.Destroyed || !Dishes.IsDish(t.def) || t.def.defName == CakeName || !t.def.IsIngestible) continue;
+                    if (t.MarketValue < least) { least = t.MarketValue; plate = t; }
+                }
+                if (plate == null) break;
+                float nutrition = plate.def.GetStatValueAbstract(StatDefOf.Nutrition);
+                UseNote(plate);
+                Thing eaten = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+                if (!eaten.Destroyed) eaten.Destroy(DestroyMode.Vanish);
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += nutrition;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WelcomeBack");
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th, host);
+                MoteMaker.ThrowText(p.DrawPos, Map, "Welcome back", new Color(1f, 0.92f, 0.7f), 4f);
+                names.Add(p.LabelShort);
+            }
+            if (names.Count > 0) Messages.Message(Label + " put a plate down on the house for " + string.Join(", ", names.ToArray()) + ", home from the road.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         // PACKED LUNCH
         public bool packLunch = true;
         bool PackLunch(Pawn p)
@@ -7955,6 +8013,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { WelcomeBack(); }      // WELCOME BACK
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] welcome back: " + e, 81223863); }
             try { MorningCall(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the regular's morning call: " + e, 81223845); }
             try { LastPour(now); }

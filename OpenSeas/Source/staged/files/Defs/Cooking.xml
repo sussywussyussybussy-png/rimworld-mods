@@ -7871,4 +7871,19 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- WELCOME BACK (round 453; Building_SushiBar.WelcomeBack). -->
+  <ThoughtDef>
+    <defName>OS_WelcomeBack</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>welcomed home at the bar</label>
+        <description>Back from the road, dusty and starving, and the bar had a plate down in front of me before I had my pack off. On the house.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
