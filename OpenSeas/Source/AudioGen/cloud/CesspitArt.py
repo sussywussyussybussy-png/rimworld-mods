@@ -1401,6 +1401,41 @@ def intervalice():
     im.save(OUT + 'PitIntervalIce.png')
 
 
+def _footlightshell(d, cx, cy, r):
+    # an amber snail shell, its whorl, glowing from inside
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(226, 160, 48, 255), outline=OUTLINE, width=4)
+    for k in range(3):
+        rr = r * (0.7 - k * 0.2)
+        d.arc([cx - rr + k * 3, cy - rr, cx + rr + k * 3, cy + rr], 40, 320, fill=(160, 100, 30, 255), width=3)
+    d.ellipse([cx - r * 0.3 + 4, cy - r * 0.3, cx + r * 0.3 + 4, cy + r * 0.3], fill=(255, 240, 160, 255))
+
+
+def footlightshell():
+    # round 658: an empty footlight snail shell, still glowing
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    g.ellipse([30, 30, 98, 98], fill=(255, 210, 120, 30))
+    im.alpha_composite(glow)
+    _footlightshell(d, 64, 66, 34)
+    im.save(OUT + 'PitFootlightShell.png')
+
+
+def footlight():
+    # round 658: the shell on a little brass stand, a warm pool of light under it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    glow = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    g.ellipse([16, 16, 112, 112], fill=(255, 210, 120, 22))
+    g.ellipse([30, 24, 98, 80], fill=(255, 220, 140, 36))
+    im.alpha_composite(glow)
+    d.rectangle([40, 92, 88, 104], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)                    # the brass base
+    d.rectangle([58, 70, 70, 94], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)                     # the stem
+    d.ellipse([44, 64, 84, 76], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)                       # the cup
+    _footlightshell(d, 64, 50, 24)
+    im.save(OUT + 'PitFootlight.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1429,5 +1464,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'intervalice', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'intervalice', 'footlightshell', 'footlight', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -51,6 +51,11 @@
 //    comes up: that evening at eight, on the cesspit's beach, they perform for the whole colony, every colonist awake
 //    there gets "the drowned company came to us" (+6 for three days) and some recreation, and a letter. At all
 //    fourteen, the full season, a gala: the same, but the diva sings from the crystal water too (+10 for five days).
+//  - FOOTLIGHTS AT HOME (round 658, Footlit). A footlight snail, butchered, leaves its shell, still glowing
+//    (OS_PitFootlightShell, PitKeepsakes). Two make a footlight (OS_PitFootlight, Furniture, once the cesspit is known):
+//    a shell on a little brass stand that glows amber and needs no power, anywhere at home. Three or more in reach of
+//    a sushi bar (its stock radius) and the bar is lit like a stage: a little better review ("lit from below by
+//    footlights, like a stage").
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -363,6 +368,22 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(by.DrawPos, map, "*an ice cream*", 2.5f);
             }
+        }
+
+        public const string ShellDef = "OS_PitFootlightShell", FootlightDef = "OS_PitFootlight";
+
+        // a sushi bar lit by footlights (round 658)
+        public static float Footlit(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FootlightDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            int n = 0;
+            for (int i = 0; i < all.Count; i++) if (all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) n++;
+            if (n < 3) return 0f;
+            why += ", and the bar was lit from below by footlights, like a stage";
+            return 0.15f;
         }
 
         public const string DivaDef = "Fish_Pit_Diva";

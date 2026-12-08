@@ -475,6 +475,8 @@ What it means for the build:
 - Selling the colony's sushi at the interval from a tray.
 - After the gala, the curtain jellies stay in the crystal water as a permanent proscenium.
 - A colonist joining the drowned company and going down for good.
+- A row of footlights at home calling a curtain jelly up the cesspit to hang in front of them.
+- Ghost-light jelly shells as a lamp that only glows at night.
 
 ## Done
 
@@ -1277,3 +1279,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The colony's collection of programmes (PitLog.plays): every programme an usherfish hands out with a play the colony has not had before is added, with a message ("6 of 14"; at seven, "half a season").
 - The drowned company (PitStage.Company, hourly surface tick, ErrorOnce 81224050): once the colony has seven different plays, that evening at eight the theatre's creatures come up the cesspit and play on the beach. Every awake colonist on the surface map gets "the drowned company came to us" (+6 for three days) and recreation; a letter.
 - At all fourteen plays, the gala: the whole season played through the night, and the diva rises from the crystal water and sings ("the gala on the beach", +10 for five days). Each visit happens once (PitLog.company).
+
+### Round 658, Footlights at home
+- A footlight snail, butchered, leaves its glowing shell (OS_PitFootlightShell, new item and art; PitKeepsakes).
+- Footlights (OS_PitFootlight, new building and art, Furniture tab, hidden until the cesspit is unlocked): two shells and 5 steel; a shell on a brass stand that glows amber (radius 6) with no power, anywhere at home; minifiable; Beauty 4.
+- Footlights at the bar (PitStage.Footlit, review hook, ErrorOnce 81224051): three or more within a sushi bar's stock radius and the review is a little better (+0.15, "lit from below by footlights, like a stage").

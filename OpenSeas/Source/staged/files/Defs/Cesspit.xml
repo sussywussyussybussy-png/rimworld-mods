@@ -3300,6 +3300,48 @@
     </placeWorkers>
   </ThingDef>
 
+  <!-- round 658: a footlight, built at home from footlight shells (PitStage) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFootlight</defName>
+    <label>footlight</label>
+    <description>A footlight snail's glowing shell set on a little brass stand, as the drowned theatre's stage is lit. It glows a warm amber and needs no power.\n\nThree or more near a sushi bar and diners feel they are on a stage.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFootlight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>400</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>2</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitFootlightShell>2</OS_PitFootlightShell>
+      <Steel>5</Steel>
+    </costList>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- ============================================================ the cesspit's creatures that are not fish (PitCreatures.cs) -->
 
   <ThingDef ParentName="OS_PitFishBase">
@@ -8676,6 +8718,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <comps>
       <li Class="OpenSeas.CompProperties_PitProgramme" />
     </comps>
+  </ThingDef>
+
+  <!-- round 658: a footlight snail's shell (PitKeepsakes, PitStage) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitFootlightShell</defName>
+    <label>footlight shell</label>
+    <description>The amber shell of a footlight snail from the drowned theatre, empty now, and still glowing, warm and yellow, from somewhere inside the whorl.\n\nTwo make a footlight: a lamp that needs no power.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFootlightShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
