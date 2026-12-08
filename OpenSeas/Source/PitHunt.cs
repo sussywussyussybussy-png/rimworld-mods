@@ -135,7 +135,7 @@ namespace OpenSeas
         }
 
         // ---------------------------------------------------------------- packs
-        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler" };
+        public static readonly string[] Packs = { "Fish_Pit_AuroraOrca", "Fish_Pit_ReefProwler", "Fish_Pit_HumboldtSquid" };
         public const float PackRange = 30f;
 
         static int Pack(FishPawn first, IReadOnlyList<Pawn> all)

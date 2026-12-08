@@ -4558,6 +4558,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlamboyantCuttle</defName>
+    <label>flamboyant cuttlefish</label>
+    <description>A small cuttlefish that does not swim so much as walk, on its arms, across the kraken's garden by day, and flashes in waves of purple, yellow and white as it goes, as if it wanted to be seen. It does: its flesh is poison.\n\nFound nowhere but the cesspit. Poison, and anyone who knows will not cook it; it is kept in a bowl to be watched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlamboyantCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HumboldtSquid</defName>
+    <label>humboldt squid</label>
+    <description>A squid as long as a person that flashes red and white, and hunts at night in the kraken's garden in packs of a dozen. Sailors call them red devils. A diver they find is surrounded, and every one of them bites.\n\nFound nowhere but the cesspit. Firm, sweet and plentiful; grilled in rings over a fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HumboldtSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pearlfish</defName>
+    <label>pearlfish</label>
+    <description>A thin, clear, eel-like fish that lives inside the pearl beds' giant clams by day, going in tail first when they open. Sometimes a clam closes on one, and it is found later, coated in pearl, as a pearl of its own.\n\nFound nowhere but the cesspit. Too small to bother with; a pearled one is worth a good deal.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pearlfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cowrie</defName>
+    <label>money cowrie</label>
+    <description>A sea snail with a shell as smooth as glass and the pale cream of old ivory, that comes out on the pearl beds at night and covers its shell with its own soft brown mantle. Its shell was once money, in many places, for a very long time.\n\nFound nowhere but the cesspit. Little meat; the shell is what is kept, and it is still worth something to a trader.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cowrie</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mandarinfish</defName>
+    <label>mandarinfish</label>
+    <description>A little fish painted in swirls of blue and orange so bright it does not look real, that pecks over the prism caves' crystal by day. In the caves' rainbows it is hardly there at all; out of them, it is the brightest thing in the sea.\n\nFound nowhere but the cesspit. Bitter, and slimy: it is a fish for looking at.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mandarinfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CrystalJelly</defName>
+    <label>crystal jelly</label>
+    <description>A jelly as clear as the prism caves' crystal, with a ring of green light round its rim that glows on its own. At night in the caves the rainbows go out, and the crystal jellies are what is left of the light.\n\nFound nowhere but the cesspit. Crisp and cool, and its green glow lasts on the plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrystalJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

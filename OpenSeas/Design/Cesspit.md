@@ -130,6 +130,7 @@ What it means for the build:
     Round 569: the whale fall, the sulphur springs and the glowing curtain too; layers 1 to 4 are all done. Left: the
     deep seasons (brine lake, sponges, graveyard, kraken, pearl, prism, fossil, starfall, leviathan, hollow, maw) and the strata.
     Round 571: the brine lake, the sponge cathedral and the ship graveyard done.
+    Round 573: the kraken's garden, the pearl beds and the prism caves done.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -289,6 +290,8 @@ What it means for the build:
 - Basket shrimp as a wedding gift: a pair in their sponge as a gift item that a colonist can give to their partner for a big mood.
 - Vinegar for stings: a pit bar "sting wash" (vinegar from the kitchen) that a doctor can use to halve a jelly sting.
 - The leatherback is immune: it eats jellies and is never stung, so a diver who stays near a leatherback in the bloom is safer.
+- Money cowrie shells as trade goods: butchering one gives a cowrie shell item that traders buy, a little silver each.
+- A pearled pearlfish: a rare drop (1 in 50) from a giant clam feature, worth a good deal.
 
 ## Done
 
@@ -677,3 +680,9 @@ The ship graveyard (layer 6, summer): shipworms (long pale clams boring through 
 Stings (PitStings.cs): the cesspit's jellies sting a diver who brushes against one (within a cell), giving OS_PitSting ("jelly sting"), which fades over about a day: minor (pain), bad from 0.4 (more pain, consciousness -10%), severe from 0.8 (pain, consciousness -25%, breathing -20%). How much each sting adds: box jelly 0.5, man o' war 0.35, lion's mane 0.2, ghost net 0.15, rain jelly 0.08. The same jelly stings the same diver at most every half hour. A "Stung!" mote, and a message for the bad ones.
 The ghost net also tangles: a diver it catches is held 5 seconds, or 1 second if another diver is beside them to cut them out (and says so).
 ErrorOnce id 81223978.
+
+### Round 573, Thirds: the kraken's garden, the pearl beds and the prism caves
+Thirds for three more deep seasonal biomes: each now has three creatures by day and three by night.
+The kraken's garden (layer 6, autumn): flamboyant cuttlefish (small cuttlefish that walk on their arms flashing purple, yellow and white, poisonous, by day) and humboldt squid (person-long red squid that hunt divers at night in packs; when one turns on a diver, every other within 30 cells comes too).
+The pearl beds (layer 6, winter): pearlfish (thin pale eel-like fish that live inside the giant clams, by day) and money cowries (glossy cream-shelled snails that come out at night; their shell was once money).
+The prism caves (layer 7, summer): mandarinfish (little fish painted in blue and orange swirls, by day) and crystal jellies (clear jellies with a glowing green rim, the light that is left at night).
