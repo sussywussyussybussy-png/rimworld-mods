@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// A STRING BREAKS (playDay, snapDay, snapStopped; Snap from Tune; in CallMusician and Finished). The first time each
+// day the musician starts to play, one evening in thirty a string snaps mid-tune ("Twang!"). With cloth in the bar's
+// reach the musician restrings it there and then (one cloth is used) and plays on. Without, the playing stops for
+// the night, and a message says so. Either way the diners laugh about it: one in three served for the rest of that
+// day says so in the review.
+//
 // TUNED BY HAND (tunedDay; in CallMusician; Tuned; in MusicPct). Before the first playing of the day the house
 // musician goes to the bar's shamisen and tunes it ("Tunes the shamisen"): a short walk and a moment at the stand.
 // A shamisen not tuned today plays a grade worse (a masterwork plays as excellent; an awful one as their own
@@ -4409,6 +4415,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref hadSake, "hadSake");
             Scribe_Values.Look(ref bellDay, "bellDay", -1);
             Scribe_Values.Look(ref tunedDay, "tunedDay", -1);
+            Scribe_Values.Look(ref playDay, "playDay", -1);
+            Scribe_Values.Look(ref snapDay, "snapDay", -1);
+            Scribe_Values.Look(ref snapStopped, "snapStopped");
             Scribe_Collections.Look(ref bellNames, "bellNames", LookMode.Value);
             Scribe_Collections.Look(ref bellCounts, "bellCounts", LookMode.Value);
             Scribe_Collections.Look(ref cooksToday, "cooksToday", LookMode.Value);
@@ -6629,6 +6638,7 @@ namespace OpenSeas
             if (musician == host || PlayDef == null || !open || !Hours || !AnySeated || GenLocalDate.HourOfDay(Map) < MusicFrom && !LateShiftNow) return;
             if (!Fit(musician, Map) || musician.CurJobDef == PlayDef) return;
             if (musician.CurJob != null && musician.CurJob.playerForced) return;
+            if (snapStopped && snapDay == GenDate.DaysPassed) return;      // A STRING BREAKS: no more tonight
             try { if (!TuneFirst()) return; }      // TUNED BY HAND
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tuned by hand: " + e, 81223839); }
             IntVec3 stand;
@@ -6640,6 +6650,31 @@ namespace OpenSeas
             musician.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
         }
 
+        // A STRING BREAKS
+        public int playDay = -1, snapDay = -1;
+        public bool snapStopped;
+        void Snap()
+        {
+            int today = GenDate.DaysPassed;
+            if (playDay == today) return;
+            playDay = today;
+            if (!Rand.Chance(1f / 30f)) return;
+            snapDay = today;
+            MoteMaker.ThrowText(musician.DrawPos, Map, "Twang!", new Color(1f, 0.8f, 0.6f), 4f);
+            Thing cloth = InReach("Cloth");
+            if (cloth != null)
+            {
+                UseNote(cloth);
+                Thing one = cloth.stackCount > 1 ? cloth.SplitOff(1) : cloth;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                snapStopped = false;
+                Messages.Message("A string snapped on the shamisen at " + Label + " mid-tune. " + musician.LabelShort + " restrung it with a twist of cloth and played on, to applause.", new LookTargets(musician), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            snapStopped = true;
+            musician.jobs.EndCurrentJob(JobCondition.InterruptForced, true, true);
+            Messages.Message("A string snapped on the shamisen at " + Label + " mid-tune, and there is no cloth in reach to restring it: no more music tonight.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
+        }
         // TUNED BY HAND: true when the musician may go and play (tuned today, or nothing to tune)
         public int tunedDay = -1;
         public bool Tuned { get { return tunedDay == GenDate.DaysPassed; } }
@@ -6677,6 +6712,9 @@ namespace OpenSeas
         bool festTune;
         void Tune()
         {
+            if (!MusicNow) return;
+            try { Snap(); }      // A STRING BREAKS
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a string breaks: " + e, 81223840); }
             if (!MusicNow) return;
             float real = Time.realtimeSinceStartup;
             if (real < nextTune) return;
@@ -10715,6 +10753,7 @@ namespace OpenSeas
             }
             try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
+            if (snapDay == GenDate.DaysPassed && !feast && Rand.Chance(1f / 3f)) why += snapStopped ? ", laughing about the shamisen string that snapped and ended the music" : ", laughing about the snapped string and the musician who restrung it with a rag";      // A STRING BREAKS
             try { GrownCat(diner, ref stars, ref why); }      // THE KITTEN GROWS UP
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitten grows up: " + e, 81223824); }
             try { if (GiftLying() != null) { stars -= 0.5f; why += ", a dead rat on the floor by the counter"; } }      // A PRESENT FROM THE CAT
