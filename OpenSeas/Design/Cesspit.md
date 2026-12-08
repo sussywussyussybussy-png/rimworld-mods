@@ -63,7 +63,7 @@ before every commit, nothing tested in the game until it is built locally. New d
 6. ~~**Temperature by layer**~~ Done in round 526., and what it does to a diver.
 7. ~~**Pit suits and countermeasures**~~ Done in round 527.: a pit diving suit (pressure rating by tier), an air tank, a heated and a cooled
    liner, a pressure charm; made at a bench, each tier opening deeper layers safely.
-8. **The cesspit's fish, part 2**: the fish of layers 1 to 4. **Part 3**: layers 5 to 7 and the unbottom.
+8. **The cesspit's fish, ~~part 2~~** (done in round 528: the fish of layers 1 to 4). **Part 3**: layers 5 to 7 and the unbottom.
 9. **The cesspit's plants**, layer by layer: harvested, worth something, cooked with.
 10. **The pit sushi bar unlocked**: the message when the ordinary bar is far enough along; the pit sushi bar and the
     pit sushi counter, only on the cesspit's beach.
@@ -82,36 +82,41 @@ before every commit, nothing tested in the game until it is built locally. New d
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
 - Message bottles wash up on the cesspit's beach from divers who went down and wrote before they did.
-- - Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).
-- - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
-- - Glass minnow shoals that scatter and regroup when a pawn wades through them.
-- - The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
-- - The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).
-- - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
-- - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
-- - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
-- - Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
-- - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
-- - A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.
-- - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.
-- - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
-- - Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
-- - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
-- - Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
-- - A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
-- - The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
-- - Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
-- - Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.
-- - Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
-- - A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
-- - Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
-- - Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
-- - A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.
-- - A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
-- - Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
-- - Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
-- - Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
-- - A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
+- Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).
+- A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
+- Glass minnow shoals that scatter and regroup when a pawn wades through them.
+- The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
+- The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).
+- Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
+- A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
+- A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
+- Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
+- Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
+- A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.
+- Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.
+- A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
+- Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
+- The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
+- Air pockets: now and then a layer has a domed air pocket (a roofed patch) where divers can refill a quarter of their breath once.
+- A "buddy breathing" order: one diver shares air with another (both lose half the difference), to save someone at the cost of the pair.
+- The bends: surfacing from layer 3 or deeper without waiting longer than the minute gives a short "decompression" hediff on the surface (a reason to linger, and a market for a decompression chamber on the beach).
+- Bubble carp give a breath: a diver who kills or catches one on a layer gets a few seconds of air back (fits its bubble).
+- Drowned colonists' corpses float up to the cesspit's surface a few hours later, so they can be buried.
+- Warm currents: the brine vents' crust cells are hotter still (an extra 10° within 2 cells), so pathing around vents matters.
+- A heated stone: an item heated at a campfire on the beach and carried down, worth a few degrees of warmth for a couple of hours.
+- Frost hake and lumenfish (layer 3 fish) carry an antifreeze that a pit dish could turn into a cold-layer buff meal.
+- Ember goby (layer 4) cooked into a "vent broth" that gives cool resistance for a dive.
+- A "thermocline" message when the party goes down from a warm layer into a cold one (or the reverse), naming the change.
+- A pit gear bench on the cesspit's beach that refits a suit (+0.5 pressure, once) using pit glass from the glass forest.
+- Suit wear: every dive past a suit's rating by 2 or more costs it hit points; a cracked suit (under 40%) leaks air twice as fast.
+- Diving lamp (headgear alternative to the helmet): no pressure, but layers 3+ are dark and the lamp lets divers see and hunt.
+- Weighted boots: faster on the layers' floor (move speed in the cesspit only), slower on land.
+- A "pit diver" title on the colonist who reaches layer 5, with a small permanent pressure +0.25 (their body has learned the depth).
+- Lamp-jaws lure: a colonist on layer 3 who walks into a lamp-jaw's light is bitten first (an ambush).
+- Lumenfish as light: a stack of live lumenfish in a tank on the cesspit's beach glows (a pretty light source).
+- Sleepy grouper wakes: hurting it wakes it angry, and it swallows a weed sprite or a small diver's catch.
+- Bellfish chorus: on the glass forest, the more bellfish nearby the better the divers' mood (the ringing).
+- Each new cesspit fish caught for the first time gets a portrait letter with its drawing (the bestiary).
 
 ## Done
 
@@ -218,3 +223,13 @@ The cesspit has its own way down (`CesspitDive.cs`):
 - The belt slot makes the bladder and tank a choice, and the on-skin slot makes heated against cooled liner a choice.
 - **The pressure charm** is the first thing made from a cesspit fish: a hediff (`OS_PitCharmed`, a day) carries the PitGear, so food and drink can do the same later.
 - Worn looks reuse the game's own parka, power armor, helmet and shirt pictures, tinted. Item icons are drawn in grey so the same tint colours them (`CesspitArt.py` `gear`).
+
+### Round 528, the cesspit's fish, part 2
+**The fish of layers 1 to 4**: sixteen fish, each drawn by hand (`FishArt.Known`, every view checked), with its own `TraitOf` line and an item in `Defs/Cesspit.xml`:
+
+- **1, the drowned garden**: velvet ray (7.2, a plum ray with a nap like velvet), coral-eye snapper (6.6, a great gold eye), sleepy grouper (8.6, huge and mottled, alone), weed sprite (6.0, little green frills in flocks).
+- **2, the glass forest**: shard pike (11.2, barred like broken glass, a striker), mirror gar (10.2, a silver needle with a bill), bellfish (12.4, round and brassy, rings on the spires), hollow cod (9.6, half see-through).
+- **3, the twilight shelf**: lumenfish (15.2, dark blue dotted with its own lights), lamp-jaw (17.4, all mouth, with a lamp on a whisker), frost hake (13.0, cold-blooded and frosted), ghost sole (14.2, pale on the dark slate).
+- **4, the brine vents**: ember goby (18.2, black with glowing orange specks), vent eel (22.4, rust red saddled with yellow, bites), ash tetra (19.0, grey with one red line, in big shoals), boiling bream (24.6, red as if cooked, beaded with bubbles).
+
+Each layer is stocked with its own four as soon as it is made (about eighteen, on the open floor, out of sight of the divers), cheaper ones commoner (`CesspitFish.Layers`, `For`, `Swims`). Value rises with depth. Rarity is by price: under 4.5 fine, under 14 rare, 14 and up legendary, so the twilight shelf's and the vents' fish are the first legendary fish a colony can catch on purpose. The catch board says which layer each swims in.

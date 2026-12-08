@@ -7,8 +7,8 @@
 //
 // They swim in the cesspit and nowhere else: FishSwim.PickFor leaves them out of every other map, and here a
 // map component on the cesspit's surface keeps the crystal water stocked (about eighteen of them, a shoal or a
-// pair at a time, never in sight of a colonist). Deeper layers get their own fish in later rounds; Deep(map)
-// is where a layer will say which.
+// pair at a time, never in sight of a colonist). Each layer below has four fish of its own (Layers; the fish of
+// layers 5 and on are still to come), stocked the same way on its floor; For(map) says which.
 
 using System;
 using System.Collections.Generic;
@@ -27,6 +27,15 @@ namespace OpenSeas
             "Fish_Pit_GlassMinnow", "Fish_Pit_PrismPerch", "Fish_Pit_Sunsucker", "Fish_Pit_CrystalRibbon", "Fish_Pit_BubbleCarp"
         };
 
+        // the fish of each layer below (layer 1 first)
+        public static readonly string[][] Layers =
+        {
+            new[] { "Fish_Pit_VelvetRay", "Fish_Pit_CoralEyeSnapper", "Fish_Pit_SleepyGrouper", "Fish_Pit_WeedSprite" },       // the drowned garden
+            new[] { "Fish_Pit_ShardPike", "Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod" },                    // the glass forest
+            new[] { "Fish_Pit_Lumenfish", "Fish_Pit_LampJaw", "Fish_Pit_FrostHake", "Fish_Pit_GhostSole" },                     // the twilight shelf
+            new[] { "Fish_Pit_EmberGoby", "Fish_Pit_VentEel", "Fish_Pit_AshTetra", "Fish_Pit_BoilingBream" },                   // the brine vents
+        };
+
         public static bool IsPitFish(ThingDef d)
         {
             return d != null && d.defName != null && d.defName.StartsWith(Prefix);
@@ -36,12 +45,30 @@ namespace OpenSeas
         public static int Tier(ThingDef d)
         {
             if (d == null) return FishTiers.Fine;
-            return d.BaseMarketValue >= 4.5f ? FishTiers.Rare : FishTiers.Fine;
+            float v = d.BaseMarketValue;
+            return v >= 14f ? FishTiers.Legendary : v >= 4.5f ? FishTiers.Rare : FishTiers.Fine;
         }
 
         public static string Where(ThingDef d)
         {
-            return "swims only in the crystal water of the cesspit";
+            int layer = LayerOf(d);
+            return layer <= 0 ? "swims only in the crystal water of the cesspit" : "swims only in the cesspit, in " + CesspitLayers.Label(layer);
+        }
+
+        // Which layer this fish swims in (0 for the crystal shallows, -1 if none).
+        public static int LayerOf(ThingDef d)
+        {
+            if (d == null) return -1;
+            if (Array.IndexOf(Shallows, d.defName) >= 0) return 0;
+            for (int i = 0; i < Layers.Length; i++) if (Array.IndexOf(Layers[i], d.defName) >= 0) return i + 1;
+            return -1;
+        }
+
+        // Where a cesspit fish can be: crystal water on the surface; anywhere open on a layer (it is all under water).
+        public static bool Swims(IntVec3 c, Map map)
+        {
+            if (map == null || !c.InBounds(map) || !c.Standable(map)) return false;
+            return IsCrystal(c, map) || CesspitLayers.DepthOf(map) >= 1;
         }
 
         public static bool IsCrystal(IntVec3 c, Map map)
@@ -56,6 +83,8 @@ namespace OpenSeas
         {
             if (map == null) return null;
             if (Cesspit.IsSurface(map)) return Shallows;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth >= 1 && depth <= Layers.Length) return Layers[depth - 1];
             return null;
         }
 
@@ -124,7 +153,7 @@ namespace OpenSeas
                     for (int t = 0; t < 8; t++)
                     {
                         IntVec3 near = at + GenRadial.RadialPattern[Rand.Range(0, 21)];
-                        if (CesspitFish.IsCrystal(near, map) && near.Standable(map)) { c = near; break; }
+                        if (CesspitFish.Swims(near, map)) { c = near; break; }
                     }
                     Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
                     if (p == null) break;
@@ -143,7 +172,7 @@ namespace OpenSeas
             for (int tries = 0; tries < 60; tries++)
             {
                 IntVec3 c = CellFinder.RandomCell(map);
-                if (!CesspitFish.IsCrystal(c, map) || !c.Standable(map) || c.Fogged(map)) continue;
+                if (!CesspitFish.Swims(c, map) || c.Fogged(map)) continue;
                 bool seen = false;
                 for (int i = 0; i < ours.Count && !seen; i++) if (ours[i].Position.InHorDistOf(c, 14f)) seen = true;
                 if (seen && tries < 40) continue;

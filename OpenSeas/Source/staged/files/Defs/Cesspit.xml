@@ -1329,4 +1329,198 @@
     </statBases>
   </ThingDef>
 
+
+  <!-- ============================================================ the fish of layers 1 to 4 (CesspitFish.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VelvetRay</defName>
+    <label>velvet ray</label>
+    <description>A ray the colour of plums with a nap on its back like velvet, freckled with pale lilac. It lies under a skin of silt on the drowned garden's weedbeds and lifts off like a blanket when stepped near.\n\nFound only in the cesspit's first layer. Its wings are rich and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VelvetRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CoralEyeSnapper</defName>
+    <label>coral-eye snapper</label>
+    <description>A coral-red snapper with an eye too big for its head, ringed in gold. It sees everything in the drowned garden and snaps at whatever it can swallow.\n\nFound only in the cesspit's first layer. Firm, sweet, pink flesh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoralEyeSnapper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SleepyGrouper</defName>
+    <label>sleepy grouper</label>
+    <description>A great mottled grouper the colour of the weed it sleeps in, with a small sleepy eye and a mouth like a doorway. It hardly moves; it wakes to swallow and goes back to sleep.\n\nFound only in the cesspit's first layer. A lot of fish in one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleepyGrouper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WeedSprite</defName>
+    <label>weed sprite</label>
+    <description>A small green fish all fins and frills, saddled with dark green. Flocks of them hang in the weed of the drowned garden and look like more weed.\n\nFound only in the cesspit's first layer. Sweet and crisp, eaten whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeedSprite</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShardPike</defName>
+    <label>shard pike</label>
+    <description>A long pale pike barred with white like broken glass, with a mouth full of fine teeth. It hangs still between the glass forest's spires and strikes faster than an eye can follow.\n\nFound only in the cesspit's second layer. Clean, white, bony flesh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShardPike</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MirrorGar</defName>
+    <label>mirror gar</label>
+    <description>A gar as bright as a polished blade, so silver that a diver sees their own face in its side before they see the fish. It has a long thin bill and travels in small bands.\n\nFound only in the cesspit's second layer. Its roe is prized.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MirrorGar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bellfish</defName>
+    <label>bellfish</label>
+    <description>A round tall fish the colour of old brass, banded darker, with fins like a bell's lip. When it bumps a glass spire it rings, faintly, and the glass forest is full of the sound.\n\nFound only in the cesspit's second layer. Rich, golden flesh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bellfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.4</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HollowCod</defName>
+    <label>hollow cod</label>
+    <description>A cod so pale it is half clear, with the light of the glass forest coming through it. It has a chin whisker and three soft dorsal fins, and drifts in slow schools.\n\nFound only in the cesspit's second layer. Large white flakes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HollowCod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lumenfish</defName>
+    <label>lumenfish</label>
+    <description>A dark blue fish dotted all over with little lights of its own, pale cyan, which it flashes to its school. On the twilight shelf a school of them is the brightest thing there is.\n\nFound only in the cesspit's third layer. Its oil glows faintly in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lumenfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LampJaw</defName>
+    <label>lamp-jaw</label>
+    <description>A black, soft-skinned fish that is almost all mouth, with needle teeth and a little yellow lamp hung on a whisker before it. It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have.\n\nFound only in the cesspit's third layer. The cheeks are a delicacy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LampJaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>17.4</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrostHake</defName>
+    <label>frost hake</label>
+    <description>A slim hake frosted pale blue and white, with long low fins. Its blood does not freeze in the twilight shelf's water, and its flesh stays cold in the hand long after it is out.\n\nFound only in the cesspit's third layer. Sweet, soft and very white.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrostHake</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostSole</defName>
+    <label>ghost sole</label>
+    <description>A flat sole so pale it shows on the dark floor of the twilight shelf like a ghost, and is gone when a diver looks straight at it. It is felt for in the silt rather than seen.\n\nFound only in the cesspit's third layer. Fine, delicate fillets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostSole</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EmberGoby</defName>
+    <label>ember goby</label>
+    <description>A little black goby speckled with orange that glows, like a coal raked from a fire. It sits on the hot crust of the brine vents, where nothing else can, and watches.\n\nFound only in the cesspit's fourth layer. Smoky, rich and hot to the tongue.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VentEel</defName>
+    <label>vent eel</label>
+    <description>A rust-red eel saddled with sulphur yellow, that lives down in the vents themselves and comes out into the hot water to hunt. It bites, and holds on.\n\nFound only in the cesspit's fourth layer. Oily, firm, and prized above most eels.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VentEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.4</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AshTetra</defName>
+    <label>ash tetra</label>
+    <description>A small fish grey as ash with a single bright red line along its side, in shoals of dozens that turn all at once in the brine vents' shimmer, like sparks going up.\n\nFound only in the cesspit's fourth layer. Fried whole, it is a treat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AshTetra</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>19.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoilingBream</defName>
+    <label>boiling bream</label>
+    <description>A deep-bodied bream as red as if it had been cooked alive, which in a way it has, beaded all over with white like bubbles. It swims where the vent water boils, and tastes of it.\n\nFound only in the cesspit's fourth layer, and the dearest fish of the brine vents.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoilingBream</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.6</MarketValue>
+    </statBases>
+  </ThingDef>
+
 </Defs>

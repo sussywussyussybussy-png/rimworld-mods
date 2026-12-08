@@ -119,6 +119,23 @@ namespace OpenSeas
                 case "Fish_Dogfish": return T(0.8f, 1.4f, 5.0f, 1, 3, true, 0.5f, 10f, FishGrade.Harpoon, "A small shark. It will take a swimmer's leg if it is hungry or hurt.");
                 case "Fish_Marlin": return T(1.6f, 2.3f, 6.6f, 1, 2, true, 0.65f, 14f, FishGrade.Harpoon, "A great fish with a spear for a nose, among the fastest things in the sea. It turns on whatever hurts it.");
                 case "Fish_Tuna": return T(1.4f, 2.0f, 7.0f, 2, 4, false, 0.1f, 6f, FishGrade.Harpoon, "A heavy, tireless swimmer, all muscle.");
+                // the cesspit's layers 1 to 4 (CesspitFish.cs)
+                case "Fish_Pit_VelvetRay": return T(0.4f, 1.1f, 2.6f, 1, 2, false, 0.1f, 3f, FishGrade.Harpoon, "A soft plum ray, like a cushion with a tail, that settles on the weedbeds and lets the silt cover it.");
+                case "Fish_Pit_CoralEyeSnapper": return T(0.3f, 0.95f, 3.4f, 2, 4, true, 0.15f, 4f, FishGrade.Harpoon, "A coral-red snapper with a great gold eye; it sees a diver long before the diver sees it.");
+                case "Fish_Pit_SleepyGrouper": return T(0.7f, 1.5f, 2.0f, 1, 1, false, 0.05f, 6f, FishGrade.Harpoon, "Huge, mottled and almost always asleep; it wakes only to swallow.");
+                case "Fish_Pit_WeedSprite": return T(0.06f, 0.5f, 3.8f, 4, 8, false, 0f, 1f, FishGrade.Blade, "A little green frill of a fish that hides in the weed, in flocks.");
+                case "Fish_Pit_ShardPike": return T(0.4f, 1.2f, 4.2f, 1, 2, true, 0.4f, 7f, FishGrade.Harpoon, "A long ice-pale pike barred with white like broken glass; it strikes from between the spires.");
+                case "Fish_Pit_MirrorGar": return T(0.3f, 1.2f, 4.0f, 2, 4, true, 0.2f, 5f, FishGrade.Blade, "A silver needle of a gar; in the glass forest it shows a diver their own face.");
+                case "Fish_Pit_Bellfish": return T(0.3f, 1.0f, 2.6f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "Round and golden, it rings faintly when it bumps a spire.");
+                case "Fish_Pit_HollowCod": return T(0.5f, 1.2f, 3.0f, 2, 4, false, 0f, 3f, FishGrade.Harpoon, "A pale cod you can half see through, as if it were made of the glass it swims among.");
+                case "Fish_Pit_Lumenfish": return T(0.2f, 0.85f, 3.2f, 2, 5, false, 0f, 2f, FishGrade.Blade, "Dark blue, dotted with lights; schools of them are the only stars on the twilight shelf.");
+                case "Fish_Pit_LampJaw": return T(0.4f, 1.1f, 2.2f, 1, 1, true, 0.6f, 9f, FishGrade.Harpoon, "All mouth and teeth, with a yellow light hung in front of them; it waits for what comes to the light.");
+                case "Fish_Pit_FrostHake": return T(0.35f, 1.1f, 3.4f, 2, 4, false, 0f, 3f, FishGrade.Harpoon, "A slim frosted hake; its blood does not freeze, and its flesh stays cold in the hand.");
+                case "Fish_Pit_GhostSole": return T(0.3f, 0.95f, 2.4f, 1, 2, false, 0f, 2f, FishGrade.Harpoon, "A sole so pale it is a ghost on the dark slate; it is felt for, not seen.");
+                case "Fish_Pit_EmberGoby": return T(0.06f, 0.5f, 3.0f, 3, 6, false, 0.1f, 1f, FishGrade.Blade, "A little black goby speckled with orange; it sits on the vent crust and glows like a coal.");
+                case "Fish_Pit_VentEel": return T(0.35f, 1.4f, 3.0f, 1, 2, true, 0.5f, 7f, FishGrade.Blade, "A rust-red eel saddled with yellow that lives in the vents themselves; it bites.");
+                case "Fish_Pit_AshTetra": return T(0.04f, 0.45f, 4.0f, 6, 12, false, 0f, 1f, FishGrade.Blade, "Ash-grey with one red line, in great shoals that turn all at once in the hot water.");
+                case "Fish_Pit_BoilingBream": return T(0.45f, 1.15f, 2.8f, 1, 3, false, 0.1f, 4f, FishGrade.Harpoon, "A deep bream, red as if cooked, beaded with white bubbles; it swims where the water boils.");
                 // the cesspit's crystal shallows (CesspitFish.cs)
                 case "Fish_Pit_GlassMinnow": return T(0.04f, 0.42f, 3.8f, 6, 12, false, 0f, 1f, FishGrade.Blade, "So clear its spine shows through it; a shoal is all but invisible until it turns.");
                 case "Fish_Pit_PrismPerch": return T(0.2f, 0.82f, 3.4f, 2, 5, true, 0.15f, 3f, FishGrade.Harpoon, "Every scale a little prism. Spiny and greedy, it snaps at anything smaller than itself.");
