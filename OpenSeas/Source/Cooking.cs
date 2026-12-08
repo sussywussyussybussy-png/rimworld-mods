@@ -253,6 +253,7 @@ namespace OpenSeas
         public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
         public bool restless;           // THE MIMIC ON THE PLATE: cut from a fish that heals itself, or a phantom
         public bool inked;              // INK: made black with squid ink
+        public bool breathed;           // THE SLICK IN THE SOUP (Leviathan.cs): its stock was breathed on by ambergris
         public string madeOn;           // CARD IN THE CASE (DisplayCase.cs): the day it was cooked, as written on the card; null on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
@@ -271,6 +272,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref glazed, "osGlazed");
             Scribe_Values.Look(ref restless, "osRestless");
             Scribe_Values.Look(ref inked, "osInked");
+            Scribe_Values.Look(ref breathed, "osBreathed");
             Scribe_Values.Look(ref madeOn, "osMadeOn");
         }
 
@@ -280,6 +282,7 @@ namespace OpenSeas
             if (glazed) label = "miso-glazed " + label;       // MISO-GLAZED FISH
             if (restless) label = "restless " + label;        // THE MIMIC ON THE PLATE
             if (inked) label = "ink-black " + label;          // INK
+            if (breathed) label = "ambergris-breathed " + label;      // THE SLICK IN THE SOUP
             return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
@@ -287,14 +290,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless && o.inked == inked && o.breathed == breathed;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.madeOn = madeOn; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.breathed = breathed; o.madeOn = madeOn; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -552,6 +555,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the house label: " + e, 81223528); }
                     try { if (cook != null && t.def.defName == "OS_StaffMeal") Building_SushiBar.StaffCooked(cook); }       // SECOND HELPING
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a second helping, the cook: " + e, 81223738); }
+                    try { if (cook != null && t.def.defName == Cooking.StockName) LeviathanSea.StockSimmered(t, cook.MapHeld); }      // THE SLICK IN THE SOUP
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick in the soup, the stock: " + e, 81223887); }
                     try { Picked.Carry(t, ingredients); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] picked this morning: " + e, 81223519); }
                 }
@@ -779,6 +784,11 @@ namespace OpenSeas
                 if (dn == Ink.InkName && dishComp != null) dishComp.inked = true;          // INK
                 bool miso = dn == Building_SushiBar.MisoName || dn == Building_SushiBar.AgedMisoName;      // MISO-GLAZED FISH
                 if (miso && dishComp != null) dishComp.glazed = true;
+                if (dn == Cooking.StockName && map != null)
+                {
+                    try { if (LeviathanSea.Breathe(map)) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); if (dishComp != null) dishComp.breathed = true; } }      // THE SLICK IN THE SOUP
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the slick in the soup, the stew: " + e, 81223888); }
+                }
                 if (dn == Cooking.StockName || miso) { q = Mathf.Min(q + 1, (int)QualityCategory.Legendary); break; }
             }
             if (q != (int)cq.Quality) cq.SetQuality((QualityCategory)q, ArtGenerationContext.Colony);

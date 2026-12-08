@@ -91,6 +91,15 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE SLICK IN THE SOUP (breathedPots, breathedDay; StockSimmered from Cooking.MakeProducts_Post, Breathe from
+// Dishes.Judge; CompDish.breathed; the bar's review). On a day the slick lies on the water, fish stock simmered by a
+// cook on that map, while a sushi bar of the colony stands on the shore there (water within ten cells of it), takes
+// the ghost of it on the sea wind: every pot of that batch is counted "breathed on by ambergris" (a message the first
+// time that day). The pots are not marked (stock is stock in the pantry); the count is the map's. Each stew then
+// made with stock on that map spends one of them: it comes out a step finer again, on top of the stock's own step,
+// and is labelled "ambergris-breathed". At the bar such a plate adds half a star to its review ("the broth breathed
+// on by ambergris"); the critic names it at the first sip and adds three quarters.
+//
 // THE HORN THAT WAS NOT BLOWN (silentPass, tornNets; SilentTarget in Arrive; TearNets while passing). If the traders'
 // word of the kin stood (THE TRADER'S OWN TALE) and nobody answered it on the horn before the whale came, the whale
 // remembers the silence. It does not cross wherever it likes: it comes in through the colony's own fishing nets if
@@ -394,6 +403,39 @@ namespace OpenSeas
         // THE SCRAPER'S NOSE
         public List<Pawn> scrapers = new List<Pawn>();
         public int noseDay = -1;
+        // THE SLICK IN THE SOUP
+        public int breathedPots, breathedDay = -1;
+        static bool OnShore(Building_SushiBar bar)
+        {
+            Map m = bar.Map;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, 10f, true))
+            {
+                if (!c.InBounds(m)) continue;
+                TerrainDef t = c.GetTerrain(m);
+                if (t != null && t.IsWater) return true;
+            }
+            return false;
+        }
+        public static void StockSimmered(Thing pot, Map map)
+        {
+            LeviathanSea sea = For(map);
+            if (pot == null || sea == null || !sea.SlickOn) return;
+            bool shore = false;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar.Spawned && OnShore(bar)) { shore = true; break; }
+            if (!shore) return;
+            sea.breathedPots += Mathf.Max(1, pot.stackCount);
+            if (sea.breathedDay == GenDate.DaysPassed) return;
+            sea.breathedDay = GenDate.DaysPassed;
+            Messages.Message("The stock simmered today took the ghost of the slick on the sea wind: it is breathed on by ambergris. The next stews made with stock will be a step finer again.", new LookTargets(pot), MessageTypeDefOf.PositiveEvent, false);
+        }
+        public static bool Breathe(Map map)
+        {
+            LeviathanSea sea = For(map);
+            if (sea == null || sea.breathedPots <= 0) return false;
+            sea.breathedPots--;
+            return true;
+        }
         public Pawn nosePawn;
         static readonly string[] compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" };
         string Bearing(Pawn p)
@@ -1095,6 +1137,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref deckUsed, "deckUsed", LookMode.Reference);
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
+            Scribe_Values.Look(ref breathedPots, "breathedPots");
+            Scribe_Values.Look(ref breathedDay, "breathedDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
             Scribe_References.Look(ref noseShip, "noseShip");
             Scribe_Collections.Look(ref wakeKinds, "wakeKinds", LookMode.Def);
