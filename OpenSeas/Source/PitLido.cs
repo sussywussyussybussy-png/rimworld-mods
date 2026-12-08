@@ -14,6 +14,9 @@
 //    (Guarded, from PitHunt). Butchered, it leaves its whistle (OS_PitLifeguardWhistle, PitKeepsakes): a diver carrying
 //    it, on any layer, blows it once a dive (whistled) the first time something turns on them, and that hunter is
 //    stopped and stunned for WhistleStun ticks.
+//  - DECKCHAIRS (round 742). A deckchair crab, butchered, now and then (ChairOdds) leaves a folded deckchair
+//    (OS_PitDeckchair, minified, PitKeepsakes): striped canvas on a wooden frame, a comfortable seat at home; a colonist
+//    sitting in it (on its cell, awake) is "a sit in a deckchair" (+3) (Building_PitDeckchair).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -28,7 +31,8 @@ namespace OpenSeas
         public const float Reach = 1.5f;
         public const int BoardLooks = 2, PoolW = 7, PoolH = 4, WhistleStun = 600;
         public const float PoolEdge = 2f;
-        public const string WhistleDef = "OS_PitLifeguardWhistle";
+        public const string WhistleDef = "OS_PitLifeguardWhistle", ChairDef = "OS_PitDeckchair";
+        public const float ChairOdds = 0.35f;
 
         public static void Tick(Map map)
         {
@@ -144,6 +148,24 @@ namespace OpenSeas
                 if (t != null && t.defName == PoolFloor) return true;
             }
             return false;
+        }
+    }
+
+    // A deckchair from the drowned lido (round 742): whoever sits in it has a little seaside.
+    public class Building_PitDeckchair : Building
+    {
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                Pawn p = Position.GetFirstPawn(Map);
+                if (p == null || !p.IsColonist || !p.Awake() || p.pather == null || p.pather.Moving) return;
+                PitThoughts.Give(p, "OS_PitThought_Deckchair");
+                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, "*aaah*", 2f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a deckchair: " + e, 81224127); }
         }
     }
 }

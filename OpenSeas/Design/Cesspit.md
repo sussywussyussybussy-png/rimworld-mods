@@ -659,6 +659,7 @@ What it means for the build:
 - Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it.
 - Round 740 ideas for the drowned lido (741-749): the lifeguard alive, who blows a whistle and every hunter on the layer leaves the pool alone; the café on the terrace, opening at eleven, ices; the drain shark coming out of the deep end at closing time (a bell at 18:00), so the pools empty; a bathing hut that changes a diver's clothes into a striped costume (cosmetic) and keeps their pack dry; a deckchair brought home, a comfortable seat with a seaside mood; a gala, every board dived off in one dive, the finale.
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once.
+- Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area.
 
 ## Done
 
@@ -1858,3 +1859,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - The lifeguard on duty. While the lifeguard (the rare visitor, a great red sea lion) is alive on the drowned lido's layer, nothing that hunts turns on a diver in a pool of air or within 2 of one (PitLido.Guarded, a new check in PitHunt). Now and then: *PHWEEE*.
 - The lifeguard's whistle. Butchered, the lifeguard leaves its whistle (OS_PitLifeguardWhistle, a chrome whistle on a red cord). A diver carrying it, on any cesspit layer, blows it the first time something turns on them in a dive: that hunter is stopped and stunned for 10 seconds, with a message. Once a dive per diver.
 - The lifeguard's description mentions both: keep it alive for the pools, or take the whistle everywhere.
+
+### Round 742, Deckchairs folded up in deckchair crabs, a seaside sit at home
+- Deckchairs. A deckchair crab, butchered, now and then (35%) has a whole deckchair folded up inside it (OS_PitDeckchair, minified, ready to place): a wooden frame with a red-and-cream striped canvas sling.
+- At home it's a sittable seat (comfort 0.8, beauty 4). A colonist sitting in it, awake and still, gets "a sit in a deckchair" (+3, half a day; "I could hear the sea") from Building_PitDeckchair.
+- The deckchair crab's description mentions it.

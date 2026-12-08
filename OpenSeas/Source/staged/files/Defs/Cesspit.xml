@@ -1749,6 +1749,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Deckchair</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sit in a deckchair</label>
+        <description>I had a sit in the deckchair from the drowned lido. You can't sit up in it and you can't get out of it, and there's nothing to do but lie there and listen. I could hear the sea. I'm sure I could hear the sea.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -4124,6 +4136,43 @@
         <glowColor>(255,236,190,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- round 742: a deckchair from a deckchair crab (PitLido, PitKeepsakes); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitDeckchair</defName>
+    <label>deckchair</label>
+    <description>A deckchair from the drowned lido, folded up inside a deckchair crab: a wooden frame and a sling of canvas striped red and cream, faded by a sun that sank a long time ago, still smelling faintly of sun cream and salt.\n\nA comfortable seat, low and lazy. Whoever sits in it has a little seaside.</description>
+    <thingClass>OpenSeas.Building_PitDeckchair</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDeckchair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>4</Beauty>
+      <Comfort>0.8</Comfort>
+      <Mass>5</Mass>
+      <MarketValue>90</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 706: the hoopla goldfish's bowl (PitFair); not built, only grown -->
@@ -8841,7 +8890,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DeckchairCrab</defName>
     <label>deckchair crab</label>
-    <description>A broad crab with a red shell spotted with big cream spots, like a seaside parasol or a deckchair's faded canvas, that lies about on the drowned lido's terraces by day with its claws folded behind it.\n\nFound nowhere but the cesspit. Sweet and lazy; no hurry. Found nowhere but the drowned lido, below the unbottom.</description>
+    <description>A broad crab with a red shell spotted with big cream spots, like a seaside parasol or a deckchair's faded canvas, that lies about on the drowned lido's terraces by day with its claws folded behind it. Butchered, there is sometimes a whole deckchair folded up inside it.\n\nFound nowhere but the cesspit. Sweet and lazy; no hurry. Found nowhere but the drowned lido, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DeckchairCrab</texPath>
     </graphicData>
