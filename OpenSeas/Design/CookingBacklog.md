@@ -23,7 +23,7 @@ TaggedString ternary: cast LabelCap to string).
 round 700 (`PitFair.cs`), grown in 701 to 709. (The salt cathedral and the upside-down sea already existed, from 610
 and 597.) Then the drowned menagerie at 710 (Cesspit.md "To build" item 25 has the plan: clone a floor, a PitBiome, a
 rare, a PitHunt hook, a feature and its art, GenStep and MapGen, memory fields, creatures by addc). Free ErrorOnce ids
-start at 81224091.
+start at 81224092.
 
 **Next: PART 8, THE CESSPIT (from round 521 on), in `Design/Cesspit.md`.** Since 8 December every round is a
 cesspit round (the user's brief is copied there): build the top item of its "To build" list, strike it, log it

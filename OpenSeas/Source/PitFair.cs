@@ -12,6 +12,9 @@
 //    (Hoopla); each lands with chance RingLands, and at most Throws a go. A ring over the crab wins the fairground's
 //    prize, a goldfish in a bag (OS_PitGoldfish), once a dive each (hooplaWon); the goldfish keeps the day it was won
 //    (CompPitGoldfish) and goes on going round its bag at home.
+//  - CANDYFLOSS FOR AFTERS (round 702, Afters, from SushiBar's review). Candyfloss jelly stocked within the bar's
+//    reach is served for afters, spun up on a stick (+0.15); and a goldfish in a bag on the counter, going round,
+//    is something to look at while waiting (+0.05).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -69,6 +72,36 @@ namespace OpenSeas
                 MoteMaker.ThrowText(horse.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " has climbed onto a painted horse in the drowned fairground and ridden it, round and up and down, holding the brass pole, to the steam organ's three notes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const string JellyDef = "Fish_Pit_CandyflossJelly";
+        public const float JellyStars = 0.15f, GoldfishStars = 0.05f;
+
+        static bool Near(Building_SushiBar bar, string defName)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (def == null) return false;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            return false;
+        }
+
+        public static float Afters(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            float stars = 0f;
+            if (Near(bar, JellyDef))
+            {
+                stars += JellyStars;
+                why += ", and for afters candyfloss jelly from the drowned fairground, spun up pink on a stick, which was gone the moment it touched the tongue, sweet and then salt";
+            }
+            if (Near(bar, GoldfishDef))
+            {
+                stars += GoldfishStars;
+                why += ", and a goldfish in a bag on the counter, going round and round, to watch while they waited";
+            }
+            return stars;
         }
 
         public const string CrabDef = "Fish_Pit_HooplaCrab", GoldfishDef = "OS_PitGoldfish";

@@ -578,6 +578,9 @@ What it means for the build:
 - A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").
 - Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
 - The barker shark comes for a diver who has won something, as if they owed it.
+- A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.
+- Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.
+- A fairground night at home: with the carousel horse brought up and candyfloss and goldfish all near the bar, the bar holds a fair night, everyone gets a party thought.
 
 ## Done
 
@@ -1586,3 +1589,6 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Hoopla at the drowned fairground: by day a diver within two and a half cells of a living hoopla crab throws a ring at it each look (PitFair.Hoopla), five rings at most a dive; each lands one time in three or so. A ring over the crab wins the prize, once a dive each (PitMapMemory.throwing, hooplaWon).
 - The prize is a goldfish in a bag (OS_PitGoldfish, Beauty 8): it remembers who won it and when (CompPitGoldfish), and says so, still going round its bag.
 - Art: PitGoldfish, a clear bag of water tied with red string, an orange goldfish and two bubbles.
+
+### Round 702, candyfloss for afters at the sushi bar
+- Candyfloss for afters, at the sushi bar (PitFair.Afters, hooked into SushiBar's review after PitNursery.Nightlit): candyfloss jelly stocked within the bar's reach is served for afters, spun up pink on a stick (+0.15), and a goldfish in a bag within reach, going round on the counter, is something to watch while waiting (+0.05). Both say so in the review.
