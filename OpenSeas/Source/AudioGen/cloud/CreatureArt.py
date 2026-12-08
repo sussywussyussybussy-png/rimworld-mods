@@ -1633,6 +1633,16 @@ WATCH_SNAIL = dict(shell=C('c8a04a'), foot=C('b8a890'), band=C('f4ecd0'))
 UNCLAIMED = dict(skin=C('6a7078'), belly=C('c4c8cc'), patch=C('d8c098'))
 SCALE['Fish_Pit_UnclaimedWhale'] = 0.45
 
+# ---- the drowned bathhouse (round 640)
+SOAPFISH = dict(skin=C('8a6a4a'), belly=C('d8c8a8'), fin=C('6a5034'), spots=C('f4f0e4'))
+LOOFAH_CRAB = dict(shell=C('e4d8a8'), leg=C('e8c8b8'), knobbed=False, mottle=C('b8a870'))
+TOWEL_RAY = dict(skin=C('f0ece4'), belly=C('ffffff'), spot=C('d8d4cc'))
+STEAM_EEL = dict(body=C('a8acb0'), band=C('8a8e94'), crest=C('dce0e4'), iris=C('302830'))
+SCALD_SHARK = dict(skin=C('d87060'), belly=C('f4c0b0'))
+PLUG_SNAIL = dict(shell=C('1e1e22'), foot=C('b8a090'), band=C('3a3a40'))
+BATH_MATRON = dict(fur=C('8a8a8a'), belly=C('e4e0d8'), spot=C('6a6a6a'))
+SCALE['Fish_Pit_BathMatron'] = 0.42
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1926,6 +1936,13 @@ ALL = {
     'Fish_Pit_NightPorter': (lambda p: shark_top(p, **NIGHT_PORTER), lambda p: shark_side(p, **NIGHT_PORTER)),
     'Fish_Pit_WatchSnail': (lambda p: snail_top(p, **WATCH_SNAIL), None),
     'Fish_Pit_UnclaimedWhale': (lambda p: mourningwhale_top(p, **UNCLAIMED), lambda p: mourningwhale_side(p, **UNCLAIMED)),
+    'Fish_Pit_Soapfish': (lambda p: bonyfish_top(p, **SOAPFISH), lambda p: bonyfish_side(p, **SOAPFISH)),
+    'Fish_Pit_LoofahCrab': (lambda p: coralback_top(p, **LOOFAH_CRAB), None),
+    'Fish_Pit_TowelRay': (lambda p: ray_top(p, **TOWEL_RAY), None),
+    'Fish_Pit_SteamEel': (lambda p: rimeserpent(p, False, **STEAM_EEL), lambda p: rimeserpent(p, True, **STEAM_EEL)),
+    'Fish_Pit_ScaldShark': (lambda p: shark_top(p, **SCALD_SHARK), lambda p: shark_side(p, **SCALD_SHARK)),
+    'Fish_Pit_PlugSnail': (lambda p: snail_top(p, **PLUG_SNAIL), None),
+    'Fish_Pit_BathMatron': (lambda p: kelpseal_top(p, **BATH_MATRON), lambda p: kelpseal_side(p, **BATH_MATRON)),
 }
 
 def render(name):

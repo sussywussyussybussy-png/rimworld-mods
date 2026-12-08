@@ -1008,6 +1008,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_HotBath</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hot bath at the bottom of the sea</label>
+        <description>A hot bath. At the bottom of the cesspit, under all that cold dark water, a hot bath, steaming, and nobody else in it but a fish that lathers. I am pink all over and every ache has gone.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6721,6 +6733,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Soapfish</defName>
+    <label>soapfish</label>
+    <description>A small brown fish with pale spots that lives in the drowned bathhouse by day, and when it is frightened its skin froths up in a soft white lather, like soap. The bathhouse's pools are full of it, and very clean.\n\nFound nowhere but the cesspit. Mild and soft; rinse it well first. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Soapfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LoofahCrab</defName>
+    <label>loofah crab</label>
+    <description>A pale crab that wears a dried sponge on its back like a loofah, and scrubs the bathhouse's tiles with it by day, slowly, in circles. A diver who stands still long enough gets scrubbed too.\n\nFound nowhere but the cesspit. Sweet, a little soapy; the sponge is not for eating. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LoofahCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TowelRay</defName>
+    <label>towel ray</label>
+    <description>A broad, soft, white ray, thick and nubbled on its back like a bath towel, that lies folded over the rims of the bathhouse's pools by day. If a diver comes out of a pool, it drapes itself round them, warm.\n\nFound nowhere but the cesspit. Tender and pale; it soaks up whatever it is cooked in. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TowelRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>36.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SteamEel</defName>
+    <label>steam eel</label>
+    <description>A long, pale grey eel that comes out of the bathhouse's pipes at night, when the pools go cold, and coils in the empty basins giving off a faint warm steam, as if it remembered.\n\nFound nowhere but the cesspit. Smoky and rich; it comes out of the water already half cooked. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteamEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ScaldShark</defName>
+    <label>scald shark</label>
+    <description>A pink-red shark the colour of skin that has been in the bath too long, that patrols the drowned bathhouse at night after the pools go cold, and is furious about it. It hunts divers.\n\nFound nowhere but the cesspit. Firm and pink; it was always going to taste a little cooked. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScaldShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PlugSnail</defName>
+    <label>plug snail</label>
+    <description>A snail with a round black rubbery shell exactly the size of a bath plug, that sits in the plugholes of the bathhouse's empty pools at night. Pull one out and the pool begins, very slowly, to drain, into somewhere.\n\nFound nowhere but the cesspit. Rich and garlicky; pull it out slowly. Found nowhere but the drowned bathhouse, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlugSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BathMatron</defName>
+    <label>bath matron</label>
+    <description>A vast old grey seal, whiskered and spotted, that very rarely heaves herself through the drowned bathhouse, checking the water's heat with one flipper and the bathers with a long look. Everything in the place behaves while she is there.\n\nFound nowhere but the cesspit. Rich, dark and warming; there is a great deal of her. Found nowhere but the drowned bathhouse, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BathMatron</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -9309,6 +9405,23 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HotPool</defName>
+    <label>bathhouse pool</label>
+    <description>A round, deep pool, tiled green and white, with brass rails and a plughole, in the drowned bathhouse. By day the water in it is hot and steams, even down here.\n\nA diver standing in or beside a pool by day soaks: their wounds heal a little every few seconds, and they feel wonderful. At night the pool goes cold and does nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HotPool</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
@@ -9799,6 +9912,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Lost</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 640: the drowned bathhouse -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Bath</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBathTile</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_HotPool</feature>
+      <features>22</features>
+      <featureCluster>4</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Bath</defName>
+    <label>the drowned bathhouse</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>26</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Bath</li>
     </genSteps>
   </MapGeneratorDef>
 

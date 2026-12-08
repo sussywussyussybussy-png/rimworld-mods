@@ -142,6 +142,7 @@ namespace OpenSeas
             Clone("Mud", "OS_PitFlesh", "warm red floor", "A red floor, warm, that gives underfoot and swells and settles every few seconds.", new Color(0.62f, 0.16f, 0.2f));
             Clone("Sand", "OS_PitMoondust", "moon dust", "Fine pale grey dust, pitted with little craters, that floats up at a step and hangs.", new Color(0.74f, 0.74f, 0.78f));
             Clone("Gravel", "OS_PitSulphur", "sulphur crust", "A yellow crust laid down by the sulphur springs; it crunches and smells.", new Color(0.92f, 0.84f, 0.32f));
+            Clone("Gravel", "OS_PitBathTile", "bathhouse tiles", "Small square tiles, green and white in a pattern of waves, warm underfoot by day and cold by night, with brass drains in them here and there.", new Color(0.6f, 0.8f, 0.72f));     // round 640
             Clone("Gravel", "OS_PitLostFloor", "office floor", "Brown linoleum, worn into paths between the shelves, with numbers painted on it in places for aisles nobody can find any more.", new Color(0.56f, 0.44f, 0.32f));     // round 630
             Clone("Gravel", "OS_PitAquariumTile", "aquarium tiles", "Pale green tiles laid in long aisles between the tanks, swept clean, with a brass rail along the glass to stop anybody pressing too close.", new Color(0.62f, 0.78f, 0.72f));     // round 623
             Clone("Gravel", "OS_PitCoinFloor", "coins", "Coins, copper and silver and brass, green and black and bright, ankle-deep and going on into the dark: every coin ever thrown down a well.", new Color(0.72f, 0.58f, 0.32f));     // round 618

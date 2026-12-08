@@ -165,6 +165,9 @@ namespace OpenSeas
             // ---- round 630
             new PitBiome(9, -1, "Lost", "the lost property office", "Shelves go up out of sight, and on them is everything the sea ever took: odd shoes, umbrellas, spectacles, anchors, a rocking horse, ten thousand single gloves, each with a brown paper tag tied on with string. A long counter with a brass bell on it runs off into the dark. Nobody is behind it.",
                 A("Fish_Pit_Tagfish", "Fish_Pit_SockEel", "Fish_Pit_ClerkCrab"), A("Fish_Pit_MothJelly", "Fish_Pit_NightPorter", "Fish_Pit_WatchSnail")),
+            // ---- round 640
+            new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
+                A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -325,6 +328,7 @@ namespace OpenSeas
             { "Wishes", "Fish_Pit_PennyTurtle" },
             { "Aquarium", "Fish_Pit_CuratorRay" },
             { "Lost", "Fish_Pit_UnclaimedWhale" },
+            { "Bath", "Fish_Pit_BathMatron" },
         };
 
         // The rare visitor of this place, or null.

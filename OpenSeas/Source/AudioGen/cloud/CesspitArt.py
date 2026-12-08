@@ -813,6 +813,24 @@ def _feature(kind, rnd):
                 d.polygon([(x + 12, base + 6), (x + 22, base + 4), (x + 24, base + 14), (x + 14, base + 16)], fill=(200, 170, 120, 255), outline=(110, 80, 50, 255))
                 x += 34
         d.rectangle([x0 - 4, y0 + h - 4, x0 + w + 4, y0 + h + 6], fill=dark, outline=OUTLINE, width=3)
+    elif kind == 'HotPool':
+        # round 640: a round deep pool, green and white tiles round the rim, a brass rail, a plughole, hot water, steam
+        cx, cy = 100 + rnd.randint(-5, 5), 102 + rnd.randint(-4, 4); r = 68
+        d.ellipse([cx - r - 12, cy - r - 12, cx + r + 12, cy + r + 12], fill=(236, 240, 232, 255), outline=OUTLINE, width=5)
+        for k in range(24):                                                                    # the tiled rim
+            a = k * math.pi * 2 / 24
+            x, y = cx + math.cos(a) * (r + 6), cy + math.sin(a) * (r + 6)
+            if k % 2: d.rectangle([x - 5, y - 5, x + 5, y + 5], fill=(90, 160, 130, 255))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(110, 190, 190, 255), outline=(60, 110, 110, 255), width=4)
+        d.ellipse([cx - r + 14, cy - r + 14, cx + r - 14, cy + r - 14], fill=(140, 210, 205, 255))
+        d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=(30, 30, 34, 255), outline=(200, 160, 70, 255), width=2)     # plughole
+        d.arc([cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4], 200, 250, fill=(200, 160, 70, 255), width=5)          # brass rail
+        steam = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(steam)
+        for k in range(4):                                                                     # steam
+            x = cx - 40 + k * 26 + rnd.randint(-6, 6)
+            pts = [(x + math.sin(t * 0.5) * 8, cy + 10 - t * 9) for t in range(12)]
+            g.line(pts, fill=(255, 255, 255, 120), width=6)
+        im.alpha_composite(steam)
     return im
 
 
@@ -1218,7 +1236,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool']
 
 def features():
     import os

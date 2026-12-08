@@ -97,6 +97,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the upturned aquarium: " + e, 81224013); }
             try { PitLost.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lost property office: " + e, 81224020); }
+            try { PitBath.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned bathhouse: " + e, 81224033); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

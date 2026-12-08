@@ -428,6 +428,9 @@ What it means for the build:
 - Riding the claimed whale down: a party diving from the beach can hold on to it and arrive two layers deeper.
 - A "Lost & Found" bar plaque made from a curator's label and a ticket stub, raising the bar's beauty.
 - The shelves remember the fallen: a fallen colonist's weapon, handed back at the shelves, comes with a letter and a thought for their friends, like the lost thing on a grave.
+- The bath matron: while she is on the layer, nothing in the bathhouse hunts (she keeps order), and a diver who soaks in her sight is scrubbed so clean it is a mood for days.
+- Pull a plug snail out of a cold pool at night and the pool drains, into somewhere: a short way down, to the layer below, without the hole.
+- Bath salts: the soapfish's lather, scraped off and dried, a bath additive for the colony's own baths (a joy item, or a hot spring on the beach).
 
 ## Done
 
@@ -1146,3 +1149,8 @@ The uncalled-for (PitLost.Uncalled, daily at four from PitBottles): a left-behin
 ### Round 639, Left in the cesspit
 Left in the cesspit (PitLost.Left; called from CesspitDive as a layer goes, going down, going up, and when a layer is left empty): before, whatever the party left lying on a layer was gone with it. Now the best of it (worth fifteen silver or more, eight things at most, the most valuable first) is filed with the night porter's filings and handed back at the shelves of the lost property office next time.
 A colonist who fell on a layer and was left there has their weapon taken off them and filed too (the body still goes with the layer). A message lists what was kept.
+
+### Round 640, The drowned bathhouse
+A new stratum below the unbottom, the drowned bathhouse (key Bath): a bathhouse bigger than a town, tiled green and white, round deep pools in rows. Bathhouse tiles (new terrain OS_PitBathTile), 26 degrees, and 22 hot pools (new feature OS_PitFeature_HotPool, softly lit, with art: a tiled rim, a brass rail, a plughole, steam).
+By day: soapfish, loofah crab, towel ray. At night: steam eel, scald shark (hunts divers, 2 to 6), plug snail. The rare visitor is the bath matron, a vast whiskered grey seal. All seven with art, map sprites and tasting notes.
+New PitBath.cs: by day a diver standing in or beside a pool soaks: every open injury heals a little each look (permanent scars aside), and "a hot bath at the bottom of the sea" (+5 for half a day), with a message the first time. At night the pools are cold and do nothing (a message the first time).
