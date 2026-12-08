@@ -58,6 +58,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] night on a cesspit layer: " + e, 81223959); }
             try { Watch(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hunters: " + e, 81223953); }
+            try { PitThoughts.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] moods from the deep: " + e, 81223977); }
             try { PitLamprey.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a pitch lamprey: " + e, 81223976); }
             try { PitAmbush.Tick(map); }
@@ -192,6 +194,7 @@ namespace OpenSeas
                     Fight(b, a);
                     bool news = !fighting.Contains(a.thingIDNumber) && !fighting.Contains(b.thingIDNumber);
                     fighting.Add(a.thingIDNumber); fighting.Add(b.thingIDNumber);
+                    if (news) PitThoughts.Near(map, a.Position, PitThoughts.FightRange, "OS_PitThought_GiantsFight");
                     if (news && map.mapPawns.FreeColonistsSpawnedCount > 0)
                         Messages.Message("The " + a.LabelNoCount + " and the " + b.LabelNoCount + " have found each other. Only one of them will leave.",
                             new LookTargets(a), MessageTypeDefOf.NeutralEvent, false);

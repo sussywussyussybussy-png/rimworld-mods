@@ -253,7 +253,6 @@ What it means for the build:
 - Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
 - A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
-- A rival fight seen to its end by a colonist gives a thought: "Saw the sperm whale kill the kraken".
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
@@ -280,9 +279,10 @@ What it means for the build:
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
 - A cookiecutter bite leaves a round scar: a permanent cosmetic hediff ("cookiecutter scar") and a small "survived the pit" mood once.
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
-- The bowhead's song: by day on the aurora shelf, a low whale song now and then that gives divers who hear it a small good mood.
 - Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
+- The beating heart stratum is unsettling: a small bad mood ("the floor beats") for anyone who spends an hour there.
+- Divers who have filled in half the Pit Log get a lasting trait-like thought, "knows the deep", +3 while diving.
 
 ## Done
 
@@ -641,3 +641,10 @@ The ice grotto: harp seals (silver-grey with a black harp mark, hauled out on th
 The brinicle field: crocodile icefish (see-through fish with clear blood and a crocodile snout, lying on the salt by day) and giant sea spiders (table-wide, their gut running down their legs, picking over the field at night).
 The aurora shelf: bowhead whales (great black finless whales, two hundred years old, singing by day) and glimmer squid (clear squid whose lights ripple green to violet like the floor, in shoals at night).
 Art: the sea spider drawer takes a leg thickness now; the giant sea spider and the moon spider (re-rendered) no longer have legs that read as black lines.
+
+### Round 568, Moods from the deep
+Moods from the deep (PitThoughts.cs): six memories from what divers see and what happens to them.
+Seen within 15 cells, in sight: "heard the bowhead sing" (+4, a day; a bowhead by day), "saw the sea sparkle" (+3, a day; firefly or glimmer squid at night), "saw something enormous" (+4, two days; the leviathan, the kraken, the colossal squid, the sperm whale, the star whale, the mourning whale, the megalodon, the unbottom wyrm or the liopleurodon). Hidden ambushers do not count.
+"saw giants fight" (+2, three days) for everyone within 25 cells when a rival fight starts.
+"ambushed in the deep" (-5, two days) for a diver an ambusher stuns, and "a lamprey drank from me" (-6, three days) for one a pitch lamprey fastens onto.
+ErrorOnce id 81223977.

@@ -150,6 +150,7 @@ namespace OpenSeas
             if (!known && name != "Fish_Pit_Dragonfish" && diver.stances != null && diver.stances.stunner != null && diver.Position.InHorDistOf(f.Position, 6f))
             {
                 diver.stances.stunner.StunFor(StunTicks, f);
+                PitThoughts.Give(diver, "OS_PitThought_Ambushed");
                 if (diver.Map != null) MoteMaker.ThrowText(diver.DrawPos, diver.Map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);
             }
             string who = diver.LabelShort;

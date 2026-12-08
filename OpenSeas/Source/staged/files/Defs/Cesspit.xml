@@ -351,6 +351,80 @@
     </stages>
   </HediffDef>
 
+  <!-- ============================================================ moods from the deep (PitThoughts.cs, round 568) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WhaleSong</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the bowhead sing</label>
+        <description>A whale older than anyone's grandmother sang down there, low and long. I felt it in my chest. I still do.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaSparkle</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the sea sparkle</label>
+        <description>At night the whole floor lit up blue and green, thousands of little lights, all moving. I did not want to come up.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SawGiant</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw something enormous</label>
+        <description>Something went by in the dark that was bigger than our whole house. It did not even look at me. I have never felt so small, or so lucky.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_GiantsFight</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw giants fight</label>
+        <description>Two things the size of ships fought to the death in front of me, down there. Nobody up here will ever believe what I saw.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Ambushed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ambushed in the deep</label>
+        <description>Something that was not there came for me. I keep looking at things that are not moving, waiting for them to move.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Lamprey</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a lamprey drank from me</label>
+        <description>A black thing with a mouth full of teeth fastened onto me and drank. I can still feel where it was.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ air and pressure (CesspitBody.cs) -->
   <HediffDef>
     <defName>OS_PitBreath</defName>
