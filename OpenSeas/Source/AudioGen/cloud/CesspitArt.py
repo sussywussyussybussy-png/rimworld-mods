@@ -978,6 +978,28 @@ def salt():
     im.save(OUT + 'PitSalt.png')
 
 
+def saltbake():
+    # round 612: a pit creature baked whole in a crust of rose cathedral salt, on a dark platter, the crust cracked
+    # open across the middle with the fish showing, and the tail sticking out of one end
+    import os
+    os.makedirs(OUT + 'Dishes', exist_ok=True)
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rnd = random.Random(612)
+    d.ellipse([4, 44, 124, 116], fill=(40, 44, 56, 255), outline=OUTLINE, width=4)                  # the platter
+    d.ellipse([18, 48, 110, 104], fill=(242, 214, 214, 255), outline=OUTLINE, width=4)              # the crust
+    for k in range(40):
+        x, y = rnd.randint(26, 102), rnd.randint(54, 98)
+        d.point([(x, y), (x + 1, y)], fill=rnd.choice([(255, 250, 250, 255), (226, 170, 176, 255), (210, 150, 156, 255)]))
+    crack = [(30, 72), (44, 66), (58, 76), (72, 64), (86, 74), (100, 68)]
+    d.polygon(crack + [(98, 82), (84, 88), (70, 80), (56, 90), (42, 82), (32, 86)], fill=(236, 150, 120, 255), outline=OUTLINE)   # the fish, showing
+    d.line([(40, 78), (90, 76)], fill=(250, 200, 170, 255), width=3)
+    d.line(crack, fill=(120, 80, 80, 255), width=3)
+    d.polygon([(108, 74), (124, 62), (122, 88)], fill=(200, 120, 100, 255), outline=OUTLINE)       # the tail
+    for x in (24, 30): d.line([(x, 56), (x + 6, 50)], fill=(90, 150, 80, 255), width=3)          # a sprig
+    im.save(OUT + 'Dishes/SaltBaked.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1006,5 +1028,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

@@ -394,7 +394,7 @@ namespace OpenSeas
             int general = 0;
             foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
             {
-                if (r == null || r.defName == null || !r.defName.StartsWith(PitImagine.GeneralPrefix) || r.ingredients == null || r.ingredients.Count == 0 || listField == null) continue;
+                if (r == null || r.defName == null || !(r.defName.StartsWith(PitImagine.GeneralPrefix) || r.defName == PitSalt.BakeRecipe) || r.ingredients == null || r.ingredients.Count == 0 || listField == null) continue;
                 foreach (ThingFilter f in new ThingFilter[] { r.ingredients[0].filter, r.fixedIngredientFilter })
                 {
                     if (f == null) continue;

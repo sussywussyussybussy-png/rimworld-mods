@@ -764,6 +764,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_SaltCracked</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cracked the salt at the table</label>
+        <description>It came to the table in a crust of pink salt like a stone, and I got to crack it open with a spoon, and the smell came out all at once. Half the pleasure was the cracking.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -6717,6 +6729,63 @@
     </fixedIngredientFilter>
     <products>
       <OS_PitPlantDish_LanternFritters>1</OS_PitPlantDish_LanternFritters>
+    </products>
+    <skillRequirements>
+      <Cooking>7</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- round 612: salt-baked, any cesspit creature in a crust of cathedral salt (PitSalt) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_PitSaltBaked</defName>
+    <label>salt-baked pit catch</label>
+    <description>A cesspit creature baked whole in a thick crust of rose cathedral salt from the cathedral below the unbottom, brought to the table sealed and cracked open there with the back of a spoon. Inside it is perfectly moist and seasoned all through, and it tastes very clean and a little old. Any creature of the cesspit will do.\n\nA dish has a quality. Better ingredients, fresher ones and a better cook make a better dish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Dishes/SaltBaked</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>1000</WorkToMake>
+    </statBases>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"></li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitSaltBake_Make</defName>
+    <label>bake a pit catch in cathedral salt</label>
+    <description>Pack any cesspit creature whole in cathedral salt and bake it, to be cracked open at the table. Takes salt chipped from the pillars of the salt cathedral, below the unbottom.</description>
+    <jobString>Baking a pit catch in salt.</jobString>
+    <workAmount>1000</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs />
+        </filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitSalt</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_PitSalt</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitSaltBaked>1</OS_PitSaltBaked>
     </products>
     <skillRequirements>
       <Cooking>7</Cooking>

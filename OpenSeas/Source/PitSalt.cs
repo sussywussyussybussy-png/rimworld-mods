@@ -11,6 +11,8 @@
 //    seconds) hears it: a voice in the salt, one of the old town's divers, who says who they were and how they came to
 //    be standing here (Voices). Each pillar speaks once. What it says is the next piece of what the cesspit remembers
 //    (PitHistory.Learn), and the diver is shaken by it (-2) or not, as they are.
+//  - SALT-BAKED (round 612): a dish at the pit sushi counter: any creature of the cesspit, baked whole in a crust of
+//    cathedral salt, cracked open at the table (+4 for whoever eats it).
 // What it remembers is kept with the layer (PitMapMemory: the pillars already chipped, and heard). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +26,16 @@ namespace OpenSeas
     {
         public const string Key = "Salt", Pillar = "OS_PitFeature_SaltPillar", Salt = "OS_PitSalt";
         public const float ChipChance = 1f / 6f, Light = 6f;
+        // SALT-BAKED (round 612): a dish at the pit sushi counter, any cesspit creature baked whole in cathedral salt. Its
+        // bill is open to every creature (PitImagine's general-dish filler fills its first filter). Whoever eats it has
+        // the crust cracked at the table, and is glad of it (PitFeast.Ate -> Cracked).
+        public const string BakeRecipe = "OS_PitSaltBake_Make", Baked = "OS_PitSaltBaked";
+
+        public static void Cracked(Pawn p, Thing eaten)
+        {
+            if (p == null || eaten == null || eaten.def.defName != Baked) return;
+            PitThoughts.Give(p, "OS_PitThought_SaltCracked");
+        }
 
         public static void Tick(Map map)
         {
