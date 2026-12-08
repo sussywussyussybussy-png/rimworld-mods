@@ -36,6 +36,8 @@ namespace OpenSeas
         public List<int> scrubbed = new List<int>();                               // scrubbed by the bath matron (PitBath, round 648)
         public int springHotUntil;                                                 // a token dropped down the beach spring (round 649)
         public bool springTipped;                                                  // and its next burp is generous
+        public List<int> duet = new List<int>();                                   // sang with the diva (PitStage, round 652)
+        public bool duetTold;
         public bool matronUp;                                                      // she has come up the pipes to the beach spring
         public List<Thing> filed = new List<Thing>();                              // filed by the night porter, to be handed back (round 632)
         public List<int> reported = new List<int>();                               // dead colonists reported lost to the clerk crab (round 631)
@@ -71,6 +73,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref scrubbed, "osPitLogScrubbed", LookMode.Value);
             if (scrubbed == null) scrubbed = new List<int>();
             Scribe_Values.Look(ref matronUp, "osPitLogMatronUp", false);
+            Scribe_Collections.Look(ref duet, "osPitLogDuet", LookMode.Value);
+            if (duet == null) duet = new List<int>();
+            Scribe_Values.Look(ref duetTold, "osPitLogDuetTold", false);
             Scribe_Values.Look(ref springHotUntil, "osPitLogSpringHot", 0);
             Scribe_Values.Look(ref springTipped, "osPitLogSpringTipped", false);
             Scribe_Values.Look(ref exhibit, "osPitLogExhibit", -1);

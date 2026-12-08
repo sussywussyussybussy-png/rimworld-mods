@@ -15,6 +15,11 @@
 //    feet: a bouquet of sea flowers (OS_PitBouquet: kelp roses and glass anemones tied with a curtain jelly's gold
 //    fringe; set down at home, it makes a room lovelier, Beauty 20, and slowly wilts), a few coins, and a fish or two of
 //    whatever kind was most of the house, which threw one of its own. A house of eight or more throws a sea pearl too.
+//  - THE DUET (round 652, Duet, Dusk). If the diva (the rare visitor) is on the layer, alive, when a diver bows to a
+//    house of three or more, she has come up onto the stage beside them, and sung: a duet. In place of the ovation,
+//    "sang with the diva" (+10 for five days) and a great deal of Artistic learned; the house weeps. And the diver comes
+//    home knowing her song (PitLog.duet): every evening at seven, on a home map, they sing it, and every colonist awake
+//    within twelve steps stops to listen ("heard the diva's song", +3 for a day). The first time, a message.
 //  - THE GHOST LIGHT. At night the stage does nothing; the first night a diver stands on one, a message about the ghost
 //    light, and the understudy.
 // Not tested in the game. C# 5.
@@ -114,12 +119,65 @@ namespace OpenSeas
                 Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, to a polite smattering from " + Names(house) + "." + prompt, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
-            PitThoughts.Give(p, "OS_PitThought_Applause");
+            FishPawn diva = Diva(map);
+            if (diva != null)
+            {
+                PitThoughts.Give(p, "OS_PitThought_Duet");
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, 6000f, true);
+                PitLog log = PitLog.Get;
+                if (log != null && !log.duet.Contains(p.thingIDNumber)) log.duet.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(diva.DrawPos, map, "*sings*", 4f);
+                prompt += " And the diva herself came up onto the stage beside them and sang, and they sang with her, a duet, and the whole house wept. " + p.LabelShort + " will remember her song for the rest of their life.";
+            }
+            else PitThoughts.Give(p, "OS_PitThought_Applause");
             FleckMaker.WaterSplash(stage.DrawPos, map, 3f, 6f);
             string thrown = "";
             try { thrown = Bouquet(p, house, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bouquets on the stage: " + e, 81224043); }
             Messages.Message(p.LabelShort + " has finished their performance on the drowned stage and bowed, and the house is on its fins: " + house.Count + " creatures, " + Names(house) + ", all flapping at once. A standing ovation at the bottom of the sea." + prompt + thrown, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const string DivaDef = "Fish_Pit_Diva";
+
+        // the diva, alive on the layer, or null (round 652)
+        static FishPawn Diva(Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == DivaDef) return f;
+            }
+            return null;
+        }
+
+        // at seven in the evening, whoever sang with the diva sings her song at home (round 652)
+        public static void Dusk()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.duet.Count == 0) return;
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                Map map = maps[m];
+                if (!map.IsPlayerHome || GenLocalDate.HourOfDay(map) != 19) continue;
+                Pawn singer = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (log.duet.Contains(p.thingIDNumber) && p.Awake() && !p.Downed) { singer = p; break; }
+                if (singer == null) continue;
+                MoteMaker.ThrowText(singer.DrawPos, map, "*sings the diva's song*", 4f);
+                int heard = 0;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p == singer || !p.Awake() || !p.Position.InHorDistOf(singer.Position, 12f)) continue;
+                    PitThoughts.Give(p, "OS_PitThought_HeardDiva");
+                    heard++;
+                }
+                if (!log.duetTold && heard > 0)
+                {
+                    log.duetTold = true;
+                    Messages.Message("As the sun goes down, " + singer.LabelShort + " has started to sing the song the diva sang with them at the bottom of the sea. Everyone near enough has stopped what they were doing to listen. They will sing it every evening.", new LookTargets(singer), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
         }
 
         public const string BouquetDef = "OS_PitBouquet";

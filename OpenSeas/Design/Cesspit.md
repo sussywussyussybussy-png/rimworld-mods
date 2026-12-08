@@ -463,6 +463,8 @@ What it means for the build:
 - Programmes: printed sheets that tell what is on tonight, and change the creatures that come.
 - A curtain call: stay on the stage after the bow and the house calls for an encore.
 - Reviews in a drowned newspaper the next morning on the surface.
+- The diva's song calling the diva herself up the cesspit, to the beach, once a year.
+- Two divers who both sang with her singing in harmony at dusk, for more.
 
 ## Done
 
@@ -1236,3 +1238,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - Coins, 2-4 for each creature in the house.
 - A fish of whatever kind made up most of the house ("the usherfish threw one of their own"), two if there were three or more of them.
 - A sea pearl (OS_SeaPearl) if the house was eight or more.
+
+### Round 652, The diva's duet
+- The duet: if the diva (the drowned theatre's rare visitor) is alive on the layer when a diver bows to a house of three or more, she comes up and sings with them. "Sang with the diva" (+10 for five days) in place of the ovation, 6000 Artistic, and the message says the house wept. Bouquets are still thrown.
+- The diver remembers her song (PitLog.duet). Every evening at seven, on a home map, one of them who is awake sings it, and every colonist awake within twelve steps gets "heard the diva's song" (+3 for a day). The first time, a message. Hooked into the hourly surface tick (PitStage.Dusk, ErrorOnce 81224044).
