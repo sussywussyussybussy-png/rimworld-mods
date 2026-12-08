@@ -201,7 +201,7 @@ namespace OpenSeas
         {
             log.galaWon = true;
             foreach (Map m in Find.Maps)
-                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_Gala");
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_DivingGala");
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CupDef);
             if (def != null)
             {

@@ -1773,7 +1773,19 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
-    <defName>OS_PitThought_Gala</defName>
+    <defName>OS_PitThought_Escalator</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went down the escalator</label>
+        <description>I stood on a moving staircase at the bottom of the sea and it took me down a floor, and a voice somewhere said what was on it. I have never gone shopping so far down.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_DivingGala</defName>
     <durationDays>6</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -9038,6 +9050,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MannequinCrab</defName>
+    <label>mannequin crab</label>
+    <description>A long-legged crab, smooth and pale as plaster, that stands quite still in the drowned department store's window displays by day, posed, one claw raised, as if modelling something.\n\nFound nowhere but the cesspit. Pale and dry; rather stiff. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MannequinCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HatboxSnail</defName>
+    <label>hatbox snail</label>
+    <description>A snail with a round shell banded in cream and dusty pink like a hatbox, that creeps along the drowned department store's counters by day and stacks itself on others of its kind.\n\nFound nowhere but the cesspit. Soft and sweet; tissue-paper-mild. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HatboxSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PriceTagSquid</defName>
+    <label>price-tag squid</label>
+    <description>A small white squid with neat dark markings along its arms like the figures on a price tag, that drifts between the drowned department store's rails by day, marked down, and down, and down.\n\nFound nowhere but the cesspit. Tender, and a bargain. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PriceTagSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LiftAngler</defName>
+    <label>lift-operator angler</label>
+    <description>A deep-water angler in maroon, with a gold-braided look to its fins and a lure like a little brass lamp, that rides the drowned department store's lift shaft at night, up and down, and calls the floors in a voice like bubbles.\n\nFound nowhere but the cesspit. Rich and dark; going down. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LiftAngler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FurCuttle</defName>
+    <label>fur-coat cuttle</label>
+    <description>A cuttlefish in soft browns, its back ridged across in bands like the pelts sewn into an old fur coat, with a fringe of arms like a collar, that hangs on the drowned department store's coat rails at night among the real coats, and is only noticed when it moves.\n\nFound nowhere but the cesspit. Soft and rich; a little musty. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FurCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FloorwalkerShark</defName>
+    <label>floorwalker shark</label>
+    <description>A long dark shark, charcoal-grey, with pale tips to its fins like a floorwalker's shirt cuffs, that patrols the drowned department store's aisles at night in long slow lines, and does not care for anyone in the shop after hours.\n\nFound nowhere but the cesspit. Dark and strong; staff only. Found nowhere but the drowned department store, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FloorwalkerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GrottoSeal</defName>
+    <label>grotto seal</label>
+    <description>A vast old seal, deep red, flecked all over with white like snow, with a white chest and long white whiskers, that very rarely sits in the drowned department store's grotto at the back of the toy floor, among the paper snow, as if waiting for someone to come and tell it what they want.\n\nFound nowhere but the cesspit. Rich and warm; tastes of cinnamon, somehow. Found nowhere but the drowned department store, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrottoSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -13043,6 +13139,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 750: the drowned department store's escalators, down only (PitStore) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Escalator</defName>
+    <label>escalator</label>
+    <description>An escalator from a drowned department store, brass and black rubber and steel steps, still running, clattering softly, and only ever going down.\n\nA diver who steps on it is carried down a floor. There is always another floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Escalator</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
     <label>glass flower</label>
@@ -13875,6 +13982,37 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Lido</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- round 750: the drowned department store, a stratum below the unbottom (PitStore) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Store</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitStoreCarpet</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Marble</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Escalator</feature>
+      <features>6</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Store</defName>
+    <label>the drowned department store</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Store</li>
     </genSteps>
   </MapGeneratorDef>
 

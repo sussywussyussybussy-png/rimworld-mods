@@ -1743,6 +1743,16 @@ DRAIN_SHARK = dict(skin=C('5a7468'), belly=C('dce4e0'))
 LIFEGUARD = dict(fur=C('8a3a24'), belly=C('ecd8b8'), spot=C('4a2014'))
 SCALE['Fish_Pit_Lifeguard'] = 0.55
 
+# ---- the drowned department store (round 750)
+MANNEQUIN_CRAB = dict(shell=C('e8dcc8'), leg=C('d8ccb8'), spot=C('f8f0e4'))
+HATBOX_SNAIL = dict(shell=C('ecdcc8'), foot=C('d8a0a0'), band=C('c88a98'))
+PRICE_TAG_SQUID = dict(mantle=C('f2f0ea'), arm=C('e0dcd4'), eye=C('202020'))
+LIFT_ANGLER = dict(skin=C('5a1a24'), belly=C('7a2a34'), fin=C('c8a040'), lure=C('ffd880'), jaws=True)
+FUR_CUTTLE = dict(body=C('7a5434'), band=C('4a301c'), fin=C('a07850', 220))
+FLOORWALKER_SHARK = dict(skin=C('2e3034'), belly=C('9a9ca0'), tips=C('8a8c92'))
+GROTTO_SEAL = dict(fur=C('8a2a20'), belly=C('f4f0ea'), spot=C('f4f0ea'))
+SCALE['Fish_Pit_GrottoSeal'] = 0.55
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -2113,6 +2123,13 @@ ALL = {
     'Fish_Pit_ChlorineRay': (lambda p: ray_top(p, **CHLORINE_RAY), None),
     'Fish_Pit_DrainShark': (lambda p: shark_top(p, **DRAIN_SHARK), lambda p: shark_side(p, **DRAIN_SHARK)),
     'Fish_Pit_Lifeguard': (lambda p: kelpseal_top(p, **LIFEGUARD), lambda p: kelpseal_side(p, **LIFEGUARD)),
+    'Fish_Pit_MannequinCrab': (lambda p: spidercrab_top(p, **MANNEQUIN_CRAB), None),
+    'Fish_Pit_HatboxSnail': (lambda p: snail_top(p, **HATBOX_SNAIL), lambda p: snail_side(p, **HATBOX_SNAIL)),
+    'Fish_Pit_PriceTagSquid': (lambda p: squid_top(p, **PRICE_TAG_SQUID), lambda p: squid_side(p, **PRICE_TAG_SQUID)),
+    'Fish_Pit_LiftAngler': (lambda p: bonyfish_top(p, **LIFT_ANGLER), lambda p: bonyfish_side(p, **LIFT_ANGLER)),
+    'Fish_Pit_FurCuttle': (lambda p: cuttle_top(p, **FUR_CUTTLE), lambda p: cuttle_side(p, **FUR_CUTTLE)),
+    'Fish_Pit_FloorwalkerShark': (lambda p: shark_top(p, **FLOORWALKER_SHARK), lambda p: shark_side(p, **FLOORWALKER_SHARK)),
+    'Fish_Pit_GrottoSeal': (lambda p: kelpseal_top(p, **GROTTO_SEAL), lambda p: kelpseal_side(p, **GROTTO_SEAL)),
 }
 
 def render(name):

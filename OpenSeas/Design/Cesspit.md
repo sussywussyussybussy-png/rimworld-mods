@@ -155,8 +155,10 @@ What it means for the build:
     ~~**The drowned fairground**~~ (700, built, `PitFair.cs`). ~~**The drowned menagerie**~~ (710, built,
     `PitMenagerie.cs`). ~~**The drowned railway station**~~ (720, built, `PitStation.cs`, finished in 729 with every station on the line). ~~**The drowned lighthouse**~~ (730, built,
     `PitLighthouse.cs`, finished in 739 with the keeper relieved of duty). ~~**The drowned lido**~~ (740, built, `PitLido.cs`: its pools are full of air; finished in 749 with the diving gala).
-    Next, in this order: **the drowned department store** (750: escalators
-    that still run, down only, a lift with a brass gate and an operator, a bargain basement under the bargain basement), **the drowned observatory's twin, the drowned planetarium**
+    ~~**The drowned department store**~~ (750, building, `PitStore.cs`: escalators that still run, down only, and a
+    voice calling the floors). Still to grow it: a lift with a brass gate and its operator (the lift-operator angler),
+    the bargain basement under the bargain basement, the grotto seal and its presents, the floorwalker.
+    Next, in this order: **the drowned observatory's twin, the drowned planetarium**
     (760: a dome with the stars of a sky that never was painted on it, that turn).
     Strike as built and add more.
 
@@ -682,6 +684,11 @@ What it means for the build:
 - A second gala at sixteen dives with a gold cup and a rival team of seals
 - For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
 - For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger
+- The lift: a brass-gated lift that the lift-operator angler runs at night, which takes a diver UP a floor, the only way up in the store
+- The grotto seal alive: a diver who sits in its grotto is asked what they want and gets a present from the toy floor (a random item, wrapped)
+- Mannequin crabs that copy a diver's pose, and a diver who stands still beside one long enough is mistaken for a mannequin by hunters
+- The floorwalker shark's "can I help you?": it follows a diver without attacking unless they pick something up
+- Things for sale on the deep floors, paid for in silver at a till that rings itself up
 
 ## Done
 
@@ -1920,3 +1927,9 @@ The diving gala, the end of the drowned lido: every dive off a diving board is n
 On the colony's eighth dive off the boards the gala happens: a letter (the terraces packed with fish, a band on the café roof, a banner), every colonist everywhere is "we won the diving gala" (+6 for six days), and the diver is handed the diving gala cup (a new minified art building, Beauty 30, with its own icon).
 From then on the lifeguard keeps the pools for the colony even after closing time.
 The lido is struck in Cesspit.md as built. Next is the drowned department store at 750.
+
+### Round 750, The drowned department store
+A new stratum, the drowned department store (key "Store", PitStore.cs): a great store sunk whole, six floors with the sea in the windows, with a new floor (shop carpet, deep red with gold lozenges) and a new feature, the escalator (brass and black rubber, a DOWN arrow, three art variants).
+Down only: a diver who stands at an escalator for two looks is carried to another escalator on the layer, a floor further down each time, and a voice calls what is on the floor (ground floor perfumery, haberdashery, kitchenware, hardware, the bargain basement, the bargain basement under the bargain basement, odd gloves and single shoes, things nobody wanted, returns, and "there is no bottom floor", then only numbers). "Went down the escalator" (+2); once an hour per diver; the deepest floor ever reached is remembered and a new record is noted.
+Seven creatures: by day the mannequin crab, hatbox snail and price-tag squid; by night the lift-operator angler, fur-coat cuttle and the floorwalker shark (a hunter); and very rarely the grotto seal. Descriptions were reworded to match the art.
+Fix: round 749's diving gala mood shared its def name with the drowned theatre's gala mood (OS_PitThought_Gala); the lido's is now OS_PitThought_DivingGala. A check found no other duplicate def names in Cesspit.xml.

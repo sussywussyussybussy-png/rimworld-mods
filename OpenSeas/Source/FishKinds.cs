@@ -525,6 +525,13 @@ namespace OpenSeas
                 case "Fish_Pit_ChlorineRay": return T(0.8f, 1.5f, 0.8f, 1, 2, false, 0.1f, 6f, FishGrade.Harpoon, "A pale green-glowing ray that smells of swimming baths, over the drowned lido at night.");
                 case "Fish_Pit_DrainShark": return T(1.0f, 1.8f, 3.2f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A grey-green shark from the deep-end drain, that hunts divers in the drowned lido at night.");
                 case "Fish_Pit_Lifeguard": return T(2.0f, 3.2f, 1.2f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A great red-brown sea lion that very rarely sits in the drowned lido's lifeguard chair.");
+                case "Fish_Pit_MannequinCrab": return T(0.3f, 0.8f, 0.8f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A plaster-pale crab that poses in the drowned department store's windows by day.");
+                case "Fish_Pit_HatboxSnail": return T(0.1f, 0.4f, 0.5f, 2, 5, false, 0f, 1f, FishGrade.Blade, "A cream-and-pink banded snail like a hatbox, on the drowned department store's counters by day.");
+                case "Fish_Pit_PriceTagSquid": return T(0.2f, 0.6f, 1.4f, 2, 6, false, 0f, 1f, FishGrade.Blade, "A small white squid marked like a price tag, between the drowned department store's rails by day.");
+                case "Fish_Pit_LiftAngler": return T(0.4f, 1.0f, 0.9f, 1, 2, false, 0.2f, 5f, FishGrade.Harpoon, "A maroon angler with a brass lure that rides the drowned department store's lift at night.");
+                case "Fish_Pit_FurCuttle": return T(0.3f, 0.8f, 1.0f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A cuttlefish ridged like an old fur coat, on the drowned department store's rails at night.");
+                case "Fish_Pit_FloorwalkerShark": return T(1.0f, 1.8f, 3.0f, 1, 2, true, 0.9f, 12f, FishGrade.Harpoon, "A charcoal shark with pale-cuffed fins that patrols the drowned department store at night, and hunts.");
+                case "Fish_Pit_GrottoSeal": return T(2.0f, 3.2f, 1.2f, 1, 1, false, 0.1f, 8f, FishGrade.Harpoon, "A vast red, snow-flecked, white-whiskered seal that very rarely sits in the drowned department store's grotto.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

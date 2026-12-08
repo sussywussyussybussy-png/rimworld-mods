@@ -1042,6 +1042,26 @@ def _feature(kind, rnd):
         d.line([(bx - 18, by), (bx - 18, by - 90)], fill=OUTLINE, width=3)
         d.polygon([(bx - 6, by - 98), (bx + 130, by - 92), (bx + 130, by - 80), (bx - 6, by - 84)], fill=(236, 224, 190, 255), outline=OUTLINE)
         d.polygon([(bx + 116, by - 93), (bx + 130, by - 92), (bx + 130, by - 80), (bx + 116, by - 81)], fill=(200, 56, 50, 255))
+    elif kind == 'Escalator':
+        # round 750: an escalator seen from above and to the side, going down to the right: two brass-capped black
+        # balustrades running diagonally, the grey ribbed steps between them, and a glow at the bottom where it goes
+        x0, y0 = 34 + rnd.randint(-4, 4), 50 + rnd.randint(-4, 4)
+        x1, y1 = x0 + 110, y0 + 96
+        d.rectangle([x0 - 20, y0 - 22, x0 + 24, y0 + 14], fill=(110, 112, 118, 255), outline=OUTLINE, width=3)     # top landing
+        d.rectangle([x1 - 10, y1 - 14, x1 + 34, y1 + 22], fill=(110, 112, 118, 255), outline=OUTLINE, width=3)     # bottom landing
+        steel = rnd.choice([(150, 152, 158), (140, 144, 150), (160, 156, 150)])
+        d.ellipse([x1 - 30, y1 - 12, x1 + 44, y1 + 34], fill=(240, 220, 150, 70))                                  # light below
+        d.polygon([(x0, y0 + 10), (x0 + 20, y0 - 10), (x1 + 20, y1 - 10), (x1, y1 + 10)], fill=steel + (255,), outline=OUTLINE)
+        for k in range(1, 14):                                                                              # the steps
+            t = k / 14.0
+            ax, ay = x0 + (x1 - x0) * t, y0 + 10 + (y1 - y0) * t
+            d.line([(ax, ay), (ax + 20, ay - 20)], fill=(70, 72, 78, 255), width=3)
+        ax, ay = x0 + 50, y0 - 30                                                                            # a brass DOWN arrow
+        d.polygon([(ax + 30, ay + 32), (ax + 8, ay + 26), (ax + 16, ay + 22), (ax + 0, ay + 6), (ax + 8, ay + 0), (ax + 24, ay + 16), (ax + 28, ay + 8)], fill=(214, 180, 90, 255), outline=OUTLINE)
+        for off in (-14, 26):                                                                                # the balustrades
+            d.line([(x0 + off, y0 + 10 - off), (x1 + off, y1 + 10 - off)], fill=OUTLINE, width=14)
+            d.line([(x0 + off, y0 + 10 - off), (x1 + off, y1 + 10 - off)], fill=(30, 30, 34, 255), width=9)
+            d.line([(x0 + off, y0 + 7 - off), (x1 + off, y1 + 7 - off)], fill=(200, 170, 90, 255), width=3)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -2515,7 +2535,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator']
 
 def features():
     import os

@@ -51,6 +51,7 @@ namespace OpenSeas
         public bool lineDone;
         public List<string> keeperLog = new List<string>();                         // the drowned lighthouse keeper's log, an entry a dive (PitLighthouse, round 731)
         public int stairSteps;
+        public int storeDeepest;                                                    // the deepest floor of the drowned department store reached, ever (PitStore, round 750)
         public int galaDives;                                                       // dives off the drowned lido's boards, ever (PitLido, round 749)
         public bool galaWon;                                                        // ... and the diving gala won
         public bool keeperRelieved;                                                 // the drowned lighthouse's keeper has handed over the light (round 739)
@@ -114,6 +115,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stairSteps, "osPitLogStairSteps", 0);
             Scribe_Values.Look(ref keeperRelieved, "osPitLogKeeperRelieved", false);
             Scribe_Values.Look(ref galaDives, "osPitLogGalaDives", 0);
+            Scribe_Values.Look(ref storeDeepest, "osPitLogStoreDeepest", 0);
             Scribe_Values.Look(ref galaWon, "osPitLogGalaWon", false);
             Scribe_Collections.Look(ref keeperLog, "osPitLogKeeperLog", LookMode.Value);
             if (keeperLog == null) keeperLog = new List<string>();
