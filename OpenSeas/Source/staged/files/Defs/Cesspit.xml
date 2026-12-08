@@ -1648,6 +1648,41 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- round 604: a bottle washed up on the cesspit's beach, with an old diver's note in it (PitBottles.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitBottle</defName>
+    <label>bottle from the cesspit</label>
+    <description>A green glass bottle, corked, washed up at the edge of the crystal water, with a rolled note inside. The cork is old, and the bottle has been under a great deal of water; nobody knows how it came up.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBottle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Uncork the bottle and read the note</useLabel>
+        <useDuration>180</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitBottle</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
   <!-- the pressure charm: a day of steadiness under the water -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitCharm</defName>

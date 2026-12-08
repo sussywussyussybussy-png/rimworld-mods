@@ -1,0 +1,129 @@
+// BOTTLES ON THE BEACH (round 604). The old town's divers (PitHistory) wrote notes before they went down, and put them
+// in bottles, and the cesspit gives the bottles back. Every four days or so a bottle washes up on the cesspit's beach,
+// at the edge of the crystal water, and a message says so. Read (a colonist uncorks it, "read the note"), it gives a
+// letter: one of the old divers' notes, never the same twice until all have been read (then the old ones again, in
+// a different hand). Some of the notes are warnings about what the colony will meet down there. About one bottle in
+// three has something else in it too: a little silver, a sea pearl, or a pressure charm someone never got to wear.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitBottles : GameComponent
+    {
+        public const string Bottle = "OS_PitBottle";
+        public const int Every = 240000;
+        public int next = -1;
+        public List<int> read = new List<int>();
+
+        public static readonly string[] Notes =
+        {
+            "To whoever finds this: the brood eels do not mind you looking at the eggs. They mind you taking them.",
+            "Ninth day below. In the sea that is upside down the bubbles fall. I have stopped trying to understand it and started breathing them.",
+            "If the bells all ring at once, stand still. Something comes to see what they rang for.",
+            "The choir sings for the angler with the bone baton, and while they sing nothing will touch you. I slept right through one. Best sleep of my life.",
+            "Do not eat the puffer unless the cook is good. Ask me how I know. (You can't. I am writing this from a long way down.)",
+            "The tall white fish hum. The statues do not. If a statue hums, run.",
+            "I found my own name in a book in the drowned library, and a date. It is tomorrow's.",
+            "My partner walked into the black in the middle of the eye and came back knowing how to sing. We are not a singing family.",
+            "Up in the town they say the cesspit is a joke name. It is not a joke to the things that live in it.",
+            "The hatchlings grow into whatever they like. I watched one become a crab, all at once, and it looked as surprised as I was.",
+            "Tell my sister I got to the eighth floor and it was lovely. Do not tell her about the ninth.",
+            "Keep the gold roe cold. That is all. Keep it cold.",
+            "There is a moon below the upside-down sea. You have to look for a long time. I looked for a long time.",
+            "Whatever is breathing in the beating heart is asleep. Be quiet down there.",
+            "The keel sharks swim on their backs. Look down, not up.",
+            "We let the bells down on chains, and we pulled up chains. Tomorrow I am going down in the last bell myself. If you are reading this, the chain held.",
+            "The eye is open. It has been open the whole time. I think it is lonely.",
+            "I traded my lamp to a shrimp for directions. The directions were good.",
+            "If you are reading this you are on the beach. Look at the water. Is it clear? Then it is still working.",
+            "Nothing down there is kept. Not the floors, not the fish, not us. Only what you carry up.",
+        };
+
+        public PitBottles(Game g) { }
+        public static PitBottles Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBottles>(); } }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref next, "osBottleNext", -1);
+            Scribe_Collections.Look(ref read, "osBottleRead", LookMode.Value);
+            if (read == null) read = new List<int>();
+        }
+
+        public override void GameComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 2500 != 1777) return;
+            try { Check(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] bottles on the beach: " + e, 81223999); }
+        }
+
+        void Check()
+        {
+            Map m = CesspitDiving.Surface();
+            if (m == null) return;
+            int now = Find.TickManager.TicksGame;
+            if (next < 0) { next = now + Every / 2; return; }
+            if (now < next) return;
+            next = now + (int)(Every * Rand.Range(0.75f, 1.25f));
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Bottle);
+            IntVec3 at;
+            if (def == null || !Shore(m, out at)) return;
+            Thing b = GenSpawn.Spawn(ThingMaker.MakeThing(def), at, m);
+            Messages.Message("A bottle has washed up on the cesspit's beach, with a note in it.", new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // dry sand at the edge of the crystal water
+        static bool Shore(Map m, out IntVec3 at)
+        {
+            return CellFinderLoose.TryGetRandomCellWith(c =>
+            {
+                if (!c.Standable(m) || c.GetTerrain(m).IsWater || CesspitFish.IsCrystal(c, m) || c.GetFirstItem(m) != null) return false;
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (n.InBounds(m) && CesspitFish.IsCrystal(n, m)) return true;
+                }
+                return false;
+            }, m, 3000, out at);
+        }
+
+        // the next note: one not read yet, else any (in a different hand)
+        public string Next(out bool again)
+        {
+            var fresh = new List<int>();
+            for (int i = 0; i < Notes.Length; i++) if (!read.Contains(i)) fresh.Add(i);
+            again = fresh.Count == 0;
+            int k = again ? Rand.Range(0, Notes.Length) : fresh.RandomElement();
+            if (!again) read.Add(k);
+            return Notes[k];
+        }
+    }
+
+    public class CompUseEffect_PitBottle : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            PitBottles pb = PitBottles.Get;
+            if (pb == null || usedBy == null) return;
+            bool again;
+            string note = pb.Next(out again);
+            string extra = "";
+            if (usedBy.Spawned && Rand.Chance(0.35f))
+            {
+                Thing t = null;
+                float r = Rand.Value;
+                if (r < 0.5f) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(15, 40); extra = "\n\nRolled up with the note: " + t.stackCount + " silver, old coins with a well stamped on them."; }
+                else if (r < 0.8f) { ThingDef p = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl"); if (p != null) { t = ThingMaker.MakeThing(p); extra = "\n\nRolled up with the note: a sea pearl."; } }
+                else { ThingDef c = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCharm"); if (c != null) { t = ThingMaker.MakeThing(c); extra = "\n\nRolled up with the note: a pressure charm, never worn."; } }
+                if (t != null) GenPlace.TryPlaceThing(t, usedBy.Position, usedBy.Map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("A note in a bottle",
+                usedBy.LabelShort + " has uncorked the bottle from the cesspit's beach. The note inside is " + (again ? "one the colony has read before, word for word, but in a different hand" : "in faded ink, from one of the old town's divers") + ":\n\n\"" + note + "\"" + extra,
+                LetterDefOf.NeutralEvent, usedBy);
+        }
+    }
+}

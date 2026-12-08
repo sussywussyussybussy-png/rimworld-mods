@@ -669,6 +669,20 @@ def caviar():
         im.save(OUT + name + '.png')
 
 
+def bottle():
+    # round 604: a green glass bottle with a cork and a rolled note inside, washed up
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([22, 42, 86, 98], 16, fill=(70, 140, 100, 170), outline=OUTLINE, width=4)     # the body, lying down
+    d.rectangle([84, 58, 108, 80], fill=(70, 140, 100, 170), outline=OUTLINE, width=4)                # the neck
+    d.rectangle([106, 60, 118, 78], fill=(176, 130, 80, 255), outline=OUTLINE, width=3)               # the cork
+    d.rounded_rectangle([34, 58, 78, 82], 8, fill=(236, 222, 186, 255), outline=(120, 100, 70, 255), width=2)   # the rolled note
+    d.line([(40, 66), (72, 66)], fill=(150, 130, 100, 255), width=2); d.line([(40, 73), (66, 73)], fill=(150, 130, 100, 255), width=2)
+    d.line([(30, 50), (60, 46)], fill=(220, 255, 230, 200), width=3)                                   # a shine on the glass
+    d.ellipse([16, 92, 34, 104], fill=(230, 220, 190, 160))                                            # a little sand
+    im.save(OUT + 'PitBottle.png')
+
+
 def eggs():
     # a clutch of pit eggs: translucent, each with a dark curl inside
     S = 128
@@ -870,5 +884,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

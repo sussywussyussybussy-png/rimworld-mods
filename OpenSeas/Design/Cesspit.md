@@ -157,7 +157,6 @@ What it means for the build:
 - Bank's notebook: every carcass imagined, every dish it gave, as a book on a shelf of the pit bar.
 - Diners who only come to the pit bar: divers, collectors, someone who wants the deepest fish there is.
 - The whirlpool on the world map turns slowly (a dynamic drawer for the world object).
-- Message bottles wash up on the cesspit's beach from divers who went down and wrote before they did.
 - Vanilla fishing on crystal water should land pit fish (a patch on the fishing job's catch for cesspit maps).
 - A "first catch" letter for each pit fish, with its drawing and a line about it, building into a cesspit bestiary.
 - Glass minnow shoals that scatter and regroup when a pawn wades through them.
@@ -325,6 +324,8 @@ What it means for the build:
 - The mother's roe that has "something curled up inside": now and then a jar hatches in the freezer into a hatchling, which flops about the kitchen.
 - A hatchling from a jar of roe, kept in a tank at the bar, could grow up into anything too, slowly, and the bar's regulars bet on what.
 - Pitch caviar on a reviewer's plate: the drowned reviewer refuses it (it tastes of the tar they drowned in).
+- A colonist could write a note and throw a bottle into the crystal water; a few days later a reply washes up.
+- The bottles' notes could be collected into a book for the pit bar's shelf ("Letters from the well"), a little beauty and a joy item.
 
 ## Done
 
@@ -877,3 +878,9 @@ And: a pumice puffer dish of excellent quality or better is a thrill: "ate the p
 ### Round 603, Caviar on the side at the sushi bar; the mother's roe hatches if it is not frozen
 - Caviar on the side (PitFeast.Caviar, one line in the user's Building_SushiBar.Finished beside the rare-dish judgement). A jar of the pit's roe kept in reach of a sushi bar (in its stock radius, not forbidden) goes a spoonful at a time on the side of every plate, one jar a plate, and the review says so. The egg mother's gold roe is a whole star more ("still warm") and pitch caviar half a star. Gold is used first. Not at banquets. Forbid the jars to keep them back. Both jars' descriptions say this.
 - The mother's roe hatches (CompRoeHatch on OS_PitGoldRoe): a jar lying anywhere above freezing has a small chance every few hours (about once a fortnight) of hatching. A hatchling wriggles out where it lay, flopping about, and that jar is gone. Kept frozen, it keeps. The description warns about it.
+
+### Round 604, Bottles on the beach: notes from the old town's divers
+- Bottles on the beach (PitBottles.cs, a new GameComponent). About every four days, a corked green bottle washes up on dry sand at the edge of the cesspit's crystal water, with a message (the first one two days in). It is a new item, with an icon.
+- A colonist can uncork it ("Uncork the bottle and read the note"). It gives a letter with one of 20 notes written by the old town's divers before they went down. A note is never repeated until all have been read; after that the old ones come again "in a different hand". Several of the notes are hints about what the colony meets below: the brood eels, the bells' countdown, the choir's truce, the puffer, the gold roe, the moon below, the keel sharks, the eye.
+- About one bottle in three has something rolled up with the note: 15 to 40 silver (old coins stamped with a well), a sea pearl, or a pressure charm never worn.
+- Which notes have been read is saved.
