@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// TUNED BY HAND (tunedDay; in CallMusician; Tuned; in MusicPct). Before the first playing of the day the house
+// musician goes to the bar's shamisen and tunes it ("Tunes the shamisen"): a short walk and a moment at the stand.
+// A shamisen not tuned today plays a grade worse (a masterwork plays as excellent; an awful one as their own
+// battered one). The musician's battered shamisen needs no tuning. The inspect pane says when it is out of tune.
+//
 // RUNG TOO OFTEN (bellDay, bellNames, bellCounts, cooksToday; DishCooked from the cooking postfix in Cooking.cs;
 // RangFor in DinnerBell; OS_RunOffFeet). Each time the dinner bell is rung for a plate, the plate's cook is
 // counted for the day. A cook who rings five times in one day is "run off their feet" (a small mood penalty for
@@ -4403,6 +4408,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref songDay, "songDay", -1);
             Scribe_Values.Look(ref hadSake, "hadSake");
             Scribe_Values.Look(ref bellDay, "bellDay", -1);
+            Scribe_Values.Look(ref tunedDay, "tunedDay", -1);
             Scribe_Collections.Look(ref bellNames, "bellNames", LookMode.Value);
             Scribe_Collections.Look(ref bellCounts, "bellCounts", LookMode.Value);
             Scribe_Collections.Look(ref cooksToday, "cooksToday", LookMode.Value);
@@ -6604,6 +6610,7 @@ namespace OpenSeas
             get
             {
                 int rank = BarProgress.ShamisenRank(this);
+                if (rank >= 0 && !Tuned) rank--;      // TUNED BY HAND: a grade worse out of tune
                 return rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
             }
         }
@@ -6622,6 +6629,8 @@ namespace OpenSeas
             if (musician == host || PlayDef == null || !open || !Hours || !AnySeated || GenLocalDate.HourOfDay(Map) < MusicFrom && !LateShiftNow) return;
             if (!Fit(musician, Map) || musician.CurJobDef == PlayDef) return;
             if (musician.CurJob != null && musician.CurJob.playerForced) return;
+            try { if (!TuneFirst()) return; }      // TUNED BY HAND
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tuned by hand: " + e, 81223839); }
             IntVec3 stand;
             Map map = Map;
             Pawn who = musician;
@@ -6629,6 +6638,39 @@ namespace OpenSeas
             if (!CellFinder.TryFindRandomCellNear(Position, map, 3, delegate(IntVec3 c) { return c.Standable(map) && c != post && !c.Fogged(map) && c.GetFirstPawn(map) == null && who.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out stand)) return;
             Job j = JobMaker.MakeJob(PlayDef, this, stand);
             musician.jobs.StartJob(j, JobCondition.InterruptForced, null, true, true);
+        }
+
+        // TUNED BY HAND: true when the musician may go and play (tuned today, or nothing to tune)
+        public int tunedDay = -1;
+        public bool Tuned { get { return tunedDay == GenDate.DaysPassed; } }
+        bool TuneFirst()
+        {
+            if (Tuned) return true;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Shamisen");
+            if (def == null) return true;
+            Thing best = null; int bestRank = -1;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                QualityCategory q;
+                int rank = all[i].TryGetQuality(out q) ? (int)q : 2;
+                if (rank > bestRank) { bestRank = rank; best = all[i]; }
+            }
+            if (best == null) return true;
+            if (musician.Position.InHorDistOf(best.Position, 1.9f))
+            {
+                tunedDay = GenDate.DaysPassed;
+                MoteMaker.ThrowText(musician.DrawPos, Map, "Tunes the shamisen", new Color(0.9f, 0.85f, 1f), 3.5f);
+                return true;
+            }
+            if (musician.CurJobDef == JobDefOf.Goto) return false;
+            if (!musician.CanReach(best, PathEndMode.Touch, Danger.Some)) return true;      // cannot get to it: play it as it is
+            IntVec3 next = best.Position;
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(best))
+                if (c.InBounds(Map) && c.Standable(Map) && musician.CanReach(c, PathEndMode.OnCell, Danger.Some)) { next = c; break; }
+            musician.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, next), JobCondition.InterruptForced, null, true, true);
+            return false;
         }
 
         // The phrase again, every few seconds of real time, for as long as they are playing.
@@ -11582,6 +11624,7 @@ namespace OpenSeas
             if (Spawned && shine > 0 && shineDay >= Find.TickManager.TicksGame / Day) sb.AppendLine("Closed up properly: the next " + shine + (shine == 1 ? " review" : " reviews") + (Shining ? " today" : " at the next opening") + " gain half a star.");
             if (CornerOn) sb.AppendLine("The first seat is the regulars' corner.");
             if (DayOffToday) sb.AppendLine("Shut today: the bar's day off. Tomorrow's first " + (3 + doorNotes) + " diners will be seated at once" + (doorNotes > 0 ? " (" + doorNotes + (doorNotes == 1 ? " note" : " notes") + " left under the door)." : "."));
+            if (musician != null && BarProgress.ShamisenRank(this) >= 0 && !Tuned) sb.AppendLine("The bar's shamisen has not been tuned today: it plays a grade worse until the musician tunes it.");
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer)" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
             int dishes = 0;
