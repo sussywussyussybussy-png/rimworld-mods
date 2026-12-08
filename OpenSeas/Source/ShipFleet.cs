@@ -1847,6 +1847,7 @@ namespace OpenSeas
             else foreach (Gizmo g in ShipPhysics.ForceRamGizmos(ship)) yield return g;
             if (ship.Faction == Faction.OfPlayer && Decks.DeckOf(ship) != null) yield return Boarding.ScuttleGizmo(ship);
             foreach (Gizmo g in GhostShip.Gizmos(ship)) yield return g;
+            foreach (Gizmo g in LeviathanSea.NoseGizmos(ship)) yield return g;       // THE NOSE GOES TO SEA
             if (Decks.DeckOf(ship) == null) yield break;
             yield return new Command_Action
             {

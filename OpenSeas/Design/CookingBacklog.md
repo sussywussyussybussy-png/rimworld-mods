@@ -17,7 +17,8 @@ the first time). It must end "Compilation succeeded". It catches what parsing mi
 not exist: use DefDatabase<...>.GetNamed; a local used before it is declared or declared twice; a string /
 TaggedString ternary: cast LabelCap to string).
 
-**Next: round 440 is a LEVIATHAN round** (the top open idea in the leviathan list, "The nose goes to sea"). After it, Part 6 goes on with round 441 from the top of the backlog at the bottom.
+**Next: Part 6, round 441** (the top idea in the backlog at the bottom, "First through the door"). The next
+leviathan round is round 450 (the top open idea in the leviathan list).
 
 1. **Specimens: fish in grades, and the grade shows.** DONE (see "Part 7 step 1" below). Follow-ups worth a
    round each if time allows, any time: the fisher's skill moving the roll; a letter for a legendary catch;
@@ -68,19 +69,21 @@ Leviathan ideas, ranked (build the top one, strike it, add one):
 
 29. ~~**The spared ship's wake.**~~ Done in round 420.
 30. ~~**The horn at the board's cost.**~~ Done in round 430.
-31. **The nose goes to sea.** A colonist with the scraper's nose aboard one of the colony's ships smells the
-    slick from the deck at any distance on the map, and the ship's gizmo can steer straight for it.
+31. ~~**The nose goes to sea.**~~ Done in round 440.
 32. **The wake's catch at the bar.** A fish landed in a spared ship's wake and served the same night at a sushi bar
     is told of on the plate ("from the wake of the whale"): a quarter star for every diner, half for the critic.
 33. **The horn that was not blown.** If the kin come and nobody blew the horn while the word stood, the whale
     remembers the silence: its next pass is closer in to shore, and the colony's nets in its path are torn.
+34. **The slick in the soup.** A day the slick is smelt, broth simmered at a sushi bar on the shore takes the
+    ghost of it on the sea wind: the stock pot's next batch is "breathed on by ambergris", a rare richness that
+    lifts any dish made with it and that the critic can name.
 (Dropped: "the whale remembers the bar". Its sashimi only exists once it is dead, so there is no whale left
 to remember.)
 
 The Part 6 text that follows is kept as it was for when step 5 comes.
 
-**Part 6, round 440: the top idea in the backlog at the bottom** (it is "First through the door"). Rounds 1 to
-439 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
+**Part 6, round 441: the top idea in the backlog at the bottom** (it is "First through the door"). Rounds 1 to
+440 (diner types, menu board, fish of the day, regulars, the critic, sake, the ledger, live fish, order
 tickets, wasabi and soy, the banquet, leftover scraps, bar sounds, happy hour, dish of the house, catch board,
 named dishes, the regular's usual, the rival's diner, the seasonal menu, tea, the tab, reviews with a voice, the bar's name, the tank on show, the ice box, cook to order, the queue, garnishes, bottled soy, the apprentice, banquet extras, reservations, the host's patter, fish stock, staff perks, the cat at the back door, art polish for the dishes, bar murmur, last orders, opening hours, the set menu, the house signboard, sold out, the dive list and dishes on the board, signed by the cook, the hall of fame, a regular's birthday, the kept bottle, the rival's name, the health inspector, seasonal fish, festival night, the tea ceremony, drinkable tea, calling in the tabs, the loyalty card, word of mouth, the guest book, the name over the door, two bars two crowds, the pointed fish on the ticket, the show tank, the ice box says so, ice cutting, standing orders, rushing the order, the waiting bench, the long bar, the kitchen planter, pickles, the soy cask, export orders, the late shift, graduation, the patron, the wedding party, bookings by name, no-shows, the host's day off, greeting at the door, bones, the soup course, the family meal, the staff tips jar, the cat's bowl, the lucky cat, art polish for the rest, quality on the plate, kitchen sounds, the house musician, the lock-in, closing up, the bar's day off, the breakfast trade, the tasting flight, the set of the season, the sign of the day, the noren, the queue for tomorrow, the limited run, the board alert, the prep list, the cook's name in the review, the rival cooks, who ate it, the lost dishes, the birthday gift, the bar's anniversary, the bottle shelf, a round for the bar, the new rival, the poached cook, the certificate on the wall, closing clean, season on the fish, first of the season, the proper fireworks, the festival dish, the tea set, matcha, the tea break, iced tea, the bad debts, the credit limit,
 cards on the ledger, the gold card,
@@ -5275,6 +5278,14 @@ Check: after a lock-in, keep a stew in the bar's stock: the regular comes at ope
 
 Built: SushiBar.cs `lockDays`/`swornUntil`/`Sworn`/`SwearOff()`: each lock-in notes the day; the third in seven days clears the list, untick the menu's lock-in box for fifteen days with a message, and LockIn does nothing while sworn. The tick's tooltip says how many days are left. Saved.
 Check: lock a regular in three nights running; the third should send the "sworn off it for a season" message and untick the box; ticking it again should not lock anyone in until fifteen days pass.
+
+### Round 440 (leviathan round), the nose goes to sea
+Built: Leviathan.cs `noseShip`/`ShipCarrying`/`NoseGizmos`: a scraper aboard a colony ship (on its deck map) now
+smells the slick from the deck, bearing given from the ship, with a message and a note over the ship; the catch
+board's nose line says "from the deck of ..."; ShipFleet.Gizmos gives that ship a "Steer for the slick" gizmo for
+the day while that colonist is aboard (PirateShips.Sail to the slick, clamped to the map).
+Check: put a colonist who has scraped the stained sand aboard a ship's deck on a slick day; the message should come
+from the deck, and the ship's "Steer for the slick" button should sail her to it.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

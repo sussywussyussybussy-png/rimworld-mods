@@ -91,6 +91,12 @@
 // giving its bearing from that colonist as they and the slick now stand. Once a day. A slick already at rest
 // against the shore is smelt just the same.
 //
+// THE NOSE GOES TO SEA (noseShip, ShipCarrying, NoseGizmos; in Nose and NoseLine; the gizmo from ShipFleet.Gizmos).
+// A colonist with the scraper's nose aboard one of the colony's ships (on its deck, which is a map of its own) smells
+// the slick from the deck at any distance on the map, as if they stood where the ship lies, and the bearing is
+// given from the ship. For the rest of that day the ship has a "Steer for the slick" gizmo: she sails straight to
+// where the slick lies now (or the nearest water her hull fits there). Only while that colonist is still aboard her.
+//
 // THE SPARED SHIP'S WAKE (wakeShips, wakeDay; set in DeckCall; WakeCatch from FisherEye.Catches_Post). A ship the
 // whale passed by for the call at sea (THE CALL AT SEA) is followed by fish for the rest of that day: whatever the
 // whale stirred up as it turned aside trails after the ship. A colonist fishing within eight cells of such a ship
@@ -379,7 +385,9 @@ namespace OpenSeas
         string Bearing(Pawn p)
         {
             Vector3 to = SlickPos;
-            float dx = to.x - p.Position.x, dz = to.z - p.Position.z;
+            IntVec3 from = p.Position;
+            if (p.Map != map) { Pawn ship = ShipCarrying(p); if (ship != null) from = ship.Position; }       // THE NOSE GOES TO SEA
+            float dx = to.x - from.x, dz = to.z - from.z;
             if (dx * dx + dz * dz < 9f) return null;        // on top of it
             int at = Mathf.RoundToInt(Mathf.Atan2(dz, dx) * Mathf.Rad2Deg / 45f);
             return compass[((at % 8) + 8) % 8];
@@ -392,18 +400,73 @@ namespace OpenSeas
             for (int i = 0; i < scrapers.Count; i++)
             {
                 Pawn p = scrapers[i];
-                if (!p.Spawned || p.Map != map || p.Faction != Faction.OfPlayer || p.Downed || !p.Awake() || p.Position.Roofed(map)) continue;
-                noseDay = GenDate.DaysPassed; nosePawn = p;
+                Pawn ship = null;
+                if (p.Spawned && p.Map != map) ship = ShipCarrying(p);       // THE NOSE GOES TO SEA
+                if (!p.Spawned || (p.Map != map && ship == null) || p.Faction != Faction.OfPlayer || p.Downed || !p.Awake() || p.Position.Roofed(p.Map)) continue;
+                noseDay = GenDate.DaysPassed; nosePawn = p; noseShip = ship;
+                if (ship != null)
+                {
+                    string at = Bearing(p);
+                    MoteMaker.ThrowText(ship.DrawPos, map, at == null ? "Smells ambergris, close" : "Smells ambergris to the " + at, new Color(0.95f, 0.9f, 0.7f), 5f);
+                    Messages.Message(p.LabelShort + " has caught the smell of ambergris from the deck of " + ship.LabelShort + ": there is a slick on the water" + (at == null ? ", close by her." : ", to the " + at + " of her.") + " She can steer straight for it.", new LookTargets(ship), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
                 string way = Bearing(p);
                 MoteMaker.ThrowText(p.DrawPos, map, way == null ? "Smells ambergris, close" : "Smells ambergris to the " + way, new Color(0.95f, 0.9f, 0.7f), 5f);
                 Messages.Message(p.LabelShort + " knows the smell from scraping the sand, and has caught it on the wind: there is a slick of ambergris on the water" + (way == null ? ", close by." : ", to the " + way + " of where they stand."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
+        // THE NOSE GOES TO SEA
+        public Pawn noseShip;
+        // The colony ship on this map whose deck (or hold) has this colonist aboard, or null.
+        Pawn ShipCarrying(Pawn p)
+        {
+            if (p == null) return null;
+            if (noseShip != null && !noseShip.Destroyed && noseShip.Spawned && noseShip.Map == map && ShipSpawner.CrewOf(noseShip).Contains(p)) return noseShip;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn s = all[i];
+                if (s.Faction != Faction.OfPlayer || !Mover.IsVehicle(s)) continue;
+                if (ShipSpawner.CrewOf(s).Contains(p)) return s;
+            }
+            return null;
+        }
+        public static IEnumerable<Gizmo> NoseGizmos(Pawn ship)
+        {
+            if (ship == null || !ship.Spawned || ship.Faction != Faction.OfPlayer) yield break;
+            LeviathanSea sea = For(ship.Map);
+            if (sea == null || !sea.SlickOn || sea.noseDay != GenDate.DaysPassed || sea.nosePawn == null || sea.nosePawn.Dead) yield break;
+            if (!ShipSpawner.CrewOf(ship).Contains(sea.nosePawn)) yield break;
+            ThingDef amber = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Ambergris");
+            Pawn nose = sea.nosePawn;
+            yield return new Command_Action
+            {
+                defaultLabel = "Steer for the slick",
+                defaultDesc = nose.LabelShort + " has the smell of ambergris from the deck. Sail straight to where the slick lies now, or the nearest water this hull fits there.",
+                icon = amber != null && amber.uiIcon != null ? amber.uiIcon : TexCommand.Install,
+                action = delegate
+                {
+                    if (!sea.SlickOn) { Messages.Message("The smell is gone: the slick has broken up.", MessageTypeDefOf.RejectInput, false); return; }
+                    IntVec3 to = sea.SlickPos.ToIntVec3();
+                    to.y = 0;
+                    PirateShips.Sail(ship, to.ClampInsideMap(ship.Map));
+                    MoteMaker.ThrowText(ship.DrawPos, ship.Map, "Following " + nose.LabelShort + "'s nose", new Color(0.95f, 0.9f, 0.7f), 4f);
+                }
+            };
+        }
         // for the catch board, under the slick's line
         public string NoseLine()
         {
-            if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned || nosePawn.Map != map) return null;
+            if (!SlickOn || noseDay != GenDate.DaysPassed || nosePawn == null || !nosePawn.Spawned) return null;
+            if (nosePawn.Map != map)
+            {
+                Pawn ship = ShipCarrying(nosePawn);
+                if (ship == null) return null;
+                string from = Bearing(nosePawn);
+                return "By " + nosePawn.LabelShort + "'s nose, from the deck of " + ship.LabelShort + ", the slick lies " + (from == null ? "close by her." : "to the " + from + " of her.");
+            }
             string way = Bearing(nosePawn);
             return "By " + nosePawn.LabelShort + "'s nose the slick lies " + (way == null ? "close by them." : "to the " + way + " of them.")
                 + (noseLumpDay == GenDate.DaysPassed && noseLumps > 0 ? " Following it, they have brought up " + noseLumps + (noseLumps == 1 ? " lump" : " lumps") + " of ambergris on the line today." : "");
@@ -963,6 +1026,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref scrapers, "scrapers", LookMode.Reference);
             Scribe_Values.Look(ref noseDay, "noseDay", -1);
             Scribe_References.Look(ref nosePawn, "nosePawn");
+            Scribe_References.Look(ref noseShip, "noseShip");
             Scribe_Values.Look(ref noseLumps, "noseLumps");
             Scribe_Collections.Look(ref wakeShips, "wakeShips", LookMode.Reference);
             Scribe_Values.Look(ref wakeDay, "wakeDay", -1);
