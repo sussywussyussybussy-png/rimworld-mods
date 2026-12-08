@@ -5,6 +5,13 @@
 // what matters to them, and their review counts many times over (Critic.WeightOf). One who is never seated writes
 // about that instead. When one is gone (dead, taken, joined the colony, their people wiped out) another takes up
 // their pen for the same paper. The roster is in the ledger; who is coming is in the booking book. C# 5.
+//
+// THE DROWNED REVIEWER (preset DrownedPreset; Drowned; in PickBar, CanArrive, Visiting, Verdict; stormSpared, in
+// WorldComponentTick; SushiBar.cs pays them nothing). The eighth pen writes for no paper: "the tide's own ledger".
+// They are drawn like the rest, but they only come to a bar on a map by the sea, only arrive after dark (19h to
+// 5h), leave puddles of sea water where they stand, and never pay ("paid in nothing but sea water"). A night of
+// five stars from them and the sea owes the colony a favour: the next rain or storm to start on a home map is
+// turned aside at once (a letter says so).
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -50,6 +57,7 @@ namespace OpenSeas
     {
         public List<Reviewer> list = new List<Reviewer>();
         public int nextAny;
+        public bool stormSpared;            // THE DROWNED REVIEWER: the next storm is turned aside
 
         public ReviewerWorld(World world) : base(world) { }
 
@@ -60,6 +68,7 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Collections.Look(ref list, "reviewers", LookMode.Deep);
             Scribe_Values.Look(ref nextAny, "nextAny");
+            Scribe_Values.Look(ref stormSpared, "stormSpared");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (list == null) list = new List<Reviewer>();
@@ -72,6 +81,8 @@ namespace OpenSeas
             if (Find.TickManager.TicksGame % 2500 != 77) return;
             try { Reviewers.Hourly(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the reviewers: " + e, 81223746); }
+            try { if (stormSpared) Reviewers.TurnStorm(this); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned reviewer's favour: " + e, 81223809); }
         }
     }
 
@@ -125,7 +136,31 @@ namespace OpenSeas
                 bad = new[] { "The host had less to say than the fish.", "Nobody worth knowing will be seen here.", "I have already forgotten the evening, and I advise you to." },
                 mid = new[] { "Pleasant enough, for those who like that sort of thing.", "The talk was thin, the plate rather better.", "One goes, once." },
                 good = new[] { "Simply everyone must go, and soon, before everyone does.", "The host is the most charming person on this coast.", "Book now. I shall be furious if I cannot get a seat." } },
+            new Preset { title = "the drowned one", paper = "the tide's own ledger", asks = Diners.Raw, minRep = 15, weight = 12, harsh = 0.5f,
+                about = "Nobody knows who reads the tide's own ledger. They come only to a bar by the sea, only after dark, in clothes that never dry. They want their fish raw, they never pay, and they leave puddles. It is said the sea keeps what they write.",
+                bad = new[] { "Cold. Colder than the bottom.", "The fish forgot the sea before it reached me.", "I have eaten better at the bottom of the harbour, and I would know." },
+                mid = new[] { "It tasted of the shallows. Not the deep.", "It will be remembered by the tide, a little.", "A plate the sea would not send back. Nor keep." },
+                good = new[] { "The sea will remember this house.", "For a moment I was warm again.", "I will tell the deep about this. The deep will listen." } },
         };
+        public const int DrownedPreset = 7;
+        public static bool Drowned(Pawn p) { Reviewer r = Of(p); return r != null && r.preset == DrownedPreset; }
+
+        // THE DROWNED REVIEWER: after a night of five stars the next rain or storm on a home map turns aside
+        public static void TurnStorm(ReviewerWorld w)
+        {
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                Map m = maps[i];
+                if (m == null || !m.IsPlayerHome || m.weatherManager == null || m.weatherManager.curWeather == null) continue;
+                WeatherDef cur = m.weatherManager.curWeather;
+                if (cur.rainRate <= 0f && !cur.defName.Contains("Storm")) continue;
+                m.weatherManager.TransitionTo(WeatherDefOf.Clear);
+                w.stormSpared = false;
+                Find.LetterStack.ReceiveLetter("The sea keeps its word", "The " + cur.label + " gathering over the colony broke and drew off to sea before it could begin. Whatever the drowned one wrote in the tide's own ledger, the sea has read it.", LetterDefOf.PositiveEvent);
+                return;
+            }
+        }
 
         public static ReviewerWorld W { get { return ReviewerWorld.Get; } }
 
@@ -306,7 +341,7 @@ namespace OpenSeas
             if (r.pawn == null || r.pawn.Spawned || r.pawn.Faction == null || r.pawn.Faction.HostileTo(Faction.OfPlayer)) return null;
             var ok = new List<Building_SushiBar>();
             foreach (Building_SushiBar b in Bars())
-                if (b.Spawned && b.open && b.host != null && b.reputation >= s.minRep && !UnderwaterGuests.Applies(b.Map)) ok.Add(b);
+                if (b.Spawned && b.open && b.host != null && b.reputation >= s.minRep && !UnderwaterGuests.Applies(b.Map) && (r.preset != DrownedPreset || Sea.IsSeaMap(b.Map))) ok.Add(b);
             if (ok.Count == 0) return null;
             return ok.RandomElementByWeight(b => b.reputation + 10f);
         }
@@ -378,6 +413,7 @@ namespace OpenSeas
         {
             BarWorld bw = BarWorld.Get;
             if (bw == null || bw.critic != null || r.pawn == null || r.pawn.Spawned || r.pawn.Faction == null || r.pawn.Faction.HostileTo(Faction.OfPlayer)) return false;
+            if (r.preset == DrownedPreset && bar.Spawned) { int h = GenLocalDate.HourOfDay(bar.Map); if (h >= 5 && h < 19) return false; }      // THE DROWNED REVIEWER: after dark
             return bar.Spawned && bar.open && bar.Hours && bar.HostAvailable && !bar.BanquetOn;
         }
 
@@ -425,6 +461,12 @@ namespace OpenSeas
             BarWorld bw = BarWorld.Get;
             bool stillCritic = bw != null && bw.critic == r.pawn;
             if (!stillCritic) { EndVisit(w, r, now); return; }         // the verdict is in
+            if (r.preset == DrownedPreset && r.pawn != null && r.pawn.Spawned)
+            {
+                // THE DROWNED REVIEWER: sea water wherever they stand
+                ThingDef wet = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Water") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Slime");
+                if (wet != null) FilthMaker.TryMakeFilth(r.pawn.Position, r.pawn.Map, wet, 2);
+            }
             if (r.pawn == null || !r.pawn.Spawned)
             {
                 Building_SushiBar bar = FindBar(r.barId);
@@ -547,6 +589,7 @@ namespace OpenSeas
                 return true;
             }
             plaque = stars >= 4.5f;
+            if (r.preset == DrownedPreset && stars >= 5f) w.stormSpared = true;      // THE DROWNED REVIEWER
             if (stars >= 4f) bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 3);       // the readers come
             Find.LetterStack.ReceiveLetter(s.paper + ": " + bar.Label,
                 Name(r) + ", " + s.title + ", gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + " in " + s.paper + ".\n\n" + quote + "\n\n" + change,

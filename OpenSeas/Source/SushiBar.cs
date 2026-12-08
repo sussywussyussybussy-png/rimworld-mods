@@ -10508,6 +10508,7 @@ namespace OpenSeas
                 if (cash > 0) { Pay(cash); why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
                 Regulars.SetCarried(diner, carryTabs && Regulars.Tab(diner) > 0);
             }
+            else if (Reviewers.Drowned(diner)) why += ", and paid in nothing but sea water";      // THE DROWNED REVIEWER (Reviewers.cs)
             else Pay(silver);
             served++;
             try { Milestone(); }
