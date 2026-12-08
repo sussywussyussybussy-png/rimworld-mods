@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// LAST POUR (hadSake, sakeOut; LastPour from BarTick; CatchBoard.Wanted). A bar that pours sake notices when the
+// last bottle in its reach is gone: while it is open, the moment there was sake in reach and now is none, the host
+// says so over the bar ("That is the last of the sake") and a message says the cellar wants a brew. Until sake is in
+// reach again the catch board's "to cook" list carries a line asking for a brew of sake for that bar.
+//
 // RING OF THE HOUSE (ringDay, ringCount, songDay, songEarlyDay; Ringed from Finished; in ClosedUp; EarlyBird from
 // BarTick). The ringed plates are the masterwork and legendary ones (RING ON THE TICKET). When three of them have
 // been eaten at a bar in one day (not at a banquet), the bar is said to be "on song": a note over it and a message
@@ -4386,6 +4391,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref ringDay, "ringDay", -1);
             Scribe_Values.Look(ref ringCount, "ringCount");
             Scribe_Values.Look(ref songDay, "songDay", -1);
+            Scribe_Values.Look(ref hadSake, "hadSake");
+            Scribe_Values.Look(ref sakeOut, "sakeOut");
             Scribe_Values.Look(ref songEarlyDay, "songEarlyDay", -1);
             Scribe_Collections.Look(ref kittenPawns, "kittenPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (kittenPawns == null) kittenPawns = new List<Pawn>(); kittenPawns.RemoveAll(delegate(Pawn kp) { return kp == null; }); }
@@ -5885,6 +5892,18 @@ namespace OpenSeas
             why += ", put out that the dish beside them had run out";
             return false;
         }
+        // LAST POUR
+        public bool hadSake, sakeOut;
+        void LastPour(int now)
+        {
+            bool have = InReach("OS_Sake") != null;
+            if (have) { hadSake = true; sakeOut = false; return; }
+            if (!hadSake || !pourSake || !open) return;
+            hadSake = false; sakeOut = true;
+            Pawn says = HostAtPost && host != null ? host : null;
+            MoteMaker.ThrowText(says != null ? says.DrawPos : DrawPos, Map, "That is the last of the sake", new Color(1f, 0.9f, 0.75f), 4f);
+            Messages.Message("The last bottle of sake in reach of " + Label + " has been poured. The catch board's \"to cook\" list asks for a brew.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
         // RING OF THE HOUSE
         public int ringDay = -1, ringCount, songDay = -1, songEarlyDay = -1;
         void Ringed()
@@ -7284,6 +7303,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { LastPour(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last pour: " + e, 81223837); }
             try { EarlyBird(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the early bird: " + e, 81223836); }
             try { Brazier(); }

@@ -656,6 +656,7 @@ namespace OpenSeas
                     if (bar.Wanted(stock[i])) askedHere = true;
                 }
                 if (bar.wantDef != null && !askedHere) cook.Add(bar.RequestLabel() + " (asked for at " + bar.Label + ")");
+                if (bar.sakeOut && bar.pourSake) cook.Add("a brew of sake (the last bottle at " + bar.Label + " has been poured)");      // LAST POUR (SushiBar.cs)
                 if (bar.house != null && !houseHere) cook.Add(bar.house.label + " (" + bar.Label + "'s dish of the house, none in its stock)");
                 if (bar.banquetStage >= 2)
                 {
