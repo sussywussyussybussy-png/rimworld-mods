@@ -56,7 +56,7 @@ before every commit, nothing tested in the game until it is built locally. New d
    fish. They swim in the crystal water, and only there.
 3. ~~**Layer 1 and the dive.**~~ Done in round 523. Dive in crystal water goes only to the cesspit's layer 1 (no choice). A layer is a
    pocket map made fresh each time; the Surface button goes back up; a one-minute surfacing cooldown.
-4. **The hole.** In the centre of each layer, a hole down to the next; going down makes the next layer and deletes
+4. ~~**The hole.**~~ Done in round 524. In the centre of each layer, a hole down to the next; going down makes the next layer and deletes
    the last. Surfacing from layer N makes layer N-1 again. Layers 2 to 7 with their own terrain and life.
 5. **Pressure.** Each layer has a pressure; a diver past what they can stand takes crushing pressure (a hediff that
    grows), and drowning in the cesspit's water without a way to breathe.
@@ -92,6 +92,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
 - - Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
 - - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
+- - A depth record on the colony (deepest layer, and who reached it) shown on the cesspit's world object and as a small thought for the diver who set it.
+- - Layer events: a current that tugs divers toward the hole on the brine vents; the bone choir's hum that slowly lowers mood; the mirror floor showing a "reflection" pawn that mimics a diver and vanishes.
+- - A rope ladder built at a hole that lets the party skip the minute's wait on that one layer once (consumed on use).
+- - Spires in the glass forest drawn as real glass (a custom mineable with its own texture that yields "pit glass", a material for pit suits).
+- - The unbottom's layer count shown as "layer 12, the unbottom" with a deeper, darker floor tint each time (colour per depth past 8).
 
 ## Done
 
@@ -133,3 +138,20 @@ The cesspit has its own way down (`CesspitDive.cs`):
 - `CesspitLayers` holds each layer's name and pressure (from the layer table), and finds which layer a map is from its generator (`OS_CesspitLayer<N>`).
 - A letter the first time anyone goes down explains the rules (nothing is kept; a minute to get their breath).
 - New buttons drawn for diving and surfacing (`DiveDown.png`, `DiveUp.png`, in `CesspitArt.py`).
+
+### Round 524, the hole and layers 2 to 7
+**The hole and layers 2 to 7, and the unbottom past them** (`CesspitDive.cs`, `Defs/Cesspit.xml`):
+
+- **The hole** (`OS_PitHole`, class `CesspitHole`): a 3 by 3 hole in the middle of every layer, drawn as dark water spiralling down inside a ring of pale glassy stones (`Hole.png`). It cannot be destroyed or claimed. Its inspect line names the layer below and its pressure.
+- **Down the hole**: on the hole, and on any diver standing within 9 cells of it. The whole party goes down together, and everyone on the layer has to be gathered at the hole first; the button names who is missing (a downed colonist has to be carried). They land a little way off the next layer's hole, the layer above is destroyed, and each diver's minute before surfacing starts again.
+- **Each layer is its own place**, laid out from its GenStepDef: a main floor with drifts of two others, a rock wall all round, boulders, spires and vents. Six new floors were made at startup: glass sand, dark silt, vent crust, bone sand, mirror floor and abyssal stone.
+  1. the drowned garden, 22°C: silt, weedbeds, limestone
+  2. the glass forest, 14°C: glass sand with 45 marble spires
+  3. the twilight shelf, 4°C: dark silt, slate, thick walls
+  4. the brine vents, 48°C: dark silt and abyssal stone, granite, rings of vent crust round nine vents
+  5. the pressing dark, 1°C: abyssal stone and slate, walls leaning in close
+  6. the bone choir, 6°C: bone sand among limestone with marble spires
+  7. the mirror floor, 10°C: mirror floor and glass sand, open, with marble
+  8. and on, **the unbottom**, 0°C: black stone, slate and spires, every hole opening on another, pressure rising by one a layer
+- **A letter for each new deepest layer**, describing it. The colony's deepest layer is saved.
+- Surfacing from any depth already works layer by layer (round 523): the whole party comes up into a new copy of the layer above and waits a minute there.

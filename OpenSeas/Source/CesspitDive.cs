@@ -31,7 +31,8 @@ namespace OpenSeas
 {
     public static class CesspitLayers
     {
-        public const int Deepest = 7;
+        public const int Deepest = 7;           // the last named layer; past it is the unbottom, which goes on
+        public const int Unbottom = 8;
 
         static readonly string[] names = { "the crystal shallows", "the drowned garden", "the glass forest", "the twilight shelf", "the brine vents", "the pressing dark", "the bone choir", "the mirror floor" };
         static readonly float[] pressures = { 0f, 1f, 2f, 3f, 4f, 6f, 7f, 8f };
@@ -40,9 +41,25 @@ namespace OpenSeas
         public static float Pressure(int depth) { return depth >= 0 && depth < pressures.Length ? pressures[depth] : 8f + (depth - 7); }
         public static string Label(int depth) { return "layer " + depth + ", " + Name(depth); }
 
+        static readonly string[] about =
+        {
+            "",
+            "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
+            "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
+            "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
+            "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
+            "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
+            "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
+            "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
+            "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last."
+        };
+
+        public static string About(int depth) { return about[Mathf.Clamp(depth, 0, about.Length - 1)]; }
+
+        // Layers 1 to 7 each have their own generator; every layer past them is made by the unbottom's.
         public static MapGeneratorDef Generator(int depth)
         {
-            return DefDatabase<MapGeneratorDef>.GetNamedSilentFail("OS_CesspitLayer" + depth);
+            return DefDatabase<MapGeneratorDef>.GetNamedSilentFail("OS_CesspitLayer" + Mathf.Clamp(depth, 1, Unbottom));
         }
 
         // Which layer this map is (0 for the surface, -1 if it is not the cesspit).
@@ -50,19 +67,28 @@ namespace OpenSeas
         {
             if (m == null) return -1;
             if (Cesspit.IsSurface(m)) return 0;
+            CesspitDive dv = CesspitDive.Get;
+            if (dv != null && dv.layer == m) return dv.depth;
             if (m.generatorDef == null || m.generatorDef.defName == null || !m.generatorDef.defName.StartsWith("OS_CesspitLayer")) return -1;
             int d;
             return int.TryParse(m.generatorDef.defName.Substring("OS_CesspitLayer".Length), out d) ? d : -1;
         }
 
         // ---- the floor of the layers: the game's own sand, gravel and soil, made over at startup
-        public const string Silt = "OS_PitSilt", Shingle = "OS_PitShingle", Weedbed = "OS_PitWeedbed";
+        public const string Silt = "OS_PitSilt", Shingle = "OS_PitShingle", Weedbed = "OS_PitWeedbed", GlassSand = "OS_PitGlassSand", DarkSilt = "OS_PitDarkSilt",
+            VentCrust = "OS_PitVentCrust", BoneSand = "OS_PitBoneSand", Mirror = "OS_PitMirror", Abyss = "OS_PitAbyss";
 
         public static void MakeTerrains()
         {
             Clone("Sand", Silt, "pit silt", "The fine pale silt of the cesspit's floor, under more water than anyone can see. It puffs up at a step and takes a long time to settle.", new Color(0.55f, 0.74f, 0.72f));
             Clone("Gravel", Shingle, "pit shingle", "Small round stones on the cesspit's floor, worn smooth by water that never seems to move.", new Color(0.46f, 0.58f, 0.62f));
             Clone("Soil", Weedbed, "weedbed", "Dark soft ground on the cesspit's floor where things grow.", new Color(0.36f, 0.56f, 0.46f));
+            Clone("Sand", GlassSand, "glass sand", "Sand of tiny clear grains that catch the light, between the glass forest's spires.", new Color(0.72f, 0.9f, 0.92f));
+            Clone("Sand", DarkSilt, "dark silt", "Blue-grey silt from deep down, cold and fine.", new Color(0.3f, 0.38f, 0.48f));
+            Clone("Gravel", VentCrust, "vent crust", "A crust of rust-red mineral laid down by the hot water of the vents. Warm to the touch.", new Color(0.72f, 0.36f, 0.22f));
+            Clone("Sand", BoneSand, "bone sand", "Pale, coarse sand that looks like ground bone, and may be.", new Color(0.93f, 0.9f, 0.8f));
+            Clone("Sand", Mirror, "mirror floor", "A floor that shines like polished silver; a diver sees their own feet coming up to meet them.", new Color(0.86f, 0.9f, 0.96f));
+            Clone("Gravel", Abyss, "abyssal stone", "Black stone grit from the unbottom.", new Color(0.16f, 0.18f, 0.24f));
         }
 
         static readonly MethodInfo cloner = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -88,19 +114,33 @@ namespace OpenSeas
         }
     }
 
-    // A layer's floor: silt, with shingle and weedbeds in drifts, a rough wall of rock all round, a few boulders, and
-    // the middle left open (the hole down, CesspitHole, will stand there).
+    // A layer's floor, laid out from its GenStepDef (Defs/Cesspit.xml): a main floor with drifts of two others, a rough
+    // wall of rock all round, boulders, spires (tall thin stacks of rock, many of them in the glass forest), vents (rings
+    // of crust round a hot spot), and the middle left open with the hole down in it (CesspitHole).
     public class GenStep_CesspitLayer : GenStep
     {
         public int depth = 1;
+        public string floor = CesspitLayers.Silt, driftHigh = CesspitLayers.Weedbed, driftLow = CesspitLayers.Shingle;
+        public float high = 0.35f, low = -0.4f;
+        public string rock = "Limestone", spireRock;
+        public float wall = 3.5f;
+        public int boulders = 7, spires = 0, vents = 0;
+
         public override int SeedPart { get { return 0x0C35A100 + depth; } }
+
+        static TerrainDef T(string n, TerrainDef or) { TerrainDef t = n.NullOrEmpty() ? null : DefDatabase<TerrainDef>.GetNamedSilentFail(n); return t ?? or; }
+        static ThingDef R(string n)
+        {
+            ThingDef t = n.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(n);
+            return t ?? DefDatabase<ThingDef>.GetNamedSilentFail("Limestone") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Sandstone") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Granite");
+        }
 
         public override void Generate(Map map, GenStepParams parms)
         {
-            TerrainDef silt = DefDatabase<TerrainDef>.GetNamedSilentFail(CesspitLayers.Silt) ?? TerrainDefOf.Soil;
-            TerrainDef shingle = DefDatabase<TerrainDef>.GetNamedSilentFail(CesspitLayers.Shingle) ?? silt;
-            TerrainDef weed = DefDatabase<TerrainDef>.GetNamedSilentFail(CesspitLayers.Weedbed) ?? silt;
-            ThingDef rock = DefDatabase<ThingDef>.GetNamedSilentFail("Limestone") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Sandstone") ?? DefDatabase<ThingDef>.GetNamedSilentFail("Granite");
+            TerrainDef main = T(floor, TerrainDefOf.Soil);
+            TerrainDef hi = T(driftHigh, main), lo = T(driftLow, main);
+            TerrainDef crust = T(CesspitLayers.VentCrust, lo);
+            ThingDef wallRock = R(rock), spire = R(spireRock ?? rock);
             int seed = Rand.Int;
             Perlin drift = new Perlin(0.045, 2.0, 0.5, 4, seed, QualityMode.Medium);
             Perlin rim = new Perlin(0.08, 2.0, 0.5, 3, seed ^ 0x55, QualityMode.Medium);
@@ -109,33 +149,50 @@ namespace OpenSeas
             foreach (IntVec3 c in map.AllCells)
             {
                 float d = (float)drift.GetValue(c.x, 0, c.z);
-                TerrainDef t = d > 0.35f ? weed : d < -0.4f ? shingle : silt;
-                map.terrainGrid.SetTerrain(c, t);
+                map.terrainGrid.SetTerrain(c, d > high ? hi : d < low ? lo : main);
                 int edge = Mathf.Min(Mathf.Min(c.x, w - 1 - c.x), Mathf.Min(c.z, h - 1 - c.z));
-                float wall = 3.5f + (float)rim.GetValue(c.x, 0, c.z) * 4f;
-                if (rock != null && edge < wall) GenSpawn.Spawn(rock, c, map);
+                if (wallRock != null && edge < wall + (float)rim.GetValue(c.x, 0, c.z) * 4f) GenSpawn.Spawn(wallRock, c, map);
             }
-            // boulders, never near the middle
-            if (rock != null)
+            for (int k = 0; k < boulders; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
+            for (int k = 0; k < spires; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
+            for (int k = 0; k < vents; k++)
             {
-                int n = Rand.RangeInclusive(5, 9);
-                for (int k = 0; k < n; k++)
-                {
-                    IntVec3 c0 = new IntVec3(Rand.Range(12, w - 12), 0, Rand.Range(12, h - 12));
-                    if (c0.InHorDistOf(mid, 14f)) continue;
-                    float r = Rand.Range(1.2f, 3.2f);
-                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, r, true))
-                        if (c.InBounds(map) && c.GetEdifice(map) == null && Rand.Chance(0.85f)) GenSpawn.Spawn(rock, c, map);
-                }
+                IntVec3 c0;
+                if (!Open(map, mid, out c0)) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(2.2f, 3.8f), true))
+                    if (c.InBounds(map) && Rand.Chance(0.8f)) map.terrainGrid.SetTerrain(c, crust);
             }
-            // the middle, open and bare
+            // the middle: open, and the hole
             foreach (IntVec3 c in GenRadial.RadialCellsAround(mid, 5.9f, true))
             {
                 if (!c.InBounds(map)) continue;
                 Building b = c.GetEdifice(map);
                 if (b != null) b.Destroy(DestroyMode.Vanish);
-                map.terrainGrid.SetTerrain(c, shingle);
+                map.terrainGrid.SetTerrain(c, lo);
             }
+            ThingDef hole = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
+            if (hole != null) GenSpawn.Spawn(hole, mid, map);
+        }
+
+        static bool Open(Map map, IntVec3 mid, out IntVec3 at)
+        {
+            for (int t = 0; t < 30; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(12, map.Size.x - 12), 0, Rand.Range(12, map.Size.z - 12));
+                if (c.InHorDistOf(mid, 14f) || c.GetEdifice(map) != null) continue;
+                at = c;
+                return true;
+            }
+            at = IntVec3.Invalid;
+            return false;
+        }
+
+        static void Blob(Map map, ThingDef rock, float r, float fill, IntVec3 mid)
+        {
+            IntVec3 c0;
+            if (rock == null || !Open(map, mid, out c0)) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, r, true))
+                if (c.InBounds(map) && c.GetEdifice(map) == null && Rand.Chance(fill)) GenSpawn.Spawn(rock, c, map);
         }
     }
 
@@ -149,6 +206,7 @@ namespace OpenSeas
         public Map layer;
         public int depth;
         public bool toldFirst;
+        public int deepest;                         // the deepest layer the colony has reached
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
         List<Pawn> keys; List<int> vals;
 
@@ -160,6 +218,7 @@ namespace OpenSeas
             Scribe_References.Look(ref layer, "osPitLayer");
             Scribe_Values.Look(ref depth, "osPitDepth", 0);
             Scribe_Values.Look(ref toldFirst, "osPitToldFirst", false);
+            Scribe_Values.Look(ref deepest, "osPitDeepest", 0);
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
             Scribe_Collections.Look(ref ready, "osPitReady", LookMode.Reference, LookMode.Value, ref keys, ref vals);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -308,6 +367,7 @@ namespace OpenSeas
                     }
                     catch (Exception e) { Log.Error("[Open Seas] diving the cesspit: " + e); }
                 }
+                if (d.deepest < 1) d.deepest = 1;
                 if (!d.toldFirst)
                 {
                     d.toldFirst = true;
@@ -382,6 +442,95 @@ namespace OpenSeas
             }, "Coming up through the cesspit", false, null);
         }
 
+        // ---- down the hole
+        public const float Gather = 9f;      // how near the hole every colonist on the layer must be
+
+        public static Thing HoleOn(Map m)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CesspitHole.Def);
+            if (m == null || def == null) return null;
+            List<Thing> l = m.listerThings.ThingsOfDef(def);
+            return l.Count > 0 ? l[0] : null;
+        }
+
+        // Why the party cannot go down yet, or null.
+        public static string NotReady(Map m)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.Layer == null || m != d.layer) return "Nobody is down here.";
+            Thing hole = HoleOn(m);
+            if (hole == null) return "There is no hole down from here.";
+            var far = new List<string>();
+            foreach (Pawn p in m.mapPawns.AllPawnsSpawned)
+                if (p.Faction == Faction.OfPlayer && !p.Dead && p.RaceProps.Humanlike && !p.Position.InHorDistOf(hole.Position, Gather)) far.Add(p.LabelShort + (p.Downed ? " (downed: carry them)" : ""));
+            if (far.Count > 0) return "The whole party goes down together, and everyone has to be at the hole first. Not there yet: " + string.Join(", ", far.ToArray()) + ".";
+            return null;
+        }
+
+        public static void Deeper()
+        {
+            CesspitDive d = CesspitDive.Get;
+            Map surface = Surface();
+            if (d == null || d.Layer == null || surface == null) return;
+            string why = NotReady(d.layer);
+            if (why != null) { Messages.Message(why, MessageTypeDefOf.RejectInput, false); return; }
+            Map from = d.layer;
+            int down = d.depth + 1;
+            var party = new List<Pawn>();
+            foreach (Pawn p in from.mapPawns.AllPawnsSpawned) if (p.Faction == Faction.OfPlayer && !p.Dead) party.Add(p);
+            LongEventHandler.QueueLongEvent(delegate
+            {
+                try
+                {
+                    Map m = Make(down, surface);
+                    if (m == null) { Messages.Message("The layer below could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
+                    // they come down beside the next hole, a little way off it
+                    IntVec3 land = m.Center + IntVec3.FromVector3(Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 9f);
+                    foreach (Pawn p in party)
+                    {
+                        if (!p.Spawned || p.Map != from) continue;
+                        IntVec3 at = Spot(m, land, false);
+                        if (!at.IsValid) continue;
+                        Move(p, m, at);
+                        d.Arrived(p);
+                    }
+                    d.layer = m; d.depth = down;
+                    if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
+                    PocketMapUtility.DestroyPocketMap(from);
+                    if (down > d.deepest)
+                    {
+                        d.deepest = down;
+                        Find.LetterStack.ReceiveLetter("The cesspit, " + CesspitLayers.Label(down),
+                            "Down through the hole to " + CesspitLayers.Label(down) + ".\n\n" + CesspitLayers.About(down)
+                            + "\n\nThe layer above is gone. The way out is one layer at a time, a minute's breath at each.",
+                            LetterDefOf.NeutralEvent, party.Count > 0 ? new LookTargets(party[0]) : LookTargets.Invalid);
+                    }
+                    else Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
+                }
+                catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
+            }, "Going down the hole", false, null);
+        }
+
+        public static Command HoleButton(Map m)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.Layer == null || m != d.layer) return null;
+            var c = new Command_Action
+            {
+                defaultLabel = "Down the hole",
+                defaultDesc = "Take the whole party down to " + CesspitLayers.Label(d.depth + 1) + ". Everyone has to be gathered at the hole (carry anyone downed). This layer is gone behind them, and the way back up is one layer at a time, a minute's breath at each.",
+                icon = Icon(true),
+                action = delegate
+                {
+                    if (!FirstPress()) return;
+                    Deeper();
+                }
+            };
+            string why = NotReady(m);
+            if (why != null) c.Disable(why);
+            return c;
+        }
+
         // ---- buttons
         static Texture2D downTex, upTex;
         static Texture2D Icon(bool down)
@@ -407,12 +556,16 @@ namespace OpenSeas
             return list;
         }
 
+        static Command extra;
         static Command ButtonFor(Pawn p)
         {
             CesspitDive d = CesspitDive.Get;
             if (d == null) return null;
             if (Below(p, d))
             {
+                Thing hole = HoleOn(p.Map);
+                if (hole != null && p.Position.InHorDistOf(hole.Position, Gather))
+                    extra = HoleButton(p.Map);
                 int wait = d.WaitLeft(p);
                 bool party = d.depth > 1;
                 var c = new Command_Action
@@ -454,9 +607,38 @@ namespace OpenSeas
         {
             foreach (Gizmo g in __result) yield return g;
             Command c = null;
+            extra = null;
             try { c = ButtonFor(__instance); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
             if (c != null) yield return c;
+            if (extra != null) yield return extra;
+        }
+    }
+}
+
+namespace OpenSeas
+{
+    // THE HOLE: in the middle of every layer, a way down to the next. Select it (or a colonist standing by it) for
+    // "Down the hole"; the whole party goes together, and the layer they leave is gone.
+    public class CesspitHole : Building
+    {
+        public const string Def = "OS_PitHole";
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            Command c = null;
+            try { c = Spawned ? CesspitDiving.HoleButton(Map) : null; }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's hole: " + e, 81223948); }
+            if (c != null) yield return c;
+        }
+
+        public override string GetInspectString()
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.layer != Map) return base.GetInspectString();
+            int below = d.depth + 1;
+            return "Below: " + CesspitLayers.Label(below) + " (pressure " + CesspitLayers.Pressure(below).ToString("0.#") + ")";
         }
     }
 }

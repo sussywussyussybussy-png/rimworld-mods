@@ -37,12 +37,18 @@
   </MapGeneratorDef>
 
 
-  <!-- ============================================================ the layers (CesspitDive.cs): one generator each -->
+  <!-- ============================================================ the layers (CesspitDive.cs): one generator each,
+       the eighth for every layer past the seventh (the unbottom) -->
   <GenStepDef>
     <defName>OS_CesspitLayer1</defName>
     <order>10</order>
     <genStep Class="OpenSeas.GenStep_CesspitLayer">
       <depth>1</depth>
+      <floor>OS_PitSilt</floor>
+      <driftHigh>OS_PitWeedbed</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Limestone</rock>
+      <boulders>7</boulders>
     </genStep>
   </GenStepDef>
 
@@ -60,6 +66,244 @@
       <li>OS_CesspitLayer1</li>
     </genSteps>
   </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer2</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>2</depth>
+      <floor>OS_PitGlassSand</floor>
+      <driftHigh>OS_PitSilt</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Marble</rock>
+      <spireRock>Marble</spireRock>
+      <spires>45</spires>
+      <boulders>3</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer2</defName>
+    <label>the glass forest</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>14</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer2</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer3</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>3</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitSilt</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Slate</rock>
+      <wall>6</wall>
+      <boulders>10</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer3</defName>
+    <label>the twilight shelf</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>4</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer3</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer4</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>4</depth>
+      <floor>OS_PitDarkSilt</floor>
+      <driftHigh>OS_PitVentCrust</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <high>0.5</high>
+      <rock>Granite</rock>
+      <vents>9</vents>
+      <boulders>5</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer4</defName>
+    <label>the brine vents</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>48</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer4</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer5</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>5</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitDarkSilt</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <wall>9</wall>
+      <boulders>12</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer5</defName>
+    <label>the pressing dark</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>1</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer5</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer6</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>6</depth>
+      <floor>OS_PitBoneSand</floor>
+      <driftHigh>OS_PitSilt</driftHigh>
+      <driftLow>OS_PitShingle</driftLow>
+      <rock>Limestone</rock>
+      <spireRock>Marble</spireRock>
+      <spires>20</spires>
+      <boulders>4</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer6</defName>
+    <label>the bone choir</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>6</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer6</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer7</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>7</depth>
+      <floor>OS_PitMirror</floor>
+      <driftHigh>OS_PitMirror</driftHigh>
+      <driftLow>OS_PitGlassSand</driftLow>
+      <low>-0.6</low>
+      <rock>Marble</rock>
+      <wall>3</wall>
+      <boulders>2</boulders>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer7</defName>
+    <label>the mirror floor</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>10</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer7</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>OS_CesspitLayer8</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>8</depth>
+      <floor>OS_PitAbyss</floor>
+      <driftHigh>OS_PitDarkSilt</driftHigh>
+      <driftLow>OS_PitAbyss</driftLow>
+      <rock>Slate</rock>
+      <wall>7</wall>
+      <boulders>9</boulders>
+      <spires>8</spires>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer8</defName>
+    <label>the unbottom</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>0</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer8</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- ============================================================ the hole in the middle of every layer -->
+  <ThingDef>
+    <defName>OS_PitHole</defName>
+    <label>hole</label>
+    <description>A round hole in the cesspit's floor, ringed with clear stone, going down into darker water. The current around it pulls gently inward. Through it is the next layer of the cesspit.\n\nThe whole party goes down together, and the layer they leave is gone.</description>
+    <thingClass>OpenSeas.CesspitHole</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Hole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <size>(3,3)</size>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
 
   <!-- ============================================================ the fish of the crystal shallows (CesspitFish.cs) -->
   <ThingDef Name="OS_PitFishBase" ParentName="OrganicProductBase" Abstract="True">

@@ -85,6 +85,35 @@ def dive_button(down):
 def dive_down(): dive_button(True)
 def dive_up(): dive_button(False)
 
+def hole():
+    # the hole in the middle of every layer, from above: a ring of pale glassy stones round dark water that spirals down
+    S = 320
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = S / 2.0
+    for r in range(150, 0, -2):              # a soft halo of disturbed silt
+        t = r / 150.0
+        a = int(120 * (1 - t) ** 0.7) if t > 0.62 else 0
+        if a: d.ellipse([c - r, c - r, c + r, c + r], fill=(70, 96, 104, a))
+    for r in range(94, 0, -1):               # the water going down, darker to the middle
+        t = r / 94.0
+        d.ellipse([c - r, c - r, c + r, c + r], fill=(int(6 + 40 * t), int(18 + 70 * t), int(30 + 80 * t), 255))
+    sp = spiral(188, 3, 1.6, [(60, 140, 150), (110, 200, 200), (170, 240, 235)], 4)
+    im.alpha_composite(sp, (int(c - 94), int(c - 94)))
+    rnd = random.Random(524)
+    stones = 30
+    for k in range(stones):                  # the ring of clear stones
+        ang = k * 2 * math.pi / stones + rnd.uniform(-0.05, 0.05)
+        rr = rnd.uniform(98, 112)
+        x, y = c + rr * math.cos(ang), c + rr * math.sin(ang)
+        w = rnd.uniform(10, 17)
+        base = (rnd.randint(150, 190), rnd.randint(215, 240), rnd.randint(215, 235))
+        d.ellipse([x - w + 2, y - w * 0.8 + 4, x + w + 2, y + w * 0.8 + 4], fill=(20, 40, 50, 150))
+        d.ellipse([x - w, y - w * 0.8, x + w, y + w * 0.8], fill=base + (255,), outline=(70, 120, 130, 255), width=2)
+        d.ellipse([x - w * 0.45, y - w * 0.55, x, y - w * 0.1], fill=(240, 255, 252, 220))
+    im = im.resize((256, 256), Image.LANCZOS)
+    im.save(OUT + 'Hole.png')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole')]
     for n in names: globals()[n]()
