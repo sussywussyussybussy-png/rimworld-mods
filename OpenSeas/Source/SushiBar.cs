@@ -1210,6 +1210,11 @@
 // there is one in the stock, the best of them, before their own taste is asked (a request by a faction or a
 // fish they pointed at still comes first). Having had it, they tip a quarter more ("the same as their
 // neighbour's"). If there is none left they order as they would have. Not at a banquet.
+// THE ENVIED PLATE RUNS OUT (EnviedRunOut, in Finished; OS_EnviedRunOut). A diner who asked for the same and
+// found none left is a little put out: a small mood thought for half a day, and a tenth off their tip ("put out
+// that the dish beside them had run out"). Unless the host is at their post and there are bar snacks in the
+// ring: then the host comes over with a word and a small dish of snacks on the house (one is used), and nothing
+// more is said of it ("consoled by the host with a word and a snack").
 //
 // SEASONAL DRESS FOR THE BAR (BarMap.DrawDress, dressMats; Textures/OpenSeas/Cooking/Dress_Spring, _Summer,
 // _Fall, _Winter). Every sushi bar wears something of the season at its upper right corner, drawn over it by
@@ -5848,6 +5853,24 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE ENVIED PLATE RUNS OUT: true if the host consoled them
+        bool EnviedRunOut(Pawn diner, ref string why)
+        {
+            Thing snacks = HostAtPost && host != null ? InReach(SnackName) : null;
+            if (snacks != null)
+            {
+                UseNote(snacks);
+                Thing one = snacks.stackCount > 1 ? snacks.SplitOff(1) : snacks;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(host.DrawPos, Map, "A word and a snack", new Color(1f, 0.9f, 0.75f), 3.5f);
+                why += ", consoled by the host with a word and a snack";
+                return true;
+            }
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_EnviedRunOut");
+            if (th != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            why += ", put out that the dish beside them had run out";
+            return false;
+        }
         // BRAZIER WARMTH
         public int brazierDay = -1;
         public bool BrazierWarm { get { return brazierDay >= 0 && GenDate.DaysPassed - brazierDay <= 1 && Spawned && BarProgress.SeasonIndex(Map) == 3; } }
@@ -10851,6 +10874,11 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
+            else if (dining != null && dining.envy != null && !feast)      // THE ENVIED PLATE RUNS OUT
+            {
+                try { if (!EnviedRunOut(diner, ref why)) tip *= 0.9f; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the envied plate runs out: " + e, 81223834); }
+            }
             if (dining != null && dining.corner) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", in the regulars' corner"; }
             try { if (dining != null && dining.corner && CornerPlate(diner)) { tip *= 1.1f; why += ", under their own name"; } }      // NAME ON THE CORNER
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the corner's plates: " + e, 81223725); }

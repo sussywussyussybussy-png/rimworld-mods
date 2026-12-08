@@ -7586,4 +7586,18 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </subSounds>
   </SoundDef>
 
+  <!-- THE ENVIED PLATE RUNS OUT (SushiBar.cs): asked for the same as the neighbour, and there was none left. -->
+  <ThoughtDef>
+    <defName>OS_EnviedRunOut</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the dish beside me ran out</label>
+        <description>The person beside me had something wonderful, and when I asked for the same there was none left. I ate something else. It was fine. It was not that.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
