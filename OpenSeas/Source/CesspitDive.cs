@@ -369,6 +369,7 @@ namespace OpenSeas
         public bool toldFirst;
         public int deepest;                         // the deepest layer the colony has reached
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
+        public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
         public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
         List<Pawn> keys; List<int> vals;
@@ -383,6 +384,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldFirst, "osPitToldFirst", false);
             Scribe_Values.Look(ref deepest, "osPitDeepest", 0);
             Scribe_Values.Look(ref biome, "osPitBiome");
+            Scribe_Values.Look(ref rare, "osPitRare", false);
+            Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
             Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
@@ -522,15 +525,19 @@ namespace OpenSeas
             if (selected) try { CameraJumper.TryJump(p); } catch { }
         }
 
-        static Map Make(int depth, Map surface, out string biome)
+        static Map Make(int depth, Map surface, out string biome, out bool rare)
         {
             PitBiomes.Reroll();
             PitBiome b = PitBiomes.For(depth, PitBiomes.SeasonNow());
             biome = b == null ? null : b.key;
+            // about one dive in ten, the place's rare visitor is down there too (round 578)
+            rare = PitBiomes.RareOf(b) != null && Rand.Chance(PitBiomes.RareChance);
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface);
-            if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ").");
+            if (m != null) Log.Message("[Open Seas] the cesspit: made layer " + depth + ", " + (b == null ? "?" : b.name + " (" + PitBiomes.SeasonName(b.season) + ")") + ", from " + gen.defName + " (map " + m.uniqueID + ")" + (rare ? ", with its rare visitor" : "") + ".");
+            if (m != null && rare)
+                Messages.Message("Something rare is in " + b.name + " this time: the water at the hole smells different, and the bubbles come up slower.", MessageTypeDefOf.PositiveEvent, false);
             return m;
         }
 
@@ -570,10 +577,10 @@ namespace OpenSeas
             {
                 try
                 {
-                    string biome;
-                    Map m = Make(1, surface, out biome);
+                    string biome; bool rare;
+                    Map m = Make(1, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The cesspit's first layer could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
-                    d.layer = m; d.depth = 1; d.biome = biome;
+                    d.layer = m; d.depth = 1; d.biome = biome; d.rare = rare; d.rareCome = false;
                     go();
                     d.Entered(1, pawns);
                 }
@@ -612,8 +619,8 @@ namespace OpenSeas
             {
                 try
                 {
-                    string biome;
-                    Map m = Make(up, surface, out biome);
+                    string biome; bool rare;
+                    Map m = Make(up, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The layer above could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
                     foreach (Pawn p in party)
                     {
@@ -623,7 +630,7 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
-                    d.layer = m; d.depth = up; d.biome = biome;
+                    d.layer = m; d.depth = up; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     PocketMapUtility.DestroyPocketMap(from);
                     if (!d.Entered(up, party)) Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
@@ -672,8 +679,8 @@ namespace OpenSeas
             {
                 try
                 {
-                    string biome;
-                    Map m = Make(down, surface, out biome);
+                    string biome; bool rare;
+                    Map m = Make(down, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The layer below could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
                     // they come down beside the next hole, a little way off it
                     IntVec3 land = m.Center + IntVec3.FromVector3(Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 9f);
@@ -685,7 +692,7 @@ namespace OpenSeas
                         Move(p, m, at);
                         d.Arrived(p);
                     }
-                    d.layer = m; d.depth = down; d.biome = biome;
+                    d.layer = m; d.depth = down; d.biome = biome; d.rare = rare; d.rareCome = false;
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     PocketMapUtility.DestroyPocketMap(from);
                     if (down > d.deepest) d.deepest = down;

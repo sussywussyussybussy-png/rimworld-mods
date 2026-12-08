@@ -1498,6 +1498,17 @@ GLASS_EEL = dict(body=C('e8f0f4'), band=C('d8e4ec'), crest=C('f0f6fa'), iris=C('
 CLAPPER = dict(skin=C('b08840'), belly=C('d8b060'), spot=C('8a6a30'))
 def portholeoct_top(p): lamplighter_top(p, C('c08a50'), C('f0d0a0'), False)
 
+# ---- rare visitors (round 578)
+BLOOMBACK = dict(fur=C('7a8a8a'), belly=C('c0c8c4'), spot=C('f0a0c0'))
+GOLDEN_MANTA = dict(skin=C('c89a30'), belly=C('f4e4b0'), spot=C('f0d070'), horns=C('a07820'))
+SNOWBALL = dict(skin=C('d8eef8'), belly=C('f6fbff'), spot=C('a8d0e8'))
+def crownedcrab_top(p): coralback_top(p, C('b83a28'), C('9a3020'), False, C('e8c040'))
+GHOST_WHALE = dict(skin=C('e4eef6', 190), belly=C('f6fafd', 200), plain=True)
+IMMORTAL_JELLY = dict(bell=C('f0f4f8', 110), thread=(240, 240, 250, 130), arm=C('e8ecf0', 130), canal=(230, 60, 60, 220), gonad=(200, 30, 40, 230), core=C('e03030'))
+PHOENIX = dict(skin=C('c83018'), belly=C('f0a030'), fin=C('ffd040'), spots=C('ff7020'))
+PHANTOM_JELLY = dict(bell=C('6a1a20', 220), thread=(120, 30, 40, 120), arm=C('5a1218', 230), canal=(160, 50, 60, 200), gonad=(90, 10, 20, 230), core=C('a03040'))
+SCALE['Fish_Pit_GhostWhale'] = 0.34
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1698,6 +1709,14 @@ ALL = {
     'Fish_Pit_GlassEel': (lambda p: rimeserpent(p, False, **GLASS_EEL), lambda p: rimeserpent(p, True, **GLASS_EEL)),
     'Fish_Pit_Clapper': (lambda p: mola_top(p, **CLAPPER), lambda p: mola_side(p, **CLAPPER)),
     'Fish_Pit_PortholeOctopus': (portholeoct_top, None),
+    'Fish_Pit_BloombackDugong': (lambda p: kelpseal_top(p, **BLOOMBACK), lambda p: kelpseal_side(p, **BLOOMBACK)),
+    'Fish_Pit_GoldenManta': (lambda p: ray_top(p, **GOLDEN_MANTA), None),
+    'Fish_Pit_SnowballSunfish': (lambda p: mola_top(p, **SNOWBALL), lambda p: mola_side(p, **SNOWBALL)),
+    'Fish_Pit_CrownedCrab': (crownedcrab_top, None),
+    'Fish_Pit_GhostWhale': (lambda p: mourningwhale_top(p, **GHOST_WHALE), lambda p: mourningwhale_side(p, **GHOST_WHALE)),
+    'Fish_Pit_ImmortalJelly': (lambda p: lanternjelly_top(p, **IMMORTAL_JELLY), lambda p: lanternjelly_side(p, **IMMORTAL_JELLY)),
+    'Fish_Pit_PhoenixFish': (lambda p: bonyfish_top(p, **PHOENIX), lambda p: bonyfish_side(p, **PHOENIX)),
+    'Fish_Pit_PhantomJelly': (lambda p: lanternjelly_top(p, **PHANTOM_JELLY), lambda p: lanternjelly_side(p, **PHANTOM_JELLY)),
 }
 
 def render(name):

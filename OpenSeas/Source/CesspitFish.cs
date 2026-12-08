@@ -155,6 +155,7 @@ namespace OpenSeas
             if (CesspitLayers.DepthOf(map) < 1) return;
             List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
             List<Pawn> all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            string rare = PitBiomes.RareNow(map);
             // at dusk and dawn the layer changes over quickly; the rest of the time a stray now and then
             bool changing = PitBiomes.ChangingNow();
             int most = changing ? 9 : 4;
@@ -166,6 +167,7 @@ namespace OpenSeas
                 if (p == null || p.Dead || p.Downed || p.Faction != null) continue;
                 FishInfo info = FishKinds.OfRace(p.def);
                 if (info == null || !CesspitFish.IsPitFish(info.fish) || Array.IndexOf(now, info.fish.defName) >= 0) continue;
+                if (info.fish.defName == rare) continue;        // the rare visitor stays, day and night
                 if (map.designationManager.DesignationOn(p, DesignationDefOf.Hunt) != null) continue;
                 bool seen = false;
                 for (int j = 0; j < ours.Count && !seen; j++) if (ours[j].Position.InHorDistOf(p.Position, 16f)) seen = true;
@@ -180,6 +182,7 @@ namespace OpenSeas
             string[] now = CesspitFish.For(map);
             if (now == null) return;
             SlipAway(now);
+            Visitor();
             int have = Count();
             if (have >= Stock) return;
             // a fresh map is stocked all at once; after that, a shoal or a pair at a time
@@ -209,6 +212,25 @@ namespace OpenSeas
                     have++;
                 }
             }
+        }
+
+        // RARE VISITORS (round 578): if this dive has its place's rare visitor, it comes once, out of sight; one of it.
+        void Visitor()
+        {
+            CesspitDive d = CesspitDive.Get;
+            string rare = PitBiomes.RareNow(map);
+            if (rare == null || d.rareCome) return;
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(rare);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) { d.rareCome = true; return; }
+            IntVec3 at;
+            if (!Spot(out at)) return;
+            Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+            if (p == null) return;
+            int grade = FishGrade.RollGrade();
+            FishGrade.Give(p, grade, FishGrade.RollLook(grade));
+            GenSpawn.Spawn(p, at, map, Rot4.Random);
+            d.rareCome = true;
         }
 
         // a crystal-water cell out of every colonist's sight

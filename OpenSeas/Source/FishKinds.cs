@@ -355,6 +355,14 @@ namespace OpenSeas
                 case "Fish_Pit_GlassEel": return T(0.02f, 0.15f, 2.8f, 6, 14, false, 0f, 1f, FishGrade.Blade, "A young eel so clear only its eyes and spine show, slipping by the hundred through the glass garden at night.");
                 case "Fish_Pit_Clapper": return T(0.8f, 1.6f, 1.0f, 1, 1, false, 0.05f, 8f, FishGrade.Harpoon, "A heavy round bronze-coloured fish that lives inside a bell in the field of bells, where the clapper would be.");
                 case "Fish_Pit_PortholeOctopus": return T(0.3f, 0.9f, 2.0f, 1, 2, false, 0.1f, 4f, FishGrade.Blade, "An octopus that lives in old diving helmets in the field of bells and looks out through the portholes at night.");
+                case "Fish_Pit_BloombackDugong": return T(2.5f, 3.2f, 1.2f, 1, 1, false, 0f, 10f, FishGrade.Harpoon, "A big gentle sea cow with a flower bed growing on its back, that comes to the drowned garden now and then.");
+                case "Fish_Pit_GoldenManta": return T(2.2f, 3.4f, 3.0f, 1, 1, false, 0f, 6f, FishGrade.Harpoon, "A manta ray the colour of old gold, wider than a boat, that comes now and then to the blazing reef.");
+                case "Fish_Pit_SnowballSunfish": return T(1.4f, 2.2f, 0.8f, 1, 1, false, 0f, 4f, FishGrade.Harpoon, "A great round sunfish so thick with frost it looks like a snowball with fins, seen now and then in the ice grotto.");
+                case "Fish_Pit_CrownedCrab": return T(0.8f, 1.2f, 1.0f, 1, 1, false, 0.4f, 8f, FishGrade.Harpoon, "An old red crab whose shell has grown lumps of real gold, seen in the sunken city's square now and then.");
+                case "Fish_Pit_GhostWhale": return T(6.0f, 7.0f, 2.0f, 1, 1, false, 0f, 20f, FishGrade.Harpoon, "A pale see-through whale that circles the whale fall now and then, as if looking for something it lost.");
+                case "Fish_Pit_ImmortalJelly": return T(0.02f, 0.25f, 0.5f, 1, 1, false, 0f, 1f, FishGrade.Blade, "A tiny clear jelly with a red heart that turns young again when it grows old, drifting now and then through the jellyfish bloom.");
+                case "Fish_Pit_PhoenixFish": return T(0.6f, 1.2f, 4.0f, 1, 1, false, 0.2f, 5f, FishGrade.Blade, "A long red-and-gold fish whose fins burn at the edges, seen now and then in the lava gardens' hottest cracks.");
+                case "Fish_Pit_PhantomJelly": return T(3.0f, 5.0f, 1.0f, 1, 1, false, 0f, 4f, FishGrade.Harpoon, "A huge dark red jelly with four curtain-like arms, drifting up out of the pressing dark now and then.");
                 case "Fish_Flounder": return T(0.3f, 0.95f, 2.4f, 1, 3, false, 0f, 2f, FishGrade.Harpoon, "A flat fish that lies on the bottom, both eyes on one side; it is gigged where it lies.");
                 case "Fish_Toxfish": return T(0.25f, 0.85f, 2.6f, 2, 4, false, 0.2f, 4f, FishGrade.Magic, "Spined and poisonous. Steel that breaks its skin lets the poison into the flesh.");
                 // Vanilla Fishing Expanded's eighteen

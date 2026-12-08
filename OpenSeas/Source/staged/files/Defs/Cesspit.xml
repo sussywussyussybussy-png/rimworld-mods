@@ -4894,6 +4894,102 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BloombackDugong</defName>
+    <label>bloomback dugong</label>
+    <description>A big, slow, gentle sea cow with a whole flower bed growing on its back: pink and white blooms, weed and moss, and small fish living in them. Now and then it comes into the drowned garden to graze, and the garden's own flowers seem to turn towards it.\n\nFound nowhere but the cesspit. Rich, sweet meat like the best pork; the flowers on its back go in the salad.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BloombackDugong</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>180.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GoldenManta</defName>
+    <label>golden manta</label>
+    <description>A great manta ray the colour of old gold, wider than a boat, that comes only now and then to the blazing reef and turns slow loops over the coral. Every fish on the reef stops to watch it go by, and so do the divers.\n\nFound nowhere but the cesspit. Firm, mild, and faintly sweet; the skin is kept and dried, and shines for years.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoldenManta</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>260.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SnowballSunfish</defName>
+    <label>snowball sunfish</label>
+    <description>A great round sunfish so thick with frost that it looks like a snowball with fins, and a small, cross face. Now and then it comes into the ice grotto and drifts slowly along under the roof, and whatever it brushes against is frosted over.\n\nFound nowhere but the cesspit. Thawed, it is very good, clean and sweet; the frost is scraped off and kept for the drinks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SnowballSunfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>150.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CrownedCrab</defName>
+    <label>crowned crab</label>
+    <description>An old red crab whose shell has grown lumps of real gold all over it, worn smooth, so that it wears its crown on its back. Now and then it comes out into the sunken city's main square and stands there, and the other crabs keep away from it.\n\nFound nowhere but the cesspit. Sweet, rich meat; the gold comes off with the shell, and is worth more than the crab.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrownedCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>220.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GhostWhale</defName>
+    <label>ghost whale</label>
+    <description>A whale you can see through: pale, cold, the size of the bones it swims over. Now and then it comes to the whale fall and circles it slowly, as if it were looking for something it lost. It is not dangerous, and it is very sad.\n\nFound nowhere but the cesspit. The meat is real enough, pale and cold all through; cooks say it never quite warms on the plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>300.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ImmortalJelly</defName>
+    <label>immortal jelly</label>
+    <description>A tiny clear jelly with a red heart, no bigger than a fingernail, that drifts now and then through the jellyfish bloom. When it grows old it turns young again; it may be older than the cesspit. Finding one is like finding a pearl.\n\nFound nowhere but the cesspit. One spoonful, clear and salty. People who eat it swear they feel younger, for an afternoon.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ImmortalJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PhoenixFish</defName>
+    <label>phoenix fish</label>
+    <description>A long fish of red and gold whose fins burn at the edges, that swims now and then through the lava gardens' hottest cracks. The old divers say that when it dies it burns away to ash and swims out of the ash again.\n\nFound nowhere but the cesspit. Comes off the fire already cooked; smoky, spicy, and hot for hours.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PhoenixFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>240.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PhantomJelly</defName>
+    <label>phantom jelly</label>
+    <description>A dark red jelly with a bell as big as a cart and four long arms like curtains trailing far behind it, that comes up out of the pressing dark now and then and drifts by without a sound. It has no stinging threads, and it does not seem to notice the divers at all.\n\nFound nowhere but the cesspit. A great deal of it, crisp and salty; it is sliced thin and dried in the sun.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PhantomJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>200.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

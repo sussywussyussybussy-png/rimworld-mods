@@ -306,7 +306,12 @@ What it means for the build:
 - Sexton crabs tidy up: at night on the drowned hall, corpses and dropped items slowly vanish, carried off by the sextons; a diver who follows one finds a pile of them.
 - Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- A fourth of each for the busiest biomes: a rare "once in a season" creature per biome that only appears one dive in ten.
+- Rare visitors for the other thirty places, a few a round (the kelp cathedral, the glass forest, the brinicle field, the strata...).
+- The phoenix fish rises again: its corpse burns to ash after a day, and a new one swims in the lava gardens on the next dive.
+- The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
+- The ghost whale's carcass fades away if nobody butchers it by morning.
+- The crowned crab's shell butchers into a little gold.
+- A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 
 ## Done
 
@@ -727,3 +732,8 @@ Thirds for the last three strata, and with them item 24 is done: every biome on 
 The drowned library: archivist turtles (slow brown turtles that carry fallen books on their backs and shelve them, by day) and candle jellies (jellies with a candle-flame light, drifting along the shelves at night as if reading).
 The glass garden: jewelfish (little green-and-gold fish sipping from the flowers, by day) and glass eels (young eels so clear only their eyes and spines show, slipping through by the hundred at night; a delicacy worth silver).
 The field of bells: clapper fish (heavy round bronze fish living inside a bell where the clapper would be, by day) and porthole octopuses (octopuses in old diving helmets, looking out through the portholes at night).
+
+### Round 578, rare visitors, and no more borrowed life
+Every place keeps to its own life now: PitBiomes.Full is 3, so no seasonal biome borrows its layer's spring creatures any more (every place has three by day and three by night).
+Rare visitors (PitBiomes.Rares, RareChance 0.1). Some places have a creature that is there only now and then: when a layer is made, about one dive in ten its rare visitor is down there too (saved on the dive as osPitRare / osPitRareCome). It comes once, out of sight, one of it (CesspitLife.Visitor), stays by day and by night (it never slips away at dusk or dawn), and a message says something rare is in the place this time. The Pit Log counts rares and lists them under each place as "now and then:", hinted like the rest once the place has been visited; their descriptions say where they are seen, "rarely".
+The first eight, with art: the bloomback dugong (a gentle sea cow with a flower bed on its back; the drowned garden), the golden manta (a manta the colour of old gold, wider than a boat; the blazing reef), the snowball sunfish (a round sunfish so frosted it looks like a snowball with fins; the ice grotto), the crowned crab (an old red crab whose shell has grown lumps of real gold; the sunken city), the ghost whale (a pale see-through whale circling the whale fall as if looking for something; the whale fall), the immortal jelly (a fingernail-sized jelly with a red heart that turns young again; the jellyfish bloom), the phoenix fish (red and gold with burning fins, said to swim out of its own ash; the lava gardens) and the phantom jelly (a dark red jelly as big as a cart with four curtain arms; the pressing dark). All are worth far more than their neighbours (150 to 400).

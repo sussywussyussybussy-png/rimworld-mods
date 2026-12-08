@@ -12,7 +12,11 @@
 // (the user, 8 Dec): the two rosters are different creatures, and by day (6 to 20 at the cesspit) the day roster is
 // stocked, by night the night one. What does not belong to the hour slips away when nobody is looking (CesspitLife),
 // quickly in the two hours after dusk and after dawn (ChangingNow). A biome with fewer than Full creatures of its own
-// at that hour is filled out with the same hour's life of the layer's first biome.
+// at that hour is filled out with the same hour's life of the layer's first biome (none now: every place has three).
+//
+// RARE VISITORS (round 578): some places have a creature that is there only now and then (Rares). When a layer is
+// made, about one dive in ten (RareChance) its rare visitor is down there too, by day and by night; one of it, come
+// once (CesspitLife.Restock), never slipping away at dusk or dawn. The divers hear about it when they go down.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -238,13 +242,50 @@ namespace OpenSeas
 
         // What should be swimming in this biome at this hour (borrowing the layer's first biome's life while its own
         // is still to come).
-        public const int Full = 4;      // a roster this long is the biome's own life only
+        public const int Full = 3;      // a roster this long is the biome's own life only (round 578: was 4)
+
+        // ---- rare visitors (round 578): one creature per place, there about one dive in ten
+        public const float RareChance = 0.1f;
+        public static readonly Dictionary<string, string> Rares = new Dictionary<string, string>
+        {
+            { "Garden", "Fish_Pit_BloombackDugong" },
+            { "Reef", "Fish_Pit_GoldenManta" },
+            { "Ice", "Fish_Pit_SnowballSunfish" },
+            { "City", "Fish_Pit_CrownedCrab" },
+            { "WhaleFall", "Fish_Pit_GhostWhale" },
+            { "Bloom", "Fish_Pit_ImmortalJelly" },
+            { "Lava", "Fish_Pit_PhoenixFish" },
+            { "Dark", "Fish_Pit_PhantomJelly" },
+        };
+
+        // The rare visitor of this place, or null.
+        public static string RareOf(PitBiome b)
+        {
+            string r;
+            if (b == null || !Rares.TryGetValue(b.key, out r)) return null;
+            return DefDatabase<ThingDef>.GetNamedSilentFail(r) != null ? r : null;
+        }
+
+        // The rare visitor in this layer on this dive, if it has one; else null.
+        public static string RareNow(Map map)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (map == null || d == null || !d.rare || d.layer != map) return null;
+            return RareOf(Named(d.biome));
+        }
+
+        public static bool IsRare(string defName)
+        {
+            foreach (KeyValuePair<string, string> kv in Rares) if (kv.Value == defName) return true;
+            return false;
+        }
 
         // The first biome a creature lives in (by day or by night), or null.
         public static PitBiome HomeOf(string defName)
         {
             for (int i = 0; i < All.Count; i++)
                 if (Array.IndexOf(All[i].day, defName) >= 0 || Array.IndexOf(All[i].night, defName) >= 0) return All[i];
+            foreach (KeyValuePair<string, string> kv in Rares) if (kv.Value == defName) return Named(kv.Key);
             return null;
         }
 
@@ -252,6 +293,8 @@ namespace OpenSeas
         public static string WhereWords(PitBiome b, string defName)
         {
             bool day = Array.IndexOf(b.day, defName) >= 0, night = Array.IndexOf(b.night, defName) >= 0;
+            if (!day && !night && RareOf(b) == defName)
+                return "in " + b.name + " (" + (b.Stratum ? "below the unbottom" : "layer " + b.depth + (b.season < 0 ? "" : ", in " + SeasonName(b.season))) + "), rarely";
             if (b.Stratum) return "in " + b.name + " (below the unbottom)" + (day && !night ? ", by day" : night && !day ? ", at night" : "");
             return "in " + b.name + " (layer " + b.depth + (b.season < 0 ? "" : ", in " + SeasonName(b.season)) + ")" + (day && !night ? ", by day" : night && !day ? ", at night" : "");
         }

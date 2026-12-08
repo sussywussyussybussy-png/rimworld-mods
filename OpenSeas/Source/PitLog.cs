@@ -48,6 +48,8 @@ namespace OpenSeas
                 PitBiome b = PitBiomes.All[i];
                 foreach (string[] r in new string[][] { b.day, b.night })
                     if (r != null) for (int j = 0; j < r.Length; j++) if (!l.Contains(r[j]) && DefDatabase<ThingDef>.GetNamedSilentFail(r[j]) != null) l.Add(r[j]);
+                string rare = PitBiomes.RareOf(b);        // its rare visitor, if it has one (round 578)
+                if (rare != null && !l.Contains(rare)) l.Add(rare);
             }
             all = l;
             return l;
@@ -198,7 +200,8 @@ namespace OpenSeas
             if (log == null) return false;
             for (int i = 0; i < b.day.Length; i++) if (log.Seen(b.day[i])) return true;
             for (int i = 0; i < b.night.Length; i++) if (log.Seen(b.night[i])) return true;
-            return false;
+            string rare = PitBiomes.RareOf(b);
+            return rare != null && log.Seen(rare);
         }
 
         string Build()
@@ -227,6 +230,7 @@ namespace OpenSeas
                     sb.AppendLine("  " + PitBiomes.SeasonName(s).CapitalizeFirst() + ", " + b.name + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
+                    if (PitBiomes.RareOf(b) != null) sb.AppendLine("      now and then: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
             List<PitBiome> st = PitBiomes.Strata();
@@ -245,6 +249,7 @@ namespace OpenSeas
                     sb.AppendLine("  " + b.name.CapitalizeFirst() + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
+                    if (PitBiomes.RareOf(b) != null) sb.AppendLine("      now and then: " + Name(PitBiomes.RareOf(b), log, been));
                 }
             }
             return sb.ToString();
