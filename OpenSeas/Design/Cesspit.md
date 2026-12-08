@@ -502,6 +502,8 @@ What it means for the build:
 - The astronomer letting a diver look through the biggest telescope, and seeing the colony from below.
 - Twelve star charts hung in one room make a planetarium: the room's beauty, and a mood for anyone who sleeps under it.
 - A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
+- The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
+- The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.
 
 ## Done
 
@@ -1373,3 +1375,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - At home any colonist can study a chart once (CompPitStarChart keeps the readers; the inspect pane counts them): 1200 Intellectual and "studied a star chart" (+2 for a day). The chart is not used up, so one dive's chart teaches the whole colony.
 - Icon: a dark blue sheet, white stars joined in pencil, a curling corner and a name strip.
 - CookingBacklog.md's state note brought up to date (round 671; free ErrorOnce ids from 81224064).
+
+### Round 672, The astronomer points
+- The astronomer, alive (PitStars.cs): while the astronomer is on the observatory layer, alive and up, its glow lights the floor, so charting works by day as well as by night, and it leans over the diver's telescope and points ("*points*"): a constellation takes two looks instead of four. The first time, a letter ("The astronomer points"; PitMapMemory.toldAstronomer).
+- Fixed: the clockworks' "The clock strikes" letter (round 660) printed a literal backslash-n instead of a paragraph break.

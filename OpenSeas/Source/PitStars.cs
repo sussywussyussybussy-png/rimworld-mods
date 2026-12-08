@@ -12,6 +12,9 @@
 //  - STAR CHARTS (round 671). Charting leaves a star chart of that constellation at the diver's feet
 //    (OS_PitStarChart, named for it). At home any colonist can study it once (CompPitStarChart keeps the readers):
 //    Intellectual, and "studied a star chart" (+2 for a day). The chart is not used up.
+//  - THE ASTRONOMER, ALIVE (round 672). While the astronomer is on the layer, alive and up, its glow lights the floor
+//    by day as well (charting works at any hour), and it points: two looks to chart, not four ("*points*"). The first
+//    time, a letter (PitMapMemory.toldAstronomer).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -39,13 +42,16 @@ namespace OpenSeas
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
             if (scopes.Count == 0) return;
             bool night = PitBiomes.NightNow();
+            FishPawn astro = Astronomer(map);
+            bool lit = night || astro != null;
+            int looks = astro != null ? AstroLooks : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.charting.Contains(p.thingIDNumber)) continue;
                 Thing scope = null;
                 for (int i = 0; i < scopes.Count; i++) if (scopes[i].Position.InHorDistOf(p.Position, Reach)) { scope = scopes[i]; break; }
                 if (scope == null) { mem.gazing.Remove(p.thingIDNumber); continue; }
-                if (!night)
+                if (!lit)
                 {
                     if (!mem.toldStars)
                     {
@@ -57,11 +63,35 @@ namespace OpenSeas
                 int n;
                 mem.gazing.TryGetValue(p.thingIDNumber, out n);
                 mem.gazing[p.thingIDNumber] = ++n;
-                if (n < Looks) { MoteMaker.ThrowText(p.DrawPos, map, "*looks down*", 2f); continue; }
+                if (n < looks) { MoteMaker.ThrowText(p.DrawPos, map, "*looks down*", 2f); continue; }
                 mem.gazing.Remove(p.thingIDNumber);
                 mem.charting.Add(p.thingIDNumber);
+                if (astro != null) Helped(p, astro, map, mem, night);
                 Chart(p, scope, map);
             }
+        }
+
+        // the astronomer, alive (round 672): while it is on the layer, its own glow lights the floor, by day too, and
+        // it leans over the diver's telescope and points; charting takes two looks instead of four
+        public const string AstronomerDef = "Fish_Pit_Astronomer";
+        public const int AstroLooks = 2;
+
+        static FishPawn Astronomer(Map map)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == AstronomerDef) return f;
+            }
+            return null;
+        }
+
+        static void Helped(Pawn p, FishPawn astro, Map map, PitMapMemory mem, bool night)
+        {
+            MoteMaker.ThrowText(astro.DrawPos, map, "*points*", 3f);
+            if (mem.toldAstronomer) return;
+            mem.toldAstronomer = true;
+            Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast grey squid, glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It leaned one long arm over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
         static void Chart(Pawn p, Thing scope, Map map)

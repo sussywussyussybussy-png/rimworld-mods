@@ -176,7 +176,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(winder.DrawPos, map, "BONG", 5f);
             string left = mem.strikes >= MaxStrikes ? " The spring is wound as tight as it will go now; it will take no more this dive." : "";
             if (mem.strikes == 1)
-                Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\\n\\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
+                Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\n\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
             else
                 Messages.Message("The drowned clock has struck again, and time has stopped for everything on the layer but the divers, for about an hour." + left, new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
         }
