@@ -1076,6 +1076,7 @@ namespace OpenSeas
         public static bool SnackBowlNear(Building_SushiBar bar) { return Near(bar, "OS_SnackBowl"); }
         public static bool BarClockNear(Building_SushiBar bar) { return Near(bar, "OS_BarClock"); }
         public static bool StrongboxNear(Building_SushiBar bar) { return Near(bar, "OS_Strongbox"); }      // THE STRONGBOX
+        public static bool BroomNear(Building_SushiBar bar) { return Near(bar, "OS_Broom"); }      // BROOM BY THE DOOR
         // WALL OF FIRSTS: framed things within six cells of the bar (the coin, the plaque, the framed firsts)
         public static int Frames(Building_SushiBar bar)
         {

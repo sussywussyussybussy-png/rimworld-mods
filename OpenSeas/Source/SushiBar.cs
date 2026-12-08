@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// BROOM BY THE DOOR (OS_Broom, Building_Broom; BarProgress.BroomNear; in JobDriver_CloseUp). A broom stood within
+// six cells of the bar makes closing up a third quicker (after the mop and bucket's halving, if both are there).
+// It is drawn leaning to the right while a bar within six cells is in its hours, and the other way (Broom_Shut)
+// once that bar is shut for the night. It looks for the bar every few seconds, not every frame.
+//
 // A HUNDRED NIGHTS (keyHolder, keyDay; GiveKey in ClosedUp, KeyOpens in SetOutDone; OS_GivenTheKey,
 // OS_KeyOpened; keyFor, keyNights count each apprentice's own nights). The hundredth night an apprentice closes up (THE APPRENTICE SWEEPS), the host gives them the key:
 // a message, and a memory for the apprentice (+8 for fifteen days). From then on, when the host is late at
@@ -15138,6 +15143,7 @@ if (!DrawStars(bar, screen))
             wipe.defaultCompleteMode = ToilCompleteMode.Delay;
             Building_SushiBar mopBar = job.targetA.Thing as Building_SushiBar;
             wipe.defaultDuration = mopBar != null && BarProgress.MopBucketNear(mopBar) ? Work / 2 : Work;       // MOP AND BUCKET
+            if (mopBar != null && BarProgress.BroomNear(mopBar)) wipe.defaultDuration = wipe.defaultDuration * 2 / 3;       // BROOM BY THE DOOR
             wipe.WithProgressBarToilDelay(TargetIndex.A);
             wipe.handlingFacing = true;
             yield return wipe;
@@ -15440,6 +15446,36 @@ if (!DrawStars(bar, screen))
 
         public override string CompInspectStringExtra() { return Written; }
         public override string GetDescriptionPart() { return Written; }
+    }
+
+    // BROOM BY THE DOOR: leans the other way once the bar nearby is shut.
+    public class Building_Broom : Building
+    {
+        static Graphic shutGraphic;
+        int checkedAt = -99999;
+        bool shut;
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (!Spawned || def.graphicData == null) return base.Graphic;
+                int now = Find.TickManager.TicksGame;
+                if (now - checkedAt > 250 || now < checkedAt)
+                {
+                    checkedAt = now;
+                    shut = false;
+                    try
+                    {
+                        foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                            if (bar.Position.InHorDistOf(Position, BarProgress.DecorRadius)) { shut = !bar.open || !bar.Hours; break; }
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the broom: " + e, 81223853); }
+                }
+                if (!shut) return base.Graphic;
+                if (shutGraphic == null) shutGraphic = GraphicDatabase.Get<Graphic_Single>("OpenSeas/Cooking/Broom_Shut", ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
+                return shutGraphic;
+            }
+        }
     }
 
     // WALL OF FIRSTS: what is written on a framed first.

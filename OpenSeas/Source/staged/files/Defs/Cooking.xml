@@ -7783,4 +7783,43 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+
+  <!-- BROOM BY THE DOOR (round 444; SushiBar.cs Building_Broom, BarProgress.BroomNear; JobDriver_CloseUp). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_Broom</defName>
+    <label>broom</label>
+    <description>A straw broom bound with red cloth, stood by the door. Kept within six cells of a sushi bar, closing up is a third quicker. When the bar is shut for the night it is leant the other way, so that anyone passing knows.</description>
+    <thingClass>OpenSeas.Building_Broom</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/Broom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <costList>
+      <WoodLog>10</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <Mass>1</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>OS_FineDining</li>
+    </researchPrerequisites>
+  </ThingDef>
+
 </Defs>

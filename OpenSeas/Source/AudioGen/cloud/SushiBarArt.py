@@ -2162,3 +2162,21 @@ def sea_salt():
     img.resize((128, 128), Image.LANCZOS).save(OUT + 'SeaSalt.png')
 
 sea_salt()
+
+def broom():
+    # a straw broom leaning to the right against nothing, its bound head on the floor; Broom_Shut is the same, mirrored
+    S = 512; rnd = random.Random(444); img = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse([150, 430, 330, 470], fill=(0, 0, 0, 60))
+    d.line([(350, 40), (240, 340)], fill=(120, 78, 44, 255), width=20)
+    d.line([(346, 44), (240, 330)], fill=(156, 106, 64, 255), width=7)
+    for k in range(70):
+        x0 = rnd.uniform(214, 266); x1 = x0 + rnd.uniform(-90, 50); y1 = rnd.uniform(430, 456)
+        c = rnd.choice([(214, 180, 96), (196, 160, 80), (230, 200, 118), (176, 140, 66)])
+        d.line([(x0, 330), (x1, y1)], fill=c + (255,), width=5)
+    d.rounded_rectangle([206, 318, 280, 352], radius=8, fill=(150, 46, 40, 255))
+    d.line([(206, 335), (280, 335)], fill=(110, 30, 28, 255), width=4)
+    small = img.resize((128, 128), Image.LANCZOS)
+    small.save(OUT + 'Broom.png')
+    small.transpose(Image.FLIP_LEFT_RIGHT).save(OUT + 'Broom_Shut.png')
+
+broom()
