@@ -362,6 +362,32 @@
     <everCurableByItem>false</everCurableByItem>
   </HediffDef>
 
+  <!-- ============================================================ pit-hardened (PitHardened.cs, round 587) -->
+  <HediffDef>
+    <defName>OS_PitMarks</defName>
+    <label>marks of the pit</label>
+    <description>The cesspit has done its worst to this diver more than once: ambushed, stung, bitten, drunk from. Each time they came back up. From the third, they are pit-hardened, and do not frighten easily any more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.75, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>20</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>marked</label>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>pit-hardened</label>
+        <statOffsets>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ moods from the deep (PitThoughts.cs, round 568) -->
   <ThoughtDef>
     <defName>OS_PitThought_KnowsDeep</defName>
@@ -468,6 +494,30 @@
         <label>a cookiecutter's scar</label>
         <description>A little shark took a perfectly round bite out of me down there. It will scar. Nobody else has one like it, and I have a story now.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FloorBeats</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the floor beats</label>
+        <description>The floor down there is warm and soft and it beats, like a heart, under my feet, all the time. I can still feel it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HeartCalm</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a calm heart</label>
+        <description>The red jelly was there, and the whole floor beat slow and steady with it. I have never felt so calm. I could have slept.</description>
+        <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

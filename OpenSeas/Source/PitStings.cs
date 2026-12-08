@@ -65,6 +65,7 @@ namespace OpenSeas
             HealthUtility.AdjustSeverity(d, Def, how);
             MoteMaker.ThrowText(d.DrawPos, d.Map, "Stung!", new Color(1f, 0.6f, 0.8f), 2.5f);
             bool net = f.Fish.defName == "Fish_Pit_GhostNet";
+            if (net || how >= 0.35f) PitHardened.Mark(d, net ? "caught in a ghost net" : "stung");
             if (net && d.stances != null && d.stances.stunner != null)
             {
                 Pawn helper = null;

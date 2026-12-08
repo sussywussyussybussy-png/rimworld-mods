@@ -49,6 +49,7 @@ namespace OpenSeas
             if (fastened == null) return;
             on.health.AddHediff(Def);
             PitThoughts.Give(on, "OS_PitThought_Lamprey");
+            PitHardened.Mark(on, "drunk from by a lamprey");
             Messages.Message("A pitch lamprey has fastened onto " + on.LabelShort + "'s suit and is drinking. Someone has to cut it off (tend " + on.LabelShort + "), or get them out of the water.",
                 new LookTargets(on), MessageTypeDefOf.ThreatSmall, false);
             fastened.Destroy(DestroyMode.Vanish);

@@ -151,6 +151,7 @@ namespace OpenSeas
             {
                 diver.stances.stunner.StunFor(StunTicks, f);
                 PitThoughts.Give(diver, "OS_PitThought_Ambushed");
+                PitHardened.Mark(diver, "ambushed");
                 if (diver.Map != null) MoteMaker.ThrowText(diver.DrawPos, diver.Map, "Ambush!", new Color(1f, 0.55f, 0.45f), 3f);
             }
             string who = diver.LabelShort;

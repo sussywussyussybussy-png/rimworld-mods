@@ -37,6 +37,7 @@ namespace OpenSeas
         static void Bite(FishPawn f, Pawn d)
         {
             d.TakeDamage(new DamageInfo(DamageDefOf.Bite, Plug, 0f, -1f, f));
+            PitHardened.Mark(d, "bitten by a cookiecutter");
             HediffDef scar = DefDatabase<HediffDef>.GetNamedSilentFail("OS_CookiecutterScar");
             bool first = scar != null && !d.Dead && !d.health.hediffSet.HasHediff(scar);
             if (first)

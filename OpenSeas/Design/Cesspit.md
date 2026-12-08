@@ -284,7 +284,6 @@ What it means for the build:
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
 - Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
-- The beating heart stratum is unsettling: a small bad mood ("the floor beats") for anyone who spends an hour there.
 - Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
 - The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
@@ -314,7 +313,8 @@ What it means for the build:
 - Every rare visitor taken: a letter from Bank and a trophy (a framed list of the takers) for the pit bar.
 - The leviathan's grudge, longer: until the mother is killed or a season has passed, every dive below layer 7 hears it singing far off (a mood debuff, "it's looking for us").
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
-- A diver with three or more scars from the pit (cookiecutter, lamprey, stings) is "pit-hardened": less afraid down there (a small permanent mood while diving).
+- Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
+- Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
 
 ## Done
 
@@ -777,3 +777,7 @@ The cookiecutter's plug (PitScars.cs): a cookiecutter shark beside a colonist ma
 White cells hunt as a pack: when one turns on a diver, every white cell near it does too (the heart defending itself); its description says so.
 Keepsakes from three that are not rare: the meteor snail's iron shell gives 4 steel, the money cowrie's shell 3 silver, the brass crab's helmet 3 steel (its description now says so).
 The ideas list tidied: items already built (the thirds, the other thirty rares, cowrie, meteor snail, brass scrap, cookiecutter scar, white cells) are taken off.
+
+### Round 587, pit-hardened, and the beating heart
+Pit-hardened (PitHardened.cs, OS_PitMarks): every bad thing the cesspit does to a diver leaves a mark that never fades: ambushed and stunned, a lamprey fastened on, a bad sting (box jelly or man o' war) or a ghost net, a cookiecutter's plug. The hediff counts them ("marks of the pit"); from the third the diver is pit-hardened (mental break threshold -4%) and a letter says so.
+The beating heart gets to people: every hour on that stratum, divers get "the floor beats" (-3, a quarter day); but while the pacemaker jelly is there, "a calm heart" (+4) instead.

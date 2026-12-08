@@ -78,6 +78,19 @@ namespace OpenSeas
             }
             bool night = PitBiomes.NightNow();
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            // the beating heart (round 587): the floor beats, and it gets to people; unless the pacemaker jelly is in,
+            // and then the beat is slow and steady and it is the calmest place in the pit
+            CesspitDive dive = CesspitDive.Get;
+            if (Find.TickManager.TicksGame % 2500 < 250 && dive != null && dive.layer == map && dive.biome == "Heart")
+            {
+                bool calm = false;
+                for (int i = 0; i < all.Count && !calm; i++)
+                {
+                    FishPawn pm = all[i] as FishPawn;
+                    if (pm != null && !pm.Dead && pm.Fish != null && pm.Fish.defName == "Fish_Pit_PacemakerJelly") calm = true;
+                }
+                for (int i = 0; i < ours.Count; i++) Give(ours[i], calm ? "OS_PitThought_HeartCalm" : "OS_PitThought_FloorBeats");
+            }
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
