@@ -174,7 +174,7 @@ namespace OpenSeas
             {
                 if (Map.mapPawns.AnyPawnBlockingMapRemoval) return false;
                 if (Map.listerBuildings != null && Map.listerBuildings.allBuildingsColonist.Count > 0) return false;
-                if (Cesspit.AnyoneBelow()) return false;      // (later: divers down a layer)
+                if (Cesspit.AnyoneBelow()) return false;      // divers down a layer (CesspitDive.cs)
             }
             catch { return false; }
             return true;
@@ -259,6 +259,7 @@ namespace OpenSeas
                 if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(Cesspit), "CaravanGizmos_Post"));
                 MethodInfo can = AccessTools.Method(typeof(IncidentWorker), "CanFireNow");
                 if (can != null) h.Patch(can, new HarmonyMethod(typeof(Cesspit), "CanFire_Pre"));
+                CesspitDiving.Patch(h, notes);
                 notes.Add("the cesspit: on");
             }
             catch (Exception e) { Log.Error("[Open Seas] the cesspit: " + e); notes.Add("the cesspit: FAILED"); }
@@ -289,6 +290,7 @@ namespace OpenSeas
                 t.PostLoad();
             }
             catch (Exception e) { Log.Error("[Open Seas] the cesspit, making crystal water: " + e); }
+            CesspitLayers.MakeTerrains();         // the layers' floors (CesspitDive.cs)
         }
 
         // ---- the caravan's way out to it

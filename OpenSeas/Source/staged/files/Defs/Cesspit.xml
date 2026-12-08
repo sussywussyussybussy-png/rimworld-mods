@@ -37,6 +37,30 @@
   </MapGeneratorDef>
 
 
+  <!-- ============================================================ the layers (CesspitDive.cs): one generator each -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer1</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>1</depth>
+    </genStep>
+  </GenStepDef>
+
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer1</defName>
+    <label>the drowned garden</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>22</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer1</li>
+    </genSteps>
+  </MapGeneratorDef>
+
   <!-- ============================================================ the fish of the crystal shallows (CesspitFish.cs) -->
   <ThingDef Name="OS_PitFishBase" ParentName="OrganicProductBase" Abstract="True">
     <graphicData>

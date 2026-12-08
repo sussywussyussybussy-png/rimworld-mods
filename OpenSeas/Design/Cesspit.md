@@ -54,7 +54,7 @@ before every commit, nothing tested in the game until it is built locally. New d
 2. ~~**The cesspit's fish, part 1.**~~ Done in round 522. The five fish of the crystal shallows as fish items (so FishKinds makes their
    animals and Specialties their sea dishes), each with a hand-drawn design (FishArt spec), dearer than ordinary
    fish. They swim in the crystal water, and only there.
-3. **Layer 1 and the dive.** Dive in crystal water goes only to the cesspit's layer 1 (no choice). A layer is a
+3. ~~**Layer 1 and the dive.**~~ Done in round 523. Dive in crystal water goes only to the cesspit's layer 1 (no choice). A layer is a
    pocket map made fresh each time; the Surface button goes back up; a one-minute surfacing cooldown.
 4. **The hole.** In the centre of each layer, a hole down to the next; going down makes the next layer and deletes
    the last. Surfacing from layer N makes layer N-1 again. Layers 2 to 7 with their own terrain and life.
@@ -87,6 +87,11 @@ before every commit, nothing tested in the game until it is built locally. New d
 - - Glass minnow shoals that scatter and regroup when a pawn wades through them.
 - - The bubble carp's bubble: when hunted it leaves a short-lived bubble mote and is missed by the first shot.
 - - The sunsucker is warm: carrying one gives a tiny comfort in cold layers (a reason to bring one down).
+- - Light from above fading with depth: each layer's pocket map gets a darker, bluer light, and lamp-fish or a diver's lamp matter from layer 3 down.
+- - A depth gauge readout on the dive's inspect pane: layer, pressure, temperature, and how long until each diver may surface.
+- - A rope line from the surface: a built anchor on the beach lets divers on layer 1 haul up one item stack per trip without surfacing.
+- - Silt clouds: a fight or a run on pit silt raises a cloud that blocks sight for a few seconds.
+- - Things left behind on a layer could wash up on the cesspit's beach a day later, now and then, as a small mercy (and a hook for lost-and-found stories).
 
 ## Done
 
@@ -117,3 +122,14 @@ The five fish of the crystal shallows are in, as ordinary fish items named `Fish
 Each is drawn by hand (`FishArt.Known` specs; east, south and north textures under `Textures/OpenSeas/FishAnimal`, item icons under `Textures/OpenSeas/Cesspit/Fish`) with its own `FishKinds.TraitOf` line.
 
 `CesspitFish.cs`: a map component keeps the cesspit's surface stocked with about eighteen of them (a fresh map all at once, then a shoal or a pair every half hour, out of colonists' sight), cheaper ones commoner. `FishSwim.PickFor` gives the cesspit only its own fish and leaves them out of every other map; floating dead fish in crystal water are taken aboard like at sea. They are ranked apart in `FishTiers` (fine under 4.5 silver, rare above) so they do not push the sea's fish down, and the catch board says they swim only in the cesspit. `CesspitFish.For(map)` is where each deeper layer will name its fish.
+
+### Round 523, layer 1 and the dive
+The cesspit has its own way down (`CesspitDive.cs`):
+
+- A colonist standing in crystal water on the cesspit's surface gets **Dive into the cesspit**: down to layer 1, with every selected colonist standing in crystal water. There is no choice of where. Diving.cs never offers itself on the cesspit, because crystal water is not the sea's water.
+- **One layer at a time**, a pocket map (100 by 100) made fresh on the way down and **destroyed as soon as no colonist is left in it**, with everything in it. It also goes if every diver in it dies. Divers from the surface can join the party at layer 1 and nowhere deeper; the button says why when the party is deeper.
+- **Surface**: after every arrival in a layer, a diver waits a minute (3600 ticks, a minute at normal speed); the button counts the seconds down. From layer 1 the chosen divers come up into the crystal water over where they were. From deeper, the whole party comes up together into a newly made copy of the layer above, the layer they left is destroyed, and the minute starts again (this is in place for when the hole arrives).
+- **Layer 1, the drowned garden** (22°C): pit silt with drifts of weedbed and pit shingle (the game's sand, soil and gravel tinted and renamed at startup), a rough wall of rock all round, a few boulders, and an open shingle circle in the middle where the hole will go.
+- `CesspitLayers` holds each layer's name and pressure (from the layer table), and finds which layer a map is from its generator (`OS_CesspitLayer<N>`).
+- A letter the first time anyone goes down explains the rules (nothing is kept; a minute to get their breath).
+- New buttons drawn for diving and surfacing (`DiveDown.png`, `DiveUp.png`, in `CesspitArt.py`).

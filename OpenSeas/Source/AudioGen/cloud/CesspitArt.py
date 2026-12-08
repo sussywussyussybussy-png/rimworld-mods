@@ -59,6 +59,32 @@ def world_icon():
     d.ellipse([27, 27, 37, 37], fill=(14, 40, 50, 255))
     im.save(OUT + 'WorldIcon.png')
 
+def dive_button(down):
+    # the dive and surface buttons: a little whirlpool in clear green water, a white arrow through it
+    S = 256
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for r in range(112, 0, -2):
+        t = r / 112.0
+        d.ellipse([128 - r, 128 - r, 128 + r, 128 + r], fill=(int(40 + 60 * t), int(150 + 70 * t), int(150 + 50 * t), 255))
+    im.alpha_composite(spiral(S, 3, 1.2, [(150, 240, 225), (210, 255, 248), (255, 255, 255)], 6))
+    ring = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse([16, 16, 240, 240], outline=(20, 60, 70, 255), width=8)
+    im.alpha_composite(ring)
+    a = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(a)
+    tip, tail = (196, 60) if down else (60, 196)
+    sgn = 1 if down else -1
+    ad.rectangle([116, min(tip, tail) + (0 if down else 46), 140, max(tip, tail) - (46 if down else 0)], fill=(255, 255, 255, 255))
+    ad.polygon([(128, tip), (128 - 50, tip - sgn * 58), (128 + 50, tip - sgn * 58)], fill=(255, 255, 255, 255))
+    shadow = a.filter(ImageFilter.GaussianBlur(5))
+    sh = Image.new('RGBA', (S, S), (10, 30, 40, 0)); sh.putalpha(shadow.split()[3].point(lambda v: int(v * 0.7)))
+    im.alpha_composite(sh, (4, 6)); im.alpha_composite(a)
+    im.resize((128, 128), Image.LANCZOS).save(OUT + ('DiveDown.png' if down else 'DiveUp.png'))
+
+def dive_down(): dive_button(True)
+def dive_up(): dive_button(False)
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up')]
     for n in names: globals()[n]()
