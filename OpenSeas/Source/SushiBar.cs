@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// ORDER SHEET (orderDefs, orderWant; filled in StandingOrders beside orderLines; OrderSheet in the inspect pane). From
+// five in the morning, when the standing orders go to the kitchen, until the bar opens, its inspect pane carries the
+// order sheet: each dish ordered that morning, with how many of it are in the stock ring now against how many the
+// orders want ("salmon nigiri 2/4"), ticked when it is ready, and "all ready" when every one is. Once the bar opens
+// the sheet is put away until tomorrow's orders.
+//
 // LEFTOVER LIMITED PLATES (leftoverN, leftoverDay; counted in ClosedUp; in Finished's limited run). When the bar is
 // closed up, the plates of its limited dish still in the stock are counted: by morning they are yesterday's. The next
 // day the first that many of the dish sold go out as those: at the plain price (not a quarter more), without the
@@ -3057,6 +3063,8 @@ namespace OpenSeas
         }
         public List<string> orderLines = new List<string>();    // ORDERS MESSAGE BY DISH: this morning's orders, a line a dish
         public int orderLinesDay = -1;
+        public List<ThingDef> orderDefs = new List<ThingDef>();      // ORDER SHEET: this morning's ordered dishes,
+        public List<int> orderWant = new List<int>();                // and how many of each the orders keep
         public DayLog soldLog = new DayLog();               // SELL-THROUGH (SellThrough.cs): plates sold, by dish and day
         // YESTERDAY'S SALES ON THE BOARD
         public int fishDay = -1;
@@ -5086,6 +5094,8 @@ namespace OpenSeas
             Scribe_Deep.Look(ref soldLog, "soldLog");
             Scribe_Values.Look(ref orderLinesDay, "orderLinesDay", -1);
             Scribe_Collections.Look(ref orderLines, "orderLines", LookMode.Value);
+            Scribe_Collections.Look(ref orderDefs, "orderDefs", LookMode.Def);
+            Scribe_Collections.Look(ref orderWant, "orderWant", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && soldLog == null) soldLog = new DayLog();
             Scribe_Collections.Look(ref fishNow, "fishNow", LookMode.Def);
             Scribe_Collections.Look(ref fishNowN, "fishNowN", LookMode.Value);
@@ -13249,6 +13259,8 @@ if (BarProgress.FishOfDay != null)
                 sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
+            try { string sheet = OrderSheet(); if (sheet != null) sb.AppendLine(sheet); }      // ORDER SHEET
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the order sheet: " + e, 81223902); }
             if (LeftoverToday > 0) sb.AppendLine("Left over from yesterday's limited run: " + LeftoverToday + ", sold first at the plain price.");      // LEFTOVER LIMITED PLATES
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
             if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
@@ -14064,6 +14076,28 @@ if (BarProgress.FishOfDay != null)
 
         // ---- standing orders
         // ORDERS MESSAGE BY DISH: the morning's orders in one line (the first few), or one to a line (most <= 0).
+        // ORDER SHEET: this morning's orders against the stock ring, from five until opening; null when not shown
+        public string OrderSheet()
+        {
+            if (!Spawned || orderLinesDay != GenDate.DaysPassed || orderDefs == null || orderWant == null || orderDefs.Count == 0 || orderDefs.Count != orderWant.Count) return null;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < 5 || (h >= openHour && Hours)) return null;
+            List<Thing> stock = Stock();
+            List<string> parts = new List<string>();
+            bool all = true;
+            for (int i = 0; i < orderDefs.Count; i++)
+            {
+                ThingDef d = orderDefs[i];
+                if (d == null) continue;
+                int have = 0;
+                for (int k = 0; k < stock.Count; k++) if (stock[k].def == d) have += stock[k].stackCount;
+                bool done = have >= orderWant[i];
+                if (!done) all = false;
+                parts.Add(d.label + " " + Mathf.Min(have, orderWant[i]) + "/" + orderWant[i] + (done ? " (ready)" : ""));
+            }
+            if (parts.Count == 0) return null;
+            return "Order sheet: " + string.Join(", ", parts.ToArray()) + (all ? ". All ready." : ".");
+        }
         public string OrderList(int most)
         {
             if (orderLines == null || orderLines.Count == 0) return "nothing";
@@ -14087,6 +14121,9 @@ if (BarProgress.FishOfDay != null)
             if (orderLines == null) orderLines = new List<string>();
             orderLines.Clear();
             orderLinesDay = GenDate.DaysPassed;
+            if (orderDefs == null) orderDefs = new List<ThingDef>();      // ORDER SHEET
+            if (orderWant == null) orderWant = new List<int>();
+            orderDefs.Clear(); orderWant.Clear();
             for (int i = 0; i < lastDefs.Count; i++)
             {
                 ThingDef dish = lastDefs[i];
@@ -14111,6 +14148,7 @@ if (BarProgress.FishOfDay != null)
                     if (bill.repeatCount >= shortBy) continue;
                     plates += shortBy - bill.repeatCount;
                     orderLines.Add((shortBy - bill.repeatCount) + " more " + dish.label + " at the " + table.LabelShort + " (" + shortBy + " on its bill now)");
+                    orderDefs.Add(dish); orderWant.Add(shortBy + have);
                     bill.repeatCount = shortBy;
                 }
                 else
@@ -14122,6 +14160,7 @@ if (BarProgress.FishOfDay != null)
                     table.billStack.AddBill(bill);
                     plates += shortBy;
                     orderLines.Add(shortBy + " " + dish.label + " at the " + table.LabelShort);
+                    orderDefs.Add(dish); orderWant.Add(shortBy + have);
                 }
                 kinds++;
             }
