@@ -1607,6 +1607,35 @@ def starchart():
     im.save(OUT + 'PitStarChart.png')
 
 
+def astronomereye():
+    # round 673: a great clear lens, grey at the rim, little points of light caught inside it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([14, 14, 114, 114], fill=(120, 124, 134, 255), outline=OUTLINE, width=4)                   # the grey rim
+    d.ellipse([26, 26, 102, 102], fill=(196, 212, 232, 230))                                             # the clear lens
+    d.ellipse([38, 38, 90, 90], fill=(170, 190, 220, 230))
+    d.arc([32, 30, 80, 78], 190, 260, fill=(250, 252, 255, 255), width=5)                                # the shine
+    for x, y in ((58, 64), (72, 54), (66, 78), (80, 72), (50, 80)):
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(255, 255, 250, 255))
+    im.save(OUT + 'PitAstronomerEye.png')
+
+
+def starlamp():
+    # round 673: the eye on a brass stand, a little flame behind, pale blue points of light thrown above it
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for x, y in ((18, 14), (40, 8), (64, 16), (90, 6), (110, 18), (28, 30), (100, 34)):
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(170, 190, 245, 255))
+    d.polygon([(40, 118), (88, 118), (74, 104), (54, 104)], fill=(200, 160, 70, 255), outline=OUTLINE)  # the foot
+    d.rectangle([60, 74, 68, 106], fill=(200, 160, 70, 255), outline=OUTLINE, width=2)                   # the stem
+    d.arc([34, 34, 94, 94], 20, 160, fill=(200, 160, 70, 255), width=6)                                 # the cradle
+    d.ellipse([38, 30, 90, 82], fill=(120, 124, 134, 255), outline=OUTLINE, width=4)                     # the eye
+    d.ellipse([46, 38, 82, 74], fill=(196, 212, 232, 255))
+    d.ellipse([58, 50, 70, 62], fill=(255, 214, 120, 255))                                               # the flame behind
+    d.arc([46, 38, 76, 68], 190, 250, fill=(255, 255, 255, 255), width=3)
+    im.save(OUT + 'PitStarLamp.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1635,5 +1664,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

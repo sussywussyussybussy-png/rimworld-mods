@@ -30,6 +30,16 @@ namespace OpenSeas
             if (t != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
         }
 
+        // a memory at a given stage (round 673, the star lamp)
+        public static void Give(Pawn p, string defName, int stage)
+        {
+            if (p == null || p.Dead || p.needs == null || p.needs.mood == null) return;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
+            if (t == null) return;
+            Thought_Memory m = ThoughtMaker.MakeThought(t, Math.Max(0, Math.Min(stage, t.stages.Count - 1)));
+            p.needs.mood.thoughts.memories.TryGainMemory(m);
+        }
+
         public static void Near(Map map, IntVec3 at, float range, string defName)
         {
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;

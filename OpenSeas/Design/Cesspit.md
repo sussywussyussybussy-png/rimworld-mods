@@ -504,6 +504,8 @@ What it means for the build:
 - A colonist who has studied a chart and dives to the observatory again finds that constellation at once, and charts in two looks instead of four.
 - The astronomer, dead: its eye, a great lens that makes a telescope at home show the weather coming.
 - The eclipse shark blotting out the floor's lights as it passes: no charting while it is near.
+- The eclipse shark passing over the floor and putting the lights out: no charting while it is near, and the star lamps at home flicker that night.
+- A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.
 
 ## Done
 
@@ -1379,3 +1381,9 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 672, The astronomer points
 - The astronomer, alive (PitStars.cs): while the astronomer is on the observatory layer, alive and up, its glow lights the floor, so charting works by day as well as by night, and it leans over the diver's telescope and points ("*points*"): a constellation takes two looks instead of four. The first time, a letter ("The astronomer points"; PitMapMemory.toldAstronomer).
 - Fixed: the clockworks' "The clock strikes" letter (round 660) printed a literal backslash-n instead of a paragraph break.
+
+### Round 673, The star lamp
+- The astronomer, dead: butchered, it leaves its eye (OS_PitAstronomerEye, PitKeepsakes), a great grey lens gone hard as glass.
+- The star lamp (OS_PitStarLamp, Building_PitStarLamp in PitStars.cs): the eye on a brass stand with a flame behind it, a soft blue glow, Beauty 10; eye and 40 steel, behind the bar unlock (PitBar). At night it throws the observatory's lights onto the ceiling of its room, and colonists asleep in that room sleep under the drowned stars: +2 with few constellations charted, +4 with six, +6 "slept under all twelve" (OS_PitThought_StarLamp, three stages). Not outdoors. The inspect pane says how many constellations it shows.
+- PitThoughts.Give(p, def, stage): a memory at a given stage.
+- Icons for the eye and the lamp.

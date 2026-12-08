@@ -1272,6 +1272,28 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_StarLamp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept under the drowned stars</label>
+        <description>The star lamp threw little lights all over the ceiling while I slept. Not real stars. Stars from the bottom of the sea. I don't know any of them yet.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>slept under the drowned stars</label>
+        <description>The star lamp put the sea's sky on the ceiling, and I lay there finding them: the Kettle, the Bell, the ones we charted ourselves, down there in the dark.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>slept under all twelve</label>
+        <description>Every one of them on the ceiling, all twelve, turning slowly round the room all night. We found them. We named them. There is a whole sky under the sea and it's ours.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3484,6 +3506,49 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsJoy</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 673: the star lamp, the astronomer's eye on a brass stand (PitStars) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStarLamp</defName>
+    <label>star lamp</label>
+    <description>The astronomer's eye on a brass stand, with a little oil flame behind it. At night it throws the lights of the drowned observatory's floor up onto the ceiling: loose stars at first, and the constellations the colony has charted, one by one, until all twelve turn slowly round the room.\n\nAnyone asleep in its room at night sleeps under them, and the more of them there are, the better. It does nothing outdoors.</description>
+    <thingClass>OpenSeas.Building_PitStarLamp</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStarLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <WorkToBuild>2000</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>5</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <OS_PitAstronomerEye>1</OS_PitAstronomerEye>
+      <Steel>40</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(140,160,230,0)</glowColor>
+      </li>
+    </comps>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
     </thingCategories>
   </ThingDef>
 
@@ -9205,6 +9270,31 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <compClass>OpenSeas.CompUseEffect_PitStarChart</compClass>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- round 673: the astronomer's eye (PitKeepsakes, PitStars) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitAstronomerEye</defName>
+    <label>astronomer's eye</label>
+    <description>The eye of the astronomer, the vast grey squid that looked through the drowned observatory's telescopes: a great clear lens as big as a plate, grey at the rim, that has gone hard as glass. Look through it at a candle and the room fills with little points of light.\n\nSet on a brass stand, it makes a star lamp.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAstronomerEye</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>6</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
   </ThingDef>
 
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->

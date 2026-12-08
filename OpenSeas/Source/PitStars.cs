@@ -15,6 +15,10 @@
 //  - THE ASTRONOMER, ALIVE (round 672). While the astronomer is on the layer, alive and up, its glow lights the floor
 //    by day as well (charting works at any hour), and it points: two looks to chart, not four ("*points*"). The first
 //    time, a letter (PitMapMemory.toldAstronomer).
+//  - THE ASTRONOMER, DEAD (round 673). Butchered, it leaves its eye (OS_PitAstronomerEye, PitKeepsakes), a great grey
+//    lens; with steel it makes a star lamp (OS_PitStarLamp, Building_PitStarLamp). At night the lamp throws the
+//    observatory's lights onto the ceiling of its room and colonists asleep there sleep under the drowned stars (+2,
+//    +4 with six constellations charted, +6 with all twelve). Not outdoors. Behind the bar unlock like the others.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -116,7 +120,7 @@ namespace OpenSeas
         }
 
         // round 671: the diver draws the constellation out, and the chart comes home in their hands
-        public const string ChartDef = "OS_PitStarChart";
+        public const string ChartDef = "OS_PitStarChart", EyeDef = "OS_PitAstronomerEye", LampDef = "OS_PitStarLamp";
         public const float ReadXp = 1200f;
 
         public static void Drop(string name, IntVec3 at, Map map)
@@ -127,6 +131,44 @@ namespace OpenSeas
             CompPitStarChart c = chart.TryGetComp<CompPitStarChart>();
             if (c != null) c.constellation = name;
             GenPlace.TryPlaceThing(chart, at, map, ThingPlaceMode.Near);
+        }
+    }
+
+    // the astronomer's eye on a brass stand (round 673): at night it throws the drowned observatory's lights up onto the
+    // ceiling of its room, and anyone asleep in that room sleeps under them; the more constellations the colony has
+    // charted, the more of the sky it shows (three stages: a few, most, all twelve)
+    public class Building_PitStarLamp : Building
+    {
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || !PitBiomes.NightNow()) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                int stage = Stage();
+                if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, stage == 2 ? "*all twelve, turning*" : "*stars on the ceiling*", 2f);
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Awake() && p.GetRoom() == room) PitThoughts.Give(p, "OS_PitThought_StarLamp", stage);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] star lamp: " + e, 81224064); }
+        }
+
+        public static int Stage()
+        {
+            PitLog log = PitLog.Get;
+            int n = log != null ? log.charted.Count : 0;
+            return n >= PitStars.Constellations.Length ? 2 : n >= 6 ? 1 : 0;
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            int n = log != null ? log.charted.Count : 0;
+            string mine = "At night, it shows " + (n == 0 ? "only loose stars, none of them charted yet" : n + " of the " + PitStars.Constellations.Length + " constellations the colony has charted") + " on the ceiling.";
+            return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
     }
 
