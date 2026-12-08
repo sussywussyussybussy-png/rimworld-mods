@@ -110,6 +110,11 @@
 // SOUNDS (Sound). Coins ring on the bar when a diner pays, a small bell when one sits down, and a gong for the
 // critic taking a seat and for a banquet beginning. They are heard from where the bar stands.
 //
+// THE MIMIC ON THE PLATE (PlatesWalk from BarTick, hourly; platesFled; CompDish.restless in Cooking.cs). Each hour,
+// every stack of restless plates in the stock ring has one chance in eight that a plate of it gets up: the plate
+// is gone, and where it lay there is a live fish animal of its fish (FishKinds.OfFish), wild, small and in a
+// hurry. A message says so. It can be hunted like any other. The ledger counts the plates that got away.
+//
 // THE FISH THAT ORDERS (fishOrderDay, glowUntil, glowFish, glowCannibal; FishOrders from BarTick; in PatienceAt
 // and Finished; BarProgress.LegendaryInShowTank). A legendary fish in a show tank by an open bar, once a day at
 // some moment in opening hours, taps the glass at the host and is fed a plate from the stock ring: a plate of its
@@ -4276,6 +4281,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref praisedTonight, "praisedTonight", LookMode.Value);
             Scribe_Collections.Look(ref followNames, "followNames", LookMode.Value);
             Scribe_Values.Look(ref ringsReturned, "ringsReturned");
+            Scribe_Values.Look(ref platesFled, "platesFled");
             Scribe_Values.Look(ref fishOrderDay, "fishOrderDay", -1);
             Scribe_Values.Look(ref glowUntil, "glowUntil", -1);
             Scribe_Values.Look(ref glowFish, "glowFish");
@@ -5746,6 +5752,33 @@ namespace OpenSeas
         }
 
         // CLOSING DRINK: after a good evening the two of them open a bottle.
+        // THE MIMIC ON THE PLATE
+        public int platesFled;
+        void PlatesWalk(int now)
+        {
+            if (now % 2500 >= 250) return;
+            List<Thing> stock = Stock();
+            for (int i = 0; i < stock.Count; i++)
+            {
+                Thing plate = stock[i];
+                CompDish cd = plate == null ? null : plate.TryGetComp<CompDish>();
+                if (cd == null || !cd.restless || cd.fish == null || !Rand.Chance(0.125f)) continue;
+                FishInfo info = FishKinds.OfFish(cd.fish);
+                if (info == null || info.kind == null) continue;
+                IntVec3 at = plate.Position;
+                string what = plate.def.label;
+                Pawn fish = PawnGenerator.GeneratePawn(info.kind, null);
+                if (fish == null) continue;
+                UseNote(plate);
+                Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                GenSpawn.Spawn(fish, at, Map);
+                platesFled++;
+                MoteMaker.ThrowText(fish.DrawPos, Map, "The plate got up", new Color(1f, 0.8f, 0.8f), 4f);
+                Messages.Message("A plate of restless " + what + " by " + Label + " shivered, slid, and was a live " + cd.fish.label + " again. It is flopping for the door.", new LookTargets(fish), MessageTypeDefOf.NeutralEvent, false);
+                return;         // one an hour is plenty
+            }
+        }
         // THE FISH THAT ORDERS
         public int fishOrderDay = -1, glowUntil = -1;
         public string glowFish;
@@ -6743,6 +6776,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
+            try { PlatesWalk(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the mimic on the plate: " + e, 81223810); }
             try { FishOrders(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fish that orders: " + e, 81223808); }
             try { WordAtDoor(now); }
@@ -10978,6 +11013,7 @@ if (BarProgress.FishOfDay != null)
                 Thing bowlStock = InReach(SnackName);
                 sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
+            if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");

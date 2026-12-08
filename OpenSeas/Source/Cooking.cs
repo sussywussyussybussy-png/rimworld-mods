@@ -26,6 +26,11 @@
 // (as Harmony's __args, so that no parameter has to be named right) and the first pawn among them is the cook. A
 // dish that is given a name is signed: its label reads  nigiri "The Quiet Tide" by Okoro.  The cook has a short
 // good mood for it, and every fifth named dish from one cook is told to the colony and gives a longer one.
+// THE MIMIC ON THE PLATE (CompDish.restless; set in Judge; SushiBar.PlatesWalk). A dish made from a fish whose
+// counterpart heals itself (mutant, hardy: Counterparts.Regenerates) or that was a phantom is "restless": its
+// flesh has not understood that it is dead. It is labelled so, stacks only with its like, and at a sushi bar it
+// may get up off the counter (SushiBar.cs).
+//
 // MISO-GLAZED FISH (OS_Dish_Make_GrilledFishMiso; CompDish.glazed; in Judge). At the sushi counter a fish can
 // be grilled brushed with a tub of miso, young or aged. It is grilled fish still, labelled "miso-glazed", and
 // one quality step finer than the same fish grilled plain, as stock makes a stew a step finer (the two do not
@@ -243,6 +248,7 @@ namespace OpenSeas
         public bool boat;               // CATCH OF THE HOUR (SushiBar.cs): its fish was landed within the hour of cooking, and was not from a tank
         public float age = -1f;         // FRESHNESS ON THE PLATE: how many days landed its fish was when cooked; -1 on old dishes
         public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
+        public bool restless;           // THE MIMIC ON THE PLATE: cut from a fish that heals itself, or a phantom
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -258,12 +264,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref age, "osAge", -1f);
             Scribe_Values.Look(ref boat, "osBoat");
             Scribe_Values.Look(ref glazed, "osGlazed");
+            Scribe_Values.Look(ref restless, "osRestless");
         }
 
         // A named dish says so wherever it is labelled.
         public override string TransformLabel(string label)
         {
             if (glazed) label = "miso-glazed " + label;       // MISO-GLAZED FISH
+            if (restless) label = "restless " + label;        // THE MIMIC ON THE PLATE
             return name.NullOrEmpty() ? label : label + " \"" + name + "\"" + (cook.NullOrEmpty() ? "" : " by " + cook);
         }
 
@@ -271,14 +279,14 @@ namespace OpenSeas
         public override bool AllowStackWith(Thing other)
         {
             CompDish o = other == null ? null : other.TryGetComp<CompDish>();
-            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed;
+            return o != null && o.fish == fish && o.name == name && o.cook == cook && o.grade == grade && o.released == released && o.glazed == glazed && o.restless == restless;
         }
 
         public override void PostSplitOff(Thing piece)
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -721,6 +729,8 @@ namespace OpenSeas
                 tierSum += t * w; freshSum += FishTiers.Freshness(ing) * w; weight += w;
                 if (w > mainW) { mainW = w; main = ing.def; }
                 if (!FishTiers.Live(ing)) allLive = false;
+                CompFishGrade odd = ing.TryGetComp<CompFishGrade>();        // THE MIMIC ON THE PLATE
+                if (odd != null && dish.TryGetComp<CompDish>() != null && (odd.look == FishGrade.Phantom || Counterparts.Has(odd.look, Counterparts.Regenerates))) dish.TryGetComp<CompDish>().restless = true;
                 if (t > best) best = t;
             }
             if (weight <= 0f) return;
