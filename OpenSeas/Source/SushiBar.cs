@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// PACKED LUNCH (packLunch on the menu; in SendOff). A caravan sent off from the bar (the breakfast for the road)
+// also takes a boxed plate a person: the plainest dish in the bar's stock ring (the least worth, not the cake, not
+// the one just eaten) is put in each traveller's pack, to eat on the road as a fine meal. The menu's "Pack a
+// lunch for caravans" tick, on by default, turns it off. The message counts the lunches.
+//
 // INVALID'S BOWL (invalidPawn, invalidDay, invalidAt; InvalidBowl in BarTick; OS_InvalidBowl, OS_InvalidBowlThought).
 // In the three hours before opening (from five at the earliest), once a day, if a colonist lies in a hospital bed on
 // the bar's map and there is rice porridge in the bar's reach, the host walks over with a bowl. When they reach the
@@ -4568,6 +4573,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref hopeDay, "hopeDay", -1);
             Scribe_Values.Look(ref storyUntil, "storyUntil", -1);
             Scribe_References.Look(ref invalidPawn, "invalidPawn");
+            Scribe_Values.Look(ref packLunch, "packLunch", true);
             Scribe_Values.Look(ref invalidDay, "invalidDay", -1);
             Scribe_Values.Look(ref invalidAt, "invalidAt", -1);
             Scribe_Values.Look(ref storyFish, "storyFish");
@@ -5908,7 +5914,7 @@ namespace OpenSeas
             HediffDef road = DefDatabase<HediffDef>.GetNamedSilentFail("OS_RoadBreakfast");
             if (road == null) return;
             List<Lord> lords = Map.lordManager.lords;
-            int fed = 0;
+            int fed = 0, packed = 0;
             bool ranOut = false;
             for (int i = 0; i < lords.Count && !ranOut; i++)
             {
@@ -5934,9 +5940,33 @@ namespace OpenSeas
                     if (p.needs != null && p.needs.food != null) p.needs.food.CurLevel += nutrition;
                     p.health.AddHediff(road);
                     fed++;
+                    try { if (packLunch && PackLunch(p)) packed++; }      // PACKED LUNCH
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a packed lunch: " + e, 81223862); }
                 }
             }
-            if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            if (fed > 0) Messages.Message(Label + " gave " + fed + (fed == 1 ? " traveller" : " travellers") + " breakfast for the road before the caravan leaves" + (ranOut ? "; there was not enough for the rest" : "") + (packed > 0 ? ", and packed " + packed + (packed == 1 ? " lunch" : " lunches") + " in their bags." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // PACKED LUNCH
+        public bool packLunch = true;
+        bool PackLunch(Pawn p)
+        {
+            if (p.inventory == null) return false;
+            List<Thing> stock = Stock();
+            Thing plate = null;
+            float least = float.MaxValue;
+            for (int s = 0; s < stock.Count; s++)
+            {
+                Thing t = stock[s];
+                if (t == null || t.Destroyed || !Dishes.IsDish(t.def) || t.def.defName == CakeName || !t.def.IsIngestible) continue;
+                if (t.MarketValue < least) { least = t.MarketValue; plate = t; }
+            }
+            if (plate == null) return false;
+            UseNote(plate);
+            Thing box = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (box.Spawned) box.DeSpawn();
+            if (!p.inventory.innerContainer.TryAdd(box)) { GenPlace.TryPlaceThing(box, InteractionCell, Map, ThingPlaceMode.Near); return false; }
+            return true;
         }
 
         // STAFF OUTING
@@ -13689,6 +13719,7 @@ if (BarProgress.FishOfDay != null)
             l.CheckboxLabeled("Offer a tasting flight", ref bar.flight, "A wealthy diner, a magnate or the critic takes a flight half the time when the stock has three different plates of one style (differing in dish, fish or quality). All three are eaten and charged at 95% of their worth, and the review judges the best of the three.");
             l.CheckboxLabeled("Offer the tasting menu", ref bar.tastingMenu, "A wealthy diner, a magnate or the critic takes the tasting menu when fish stock is in reach and the condiment set can make a tasting plate: " + Building_SushiBar.TastingMenuPrice + " silver up front for a tasting plate at once, the soup, the plate, the drink and shaved ice whatever the weather. At the end they pay only their tip.");
             l.CheckboxLabeled("Sell breakfast before " + Building_SushiBar.BreakfastUntil + "h (rice porridge or a staff meal from the stock ring)", ref bar.breakfast, "If the bar opens before " + Building_SushiBar.BreakfastUntil + "h, paupers and diners of ordinary means served before then are given a staff meal instead of a dish, with tea if the bar pours it. It is charged at the meal's worth and nobody tips, but each breakfast's review counts double toward the bar's reputation." + (bar.openHour >= Building_SushiBar.BreakfastUntil ? "\n\nThis bar opens too late for it." : "") + (bar.breakfasts > 0 ? "\n\nBreakfasts sold: " + bar.breakfasts + "." : ""));
+            l.CheckboxLabeled("Pack a lunch for caravans", ref bar.packLunch, "A caravan sent off from the bar with breakfast for the road also takes a boxed plate a person: the plainest dish in the stock ring, put in each traveller's pack to eat on the road.");      // PACKED LUNCH
             MenuHead(l, "Regulars");
             l.CheckboxLabeled("Stamp regulars' cards", ref bar.loyaltyCard, "Every tenth plate a regular eats is on the house: nothing is charged for it, they leave double their tip, and half the time one of the party they came with becomes a regular too.");
             l.CheckboxLabeled("Let regulars run a tab", ref bar.runTabs, "A regular's plate goes on their tab. Next visit they settle the last one, with a fifth more if that visit is worth four stars. A regular who is lost never pays.");
