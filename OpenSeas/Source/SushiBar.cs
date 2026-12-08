@@ -1206,6 +1206,12 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// LEFTOVER LIMITED PLATES (leftoverN, leftoverDay; counted in ClosedUp; in Finished's limited run). When the bar is
+// closed up, the plates of its limited dish still in the stock are counted: by morning they are yesterday's. The next
+// day the first that many of the dish sold go out as those: at the plain price (not a quarter more), without the
+// "one of only" line ("one of yesterday's run"), and not counted against the day's fresh run, so a full run is still
+// to come after them. The inspect pane says how many are left over. A day the bar is not closed up counts none.
+//
 // THE WHALE'S OWN TABLE (wakeServed, whaleStool, whalePlateDay, whaleFedTold; in the wake's review line; WhaleTable in
 // BarTick; WhaleStoolKept in the seating; LeviathanSea.passDay, fedAtTable). A bar that has served ten plates "from the
 // wake of the whale" sets its last stool apart for the whale, facing the sea, and never seats anyone on it again (a
@@ -4866,6 +4872,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref ticketsLost, "ticketsLost");
             Scribe_Values.Look(ref magnateDay, "magnateDay", -1);
             Scribe_Values.Look(ref wakeServed, "wakeServed");
+            Scribe_Values.Look(ref leftoverN, "leftoverN");
+            Scribe_Values.Look(ref leftoverDay, "leftoverDay", -1);
             Scribe_Values.Look(ref whaleStool, "whaleStool");
             Scribe_Values.Look(ref whalePlateDay, "whalePlateDay", -1);
             Scribe_Values.Look(ref whaleFedTold, "whaleFedTold");
@@ -7244,6 +7252,8 @@ namespace OpenSeas
             if (!Spawned) return;
             try { WholeTable(); }      // WHOLE FISH, WHOLE TABLE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] whole fish, whole table: " + e, 81223864); }
+            try { CountLeftovers(); }      // LEFTOVER LIMITED PLATES
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover limited plates, counted: " + e, 81223901); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -9733,6 +9743,21 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
         }
+        // LEFTOVER LIMITED PLATES
+        public int leftoverN, leftoverDay = -1;
+        void CountLeftovers()
+        {
+            leftoverN = 0; leftoverDay = -1;
+            if (!LimitOn) return;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))      // (Stock hides the dish once the run is gone)
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (here[i] != null && here[i].def == limitDef && !here[i].IsForbidden(Faction.OfPlayer)) leftoverN += here[i].stackCount;
+            }
+            if (leftoverN > 0) leftoverDay = GenDate.DaysPassed + 1;
+        }
+        public int LeftoverToday { get { return leftoverDay == GenDate.DaysPassed && LimitOn ? leftoverN : 0; } }
         // THE WHALE'S OWN TABLE
         public int wakeServed, whalePlateDay = -1;
         public bool whaleStool, whaleFedTold;
@@ -12292,7 +12317,10 @@ namespace OpenSeas
             if (BarProgress.TankNear(this) && !TankStarved) price *= BarProgress.TankPrice;
             if (cutFrom == FishGrade.Legendary) price *= 1.5f; else if (cutFrom == FishGrade.Prize) price *= 1.2f; else if (cutFrom == FishGrade.Rare) price *= 1.1f;
             price *= 1f + 0.1f * Critic.PlaquesNear(this);
-            if (LimitOn && def == limitDef && !feast)
+            bool leftover = false;
+            try { if (LimitOn && def == limitDef && !feast && LeftoverToday > 0) { leftover = true; leftoverN--; why += ", one of yesterday's run, at the plain price"; } }      // LEFTOVER LIMITED PLATES
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leftover limited plates: " + e, 81223900); }
+            if (LimitOn && def == limitDef && !feast && !leftover)
             {
                 try
                 {
@@ -13221,6 +13249,7 @@ if (BarProgress.FishOfDay != null)
                 sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
+            if (LeftoverToday > 0) sb.AppendLine("Left over from yesterday's limited run: " + LeftoverToday + ", sold first at the plain price.");      // LEFTOVER LIMITED PLATES
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
             if (TwoSigns) sb.AppendLine("Two signboards: one shows the fish of the day and the other the dish of the house (8% more).");
             else if (GateSign) sb.AppendLine("A sign at the gate shows the dish of the house to visitors on their way in (4% more).");      // SIGN AT THE GATE
