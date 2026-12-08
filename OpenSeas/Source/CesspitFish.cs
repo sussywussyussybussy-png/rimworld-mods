@@ -226,12 +226,31 @@ namespace OpenSeas
                 Corpse c = corpses[i] as Corpse;
                 if (c == null || c.Destroyed || c.InnerPawn == null || c.InnerPawn.def == null) continue;
                 FishInfo info = FishKinds.OfRace(c.InnerPawn.def);
-                if (info == null || info.fish == null || info.fish.defName != "Fish_Pit_GhostWhale" || c.Age < FadeTicks) continue;
+                if (info == null || info.fish == null) continue;
+                if (info.fish.defName == "Fish_Pit_PhoenixFish" && c.Age >= AshTicks) { Ash(c); continue; }
+                if (info.fish.defName != "Fish_Pit_GhostWhale" || c.Age < FadeTicks) continue;
                 IntVec3 at = c.PositionHeld;
                 bool seen = c.Spawned;
                 c.Destroy(DestroyMode.Vanish);
                 if (seen) Messages.Message("The ghost whale's carcass has faded away, as if it had never been there.", new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent, false);
             }
+        }
+
+        // THE PHOENIX FISH (round 588): a day after it dies, its carcass burns away to ash, and on the next dive to the
+        // lava gardens there is a phoenix fish again (CesspitDive.phoenix).
+        public const int AshTicks = 60000;
+        void Ash(Corpse c)
+        {
+            IntVec3 at = c.PositionHeld;
+            bool seen = c.Spawned;
+            c.Destroy(DestroyMode.Vanish);
+            if (seen)
+            {
+                FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Ash, 3);
+                Messages.Message("The phoenix fish's carcass has burned away to ash. Somewhere in the lava gardens, something red and gold is swimming.", new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent, false);
+            }
+            CesspitDive d = CesspitDive.Get;
+            if (d != null) d.phoenix = true;
         }
 
         // THE CALF'S MOTHER (round 585): the first time a party comes to the leviathan's road after the colony killed the

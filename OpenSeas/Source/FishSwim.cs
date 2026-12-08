@@ -231,6 +231,15 @@ namespace OpenSeas
         }
 
         // An ambusher (PitAmbush.cs) is seen once it is hurt or dead.
+        // THE STONE CARP (round 588): standing still, it is a statue again, and nothing hurts it.
+        public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+        {
+            base.PreApplyDamage(ref dinfo, out absorbed);
+            if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
+            absorbed = true;
+            MoteMaker.ThrowText(DrawPos, Map, "stone", 2f);
+        }
+
         public override void PostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
         {
             base.PostApplyDamage(dinfo, totalDamageDealt);

@@ -282,7 +282,6 @@ What it means for the build:
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
 - Divers in a team cut each other free: a second diver next to one with a lamprey gets a float menu option "Cut the lamprey off" without needing medicine.
-- Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 - Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
@@ -297,7 +296,6 @@ What it means for the build:
 - Sexton crabs tidy up: at night on the drowned hall, corpses and dropped items slowly vanish, carried off by the sextons; a diver who follows one finds a pile of them.
 - Clapper fish ring: when a diver passes within 3 cells of a clapper fish by day, a single bell note plays.
 - Glass eels as a cash catch: a stack of glass eels sells to traders for far more than its weight, a reason to dive the glass garden at night.
-- The phoenix fish rises again: its corpse burns to ash after a day, and a new one swims in the lava gardens on the next dive.
 - The immortal jelly as a pit bar dish that gives a short "felt young again" mood, or Imagine on it gives something strange.
 - A rare-visitor trophy shelf in the pit bar: one mounted head or shell per rare caught, each giving the room beauty.
 - The kettle octopus's eggs: a clutch beside her that hatches into a shoal of young if left alone for a few days.
@@ -305,7 +303,6 @@ What it means for the build:
 - The looking-glass ray shows a diver their own face: a small mood either way, by their beauty.
 - The choirmaster angler conducting: while it is on the bone choir, the choir's humming is louder and the bone carp gather to it.
 - The pearl dragon's hoard: somewhere on the pearl beds, a hidden pile of pearls to find when it has been seen.
-- The stone carp turns back into a statue when it stops: if it is not moving it cannot be hurt, and a still one can be hauled out as a sculpture.
 - The bookworm's story: reading a butchered bookworm's skin (a book item) gives a random short tale, a little like the art descriptions.
 - The clockwork snail's countdown: if it is on the field of bells, something happens when it stops ticking (a timer, a letter, a deep bell, a strange visitor).
 - A bounty board building at the pit bar where the current bounty is shown, and old ones are pinned up as trophies.
@@ -315,6 +312,8 @@ What it means for the build:
 - Whales in the deep covered in cookiecutter marks: the bigger creatures of the unbottom could show round scars on their art, as a hint of what lives there.
 - Pit-hardened divers as teachers: a pit-hardened diver on the same layer as a new diver (no marks) halves the new one's ambush stun.
 - Ten marks: "pit-born", a title in the Pit Log and a portrait-worthy mood whenever they dive.
+- A still stone carp hauled up as a sculpture: a statue of a carp for the pit bar (beauty), if it can be got to the surface without moving.
+- Other marches: on the drowned garden at dusk, the weed sprites all swim up toward the hole and away, a little light show.
 
 ## Done
 
@@ -781,3 +780,8 @@ The ideas list tidied: items already built (the thirds, the other thirty rares, 
 ### Round 587, pit-hardened, and the beating heart
 Pit-hardened (PitHardened.cs, OS_PitMarks): every bad thing the cesspit does to a diver leaves a mark that never fades: ambushed and stunned, a lamprey fastened on, a bad sting (box jelly or man o' war) or a ghost net, a cookiecutter's plug. The hediff counts them ("marks of the pit"); from the third the diver is pit-hardened (mental break threshold -4%) and a letter says so.
 The beating heart gets to people: every hour on that stratum, divers get "the floor beats" (-3, a quarter day); but while the pacemaker jelly is there, "a calm heart" (+4) instead.
+
+### Round 588, the snow crab march, the phoenix rises, the stone carp
+The snow crab march (PitMarch.cs): at night in the ice grotto every snow crab sets off walking the same way, toward one edge of the layer chosen for that night, and walks off it (it is gone). A message the first time each night while a colonist is there. Crabs that are hunted or panicking do not march.
+The phoenix fish rises again: a day after it dies its carcass burns to ash (ash on the floor, a message), and the next dive to the lava gardens always has a phoenix fish (CesspitDive.phoenix, saved). Its description says so.
+The stone carp is a statue when it stands still: damage to it while it is not moving is absorbed ("stone"). Its description says so.

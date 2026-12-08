@@ -5090,7 +5090,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PhoenixFish</defName>
     <label>phoenix fish</label>
-    <description>A long fish of red and gold whose fins burn at the edges, that swims now and then through the lava gardens' hottest cracks. The old divers say that when it dies it burns away to ash and swims out of the ash again.\n\nFound nowhere but the cesspit. Comes off the fire already cooked; smoky, spicy, and hot for hours.</description>
+    <description>A long fish of red and gold whose fins burn at the edges, that swims now and then through the lava gardens' hottest cracks. The old divers say that when it dies it burns away to ash and swims out of the ash again, and they are right: a day after it is killed its carcass is ash, and the next dive to the lava gardens finds it swimming.\n\nFound nowhere but the cesspit. Comes off the fire already cooked; smoky, spicy, and hot for hours.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PhoenixFish</texPath>
     </graphicData>
@@ -5426,7 +5426,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StoneCarp</defName>
     <label>stone carp</label>
-    <description>A carp of grey stone, carved, chipped and lichened, that was a statue on a plinth in the drowned hall until one day it was not. Very rarely it swims slowly down the hall, its stone fins grinding, and when it stops it is a statue again.\n\nFound nowhere but the cesspit. Under the stone there is meat after all, white and sweet; the cooks need a hammer.</description>
+    <description>A carp of grey stone, carved, chipped and lichened, that was a statue on a plinth in the drowned hall until one day it was not. Very rarely it swims slowly down the hall, its stone fins grinding, and when it stops it is a statue again, and nothing can hurt it until it moves.\n\nFound nowhere but the cesspit. Under the stone there is meat after all, white and sweet; the cooks need a hammer.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StoneCarp</texPath>
     </graphicData>

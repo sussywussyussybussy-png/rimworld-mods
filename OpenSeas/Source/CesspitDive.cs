@@ -370,7 +370,8 @@ namespace OpenSeas
         public int deepest;                         // the deepest layer the colony has reached
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
         public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
-        public bool calfKilled;                     // the leviathan calf was killed: its mother waits on the leviathan's road (round 585)
+        public bool calfKilled;
+        public bool phoenix;                        // the phoenix fish burned to ash: the next lava gardens has one (round 588)                     // the leviathan calf was killed: its mother waits on the leviathan's road (round 585)
         public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
         List<Pawn> keys; List<int> vals;
@@ -388,6 +389,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rare, "osPitRare", false);
             Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
             Scribe_Values.Look(ref calfKilled, "osPitCalfKilled", false);
+            Scribe_Values.Look(ref phoenix, "osPitPhoenix", false);
             Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
@@ -534,6 +536,9 @@ namespace OpenSeas
             biome = b == null ? null : b.key;
             // about one dive in ten, the place's rare visitor is down there too (round 578)
             rare = PitBiomes.RareOf(b) != null && Rand.Chance(b.Stratum ? PitBiomes.StrataRareChance : PitBiomes.RareChance);
+            // the phoenix fish always rises again (round 588)
+            CesspitDive dv = CesspitDive.Get;
+            if (b != null && b.key == "Lava" && dv != null && dv.phoenix) { rare = true; dv.phoenix = false; }
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m = PocketMapUtility.GeneratePocketMap(new IntVec3(CesspitDive.LayerSize, 1, CesspitDive.LayerSize), gen, null, surface);
