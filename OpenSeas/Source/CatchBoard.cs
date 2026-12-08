@@ -56,6 +56,12 @@
 // waters first. Up to four wanted fish and the first five of the season's best, so a dive can be planned
 // from the board alone.
 //
+// MET IN TIME (toldAt, toldLine; in CookAlert; MetInTime). A line the cook alert wrote a letter about is remembered with
+// the hour it was told (not saved). When it leaves the "to cook" list within three hours (7500 ticks), a quiet message
+// says it was met in time and by whom: the cook named on a plate of that dish now in the bar's stock, when the line
+// names one dish, else "the kitchen". The bar the line was for gains a little reputation (+0.5). Later than that, or
+// for a line no letter told, nothing is said.
+//
 // ALERT TO THE COOK (BestCook, DishOf; in CookAlert). When the cook alert writes its letter, the colony's best free
 // cook (the highest Cooking of those awake, fit and not drafted, who can cook at all) also gets a note over their head
 // naming the first line ("To cook: ..."), and learns of it at once. The letter's look target is the counter or stove
@@ -135,6 +141,8 @@ namespace OpenSeas
         int dawnDay = -1;
         public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
         List<string> cookSeen = new List<string>();             // that list's lines (less their numbers) at the last look
+        Dictionary<string, int> toldAt = new Dictionary<string, int>();         // MET IN TIME: lines the letter told, and when (not saved)
+        Dictionary<string, string> toldLine = new Dictionary<string, string>();  // ...and each as told
         List<string> alertSeen = new List<string>();            // the defNames on the dive list at the last look
         List<Bill> prepBills = new List<Bill>();                // the bills the prep list wrote and has not yet taken away
         static Texture2D prepIcon;
@@ -469,6 +477,7 @@ namespace OpenSeas
             Wanted(Map, out dive, out cook);
             var keys = new List<string>();
             var fresh = new List<string>();
+            var freshKeys = new List<string>();
             for (int i = 0; i < cook.Count; i++)
             {
                 string line = cook[i];
@@ -477,8 +486,24 @@ namespace OpenSeas
                 int of = line.IndexOf(" more of ");
                 if (of > 0 && char.IsDigit(line[0])) key = line.Substring(of + 9);
                 keys.Add(key);
-                if (!cookSeen.Contains(key)) fresh.Add(line);
+                if (!cookSeen.Contains(key)) { fresh.Add(line); freshKeys.Add(key); }
             }
+            try
+            {
+                // MET IN TIME: told lines that are off the list now
+                int now = Find.TickManager.TicksGame;
+                var done = new List<string>();
+                foreach (KeyValuePair<string, int> kv in toldAt) if (!keys.Contains(kv.Key)) done.Add(kv.Key);
+                for (int i = 0; i < done.Count; i++)
+                {
+                    int at = toldAt[done[i]];
+                    string told;
+                    toldLine.TryGetValue(done[i], out told);
+                    toldAt.Remove(done[i]); toldLine.Remove(done[i]);
+                    if (now - at <= 7500 && told != null) MetInTime(told);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] met in time: " + e, 81223907); }
             cookSeen = keys;
             if (fresh.Count == 0) return;
             foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
@@ -512,6 +537,29 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the alert to the cook: " + e, 81223906); }
             Find.LetterStack.ReceiveLetter(fresh.Count == 1 ? "To cook: " + fresh[0] : "To cook: " + fresh.Count + " things", sb.ToString(), LetterDefOf.NeutralEvent, look);
+            for (int i = 0; i < freshKeys.Count && i < fresh.Count; i++) { toldAt[freshKeys[i]] = Find.TickManager.TicksGame; toldLine[freshKeys[i]] = fresh[i]; }      // MET IN TIME
+        }
+
+        // MET IN TIME: say who answered a told line, and lift the bar it was for
+        void MetInTime(string line)
+        {
+            string who = null;
+            Building_SushiBar forBar = null;
+            foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar != null && bar.Spawned && line.Contains(bar.Label)) { forBar = bar; break; }
+            ThingDef dish = DishOf(Map, line);
+            if (dish != null && forBar != null)
+            {
+                List<Thing> stock = forBar.Stock();
+                for (int i = 0; i < stock.Count && who == null; i++)
+                {
+                    if (stock[i].def != dish) continue;
+                    CompDish cd = stock[i].TryGetComp<CompDish>();
+                    if (cd != null && !cd.madeBy.NullOrEmpty()) who = cd.madeBy;
+                }
+            }
+            if (forBar != null) forBar.reputation = Mathf.Min(100f, forBar.reputation + 0.5f);
+            Messages.Message("Met in time: " + line + ", answered by " + (who ?? "the kitchen") + " within three hours of the board's letter." + (forBar != null ? " " + forBar.Label + "'s name is a little better for it." : ""), forBar != null ? new LookTargets(forBar) : new LookTargets(this), MessageTypeDefOf.SilentInput, false);
         }
 
         // ALERT TO THE COOK: the colony's best free cook on this map, or null
