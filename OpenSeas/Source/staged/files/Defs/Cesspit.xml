@@ -10173,6 +10173,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+  <!-- round 701: a goldfish in a bag, the drowned fairground's hoopla prize (PitFair) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGoldfish</defName>
+    <label>goldfish in a bag</label>
+    <description>A little orange goldfish in a clear bag of water knotted at the top, the prize for a ring over a hoopla crab at the drowned fairground. Nobody knows what water it is in, at the bottom of the sea, or how it stays in the bag. It goes round and round.\n\nNice to have about the place.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGoldfish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPitGoldfish</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- round 630: a diver's own lost thing, from the lost property office (PitLost) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostThing</defName>

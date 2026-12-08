@@ -8,6 +8,10 @@
 //  - THE CAROUSEL (round 700). A diver who stays by a carousel horse (within Reach) Looks looks running, by day, rides
 //    it: joy (Ride), "rode the drowned carousel" (+4, stacking to three at half), one ride per horse a dive (ridden).
 //    At night the horses go round on their own, empty, and nobody can get on (toldFair, once a dive).
+//  - HOOPLA (round 701). By day a diver within RingReach of a living hoopla crab throws rings at it, a ring a look
+//    (Hoopla); each lands with chance RingLands, and at most Throws a go. A ring over the crab wins the fairground's
+//    prize, a goldfish in a bag (OS_PitGoldfish), once a dive each (hooplaWon); the goldfish keeps the day it was won
+//    (CompPitGoldfish) and goes on going round its bag at home.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -28,6 +32,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Hoopla(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] hoopla at the drowned fairground: " + e, 81224090); }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HorseDef);
             if (def == null) return;
             List<Thing> horses = map.listerThings.ThingsOfDef(def);
@@ -60,6 +69,69 @@ namespace OpenSeas
                 MoteMaker.ThrowText(horse.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " has climbed onto a painted horse in the drowned fairground and ridden it, round and up and down, holding the brass pole, to the steam organ's three notes.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const string CrabDef = "Fish_Pit_HooplaCrab", GoldfishDef = "OS_PitGoldfish";
+        public const float RingReach = 2.5f, RingLands = 0.35f;
+        public const int Throws = 5;
+
+        static FishPawn Crab(Map map, IntVec3 at)
+        {
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == CrabDef && f.Position.InHorDistOf(at, RingReach)) return f;
+            }
+            return null;
+        }
+
+        static void Hoopla(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.hooplaWon.Contains(p.thingIDNumber)) continue;
+                FishPawn crab = Crab(map, p.Position);
+                if (crab == null) continue;
+                int n;
+                mem.throwing.TryGetValue(p.thingIDNumber, out n);
+                if (n >= Throws) continue;
+                mem.throwing[p.thingIDNumber] = ++n;
+                if (!Rand.Chance(RingLands))
+                {
+                    MoteMaker.ThrowText(crab.DrawPos, map, n >= Throws ? "*out of rings*" : "*clink, missed*", 2f);
+                    continue;
+                }
+                mem.hooplaWon.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(crab.DrawPos, map, "*a ringer!*", 3f);
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GoldfishDef);
+                if (def == null) continue;
+                Thing fish = ThingMaker.MakeThing(def);
+                CompPitGoldfish c = fish.TryGetComp<CompPitGoldfish>();
+                if (c != null) { c.wonTick = Find.TickManager.TicksGame; c.winner = p.LabelShort; }
+                GenPlace.TryPlaceThing(fish, p.Position, map, ThingPlaceMode.Near);
+                Messages.Message(p.LabelShort + " has thrown a ring of old cane at a hoopla crab in the drowned fairground, and it went right over, and the crab stood still under it, which is the rule. Somebody behind the stall that isn't there handed over the prize: a goldfish in a bag of water, at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+    }
+
+    // a fairground goldfish in a bag, won at hoopla in the drowned fairground (round 701)
+    public class CompPitGoldfish : ThingComp
+    {
+        public int wonTick = -1;
+        public string winner;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref wonTick, "osGoldfishWon", -1);
+            Scribe_Values.Look(ref winner, "osGoldfishWinner", null);
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (wonTick < 0) return null;
+            int days = (Find.TickManager.TicksGame - wonTick) / GenDate.TicksPerDay;
+            return "Won at hoopla" + (winner.NullOrEmpty() ? "" : " by " + winner) + ", " + (days == 0 ? "today" : days == 1 ? "a day ago" : days + " days ago") + ". It is still going round its bag.";
         }
     }
 }

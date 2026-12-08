@@ -574,6 +574,10 @@ What it means for the build:
 - The big wheel: a feature that, ridden to the top, shows the whole layer (reveals the fog).
 - Candyfloss jelly at the sushi bar as a dessert plate that dissolves.
 - The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.
+- The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.
+- A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").
+- Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
+- The barker shark comes for a diver who has won something, as if they owed it.
 
 ## Done
 
@@ -1577,3 +1581,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 - By day: candyfloss jelly, hoopla crab, dodgem ray. At night: ghost-train eel, barker shark (hunts divers, 2 to 6), mirror carp. The rare visitor is the calliope whale, whose breath plays the steam organ. All seven with art, map sprites and tasting notes.
 - New PitFair.cs: a diver who stays by a carousel horse three looks by day rides it (joy +0.25, "rode the drowned carousel" +4, stacking to three at half; each horse once a dive). At night the horses go round on their own, empty, and nobody can get on.
 - The strata plan corrected: the salt cathedral (610) and the upside-down sea (597) already existed, so they are off the list; next are the drowned menagerie (710) and the drowned railway station (720).
+
+### Round 701, hoopla and a goldfish in a bag
+- Hoopla at the drowned fairground: by day a diver within two and a half cells of a living hoopla crab throws a ring at it each look (PitFair.Hoopla), five rings at most a dive; each lands one time in three or so. A ring over the crab wins the prize, once a dive each (PitMapMemory.throwing, hooplaWon).
+- The prize is a goldfish in a bag (OS_PitGoldfish, Beauty 8): it remembers who won it and when (CompPitGoldfish), and says so, still going round its bag.
+- Art: PitGoldfish, a clear bag of water tied with red string, an orange goldfish and two bubbles.

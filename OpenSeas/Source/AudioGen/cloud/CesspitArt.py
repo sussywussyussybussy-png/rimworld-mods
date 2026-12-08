@@ -1945,6 +1945,26 @@ def stampframe():
     im.save(OUT + 'PitStampFrame.png')
 
 
+def goldfish():
+    # round 701: a clear bag of water knotted at the top with a twist of string, a little orange goldfish in it, a
+    # couple of bubbles, the water line near the top
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(56, 26), (72, 26), (66, 36), (62, 36)], fill=(230, 236, 240, 200), outline=OUTLINE)         # the knot
+    d.line([(58, 24), (50, 14)], fill=(200, 60, 50, 255), width=3); d.line([(70, 24), (80, 14)], fill=(200, 60, 50, 255), width=3)
+    d.ellipse([22, 34, 106, 120], fill=(200, 228, 244, 150), outline=OUTLINE, width=3)                   # the bag
+    d.polygon([(46, 40), (82, 40), (100, 66), (28, 66)], fill=(200, 228, 244, 150))
+    d.line([(46, 40), (28, 66)], fill=OUTLINE, width=3); d.line([(82, 40), (100, 66)], fill=OUTLINE, width=3)
+    d.line([(46, 40), (62, 34)], fill=OUTLINE, width=3); d.line([(82, 40), (66, 34)], fill=OUTLINE, width=3)
+    d.chord([24, 50, 104, 118], 0, 180, fill=(150, 200, 236, 170))                                        # the water
+    d.ellipse([46, 76, 78, 96], fill=(240, 130, 40, 255), outline=OUTLINE, width=2)                       # the goldfish
+    d.polygon([(76, 86), (92, 76), (90, 96)], fill=(240, 150, 60, 255), outline=OUTLINE)
+    d.ellipse([52, 82, 57, 87], fill=OUTLINE)
+    for bx, by, r in ((44, 70, 3), (40, 62, 2)): d.ellipse([bx - r, by - r, bx + r, by + r], outline=(255, 255, 255, 220), width=1)
+    d.arc([30, 44, 60, 110], 120, 200, fill=(255, 255, 255, 200), width=3)                                # shine
+    im.save(OUT + 'PitGoldfish.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1973,5 +1993,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()
