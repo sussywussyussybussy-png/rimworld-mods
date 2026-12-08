@@ -23,6 +23,8 @@
 //    near it ("*the lights go out*", a message the first time, toldEclipse). But the first diver ever to finish their
 //    looks in the dark charts the thirteenth constellation, the Shark's Shadow, seen at no other time: a letter, a
 //    great deal of Intellectual, and its chart. It does not count among the twelve (Charted()).
+//  - DINING UNDER THE DROWNED STARS (round 675, Dining, from SushiBar's review): a star lamp in the bar's room at night,
+//    and three or more different star charts set out within the bar's reach, each add to the stars; both, a planetarium.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -89,6 +91,52 @@ namespace OpenSeas
                 if (astro != null) Helped(p, astro, map, mem, night);
                 Chart(p, scope, map);
             }
+        }
+
+        // DINING UNDER THE DROWNED STARS (round 675), from the sushi bar's review: a star lamp in the bar's room at night
+        // (+0.15, +0.25 once all twelve show), and star charts set out within the bar's reach, three or more different
+        // constellations (+0.1, a little more for each beyond three, up to +0.25). Both together, a "planetarium" line.
+        public static float Dining(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            float stars = 0f;
+            bool lamp = false;
+            ThingDef lampDef = DefDatabase<ThingDef>.GetNamedSilentFail(LampDef);
+            Room room = bar.GetRoom();
+            if (lampDef != null && room != null && !room.PsychologicallyOutdoors && PitBiomes.NightNow())
+            {
+                List<Thing> lamps = bar.Map.listerThings.ThingsOfDef(lampDef);
+                for (int i = 0; i < lamps.Count; i++) if (lamps[i].Spawned && lamps[i].GetRoom() == room) { lamp = true; break; }
+            }
+            var seen = new List<string>();
+            ThingDef chartDef = DefDatabase<ThingDef>.GetNamedSilentFail(ChartDef);
+            if (chartDef != null)
+            {
+                List<Thing> charts = bar.Map.listerThings.ThingsOfDef(chartDef);
+                for (int i = 0; i < charts.Count; i++)
+                {
+                    if (!charts[i].Spawned || !charts[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                    CompPitStarChart c = charts[i].TryGetComp<CompPitStarChart>();
+                    if (c != null && !c.constellation.NullOrEmpty() && !seen.Contains(c.constellation)) seen.Add(c.constellation);
+                }
+            }
+            bool wall = seen.Count >= 3;
+            if (lamp && wall)
+            {
+                why += ", and they dined in a planetarium: the drowned stars turning on the ceiling, and the charts of them (" + seen.Count + ") set out to find them by";
+                return Building_PitStarLamp.Stage() == 2 ? 0.45f : 0.35f;
+            }
+            if (lamp)
+            {
+                why += Building_PitStarLamp.Stage() == 2 ? ", under all twelve drowned constellations turning slowly on the ceiling" : ", under little drowned stars thrown on the ceiling by a lamp";
+                stars += Building_PitStarLamp.Stage() == 2 ? 0.25f : 0.15f;
+            }
+            if (wall)
+            {
+                why += ", with star charts to pore over between courses, " + seen.Count + " constellations nobody had heard of";
+                stars += Math.Min(0.25f, 0.1f + 0.05f * (seen.Count - 3));
+            }
+            return stars;
         }
 
         // THE ECLIPSE (round 674): an eclipse shark within EclipseRange of the telescope blots out the floor's lights.

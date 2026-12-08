@@ -508,6 +508,8 @@ What it means for the build:
 - A comet eel crossing the observatory once a season, a "comet" letter, and a chart of its path.
 - A comet eel crossing the observatory once a season: a "comet" letter, and a diver who sees it pass makes a wish (a random good thing at home).
 - Killing an eclipse shark mid-eclipse: every light in the floor comes on at once, brighter than ever, and the whole layer is lit for an hour.
+- A "constellation platter" on the bar's menu: thirteen pieces laid out in the Shark's Shadow, served only on a clear night.
+- The comet eel: once a season it crosses the observatory, and a diver who sees it makes a wish.
 
 ## Done
 
@@ -1393,3 +1395,7 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 ### Round 674, The eclipse and the Shark's Shadow
 - The eclipse (PitStars.cs): an eclipse shark within ten cells of a telescope in the drowned observatory puts the floor's lights out under it, and nothing can be charted near it ("*the lights go out*"; a message the first time, PitMapMemory.toldEclipse).
 - The thirteenth constellation: the first diver ever to keep looking through their looks in the dark sees the few lights the shark's shadow leaves, and charts "the Shark's Shadow", seen at no other time: a letter ("A thirteenth constellation"), 4000 Intellectual, the charted thought and its star chart. Charted once per colony; it does not count among the twelve (PitStars.Charted(), now used by the "N of 12" message and the star lamp). The star lamp shows it, very faint, once known.
+
+### Round 675, Dining under the drowned stars
+- Dining under the drowned stars (PitStars.Dining, hooked into SushiBar's review after the tick crab timer): a star lamp in the bar's room at night adds +0.15 stars (+0.25 once all twelve constellations show), "under little drowned stars thrown on the ceiling by a lamp"; star charts of three or more different constellations set out within the bar's reach add +0.1, and a little more for each beyond three (up to +0.25), "star charts to pore over between courses". Both together make a planetarium: +0.35, or +0.45 with all twelve.
+- CookingBacklog.md's state note: round 675, free ErrorOnce ids from 81224067.
