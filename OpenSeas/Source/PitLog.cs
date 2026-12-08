@@ -169,11 +169,36 @@ namespace OpenSeas
 
         public override Vector2 InitialSize { get { return new Vector2(720f, 760f); } }
 
-        string Name(string defName, PitLog log)
+        // A seen creature: its name and what it does (round 570). An unseen one in a place already visited: a hint.
+        string Name(string defName, PitLog log, bool visited)
         {
-            if (log == null || !log.Seen(defName)) return "???";
             ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            return d == null ? defName : d.label;
+            bool hunts = PitCreatures.Sight(defName, false) > 0f || PitCreatures.Sight(defName, true) > 0f;
+            if (log == null || !log.Seen(defName))
+            {
+                if (!visited || d == null) return "???";
+                FishInfo fi = FishKinds.OfFish(d);
+                float size = fi != null ? fi.size : 0.5f;
+                string what = size < 0.3f ? "something small" : size < 1.2f ? "something" : size < 2.5f ? "something big" : "something huge";
+                return "??? (" + what + (hunts ? ", and it hunts" : "") + ")";
+            }
+            var notes = new List<string>();
+            string[] diet;
+            if (PitHunt.Diets.TryGetValue(defName, out diet))
+                notes.Add(diet[0] == "hunting" ? "eats small fish" : diet[0].Replace("eating ", "eats ").Replace("hunting ", "hunts ").Replace("cracking ", "cracks "));
+            if (Array.IndexOf(PitAmbush.Ambushers, defName) >= 0) notes.Add("lies in wait");
+            if (hunts) notes.Add("hunts divers");
+            if (Array.IndexOf(PitHunt.Scavengers, defName) >= 0) notes.Add("comes to carcasses");
+            string label = d == null ? defName : d.label;
+            return notes.Count == 0 ? label : label + " (" + string.Join(", ", notes.ToArray()) + ")";
+        }
+
+        bool Visited(PitBiome b, PitLog log)
+        {
+            if (log == null) return false;
+            for (int i = 0; i < b.day.Length; i++) if (log.Seen(b.day[i])) return true;
+            for (int i = 0; i < b.night.Length; i++) if (log.Seen(b.night[i])) return true;
+            return false;
         }
 
         string Build()
@@ -185,6 +210,7 @@ namespace OpenSeas
             var sb = new StringBuilder();
             sb.AppendLine(n + " of " + all.Count + " creatures seen." + (log != null && log.deepest > 0 ? " Deepest layer reached: " + CesspitLayers.Label(log.deepest) + "." : ""));
             sb.AppendLine("Each layer is a different place in each season, and its life changes at dusk and at dawn.");
+            sb.AppendLine("Where a place has been visited, what is still to be seen there is hinted at.");
             for (int depth = 1; depth <= CesspitLayers.Unbottom; depth++)
             {
                 sb.AppendLine();
@@ -195,8 +221,9 @@ namespace OpenSeas
                     if (b == null) continue;
                     var day = new List<string>();
                     var night = new List<string>();
-                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log));
-                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log));
+                    bool been = Visited(b, log);
+                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log, been));
+                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log, been));
                     sb.AppendLine("  " + PitBiomes.SeasonName(s).CapitalizeFirst() + ", " + b.name + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));
@@ -212,8 +239,9 @@ namespace OpenSeas
                     PitBiome b = st[k];
                     var day = new List<string>();
                     var night = new List<string>();
-                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log));
-                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log));
+                    bool been = Visited(b, log);
+                    for (int i = 0; i < b.day.Length; i++) day.Add(Name(b.day[i], log, been));
+                    for (int i = 0; i < b.night.Length; i++) night.Add(Name(b.night[i], log, been));
                     sb.AppendLine("  " + b.name.CapitalizeFirst() + ":");
                     sb.AppendLine("      by day: " + string.Join(", ", day.ToArray()));
                     sb.AppendLine("      at night: " + string.Join(", ", night.ToArray()));

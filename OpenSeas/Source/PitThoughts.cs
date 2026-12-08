@@ -4,6 +4,7 @@
 //    squid, the sperm whale, the star whale, the mourning whale, the megalodon, the unbottom wyrm, the liopleurodon);
 //  - giants fighting (PitHunt.Rivals): everyone within 25 cells when it starts;
 //  - ambushed (PitAmbush.Strike, when stunned) and a lamprey drinking from them (PitLamprey) (bad).
+//  - knowing the deep (round 570): once the pit log is half filled in, divers on a layer feel at home there.
 // Memories, one of each at a time (stackLimit 1). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,19 @@ namespace OpenSeas
         {
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             if (ours.Count == 0) return;
+            // half the pit log filled in: divers who know the deep feel it (round 570)
+            if (Find.TickManager.TicksGame % 2500 < 250 && CesspitLayers.DepthOf(map) >= 1)
+            {
+                PitLog log = PitLog.Get;
+                if (log != null)
+                {
+                    List<string> every = PitLog.AllCreatures();
+                    int seen = 0;
+                    for (int i = 0; i < every.Count; i++) if (log.Seen(every[i])) seen++;
+                    if (every.Count > 0 && seen * 2 >= every.Count)
+                        for (int i = 0; i < ours.Count; i++) Give(ours[i], "OS_PitThought_KnowsDeep");
+                }
+            }
             bool night = PitBiomes.NightNow();
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)

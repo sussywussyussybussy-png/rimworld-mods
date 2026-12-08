@@ -353,6 +353,18 @@
 
   <!-- ============================================================ moods from the deep (PitThoughts.cs, round 568) -->
   <ThoughtDef>
+    <defName>OS_PitThought_KnowsDeep</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>knows the deep</label>
+        <description>Half of what lives down here, we have seen and written down. I know what that shape is, and what that light means. The deep is not strange to me any more; it is just very, very deep.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_WhaleSong</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

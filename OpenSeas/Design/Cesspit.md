@@ -254,7 +254,6 @@ What it means for the build:
 - The dust bear survives being killed once: it curls up dry, and comes back a day later unless it is butchered.
 - Pilotfish schools as an omen: when a school is seen on the leviathan's road by day, the leviathan passes that night for sure.
 - The pit log as a real book on a shelf of the pit bar, readable by diners for a mood bonus; the more filled in, the bigger.
-- A hint in the log for unseen creatures once their biome has been visited: "something with long legs, at night".
 - More strata: a drowned library, a garden of glass flowers, an upside-down reef on a ceiling, a field of old diving bells.
 - The drowned hall's statues: one of them is sometimes a diver from the colony's own past dives who never came up, with their gear on it.
 - The ink squid's marks could be read with the Pit Log if enough of them have been seen.
@@ -276,7 +275,6 @@ What it means for the build:
 - Pumice puffer as a cooking risk: a dish of it made by a cook below skill 10 has a chance of food poisoning for everyone who eats it.
 - A man o' war float as a lamp: a pit bar lamp made from a dried float, blue light.
 - A carcass picked over by scavengers becomes a whale fall in small: bones that stay on the layer and grow bone-eating worms.
-- Diets in the Pit Log: once a diver has seen a creature eat, its log entry says what it eats.
 - A diver can bait scavengers away from a carcass they want to butcher by leaving a smaller fish nearby.
 - Garibaldi patches: the floor round a garibaldi is red weed; other fish avoid it.
 - A cookiecutter bite leaves a round scar: a permanent cosmetic hediff ("cookiecutter scar") and a small "survived the pit" mood once.
@@ -284,9 +282,10 @@ What it means for the build:
 - Snow crab march: at night the snow crabs all walk the same way across the ice grotto, toward one edge, and are gone by dawn.
 - A harp seal pup as a pet: a diver can tame a pup on the ice ledges (a small chance), and it follows them up.
 - The beating heart stratum is unsettling: a small bad mood ("the floor beats") for anyone who spends an hour there.
-- Divers who have filled in half the Pit Log get a lasting trait-like thought, "knows the deep", +3 while diving.
 - Lanternfish oil: a stack of lanternfish rendered at the pit bar gives a lamp oil that fuels a blue-light lamp.
 - The whale fall as a living place: every few days on the layer, the mourning whale's bones have fewer squat lobsters and more bone-eating worms, then the reverse.
+- The Pit Log by biome page: a tab per layer with the biome's description and a little picture of each seen creature (its texture), instead of one long text.
+- A bounty board at the pit bar: Bank asks for a creature not yet in the Pit Log, and pays when a diver logs it.
 
 ## Done
 
@@ -658,3 +657,9 @@ Thirds for the whale fall, the sulphur springs and the glowing curtain: every bi
 The whale fall: squat lobsters (small white folded-up lobsters swarming over the bones by day) and rattails (big-headed grey fish that come to the carcass at night in slow lines; also scavengers now).
 The sulphur springs: sulphur octopuses (small white, almost blind octopuses that hunt shrimp in the crusts by day) and eelpouts (pink frog-faced eel-like fish lying between the hot and cold water at night).
 The glowing curtain: lanternfish (small silver fish with rows of lights, in clouds by day) and stoplight loosejaws (black fish with a floorless jaw and a red eye light that hunt divers at night; 4 cells by day, 7 at night).
+
+### Round 570, The Pit Log knows more: hints, notes, knowing the deep
+The Pit Log knows more (PitLog.cs, Window_PitLog):
+Hints: in a place where at least one creature has been seen, each one not yet seen is shown as a hint instead of a bare "???": "??? (something small)", "??? (something)", "??? (something big)", "??? (something huge)", with ", and it hunts" for the hunters.
+Notes: a seen creature's entry says what it does: what it eats (diets: "eats jellies", "hunts belugas", "cracks shells", "hunts squid", "eats small fish"), "lies in wait" (the ambushers), "hunts divers", "comes to carcasses" (the scavengers).
+Knows the deep (PitThoughts.cs): once the Pit Log is half filled in, every diver on a layer has "knows the deep" (+3), refreshed every game hour.
