@@ -253,6 +253,7 @@ namespace OpenSeas
         public bool glazed;             // MISO-GLAZED FISH: brushed with miso as it grilled
         public bool restless;           // THE MIMIC ON THE PLATE: cut from a fish that heals itself, or a phantom
         public bool inked;              // INK: made black with squid ink
+        public string madeOn;           // CARD IN THE CASE (DisplayCase.cs): the day it was cooked, as written on the card; null on old dishes
         public int grade = FishGrade.Ordinary;  // the specimens it was made of, when that is worth telling: trash, prize or legendary (FishGrade.cs)
 
         public override void PostExposeData()
@@ -270,6 +271,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref glazed, "osGlazed");
             Scribe_Values.Look(ref restless, "osRestless");
             Scribe_Values.Look(ref inked, "osInked");
+            Scribe_Values.Look(ref madeOn, "osMadeOn");
         }
 
         // A named dish says so wherever it is labelled.
@@ -292,7 +294,7 @@ namespace OpenSeas
         {
             base.PostSplitOff(piece);
             CompDish o = piece == null ? null : piece.TryGetComp<CompDish>();
-            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; }
+            if (o != null) { o.fish = fish; o.live = live; o.name = name; o.cook = cook; o.grade = grade; o.age = age; o.boat = boat; o.released = released; o.glazed = glazed; o.restless = restless; o.inked = inked; o.madeOn = madeOn; }
         }
 
         // FRESHNESS ON THE PLATE: a stack is as fresh as the oldest plate put on it, and live only if all were.
@@ -544,7 +546,7 @@ namespace OpenSeas
                 }
                 if (t != null)
                 {
-                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) made.madeBy = cook.LabelShort; try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } } }
+                    try { Dishes.Judge(t, ingredients, cook == null ? null : cook.MapHeld); if (Dishes.IsDish(t.def)) { dish = true; Building_SushiBar.SteadyDish(t, cook); Signed(t, cook); CompDish made = t.TryGetComp<CompDish>(); if (made != null && cook != null) { made.madeBy = cook.LabelShort; try { if (cook.MapHeld != null) made.madeOn = "day " + (GenLocalDate.DayOfYear(cook.MapHeld) + 1) + " of the year " + GenLocalDate.Year(cook.MapHeld); } catch (Exception) { } } try { if (made != null) Grudge.Cooked(made.fish, cook); } catch (Exception ge) { Log.ErrorOnce("[Open Seas] the grudge's count: " + ge, 81223812); } } }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] judging a dish: " + e, 81223361); }
                     try { HouseLabel.Mark(t, cook == null ? null : cook.MapHeld); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the house label: " + e, 81223528); }

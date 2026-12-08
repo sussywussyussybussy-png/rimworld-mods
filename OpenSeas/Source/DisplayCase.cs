@@ -5,6 +5,11 @@
 // Only the best case near a bar counts. "Take the plate out" sets it down beside the case again, to be sold
 // or eaten like any other; breaking or moving the case does the same. The plate is drawn inside the glass by
 // the bar's map component. The plate is taken and put back at once, with nobody carrying it.
+//
+// CARD IN THE CASE (Card; CompDish.madeBy, madeOn; ThoughtWorker_PlateOnShow, OS_PlateOnShow). A small card stands
+// in the case beside the plate, with who cooked it and the day it was cooked (the inspect pane reads it out; an
+// old plate's card says only what it is). While a plate of theirs is on show in a case on the map, the cook has a
+// small lift in mood: their work is where everyone can see it.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -127,15 +132,48 @@ namespace OpenSeas
             }
         }
 
+        // CARD IN THE CASE
+        public static string CookOf(Thing t)
+        {
+            CompDish d = t == null ? null : t.TryGetComp<CompDish>();
+            return d == null ? null : d.madeBy;
+        }
+        static string Card(Thing t)
+        {
+            CompDish d = t.TryGetComp<CompDish>();
+            if (d == null || d.madeBy.NullOrEmpty()) return "The card says: " + t.LabelNoCount + ".";
+            return "The card says: " + t.LabelNoCount + ", cooked by " + d.madeBy + (d.madeOn.NullOrEmpty() ? "." : ", " + d.madeOn + ".");
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
             Thing t = Shown;
             string line;
             if (t == null) line = "Empty.";
-            else line = "On show: " + t.LabelCap + " (seats fill " + (Rank * 3) + "% faster).";
+            else line = "On show: " + t.LabelCap + " (seats fill " + (Rank * 3) + "% faster).\n" + Card(t);
             if (Bar() == null) line += "\nNo sushi bar within six cells.";
             return b.NullOrEmpty() ? line : b + "\n" + line;
+        }
+    }
+
+    // CARD IN THE CASE: the cook whose plate is on show in a case on their map
+    public class ThoughtWorker_PlateOnShow : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Map == null || !p.IsColonist) return ThoughtState.Inactive;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_DisplayCase.DefName);
+            if (def == null) return ThoughtState.Inactive;
+            List<Thing> all = p.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_DisplayCase c = all[i] as Building_DisplayCase;
+                if (c == null) continue;
+                string by = Building_DisplayCase.CookOf(c.Shown);
+                if (!by.NullOrEmpty() && by == p.LabelShort) return ThoughtState.ActiveDefault;
+            }
+            return ThoughtState.Inactive;
         }
     }
 }

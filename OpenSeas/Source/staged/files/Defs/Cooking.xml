@@ -7600,4 +7600,18 @@ Aged sake is worth more than twice the plain, and the closing drink at a sushi b
     </stages>
   </ThoughtDef>
 
+  <!-- CARD IN THE CASE (DisplayCase.cs, ThoughtWorker_PlateOnShow): a plate of theirs is on show in a display case. -->
+  <ThoughtDef>
+    <defName>OS_PlateOnShow</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>OpenSeas.ThoughtWorker_PlateOnShow</workerClass>
+    <stages>
+      <li>
+        <label>my plate is on show</label>
+        <description>There is a plate of mine behind the glass by the bar, with my name on the card. Everyone who comes in sees it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
