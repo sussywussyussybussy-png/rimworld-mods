@@ -538,6 +538,8 @@ What it means for the build:
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
 - Round 689, the nursery's last: every cradle rocked in one dive, and the nursery's ceiling of painted ducks and boats comes alive and sails away.
 - A rocking horse in the nursery: a diver who climbs on rocks every cradle in the room with it.
+- The sea's post office (690): pigeonholes to the ceiling, letters to the drowned in bottles, a postmaster crab, and answers that come back.
+- Rocking horse: a diver who climbs on rocks every cradle in the room at once (perhaps when the nursery is revisited).
 
 ## Done
 
@@ -1482,3 +1484,8 @@ The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three i
 
 ### Round 688, Rocked to sleep
 - Rocked to sleep (PitNursery.Settle): by day, a diver who rocks a drowned nursery cradle (two looks) with a cloud of cradle fry over it (three or more within five cells) lulls them: they come down into the cradle and go to sleep on the faded blanket, and the diver lifts the whole sleeping catch out at once, two cradle fry for each fish in the cloud ("*shh*", a message). The fry are gone from the water, and the cradle is spent for the dive (rocked). A gentle way to fish the nursery.
+
+### Round 689, The nursery sleeps
+- The nursery sleeps (PitNursery.Sleeps), the nursery's last round: once ever (PitLog.nurseryAsleep), when twelve cradles (or all there are) have been rocked in one dive, by the lullaby at night or by rocking cradle fry to sleep by day, every cradle stops, the eels stop humming, and the painted ducks and boats on the ceiling come loose and sail away up into the dark: a letter, "The nursery sleeps". Every colonist on every map: "the drowned nursery sleeps" (+3, three days).
+- The painted toy boat (OS_PitToyBoat), found under the blanket in the last cradle: red and white with a blue stripe and a cloth sail. Once a day a colonist sails it along the floor at home (CompUseEffect_PitToyBoat, CompPitToyBoat), and everyone awake within ten cells gains recreation (+30%). Beauty 8.
+- CookingBacklog.md's state note: the nursery is finished; the sea's post office is next, at round 690.

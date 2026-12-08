@@ -1354,6 +1354,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_NurserySleeps</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the drowned nursery sleeps</label>
+        <description>They rocked every cradle down there, and now they've all stopped, and the painted ducks sailed off the ceiling. Whoever those cradles were waiting for, I think they can rest now. So can I.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -9622,6 +9634,42 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <compClass>OpenSeas.CompUseEffect_PitRattle</compClass>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
+  <!-- round 689: the painted wooden boat from the last cradle (PitNursery) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitToyBoat</defName>
+    <label>painted toy boat</label>
+    <description>A little wooden boat, a child's toy, painted red and white with a blue stripe and a cloth sail, found under the blanket in the last cradle of the drowned nursery, the night the whole nursery went to sleep.\n\nOnce a day a colonist can sail it along the floor, making the noises, and everyone awake nearby stops to watch and enjoys it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitToyBoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitToyBoat" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Sail the toy boat along the floor</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitToyBoat</compClass>
+      </li>
     </comps>
   </ThingDef>
 

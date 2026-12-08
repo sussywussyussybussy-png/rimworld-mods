@@ -1763,6 +1763,23 @@ def rattle():
     im.save(OUT + 'PitRattle.png')
 
 
+def toyboat():
+    # round 689: a little wooden boat, red hull with a white top and a blue stripe, a mast and a cloth sail, side on
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    hull = [(14, 74), (114, 74), (98, 104), (30, 104)]
+    d.polygon(hull, fill=(200, 60, 50, 255))
+    d.polygon([(14, 74), (114, 74), (110, 82), (18, 82)], fill=(240, 236, 226, 255))                      # the white top
+    d.line([(22, 90), (106, 90)], fill=(70, 110, 190, 255), width=4)                                     # the blue stripe
+    d.line(hull + [hull[0]], fill=OUTLINE, width=4)
+    d.line([(64, 74), (64, 16)], fill=(150, 104, 64, 255), width=5)                                       # the mast
+    d.line([(64, 74), (64, 16)], fill=OUTLINE, width=1)
+    d.polygon([(68, 20), (68, 68), (104, 66)], fill=(244, 240, 228, 255), outline=OUTLINE)               # the sail
+    d.line([(68, 20), (68, 68), (104, 66), (68, 20)], fill=OUTLINE, width=3)
+    d.polygon([(62, 16), (62, 26), (48, 21)], fill=(236, 200, 90, 255), outline=OUTLINE)                 # a little flag
+    im.save(OUT + 'PitToyBoat.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1791,5 +1808,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'intervalice', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

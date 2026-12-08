@@ -32,6 +32,10 @@
 //  - ROCKED TO SLEEP (round 688, Settle). By day, a diver rocking a cradle (two looks) with three or more cradle fry
 //    within five cells lulls them down into it, asleep, and lifts the whole catch out at once: two fish for each fry
 //    (the fry are gone from the water). The cradle is spent for the dive.
+//  - THE NURSERY SLEEPS (round 689, Sleeps). Once ever (PitLog.nurseryAsleep), when twelve cradles (or all there are)
+//    have been rocked in one dive, by lullaby or by fry: every cradle stops, the painted ceiling sails away, a letter,
+//    every colonist "the drowned nursery sleeps" (+3, three days), and a painted wooden boat (OS_PitToyBoat): sailed
+//    along the floor at home once a day, everyone awake within ten cells gains recreation.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -158,6 +162,59 @@ namespace OpenSeas
         }
     }
 
+    // the painted wooden boat from the last cradle (round 689): sailed along the floor at home, once a day, it makes
+    // everyone within Watch cells glad for a while (recreation)
+    public class CompPitToyBoat : ThingComp
+    {
+        public int last = -999999;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref last, "osToyBoatLast", -999999);
+        }
+
+        public bool Ready { get { return Find.TickManager.TicksGame - last >= GenDate.TicksPerDay; } }
+
+        public override string CompInspectStringExtra() { return Ready ? "Ready to sail." : "It has sailed today."; }
+    }
+
+    public class CompProperties_PitToyBoat : CompProperties { public CompProperties_PitToyBoat() { compClass = typeof(CompPitToyBoat); } }
+
+    public class CompUseEffect_PitToyBoat : CompUseEffect
+    {
+        public const float Watch = 10f, Glad = 0.3f;
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            CompPitToyBoat b = parent.TryGetComp<CompPitToyBoat>();
+            if (b != null && !b.Ready) return "It has sailed already today.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                CompPitToyBoat b = parent.TryGetComp<CompPitToyBoat>();
+                if (b != null) b.last = Find.TickManager.TicksGame;
+                Map map = usedBy.MapHeld;
+                if (map == null) return;
+                int n = 0;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || !p.Position.InHorDistOf(usedBy.Position, Watch) || p.needs == null || p.needs.joy == null) continue;
+                    p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + Glad);
+                    n++;
+                }
+                MoteMaker.ThrowText(usedBy.DrawPos, map, "*whoosh, splash*", 3.5f);
+                Messages.Message(usedBy.LabelShort + " has sailed the little painted boat from the drowned nursery along the floor, making the noises, and " + (n <= 1 ? "had a lovely time." : "everyone near stopped to watch, and had a lovely time (" + n + " of them).") , new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the toy boat: " + e, 81224078); }
+        }
+    }
+
     public static class PitNursery
     {
         public const string Key = "Nursery", CradleDef = "OS_PitFeature_Cradle";
@@ -225,6 +282,13 @@ namespace OpenSeas
                 mem.rocking.Remove(p.thingIDNumber);
                 mem.rocked.Add(cradle.thingIDNumber);
                 Lullaby(p, cradle, map);
+            }
+            PitLog log = PitLog.Get;
+            if (log != null && !log.nurseryAsleep && mem.rocked.Count >= Math.Min(cradles.Count, AllCradles))
+            {
+                log.nurseryAsleep = true;
+                try { Sleeps(map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned nursery sleeps: " + e, 81224077); }
             }
         }
 
@@ -392,6 +456,24 @@ namespace OpenSeas
             }
             MoteMaker.ThrowText(cradle.DrawPos, map, "*shh*", 3f);
             Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle fry over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle fry.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE NURSERY SLEEPS (round 689): once, when twelve cradles (or all there are) have been rocked in one dive, the
+        // whole nursery goes still: every cradle stops, the eels stop humming, and the painted ducks and boats on the
+        // ceiling come loose and sail away up into the dark. A letter; every colonist "the drowned nursery sleeps" (+3,
+        // three days); and in the last cradle, under the blanket, a painted wooden boat (OS_PitToyBoat) to bring home.
+        public const int AllCradles = 12;
+        public const string BoatDef = "OS_PitToyBoat";
+
+        static void Sleeps(Map map)
+        {
+            foreach (Map m in Find.Maps)
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_NurserySleeps");
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) { by = p; break; }
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoatDef);
+            if (def != null && by != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), by.Position, map, ThingPlaceMode.Near);
+            Find.LetterStack.ReceiveLetter("The nursery sleeps", "Every cradle in the drowned nursery has been rocked, and now they have all stopped, at once, and the lullaby eels have stopped humming, and there is no sound at all down there.\n\nThen the painted ducks and boats on the ceiling came loose, one by one, and sailed away up into the dark, very slowly, the ducks in a line, the boats after them, until the ceiling was bare board.\n\nIn the last cradle, under the blanket, there was something after all: a little painted wooden boat, to bring home." + (by != null ? " " + by.LabelShort + " has it." : ""), LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
