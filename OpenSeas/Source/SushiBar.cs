@@ -1206,6 +1206,11 @@
 // With no shamisen by the bar the musician plays a battered one of their own, worth 15% (it used to be a
 // flat quarter for everybody). The inspect pane says which is being played.
 //
+// STREAK ON THE SIGN (StreakRunning, StreakDraw; SignDraw; BarMap.MapComponentOnGUI). While a bar's sell-out streak
+// (SELL-OUT STREAK) is alive (it sold out today or yesterday) and two days or more long, every signboard within six
+// cells of it has "sold out N days running" chalked over it, read from close to. Each day of the streak past the third
+// makes the sign draw a percent better, up to ten. The inspect pane's streak line says what it adds.
+//
 // LOST TICKET (ticketLost, ticketsLost; in QueueTidy and the seating). When a ticket holder's number is called
 // (NUMBERED TICKETS), one in twenty does not come back: they have lost the ticket, or forgotten what it was for. A note
 // says so ("Number up! ...nobody comes") and they wander off. The seat waits for them a minute (3600 ticks), then the
@@ -9645,7 +9650,7 @@ namespace OpenSeas
 
         public float SignDraw
         {
-            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : GateSign ? 1.04f : 1f) * (Painted ? 1.03f : 1f) : 1f; }
+            get { return house != null && BarProgress.SignNear(this) ? (1.15f + 0.02f * houseStreak) * (HappyCheap ? 1.05f : 1f) * (TwoSigns ? 1.08f : GateSign ? 1.04f : 1f) * (Painted ? 1.03f : 1f) * StreakDraw : 1f; }
         }
 
         // TWO SIGNS: two boards, and both a fish of the day in stock and a dish of the house to show.
@@ -9694,6 +9699,17 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] painted by hand: " + e, 81223880); }
         }
+        // STREAK ON THE SIGN
+        public int StreakRunning
+        {
+            get
+            {
+                if (!Spawned || soldStreak < 2 || soldOutDay < 0) return 0;
+                int day = GenLocalDate.DayOfYear(Map);
+                return soldOutDay == day || soldOutDay == (day + 59) % 60 ? soldStreak : 0;
+            }
+        }
+        public float StreakDraw { get { int s = StreakRunning; return s > 3 ? 1f + 0.01f * Mathf.Min(s - 3, 10) : 1f; } }
         public bool GateSign { get { return house != null && !TwoSigns && BarProgress.SignNear(this) && BarProgress.GateSign(this) != null; } }      // SIGN AT THE GATE
 
         // CHALKED PRICE
@@ -13023,7 +13039,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))
-                sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into)."));
+                sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));
             if (earlyStage == 2) sb.AppendLine("Queued early after yesterday's sell-out: " + earlySeated + " of " + earlyCount + " seated (all within the first hour doubles it).");
             else if (earlyStage == 1) sb.AppendLine("Sold out: people will be at the door an hour before the next opening.");
             if (LimitOn && Spawned) sb.AppendLine("Limited run: " + limitDef.label + ", " + limitN + " a day at a quarter more (" + (LimitGone ? "gone for today" : LimitLeft + " left today") + ").");
@@ -15636,6 +15652,15 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                         atOut.y = UI.screenHeight - atOut.y;
                         GenMapUI.DrawThingLabel(atOut, "sold out", new Color(1f, 0.5f, 0.4f));
                         under.z -= 0.25f;
+                    }
+                    int streak = near.StreakRunning;      // STREAK ON THE SIGN
+                    if (streak >= 2)
+                    {
+                        Vector3 over = sign.DrawPos;
+                        over.z += 0.6f;
+                        Vector2 atStreak = Find.Camera.WorldToScreenPoint(over) / Prefs.UIScale;
+                        atStreak.y = UI.screenHeight - atStreak.y;
+                        GenMapUI.DrawThingLabel(atStreak, "sold out " + streak + " days running", new Color(1f, 0.85f, 0.55f));
                     }
                     if (near.LimitOn)
                     {
