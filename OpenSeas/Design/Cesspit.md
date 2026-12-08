@@ -449,6 +449,9 @@ What it means for the build:
 - A hot spring for the colony: dug on the cesspit's beach, bath salts in it, a building that heals a little.
 - A towel ray brought home to the bar, handing out warm towels before the meal.
 - The bathhouse's lost-and-found: a basket by the door of the boiler room with one odd sock in it (an odd-sock eel's sock?), and returning a sock eel to it pairs them up.
+- A bath matron who climbs up the pipes and starts running the colony's hot spring, scrubbing anyone who sits in it.
+- Pour a bottle into the spring and it comes out in a pool far below in the bathhouse, for the next diver.
+- The steam eel surfacing in the spring at night.
 
 ## Done
 
@@ -1193,3 +1196,9 @@ By the furnace (within three steps) a diver warms through (hypothermia going, wa
 
 ### Round 646, The stoker
 The stoker (PitBath.Stoker, Hot; PitMapMemory.stokerNight, hotUntil): at three in the morning, if the boiler room has been found and a diver is awake within three steps of the furnace, the stoker comes, a huge sooty eel with a head like a coal shovel, and leaves them to stoke till dawn (a letter): 3000 Construction learned, "stoked the bathhouse furnace" (+4 for two days), and for the next day the pools run hotter and heal twice as fast. Once a night. The furnace's description hints at the hour.
+
+### Round 647, A hot spring on the beach
+- A hot spring the colony can build on the cesspit's beach (OS_PitHotSpring, 2x2, 40 stone and 6 bath salts, Joy tab, hidden until the cesspit is unlocked, beach sand only). It taps the drowned bathhouse's pipes.
+- Anyone standing in it heals a little every rare tick, loses their hypothermia, and gets "a hot spring on the beach" (+4). It also glows and gives off a little heat.
+- While a diver anywhere below has stoked the bathhouse furnace (hotUntil on any map), the spring runs hot and heals twice as fast; the inspect pane says so.
+- Once a day at noon the pipes cough and the spring burps up something that went down a bathhouse drain: coins, maybe a gold token, maybe bath salts, rarely a ring.

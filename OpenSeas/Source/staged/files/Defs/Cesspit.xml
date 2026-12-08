@@ -1080,6 +1080,18 @@
     </stages>
   </ThoughtDef>
   <ThoughtDef>
+    <defName>OS_PitThought_HotSpring</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hot spring on the beach</label>
+        <description>We built a hot spring on the beach and it is hot. The water comes up from the drowned bathhouse, far below, and it smells of soap and old tiles. I sat in it till my fingers wrinkled.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_GiantsFight</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
@@ -3131,6 +3143,54 @@
     </placeWorkers>
   </ThingDef>
 
+
+  <!-- round 647: a hot spring on the beach, on the drowned bathhouse's pipes (PitBath.cs, Building_PitHotSpring) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHotSpring</defName>
+    <label>pit hot spring</label>
+    <description>A round pool sunk in the cesspit's beach, lined with stone and packed with bath salts, over a crack where the drowned bathhouse's pipes come up. The water is hot and smells of soap and old tiles. It can be built only on the cesspit's beach.\n\nAnyone standing in it has their wounds close a little every few seconds, their cold go, and feels wonderful. While somebody down in the drowned bathhouse has stoked its furnace, the spring runs hot too and heals twice as fast. And about midday, once a day, the pipes cough and the spring burps up something that went down a bathhouse drain.</description>
+    <thingClass>OpenSeas.Building_PitHotSpring</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHotSpring</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <size>(2,2)</size>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <costList>
+      <OS_PitBathSalts>6</OS_PitBathSalts>
+    </costList>
+    <designationCategory>Joy</designationCategory>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,170,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>4</heatPerSecond>
+        <heatPushMaxTemperature>30</heatPushMaxTemperature>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>OpenSeas.PlaceWorker_CesspitBeach</li>
+    </placeWorkers>
+  </ThingDef>
 
   <!-- ============================================================ the cesspit's creatures that are not fish (PitCreatures.cs) -->
 

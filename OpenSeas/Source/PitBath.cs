@@ -36,6 +36,13 @@
 //    them, puts the shovel in their hands, and goes back into the pipe, and they stoke till dawn: a good deal of
 //    Construction learned, "stoked the bathhouse furnace" (+4), and for the next day the pools run hotter: they heal
 //    twice as fast (PitMapMemory.hotUntil). Once a night (stokerNight).
+//  - THE HOT SPRING (round 647, Building_PitHotSpring). Up top, the colony can build a hot spring on the cesspit's beach
+//    (OS_PitHotSpring, 2x2, stone and six handfuls of bath salts, only on the beach's sand): it taps the same pipes. Anyone
+//    standing in it (every rare tick) has their wounds close a little, their cold go, and feels it (+4, "a hot spring on
+//    the beach"). While somebody down in the drowned bathhouse has stoked the furnace (hotUntil, on any layer) the spring
+//    runs hot too, and heals twice as fast. And once a day, about midday, the pipes cough, and the spring burps up
+//    something that went down a bathhouse drain: a few coins, a gold token, a handful of bath salts, and once in a while a
+//    ring (a message, with the spring in it).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -347,6 +354,99 @@ namespace OpenSeas
             if (usedBy.needs.rest != null) usedBy.needs.rest.CurLevel = Math.Min(1f, usedBy.needs.rest.CurLevel + 0.1f);
             PitThoughts.Give(usedBy, "OS_PitThought_SaltBath");
             MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "a long soak", 3f);
+        }
+    }
+
+    // a hot spring on the cesspit's beach, on the bathhouse's pipes (round 647)
+    public class Building_PitHotSpring : Building
+    {
+        public const float Warm = 0.08f;
+        int lastBurp = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastBurp, "osLastBurp", -1);
+        }
+
+        // somebody, somewhere below, has stoked the bathhouse furnace
+        public static bool Stoked()
+        {
+            int now = Find.TickManager.TicksGame;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                PitMapMemory mem = PitMapMemory.Of(maps[i]);
+                if (mem != null && now < mem.hotUntil) return true;
+            }
+            return false;
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string add = Stoked() ? "Running hot: somebody below has stoked the furnace." : "Warm, and steaming a little.";
+            return string.IsNullOrEmpty(s) ? add : s + "\n" + add;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                bool hot = Stoked();
+                CellRect rect = this.OccupiedRect();
+                IReadOnlyList<Pawn> ps = Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < ps.Count; i++)
+                {
+                    Pawn p = ps[i];
+                    if (p.Dead || !p.RaceProps.Humanlike || !rect.Contains(p.Position)) continue;
+                    var hurt = new List<Hediff_Injury>();
+                    p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+                    for (int k = 0; k < hurt.Count; k++)
+                        if (!hurt[k].IsPermanent() && hurt[k].Severity > 0f) hurt[k].Heal(hot ? Warm * 2f : Warm);
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { cold.Severity -= 0.1f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                    PitThoughts.Give(p, "OS_PitThought_HotSpring");
+                    if (Rand.Chance(0.2f)) MoteMaker.ThrowText(p.DrawPos, Map, hot ? "ahh, hot" : "ahh", 2f);
+                }
+                Burp();
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
+        }
+
+        // once a day, about midday, the pipes cough something up
+        void Burp()
+        {
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day == lastBurp || GenLocalDate.HourOfDay(Map) != 12) return;
+            lastBurp = day;
+            var found = new List<string>();
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = Rand.RangeInclusive(3, 12);
+            if (GenPlace.TryPlaceThing(silver, Position, Map, ThingPlaceMode.Near)) found.Add(silver.stackCount + " coins");
+            if (Rand.Chance(0.4f))
+            {
+                Thing gold = ThingMaker.MakeThing(ThingDefOf.Gold);
+                if (GenPlace.TryPlaceThing(gold, Position, Map, ThingPlaceMode.Near)) found.Add("a gold bathhouse token");
+            }
+            ThingDef salts = DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef);
+            if (salts != null && Rand.Chance(0.5f))
+            {
+                Thing h = ThingMaker.MakeThing(salts);
+                if (GenPlace.TryPlaceThing(h, Position, Map, ThingPlaceMode.Near)) found.Add("a handful of bath salts");
+            }
+            ThingDef ringDef = DefDatabase<ThingDef>.GetNamedSilentFail(Swallowed.RingName);
+            if (ringDef != null && Rand.Chance(0.08f))
+            {
+                Thing ring = ThingMaker.MakeThing(ringDef);
+                if (GenPlace.TryPlaceThing(ring, Position, Map, ThingPlaceMode.Near)) found.Add("a ring somebody lost in the bath");
+            }
+            if (found.Count == 0) return;
+            FleckMaker.WaterSplash(DrawPos, Map, 2f, 3f);
+            MoteMaker.ThrowText(DrawPos, Map, "blorp", 3f);
+            Messages.Message("The pipes under the hot spring have coughed, and the spring has burped up something that went down a drain in the drowned bathhouse: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }

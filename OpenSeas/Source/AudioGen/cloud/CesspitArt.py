@@ -1255,6 +1255,37 @@ def bathsalts():
     im.save(OUT + 'PitBathSalts.png')
 
 
+def hotspring():
+    # round 647: a hot spring sunk in the beach: rough grey stones round a steaming turquoise pool, white crusts of
+    # bath salts on the stones, a crack in the bottom where the bathhouse pipe comes up, and a brass tap sticking out
+    S = 256
+    rnd = random.Random(647)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy, r = 128, 132, 88
+    d.ellipse([cx - r - 22, cy - r - 18, cx + r + 22, cy + r + 18], fill=(214, 196, 150, 255))              # wet sand
+    for k in range(18):                                                                                     # the stones
+        a = k * math.pi * 2 / 18 + rnd.uniform(-0.08, 0.08)
+        x, y = cx + math.cos(a) * (r + 6), cy + math.sin(a) * (r + 4)
+        w = rnd.randint(15, 21)
+        d.ellipse([x - w, y - w * 0.8, x + w, y + w * 0.8], fill=(128 + rnd.randint(-14, 14),) * 3 + (255,), outline=OUTLINE, width=4)
+        if k % 3 == 0:
+            d.ellipse([x - 7, y - 6, x + 5, y + 2], fill=(244, 248, 244, 255))                            # salt crust
+    d.ellipse([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], fill=(70, 170, 175, 255), outline=(40, 90, 96, 255), width=4)
+    d.ellipse([cx - r + 24, cy - r + 24, cx + r - 24, cy + r - 24], fill=(110, 205, 200, 255))
+    d.line([(cx - 30, cy + 10), (cx - 10, cy + 4), (cx + 4, cy + 14), (cx + 26, cy + 8)], fill=(30, 60, 66, 255), width=5)    # the crack
+    for k in range(6):                                                                                      # bubbles
+        x, y = cx - 20 + rnd.randint(0, 40), cy - 6 + rnd.randint(0, 24)
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], outline=(230, 250, 248, 255), width=2)
+    d.rectangle([cx + r - 4, cy - 34, cx + r + 22, cy - 22], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)   # the brass tap
+    d.rectangle([cx + r - 8, cy - 40, cx + r + 2, cy - 16], fill=(200, 160, 70, 255), outline=OUTLINE, width=3)
+    steam = Image.new('RGBA', (S, S), (0, 0, 0, 0)); g = ImageDraw.Draw(steam)
+    for k in range(5):
+        x = cx - 60 + k * 30 + rnd.randint(-6, 6)
+        g.line([(x + math.sin(t * 0.5) * 9, cy + 20 - t * 11) for t in range(12)], fill=(255, 255, 255, 110), width=8)
+    im.alpha_composite(steam)
+    im.save(OUT + 'PitHotSpring.png')
+
+
 def picklejar():
     # round 609: a tall sealed jar from a drowned kitchen dresser, wax on the lid, a curled pale creature in green brine,
     # and a paper label in brown ink
@@ -1283,5 +1314,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

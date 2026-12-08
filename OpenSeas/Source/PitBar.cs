@@ -119,7 +119,7 @@ namespace OpenSeas
             try
             {
                 BuildableDef d = __instance.PlacingDef;
-                if (d != null && (d.defName == PitBar.BarDef || d.defName == PitBar.CounterDef) && !PitBar.Unlocked) __result = false;
+                if (d != null && (d.defName == PitBar.BarDef || d.defName == PitBar.CounterDef || d.defName == "OS_PitHotSpring") && !PitBar.Unlocked) __result = false;
             }
             catch { }
         }
