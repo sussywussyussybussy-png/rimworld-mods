@@ -117,6 +117,9 @@ What it means for the build:
     city, whale fall, brinicles; bloom, amber (the prehistoric), aurora; lava, tar, sulphur.
 19. **Landmarks per visit**: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. **Night below**: darker layers at night, things that glow, things that only come out then.
+    The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
+    is its own creatures, not the day's (no overlap except a rare few that are out at both), and the turnover at
+    dusk and dawn is quick (most of a layer changes within an hour or two of game time, still out of sight).
 21. **Seasons for layers 5 to 7 and the unbottom**, then **more layers**.
 
 ## Ideas (add to this every round)
