@@ -15,6 +15,12 @@
 //
 // A RARE ONE (round 596, PitFeast.RareAsk): when the bar's map has the meat of a cesspit rare in store, half the
 // time a reviewer asks for its sea specialty instead, and the booking letter says they have heard of it.
+//
+// THE IMPRESARIO (round 613, preset ImpresarioPreset; in Judge). A ninth pen, for "The Limelight", a paper about
+// shows. They ask for whatever the house is known for, and they judge the plate as a performance: a dish cracked open
+// at the table (the salt-baked pit catch, PitSalt) brings the house down; a live cut, music, and a creature from the
+// cesspit (better yet a rare one) all count; a plate on which nothing happens is the worst thing they can say. Older
+// saves get them from Fill, like any missing pen.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -144,8 +150,13 @@ namespace OpenSeas
                 bad = new[] { "Cold. Colder than the bottom.", "The fish forgot the sea before it reached me.", "I have eaten better at the bottom of the harbour, and I would know." },
                 mid = new[] { "It tasted of the shallows. Not the deep.", "It will be remembered by the tide, a little.", "A plate the sea would not send back. Nor keep." },
                 good = new[] { "The sea will remember this house.", "For a moment I was warm again.", "I will tell the deep about this. The deep will listen." } },
+            new Preset { title = "the impresario", paper = "The Limelight", asks = BestSeller, minRep = 20, weight = 8, harsh = 0.5f,
+                about = "They write about shows, and to them a dinner is one. They ask for what the house is known for and want something to happen at the table: a crust cracked open, a fish cut live, music, a creature with a story. A plate that just sits there is the worst thing they can say.",
+                bad = new[] { "Nothing happened. For an hour. I timed it.", "The fish gave the only performance, and it was dead.", "I have seen more theatre at a bus stop." },
+                mid = new[] { "A modest little matinee. It will close by spring.", "Some business at the table, not enough of it.", "Good bones. It wants a director." },
+                good = new[] { "They cracked it open at the table and the whole room gasped. Standing ovation.", "Dinner and a show, and the dinner was the show.", "I have booked again for the second night. One must see it twice." } },
         };
-        public const int DrownedPreset = 7;
+        public const int DrownedPreset = 7, ImpresarioPreset = 8;
         public static bool Drowned(Pawn p) { Reviewer r = Of(p); return r != null && r.preset == DrownedPreset; }
 
         // THE DROWNED REVIEWER: after a night of five stars the next rain or storm on a home map turns aside
@@ -561,6 +572,24 @@ namespace OpenSeas
                     if (beauty >= 2f) { s += 0.5f; why += ", in a handsome room"; }
                     if (d != null && d.hostReady) { s += 0.5f; why += ", received by a host already waiting"; }
                     else { s -= 0.5f; why += ", and nobody stood ready for them"; }
+                    break;
+                case 8:     // the impresario: what happens at the table
+                    {
+                        bool any = false;
+                        if (def != null && def.defName == PitSalt.Baked) { s += 1f; any = true; why += ", cracked open at the table, to a gasp"; }
+                        if (d != null && d.liveCut) { s += 0.75f; any = true; why += ", cut live before their eyes"; }
+                        if (bar.MusicNow) { s += 0.25f; any = true; why += ", with music"; }
+                        ThingDef c = null;
+                        try { c = PitFeast.CreatureOf(def); } catch (Exception) { }
+                        if (c != null)
+                        {
+                            any = true;
+                            bool rare = PitBiomes.IsRare(c.defName);
+                            s += rare ? 0.75f : 0.25f;
+                            why += rare ? ", of a rare creature from the bottom of the cesspit, which is a story in itself" : ", of a creature from the cesspit, with a story to it";
+                        }
+                        if (!any) { s -= 1f; why += ", and nothing happened"; }
+                    }
                     break;
                 case 6:     // the society columnist
                     {

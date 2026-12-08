@@ -347,6 +347,9 @@ What it means for the build:
 - Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
 - A reviewer who comes only for the cracking: a critic who judges a bar by its theatre, and gives a star for a dish cracked open at the table.
 - Wil and Wenna Draye: two pillars that stand together; heard one after the other, they argue, and the colony can say which one looked back first.
+- The impresario's encore: after a five-star night they book the bar for a show, and a crowd of their readers comes for one evening, all wanting the same dish cracked at the table.
+- A pit creature served still glowing (a veil jelly, a firefly squid) counts as theatre too.
+- Salt-baking a rare visitor: the crust keeps something of it, and the diner dreams of where it came from.
 
 ## Done
 
@@ -951,3 +954,8 @@ Each pillar speaks once (PitMapMemory.heard). The voice comes as a letter, the d
 ### Round 612, Salt-baked pit catch
 A new dish at the pit sushi counter: salt-baked pit catch (OS_PitSaltBaked, a CompDish dish like the general pit dishes, with its own plate art). Any cesspit creature baked whole in eight cathedral salt, Cooking 7; its bill takes every creature (PitImagine's general-dish filler now fills it too), and it is not hidden behind Bank's imaginings: the salt gates it.
 Whoever eats one has the crust cracked open at the table (+4 for a day), through PitFeast.Ate.
+
+### Round 613, The impresario
+A ninth reviewer, the impresario of The Limelight (Reviewers.cs, preset 8, with a header note): they ask for what the house is known for and judge the plate as a performance.
+A salt-baked pit catch cracked open at the table +1; a live cut +0.75; music +0.25; a creature from the cesspit +0.25, a rare one +0.75. A plate on which none of that happens is -1, "and nothing happened". Their own bad, middling and good lines.
+Older saves get the impresario from Fill, like any missing pen.
