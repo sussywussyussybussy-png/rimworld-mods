@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- WAGES (BarMoney.cs, Building_SushiBar.PayWages): the day's wage at the bar, paid at closing from the takings. -->
+  <ThoughtDef>
+    <defName>OS_BarWagePaid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>paid for my day at the bar</label>
+        <description>The bar paid me my wage tonight.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_BarWageUnpaid</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wage not paid</label>
+        <description>I worked the bar all day and there was no silver for my wage.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
