@@ -119,6 +119,7 @@ What it means for the build:
 24. **Thirds**: a third creature by day and by night for the biomes that feel thinnest, and the spring biomes' own extra life.
     Round 556: the drowned sky, the beating heart and the drowned hall now have two by day and two by night; the
     library, the glass garden and the field of bells are next, then the layers' thinnest biomes.
+    Round 557: the library, the glass garden and the field of bells too. Every stratum now has two of each.
 19. ~~**Landmarks per visit**~~ Done in round 537.: a wreck, an air pocket, a nest, a lair, a trench, rolled when a layer is made.
 20. ~~**Night below**~~ Done in round 538.: darker layers at night, things that glow, things that only come out then.
     The user confirmed (8 Dec): at night the day life is REPLACED by nocturnal life. So every biome's night roster
@@ -255,6 +256,9 @@ What it means for the build:
 - Pulse crabs really step on the beat: they only move on the heart's pulse, every few seconds, all together.
 - Plinth octopuses really hide: by night, one stands still beside a statue until a diver comes within two cells.
 - Mosaic fish uncover pictures: a floor cell they have cleaned shows an old mosaic, and a colonist who sees enough of them gets an inspiration.
+- Bell ringers really ring: a low bell sound at night on the field of bells, now and then, from wherever one is.
+- Light-eaters really darken the garden: at night a glass flower a light-eater has been beside stops glowing until dawn.
+- Glowing ink: the ink squid's and quillfish's work could give a pit ink item for a pit bar menu board.
 
 ## Done
 
@@ -541,3 +545,10 @@ Thirds for the first three strata: each now has two creatures by day and two by 
 The drowned sky: featherfins (sky-blue flying fish that glide in flocks by day) and rain jellies (grey jellies whose glowing threads hang down like rain at night).
 The beating heart: pulse crabs (red crabs that only take a step when the floor beats) and vein eels (blue-black eels that come up out of the floor at night and hunt divers).
 The drowned hall: mosaic fish (tiled little fish that nibble the floor clean by day) and plinth octopuses (grey octopuses that stand on empty plinths as statues at night and grab divers who walk past).
+
+### Round 557, Thirds: the library, the glass garden and the field of bells fill out
+Thirds for the other three strata, so every stratum below the unbottom now has two creatures by day and two by night.
+The drowned library: quillfish (thin dark fish with a pen-nib beak that trim the pages by day) and shelf morays (paper-coloured morays that hide behind the books and come out of the shelves at night to hunt divers).
+The glass garden: glass snails (clear-shelled snails that polish the flowers by day) and light-eaters (dark slugs with gold fronds that drink the light out of the flowers at night).
+The field of bells: rust stars (starfish that eat the rust off the bells by day) and bell ringers (huge bronze-green groupers that knock on the bells with their heads at night; they leave divers alone).
+Scratchpad tool addc.py now adds a batch of creatures to every file in one go, for the rounds to come.

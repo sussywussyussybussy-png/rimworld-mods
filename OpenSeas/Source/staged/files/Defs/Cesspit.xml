@@ -3768,6 +3768,78 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Quillfish</defName>
+    <label>quillfish</label>
+    <description>A thin dark fish with a beak like a pen's nib, black at the tip. It works along the drowned library's shelves by day, nibbling the edges of the pages, and leaves them neatly trimmed.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Quillfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShelfMoray</defName>
+    <label>shelf moray</label>
+    <description>A moray the colour of old paper, with brown blots on it like foxing, that lies behind the drowned library's books by day where nobody can see it, and comes out of the shelves at night for whatever is reading.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShelfMoray</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassSnail</defName>
+    <label>glass snail</label>
+    <description>A snail with a shell of clear glass and a pale pink foot, that grazes the glass garden's flowers by day. Where it has been, the glass is polished.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lighteater</defName>
+    <label>light-eater</label>
+    <description>A dark slug with soft gold fronds on its back, that goes from glass flower to glass flower at night and drinks the light out of each cup, so that the garden goes out in patches behind it. By morning the flowers are lit again.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lighteater</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RustStar</defName>
+    <label>rust star</label>
+    <description>A starfish the colour of rust that eats rust: the field of bells is covered in them by day, and the bells they have been over shine like new.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RustStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellRinger</defName>
+    <label>bell ringer</label>
+    <description>A huge bronze-green grouper with a head like a hammer, that goes from bell to bell at night and knocks on each one with its head, so that the whole field of bells rings slowly in the dark. Nobody knows why. It is not interested in divers.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellRinger</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">

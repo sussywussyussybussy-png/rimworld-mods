@@ -1390,6 +1390,14 @@ MOSAIC_FISH = dict(skin=C('2a5a8a'), belly=C('e8d8b0'), fin=C('c0602a'), stripes
 def pulsecrab_top(p): coralback_top(p, C('c83a4a'), C('8a1a2a'), False, C('f07a8a'))
 def plinthoct_top(p): lamplighter_top(p, C('9a968e'), C('c8c4bc'), False)
 
+# ---- thirds for the strata, part two (round 557)
+QUILLFISH = dict(skin=C('2a2e3e'), belly=C('d8d0b8'), fin=C('4a4e5e'), beak=C('d8c890'))
+SHELF_MORAY = dict(body=C('d8ccaa'), band=C('a07a4a'), crest=C('b8a884'), iris=C('302010'), spots=True)
+GLASS_SNAIL = dict(shell=C('e0f4ff', 150), foot=C('f4c0d0'), band=C('ffffff', 180))
+LIGHTEATER = dict(body=C('2a2430'), cerata=C('e0b040'), tip=C('fff0b0'), edge=C('6a5a7a'))
+RUST_STAR = dict(body=C('b0542a'), bump=C('e08a4a'))
+BELL_RINGER = dict(skin=C('4a5a3a'), belly=C('8a8a5a'), spots=C('b08840'))
+
 # defName: (top view, side view or None)
 ALL = {
     'Fish_Pit_CoralbackCrab': (coralback_top, None),
@@ -1510,6 +1518,12 @@ ALL = {
     'Fish_Pit_VeinEel': (lambda p: rimeserpent(p, False, **VEIN_EEL), lambda p: rimeserpent(p, True, **VEIN_EEL)),
     'Fish_Pit_MosaicFish': (lambda p: bonyfish_top(p, **MOSAIC_FISH), lambda p: bonyfish_side(p, **MOSAIC_FISH)),
     'Fish_Pit_PlinthOctopus': (plinthoct_top, None),
+    'Fish_Pit_Quillfish': (lambda p: bonyfish_top(p, **QUILLFISH), lambda p: bonyfish_side(p, **QUILLFISH)),
+    'Fish_Pit_ShelfMoray': (lambda p: rimeserpent(p, False, **SHELF_MORAY), lambda p: rimeserpent(p, True, **SHELF_MORAY)),
+    'Fish_Pit_GlassSnail': (lambda p: snail_top(p, **GLASS_SNAIL), lambda p: snail_side(p, **GLASS_SNAIL)),
+    'Fish_Pit_Lighteater': (lambda p: nudibranch_top(p, **LIGHTEATER), None),
+    'Fish_Pit_RustStar': (lambda p: star_top(p, **RUST_STAR), None),
+    'Fish_Pit_BellRinger': (lambda p: bonyfish_top(p, **BELL_RINGER), lambda p: bonyfish_side(p, **BELL_RINGER)),
 }
 
 def render(name):
