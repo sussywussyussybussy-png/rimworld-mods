@@ -8,11 +8,16 @@
 //    (thankedBy), finds the day book on the running board and reads an entry in it: a rescue the station made that
 //    nobody was ever thanked for, one of Rescues, one the colony has not read yet if any (PitLog.rescuesThanked). They
 //    say thank you, out loud, to the empty station. ThankJoy recreation and OS_PitThought_Thanked (+3).
+//  - DOWN THE POLE (round 951). The station counts a diver who has thanked a rescue (thankedBy) as one of the watch, and
+//    once a dive (poleSlid), when something hunting comes within PoleDanger of them, the watch's way out is theirs: they
+//    are down the brass pole and standing by the fire engine farthest from every hunter, as firemen are at their engines
+//    the moment the bell goes, so long as that engine is at least PoleClear from every hunter and they can get there.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -21,6 +26,7 @@ namespace OpenSeas
         public const string Key = "FireStation", EngineDef = "OS_PitFeature_FireEngine", Floor = "OS_PitFireStationTiles", WhaleDef = "Fish_Pit_EngineWhale";
         public const float Reach = 2f, ThankJoy = 0.15f;
         public const int EngineLooks = 2;
+        public const float PoleDanger = 8f, PoleClear = 15f;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -56,6 +62,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> engines = map.listerThings.ThingsOfDef(def);
             if (engines.Count == 0) return;
+            DownThePole(map, mem, engines);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -90,6 +97,55 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Thanked");
             MoteMaker.ThrowText(engine.DrawPos, map, "*thank you*", 5f);
             Messages.Message(p.LabelShort + " found the day book of the drowned fire station open on the running board of an engine, and read an entry in it, in a hurried hand: " + Who(i) + ", " + How(i) + ". Nobody ever thanked them for it. " + p.LabelShort + " said thank you, out loud, to the empty station." + (isNew ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- down the pole (round 951)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void DownThePole(Map map, PitMapMemory mem, List<Thing> engines)
+        {
+            if (mem.thankedBy.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !mem.thankedBy.Contains(p.thingIDNumber) || mem.poleSlid.Contains(p.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                bool danger = false;
+                for (int i = 0; i < hunters.Count; i++) if (hunters[i].Position.InHorDistOf(p.Position, PoleDanger)) { danger = true; break; }
+                if (!danger) continue;
+                try
+                {
+                    Thing best = null;
+                    float bestD = PoleClear * PoleClear;
+                    foreach (Thing e in engines)
+                    {
+                        float d = float.MaxValue;
+                        for (int i = 0; i < hunters.Count; i++) d = Math.Min(d, (hunters[i].Position - e.Position).LengthHorizontalSquared);
+                        if (d >= bestD) { bestD = d; best = e; }
+                    }
+                    if (best == null) continue;
+                    Pawn diver = p;
+                    Thing eng = best;
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomCellNear(eng.Position, map, 3, x => x.Standable(map) && !x.Fogged(map) && !eng.OccupiedRect().Contains(x) && diver.CanReach(x, PathEndMode.OnCell, Danger.Deadly), out to)) continue;
+                    mem.poleSlid.Add(p.thingIDNumber);
+                    FleckMaker.ThrowDustPuff(p.Position, map, 1f);
+                    p.Position = to;
+                    p.Notify_Teleported(true, true);
+                    FleckMaker.ThrowDustPuff(to, map, 1f);
+                    MoteMaker.ThrowText(eng.DrawPos, map, "*down the pole*", 4f);
+                    Messages.Message("Something came hunting for " + p.LabelShort + " in the drowned fire station, and the station, which has counted " + p.LabelShort + " one of the watch since they said thank you, did what the watch did when the bell went: " + p.LabelShort + " was down the brass pole in a moment and standing by the engine farthest from anything hunting, ready.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.DownThePole: " + e, 81224234); } catch { } }
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
