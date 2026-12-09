@@ -173,6 +173,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned town hall: " + e, 81224270); }
             try { PitGarage.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned motor garage: " + e, 81224277); }
+            try { PitBoatyard.Tick(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned boatyard: " + e, 81224284); }
             try { PitAmbush.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's ambushers: " + e, 81223970); }
             try { Rivals(); }

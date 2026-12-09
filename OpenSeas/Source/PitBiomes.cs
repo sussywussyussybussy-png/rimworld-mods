@@ -245,6 +245,8 @@ namespace OpenSeas
                 A("Fish_Pit_StampCrab", "Fish_Pit_BallotSnail", "Fish_Pit_BuntingJelly"), A("Fish_Pit_RibbonEel", "Fish_Pit_MinuteCuttle", "Fish_Pit_MayorShark")),
             new PitBiome(9, -1, "Garage", "the drowned motor garage", "A motor garage on the corner of the square, sunk whole: two petrol pumps on the forecourt with their glass globes still on top, a workshop with an inspection pit and a car still up on the ramp, stacks of tyres, a bench with the tools laid out, and on the office wall a job board of cards for cars booked in and never collected. Somewhere, very faintly, a spanner dropped on concrete.",
                 A("Fish_Pit_SpannerCrab", "Fish_Pit_SumpSnail", "Fish_Pit_InnerTubeJelly"), A("Fish_Pit_DipstickEel", "Fish_Pit_GoggleCuttle", "Fish_Pit_TowTruckShark")),
+            new PitBiome(9, -1, "Boatyard", "the drowned boatyard", "A boatyard at the top of the harbour, sunk whole: a slipway running down into the dark with an empty launching cradle on it, a shed with a half-built boat standing in her frames, a steam box for bending planks, ropes and blocks and tar pots, and along the shed wall a board of boats' names, painted and never launched. Somewhere, very faintly, a mallet on a chisel.",
+                A("Fish_Pit_CaulkingCrab", "Fish_Pit_TarSnail", "Fish_Pit_SailJelly"), A("Fish_Pit_KeelEel", "Fish_Pit_PlumbLineCuttle", "Fish_Pit_AdzeShark")),
             // ---- round 601: THE OPEN EYE, which is on no list: the colony goes there once, when it knows the whole of the
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
@@ -443,6 +445,7 @@ namespace OpenSeas
             { "Weather", "Fish_Pit_RainbowWhale" },
             { "TownHall", "Fish_Pit_ChainOfOfficeWhale" },
             { "Garage", "Fish_Pit_CharabancWhale" },
+            { "Boatyard", "Fish_Pit_FigureheadWhale" },
         };
 
         // The rare visitor of this place, or null.

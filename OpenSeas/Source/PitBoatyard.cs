@@ -1,0 +1,102 @@
+// THE DROWNED BOATYARD (round 1020), a stratum below the unbottom. A boatyard sunk whole at the top of the harbour: a
+// slipway running down into the dark with a launching cradle on it (OS_PitFeature_Slipway), a shed with a half-built
+// boat standing in its frames, a steam box for bending planks, ropes and blocks and tar pots, wide tarred planking
+// (OS_PitBoatyardPlanking), and along the shed wall a board of sixteen boats' names, painted and never launched. By day
+// caulking crabs, tar snails and sail jellies; at night keel eels, plumb-line cuttles, and the adze shark, which hunts.
+// Very rarely the figurehead whale.
+//  - A LAUNCH (round 1020). A diver who stands at a slipway (within Reach) LaunchLooks looks, once a dive each
+//    (launchedBy), reads one of Boats off the board, one the colony has not launched yet if any (PitLog.boatsLaunched),
+//    and launches it at last, down the slip and away into the dark, for whoever it was built for. LaunchJoy recreation
+//    and OS_PitThought_Launched (+3). The first boat the colony ever launches, the half-built boat in the shed creaks
+//    in its frames and moves an inch toward the slip. ErrorOnce 81224284 (the tick hook in PitHunt).
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitBoatyard
+    {
+        public const string Key = "Boatyard", SlipDef = "OS_PitFeature_Slipway", Floor = "OS_PitBoatyardPlanking", WhaleDef = "Fish_Pit_FigureheadWhale";
+        public const float Reach = 2.5f, LaunchJoy = 0.15f, WhaleReach = 6f;
+        public const int LaunchLooks = 2;
+
+        // "the boat's name|who it was built for": sixteen boats named and never launched.
+        public static readonly string[] Boats =
+        {
+            "Morning Star|a fisherman who had saved for her for eleven years",
+            "Little Agnes|a grandfather, for his granddaughter's first summer",
+            "Second Chance|a man whose first boat went down with all his nets",
+            "The Vicar's Folly|the vicar, who could not swim",
+            "Kittiwake|two sisters who meant to sail her round the point",
+            "Hope and Plenty|the crab fishermen, shared between three families",
+            "Brave Lass|the lifeboat crew, for practice",
+            "Never Again|a man who swore he would never build another, and did",
+            "Doris|nobody remembers who Doris was, but the name was painted on twice",
+            "The Harbour Master|the old harbour master, for his retirement",
+            "Gull|a boy who had painted the name on himself, crooked",
+            "Fair Exchange|a man who swapped his cottage for her",
+            "Mayflower|a couple who meant to go away in her, and never came back to say",
+            "Silver Darling|the herring men, for the autumn shoals",
+            "Patience|the boatbuilder's wife, who waited forty years for one of her own",
+            "the boat in the frames on the night the water came|nobody knows: her name board is blank, and the paint pot is open beside it"
+        };
+
+        public static string Name(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string ForWhom(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SlipDef);
+            if (def == null) return;
+            List<Thing> slips = map.listerThings.ThingsOfDef(def);
+            if (slips.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.launchedBy.Contains(p.thingIDNumber)) continue;
+                Thing t = Near(slips, p.Position, Reach);
+                if (t == null) { mem.slipNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.slipNear.TryGetValue(p.thingIDNumber, out n);
+                mem.slipNear[p.thingIDNumber] = ++n;
+                if (n < LaunchLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*the cradle creaks*", 3f); continue; }
+                mem.slipNear.Remove(p.thingIDNumber);
+                mem.launchedBy.Add(p.thingIDNumber);
+                Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a launch (round 1020)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Boats.Length; i++) if (log == null || !log.boatsLaunched.Contains(Name(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Boats.Length);
+        }
+
+        static void Launch(Pawn p, Thing slip, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool first = log != null && log.boatsLaunched.Count == 0;
+            bool isNew = log != null && !log.boatsLaunched.Contains(Name(i));
+            if (isNew) log.boatsLaunched.Add(Name(i));
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LaunchJoy;
+            PitThoughts.Give(p, "OS_PitThought_Launched");
+            MoteMaker.ThrowText(slip.DrawPos, map, "*down the slip she goes*", 5f);
+            Messages.Message(p.LabelShort + " read a name off the board on the shed wall of the drowned boatyard, painted on a boat that was built and never launched: " + Name(i) + ", built for " + ForWhom(i) + ". " + p.LabelShort + " knocked out the chocks, said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, launched at last." + (first ? " And in the shed, the half-built boat standing in her frames creaked all along her ribs and moved an inch toward the slip, as if she had been waiting her turn." : "") + (isNew ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

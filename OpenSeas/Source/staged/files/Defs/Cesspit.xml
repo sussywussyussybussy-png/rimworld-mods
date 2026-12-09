@@ -12355,6 +12355,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CaulkingCrab</defName>
+    <label>caulking crab</label>
+    <description>A tar-black crab blotched all over with pale tufts like oakum, that works along the seams of the half-built boats in the drowned boatyard by day, pressing oakum and tar into every gap with its claws.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CaulkingCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TarSnail</defName>
+    <label>tar snail</label>
+    <description>A snail with a glossy shell as black and sticky as a tar pot, banded with amber where the light gets into it, that creeps up the slipway of the drowned boatyard by day and leaves a smell of warm pitch behind it.\n\nFound nowhere but the cesspit. Tender, a little smoky. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SailJelly</defName>
+    <label>sail jelly</label>
+    <description>A pale jelly the colour of old canvas, with red patches at its heart like the patches on a working sail, that fills and billows in the current over the drowned boatyard by day as if it were waiting for a mast.\n\nFound nowhere but the cesspit. Light and mild. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SailJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_KeelEel</defName>
+    <label>keel eel</label>
+    <description>A long straight eel the colour of seasoned oak, banded with paler grain, that lies along the bottom of the building slip in the drowned boatyard at night as straight as a keel laid for a boat nobody finished.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeelEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PlumbLineCuttle</defName>
+    <label>plumb-line cuttle</label>
+    <description>A lead-grey cuttlefish that hangs dead still in the water of the drowned boatyard at night, straight down from nothing, like a plumb bob on its line, and shows true for anyone who looks.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlumbLineCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AdzeShark</defName>
+    <label>adze shark</label>
+    <description>A slate-grey shark with fins edged steel-pale like the blade of a shipwright's adze, that hunts the drowned boatyard at night and takes a shaving off whatever it catches.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned boatyard, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AdzeShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FigureheadWhale</defName>
+    <label>figurehead whale</label>
+    <description>A vast navy-blue whale flecked with gilt like the paint on a ship's figurehead, very rarely in the drowned boatyard, which goes slowly down the slipway and out into the dark as if it were being launched.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned boatyard, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FigureheadWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -20951,6 +21035,58 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Weather</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 1020: the drowned boatyard (PitBoatyard) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Slipway</defName>
+    <label>drowned slipway</label>
+    <description>The head of a boatyard slipway, tarred timber ways running down into the dark, with a launching cradle on them and chocks still knocked in, waiting for a boat. On the shed wall beside it, a board of boats' names, painted and never launched.\n\nA diver who stands at it a while can launch one of them at last, for whoever she was built for. A different boat for every diver; the colony remembers every one it has launched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Slipway</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Launched</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>launched a boat</label>
+        <description>I read a boat's name off the board in the drowned boatyard, built and never launched, knocked out the chocks and said her name out loud, and she went down the slip and away. Launched at last.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Boatyard</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitBoatyardPlanking</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Granite</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_Slipway</feature>
+      <features>3</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Boatyard</defName>
+    <label>the drowned boatyard</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>8</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Boatyard</li>
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1010: the drowned motor garage (PitGarage) -->

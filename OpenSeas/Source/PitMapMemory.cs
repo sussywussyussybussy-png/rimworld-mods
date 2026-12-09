@@ -250,6 +250,8 @@ namespace OpenSeas
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
+        public Dictionary<int, int> slipNear = new Dictionary<int, int>();      // round 1020: diver -> looks at a slipway
+        public List<int> launchedBy = new List<int>();                          // round 1020: divers who have launched a boat, this dive
         public List<int> dipstickedBy = new List<int>();                        // round 1018: divers a dipstick eel has checked the levels of, this dive
         public bool charabancSeen;                                              // round 1017: the charabanc whale has pulled up on the forecourt, this dive
         public Dictionary<int, int> testNear = new Dictionary<int, int>();      // round 1016: diver -> looks at a pump after doing a job, for the test
@@ -864,6 +866,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref voteCast, "osVoteCast", false);
+            Scribe_Collections.Look(ref slipNear, "osSlipNear", LookMode.Value, LookMode.Value);
+            if (slipNear == null) slipNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref launchedBy, "osLaunchedBy", LookMode.Value);
+            if (launchedBy == null) launchedBy = new List<int>();
             Scribe_Collections.Look(ref dipstickedBy, "osDipstickedBy", LookMode.Value);
             if (dipstickedBy == null) dipstickedBy = new List<int>();
             Scribe_Values.Look(ref charabancSeen, "osCharabancSeen", false);
