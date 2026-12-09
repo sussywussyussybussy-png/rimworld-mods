@@ -123,6 +123,13 @@ namespace OpenSeas
             { "Fish_Pit_GhostTrainEel", Alarm },             // the olms turn and go
             { "Fish_Pit_BarkerShark", Grip },                // a cormorant's hooked beak holds
             { "Fish_Pit_MirrorCarp", Dazzle },               // a sea moth flashes like a mirror
+            // the drowned railway station (redesign 11)
+            { "Fish_Pit_PorterCrab", Curious },              // a jawfish comes up as if a diver had luggage
+            { "Fish_Pit_SignalRay", Dazzle },                // a gurnard's fans flash open
+            { "Fish_Pit_WhistleFish", Alarm },               // the razorfish scatter, whistling
+            { "Fish_Pit_CoalEel", ShellUp },                 // a tardigrade pulls itself in
+            { "Fish_Pit_GuardShark", Numb },                 // the flat of a swordfish's sword
+            { "Fish_Pit_TailLampSnail", Venom },             // a glowworm's numbing, poisoning bite
         };
 
         public static int Of(Thing t)

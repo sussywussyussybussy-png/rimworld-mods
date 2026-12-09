@@ -1,38 +1,38 @@
 // THE DROWNED RAILWAY STATION (round 720), a stratum below the unbottom. A railway station sunk whole under an iron
 // and glass roof gone green: platforms off into the dark, a round clock stopped at a quarter to, benches, a tea room,
 // and over every platform a departures board (OS_PitFeature_Departures) whose letters still turn over, clack-clack.
-// By day porter crabs carry lost things up and down, signal rays lie on the tracks, and whistle fish dart round the
-// clock; at night coal eels slide out of the bunkers, tail-lamp snails creep along the rails, and the guard shark
-// walks the platforms and hunts any diver without a ticket. Very rarely the night mail comes in, a whale lit like a
-// train.
+// By day porter jawfish carry lost things up and down, signal gurnards lie on the tracks, and whistle razorfish dart
+// round the clock; at night coal tardigrades trundle out of the bunkers, tail-lamp glowworms creep along the rails, and
+// the guard swordfish walks the platforms and hunts any diver without a ticket. Very rarely the night mail comes in, a
+// chain of comb jellies lit like a train.
 //  - THE TRAIN (round 720). Each dive has an hour the train comes in (trainHour, from TrainFrom to TrainTo). A diver
 //    who stands under a departures board (within Reach) ReadLooks looks reads it, once a dive each: it tells the hour.
 //    At that hour the train comes in, once a dive (trainCame): a letter; and every diver standing on a platform, within
 //    Platform of a board, sees it ("saw the drowned train come in", +4).
-//  - TICKETS, PLEASE (round 721). By day a porter crab hands a platform ticket (OS_PitPlatformTicket) to a diver who
+//  - TICKETS, PLEASE (round 721). By day a porter jawfish hands a platform ticket (OS_PitPlatformTicket) to a diver who
 //    stands beside it (within Reach) PorterLooks looks, once a dive each, taking Fare silver if the diver carries it and
-//    waving them through on trust if not. At night the guard shark checks tickets (Ticketed, from PitHunt): a diver
+//    waving them through on trust if not. At night the guard swordfish checks tickets (Ticketed, from PitHunt): a diver
 //    carrying one has it punched, used up, the first time the guard would have hunted them, and the guard leaves them
 //    be for the rest of that dive (punched). Without one, it hunts as before.
 //  - THE TEA ROOM (round 722). At TeaHour (four o'clock), once a dive (teaUp), the shutters of the tea room go up: a
 //    message, and every diver on a platform (within Platform of a board) gets "tea at the drowned station" (+3). At
-//    home, a whistle fish in stock by the sushi bar (Kettle, a sushi bar review hook) whistles like a kettle: KettleStars.
+//    home, a whistle razorfish in stock by the sushi bar (Kettle, a sushi bar review hook) whistles like a kettle: KettleStars.
 //  - THE NIGHT MAIL (round 723). Butchered, the night mail gives a sack of drowned post (the post office's mailbag,
-//    OS_PitMailbag) and a season ticket (OS_PitSeasonTicket, PitKeepsakes): carried down, the guard shark lets its
+//    OS_PitMailbag) and a season ticket (OS_PitSeasonTicket, PitKeepsakes): carried down, the guard swordfish lets its
 //    holder by every dive, and never punches it.
 //  - ALL ABOARD (round 724). When the train comes in, a diver on a platform with a ticket gets on: a platform ticket
 //    is used up, a season ticket is not. The train takes them out into the dark and sets them down at the far end of
 //    the station (the departures board furthest from where they got on), with a souvenir snow globe from a place
 //    nobody has heard of (OS_PitSouvenirGlobe, CompPitSouvenir: the place and the rider) and "rode the drowned train"
 //    (+6) instead of only seeing it.
-//  - EVER-COAL (round 725). A coal eel, butchered, gives a lump of ever-coal (OS_PitEverCoal, PitKeepsakes): an
+//  - EVER-COAL (round 725). A coal tardigrade, butchered, gives a lump of ever-coal (OS_PitEverCoal, PitKeepsakes): an
 //    ember from the station's bunkers that never goes out. Set down at home it glows ember-orange and warms the room
 //    to 21C (vanilla CompGlower and CompHeatPusher on an item; no code).
-//  - THE LINE IS CLEAR (round 726). A signal ray lies on the tracks at danger, red spots up. A diver who crouches
+//  - THE LINE IS CLEAR (round 726). A signal gurnard lies on the tracks at danger, red spots up. A diver who crouches
 //    beside one (within Reach) SignalLooks looks turns it over, once a dive (signalGreen): its underside is pale green,
 //    the line is clear, and if the train has not come and is not due within the hour, it is brought forward to the
 //    next hour (the boards turn over to say so).
-//  - LOST LUGGAGE (round 727). At night, a diver who keeps beside a tail-lamp snail (within Reach) LampLooks looks
+//  - LOST LUGGAGE (round 727). At night, a diver who keeps beside a tail-lamp glowworm (within Reach) LampLooks looks
 //    follows its little red lamp down the line to the lost luggage, once a dive (trunkFound): a steamer trunk
 //    (OS_PitLostTrunk) set down by the snail. Opened at home (CompUseEffect_PitTrunk): silver, an old coat or hat or
 //    shirt, a platform ticket or two, and sometimes a snow globe from somewhere nobody has heard of.
@@ -139,7 +139,7 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(ticket);
                 if (!p.inventory.innerContainer.TryAdd(t)) { GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near); }
                 MoteMaker.ThrowText(porter.DrawPos, map, "*clip*", 3f);
-                Messages.Message("A porter crab on the platform of the drowned railway station has clipped a platform ticket in one claw and held it out to " + p.LabelShort + (paid ? ", and taken " + Fare + " silver for it with the other." : ", and, " + p.LabelShort + " having no silver on them, waved them through on trust.") + " The guard shark checks tickets at night.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("A porter jawfish on the platform of the drowned railway station has come up with a platform ticket in its jaws and held it out to " + p.LabelShort + (paid ? ", and taken " + Fare + " silver for it in exchange." : ", and, " + p.LabelShort + " having no silver on them, waved them through on trust.") + " The guard swordfish checks tickets at night.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -155,7 +155,7 @@ namespace OpenSeas
             return false;
         }
 
-        // From PitHunt: the guard shark does not turn on a diver whose ticket it has punched this dive, and punches one
+        // From PitHunt: the guard swordfish does not turn on a diver whose ticket it has punched this dive, and punches one
         // (using it up) the first time it would have.
         public static bool Ticketed(Pawn d, FishPawn f, Map map)
         {
@@ -169,7 +169,7 @@ namespace OpenSeas
                 if (held[i].def.defName != SeasonDef) continue;
                 mem.punched.Add(d.thingIDNumber);
                 MoteMaker.ThrowText(f.DrawPos, map, "*season ticket, sir*", 4f);
-                Messages.Message("The guard shark has come gliding along the platform at " + d.LabelShort + ", and " + d.LabelShort + " showed it the gold-edged season ticket from the night mail, and it dipped its great head, the way a guard touches his cap, and went on by without punching it. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The guard swordfish has come gliding along the platform at " + d.LabelShort + ", and " + d.LabelShort + " showed it the gold-edged season ticket from the night mail, and it dipped its great sword, the way a guard touches his cap, and went on by without punching it. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                 return true;
             }
             for (int i = 0; i < held.Count; i++)
@@ -178,7 +178,7 @@ namespace OpenSeas
                 held[i].SplitOff(1).Destroy(DestroyMode.Vanish);
                 mem.punched.Add(d.thingIDNumber);
                 MoteMaker.ThrowText(f.DrawPos, map, "*tickets, please*", 4f);
-                Messages.Message("The guard shark has come gliding along the platform at " + d.LabelShort + ", stopped, and looked at them, and " + d.LabelShort + " held up a platform ticket. It punched it, click, with one tooth, and went on by. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The guard swordfish has come gliding along the platform at " + d.LabelShort + ", stopped, and looked at them, and " + d.LabelShort + " held up a platform ticket. It punched it, click, with the tip of its sword, and went on by. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                 return true;
             }
             return false;
@@ -217,7 +217,7 @@ namespace OpenSeas
                     after = " All along the platforms the departures boards turned over, clack-clack-clack: the train is coming early, at " + Hour(mem.trainHour) + ".";
                     for (int i = 0; i < boards.Count; i++) MoteMaker.ThrowText(boards[i].DrawPos, map, Hour(mem.trainHour), 4f);
                 }
-                Messages.Message(p.LabelShort + " has crouched by a signal ray lying across the tracks of the drowned railway station at danger, red spots up, and turned it over, the way a signalman pulls a lever: its underside is pale green. The line is clear." + after, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has crouched by a signal gurnard lying across the tracks of the drowned railway station at danger, red spots up, and turned it over, the way a signalman pulls a lever: its underside is pale green. The line is clear." + after, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -249,7 +249,7 @@ namespace OpenSeas
                 Thing t = ThingMaker.MakeThing(trunk);
                 GenPlace.TryPlaceThing(t, snail.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(t.DrawPos, map, "*LEFT LUGGAGE*", 4f);
-                Messages.Message(p.LabelShort + " has followed a tail-lamp snail's little red light down the line in the dark, slowly, the way the last carriage's lamp goes away down a line, past the end of the platforms, to a siding, and a heap of drowned luggage, and on top of it a steamer trunk with a brown paper label: LEFT LUGGAGE, UNCLAIMED. Bring it home and open it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has followed a tail-lamp glowworm's little red light down the line in the dark, slowly, the way the last carriage's lamp goes away down a line, past the end of the platforms, to a siding, and a heap of drowned luggage, and on top of it a steamer trunk with a brown paper label: LEFT LUGGAGE, UNCLAIMED. Bring it home and open it.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -279,7 +279,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
-                why += ", and a whistle fish from the drowned railway station in the stock whistled through its gills like a kettle coming to the boil, so that somebody always got up and made the tea";
+                why += ", and a whistle razorfish from the drowned railway station in the stock whistled through its snout like a kettle coming to the boil, so that somebody always got up and made the tea";
                 return KettleStars;
             }
             return 0f;

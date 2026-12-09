@@ -13163,8 +13163,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] jelly ices at the bar: " + e, 81224129); }
             try { stars += PitLighthouse.Rainbows(this, ref why); }        // LENS GLASS ON THE COUNTER (PitLighthouse.cs, round 732)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] lens glass at the bar: " + e, 81224122); }
-            try { stars += PitStation.Kettle(this, ref why); }        // A WHISTLE FISH FOR A KETTLE (PitStation.cs, round 722)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a whistle fish at the bar: " + e, 81224114); }
+            try { stars += PitStation.Kettle(this, ref why); }        // A WHISTLE RAZORFISH FOR A KETTLE (PitStation.cs, round 722)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a whistle razorfish at the bar: " + e, 81224114); }
             try { stars += PitMenagerie.Snacks(this, ref why); }        // PEANUT CRABS ON THE COUNTER (PitMenagerie.cs, round 717)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] peanut crabs at the bar: " + e, 81224107); }
             try { stars += PitMenagerie.Sign(this, ref why); }        // A MENAGERIE BOARD OVER THE BAR (PitMenagerie.cs, round 711)

@@ -85,13 +85,13 @@ namespace OpenSeas
         public List<int> boardRead = new List<int>();                        // divers who have read the board this dive
         public int trainHour = -1;                                           // the hour the train comes in, this dive
         public bool trainCame;
-        public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter crab
+        public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter jawfish
         public List<int> ticketGiven = new List<int>();                      // divers handed a ticket this dive
         public List<int> punched = new List<int>();
         public bool teaUp;
-        public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal ray
+        public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal gurnard
         public bool signalGreen;
-        public Dictionary<int, int> lampFollow = new Dictionary<int, int>(); // round 727: diver -> looks following a tail-lamp snail
+        public Dictionary<int, int> lampFollow = new Dictionary<int, int>(); // round 727: diver -> looks following a tail-lamp glowworm
         public bool trunkFound;
         public Dictionary<int, int> stairDown = new Dictionary<int, int>();  // the drowned lighthouse (round 730): diver -> looks going down a stair
         public List<int> sawLamp = new List<int>();                          // divers who have been down to the lamp this dive

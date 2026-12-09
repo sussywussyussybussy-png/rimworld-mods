@@ -2223,3 +2223,163 @@ def calliope_iguana(p, side):
         p.part(ell(hx, hy + 0.04, 0.14, 0.17, 0, bump=lambda a: 1 + 0.06 * math.sin(a * 8)), cream, lambda d, p: [p.dot(hx + k * 0.03, hy + 0.04, 0.014, knob, d) for k in (-1, 0, 1)], rim=0.04)
         for s in (-1, 1): p.eye(hx + s * 0.07, hy + 0.04, 0.018, C('c03020'))
 make('Fish_Pit_CalliopeWhale', calliope_iguana, 0.5)
+
+# ------------------------------------------------------------------ redesign 11 (9 Dec): the drowned railway station
+def porter_jawfish(p, side):
+    # a jawfish: all head and mouth, big eyes up top, a long tapering body with long soft fins above and below; maroon
+    # mottled darker; carrying a lost white teacup in its jaws
+    skin, mot, fin, cup = C('8a2a3a'), C('6a1e2c'), C('b05a68', 230), C('f4f0e8')
+    rnd = __import__('random').Random(281)
+    B = Body(-0.7, 0.55, lambda t: 0.04 + 0.1 * t + 0.14 * blob(t, 0.82, 0.25, 1.2), lambda t: 0.04 + 0.1 * t + 0.13 * blob(t, 0.82, 0.25, 1.2), lambda t: 0.04 + 0.1 * t + 0.15 * blob(t, 0.82, 0.25, 1.2))
+    caudal(p, side, B, 'round', fin, 0.6)
+    dorsal(p, side, B, 0.08, 0.7, 0.08, fin, 'low')
+    dorsal(p, side, B, 0.08, 0.55, 0.06, fin, 'low', where='bot')
+    side_fin(p, side, B, 0.7, 0.15, fin)
+    mots = [(rnd.uniform(0.1, 0.95), rnd.uniform(-0.8, 0.8)) for i in range(20)]
+    p.part(B.side_pts() if side else B.top_pts(), skin, lambda d, p: [p.dot(*B.M(side)(t, v), r=0.022, col=mot, d=d) for t, v in mots], rim=0.04)
+    if side:
+        p.part([(0.5, -0.02), (0.66, -0.08), (0.66, 0.1), (0.5, 0.08)], C('3a0e16'), rim=0.03)
+        p.part([(0.56, -0.08), (0.8, -0.08), (0.77, 0.12), (0.59, 0.12)], cup, lambda d, p: p.line([(0.58, -0.04), (0.79, -0.04)], C('5a8ac0'), 4, d), rim=0.03)
+        p.part(ell(0.84, 0.02, 0.05, 0.045), cup, rim=0.03)
+        p.eye(0.4, -0.17, 0.055)
+    else:
+        p.part([(-0.08, 0.6), (0.08, 0.6), (0.08, 0.76), (-0.08, 0.76)], cup, lambda d, p: p.line([(-0.06, 0.62), (0.06, 0.62)], C('5a8ac0'), 3, d), rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.12, 0.4, 0.05)
+make('Fish_Pit_PorterCrab', porter_jawfish)
+
+def signal_gurnard(p, side):
+    # a flying gurnard: a blunt armoured head like a buffer, a tapering body, and two great round fan fins with rays,
+    # folded or spread; dark grey spotted red like signal lamps at danger
+    skin, spot, fan, ray, head = C('4a4e56'), C('e02a2a'), C('5a606a', 235), C('34383e'), C('5e626c')
+    B = Body(-0.65, 0.6, lambda t: 0.03 + 0.12 * blob(t, 0.75, 0.3), lambda t: 0.03 + 0.08 * blob(t, 0.75, 0.3), lambda t: 0.03 + 0.15 * blob(t, 0.8, 0.3))
+    caudal(p, side, B, 'trunc', skin, 0.55)
+    def fan_pts(cx, cy, a0, a1, r):
+        return [(cx, cy)] + [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in [a0 + (a1 - a0) * i / 16.0 for i in range(17)]]
+    def fan_deco(cx, cy, a0, a1, r):
+        def d(dd, p):
+            for i in range(9):
+                a = a0 + (a1 - a0) * i / 8.0
+                p.line([(cx, cy), (cx + r * math.cos(a), cy + r * math.sin(a))], ray, 2, dd)
+            for i in range(7):
+                a = a0 + (a1 - a0) * (i + 0.5) / 7.0
+                p.dot(cx + r * 0.7 * math.cos(a), cy + r * 0.7 * math.sin(a), 0.022, spot, dd)
+        return d
+    if side:
+        p.part(fan_pts(0.3, 0.02, math.pi * 0.7, math.pi * 1.15, 0.6), fan, fan_deco(0.3, 0.02, math.pi * 0.7, math.pi * 1.15, 0.6), rim=0.03)
+    else:
+        for s in (-1, 1):
+            a0, a1 = (math.pi * 0.55, math.pi * 1.25) if s < 0 else (-math.pi * 0.25, math.pi * 0.45)
+            p.part(fan_pts(s * 0.08, 0.3, a0, a1, 0.62), fan, fan_deco(s * 0.08, 0.3, a0, a1, 0.62), rim=0.03)
+    dorsal(p, side, B, 0.35, 0.6, 0.08, skin, 'tri')
+    p.part(B.side_pts() if side else B.top_pts(), skin, lambda d, p: [p.dot(*B.M(side)(t, v), r=0.02, col=spot, d=d) for t, v in [(0.2, -0.3), (0.35, 0.2), (0.5, -0.4), (0.45, 0.5), (0.3, -0.6)]], rim=0.04)
+    if side:
+        p.part([(0.42, -0.12), (0.66, -0.06), (0.66, 0.06), (0.42, 0.08)], head, lambda d, p: p.line([(0.46, -0.08), (0.64, -0.03)], lit(head, 0.2), 3, d), rim=0.04)
+        p.eye(0.52, -0.06, 0.03)
+    else:
+        p.part([(-0.15, 0.4), (0.15, 0.4), (0.13, 0.64), (-0.13, 0.64)], head, rim=0.04)
+        for s in (-1, 1): p.eye(s * 0.11, 0.5, 0.028)
+make('Fish_Pit_SignalRay', signal_gurnard, 0.6)
+
+def whistle_razorfish(p, side):
+    # a razorfish (a shrimpfish): flat and thin as a blade, swimming head down; brass-yellow with a dark stripe down
+    # its length, a tube of a snout, a sharp edge of a belly, its tail fin pushed down under the hard back spine
+    brass, stripe, edge = C('e0c050'), C('4a3a18'), C('f4e8b8')
+    if side:
+        out = [(-0.75, -0.04), (-0.6, -0.08)] + path(lambda u: (-0.6 + 1.25 * u, -0.08 + 0.02 * u), 10)[1:] + [(0.85, -0.015), (0.85, 0.015)] + path(lambda u: (0.65 - 1.25 * u, 0.02 + 0.22 * math.sin(u * math.pi) ** 0.8), 14) + [(-0.75, 0.02)]
+        p.part(out, brass, lambda d, p: [p.line([(-0.72, 0.0), (0.82, 0.0)], stripe, 9, d), p.line(path(lambda u: (0.6 - 1.2 * u, 0.02 + 0.19 * math.sin(u * math.pi) ** 0.8), 12), edge, 3, d)], rim=0.03)
+        p.part([(-0.72, -0.04), (-0.9, -0.12), (-0.86, 0.0), (-0.72, 0.0)], brass, rim=0.03)
+        p.eye(0.58, -0.03, 0.022)
+    else:
+        p.part(tube(path(lambda u: (0.0, -0.75 + 1.6 * u), 20), [0.015 + 0.05 * blob(u, 0.6, 0.4) for u in [i / 19.0 for i in range(20)]]), brass, lambda d, p: p.line([(0, -0.72), (0, 0.8)], stripe, 6, d), rim=0.03)
+        for s in (-1, 1): p.eye(s * 0.03, 0.55, 0.018)
+make('Fish_Pit_WhistleFish', whistle_razorfish)
+
+def coal_tardigrade(p, side):
+    # a water bear: a squat plump barrel of a body in creased rolls, a round little mouth tube at the front, coal black
+    # and dull with dust, glowing ember spots along its sides; no legs drawn
+    coal, crease, dust, ember, glow = C('24221f'), C('111010'), C('4a4642'), C('ff8a2a'), C('ff8a2a', 60)
+    if side:
+        for k in range(5): p.dot(-0.4 + k * 0.2, 0.06, 0.1, glow)
+        merged(p, [
+            lambda e: ell(-0.05, 0.0, 0.62 - e, 0.3 - e, 0.0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 10)),
+            lambda e: ell(0.58, 0.02, 0.14 - e, 0.13 - e),
+        ], coal, lambda d, p: [[p.line(ell(x, 0.0, 0.05, 0.27, 0, 20, -1.3, 1.3), crease, 4, d) for x in (-0.45, -0.25, -0.05, 0.15, 0.35)],
+                              [p.dot(-0.5 + k * 0.2, 0.12, 0.03, ember, d) for k in range(6)], [p.dot(-0.3 + k * 0.17, -0.18, 0.02, dust, d) for k in range(5)]])
+        p.part(ell(0.73, 0.04, 0.05, 0.05), crease, rim=0.03)
+        p.dot(0.73, 0.04, 0.02, ember)
+    else:
+        for k in range(5): p.dot(0.0, -0.4 + k * 0.2, 0.12, glow)
+        merged(p, [
+            lambda e: ell(0, -0.05, 0.3 - e, 0.62 - e, 0.0, 96, bump=lambda a: 1 + 0.04 * math.cos(a * 10)),
+            lambda e: ell(0, 0.58, 0.14 - e, 0.14 - e),
+        ], coal, lambda d, p: [[p.line(ell(0.0, y, 0.27, 0.05, 0, 20, 2.0 - 0.0, 2 * math.pi + 1.1), crease, 4, d) for y in (-0.45, -0.25, -0.05, 0.15, 0.35)],
+                              [p.dot(s * 0.24, -0.5 + k * 0.2, 0.03, ember, d) for k in range(6) for s in (-1, 1)]])
+        p.part(ell(0, 0.72, 0.05, 0.05), crease, rim=0.03)
+make('Fish_Pit_CoalEel', coal_tardigrade)
+
+def guard_swordfish(p, side):
+    # a swordfish: dark navy, pale beneath, a long flat sword as long as itself, a tall curved crescent of a back fin,
+    # a great lunate tail, long sickle pectorals
+    navy, belly, fin, sword = C('1c2a4e'), C('b8c4d4'), C('243466'), C('34406a')
+    B = Body(-0.45, 0.4, lambda t: 0.03 + 0.14 * blob(t, 0.6, 0.5), lambda t: 0.03 + 0.12 * blob(t, 0.6, 0.5), lambda t: 0.03 + 0.12 * blob(t, 0.6, 0.5))
+    caudal(p, side, B, 'lunate', fin, 0.8)
+    if side:
+        x0, y0 = B.M(True)(0.62, -1); x1, y1 = B.M(True)(0.76, -1)
+        p.part([(x0, y0 + 0.02), (x0 - 0.06, y0 - 0.3), (x1, y1 - 0.08), (x1 + 0.02, y1 + 0.02)], fin, rim=0.04)
+        p.part(tube([(0.35, 0.0), (0.65, -0.005), (0.97, -0.01)], [0.035, 0.022, 0.006]), sword, rim=0.03)
+    else:
+        p.part(tube([(0.0, 0.35), (0.0, 0.65), (0.0, 0.97)], [0.045, 0.03, 0.008]), sword, rim=0.03)
+    side_fin(p, side, B, 0.72, 0.2, fin, kind='wing')
+    p.part(B.side_pts() if side else B.top_pts(), navy, (lambda d, p: p.line([B.M(True)(t / 20.0 * 0.9 + 0.05, 0.7) for t in range(21)], belly, 12, d)) if side else None, rim=0.04)
+    if side: p.eye(0.3, -0.03, 0.03, C('3a6aa0'))
+    else:
+        for s in (-1, 1): p.eye(s * 0.08, 0.3, 0.026, C('3a6aa0'))
+make('Fish_Pit_GuardShark', guard_swordfish, 0.6)
+
+def tail_lamp_glowworm(p, side):
+    # a railroad worm (a glowworm): a long dark segmented larva, a row of little green lights down each side like lit
+    # windows, and a round deep red lamp glowing at its tail; a small hard head
+    skin, seg, green, red, halo, head = C('3a2e26'), C('241c16'), C('9aff7a'), C('ff2a2a'), C('ff3a3a', 60), C('5a4a3a')
+    if side: sp = path(lambda u: (-0.7 + 1.4 * u, 0.06 * math.sin(u * math.pi * 1.5)), 30)
+    else: sp = path(lambda u: (0.08 * math.sin(u * math.pi * 1.5), -0.7 + 1.4 * u), 30)
+    tx, ty = sp[0]
+    for r, a in ((0.3, 40), (0.2, 70)): p.dot(tx, ty, r, C('ff3a3a', a))
+    rr = [0.07 + 0.03 * math.sin(u * math.pi) for u in [i / 29.0 for i in range(30)]]
+    def deco(d, p):
+        for i in range(2, 28, 2):
+            x, y = sp[i]
+            if side:
+                p.line([(x, y - rr[i]), (x, y + rr[i])], seg, 4, d)
+                p.dot(x + 0.03, y + rr[i] * 0.45, 0.02, green, d)
+            else:
+                p.line([(x - rr[i], y), (x + rr[i], y)], seg, 4, d)
+                for s in (-1, 1): p.dot(x + s * rr[i] * 0.6, y + 0.03, 0.018, green, d)
+    p.part(tube(sp, rr), skin, deco, rim=0.04)
+    p.part(ell(tx, ty, 0.08, 0.08), red, lambda d, p: p.dot(tx - 0.02, ty - 0.02, 0.025, C('ffb0a0'), d), rim=0.03)
+    hx, hy = sp[-1]
+    p.part(ell(hx + (0.05 if side else 0), hy + (0 if side else 0.05), 0.07, 0.06), head, rim=0.03)
+make('Fish_Pit_TailLampSnail', tail_lamp_glowworm)
+
+def night_mail(p, side):
+    # a chain of comb jellies like the carriages of a train at night: dark navy bells linked nose to tail, each lit
+    # warm yellow inside like windows, rainbows running down their rows of combs; the front one with a pale lamp
+    navy, window, comb, link, lamp = C('1e2a52', 235), C('ffd070'), [C('ff6a6a'), C('ffd060'), C('6aff9a'), C('6ab0ff')], C('2a3866'), C('fff4c0')
+    n = 5
+    for k in range(n):
+        c = -0.66 + k * 0.32
+        if side: cx, cy, rx, ry = c, 0.04 * math.sin(k), 0.17, 0.14
+        else: cx, cy, rx, ry = 0.04 * math.sin(k), c, 0.13, 0.17
+        if k < n - 1: p.part(tube([(cx, cy), (cx + (0.32 if side else 0), cy + (0 if side else 0.32))], [0.03, 0.03]), link, rim=0.03)
+        def deco(d, p, cx=cx, cy=cy, rx=rx, ry=ry):
+            for w in range(3):
+                if side: p.line([(cx - 0.07 + w * 0.07, cy - 0.03), (cx - 0.07 + w * 0.07, cy + 0.03)], window, 9, d)
+                else: p.line([(cx - 0.03, cy - 0.07 + w * 0.07), (cx + 0.03, cy - 0.07 + w * 0.07)], window, 9, d)
+            for j, col in enumerate(comb):
+                if side: p.line([(cx - rx * 0.8 + j * 0.08, cy - ry * 0.9), (cx - rx * 0.8 + j * 0.08 + 0.02, cy - ry * 0.65)], col, 5, d)
+                else:
+                    for s in (-1, 1): p.line([(cx + s * rx * 0.88, cy - ry * 0.6 + j * 0.08), (cx + s * rx * 0.6, cy - ry * 0.6 + j * 0.08 + 0.02)], col, 5, d)
+        p.part(ell(cx, cy, rx, ry), navy, deco, rim=0.04)
+    hx = -0.66 + (n - 1) * 0.32
+    if side: p.dot(hx + 0.18, 0.04 * math.sin(n - 1), 0.04, lamp)
+    else: p.dot(0.04 * math.sin(n - 1), hx + 0.18, 0.04, lamp)
+make('Fish_Pit_NightMail', night_mail, 0.55)

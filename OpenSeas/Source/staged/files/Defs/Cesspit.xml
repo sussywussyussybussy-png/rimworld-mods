@@ -9837,8 +9837,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PorterCrab</defName>
-    <label>porter crab</label>
-    <description>A broad maroon crab, mottled darker, that goes up and down the drowned railway station's platforms by day carrying things nobody asked it to carry: a shoe, a teacup, a lost glove, held up high in one claw.\n\nFound nowhere but the cesspit. Sweet and firm; mind your luggage. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>porter jawfish</label>
+    <description>A jawfish, maroon mottled darker, all head and mouth with a long tapering body behind, that goes up and down the drowned railway station's platforms by day carrying things nobody asked it to carry, held in its great jaws: a shoe, a teacup, a lost glove. It comes up to divers as if they had luggage.\n\nFound nowhere but the cesspit. Sweet and firm; mind your luggage. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PorterCrab</texPath>
     </graphicData>
@@ -9849,8 +9849,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SignalRay</defName>
-    <label>signal ray</label>
-    <description>A broad flat ray, dark grey, spotted all over with red like a bank of signal lamps at danger, that lies across the drowned railway station's tracks by day, and lifts one wing now and then, as if waving something through. Its underside is pale green; turned over, it says the line is clear, and the train comes early.\n\nFound nowhere but the cesspit. Firm and clean; stop, then go. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>signal gurnard</label>
+    <description>A big flying gurnard, its armoured head blunt as a buffer, dark grey and spotted all over with red like a bank of signal lamps at danger, that lies across the drowned railway station's tracks by day, its great fan fins folded, and lifts one now and then, as if waving something through. Its underside is pale green; turned over, it says the line is clear, and the train comes early. Startle it and the fans flash open in your face.\n\nFound nowhere but the cesspit. Firm and clean; stop, then go. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SignalRay</texPath>
     </graphicData>
@@ -9861,8 +9861,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WhistleFish</defName>
-    <label>whistle fish</label>
-    <description>A slim brass-yellow fish, paler beneath, that whistles, high and thin, through its gills when it swims fast, darting round the drowned railway station's clock by day in shoals.\n\nFound nowhere but the cesspit. Sweet and thin; a sharp little flavour. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>whistle razorfish</label>
+    <description>A little razorfish, flat and thin as a blade and brass-yellow, with a dark stripe down its length and a snout like a tube, that swims head down, stiff as a pencil, in shoals that turn all together, darting round the drowned railway station's clock by day and whistling, high and thin, through its snout. Hurt one and the whole shoal scatters, whistling.\n\nFound nowhere but the cesspit. Sweet and thin; a sharp little flavour. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhistleFish</texPath>
     </graphicData>
@@ -9873,8 +9873,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CoalEel</defName>
-    <label>coal eel</label>
-    <description>A long eel, black as coal and dull with dust, with little ember-orange glowing spots along it, that slides out of the drowned railway station's coal bunkers at night. Butchered, there is always one lump of coal in it that is still alight.\n\nFound nowhere but the cesspit. Smoky and rich; it needs no grilling. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>coal tardigrade</label>
+    <description>A water bear the size of a cat, squat and plump and black as coal, dull with dust, with little ember-orange glowing spots along its creased sides, that comes trundling out of the drowned railway station's coal bunkers at night. Hurt it and it pulls itself in, dry and hard as a lump of coal, and shrugs off half of whatever comes. Butchered, there is always one lump of coal in it that is still alight.\n\nFound nowhere but the cesspit. Smoky and rich; it needs no grilling. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CoalEel</texPath>
     </graphicData>
@@ -9885,8 +9885,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GuardShark</defName>
-    <label>guard shark</label>
-    <description>A dark navy-blue shark, pale beneath, that walks the drowned railway station's platforms at night as if checking the doors, and hunts any diver it finds without a ticket.\n\nFound nowhere but the cesspit. Dark and strong; tickets, please. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>guard swordfish</label>
+    <description>A great swordfish, dark navy blue, pale beneath, its sword as long as the rest of it, that glides along the drowned railway station's platforms at night as if checking the doors, and punches tickets with the tip of its sword. It hunts any diver it finds without one, and a blow from the flat of the sword leaves them numb.\n\nFound nowhere but the cesspit. Dark and strong; tickets, please. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GuardShark</texPath>
     </graphicData>
@@ -9897,8 +9897,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TailLampSnail</defName>
-    <label>tail-lamp snail</label>
-    <description>A snail with a round glossy shell of deep glowing red, like the lamp on the back of the last carriage, that creeps along the drowned railway station's rails at night.\n\nFound nowhere but the cesspit. Rich and smoky-sweet. Found nowhere but the drowned railway station, below the unbottom.</description>
+    <label>tail-lamp glowworm</label>
+    <description>A long glowworm, a railroad worm, dark and segmented, with a round deep-red lamp glowing at its tail like the lamp on the back of the last carriage, and a row of little green lights down each side like lit windows, that creeps along the drowned railway station's rails at night. Its bite is small, and it numbs, and then it poisons.\n\nFound nowhere but the cesspit. Rich and smoky-sweet. Found nowhere but the drowned railway station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TailLampSnail</texPath>
     </graphicData>
@@ -9910,7 +9910,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightMail</defName>
     <label>night mail</label>
-    <description>A vast long whale, dark navy blue, scattered with warm yellow lights along its back and flanks like the windows of a train at night, that very rarely comes into the drowned railway station, slow and enormous, and stops, as if at a platform. Butchered, there is a sack of drowned post in it, and a gold-edged season ticket.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned railway station, very rarely, below the unbottom.</description>
+    <description>A vast chain of comb jellies, dark navy blue, a dozen of them linked nose to tail like carriages, each lit from inside with warm yellow light like the windows of a train at night, rainbows running down the rows of combs along their sides, that very rarely comes into the drowned railway station, slow and enormous, and stops, as if at a platform. Butchered, there is a sack of drowned post in the first of them, and a gold-edged season ticket.\n\nFound nowhere but the cesspit. Rich and dark; there is a great deal of it. Found nowhere but the drowned railway station, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightMail</texPath>
     </graphicData>
@@ -15541,7 +15541,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitPlatformTicket</defName>
     <label>platform ticket</label>
-    <description>A stiff little card ticket from the drowned railway station, buff coloured with a green stripe, printed PLATFORM and a date long gone. A porter crab hands one to any diver who stands by it a while, and takes five silver for it if the diver has silver on them.\n\nThe guard shark that walks the platforms at night checks tickets. A diver carrying one has it punched, and the guard leaves them be for the rest of that dive. A punched ticket is used up.</description>
+    <description>A stiff little card ticket from the drowned railway station, buff coloured with a green stripe, printed PLATFORM and a date long gone. A porter jawfish hands one to any diver who stands by it a while, and takes five silver for it if the diver has silver on them.\n\nThe guard swordfish that walks the platforms at night checks tickets. A diver carrying one has it punched, and the guard leaves them be for the rest of that dive. A punched ticket is used up.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitPlatformTicket</texPath>
@@ -15564,7 +15564,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitSeasonTicket</defName>
     <label>season ticket</label>
-    <description>A dark blue card ticket in a little leather wallet, edged in gold, printed ALL LINES, ALL STATIONS, ALL HOURS, and signed on the back in an ink that has not run. It was in the night mail, the whale lit like a train that comes very rarely to the drowned railway station.\n\nThe guard shark that walks the platforms at night lets a diver carrying it by, every dive, and never punches it.</description>
+    <description>A dark blue card ticket in a little leather wallet, edged in gold, printed ALL LINES, ALL STATIONS, ALL HOURS, and signed on the back in an ink that has not run. It was in the night mail, the chain of comb jellies lit like a train that comes very rarely to the drowned railway station.\n\nThe guard swordfish that walks the platforms at night lets a diver carrying it by, every dive, and never punches it.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSeasonTicket</texPath>
@@ -15612,11 +15612,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
-  <!-- round 725: ever-coal, from a coal eel (PitKeepsakes, PitStation) -->
+  <!-- round 725: ever-coal, from a coal tardigrade (PitKeepsakes, PitStation) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitEverCoal</defName>
     <label>ever-coal</label>
-    <description>A fist-sized lump of black coal from the drowned railway station's bunkers, found alight inside a coal eel, with a deep orange glow in its cracks that does not go out, not in water, not in snow, not ever, and does not burn down either. It is warm to hold and smells of trains.\n\nSet down indoors, it glows like an ember and warms the room, gently, up to about 21C.</description>
+    <description>A fist-sized lump of black coal from the drowned railway station's bunkers, found alight inside a coal tardigrade, with a deep orange glow in its cracks that does not go out, not in water, not in snow, not ever, and does not burn down either. It is warm to hold and smells of trains.\n\nSet down indoors, it glows like an ember and warms the room, gently, up to about 21C.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitEverCoal</texPath>
@@ -15676,11 +15676,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </comps>
   </ThingDef>
-  <!-- round 727: the lost luggage, found by following a tail-lamp snail (PitStation, CompUseEffect_PitTrunk) -->
+  <!-- round 727: the lost luggage, found by following a tail-lamp glowworm (PitStation, CompUseEffect_PitTrunk) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitLostTrunk</defName>
     <label>lost luggage</label>
-    <description>A steamer trunk from a siding of the drowned railway station, brown canvas over wood with brass corners and two leather straps, and a brown paper label tied to the handle: LEFT LUGGAGE, UNCLAIMED. A tail-lamp snail led a diver to it. It is heavy, and something in it shifts.\n\nOpened at home, it has silver in it, and old clothes, and platform tickets, and sometimes a snow globe.</description>
+    <description>A steamer trunk from a siding of the drowned railway station, brown canvas over wood with brass corners and two leather straps, and a brown paper label tied to the handle: LEFT LUGGAGE, UNCLAIMED. A tail-lamp glowworm led a diver to it. It is heavy, and something in it shifts.\n\nOpened at home, it has silver in it, and old clothes, and platform tickets, and sometimes a snow globe.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitLostTrunk</texPath>

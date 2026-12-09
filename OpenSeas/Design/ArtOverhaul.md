@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 72 of 627.
+Done: 79 of 627.
 
 ### bonyfish (75)
 
@@ -84,7 +84,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_Stampfish (redesigned)
 - [x] Fish_Pit_MirrorCarp (redesigned)
 - [ ] Fish_Pit_KeeperWrasse
-- [ ] Fish_Pit_WhistleFish
+- [x] Fish_Pit_WhistleFish (redesigned)
 - [ ] Fish_Pit_FoghornCod
 - [ ] Fish_Pit_WreckerAngler
 - [ ] Fish_Pit_Lightkeeper
@@ -273,7 +273,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_SealingWaxEel (redesigned)
 - [x] Fish_Pit_GhostTrainEel (redesigned)
 - [ ] Fish_Pit_BarsEel
-- [ ] Fish_Pit_CoalEel
+- [x] Fish_Pit_CoalEel (redesigned)
 - [ ] Fish_Pit_StairEel
 - [ ] Fish_Pit_TurnstileEel
 - [ ] Fish_Pit_MeteorEel
@@ -308,7 +308,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_FrankingCrab (redesigned)
 - [x] Fish_Pit_HooplaCrab (redesigned)
 - [ ] Fish_Pit_PeanutCrab
-- [ ] Fish_Pit_PorterCrab
+- [x] Fish_Pit_PorterCrab (redesigned)
 - [ ] Fish_Pit_DeckchairCrab
 - [ ] Fish_Pit_UsherCrab
 - [ ] Fish_Pit_WaltzCrab
@@ -363,7 +363,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_MoonSnail (redesigned)
 - [x] Fish_Pit_NightlightSnail (redesigned)
 - [x] Fish_Pit_InkwellSnail (redesigned)
-- [ ] Fish_Pit_TailLampSnail
+- [x] Fish_Pit_TailLampSnail (redesigned)
 - [ ] Fish_Pit_HatboxSnail
 - [ ] Fish_Pit_HopscotchSnail
 - [ ] Fish_Pit_LadybirdSnail
@@ -495,7 +495,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_EnvelopeRay (redesigned)
 - [x] Fish_Pit_DodgemRay (redesigned)
 - [ ] Fish_Pit_SawdustFlounder
-- [ ] Fish_Pit_SignalRay
+- [x] Fish_Pit_SignalRay (redesigned)
 - [ ] Fish_Pit_BeamRay
 - [ ] Fish_Pit_ChlorineRay
 - [x] Fish_Pit_IroningRay (redesigned)
@@ -636,7 +636,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_DeadLetterShark (redesigned)
 - [x] Fish_Pit_BarkerShark (redesigned)
 - [ ] Fish_Pit_TigerShark
-- [ ] Fish_Pit_GuardShark
+- [x] Fish_Pit_GuardShark (redesigned)
 - [ ] Fish_Pit_DrainShark
 - [ ] Fish_Pit_FloorwalkerShark
 - [ ] Fish_Pit_BlackoutShark
@@ -689,7 +689,7 @@ Done: 72 of 627.
 - [x] Fish_Pit_UnclaimedWhale (redesigned)
 - [ ] Fish_Pit_Diva
 - [x] Fish_Pit_CalliopeWhale (redesigned)
-- [ ] Fish_Pit_NightMail
+- [x] Fish_Pit_NightMail (redesigned)
 - [ ] Fish_Pit_CraterWhale
 - [ ] Fish_Pit_WallflowerWhale
 - [ ] Fish_Pit_LollipopWhale
