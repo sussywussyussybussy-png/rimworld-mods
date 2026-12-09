@@ -11,6 +11,10 @@
 //  - IT CAME TRUE (round 991). The first forecast read out in a dive (forecastTrue) comes true at home: the colony's home
 //    map (Find.AnyPlayerHomeMap) turns to the weather it said (Weathers, one WeatherDef name for each forecast: clear,
 //    rain, fog or gentle snow), and a message says so. Only once a dive, and only the weather, nothing else.
+//  - THE GLASS IS FALLING (round 992). The first time night comes in a dive with a squall shark alive on the layer
+//    (barometerFell), every barometer in the station falls at once, and the barometer crabs clatter round to STORMY, and
+//    the divers are warned: for FallTicks after, the squall shark is still out at sea, as a squall is before it comes in,
+//    and sees only FallSight as well (StormComing, on its sight in PitHunt). Time to get to cover.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -24,6 +28,9 @@ namespace OpenSeas
         public const string Key = "Weather", ScreenDef = "OS_PitFeature_InstrumentScreen", Floor = "OS_PitWeatherBoards", WhaleDef = "Fish_Pit_RainbowWhale";
         public const float Reach = 2f, ReadJoy = 0.15f, WhaleReach = 6f;
         public const int ScreenLooks = 2;
+        public const string SquallDef = "Fish_Pit_SquallShark", BaroDef = "Fish_Pit_BarometerCrab";
+        public const int FallTicks = 2500;
+        public const float FallSight = 0.4f;
         // the weather each forecast makes at home, in the order of Forecasts
         public static readonly string[] Weathers =
         {
@@ -61,6 +68,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ScreenDef);
             if (def == null) return;
             List<Thing> screens = map.listerThings.ThingsOfDef(def);
@@ -101,6 +109,31 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the glass is falling (round 992)
+        static void GlassFalling(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SquallDef);
+            if (sharks.Count == 0) return;
+            Pawn by = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) { by = p; break; }
+            if (by == null) return;
+            mem.barometerFell = true;
+            mem.fallUntil = Find.TickManager.TicksGame + FallTicks;
+            int crabs = PitLido.Alive(map, BaroDef).Count;
+            MoteMaker.ThrowText(by.DrawPos, map, "*STORMY*", 5f);
+            Messages.Message("Night came down on the drowned weather station, and every barometer on the wall fell at once, tap, tap, tap, the needles all swinging round to STORMY" + (crabs > 0 ? ", and the barometer crabs on the walls turned with them, " + (crabs == 1 ? "the one of them" : "all " + crabs + " of them") + ", clattering," : "") + " the way the glass falls before a squall comes in. The squall shark is out there; it has not come in yet. Get to cover while it is still out at sea.", new LookTargets(by), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        public static bool StormComing(Pawn f, Map map)
+        {
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SquallDef || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.barometerFell && Find.TickManager.TicksGame < mem.fallUntil;
         }
 
         // ---------------------------------------------------------------- it came true (round 991)

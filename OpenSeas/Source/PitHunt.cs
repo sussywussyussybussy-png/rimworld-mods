@@ -256,6 +256,7 @@ namespace OpenSeas
                 if (sight > 0f && PitGreenhouse.Pink(map)) sight *= PitGreenhouse.PinkSight;      // the orchid whale's pink light (round 803)
                 if (sight > 0f && PitStudio.InTheFlash(f, map)) sight *= PitStudio.ShutterSight;  // the shutter shark in the afterglow of a flash (round 845)
                 if (sight > 0f && PitRink.Dazzled(map)) sight *= PitRink.HokeySight;              // the spinning spots after the hokey-cokey (round 865)
+                if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
                 for (int j = 0; j < ours.Count; j++)
                 {
