@@ -19446,4 +19446,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 908: the bolt whale unrolling (PitTailor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Unrolled</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>yard after yard</label>
+        <description>A whale the colour of tweed swam past me in a drowned tailor's shop and unrolled as it went, like a bolt of cloth, and left a length of it at my feet. Somewhere in the shop a suit was hung up for me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

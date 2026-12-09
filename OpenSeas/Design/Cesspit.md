@@ -190,7 +190,7 @@ What it means for the build:
     finished in 889 with the last customer, whose haircut was finished at last, and the shop's striped pole for home),
     the drowned chemist's shop (890, built, `PitChemist.cs`; 890 a remedy for something nobody has ever had; 891 the leech squid draws out a fever or a poison; 892 the pestle cuttle grinds a hunter's teeth down blunt; 893 a breath of menthol that clears a diver's head; 894 lit green by a carboy jelly, one more pool of light on the floor; 895 the apothecary whale finds the right drawer for everyone; 896 a pill crab brings a diver their weight and their fortune; 897 a sleeping draught at the night bell; 898 the carboys' bars of coloured light across the floor at dusk;
     finished in 899 with the last prescription, collected at last, and one of the carboys from the window for home), and next **the drowned tailor's shop**
-    (900, being built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; still to come: a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
+    (900, being built, `PitTailor.cs`; 900 a fitting at the cutting table: a suit made for somebody else let out for a diver, and their worst garment mended; 901 a chalk cuttle's line round a diver that no hunter will cross; 902 a hunter pinned to the floor by its shadow by pin crabs; 903 a tape-measure jelly takes a diver's measurements, for a fitting made exactly to measure; 904 the tailor's dummies, which the hunters carry off instead of divers; 905 the three-way mirror in the fitting room, three of a diver to anything hunting; 906 the shears squid cuts away the torn cloth round a wound and stitches it like a seam; 907 a thimble from a thimble snail, which the needle shark's nose cannot get through; 908 the bolt whale unrolling, a length of cloth by every diver and a suit hung up for each; still to come: a narrow shop with bolts of cloth stacked to the ceiling, tailor's dummies standing about in half-finished suits with the tacking still in,
     a long cutting table with chalk and shears, tape measures hanging from every hook, a pattern book open at a page, and at the back a fitting room
     with a curtain and a three-way mirror; by day pin crabs with pincushions on their backs, a tape-measure jelly trailing yards of tape, and a
     thimble snail; by night a shears squid, a chalk cuttle and the needle shark, which hunts along the seams of the floor; very rarely the bolt whale,
@@ -1051,6 +1051,8 @@ What it means for the build:
 - The finale at 909: The Last Suit, cut to a pattern with no name against it, and a tailor's dummy to take home.
 - 908: the bolt whale unrolls as it swims, leaving the colony a length of cloth.
 - 909: the finale when all sixteen suits are measured: The Last Suit, cut to a pattern with no name against it, and a tailor's dummy to take home.
+- 909: the finale when all sixteen suits are measured. The Last Suit, cut to a pattern with no name against it, turns out to be for one of the divers. Every hunt ends, there is a letter, a tailor's dummy goes home (it dresses whoever stands by it each morning), and the shop is closed.
+- 910: a new stratum.
 
 ## Done
 
@@ -2864,3 +2866,7 @@ A seam: at night, a wounded diver who comes near a shears squid has it cut away 
 ### Round 907, A thimble
 A thimble: by day a thimble snail leaves a nearby diver a thimble off its back, a hard silver-grey one dimpled all over. Once a dive. Mood +1.
 A needle can't get through a thimble: for the rest of the dive the needle shark won't come after that diver. Only the needle shark respects it.
+
+### Round 908, The bolt whale unrolling
+The bolt whale unrolling: when divers come near the very rare bolt whale (once a dive), it swims past and unrolls as it goes, yard after yard. It leaves a length of cloth by each diver: usually 30–50 cloth, sometimes synthread or devilstrand, very rarely hyperweave.
+A suit is also measured for each diver (new ones first), so it is the quickest way through the sixteen. Mood +3.

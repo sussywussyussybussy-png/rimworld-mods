@@ -49,6 +49,11 @@
 //    if it had been made for it. The needle shark knows a thimble when it sees one, and a needle cannot get through a
 //    thimble: for the rest of the dive it will not start after a diver who has one (PitTailor.Thimbled, per pair, in
 //    PitHunt; only the needle shark). OS_PitThought_Thimble (+1).
+//  - THE BOLT WHALE UNROLLING (round 908). When a diver comes within WhaleReach of the bolt whale, once a dive
+//    (boltUnrolled), it swims slowly past them all and unrolls as it goes, yard after yard of it, and leaves a length of
+//    cloth on the floor by each diver within WhaleReach (Lengths: mostly plain cloth, sometimes synthread or
+//    devilstrand, very rarely hyperweave), and somewhere in the shop a suit is hung up for each of them, a fresh one if
+//    any (PitLog.suitsMeasured): it is the quickest way through the sixteen. OS_PitThought_Unrolled (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -81,6 +86,10 @@ namespace OpenSeas
         public const float ShearsReach = 2.5f, SeamQuality = 0.7f;
         public const string SnailDef = "Fish_Pit_ThimbleSnail", SharkDef = "Fish_Pit_NeedleShark";
         public const float ThimbleReach = 1.5f;
+        public const float WhaleReach = 6f;
+
+        // "def|least|most|chance": the length of cloth the bolt whale leaves, picked in order by chance, the last for sure.
+        public static readonly string[] Lengths = { "Hyperweave|6|10|0.05", "DevilstrandCloth|12|20|0.15", "Synthread|15|25|0.25", "Cloth|30|50|1" };
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -117,6 +126,7 @@ namespace OpenSeas
             Dummies(map, mem);
             Seam(map, mem);
             Thimble(map, mem);
+            if (!mem.boltUnrolled) Unroll(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -424,6 +434,48 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Thimble");
                 MoteMaker.ThrowText(s.DrawPos, map, "*ting*", 3f);
                 Messages.Message("A thimble snail crept up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble off its back, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it. The needle shark knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the bolt whale unrolling (round 908)
+        static Thing Length()
+        {
+            foreach (string l in Lengths)
+            {
+                string[] f = l.Split('|');
+                if (f.Length < 4) continue;
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(f[0]);
+                if (td == null || Rand.Value >= float.Parse(f[3], System.Globalization.CultureInfo.InvariantCulture)) continue;
+                Thing t = ThingMaker.MakeThing(td);
+                t.stackCount = Math.Max(1, Math.Min(td.stackLimit, Rand.RangeInclusive(int.Parse(f[1]), int.Parse(f[2]))));
+                return t;
+            }
+            return null;
+        }
+
+        static void Unroll(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.boltUnrolled = true;
+                PitLog log = PitLog.Get;
+                var left = new List<string>();
+                int fresh = 0;
+                foreach (Pawn p in near)
+                {
+                    int i = Pick();
+                    if (log != null && !log.suitsMeasured.Contains(Suit(i))) { log.suitsMeasured.Add(Suit(i)); fresh++; }
+                    Thing t = Length();
+                    if (t != null) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+                    PitThoughts.Give(p, "OS_PitThought_Unrolled");
+                    left.Add((t != null ? t.stackCount + " " + t.def.label + " by " : "nothing by ") + p.LabelShort + " and " + Suit(i) + " hung up for them");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*yard after yard*", 6f);
+                Messages.Message("The bolt whale came slowly between the shelves of the drowned tailor's shop and past " + (near.Count == 1 ? near[0].LabelShort : "them all") + ", and unrolled as it went, yard after yard of it, the way a bolt of cloth goes across a cutting table, and where it had been there was cloth on the floor: " + string.Join("; ", left.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
