@@ -16553,6 +16553,34 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
+  <!-- round 822: the drowned toyshop's dolls' house (PitToyshop) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DollsHouse</defName>
+    <label>dolls' house</label>
+    <description>A dolls' house with a pitched red roof and a chimney, painted walls, a little blue door with a brass knob, and four windows, every one lit warm yellow from inside, though there is nothing down here to light them. In one of them, something small.\n\nA diver who stands at it a moment bends and looks in at the windows, and the rooms in it are the colony's rooms.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DollsHouse</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_DollsHouse</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked in the dolls' house</label>
+        <description>I looked in the windows of a dolls' house in the drowned toyshop and it was our place. Our rooms. Us, tiny, doing what we were doing at home right then. It was lovely. I think. And something small waved.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the dolls' house was empty</label>
+        <description>I looked in the windows of a dolls' house in the drowned toyshop and it was our place, every room, all the lights on, and nobody home. Nobody at all. Except something small, at a window, that waved.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_RockingHorse</defName>
     <durationDays>3</durationDays>

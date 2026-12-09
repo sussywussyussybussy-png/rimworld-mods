@@ -1365,6 +1365,27 @@ def _feature(kind, rnd):
             d.line([(cx - 56, 104), (cx - 56 + 34 * _cos(a), 104 - 34 * _sin(a))], fill=mane + (255,), width=5)
         d.rounded_rectangle([cx - 20, 82, cx + 22, 96], radius=5, fill=(190, 40, 44, 255), outline=OUTLINE, width=3)   # saddle
         d.line([(cx, 96), (cx, 118)], fill=(150, 50, 40, 255), width=3)
+    elif kind == 'DollsHouse':
+        # round 822: a dolls' house front-on: painted walls under a pitched red roof with a chimney, a little door, four
+        # windows lit warm yellow, one with a small dark figure in it
+        cx = 100 + rnd.randint(-4, 4)
+        wall = rnd.choice([(236, 196, 200), (220, 230, 206), (240, 226, 190)])
+        d.rectangle([cx - 66, 76, cx + 66, 180], fill=wall + (255,), outline=OUTLINE, width=4)                  # the walls
+        d.polygon([(cx - 78, 80), (cx, 22), (cx + 78, 80)], fill=(184, 52, 46, 255), outline=OUTLINE)            # the roof
+        d.rectangle([cx + 30, 30, cx + 46, 58], fill=(150, 90, 70, 255), outline=OUTLINE, width=3)               # chimney
+        d.line([(cx - 66, 128), (cx + 66, 128)], fill=tuple(int(v * 0.8) for v in wall) + (255,), width=3)
+        lit = (252, 222, 110, 255)
+        who = rnd.randint(0, 3)
+        for k, (wx, wy) in enumerate(((cx - 42, 92), (cx + 22, 92), (cx - 42, 142), (cx + 22, 142))):
+            d.rectangle([wx, wy, wx + 22, wy + 24], fill=lit, outline=OUTLINE, width=3)
+            d.line([(wx + 11, wy), (wx + 11, wy + 24)], fill=OUTLINE, width=2); d.line([(wx, wy + 12), (wx + 22, wy + 12)], fill=OUTLINE, width=2)
+            if k == who:
+                d.ellipse([wx + 4, wy + 3, wx + 10, wy + 9], fill=(60, 44, 40, 255))
+                d.rectangle([wx + 3, wy + 9, wx + 10, wy + 12], fill=(60, 44, 40, 255))
+        dx = cx - 8 if who < 2 else cx - 8
+        d.rectangle([dx - 2, 150, dx + 14, 180], fill=(90, 120, 170, 255), outline=OUTLINE, width=3)             # the door
+        d.ellipse([dx + 8, 164, dx + 12, 168], fill=(220, 180, 80, 255))
+        d.line([(cx - 72, 182), (cx + 72, 182)], fill=OUTLINE, width=4)
     elif kind == 'Cradle':
         # round 680: a wooden cradle on two rockers, seen from above and a little to the side, a faded blanket in it,
         # and a mobile of three little wooden fish on threads hanging over one end from a curved arm
@@ -3310,7 +3331,7 @@ def picklejar():
     d.ellipse([54, 16, 74, 30], fill=(190, 60, 60, 255), outline=OUTLINE, width=2)                         # its seal
     im.save(OUT + 'PitPickleJar.png')
 
-FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse']
+FEATURES = ['Siphon', 'GlassSponge', 'Tentacle', 'Clam', 'Prism', 'Fossil', 'Starstone', 'Tooth', 'Wreck', 'CoralHead', 'KelpTrunk', 'IcePillar', 'Column', 'Rib', 'Brinicle', 'AmberStone', 'AuroraCrystal', 'GlassShard', 'SulphurChimney', 'TarBones', 'Bookshelf', 'DivingBell', 'GlassFlower', 'Statue', 'EggTree', 'Keel', 'Lash', 'Stove', 'RecipeShelf', 'PaleCook', 'SaltPillar', 'WellBucket', 'DryTank', 'LostShelf', 'HotPool', 'Furnace', 'Stage', 'Mainspring', 'Telescope', 'Cradle', 'Pigeonholes', 'Galloper', 'Cage', 'Departures', 'SpiralStair', 'DivingBoard', 'Escalator', 'StarProjector', 'Chandelier', 'GiltMirror', 'WashingMachine', 'Blackboard', 'SchoolBell', 'PottingBench', 'GardenShed', 'Sunflower', 'CinemaSeats', 'ToyShelf', 'RockingHorse', 'DollsHouse']
 
 def features():
     import os

@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; still to come: a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; still to come: the teddy seal, the penny arcade, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -871,6 +871,9 @@ What it means for the build:
 - The dolls' house with its lights on: someone small at the window; a diver who looks in sees the colony's own rooms in miniature, and something moved in one of them.
 - The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
+- The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
+- Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
+- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
 
 ## Done
 
@@ -2395,3 +2398,8 @@ Seven creatures: by day the tin soldier crab, marble jelly and spinning top snai
 The rocking horse (PitToyshop.Horse): at the start of a toyshop dive a dapple-grey rocking horse on red rockers (OS_PitFeature_RockingHorse, new art in three variants) is stood by a wall, in the window; it creaks now and then, rocking by itself.
 A diver who stands at it for two looks gets on and rides it, once a dive each: it takes them to one of 12 places (a summer hill, a fair at night, over the colony's roofs, up out of the cesspit among the stars...) and brings them back a day older or a day younger in biological age, at even odds.
 "Rode the rocking horse" (OS_PitThought_RockingHorse, +4, three days) and recreation. Memory: mem.horsePlaced, horseNear, horseRidden.
+
+### Round 822, the dolls' house
+The dolls' house (PitToyshop.DollsHouse): at the start of a toyshop dive a dolls' house with its lights on (OS_PitFeature_DollsHouse, new art in three wall colours: red roof, chimney, four lit windows, a small figure in one) is stood by a wall.
+A diver who stands at it for two looks bends and looks in, once a dive each. They see up to three colonists at home, tiny, each in a tiny copy of the room they are in right now (its role, or the garden if outdoors) and doing what their current job says; and at an upstairs window something small that is none of them, which waves.
+"Looked in the dolls' house" (OS_PitThought_DollsHouse, +2); if nobody is at home the rooms are lit and empty, and stage 1 (-1). Memory: mem.dollsPlaced, dollsNear, dollsLooked.

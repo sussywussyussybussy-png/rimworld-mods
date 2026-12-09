@@ -141,6 +141,9 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public bool dollsPlaced;                                                // round 822: the dolls' house stood by a wall, this dive
+        public Dictionary<int, int> dollsNear = new Dictionary<int, int>();   // diver -> looks at the dolls' house
+        public List<int> dollsLooked = new List<int>();                         // divers who looked in, this dive
         public bool horsePlaced;                                                // round 821: the rocking horse stood in the toyshop window, this dive
         public Dictionary<int, int> horseNear = new Dictionary<int, int>();   // diver -> looks at the rocking horse
         public List<int> horseRidden = new List<int>();                         // divers who rode it, this dive
@@ -462,6 +465,11 @@ namespace OpenSeas
             if (shelfNear == null) shelfNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref toyWound, "osToyWound", LookMode.Value);
             Scribe_Values.Look(ref horsePlaced, "osHorsePlaced", false);
+            Scribe_Values.Look(ref dollsPlaced, "osDollsPlaced", false);
+            Scribe_Collections.Look(ref dollsNear, "osDollsNear", LookMode.Value, LookMode.Value);
+            if (dollsNear == null) dollsNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref dollsLooked, "osDollsLooked", LookMode.Value);
+            if (dollsLooked == null) dollsLooked = new List<int>();
             Scribe_Collections.Look(ref horseNear, "osHorseNear", LookMode.Value, LookMode.Value);
             if (horseNear == null) horseNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref horseRidden, "osHorseRidden", LookMode.Value);

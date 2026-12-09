@@ -11,6 +11,12 @@
 //    stood in the window, by a wall (horsePlaced); it rocks by itself. A diver who stands at it HorseLooks looks gets on
 //    and rides it, once a dive each (horseRidden): it takes them somewhere, one of Rides, and brings them back, a day
 //    older or a day younger (biological age, AgeShift ticks, even odds). OS_PitThought_RockingHorse (+4) and recreation.
+//  - THE DOLLS' HOUSE (round 822). At the start of a dive a dolls' house with its lights on (OS_PitFeature_DollsHouse,
+//    new art) is stood by a wall (dollsPlaced). A diver who stands at it DollsLooks looks looks in at the windows, once
+//    a dive each (dollsLooked): they see the colony at home in miniature, up to DollsRooms of the colonists at home,
+//    each in a tiny copy of the room they are in now, doing what they are doing now; and in one window, something small
+//    that is none of them, which waves. OS_PitThought_DollsHouse (+2); if nobody is at home, the house is dark inside,
+//    and stage 1 (-1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -26,6 +32,8 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string DollsDef = "OS_PitFeature_DollsHouse";
+        public const int DollsLooks = 2, DollsRooms = 3;
 
         // Where the rocking horse goes when a diver rides it.
         public static readonly string[] Rides =
@@ -76,6 +84,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShelfDef);
             if (def == null) return;
             Horse(map, mem);
+            DollsHouse(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -163,6 +172,77 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the dolls' house (round 822)
+        static void DollsHouse(Map map, PitMapMemory mem)
+        {
+            ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(DollsDef);
+            if (dd == null) return;
+            if (!mem.dollsPlaced)
+            {
+                mem.dollsPlaced = true;
+                for (int tries = 0; tries < 400; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || !ByWall(c, map)) continue;
+                    GenSpawn.Spawn(dd, c, map);
+                    break;
+                }
+                return;
+            }
+            List<Thing> houses = map.listerThings.ThingsOfDef(dd);
+            if (houses.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.dollsLooked.Contains(p.thingIDNumber)) continue;
+                Thing h = Near(houses, p.Position, Reach);
+                if (h == null) { mem.dollsNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.dollsNear.TryGetValue(p.thingIDNumber, out n);
+                mem.dollsNear[p.thingIDNumber] = ++n;
+                if (n < DollsLooks) { MoteMaker.ThrowText(h.DrawPos, map, "*a light in the window*", 3f); continue; }
+                mem.dollsNear.Remove(p.thingIDNumber);
+                mem.dollsLooked.Add(p.thingIDNumber);
+                LookIn(p, h, map);
+            }
+        }
+
+        static void LookIn(Pawn p, Thing house, Map map)
+        {
+            var home = new List<Pawn>();
+            foreach (Map m in Find.Maps)
+            {
+                if (m == map || !m.IsPlayerHome) continue;
+                foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) home.Add(c);
+            }
+            home.Shuffle();
+            var seen = new List<string>();
+            for (int i = 0; i < home.Count && seen.Count < DollsRooms; i++)
+            {
+                Pawn c = home[i];
+                string room = "a little room";
+                try
+                {
+                    Room r = c.GetRoom();
+                    if (r != null && !r.PsychologicallyOutdoors && r.Role != null) room = "a tiny " + r.Role.label;
+                    else if (r != null && r.PsychologicallyOutdoors) room = "the tiny garden";
+                }
+                catch { }
+                string doing = "standing very still";
+                try { if (c.jobs != null && c.jobs.curDriver != null) { string rep = c.jobs.curDriver.GetReport(); if (!string.IsNullOrEmpty(rep)) doing = rep.TrimEnd('.').ToLower(); } }
+                catch { }
+                seen.Add("in " + room + ", a tiny " + c.LabelShort + ", " + doing);
+            }
+            MoteMaker.ThrowText(house.DrawPos, map, "*someone at the window*", 4f);
+            if (seen.Count == 0)
+            {
+                PitThoughts.Give(p, "OS_PitThought_DollsHouse", 1);
+                Messages.Message(p.LabelShort + " bent down and looked in at the windows of the dolls' house in the drowned toyshop. The lights were on, and the rooms were the colony's rooms, every one, tiny, perfect, and there was nobody in any of them. Then, at an upstairs window, something small, that was none of you, came and looked out, and waved.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            PitThoughts.Give(p, "OS_PitThought_DollsHouse", 0);
+            Messages.Message(p.LabelShort + " bent down and looked in at the windows of the dolls' house in the drowned toyshop, and the rooms were the colony's rooms, tiny, perfect, lit: " + string.Join("; ", seen.ToArray()) + ". And at an upstairs window, something small, that was none of you, came and looked out, and waved.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool ByWall(IntVec3 c, Map map)
