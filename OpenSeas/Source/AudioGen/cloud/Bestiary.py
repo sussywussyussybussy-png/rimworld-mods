@@ -9431,3 +9431,28 @@ def glass_springhare(p, side):
             p.part([(s * 0.02, 0.18), (s * 0.08, 0.36), (s * 0.16, 0.33), (s * 0.08, 0.15)], fur, rim=0.008)
             p.eye(s * 0.05, 0.2, 0.02, C('140c10'))
 make('Fish_Pit_GlassSquid', glass_springhare, 0.6)
+
+# ------------------------------------------------------------------ redesign 67 (9 Dec): the leviathan's road
+def bone_giant_petrel(p, side):
+    # a giant petrel (the pale form): a big heavy seabird, bone-white flecked grey, long narrow wings folded along its
+    # back, a massive pale horn-coloured hooked bill with a tube nostril along the top, a dark eye; grey stubs
+    white, fleck, wing, bill, tube_c, legs = C('e8e4da'), C('a8a498'), C('c8c4b8'), C('e0cc98'), C('c8b480'), C('8a8478')
+    if side:
+        stubs(p, [(-0.02, 0.13)], [(0.05, 0.125)], legs, (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.22 - e, 0.12 - e, -0.05, 60), lambda e: ell(0.2, -0.06, 0.09 - e, 0.08 - e)], white,
+               lambda d, p: [p.dot(x, y, 0.012, fleck, d) for x, y in ((-0.14, 0.04), (-0.06, 0.07), (0.04, 0.05), (0.12, 0.0), (0.2, -0.1), (-0.2, 0.0))])
+        p.part([(0.12, -0.06), (-0.04, -0.1), (-0.3, -0.07), (-0.46, -0.02), (-0.28, 0.02), (0.06, 0.0)], wing,
+               lambda d, p: [p.line([(0.0, -0.06 + k * 0.02), (-0.36, -0.03 + k * 0.012)], fleck, 2, d) for k in range(3)], rim=0.01)
+        p.part([(0.26, -0.11), (0.42, -0.08), (0.46, -0.04), (0.42, -0.02), (0.4, -0.04), (0.26, -0.02)], bill, rim=0.008)
+        p.part([(0.27, -0.11), (0.36, -0.1), (0.36, -0.075), (0.27, -0.08)], tube_c, rim=0.0)
+        p.eye(0.22, -0.09, 0.013, C('201c18'))
+    else:
+        stubs(p, [(-0.06, -0.02), (0.06, -0.02)], [], legs, (0.03, 0.03))
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.1), (s * 0.16, 0.02), (s * 0.14, -0.2), (s * 0.04, -0.42), (s * 0.02, -0.2)], wing, rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.13 - e, 0.2 - e), lambda e: ell(0, 0.2, 0.08 - e, 0.08 - e)], white,
+               lambda d, p: [p.dot(x, y, 0.012, fleck, d) for x, y in ((-0.06, 0.08), (0.05, 0.02), (-0.03, -0.1), (0.07, -0.14))])
+        p.part([(-0.035, 0.26), (-0.025, 0.42), (0, 0.45), (0.025, 0.42), (0.035, 0.26)], bill, rim=0.0)
+        p.part([(-0.015, 0.27), (-0.012, 0.36), (0.012, 0.36), (0.015, 0.27)], tube_c, rim=0.0)
+        for s in (-1, 1): p.eye(s * 0.05, 0.22, 0.012, C('201c18'))
+make('Fish_Pit_BoneScorpion', bone_giant_petrel, 0.75)

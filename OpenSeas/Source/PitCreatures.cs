@@ -835,7 +835,7 @@ namespace OpenSeas
                 case "Fish_Pit_Mosasaur": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_CometCrab": return i == 0 ? "spines" : "lantern";
                 case "Fish_Pit_StarWhale": return i == 0 ? "stinging threads" : "bells";
-                case "Fish_Pit_BoneScorpion": return i == 0 ? "toothed claw" : "tail spike";
+                case "Fish_Pit_BoneScorpion": return i == 0 ? "hooked bill" : "wings";
                 case "Fish_Pit_Leviathan": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonSpider": return i == 0 ? "proboscis" : "legs";
                 case "Fish_Pit_MoonJelly": return i == 0 ? "sting" : "sting";

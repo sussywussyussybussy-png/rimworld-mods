@@ -415,6 +415,7 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - potoo (a night bird that passes for a broken branch): wreck potoo (ship graveyard)
 - oystercatcher (a shorebird that cuts clams open): pearl oystercatcher (pearl beds)
 - springhare (a hopping rodent built like a little kangaroo): glass springhare (prism caves)
+- giant petrel (a scavenging seabird; the drayman lammergeier is the vulture, a different body): bone giant petrel (leviathan's road)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -518,7 +519,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
-- the rest, one each: bone sea scorpion (copies the ironclaw), page louse (the ember isopod), maw newt (the lava
+- the rest, one each: bone sea scorpion (copies the ironclaw; done, redesign 67), page louse (the ember isopod), maw newt (the lava
   newt), clapper fish and corpuscle (the ocean sunfish), glass snail and footlight snail (the conches), light-eater
   (the sea slugs), mosaic fish and jewelfish (the shoaling fish).
 
@@ -551,7 +552,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the pearl beds (redesign 64, 9 Dec): pearl oystercatcher (Alarm; was the pearl starfish, a copy of the aurora starfish; out of the sea otter's diet, the cowrie in its place), sea otter (Curious), pearlfish (Shy), pearl nautilus (ShellUp), oarfish (Shed: the end of its ribbon), money cowrie (Brood)
 - [x] the prism caves (redesign 65, 9 Dec): prism mantis shrimp (Shock: the punch), prism parrotfish (ShellUp: its slime cocoon), mandarinfish (Curious), comb jelly (Dazzle), glass springhare (Shy; was the glass squid, a copy of the firefly squid; out of the sperm whale's diet, the humboldt squid in its place), crystal jelly (Zap)
 - [x] the fossil bed (redesign 66, 9 Dec; all kept, the first of their kinds): trilobite (ShellUp: rolls up), feather star (Shed: an arm), cladoselache (Curious), mosasaur (Grip), xiphactinus (none: the hunt), leedsichthys (Shy)
-- [ ] the leviathan's road: bone sea scorpion, pilotfish, remora, leviathan, giant spider crab, black swallower
+- [x] the leviathan's road (redesign 67, 9 Dec): bone giant petrel (Ink: spits stomach oil; was the bone sea scorpion, a copy of the ironclaw; still takes divers), pilotfish (Alarm), remora (Curious), leviathan (none: the hunt), giant spider crab (Shed: a leg), black swallower (Grip)
 - [ ] the hollow moon: moon sea spider, dust bear, crater crab, moon jelly, moonfish, earthshine fish
 - [ ] the black maw: maw newt, tooth cleaner, tongue-biter, black gulper, viperfish, tooth hermit
 - [ ] the drowned sky: sky ray, featherfin, cloud whale, storm eel, rain jelly, owlfish

@@ -6213,8 +6213,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BoneScorpion</defName>
-    <label>bone sea scorpion</label>
-    <description>A sea scorpion as pale as the bones it walks among, plated and clawed. By day it picks over the leviathan's leavings on the road, and it goes for divers who come near.\n\nFound nowhere but the cesspit. Like lobster under the plates, pale and sweet.</description>
+    <label>bone giant petrel</label>
+    <description>A huge heavy seabird, white as the bones it walks among and flecked with grey, with long narrow wings folded along its back and a massive pale hooked bill with a tube along the top for a nostril. It follows the leviathan's road by day, walking from carcass to carcass, tearing at what the leviathan left; at a carcass it puts its wings out and its head down and drives everything else off, and when it has eaten it starts on the living. Corner it and it spits: a jet of reeking stomach oil that blinds and does not wash off for days.\n\nFound nowhere but the cesspit. Dark, oily and strong; it has to be skinned at once, before the oil gets into the meat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneScorpion</texPath>
     </graphicData>

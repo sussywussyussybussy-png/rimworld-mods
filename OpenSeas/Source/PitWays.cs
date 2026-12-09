@@ -599,6 +599,13 @@ namespace OpenSeas
             { "Fish_Pit_Cladoselache", Curious },            // it patrols over to see what you are
             { "Fish_Pit_Mosasaur", Grip },                   // the long jaws close, and hold
             { "Fish_Pit_Leedsichthys", Shy },                // the gentle giant drifts away from divers
+            // redesign 67 (9 Dec): the leviathan's road (the bone sea scorpion, a copy of the ironclaw, is now a bone giant
+            // petrel; the rest kept; the leviathan's way is the hunt)
+            { "Fish_Pit_BoneScorpion", Ink },                // it spits a jet of reeking stomach oil
+            { "Fish_Pit_Pilotfish", Alarm },                 // the whole school scatters
+            { "Fish_Pit_Remora", Curious },                  // it comes to see if you are big enough to ride
+            { "Fish_Pit_SpiderCrab", Shed },                 // it leaves a long leg behind
+            { "Fish_Pit_BlackSwallower", Grip },             // it swallows, and does not let go
         };
 
         public static int Of(Thing t)

@@ -4868,3 +4868,11 @@ All six kept, each the first of its kind; only ways. The trilobite rolls up into
 stone (ShellUp); the feather star leaves a feathered arm and rows off (Shed); the cladoselache patrols over to see
 what you are (Curious); the mosasaur's long jaws close and hold (Grip); the leedsichthys, gentle, drifts away from
 divers (Shy); the xiphactinus's way is the hunt.
+
+### Redesign 67 (9 Dec), the leviathan's road
+
+The bone sea scorpion, a copy of the ironclaw, is now the bone giant petrel: a huge heavy seabird, white as the bones,
+with a massive hooked bill, that walks the road by day tearing at what the leviathan left and drives everything off a
+carcass, divers too (still a hunter of divers); cornered, it spits a jet of reeking stomach oil (Ink). The pilotfish
+school scatters (Alarm), the remora comes to see if you are big enough to ride (Curious), the giant spider crab leaves a
+long leg behind (Shed), the black swallower does not let go (Grip); the leviathan's way is the hunt.
