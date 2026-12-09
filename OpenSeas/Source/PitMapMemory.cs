@@ -242,6 +242,7 @@ namespace OpenSeas
         public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike shark -> tick it last rolled past a diver
         public List<int> shodBy = new List<int>();                              // round 975: divers a shoe jelly has settled on, this dive
         public List<int> scoredBy = new List<int>();                            // round 974: divers a score cuttle has shown the colony's score, this dive
+        public bool forecastTrue;                                               // round 991: a forecast read out has come true at home, this dive
         public Dictionary<int, int> stationNear = new Dictionary<int, int>();   // round 990: diver -> looks at an instrument screen
         public List<int> readOutBy = new List<int>();                           // divers who have read out a forecast, this dive
         public Dictionary<int, int> bedNear = new Dictionary<int, int>();       // round 980: diver -> looks at a chart at the foot of a ward bed
@@ -828,6 +829,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref offDutyAt, "osOffDutyAt", -1);
             Scribe_Values.Look(ref visitBell, "osVisitBell", false);
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
+            Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Collections.Look(ref shownTheWay, "osShownTheWay", LookMode.Value);
             if (shownTheWay == null) shownTheWay = new List<int>();
             Scribe_Collections.Look(ref dripUsed, "osDripUsed", LookMode.Value);

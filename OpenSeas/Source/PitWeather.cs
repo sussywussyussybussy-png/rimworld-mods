@@ -8,6 +8,9 @@
 //    (readOutBy), finds the page tucked behind the louvres, one of Forecasts, one the colony has not read out yet if any
 //    (PitLog.forecastsRead), and reads it out at last, for whoever it was meant for. ReadJoy recreation and
 //    OS_PitThought_ReadOut (+3).
+//  - IT CAME TRUE (round 991). The first forecast read out in a dive (forecastTrue) comes true at home: the colony's home
+//    map (Find.AnyPlayerHomeMap) turns to the weather it said (Weathers, one WeatherDef name for each forecast: clear,
+//    rain, fog or gentle snow), and a message says so. Only once a dive, and only the weather, nothing else.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +24,12 @@ namespace OpenSeas
         public const string Key = "Weather", ScreenDef = "OS_PitFeature_InstrumentScreen", Floor = "OS_PitWeatherBoards", WhaleDef = "Fish_Pit_RainbowWhale";
         public const float Reach = 2f, ReadJoy = 0.15f, WhaleReach = 6f;
         public const int ScreenLooks = 2;
+        // the weather each forecast makes at home, in the order of Forecasts
+        public static readonly string[] Weathers =
+        {
+            "Clear", "Clear", "Rain", "Clear", "Clear", "Clear", "Fog", "Clear",
+            "SnowGentle", "Clear", "Rain", "Clear", "Clear", "Clear", "Rain", "Fog"
+        };
 
         // "who the forecast was for|what it said": sixteen forecasts never read out.
         public static readonly string[] Forecasts =
@@ -67,7 +76,8 @@ namespace OpenSeas
                 if (n < ScreenLooks) { MoteMaker.ThrowText(t.DrawPos, map, "*the vane creaks*", 3f); continue; }
                 mem.stationNear.Remove(p.thingIDNumber);
                 mem.readOutBy.Add(p.thingIDNumber);
-                ReadOut(p, t, map);
+                int i = ReadOut(p, t, map);
+                if (!mem.forecastTrue) { mem.forecastTrue = true; CameTrue(i, map); }
             }
         }
 
@@ -80,7 +90,7 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Forecasts.Length);
         }
 
-        static void ReadOut(Pawn p, Thing screen, Map map)
+        static int ReadOut(Pawn p, Thing screen, Map map)
         {
             int i = Pick();
             PitLog log = PitLog.Get;
@@ -90,6 +100,21 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_ReadOut");
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return i;
+        }
+
+        // ---------------------------------------------------------------- it came true (round 991)
+        static void CameTrue(int i, Map map)
+        {
+            if (i < 0 || i >= Weathers.Length) return;
+            Map home = null;
+            try { home = Find.AnyPlayerHomeMap; } catch { }
+            if (home == null || home == map || home.weatherManager == null) return;
+            WeatherDef w = DefDatabase<WeatherDef>.GetNamedSilentFail(Weathers[i]);
+            if (w == null) return;
+            try { if (home.weatherManager.curWeather != w) home.weatherManager.TransitionTo(w); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.CameTrue: " + e, 81224265); } catch { } }
+            Messages.Message("Up at home, a little after the forecast was read out in the drowned weather station, the weather turned, as if it had been listening: " + w.label + ". The forecast for " + ForWhom(i) + " came true after all, only somewhere else, and a long time late.", MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
