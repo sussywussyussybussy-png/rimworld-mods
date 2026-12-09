@@ -11002,7 +11002,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HoneymoonWhale</defName>
     <label>honeymoon whale</label>
-    <description>A vast pale pink whale, soft as a satin pillow, very rarely in the drowned grand hotel, drifting slowly through the lobby with a look of great contentment, as if it had had the best week of its life and is in no hurry for it to end.\n\nFound nowhere but the cesspit. Sweet and very tender; it tastes of a holiday. Found nowhere but the drowned grand hotel, very rarely, below the unbottom.</description>
+    <description>A vast pale pink whale, soft as a satin pillow, very rarely in the drowned grand hotel, drifting slowly through the lobby with a look of great contentment, as if it had had the best week of its life and is in no hurry for it to end. Its contentment is catching; and a couple who come to it together are, for a while, newlyweds again.\n\nFound nowhere but the cesspit. Sweet and very tender; it tastes of a holiday. Found nowhere but the drowned grand hotel, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoneymoonWhale</texPath>
     </graphicData>
@@ -17828,6 +17828,36 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>the doorman held the door</label>
         <description>Something was hunting me through the drowned hotel and the doorman snail held the revolving door for me and sent it round and round until it forgot me. I should have tipped him.</description>
         <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Honeymoon</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a holiday mood</label>
+        <description>A great pink whale drifted past me in the lobby of the drowned hotel, so contented it was catching. I feel as if I am on holiday.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>just married, again</label>
+        <description>The honeymoon whale looked at us in the lobby of the drowned hotel and for a while we were newlyweds again, shy, with a key to the honeymoon suite. I had forgotten what that felt like.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HoneymoonWithMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>a second honeymoon</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>

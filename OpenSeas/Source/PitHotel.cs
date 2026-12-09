@@ -36,6 +36,11 @@
 //    ChaseReach of the snail is turned round and round in the door (stunned DoorStun) and comes out calm, the hunt off
 //    (RecoverFromState), and for SpunTicks (doorSpun, hunter -> until) it does not start after anyone (PitHotel.Spun,
 //    in PitHunt). No running in the lobby. OS_PitThought_HeldTheDoor (+3) for the diver. ErrorOnce 81224185.
+//  - THE HONEYMOON WHALE (round 856). A diver within WhaleReach of the honeymoon whale, once a dive each (holidayMood),
+//    catches its contentment: OS_PitThought_Honeymoon stage 0 (+2). Two lovers there together (LovePartnerRelation),
+//    once a dive (honeymooned): just married, all over again. Each gets stage 1 (+6), OS_PitThought_HoneymoonWithMe
+//    for the other (+10 opinion), a do-not-disturb sign for SuiteTicks (dndHung, which the shark respects), and the
+//    honeymoon suite's key (Room 40, SuiteRoom; into PitLog.roomKeys if the colony does not hold it yet).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +71,8 @@ namespace OpenSeas
         public const string DoormanDef = "Fish_Pit_DoormanSnail";
         public const float DoorReach = 2f, ChaseReach = 10f;
         public const int DoorStun = 240, SpunTicks = 2500;
+        public const float WhaleReach = 5f;
+        public const int SuiteTicks = 5000, SuiteRoom = 6;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -102,6 +109,7 @@ namespace OpenSeas
             Turndown(map, mem);
             Sleepwalk(map, mem);
             Doorman(map, mem);
+            Honeymoon(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -239,6 +247,71 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*after you*", 4f);
                 Messages.Message("The doorman snail at the drowned grand hotel saw " + diver.LabelShort + " coming, and what was coming after them, and held the revolving door. " + diver.LabelShort + " went through. " + (spun.Count == 1 ? "The " + spun[0].LabelNoCount + " behind them went" : spun.Count + " hunters behind them went") + " round, and round, and round, and came out into the lobby again quite calm, and forgot what they had been doing. No running in the lobby.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the honeymoon whale (round 856)
+        static void GiveKey(Pawn p, Map map)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(KeyDef);
+            if (td == null) return;
+            Thing t = ThingMaker.MakeThing(td);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+        }
+
+        static void Honeymoon(Map map, PitMapMemory mem)
+        {
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (whales.Count == 0) return;
+            foreach (Pawn whale in whales)
+            {
+                var at = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.Position.InHorDistOf(whale.Position, WhaleReach)) at.Add(p);
+                if (at.Count == 0) continue;
+                if (!mem.honeymooned)
+                {
+                    for (int i = 0; i < at.Count && !mem.honeymooned; i++)
+                        for (int j = i + 1; j < at.Count; j++)
+                            if (LovePartnerRelationUtility.LovePartnerRelationExists(at[i], at[j]))
+                            {
+                                mem.honeymooned = true;
+                                JustMarried(at[i], at[j], whale, map, mem);
+                                break;
+                            }
+                }
+                foreach (Pawn p in at)
+                {
+                    if (mem.holidayMood.Contains(p.thingIDNumber)) continue;
+                    mem.holidayMood.Add(p.thingIDNumber);
+                    if (p.needs == null || p.needs.mood == null) continue;
+                    ThoughtDef hd = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_Honeymoon");
+                    if (hd != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(hd) != null) continue;   // just married: keep the better one
+                    PitThoughts.Give(p, "OS_PitThought_Honeymoon", 0);
+                    if (Rand.Chance(0.5f)) MoteMaker.ThrowText(whale.DrawPos, map, "*contented*", 3f);
+                }
+            }
+        }
+
+        static void JustMarried(Pawn a, Pawn b, Pawn whale, Map map, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            PitLog log = PitLog.Get;
+            string suite = Room(SuiteRoom);
+            bool isNew = log != null && !log.roomKeys.Contains(suite);
+            if (isNew) log.roomKeys.Add(suite);
+            Pawn[] two = { a, b };
+            ThoughtDef od = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_HoneymoonWithMe");
+            for (int i = 0; i < 2; i++)
+            {
+                Pawn p = two[i], other = two[1 - i];
+                mem.holidayMood.Add(p.thingIDNumber);
+                mem.dndHung[p.thingIDNumber] = now + SuiteTicks;
+                PitThoughts.Give(p, "OS_PitThought_Honeymoon", 1);
+                if (od != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(od, other);
+            }
+            GiveKey(a, map);
+            MoteMaker.ThrowText(whale.DrawPos, map, "*just married*", 5f);
+            Messages.Message(a.LabelShort + " and " + b.LabelShort + " came across the lobby of the drowned grand hotel together and the honeymoon whale turned, pink and slow and enormous, and looked at them, and was so plainly happy for them that they were, for a while, married again, for the first time: newlyweds, shy, in a hotel. A key came down to them on a ribbon of bubbles: " + suite + ". Through its keyhole: " + Inside(SuiteRoom) + ". Somebody had already hung DO NOT DISTURB on both of them." + (isNew ? " (" + log.roomKeys.Count + " of " + Rooms.Length + " keys.)" : ""), new LookTargets(a, b), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- room service (round 851)
