@@ -19991,6 +19991,77 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 930: the drowned printing works (PitPrinter) -->
+  <!-- round 939: a little hand press from the drowned printing works, given at the last edition (PitPrinter, Building_PitHomePress); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomePress</defName>
+    <label>the little hand press</label>
+    <description>An iron hand press no bigger than a sewing machine, with an arched head cast with a tiny crown, a bed on rails, a bar with a wooden grip, and a case of lead type in a drawer underneath. When every headline set in type in the drowned printing works had been printed, and the last edition run, the presses stopped and somebody, nobody, gave this to a diver.\n\nEvery morning at eight it prints the colony's own paper, one sheet, with a headline about somebody at home, and everyone who is in the room reads it over breakfast.</description>
+    <thingClass>OpenSeas.Building_PitHomePress</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomePress</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>20</Mass>
+      <MarketValue>900</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastEdition</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last edition</label>
+        <description>They say every press in the drowned printing works started by itself and ran the edition the water stopped, THE WATER IS GOING DOWN across the top. We have a little press now that prints our own paper every morning.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last edition</label>
+        <description>Every press in the drowned printing works ran at once and printed the last edition, the one the water stopped, thousands of copies, and across the top it said THE WATER IS GOING DOWN. I was there. I have a copy.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MorningPaper</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the morning paper</label>
+        <description>The little press printed our own paper this morning, one sheet, and I read it over breakfast. Nothing much in it. That is how I like it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_InThePaper</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the paper</label>
+        <description>I was the headline in this morning's paper. It was not even true, really. I have kept a copy.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_PrintingPress</defName>
     <label>drowned printing press</label>

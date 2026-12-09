@@ -49,6 +49,16 @@
 //    whole broadsheet, columns and columns of it, and every diver on the layer reads a headline off it as it goes over:
 //    one each, one the colony has not printed yet if any (the quickest way through the sixteen). PrintJoy and
 //    OS_PitThought_Printed for each.
+//  - THE LAST EDITION (round 939, the printing works finished). When the colony has printed all sixteen headlines
+//    (PitLog.headlinesPrinted), the next time a diver is on the layer every press in the works starts at once, by
+//    itself, and runs the last edition: the one the water stopped, with every headline in it, THE WATER IS GOING DOWN
+//    across the top, and the presses stack the copies on the floor, thousands of them, and stop. Every hunt on the layer
+//    ends; every diver there has their recreation filled; every colonist has OS_PitThought_LastEdition (+6 there, +3
+//    elsewhere); a letter; and a diver is given a little hand press, OS_PitHomePress (Building_PitHomePress, new art):
+//    every morning at Building_PitHomePress.PrintHour it prints the colony's own paper, one sheet, with a headline about
+//    somebody at home, and everyone awake in its room reads it (OS_PitThought_MorningPaper, +2; +2 more for the one the
+//    headline is about). From then on nothing hunts in the works (PitPrinter.Closed, in PitHunt).
+//    PitLog.printworksClosed. ErrorOnce 81224226.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -80,6 +90,7 @@ namespace OpenSeas
         public const int LineSlack = 1;
         public const int StopHour = 23;
         public const float WhaleReach = 6f;
+        public const string HomeDef = "OS_PitHomePress";
 
         // What a diver makes of a headline read back to front, when they make the wrong thing of it.
         static readonly string[] Misreads =
@@ -118,6 +129,8 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            PitLog fin = PitLog.Get;
+            if (fin != null && !fin.printworksClosed && fin.headlinesPrinted.Count >= Headlines.Length) { LastEdition(map, fin); return; }
             LookOut(map, mem);
             if (!mem.lineWarned) LineWarn(map, mem);
             if (!mem.broadsheetRead) Broadsheet(map, mem);
@@ -143,6 +156,47 @@ namespace OpenSeas
                 mem.pressedBy.Add(p.thingIDNumber);
                 Print(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- the last edition (round 939)
+        static void LastEdition(Map map, PitLog log)
+        {
+            var there = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) there.Add(p);
+            if (there.Count == 0) return;
+            Pawn by = there[0];
+            log.printworksClosed = true;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f == null || f.Dead || !f.InMentalState || f.MentalState == null) continue;
+                try { f.MentalState.RecoverFromState(); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.LastEdition: " + e, 81224226); } catch { } }
+            }
+            foreach (Pawn p in there) if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = 1f;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                PitThoughts.Give(c, "OS_PitThought_LastEdition", c.Map == map ? 1 : 0);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(HomeDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            var names = new List<string>();
+            foreach (Pawn p in there) names.Add(p.LabelShort);
+            string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+            MoteMaker.ThrowText(by.DrawPos, map, "*the last edition*", 6f);
+            Find.LetterStack.ReceiveLetter("The last edition", col + " has printed every headline that was set in type in the drowned printing works now, all sixteen of them, from FINE WEATHER EXPECTED to the one that was locked in the forme on the last night.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every press in the works started at once, by itself, with a noise like a train, and ran the last edition: the one the water stopped, with every one of those headlines in it, and across the top, in the biggest type in the cases, THE WATER IS GOING DOWN.\n\nThe presses ran until there were copies stacked all over the floor, thousands of them, as if for a whole town, and then they stopped, one by one. The type crabs put their letters back in the cases. The ink jellies drew in their ribbons. The guillotine shark lay down along a straight line of the floor and did not hunt anyone. And on the imposing stone there was a little hand press, no bigger than a sewing machine, with a sheet of paper in it, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it prints the paper.\n\nThe works are closed. Nothing in them will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+        }
+
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.printworksClosed;
         }
 
         // ---------------------------------------------------------------- a headline printed (round 930)
@@ -400,6 +454,66 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A little hand press from the drowned printing works, at home (round 939): every morning at PrintHour it prints the
+    // colony's own paper, one sheet, with a headline about somebody at home, and everyone awake in its room reads it.
+    public class Building_PitHomePress : Building
+    {
+        public const int PrintHour = 8;
+        int lastDay = -1, editions;
+
+        static readonly string[] Stories =
+        {
+            "{0} SEEN SMILING", "{0} HAILED AS HERO", "{0}'S COOKING: A TRIUMPH", "{0} SLEEPS IN; WORLD CARRIES ON",
+            "WEATHER FINE, SAYS {0}", "{0} FINDS ODD SOCK", "{0} TELLS JOKE: SOME LAUGH", "{0} HOME SAFE",
+            "{0} WINS ARGUMENT AT LAST", "LOCAL HERO {0} DENIES IT"
+        };
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osHomePressDay", -1);
+            Scribe_Values.Look(ref editions, "osHomePressEditions", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != PrintHour) return;
+                lastDay = day;
+                List<Pawn> home = Map.mapPawns.FreeColonistsSpawned;
+                if (home.Count == 0) return;
+                editions++;
+                Pawn about = home[Rand.Range(0, home.Count)];
+                string headline = string.Format(Stories[Rand.Range(0, Stories.Length)], about.LabelShort.ToUpperInvariant());
+                MoteMaker.ThrowText(DrawPos, Map, "*" + headline + "*", 5f);
+                PitThoughts.Give(about, "OS_PitThought_InThePaper");
+                Room room = this.GetRoom();
+                var there = new List<string>();
+                if (room != null && !room.PsychologicallyOutdoors)
+                    foreach (Pawn p in home)
+                    {
+                        if (!p.Awake() || p.GetRoom() != room) continue;
+                        PitThoughts.Give(p, "OS_PitThought_MorningPaper");
+                        there.Add(p.LabelShort);
+                    }
+                string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+                Messages.Message("The little hand press from the drowned printing works printed the morning paper, as it does: one sheet of " + col + "'s own news, and the headline was " + headline + "." + (there.Count > 0 ? " " + string.Join(", ", there.ToArray()) + " read it over breakfast." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little hand press: " + e, 81224226); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Prints the morning paper every day at eight.\nEditions printed: " + editions;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 }

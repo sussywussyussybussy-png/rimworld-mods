@@ -195,13 +195,18 @@ What it means for the build:
     the drowned bandstand (910, built, `PitBandstand.cs`; 910 a tune from the bandstand on request, for everyone in the park; 911 the cymbal cuttle's crash, which stops every hunter near it dead; 912 the baton squid beats time, and the divers walk quicker in step with it; 913 the tuba shark's oom-pah, which gives it away; 914 a page of sheet music from a sheet-music jelly, and a tune learned from it; 915 the park keeper locks the gates at closing time, and no hunting after; 916 a fanfare from the cornet crabs, which inspires a diver; 917 the euphonium whale's song, which sits everyone down, hunters too; 918 a brass plaque on a park-bench snail, in loving memory of one of the colony's dead;
     finished in 919 with the last tune, which the water stopped, played all the way through, and a little bandstand for home),
     the drowned telephone exchange (920, built, `PitExchange.cs`; 920 a call put through at a switchboard, from somebody who rang long ago and never got through; 921 crossed lines from a cord jelly, which send a hunter off across the exchange to a wrong number; 922 hold the line, please: a dial squid puts a hunter on hold for hours; 923 every lamp in the exchange lit at once by a lamp cuttle, showing a diver everything lying in wait; 924 a call home on a bakelite snail, answered by somebody at the colony; 925 the party-line shark listening in, which cannot hear a diver who keeps quiet; 926 the jack crabs plugging a diver in danger through to somewhere better, far from anything hunting; 927 the engaged tone, which nothing can get through while a diver who has just put a call through stays at the boards; 928 the trunk-call whale, which puts a call through for every diver on the layer at once;
-    finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home), and next
-    **the drowned printing works** (930, being built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it; still to come: a print shop sunk whole, with a long room of iron presses gone to rust,
-    type cases of tiny lead letters in drawers, rollers and ink slabs, a guillotine, bales of soaked paper and the day's last edition half
-    printed; by day type crabs carrying single letters about, an ink jelly trailing black, and a galley snail with a page of set type on its
-    back; by night a press squid that clanks, a proof cuttle that shows a page in reverse, and the guillotine shark, which hunts; very rarely
-    the broadsheet whale, the size of a newspaper unfolded. Ideas: sixteen headlines the paper never printed;
-    finished at 939 with the last edition, and a little hand press for home).
+    finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home),
+    the drowned printing works (930, built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it;
+    finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home), and next
+    **the drowned waxworks** (940, to build, `PitWaxworks.cs`: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
+    wax figures of people nobody remembers any more, kings and murderers and a famous swimmer, their faces gone soft and running, glass
+    eyes in a tray, a chamber of horrors behind a curtain and a workshop at the back where the heads were made; by day wick crabs with
+    a little flame on their backs, a drip jelly, and a seal snail with a shell like a blob of sealing wax; by night a mould squid, a
+    likeness cuttle that takes a diver's face, and the curtain shark, which hunts from behind the chamber's curtain; very rarely the
+    effigy whale. Ideas: sixteen figures whose names were lost, named at last by a diver who reads the faded card at their feet; a diver
+    standing still among the figures mistaken for one of them; the wax going soft in warm water; the likeness cuttle making a wax
+    double of a diver that the hunters go after instead; the glass eyes that watch; finished at 949 with the last figure named, and a
+    little wax figure of a colonist for home).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -1138,6 +1143,13 @@ What it means for the build:
 - Extra! Extra!: a newsboy's ghost runs through the works after the stop press, shouting the headline, and every diver who hears it gets a small mood lift.
 - The crossword: the broadsheet whale's back page is a crossword, and a diver with high Intellectual who solves it gets an inspiration.
 - The racing results: a diver who reads them off the whale and bets on the next colony horse race (or any animal race) wins.
+- The waxworks: sixteen figures whose names were lost, named at last by a diver who reads the faded card at their feet.
+- A diver standing still among the wax figures is mistaken for one of them by the hunters.
+- Warm water softens the wax: the figures slump and their faces run, and the wick crabs' little flames make it worse.
+- The likeness cuttle makes a wax double of a diver, and the hunters go after the double instead.
+- A tray of glass eyes that turn to watch whatever is hunting, so the divers can see where it is.
+- The curtain shark, which hunts from behind the chamber of horrors' curtain.
+- The finale at 949: the last figure named, and a little wax figure of a colonist for home.
 
 ## Done
 
@@ -3080,3 +3092,9 @@ There is news: a late headline in the stop-press column (a new one first), which
 
 ### Round 938, The broadsheet
 The broadsheet: the first time in a dive that a diver comes within 6 cells of the broadsheet whale, it turns slowly over the works like a page, and every diver on the layer reads a headline off its flanks: one each, new ones first. Each counts towards the sixteen and gives recreation and "printed a headline" (+3).
+
+### Round 939, The last edition
+THE LAST EDITION: the drowned printing works is finished. Once the colony has printed all 16 headlines, the next time a diver is on the layer every press starts by itself and runs the edition the water stopped, THE WATER IS GOING DOWN across the top.
+Every hunt on the layer ends, the divers' recreation is filled, every colonist gets "the last edition" (+6 there, +3 elsewhere), a letter arrives, and a diver is given a little hand press. From then on nothing hunts in the works.
+The little hand press prints the colony's own paper every morning at eight: a headline about a random colonist at home (for example JANE HAILED AS HERO). That colonist gets "in the paper" (+2), and everyone awake in its room gets "read the morning paper" (+2).
+Next stratum named: the drowned waxworks (940 to 949).
