@@ -21,6 +21,10 @@
 //    within SnailReach of a ledger snail, once a dive each (ledgerRead), reads in its trail, which runs like a column of
 //    figures, what became of the one who pawned it: one of Became, always kinder than the pawning. LedgerJoy and
 //    OS_PitThought_WhatBecame (+2).
+//  - BY CANDLE-END (round 964). A tallow cuttle within TallowReach of a diver, once a dive each cuttle (tallowUsed),
+//    holds its light down to the boards like a candle-end, and the diver sees what nobody ever stooped for in the dark of
+//    the shop: a few coins (CoinsMin to CoinsMax silver) dropped by people who were counting every one of them, put down
+//    by their feet. In the morning, before anybody was looking, they would have gone back to the till; nobody is looking.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -38,6 +42,9 @@ namespace OpenSeas
         public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
         public const int GrilleStun = 240, GrilleCool = 1500;
         public const string SharkDef = "Fish_Pit_BrokerShark";
+        public const string TallowDef = "Fish_Pit_TallowCuttle";
+        public const float TallowReach = 2f;
+        public const int CoinsMin = 8, CoinsMax = 25;
         public const string SnailDef = "Fish_Pit_LedgerSnail";
         public const float SnailReach = 1.5f, LedgerJoy = 0.1f;
         public const float CheapBelow = 400f, DearAbove = 2500f, CheapSight = 0.3f, DearSight = 1.5f;
@@ -99,6 +106,7 @@ namespace OpenSeas
             if (counters.Count == 0) return;
             Grille(map, mem, counters);
             LedgerSnails(map, mem);
+            CandleEnds(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -185,6 +193,30 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_WhatBecame");
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- by candle-end (round 964)
+        static void CandleEnds(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, TallowDef);
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.tallowUsed.Contains(c.thingIDNumber) || Hunting(c)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, TallowReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.tallowUsed.Add(c.thingIDNumber);
+                int n = Rand.RangeInclusive(CoinsMin, CoinsMax);
+                try
+                {
+                    Thing coins = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    coins.stackCount = n;
+                    GenPlace.TryPlaceThing(coins, d.Position, map, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.CandleEnds: " + e, 81224244); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*a glint*", 4f);
+                Messages.Message("A tallow cuttle in the drowned pawnshop held its light down to the boards by " + d.LabelShort + "'s feet like a candle-end, and in it there were coins, " + n + " of them, that nobody ever stooped for in the dark of the shop, dropped one at a time by people who were counting every one.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

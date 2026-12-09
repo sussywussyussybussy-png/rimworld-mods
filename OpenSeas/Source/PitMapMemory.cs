@@ -233,6 +233,7 @@ namespace OpenSeas
         public Dictionary<int, int> grilleBit = new Dictionary<int, int>();     // round 961: hunter -> tick it last bit the pawnshop grille
         public List<int> brokerValued = new List<int>();                        // round 962: divers the broker shark has priced, this dive
         public Dictionary<int, int> redeemedWhat = new Dictionary<int, int>();  // round 963: diver -> the pledge they redeemed, this dive
+        public List<int> tallowUsed = new List<int>();                          // round 964: tallow cuttles that have lit coins on the boards, this dive
         public List<int> ledgerRead = new List<int>();                          // divers a ledger snail has shown what became of it, this dive
         public List<int> redeemedBy = new List<int>();                          // divers who have redeemed a pledge, this dive
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
@@ -777,6 +778,8 @@ namespace OpenSeas
             if (redeemedWhat == null) redeemedWhat = new Dictionary<int, int>();
             Scribe_Collections.Look(ref ledgerRead, "osLedgerRead", LookMode.Value);
             if (ledgerRead == null) ledgerRead = new List<int>();
+            Scribe_Collections.Look(ref tallowUsed, "osTallowUsed", LookMode.Value);
+            if (tallowUsed == null) tallowUsed = new List<int>();
             Scribe_Collections.Look(ref engineNear, "osEngineNear", LookMode.Value, LookMode.Value);
             if (engineNear == null) engineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref thankedBy, "osThankedBy", LookMode.Value);
