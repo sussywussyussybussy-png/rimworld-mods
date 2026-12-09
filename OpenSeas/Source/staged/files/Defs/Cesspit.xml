@@ -19433,4 +19433,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 907: a thimble from a thimble snail (PitTailor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Thimble</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a thimble</label>
+        <description>A snail gave me a thimble off its back in a drowned tailor's shop, and it fits my finger exactly. The shark with the needle nose took one look at it and went the other way.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

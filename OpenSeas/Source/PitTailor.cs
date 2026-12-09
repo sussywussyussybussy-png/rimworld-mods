@@ -44,6 +44,11 @@
 //    squid, once a dive each (stitchedUp), has the squid cut away the torn cloth round it, snip, snip, and stitch the
 //    wound shut like a seam: every condition of theirs that can be tended now is tended, at SeamQuality.
 //    OS_PitThought_Stitched (+2). ErrorOnce 81224207.
+//  - A THIMBLE (round 907). By day a diver who comes within ThimbleReach of a thimble snail, once a dive each
+//    (thimbled), is given a thimble off its back, a hard silver-grey one, dimpled all over, that fits their finger as
+//    if it had been made for it. The needle shark knows a thimble when it sees one, and a needle cannot get through a
+//    thimble: for the rest of the dive it will not start after a diver who has one (PitTailor.Thimbled, per pair, in
+//    PitHunt; only the needle shark). OS_PitThought_Thimble (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -74,6 +79,8 @@ namespace OpenSeas
         public const float MirrorSight = 0.34f;
         public const string SquidDef = "Fish_Pit_ShearsSquid";
         public const float ShearsReach = 2.5f, SeamQuality = 0.7f;
+        public const string SnailDef = "Fish_Pit_ThimbleSnail", SharkDef = "Fish_Pit_NeedleShark";
+        public const float ThimbleReach = 1.5f;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -109,6 +116,7 @@ namespace OpenSeas
             Measure(map, mem);
             Dummies(map, mem);
             Seam(map, mem);
+            Thimble(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -398,6 +406,34 @@ namespace OpenSeas
                 MoteMaker.ThrowText(s.DrawPos, map, "*snip, snip*", 4f);
                 Messages.Message("A shears squid came out of the dark of the drowned tailor's shop to " + p.LabelShort + ", and cut away the torn cloth round " + (done == 1 ? "their wound" : "their wounds") + ", snip, snip, as neatly as a tailor cuts a pattern, and then stitched " + (done == 1 ? "it" : "every one of them") + " shut, small and even, like a seam that is meant to be seen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- a thimble (round 907)
+        static void Thimble(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.thimbled.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, ThimbleReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.thimbled.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_Thimble");
+                MoteMaker.ThrowText(s.DrawPos, map, "*ting*", 3f);
+                Messages.Message("A thimble snail crept up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble off its back, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it. The needle shark knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Thimbled(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.thimbled.Contains(d.thingIDNumber);
         }
 
         public static bool Chalked(Pawn d, Map map)

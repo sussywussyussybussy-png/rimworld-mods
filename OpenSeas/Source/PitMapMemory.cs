@@ -216,6 +216,7 @@ namespace OpenSeas
         public Dictionary<int, int> chalkAt = new Dictionary<int, int>();       // round 901: diver -> the cell index in the middle of their chalk circle
         public Dictionary<int, int> chalkUntil = new Dictionary<int, int>();    // round 901: diver -> chalked until (tick)
         public Dictionary<int, int> mirrorUntil = new Dictionary<int, int>();   // round 905: diver -> three of them in the fitting-room mirror until (tick)
+        public List<int> thimbled = new List<int>();                            // round 907: divers given a thimble by a thimble snail, this dive
         public List<int> stitchedUp = new List<int>();                          // round 906: divers a shears squid has stitched, this dive
         public bool dummiesSet;                                                 // round 904: the tailor's dummies have been stood out, this dive
         public List<int> tapeMeasured = new List<int>();                        // round 903: divers a tape-measure jelly has measured, this dive
@@ -708,6 +709,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref dummiesSet, "osDummiesSet", false);
             Scribe_Collections.Look(ref stitchedUp, "osStitchedUp", LookMode.Value);
             if (stitchedUp == null) stitchedUp = new List<int>();
+            Scribe_Collections.Look(ref thimbled, "osThimbled", LookMode.Value);
+            if (thimbled == null) thimbled = new List<int>();
             Scribe_Collections.Look(ref mirrorUntil, "osTripledUntil", LookMode.Value, LookMode.Value);
             if (mirrorUntil == null) mirrorUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref dispenseNear, "osDispenseNear", LookMode.Value, LookMode.Value);
