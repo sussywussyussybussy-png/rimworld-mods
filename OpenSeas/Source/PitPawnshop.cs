@@ -38,6 +38,11 @@
 //    TicketDanger of it), once a dive each crab (ticketUsed), tucks itself under it as under the string of a pledge, and
 //    the hunter is in pawn: it stops hunting and goes, ticketed, to wait at the counter nearest to it, as pledges wait to
 //    be redeemed. It may take up the hunt again later, as anything here may; not yet.
+//  - THE PLEDGE WHALE (round 968). The first time a diver comes within WhaleReach of the pledge whale in a dive
+//    (pledgeWhaleSeen), it goes slowly along the shelves as if counting them, and the tickets come loose from their
+//    strings and drift down in its wake, and every diver on the layer catches one and redeems the pledge it is tied to,
+//    one each, one the colony has not redeemed yet if any (the quickest way through the sixteen). RedeemJoy and
+//    OS_PitThought_Redeemed for each, and each remembers which (redeemedWhat), for the ledger snails.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -50,7 +55,7 @@ namespace OpenSeas
     public static class PitPawnshop
     {
         public const string Key = "Pawnshop", CounterDef = "OS_PitFeature_PawnCounter", Floor = "OS_PitPawnshopBoards", WhaleDef = "Fish_Pit_PledgeWhale";
-        public const float Reach = 2f, RedeemJoy = 0.15f;
+        public const float Reach = 2f, RedeemJoy = 0.15f, WhaleReach = 6f;
         public const int CounterLooks = 2;
         public const float GrilleReach = 1.5f, GrilleBite = 2.5f;
         public const int GrilleStun = 240, GrilleCool = 1500;
@@ -119,6 +124,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!mem.pledgeWhaleSeen) PledgeWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -216,6 +222,34 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_WhatBecame");
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
                 Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the pledge whale (round 968)
+        static void PledgeWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.pledgeWhaleSeen = true;
+                PitLog log = PitLog.Get;
+                var read = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.pledgesRedeemed.Contains(What(i));
+                    if (isNew) log.pledgesRedeemed.Add(What(i));
+                    mem.redeemedWhat[p.thingIDNumber] = i;
+                    read.Add(p.LabelShort + " redeemed " + What(i) + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += RedeemJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Redeemed");
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the pledge whale*", 6f);
+                Messages.Message("The pledge whale went slowly along the shelves of the drowned pawnshop as if it were counting them, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
