@@ -11853,8 +11853,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TicketCrab</defName>
-    <label>ticket crab</label>
-    <description>A small buff-coloured crab, flat as a pawn ticket, that scuttles along the shelves of the drowned pawnshop by day and tucks itself under the string of whatever it finds, as if it had been tied on.\n\nFound nowhere but the cesspit. Sweet and a little papery. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>ticket tick</label>
+    <description>A tick, a little eight-legged thing as flat and as buff as a pawn ticket, with a dark spot on its back like a stamped number, that creeps along the shelves of the drowned pawnshop by day and tucks itself under the string of whatever it finds, as if it had been tied on. When something is hunting a diver it gets under the hunter and fastens there, as a ticket is tied on under the string of a pledge, and the thing is in pawn: it leaves off the hunt and goes, ticketed, to wait at the counter. It drinks from whatever it holds on to.\n\nFound nowhere but the cesspit. Do not eat ticks. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TicketCrab</texPath>
     </graphicData>
@@ -11865,8 +11865,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LedgerSnail</defName>
-    <label>ledger snail</label>
-    <description>A snail with a shell the deep green of a ledger binding, with a fine pale line along it like a ruled margin, that creeps along the counter of the drowned pawnshop by day and leaves a trail like a column of figures.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>ledger antlion</label>
+    <description>An antlion, a doodlebug, a fat round grey larva bristled all over, with a small flat head and a great pair of sickle jaws, that walks backwards through the dust on the counter of the drowned pawnshop by day and leaves behind it a trail in neat lines, down and across and down again, like a column of figures in a ledger; at the foot of the column, where a ledger is carried forward, a diver who has redeemed a pledge can read what became of the one who pawned it. Its jaws, once closed, stay closed.\n\nFound nowhere but the cesspit. Bitter. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LedgerSnail</texPath>
     </graphicData>
@@ -11877,8 +11877,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThreeBallJelly</defName>
-    <label>three-ball jelly</label>
-    <description>A round golden jelly, dented and faceted like one of the three brass balls over a pawnbroker's door, that drifts about the drowned pawnshop by day, mostly in threes, so that they hang together like the sign.\n\nFound nowhere but the cesspit. Light, with a faint brassy note. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>three-ball golden lion tamarin</label>
+    <description>A golden lion tamarin, a little monkey no bigger than a squirrel, bright gold all over with a great gold mane round a small dark face and a long tail, that curls up into a gold ball to sleep and goes about the drowned pawnshop by day in threes, like the three gold balls of the sign over the door. Now and then three of them hang together just like the sign, and then they juggle: round and round one another, gold in the dark, and everyone stops to watch. Startle one and they shriek the shop down.\n\nFound nowhere but the cesspit. Sweet and light. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThreeBallJelly</texPath>
     </graphicData>
@@ -11889,8 +11889,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GrilleEel</defName>
-    <label>grille eel</label>
-    <description>A long eel the colour of old brass, barred dark across its back like the grille over a pawnbroker's counter, that comes out at night in the drowned pawnshop and lies along the counter.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>grille bongo</label>
+    <description>A bongo, a forest antelope, chestnut red with a dark face, a white chevron between the eyes, long spiralled horns, big ears and a dozen thin white stripes down its flanks as straight and evenly spaced as the bars of the brass grille over the counter, that comes out among the shelves of the drowned pawnshop at night and browses, as if it were looking things over. It is very shy, and gone between the shelves before you see it go.\n\nFound nowhere but the cesspit. Fine, dark meat. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrilleEel</texPath>
     </graphicData>
@@ -11901,8 +11901,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TallowCuttle</defName>
-    <label>tallow cuttle</label>
-    <description>A pale waxy-yellow cuttlefish banded with soft orange light like a candle-flame seen through the wax, that comes out at night in the drowned pawnshop and lights the shelves for whoever is looking.\n\nFound nowhere but the cesspit. Mild and soft. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>tallow midshipman</label>
+    <description>A midshipman, a plainfin toadfish with a broad flat head, a wide mouth and big eyes on top, tallow-pale beneath and brown above, and rows of little round lights down its sides and belly like the brass buttons of a midshipman's coat, that lies on the boards of the drowned pawnshop at night humming to itself, a long low hum like a kettle. Its lights shine down on the boards like a candle-end held low, and in them a diver may see what nobody ever stooped for in the dark of the shop. Startle it and its lights all flash at once.\n\nFound nowhere but the cesspit. White and mild. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TallowCuttle</texPath>
     </graphicData>
@@ -11913,8 +11913,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrokerShark</defName>
-    <label>broker shark</label>
-    <description>A sleek grey shark with a pale belly and gold-tipped fins, that hunts the drowned pawnshop at night, and looks everything over with a cold eye, as if pricing it.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned pawnshop, below the unbottom.</description>
+    <label>broker skua</label>
+    <description>A skua, a great heavy seabird, dark brown with white flashes in its wings, a hooked black beak and a cold eye, that lives by robbing other birds of what they carry, and in the drowned pawnshop at night it hunts the same way: it looks a diver over, the way the broker looked over everything that came across the counter, and prices them, what they have on and about them, and goes after the dear ones and hardly looks at the cheap. A diver who goes down with little on them is not worth its trouble. Hurt it and it spatters you with what it has eaten.\n\nFound nowhere but the cesspit. Dark and fishy. Found nowhere but the drowned pawnshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrokerShark</texPath>
     </graphicData>
@@ -11925,8 +11925,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PledgeWhale</defName>
-    <label>pledge whale</label>
-    <description>A vast whale, dark green as a ledger, pale-bellied and spotted with gold like scattered coins, very rarely in the drowned pawnshop, which goes slowly past the shelves as if counting them.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned pawnshop, very rarely, below the unbottom.</description>
+    <label>pledge brachiosaurus</label>
+    <description>A brachiosaurus, a great beast of the old world long gone, so tall that its small head goes along the very top shelves, with a long neck held high, front legs longer than its hind ones and a short tail, ledger-green all over and spotted with gold like coins, very rarely in the drowned pawnshop, going slowly along the shelves as if it were counting them, and the pledge tickets come loose from their strings and drift down in its wake like leaves.\n\nFound nowhere but the cesspit. Rich and strange. Found nowhere but the drowned pawnshop, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PledgeWhale</texPath>
     </graphicData>
@@ -22657,7 +22657,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>what became of them</label>
-        <description>A ledger snail in the drowned pawnshop showed me, at the foot of its column, what became of the one who pawned the thing I redeemed. It came out all right for them, in the end. Better than all right.</description>
+        <description>A ledger antlion in the drowned pawnshop showed me, at the foot of its column, what became of the one who pawned the thing I redeemed. It came out all right for them, in the end. Better than all right.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

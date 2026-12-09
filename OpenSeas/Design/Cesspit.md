@@ -4589,3 +4589,12 @@ bucket quokka passed smiling down a line of divers, a hose spitting cobra that s
 back, an ember binturong whose fur tips glow like coals (and smells of popcorn), an alarm terror bird that sets the bell
 going (the hunter), and, very rarely, an engine stegosaurus going out like an engine to a call. Every feature works as
 before; the defNames stay. Ways: Spines, Alarm, Curious, Venom, Scald, Grip.
+
+### Redesign 33 (9 Dec), the drowned pawnshop made over
+
+The pawnshop's crab, snail, jelly, eel, cuttle, shark and whale are now a ticket tick (flat and buff as a pawn ticket; it
+fastens under a hunter and puts it in pawn), a ledger antlion whose backwards trail runs like a column of figures, three-ball
+golden lion tamarins that curl up and juggle like the sign over the door, a grille bongo barred white like the counter
+grille, a tallow midshipman whose button lights shine down like a candle-end on dropped coins, a broker skua that prices
+what it hunts (the hunter), and, very rarely, a pledge brachiosaurus counting the top shelves. Every feature works as
+before; the defNames stay. Ways: Leech, Grip, Alarm, Shy, Dazzle, Ink.

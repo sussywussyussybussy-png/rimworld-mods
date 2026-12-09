@@ -277,6 +277,13 @@ namespace OpenSeas
             { "Fish_Pit_HoseSquid", Venom },                 // a cobra's bite
             { "Fish_Pit_EmberCuttle", Scald },               // a binturong's glowing bite scalds
             { "Fish_Pit_AlarmShark", Grip },                 // a terror bird's beak does not let go
+            // the drowned pawnshop (redesign 33)
+            { "Fish_Pit_TicketCrab", Leech },                // a tick drinks
+            { "Fish_Pit_LedgerSnail", Grip },                // an antlion's jaws stay shut
+            { "Fish_Pit_ThreeBallJelly", Alarm },            // tamarins shriek the shop down
+            { "Fish_Pit_GrilleEel", Shy },                   // a bongo is gone between the shelves
+            { "Fish_Pit_TallowCuttle", Dazzle },             // a midshipman's lights all flash at once
+            { "Fish_Pit_BrokerShark", Ink },                 // a skua spatters you
         };
 
         public static int Of(Thing t)

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 226 of 627.
+Done: 233 of 627.
 
 ### bonyfish (75)
 
@@ -147,7 +147,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_InkJelly
 - [x] Fish_Pit_DripJelly
 - [x] Fish_Pit_HelmetJelly
-- [ ] Fish_Pit_ThreeBallJelly
+- [x] Fish_Pit_ThreeBallJelly
 - [ ] Fish_Pit_ShoeJelly
 - [ ] Fish_Pit_BandageJelly
 - [ ] Fish_Pit_WindsockJelly
@@ -277,7 +277,7 @@ Done: 226 of 627.
 - [ ] Fish_Pit_StairEel
 - [x] Fish_Pit_TurnstileEel (redesigned)
 - [x] Fish_Pit_MeteorEel (redesigned)
-- [ ] Fish_Pit_GrilleEel
+- [x] Fish_Pit_GrilleEel
 - [ ] Fish_Pit_GutterEel
 - [ ] Fish_Pit_DripEel
 - [ ] Fish_Pit_IsobarEel
@@ -330,7 +330,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_TypeCrab
 - [x] Fish_Pit_WickCrab
 - [x] Fish_Pit_HydrantCrab
-- [ ] Fish_Pit_TicketCrab
+- [x] Fish_Pit_TicketCrab
 - [ ] Fish_Pit_TenpinCrab
 - [ ] Fish_Pit_BedpanCrab
 - [ ] Fish_Pit_BarometerCrab
@@ -382,7 +382,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_GalleySnail
 - [x] Fish_Pit_SealSnail
 - [x] Fish_Pit_BucketSnail
-- [ ] Fish_Pit_LedgerSnail
+- [x] Fish_Pit_LedgerSnail
 - [ ] Fish_Pit_BallSnail
 - [ ] Fish_Pit_ThermometerSnail
 - [ ] Fish_Pit_RainGaugeSnail
@@ -423,7 +423,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_ProofCuttle
 - [x] Fish_Pit_LikenessCuttle
 - [x] Fish_Pit_EmberCuttle
-- [ ] Fish_Pit_TallowCuttle
+- [x] Fish_Pit_TallowCuttle
 - [ ] Fish_Pit_ScoreCuttle
 - [ ] Fish_Pit_StarchCuttle
 - [ ] Fish_Pit_CloudCuttle
@@ -659,7 +659,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_GuillotineShark
 - [x] Fish_Pit_CurtainShark
 - [x] Fish_Pit_AlarmShark
-- [ ] Fish_Pit_BrokerShark
+- [x] Fish_Pit_BrokerShark
 - [ ] Fish_Pit_StrikeShark
 - [ ] Fish_Pit_NightSisterShark
 - [ ] Fish_Pit_SquallShark
@@ -708,7 +708,7 @@ Done: 226 of 627.
 - [x] Fish_Pit_BroadsheetWhale
 - [x] Fish_Pit_EffigyWhale
 - [x] Fish_Pit_EngineWhale
-- [ ] Fish_Pit_PledgeWhale
+- [x] Fish_Pit_PledgeWhale
 - [ ] Fish_Pit_PerfectGameWhale
 - [ ] Fish_Pit_LinenWhale
 - [ ] Fish_Pit_RainbowWhale

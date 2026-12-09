@@ -6175,3 +6175,147 @@ def engine_stegosaurus(p, side):
         p.part(ell(0, 0.48, 0.06, 0.08), red, rim=0.02)
         for s in (-1, 1): p.eye(s * 0.035, 0.5, 0.011, C('1a1a1a'))
 make('Fish_Pit_EngineWhale', engine_stegosaurus, 0.6)
+
+# ------------------------------------------------------------------ redesign 33 (9 Dec): the drowned pawnshop
+def ticket_tick(p, side):
+    # a tick: a flat oval body as buff as a pawn ticket, with a darker shield near the front stamped with a dark spot
+    # like a number, a tiny head with mouthparts, eight stub legs
+    buff, shield, num, leg = C('d8c090'), C('a08050'), C('3a2a1a'), C('6a5030')
+    if side:
+        stubs(p, [(-0.14, 0.05), (-0.05, 0.05), (0.04, 0.05), (0.13, 0.05)], [], leg, (0.02, 0.035))
+        p.part(ell(0, 0.0, 0.26, 0.06), buff, lambda d, p: p.line([(-0.22, 0.0), (0.22, 0.0)], C('c0a878'), 4, d), rim=0.02)
+        p.part(ell(0.18, -0.03, 0.08, 0.035), shield, rim=0.015)
+        p.part([(0.26, -0.02), (0.34, 0.0), (0.26, 0.02)], leg, rim=0.01)
+    else:
+        for s in (-1, 1):
+            for k, y in enumerate((0.16, 0.06, -0.04, -0.14)):
+                p.line([(s * 0.18, y), (s * 0.3, y + 0.04 - 0.03 * k)], leg, 9)
+        p.part(ell(0, -0.04, 0.22, 0.3), buff, lambda d, p: [p.line([(-0.16, y), (0.16, y)], C('c0a878'), 4, d) for y in (-0.22, -0.14, -0.06)], rim=0.02)
+        p.part(ell(0, 0.14, 0.13, 0.12), shield, lambda d, p: p.dot(0, 0.14, 0.04, num, d), rim=0.015)
+        p.part([(-0.04, 0.26), (0, 0.36), (0.04, 0.26)], leg, rim=0.01)
+make('Fish_Pit_TicketCrab', ticket_tick, 0.4)
+
+def ledger_antlion(p, side):
+    # an antlion larva (doodlebug): a fat round grey body bristled all over, a small flat head and a great pair of
+    # curved sickle jaws held open in front; short stub legs
+    body, bristle, dark, jaw = C('8a8478'), C('5a564c'), C('3a362e'), C('a08060')
+    rnd = __import__('random').Random(3302)
+    if side:
+        stubs(p, [(-0.06, 0.12), (0.06, 0.12), (0.16, 0.1)], [], dark, (0.02, 0.035))
+        merged(p, [lambda e: ell(-0.06, 0.0, 0.24 - e, 0.14 - e, 0, 80), lambda e: ell(0.2, 0.02, 0.07 - e, 0.05 - e)], body,
+               lambda d, p: [p.line([(x, y), (x - 0.02, y - 0.03)], bristle, 3, d) for x, y in [(rnd.uniform(-0.28, 0.16), rnd.uniform(-0.12, 0.1)) for _ in range(24)]])
+        p.line([(0.24, 0.0), (0.4, -0.04), (0.44, 0.04)], jaw, 9)
+        p.dot(0.22, -0.01, 0.012, C('1a1a1a'))
+    else:
+        stubs(p, [(s * 0.2, y) for y in (0.04, 0.12, 0.2) for s in (-1, 1)], [], dark, (0.04, 0.02))
+        merged(p, [lambda e: ell(0, -0.06, 0.22 - e, 0.26 - e, 0, 80), lambda e: ell(0, 0.24, 0.09 - e, 0.07 - e)], body,
+               lambda d, p: [p.line([(x, y), (x * 1.1, y - 0.03)], bristle, 3, d) for x, y in [(rnd.uniform(-0.18, 0.18), rnd.uniform(-0.28, 0.16)) for _ in range(30)]])
+        for s in (-1, 1):
+            p.line([(s * 0.04, 0.3), (s * 0.14, 0.44), (s * 0.06, 0.56)], jaw, 10)
+            p.dot(s * 0.05, 0.27, 0.012, C('1a1a1a'))
+make('Fish_Pit_LedgerSnail', ledger_antlion, 0.45)
+
+def three_ball_golden_lion_tamarin(p, side):
+    # a golden lion tamarin: a little bright-gold monkey with a great gold mane round a small dark face, a long tail,
+    # small stub hands and feet
+    gold, mane, face, dark = C('f0a020'), C('f8c040'), C('4a2a18'), C('c87818')
+    if side:
+        p.part(tube([(-0.18, 0.06), (-0.38, 0.14), (-0.56, 0.06), (-0.62, -0.06)], [0.035, 0.03, 0.025, 0.02]), gold, rim=0.03)
+        stubs(p, [(-0.1, 0.18), (0.1, 0.18)], [(-0.04, 0.17), (0.16, 0.17)], dark, (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.18 - e, 0.13 - e, 0, 80)], gold)
+        p.part(ell(0.17, -0.1, 0.13, 0.12, 0.6), mane, rim=0.03)
+        p.part(ell(0.26, -0.04, 0.07, 0.075), face, rim=0.02)
+        p.eye(0.27, -0.07, 0.013, C('e8c070'))
+    else:
+        p.part(tube([(0, -0.16), (0.08, -0.38), (-0.02, -0.58)], [0.035, 0.03, 0.02]), gold, rim=0.03)
+        stubs(p, [(-0.12, -0.08), (0.12, -0.08), (-0.12, 0.1), (0.12, 0.1)], [], dark, (0.035, 0.035))
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.17 - e, 0, 80)], gold)
+        p.part(ell(0, 0.2, 0.15, 0.13), mane, rim=0.03)
+        p.part(ell(0, 0.27, 0.065, 0.07), face, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.025, 0.25, 0.012, C('e8c070'))
+make('Fish_Pit_ThreeBallJelly', three_ball_golden_lion_tamarin, 0.45)
+
+def grille_bongo(p, side):
+    # a bongo: a chestnut-red forest antelope, a dark face with a white chevron between the eyes, big ears, long
+    # spiralled horns swept back, and thin straight white stripes down its flanks like the bars of a grille; stub legs
+    red, white, dark, horn = C('a8481c'), C('f0ece0'), C('3a2014'), C('d8c8a0')
+    if side:
+        p.part(tube([(-0.36, -0.02), (-0.46, 0.1)], [0.03, 0.02]), dark, rim=0.02)
+        stubs(p, [(-0.26, 0.26), (0.14, 0.26)], [(-0.18, 0.25), (0.22, 0.25)], dark, (0.045, 0.12))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.32 - e, 0.17 - e, 0, 80), lambda e: tube([(0.2, -0.02), (0.32, -0.18)], [0.08 - e, 0.06 - e])], red,
+               lambda d, p: [p.line([(x, -0.11), (x, 0.17)], white, 5, d) for x in (-0.28, -0.2, -0.12, -0.04, 0.04, 0.12)])
+        p.part(ell(0.38, -0.2, 0.1, 0.065, 0.3), dark, lambda d, p: p.line([(0.36, -0.24), (0.42, -0.2)], white, 6, d), rim=0.02)
+        p.part(ell(0.28, -0.26, 0.06, 0.03, -0.5), red, rim=0.015)
+        p.line(path(lambda u: (0.34 - 0.22 * u + 0.012 * math.sin(u * 14), -0.26 - 0.12 * u + 0.012 * math.cos(u * 14)), 24), horn, 11)
+        p.eye(0.37, -0.22, 0.013, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.36), (0, -0.48)], [0.03, 0.02]), dark, rim=0.02)
+        stubs(p, [(-0.17, -0.22), (0.17, -0.22), (-0.17, 0.14), (0.17, 0.14)], [], dark, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.04, 0.17 - e, 0.34 - e, 0, 80), lambda e: tube([(0, 0.24), (0, 0.38)], [0.07 - e, 0.06 - e])], red,
+               lambda d, p: [p.line([(-0.16, y), (0.16, y)], white, 5, d) for y in (-0.26, -0.18, -0.1, -0.02, 0.06, 0.14)])
+        p.part(ell(0, 0.44, 0.07, 0.09), dark, lambda d, p: p.line([(-0.04, 0.46), (0, 0.42), (0.04, 0.46)], white, 6, d), rim=0.02)
+        for s in (-1, 1):
+            p.part(ell(s * 0.11, 0.42, 0.06, 0.03, s * 0.3), red, rim=0.015)
+            p.line(path(lambda u, s=s: (s * (0.04 + 0.05 * u + 0.01 * math.sin(u * 14)), 0.42 - 0.16 * u), 20), horn, 11)
+make('Fish_Pit_GrilleEel', grille_bongo, 0.55)
+
+def tallow_midshipman(p, side):
+    # a midshipman (a toadfish): a broad flat head with a wide mouth and big eyes on top, a tapering body, brown above
+    # and tallow-pale below, long low fins, and rows of little round glowing lights like brass buttons
+    brown, pale, fin, light, core = C('7a6448'), C('e8d8b0'), C('8a7458'), C('f8d060'), C('fff4c0')
+    if side:
+        p.part([(-0.1, 0.0), (-0.4, 0.0), (-0.52, -0.06), (-0.52, 0.08), (-0.4, 0.06), (-0.1, 0.08)], fin, rim=0.02)
+        merged(p, [lambda e: [(-0.46 + e, 0.02), (-0.2, -0.08 + e), (0.2, -0.12 + e), (0.36 - e, -0.06), (0.38 - e, 0.04), (0.2, 0.1 - e), (-0.2, 0.08 - e)]], brown,
+               lambda d, p: [p.line([(-0.4, 0.05), (0.3, 0.06)], pale, 14, d)] + [p.dot(x, 0.07, 0.012, light, d) for x in [-0.34 + 0.06 * k for k in range(11)]] + [p.dot(x, 0.02, 0.01, light, d) for x in [-0.28 + 0.07 * k for k in range(8)]])
+        p.line([(0.36, 0.02), (0.24, 0.03)], C('3a2a1a'), 4)
+        p.eye(0.24, -0.08, 0.022, C('d8a020'))
+    else:
+        p.part([(-0.06, -0.3), (-0.14, -0.5), (0.14, -0.5), (0.06, -0.3)], fin, rim=0.02)
+        for s in (-1, 1): p.part(ell(s * 0.2, 0.1, 0.12, 0.06, s * 0.5), fin, rim=0.02)
+        merged(p, [lambda e: [(-0.06 + e, -0.42), (-0.14 + e, -0.1), (-0.2 + e, 0.2), (-0.16 + e, 0.36 - e), (0.16 - e, 0.36 - e), (0.2 - e, 0.2), (0.14 - e, -0.1), (0.06 - e, -0.42)]], brown,
+               lambda d, p: [p.dot(s * 0.12, y, 0.012, light, d) for s in (-1, 1) for y in [-0.24 + 0.06 * k for k in range(9)]])
+        for s in (-1, 1): p.eye(s * 0.08, 0.24, 0.026, C('d8a020'))
+make('Fish_Pit_TallowCuttle', tallow_midshipman, 0.5)
+
+def broker_skua(p, side):
+    # a skua: a big heavy dark-brown seabird, white flashes at the base of the long angled wings, a hooked black beak,
+    # a cold dark eye; stub feet
+    brown, dark, white, beak = C('5a4632'), C('3a2c20'), C('f0ece0'), C('1a1614')
+    if side:
+        p.part([(-0.2, 0.0), (-0.48, 0.02), (-0.46, 0.1), (-0.2, 0.1)], dark, rim=0.02)
+        stubs(p, [(0.02, 0.2)], [(0.08, 0.19)], C('1a1a1a'), (0.03, 0.035))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.26 - e, 0.14 - e, -0.08, 80), lambda e: ell(0.24, -0.06, 0.11 - e, 0.1 - e)], brown)
+        p.part([(0.14, -0.02), (-0.5, -0.06), (-0.4, 0.04), (0.12, 0.06)], dark, lambda d, p: p.line([(-0.02, -0.02), (-0.12, -0.02)], white, 12, d), rim=0.02)
+        p.part([(0.33, -0.08), (0.44, -0.06), (0.47, 0.0), (0.42, -0.02), (0.33, -0.02)], beak, rim=0.012)
+        p.eye(0.28, -0.09, 0.014, C('0a0a0a'))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.14), (s * 0.4, 0.0), (s * 0.6, -0.2), (s * 0.4, -0.12), (s * 0.08, -0.06)], dark,
+                   lambda d, p, s=s: p.line([(s * 0.36, -0.02), (s * 0.44, -0.08)], white, 12, d), rim=0.02)
+        p.part([(-0.08, -0.22), (-0.1, -0.44), (0.1, -0.44), (0.08, -0.22)], dark, rim=0.02)
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.24, 0.1 - e, 0.1 - e)], brown)
+        p.part([(-0.03, 0.32), (0, 0.44), (0.03, 0.32)], beak, rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.05, 0.27, 0.013, C('0a0a0a'))
+make('Fish_Pit_BrokerShark', broker_skua, 0.55)
+
+def pledge_brachiosaurus(p, side):
+    # a brachiosaurus: a huge body, front legs longer than the hind so the back slopes down, a very long neck held high,
+    # a small head, a short tail; ledger-green spotted with gold like coins; heavy stub legs
+    green, dark, gold, shine = C('4a7a5a'), C('2a4a38'), C('d8b040'), C('f8e090')
+    rnd = __import__('random').Random(3307)
+    if side:
+        p.part(tube([(-0.36, 0.08), (-0.56, 0.16), (-0.68, 0.2)], [0.07, 0.04, 0.02]), green, rim=0.03)
+        stubs(p, [(-0.26, 0.3), (0.12, 0.3)], [(-0.18, 0.29), (0.2, 0.29)], dark, (0.07, 0.1))
+        merged(p, [lambda e: [(-0.4 + e, 0.1), (-0.3, -0.04 + e), (0.0, -0.12 + e), (0.22 - e, -0.14 + e), (0.28 - e, 0.06), (0.2, 0.24 - e), (-0.3, 0.24 - e)],
+                   lambda e: tube([(0.16, -0.06), (0.28, -0.36), (0.34, -0.66)], [0.09 - e, 0.06 - e, 0.045 - e])], green,
+               lambda d, p: [p.dot(rnd.uniform(-0.32, 0.22), rnd.uniform(-0.08, 0.2), rnd.uniform(0.018, 0.03), gold, d) for _ in range(16)] + [p.dot(rnd.uniform(0.2, 0.32), rnd.uniform(-0.5, -0.1), 0.016, gold, d) for _ in range(5)])
+        p.part(ell(0.4, -0.7, 0.08, 0.05, 0.2), green, rim=0.02)
+        p.eye(0.4, -0.72, 0.011, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.34), (0.04, -0.54), (0, -0.68)], [0.07, 0.04, 0.02]), green, rim=0.03)
+        stubs(p, [(-0.2, -0.2), (0.2, -0.2), (-0.2, 0.14), (0.2, 0.14)], [], dark, (0.08, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.2 - e, 0.32 - e, 0, 80), lambda e: tube([(0, 0.24), (0, 0.6)], [0.08 - e, 0.05 - e])], green,
+               lambda d, p: [p.dot(rnd.uniform(-0.16, 0.16), rnd.uniform(-0.3, 0.22), rnd.uniform(0.018, 0.03), gold, d) for _ in range(16)])
+        p.part(ell(0, 0.64, 0.05, 0.07), green, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.03, 0.66, 0.01, C('1a1a1a'))
+make('Fish_Pit_PledgeWhale', pledge_brachiosaurus, 0.6)

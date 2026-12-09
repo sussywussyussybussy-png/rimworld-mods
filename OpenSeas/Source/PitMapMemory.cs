@@ -387,14 +387,14 @@ namespace OpenSeas
         public List<int> bowledBy = new List<int>();                            // divers who have bowled a last frame, this dive
         public Dictionary<int, int> pawnNear = new Dictionary<int, int>();      // round 960: diver -> looks at the pawnshop counter
         public Dictionary<int, int> grilleBit = new Dictionary<int, int>();     // round 961: hunter -> tick it last bit the pawnshop grille
-        public List<int> brokerValued = new List<int>();                        // round 962: divers the broker shark has priced, this dive
+        public List<int> brokerValued = new List<int>();                        // round 962: divers the broker skua has priced, this dive
         public Dictionary<int, int> redeemedWhat = new Dictionary<int, int>();  // round 963: diver -> the pledge they redeemed, this dive
-        public bool pledgeWhaleSeen;                                            // round 968: the pledge whale has gone along the shelves, this dive
-        public List<int> ticketUsed = new List<int>();                          // round 967: ticket crabs that have put a hunter in pawn, this dive
-        public bool juggleSeen;                                                 // round 966: the three-ball jellies have juggled, this dive
+        public bool pledgeWhaleSeen;                                            // round 968: the pledge brachiosaurus has gone along the shelves, this dive
+        public List<int> ticketUsed = new List<int>();                          // round 967: ticket ticks that have put a hunter in pawn, this dive
+        public bool juggleSeen;                                                 // round 966: the three-ball tamarins have juggled, this dive
         public bool backRoomOpened;                                             // round 965: the broker's back room has stood open, this dive
-        public List<int> tallowUsed = new List<int>();                          // round 964: tallow cuttles that have lit coins on the boards, this dive
-        public List<int> ledgerRead = new List<int>();                          // divers a ledger snail has shown what became of it, this dive
+        public List<int> tallowUsed = new List<int>();                          // round 964: tallow midshipmen that have lit coins on the boards, this dive
+        public List<int> ledgerRead = new List<int>();                          // divers a ledger antlion has shown what became of it, this dive
         public List<int> redeemedBy = new List<int>();                          // divers who have redeemed a pledge, this dive
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
         public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive

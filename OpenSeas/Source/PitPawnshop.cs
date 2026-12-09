@@ -1,9 +1,10 @@
 // THE DROWNED PAWNSHOP (round 960), a stratum below the unbottom. A pawnbroker's shop sunk whole: worn boards
 // (OS_PitPawnshopBoards), three brass balls over the door gone green, a long counter with a brass grille and a little
 // window in it (OS_PitFeature_PawnCounter), the broker's ledger open on the counter, and shelves to the ceiling of things
-// pledged and never redeemed, each with a pledge ticket tied on with string. By day ticket crabs, ledger snails and
-// three-ball jellies like the sign over the door; at night grille eels, tallow cuttles banded with candle-light, and the
-// broker shark, which hunts. Very rarely the pledge whale, ledger-green and spotted with gold.
+// pledged and never redeemed, each with a pledge ticket tied on with string. By day ticket ticks, ledger antlions and
+// three-ball golden lion tamarins like the sign over the door; at night grille bongos, tallow midshipmen dotted with
+// lights, and the broker skua, which hunts. Very rarely the pledge brachiosaurus, ledger-green and spotted with gold.
+// Redesign 33 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A PLEDGE REDEEMED (round 960). A diver who stands at the counter (within Reach) CounterLooks looks, once a dive each
 //    (redeemedBy), finds the ticket for one of the things on the shelves in the ledger, one of Pledges, one the colony has
 //    not redeemed yet if any (PitLog.pledgesRedeemed), and redeems it, with nothing, since nobody is there to pay, and
@@ -13,16 +14,16 @@
 //    that comes within GrilleBite of them puts its teeth into the grille instead: CLANG, and it hangs off the brass,
 //    stunned for GrilleStun ticks. Each hunter only once every GrilleCool ticks (grilleBit), so a diver can stand there a
 //    while but not for ever.
-//  - THE BROKER'S EYE (round 962). The broker shark prices whatever it hunts: what a diver is wearing, carrying and holding
+//  - THE BROKER'S EYE (round 962). The broker skua prices whatever it hunts: what a diver is wearing, carrying and holding
 //    (Worth, market value). A diver worth less than CheapBelow is not worth its trouble, and it sees them only CheapSight
 //    as well; a diver worth more than DearAbove it wants, and sees DearSight as well. The first time it prices each diver
 //    in a dive (brokerValued) the player is told which, so a diver can go down with little on them.
-//  - THE LEDGER SNAIL (round 963). A diver who has redeemed a pledge this dive (redeemedWhat remembers which) and comes
-//    within SnailReach of a ledger snail, once a dive each (ledgerRead), reads in its trail, which runs like a column of
+//  - THE LEDGER ANTLION (round 963). A diver who has redeemed a pledge this dive (redeemedWhat remembers which) and comes
+//    within SnailReach of a ledger antlion, once a dive each (ledgerRead), reads in its trail, which runs like a column of
 //    figures, what became of the one who pawned it: one of Became, always kinder than the pawning. LedgerJoy and
 //    OS_PitThought_WhatBecame (+2).
-//  - BY CANDLE-END (round 964). A tallow cuttle within TallowReach of a diver, once a dive each cuttle (tallowUsed),
-//    holds its light down to the boards like a candle-end, and the diver sees what nobody ever stooped for in the dark of
+//  - BY CANDLE-END (round 964). A tallow midshipman within TallowReach of a diver, once a dive each fish (tallowUsed),
+//    shines its lights down on the boards like a candle-end, and the diver sees what nobody ever stooped for in the dark of
 //    the shop: a few coins (CoinsMin to CoinsMax silver) dropped by people who were counting every one of them, put down
 //    by their feet. In the morning, before anybody was looking, they would have gone back to the till; nobody is looking.
 //  - THE BACK ROOM (round 965). Once the colony has redeemed BackRoomAfter pledges, the first diver in a dive to redeem
@@ -30,19 +31,19 @@
 //    could not bear to sell: pledges he redeemed himself, out of his own pocket, and kept on a shelf for the people who
 //    pawned them, each wrapped in brown paper with a name on it. The diver comes away inspired (a random inspiration
 //    that can happen to them) and with OS_PitThought_BackRoom (+4).
-//  - THE THREE BALLS (round 966). When JuggleBalls three-ball jellies drift within JuggleReach of one another with a diver
+//  - THE THREE BALLS (round 966). When JuggleBalls three-ball golden lion tamarins come within JuggleReach of one another with a diver
 //    within JuggleWatch of them, once a dive (juggleSeen), they hang together like the sign over the door, and then they
 //    juggle: round and round each other, gold in the dark. Every diver within JuggleWatch gets JuggleJoy recreation and
 //    OS_PitThought_Juggled (+2), and anything hunting within JuggleWatch stops to watch, stunned for JuggleStun ticks.
-//  - IN PAWN (round 967). A ticket crab that comes within TicketReach of something hunting a diver (a diver within
-//    TicketDanger of it), once a dive each crab (ticketUsed), tucks itself under it as under the string of a pledge, and
+//  - IN PAWN (round 967). A ticket tick that comes within TicketReach of something hunting a diver (a diver within
+//    TicketDanger of it), once a dive each tick (ticketUsed), tucks itself under it as under the string of a pledge, and
 //    the hunter is in pawn: it stops hunting and goes, ticketed, to wait at the counter nearest to it, as pledges wait to
 //    be redeemed. It may take up the hunt again later, as anything here may; not yet.
-//  - THE PLEDGE WHALE (round 968). The first time a diver comes within WhaleReach of the pledge whale in a dive
+//  - THE PLEDGE BRACHIOSAURUS (round 968). The first time a diver comes within WhaleReach of the pledge brachiosaurus in a dive
 //    (pledgeWhaleSeen), it goes slowly along the shelves as if counting them, and the tickets come loose from their
 //    strings and drift down in its wake, and every diver on the layer catches one and redeems the pledge it is tied to,
 //    one each, one the colony has not redeemed yet if any (the quickest way through the sixteen). RedeemJoy and
-//    OS_PitThought_Redeemed for each, and each remembers which (redeemedWhat), for the ledger snails.
+//    OS_PitThought_Redeemed for each, and each remembers which (redeemedWhat), for the ledger antlions.
 //  - THE LAST PLEDGE (round 969, the pawnshop finished). When the colony has redeemed all sixteen pledges
 //    (PitLog.pledgesRedeemed), the next time a diver is on the layer the bell over the shop door rings sixteen times, once
 //    for each one who came back, and the last ticket in the ledger, the broker's own keys, is written REDEEMED in the
@@ -215,7 +216,7 @@ namespace OpenSeas
             }
         }
 
-        // ---------------------------------------------------------------- the ledger snail (round 963)
+        // ---------------------------------------------------------------- the ledger antlion (round 963)
         static void LedgerSnails(Map map, PitMapMemory mem)
         {
             if (mem.redeemedWhat.Count == 0) return;
@@ -233,7 +234,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LedgerJoy;
                 PitThoughts.Give(p, "OS_PitThought_WhatBecame");
                 MoteMaker.ThrowText(s.DrawPos, map, "*carried forward*", 4f);
-                Messages.Message(p.LabelShort + " followed a ledger snail along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " followed a ledger antlion along the counter of the drowned pawnshop, and its trail ran like a column of figures, and at the foot of the column, where a ledger is carried forward, it said what became of the one who pawned " + What(i) + ": " + Became[i] + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -266,7 +267,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last pledge*", 6f);
-            Find.LetterStack.ReceiveLetter("The last pledge", col + " has redeemed every pledge on the shelves of the drowned pawnshop now, from the wedding ring that paid the doctor to the doll the little girl pawned for her mother, and written REDEEMED across every ticket, and put every one of them back for whoever pawned it, in case they come.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the bell over the shop door rang, sixteen times, as if sixteen people had come in one after another out of the rain, and nobody was there. And in the ledger, under the last entry of all, the broker's own keys, left on the counter on the night the water came with a note that said back soon, somebody had written in the other hand: REDEEMED. Back now.\n\nThe brown-paper parcels in the back room were gone from their shelf. The broker shark lay along the bottom of the counter like a cat on a shop step and did not price anyone. And on the hook by the door the keys were hanging, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, they lock up; and now and then somebody comes back for something, and leaves the money on the hook.\n\nThe pawnshop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last pledge", col + " has redeemed every pledge on the shelves of the drowned pawnshop now, from the wedding ring that paid the doctor to the doll the little girl pawned for her mother, and written REDEEMED across every ticket, and put every one of them back for whoever pawned it, in case they come.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, the bell over the shop door rang, sixteen times, as if sixteen people had come in one after another out of the rain, and nobody was there. And in the ledger, under the last entry of all, the broker's own keys, left on the counter on the night the water came with a note that said back soon, somebody had written in the other hand: REDEEMED. Back now.\n\nThe brown-paper parcels in the back room were gone from their shelf. The broker skua sat on the end of the counter with its wings folded like a pawnbroker in his coat and did not price anyone. And on the hook by the door the keys were hanging, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, they lock up; and now and then somebody comes back for something, and leaves the money on the hook.\n\nThe pawnshop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -278,7 +279,7 @@ namespace OpenSeas
             return log != null && log.pawnshopClosed;
         }
 
-        // ---------------------------------------------------------------- the pledge whale (round 968)
+        // ---------------------------------------------------------------- the pledge brachiosaurus (round 968)
         static void PledgeWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -300,8 +301,8 @@ namespace OpenSeas
                     if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += RedeemJoy;
                     PitThoughts.Give(p, "OS_PitThought_Redeemed");
                 }
-                MoteMaker.ThrowText(w.DrawPos, map, "*the pledge whale*", 6f);
-                Messages.Message("The pledge whale went slowly along the shelves of the drowned pawnshop as if it were counting them, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(w.DrawPos, map, "*the pledge brachiosaurus*", 6f);
+                Messages.Message("The pledge brachiosaurus went slowly along the shelves of the drowned pawnshop as if it were counting them, its small head going along the top shelves, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -343,7 +344,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.InPawn: " + e, 81224247); } catch { } }
                 MoteMaker.ThrowText(h.DrawPos, map, "*PLEDGED*", 5f);
-                Messages.Message("A ticket crab in the drowned pawnshop got under what was hunting " + d.LabelShort + " and tucked itself there, as a ticket is tied on under the string of a pledge, and the thing was in pawn: it left off the hunt and went, ticketed, to wait at the counter, as pledges wait to be redeemed.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A ticket tick in the drowned pawnshop got under what was hunting " + d.LabelShort + " and tucked itself there, as a ticket is tied on under the string of a pledge, and the thing was in pawn: it left off the hunt and went, ticketed, to wait at the counter, as pledges wait to be redeemed.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -376,7 +377,7 @@ namespace OpenSeas
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.ThreeBalls: " + e, 81224246); } catch { } }
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*juggling*", 5f);
-                Messages.Message("Three of the three-ball jellies in the drowned pawnshop came together and hung there like the sign over the door, and then they juggled, round and round one another, gold in the dark, and " + names.ToCommaList(true) + " stood and watched" + (stopped > 0 ? ", and so did " + (stopped == 1 ? "the one thing that was hunting there" : "the " + stopped + " things that were hunting there") + ", stock still, until it was over" : "") + ".", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("Three of the three-ball golden lion tamarins in the drowned pawnshop curled up together and hung there like the sign over the door, and then they juggled, round and round one another, gold in the dark, and " + names.ToCommaList(true) + " stood and watched" + (stopped > 0 ? ", and so did " + (stopped == 1 ? "the one thing that was hunting there" : "the " + stopped + " things that were hunting there") + ", stock still, until it was over" : "") + ".", new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -426,7 +427,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.CandleEnds: " + e, 81224244); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*a glint*", 4f);
-                Messages.Message("A tallow cuttle in the drowned pawnshop held its light down to the boards by " + d.LabelShort + "'s feet like a candle-end, and in it there were coins, " + n + " of them, that nobody ever stooped for in the dark of the shop, dropped one at a time by people who were counting every one.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A tallow midshipman in the drowned pawnshop lay on the boards by " + d.LabelShort + "'s feet, humming, and shone its little lights down like a candle-end, and in it there were coins, " + n + " of them, that nobody ever stooped for in the dark of the shop, dropped one at a time by people who were counting every one.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -452,7 +453,7 @@ namespace OpenSeas
             {
                 mem.brokerValued.Add(d.thingIDNumber);
                 MoteMaker.ThrowText(f.DrawPos, map, "*" + ((int)w).ToString() + "*", 4f);
-                Messages.Message("The broker shark in the drowned pawnshop looked " + d.LabelShort + " over with its cold eye, the way the broker must have looked over everything that came across the counter, and priced them at " + ((int)w).ToString() + " silver for what they had on and about them. " + (m < 1f ? "Not worth its trouble: it will hardly look at them." : m > 1f ? "It wants that: it will be watching for them." : "Worth a look, no more."), new LookTargets(d), m > 1f ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("The broker skua in the drowned pawnshop looked " + d.LabelShort + " over with its cold eye, the way the broker must have looked over everything that came across the counter, and priced them at " + ((int)w).ToString() + " silver for what they had on and about them. " + (m < 1f ? "Not worth its trouble: it will hardly look at them." : m > 1f ? "It wants that: it will be watching for them." : "Worth a look, no more."), new LookTargets(d), m > 1f ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
             }
             return m;
         }

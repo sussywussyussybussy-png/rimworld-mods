@@ -281,6 +281,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - binturong (a bearcat, a viverrid): ember binturong (fire station)
 - terror bird (a flightless predatory bird): alarm terror bird (fire station)
 - stegosaurus (a plated dinosaur): engine stegosaurus (fire station)
+- tick (an arachnid): ticket tick (pawnshop)
+- antlion (a doodlebug larva): ledger antlion (pawnshop)
+- golden lion tamarin (a small monkey): three-ball golden lion tamarin (pawnshop)
+- bongo (a forest antelope): grille bongo (pawnshop)
+- midshipman (a toadfish with photophores): tallow midshipman (pawnshop)
+- skua (a pirate seabird): broker skua (pawnshop)
+- brachiosaurus (a sauropod): pledge brachiosaurus (pawnshop)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -338,7 +345,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned printing works** (redesign 30, 9 Dec): type packrat (Brood), ink skunk (Ink), galley Surinam toad (ShellUp), press gibbon (Mend), proof leaf insect (Shed), guillotine falcon (hunter, Grip), broadsheet quetzalcoatlus (rare).
 - [x] **the drowned waxworks** (redesign 31, 9 Dec): wick candlefish (Dazzle), drip mealybug (Shy), seal hyrax (Curious), mould house martin (Alarm), likeness shield bug (Venom), curtain Tasmanian devil (hunter, Leech), effigy moa (rare).
 - [x] **the drowned fire station** (redesign 32, 9 Dec): hydrant barrel sponge (Spines), helmet hornbill (Alarm), bucket quokka (Curious), hose spitting cobra (Venom), ember binturong (Scald), alarm terror bird (hunter, Grip), engine stegosaurus (rare).
-- [ ] **the drowned pawnshop** (Pawnshop): TicketCrab (ticket crab), LedgerSnail (ledger snail), ThreeBallJelly (three-ball jelly), GrilleEel (grille eel), TallowCuttle (tallow cuttle), BrokerShark (broker shark), PledgeWhale (pledge whale)
+- [x] **the drowned pawnshop** (redesign 33, 9 Dec): ticket tick (Leech), ledger antlion (Grip), three-ball golden lion tamarin (Alarm), grille bongo (Shy; was an eel), tallow midshipman (Dazzle), broker skua (hunter, Ink), pledge brachiosaurus (rare).
 - [ ] **the drowned bowling alley** (Lanes): TenpinCrab (tenpin crab), BallSnail (ball snail), ShoeJelly (shoe jelly), GutterEel (gutter eel), ScoreCuttle (score cuttle), StrikeShark (strike shark), PerfectGameWhale (perfect-game whale)
 - [ ] **the drowned cottage hospital** (Hospital): BedpanCrab (bedpan crab), ThermometerSnail (thermometer snail), BandageJelly (bandage jelly), DripEel (drip eel), StarchCuttle (starch cuttle), NightSisterShark (night-sister shark), LinenWhale (linen whale)
 - [ ] **the drowned weather station** (Weather): BarometerCrab (barometer crab), RainGaugeSnail (rain-gauge snail), WindsockJelly (windsock jelly), IsobarEel (isobar eel), CloudCuttle (cloud cuttle), SquallShark (squall shark), RainbowWhale (rainbow whale)
