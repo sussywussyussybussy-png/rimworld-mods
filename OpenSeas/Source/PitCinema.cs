@@ -21,6 +21,10 @@
 //    silver trail up to the projection room and changes the reel: the film on the screen becomes another, one the colony
 //    has not seen if any, and every diver may sit and watch again this dive. OS_PitThought_ChangedTheReel (+2) and
 //    ReelXp Crafting.
+//  - THE LATE SHOW (round 814). At LateShowHour, once a dive (lateShow), the late show starts and runs LateShowTicks: a
+//    new film goes up (one the colony has not seen if any) and every diver may watch again. While it runs, a late show
+//    shark never starts after a diver within Reach of a row of seats (PitCinema.InTheirSeat, in PitHunt) - it is the
+//    ones out of their seats it takes. A diver in a seat when it starts has OS_PitThought_LateShow (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,6 +44,8 @@ namespace OpenSeas
         public const string IcesDef = "Fish_Pit_IcesJelly", TubDef = "OS_PitIcesTub";
         public const string ReelDef = "Fish_Pit_ReelSnail";
         public const float ReelReach = 1.5f, ReelXp = 300f;
+        public const string SharkDef = "Fish_Pit_LateShowShark";
+        public const int LateShowHour = 23, LateShowTicks = 7500;
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -78,6 +84,7 @@ namespace OpenSeas
             Usherettes(map, mem);
             Interval_(map, mem);
             ChangeTheReel(map, mem);
+            LateShow(map, mem, seats);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
@@ -116,6 +123,50 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_FilmNobodyMade");
             MoteMaker.ThrowText(p.DrawPos, map, "*watches*", 3f);
             Messages.Message(p.LabelShort + " sat down in a soft wet velvet seat in the drowned cinema, and the screen flickered, and the film began: \"" + Title(f) + "\". Nobody made it. In it, " + Plot(f) + "." + (isNew ? " (" + log.filmsSeen.Count + " of " + Films.Length + " films seen.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the late show (round 814)
+        static void LateShow(Map map, PitMapMemory mem, List<Thing> seats)
+        {
+            if (mem.lateShow || GenLocalDate.HourOfDay(map) != LateShowHour) return;
+            List<Pawn> divers = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (divers.Count == 0) return;
+            mem.lateShow = true;
+            mem.lateShowUntil = Find.TickManager.TicksGame + LateShowTicks;
+            int old = mem.film;
+            int f = Pick();
+            for (int k = 0; k < 8 && f == old; k++) f = Pick();
+            if (f == old) f = (old + 1) % Films.Length;
+            mem.film = f;
+            mem.watched.Clear();
+            mem.seatNear.Clear();
+            int seated = 0;
+            foreach (Pawn p in divers)
+            {
+                if (p.Downed || Near(seats, p.Position, Reach) == null) continue;
+                seated++;
+                PitThoughts.Give(p, "OS_PitThought_LateShow");
+            }
+            bool sharks = PitLido.Alive(map, SharkDef).Count > 0;
+            Messages.Message("Eleven o'clock. The lights in the drowned cinema went down to nothing, and the screen flickered, and the late show began: \"" + Title(f) + "\". Anyone may sit and watch it." + (sharks ? " Something long and pale has started down the aisles. The late show shark leaves alone anyone in their seat. Anyone out of their seat, it takes." : "") + (seated > 0 ? " (" + seated + " in their seats already.)" : ""), new LookTargets(divers[0]), sharks ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        public static bool LateShowOn(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.lateShow && Find.TickManager.TicksGame < mem.lateShowUntil;
+        }
+
+        public static bool InTheirSeat(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || f.Fish == null || f.Fish.defName != SharkDef || !LateShowOn(map)) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SeatsDef);
+            if (def == null || Near(map.listerThings.ThingsOfDef(def), d.Position, Reach) == null) return false;
+            if (Rand.Chance(0.1f)) MoteMaker.ThrowText(f.DrawPos, map, "*passes by*", 2f);
+            return true;
         }
 
         // ---------------------------------------------------------------- the projection room (round 813)

@@ -213,11 +213,12 @@ namespace OpenSeas
                     if (PitPlanetarium.Moonlit(f, map)) continue;           // the crater whale is the moon (round 764)
                     if (PitBallroom.Partnered(d, f, map)) continue;         // the cutting-in shark has danced with them (round 771)
                     if (PitBallroom.Masked(d, f, map)) continue;            // a masquerade mask: not known the first time (round 773)
-                    if (PitSchool.SeenAcross(d, f, map)) continue;
-                    if (PitSchool.Pupil(f, map)) continue;
-                    if (PitSchool.Interviewing(f, map)) continue;
-                    if (PitGreenhouse.ByTheShed(d, map)) continue;
-                    if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)          // the lamp in the gardener's shed (round 801)           // the headmaster at parents' evening (round 796)                  // a hunter that learned its lesson in detention (round 795)          // the lollipop whale sees them across (round 793)
+                    if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop whale sees them across (round 793)
+                    if (PitSchool.Pupil(f, map)) continue;                  // a hunter that learned its lesson in detention (round 795)
+                    if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)
+                    if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)
+                    if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)
+                    if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show shark lets the seated watch (round 814)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

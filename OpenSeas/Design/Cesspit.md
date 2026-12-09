@@ -172,8 +172,8 @@ What it means for the build:
     play; finished in 799 with the last day of term and the leavers' book). Next, ~~**the drowned greenhouse**~~ (800, built, `PitGreenhouse.cs`: seed packets
     on the potting benches, the gardener's shed with its advice and its lamp, a seed tray at home, the orchid whale's pink
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
-    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; still to come: the
-    late show, the silver screen whale), and after it **the drowned toyshop** (820:
+    ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), and next **the drowned cinema** (810, being built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
+    anyone in their seat; still to come: the silver screen whale), and after it **the drowned toyshop** (820:
     shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
@@ -846,6 +846,9 @@ What it means for the build:
 - The late show at eleven at night: the late show shark takes a seat and watches, and does not hunt anyone sitting in its row.
 - The silver screen whale lies on its side and the film plays on its flank; watching it counts every film it shows as seen.
 - A film reel to take home from the projection room, for a projector at home in the finale.
+- The silver screen whale lies on its side and the film plays on its flank; watching it counts every film it shows as seen.
+- A film reel to take home from the projection room, for a projector at home in the finale.
+- Popcorn crabs: a diver who sits beside one in the dark gets a handful of popcorn, and the crab gets cross.
 
 ## Done
 
@@ -2330,3 +2333,8 @@ Every diver gets "the interval" (OS_PitThought_Interval, +2, a day). Memory: mem
 The projection room (PitCinema.ChangeTheReel): once a dive, a diver within 1.5 cells of a reel snail follows its silver trail up to the projection room and changes the reel.
 The film on the screen becomes another one, one the colony has not seen if there is one, and never the same film again. Everyone's watched and seat counts are cleared, so every diver may sit and watch the new film this dive.
 The diver gets "changed the reel" (OS_PitThought_ChangedTheReel, +2, two days) and 300 Crafting xp. Memory: mem.reelChanged. The reel snail's description now says where its trail leads.
+
+### Round 814, the late show
+The late show (PitCinema.LateShow): at eleven at night, once a dive, the lights go down and a new film goes up for three hours (7500 ticks), one the colony has not seen if any, and every diver may sit and watch again.
+While the late show runs, a late show shark never starts after a diver within 1.5 cells of a row of seats (PitCinema.InTheirSeat, a per-pair skip in PitHunt); anyone out of their seat is fair game. Divers already in their seats when it starts get "the late show" (OS_PitThought_LateShow, +3). The warning is a small threat when late show sharks are on the layer.
+Memory: mem.lateShow, lateShowUntil. Also tidied the per-pair skip comments in PitHunt, which had slid onto one line.

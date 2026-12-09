@@ -10622,7 +10622,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LateShowShark</defName>
     <label>late show shark</label>
-    <description>A long shark the silver-grey of a cinema screen, pale and flickering, that comes down the drowned cinema's aisles at night when the late show starts, and anyone it finds out of their seat it takes, in the dark, without a sound.\n\nFound nowhere but the cesspit. Strong and pale; not for the faint-hearted. Found nowhere but the drowned cinema, below the unbottom.</description>
+    <description>A long shark the silver-grey of a cinema screen, pale and flickering, that comes down the drowned cinema's aisles at night when the late show starts, and anyone it finds out of their seat it takes, in the dark, without a sound. Anyone in their seat it passes by.\n\nFound nowhere but the cesspit. Strong and pale; not for the faint-hearted. Found nowhere but the drowned cinema, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LateShowShark</texPath>
     </graphicData>
@@ -16214,6 +16214,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LateShow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the late show</label>
+        <description>I was in my seat when the late show started in the drowned cinema. Something long and pale went up and down the aisles in the dark the whole time, and passed my row, and passed it again, and I didn't move, and I watched the whole film. I've never paid so much attention to a film.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_ChangedTheReel</defName>
     <durationDays>2</durationDays>
