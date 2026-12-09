@@ -18556,4 +18556,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Float</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a float</label>
+        <description>Something fizzing in a tall glass with a scoop floating in it, and the fizz went up through me and I floated over the counter of the drowned ice-cream parlour until it went flat.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

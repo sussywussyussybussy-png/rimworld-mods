@@ -184,7 +184,7 @@ What it means for the build:
     finished in 859 at check-out, when the night manager, a silver grouper in a tailcoat, presented the bill, paid, and gave the colony the bell from the desk),
     the drowned roller rink (860, built, `PitRink.cs`; 860 skate hire, a pair of skates with somebody's name inside; 861 the couples' skate, in one pink spot; 862 a diver in skates outskates the speed-skate shark; 863 the skate-key cuttle tightens what is loose; 864 the organ plays a diver's song from their childhood; 865 the hokey-cokey, which dazzles the hunters; 866 a lap against a roller crab for a winged-wheel badge; 867 the wrong way round, where the speed-skate shark cannot turn; 868 the mirrorball whale's last dance;
     finished in 869 with the last skate, every song at once, and the rink's little mirrorball for home), and next **the drowned ice-cream parlour**
-    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
+    (870, being built, `PitParlour.cs`; 870 a scoop of a flavour nobody has a name for; 871 brain freeze, which freezes the hunters too; 872 hundreds and thousands, which hide a diver from the knickerbocker shark; 873 a sundae for the table with a spoon each; 874 a scoop cuttle smooths a diver's wounds over; 875 the knickerbocker shark takes a cone instead of a diver; 876 a wafer jelly shows a diver a second scoop; 877 the neapolitan whale deals its three stripes out to the hunters; 878 a float that lifts a diver out of reach; still to come: black-and-white tiles, a long marble counter with tubs of ice cream under glass that never melts, a soda fountain, little wire chairs;
     sundae crabs, wafer jellies and sprinkle snails by day; by night brain-freeze squid, scoop cuttles and the knickerbocker shark; the neapolitan whale,
     rare; ideas: a scoop a dive from the counter, sixteen flavours nobody has tasted, brain freeze, the float, the hundreds and thousands, the sundae
     for a table of four, finished at 879 with the last flavour and the soda fountain for home).
@@ -1000,6 +1000,7 @@ What it means for the build:
 - The float at the soda fountain, which lifts a diver for a while. The wafer jelly. The neapolitan whale, which splits the hunters three ways. The finale at 879, when all 16 flavours have been tasted.
 - The float at the soda fountain, which lifts a diver for a while. The neapolitan whale, which splits the hunters three ways. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good.
 - The float at the soda fountain, which lifts a diver for a while. The finale at 879, when all 16 flavours have been tasted: the last flavour, the soda fountain to take home, and the parlour shut for good. Then a new stratum at 880.
+- The finale at 879, when all 16 flavours have been tasted: the last flavour, a soda fountain to take home that pours a float on hot afternoons, and the parlour shut for good. Then a new stratum at 880.
 
 ## Done
 
@@ -2711,3 +2712,6 @@ By day, a diver who has already had their scoop from the counter and comes withi
 
 ### Round 877, Three ways
 When a diver comes within six cells of the neapolitan whale, once a dive, it gives every diver nearby three cones and a +3 mood thought. Then it deals its stripes out to everything hunting on the map, one each in turn. Strawberry ends that creature's hunt. Vanilla puts it to sleep where it is for a while. Chocolate does nothing at all, because nothing ever happens to chocolate. The whale's description now mentions it.
+
+### Round 878, The float
+A diver who has had both of this dive's scoops, the counter's and the wafer jelly's, and waits at the counter again is handed a float, once a dive: a tall glass of something fizzing with a scoop in it. The fizz lifts them off the tiles for about an hour, and nothing hunts a diver who is floating. They also get a +2 mood thought.

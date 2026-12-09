@@ -183,6 +183,9 @@ namespace OpenSeas
         public Dictionary<int, int> sharkFedUntil = new Dictionary<int, int>(); // round 875: diver -> left be by the knickerbocker shark until (tick)
         public List<int> wafered = new List<int>();                             // round 876: divers a wafer jelly has shown a second scoop, this dive
         public bool neapolitanDone;                                             // round 877: the neapolitan whale has dealt its stripes, this dive
+        public Dictionary<int, int> floatNear = new Dictionary<int, int>();     // round 878: diver -> looks at the counter for a float
+        public List<int> floated = new List<int>();                             // round 878: divers handed a float, this dive
+        public Dictionary<int, int> floatUntil = new Dictionary<int, int>();    // round 878: diver -> floating until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -625,6 +628,12 @@ namespace OpenSeas
             Scribe_Collections.Look(ref wafered, "osWafered", LookMode.Value);
             if (wafered == null) wafered = new List<int>();
             Scribe_Values.Look(ref neapolitanDone, "osNeapolitanDone", false);
+            Scribe_Collections.Look(ref floatNear, "osFloatNear", LookMode.Value, LookMode.Value);
+            if (floatNear == null) floatNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref floated, "osFloated", LookMode.Value);
+            if (floated == null) floated = new List<int>();
+            Scribe_Collections.Look(ref floatUntil, "osFloatUntil", LookMode.Value, LookMode.Value);
+            if (floatUntil == null) floatUntil = new Dictionary<int, int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

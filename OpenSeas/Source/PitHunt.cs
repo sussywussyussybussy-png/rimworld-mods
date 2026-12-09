@@ -250,6 +250,7 @@ namespace OpenSeas
                     if (PitRink.Outskated(d, f, map)) continue;             // outskated by a diver in skates (round 862)
                     if (PitRink.WrongWayRound(d, f, map)) continue;         // going the wrong way round the rink (round 867)
                     if (PitParlour.ConedOff(d, f, map)) continue;           // the knickerbocker shark took a cone instead (round 875)
+                    if (PitParlour.Floating(d, map)) continue;              // floating on the fizz of a float (round 878)
                     if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true))
                     {
                         turned.Add(f);

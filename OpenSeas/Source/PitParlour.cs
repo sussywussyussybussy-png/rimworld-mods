@@ -36,6 +36,10 @@
 //    over (RecoverFromState); vanilla, it sleeps where it is (stunned VanillaTicks); chocolate, nothing, chocolate
 //    never changes. Every diver within WhaleReach gets NeapolitanCones cones and OS_PitThought_Neapolitan (+3).
 //    ErrorOnce 81224192.
+//  - THE FLOAT (round 878). A diver who has had both their scoops this dive, the counter's and the wafer's, and waits at
+//    the counter CounterLooks looks again (floatNear), once a dive (floated), is handed a float: a scoop in a tall
+//    glass of something fizzing, which lifts them clear off the tiles for FloatTicks (floatUntil); nothing hunts a
+//    diver who is floating (PitParlour.Floating, per diver, in PitHunt). OS_PitThought_Float (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +70,7 @@ namespace OpenSeas
         public const float WaferReach = 2f;
         public const float WhaleReach = 6f;
         public const int VanillaTicks = 1500, NeapolitanCones = 3;
+        public const int FloatTicks = 2500;
 
         // The flavours: "name on the little card|what it tastes of".
         public static readonly string[] Flavours =
@@ -106,6 +111,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
             if (counters.Count == 0) return;
+            Float(map, mem, counters);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.scoopFor.Contains(p.thingIDNumber)) continue;
@@ -119,6 +125,38 @@ namespace OpenSeas
                 mem.scoopFor.Add(p.thingIDNumber);
                 Scoop(p, c, map, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the float (round 878)
+        static void Float(Map map, PitMapMemory mem, List<Thing> counters)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || !mem.scoopFor.Contains(id) || !mem.wafered.Contains(id) || mem.floated.Contains(id)) continue;
+                Thing c = Near(counters, p.Position, Reach);
+                if (c == null) { mem.floatNear.Remove(id); continue; }
+                int n;
+                mem.floatNear.TryGetValue(id, out n);
+                mem.floatNear[id] = ++n;
+                if (n < CounterLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*something fizzing?*", 3f); continue; }
+                mem.floatNear.Remove(id);
+                mem.floated.Add(id);
+                mem.floatUntil[id] = Find.TickManager.TicksGame + FloatTicks;
+                PitThoughts.Give(p, "OS_PitThought_Float");
+                MoteMaker.ThrowText(p.DrawPos, map, "*fizz*", 5f);
+                Messages.Message(p.LabelShort + " had had two scoops already and went back to the counter of the drowned ice-cream parlour anyway, and this time a tall glass came across it, something fizzing with a scoop floating in it and a long spoon and a straw. They drank it, and the fizz went up through them, and they rose gently off the black-and-white tiles and floated there over the counter, out of reach of anything that hunts, for an hour or so, until it went flat.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        public static bool Floating(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.floatUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- three ways (round 877)
