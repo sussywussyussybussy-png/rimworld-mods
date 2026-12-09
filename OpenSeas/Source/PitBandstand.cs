@@ -17,6 +17,10 @@
 //    (batonUsed), it holds up its two white arms and beats time, and every diver within BatonReach falls into step with
 //    a band nobody else can hear: OS_PitInTime, a hediff that makes them quicker on their feet for a couple of hours
 //    and then wears off, the way a tune does.
+//  - OOM-PAH (round 913). The tuba shark hunts to an oom-pah it makes itself, and it cannot stop making it: when one
+//    that is hunting comes within OompahHear of a diver, once a dive each diver (oompahHeard), they hear it coming,
+//    oom-pah, oom-pah, out of the dark, and know exactly where it is (a warning that points at it), and step lively
+//    to the beat without meaning to: OS_PitInTime, as from a baton squid.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -35,6 +39,8 @@ namespace OpenSeas
         public const int CrashStun = 420;
         public const string SquidDef = "Fish_Pit_BatonSquid", InTimeDef = "OS_PitInTime";
         public const float BatonReach = 4f;
+        public const string SharkDef = "Fish_Pit_TubaShark";
+        public const float OompahHear = 16f;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -67,6 +73,7 @@ namespace OpenSeas
             if (mem == null) return;
             Crash(map, mem);
             InTime(map, mem);
+            Oompah(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -177,6 +184,26 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(s.DrawPos, map, "*one, two, three, four*", 4f);
                 Messages.Message("A baton squid rose up in front of " + string.Join(", ", names.ToArray()) + " in the drowned park and held up its two long white arms, and beat time, one, two, three, four, very strictly, to a band nobody else could hear; and " + (near.Count == 1 ? "they fell" : "they all fell") + " into step with it. For a while now they will be quicker on their feet, in time, until the tune wears off.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- oom-pah (round 913)
+        static void Oompah(Map map, PitMapMemory mem)
+        {
+            List<Pawn> sharks = PitLido.Alive(map, SharkDef);
+            if (sharks.Count == 0) return;
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(InTimeDef);
+            foreach (Pawn s in sharks)
+            {
+                if (!Hunting(s)) continue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || mem.oompahHeard.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(s.Position, OompahHear)) continue;
+                    mem.oompahHeard.Add(p.thingIDNumber);
+                    if (h != null && !p.health.hediffSet.HasHediff(h)) p.health.AddHediff(h);
+                    MoteMaker.ThrowText(s.DrawPos, map, "*oom-pah, oom-pah*", 5f);
+                    Messages.Message(p.LabelShort + " heard it before they saw it: oom-pah, oom-pah, slow and heavy, out of the dark of the drowned park, getting nearer. The tuba shark is hunting, and it cannot stop making the noise; they know exactly where it is, and they have started stepping lively to the beat without meaning to.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                }
             }
         }
 
