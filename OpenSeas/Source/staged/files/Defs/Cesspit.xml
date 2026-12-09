@@ -22477,6 +22477,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   </MapGeneratorDef>
   <!-- round 1070: the drowned dairy (PitDairy) -->
   <ThoughtDef>
+    <defName>OS_PitThought_SmoothAsButter</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smooth as butter</label>
+        <description>I watched a butter cuttle smooth itself flat in the drowned dairy, and a grudge I had been keeping went smooth with it. I can't find the edge of it now.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_SlippedAway</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

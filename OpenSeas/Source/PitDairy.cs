@@ -26,6 +26,12 @@
 //    with it whatever the diver had brought down from the brewery: any drunkenness (AlcoholHigh) and any hangover
 //    slip away down the drain too, the old dairymaid's cure of a cup of whey. Rest +WheyRest whether or not there was
 //    anything to take, and OS_PitThought_SlippedAway (+3). ErrorOnce 81224332.
+//  - Smooth as butter (round 1075). At night a diver who comes within ButterReach of a butter cuttle, with a grudge
+//    against anyone (a social memory that lowers their opinion of someone), once a dive each (butteredBy), watches it
+//    smooth itself over the butter-worker like the butter-hands smoothing a pat, and the worst of their grudges is
+//    smoothed over and gone; OS_PitThought_SmoothAsButter (+2). A diver with no grudge is passed by and can come
+//    back later. (The chemist's cough-drop snail clears a worry, never a grudge; this clears only a grudge.)
+//    ErrorOnce 81224333.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -46,6 +52,8 @@ namespace OpenSeas
         public const float CurdReach = 1.9f;
         public const string WheyDef = "Fish_Pit_WheyEel";
         public const float WheyReach = 1.9f, WheyRest = 0.2f;
+        public const string ButterDef = "Fish_Pit_ButterCuttle";
+        public const float ButterReach = 1.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -89,6 +97,8 @@ namespace OpenSeas
             {
                 try { Whey(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Whey: " + e, 81224332); } catch { } }
+                try { Butter(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Butter: " + e, 81224333); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
@@ -193,6 +203,38 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_SlippedAway");
                 MoteMaker.ThrowText(e.DrawPos, map, "*slips away*", 4f);
                 Messages.Message(p.LabelShort + " tried to catch hold of a whey eel sliding along the drains of the drowned dairy, and it slipped straight out of their hands and away down the drain" + (took ? ", and took with it every drop of the brewery that " + p.LabelShort + " had brought down: the drink and the sore head after it slipped away down the drain as well, like the old dairymaid's cup of whey of a morning." : ", and the tiredness of the dive slipped away down the drain with it.") + " " + p.LabelShort + " feels lighter for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- smooth as butter (round 1075)
+        static void Butter(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.needs == null || p.needs.mood == null || mem.butteredBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, ButterDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, ButterReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                MemoryThoughtHandler mh = p.needs.mood.thoughts.memories;
+                Thought_MemorySocial worst = null;
+                float least = 0f;
+                foreach (Thought_Memory m in mh.Memories)
+                {
+                    Thought_MemorySocial s = m as Thought_MemorySocial;
+                    if (s == null || s.otherPawn == null) continue;
+                    float o = s.OpinionOffset();
+                    if (o < least) { least = o; worst = s; }
+                }
+                if (worst == null) continue;
+                mem.butteredBy.Add(p.thingIDNumber);
+                string what = worst.LabelCap;
+                string who = worst.otherPawn.LabelShort;
+                mh.RemoveMemory(worst);
+                PitThoughts.Give(p, "OS_PitThought_SmoothAsButter");
+                MoteMaker.ThrowText(c.DrawPos, map, "*smooth as butter*", 4f);
+                Messages.Message(p.LabelShort + " watched a butter cuttle in the drowned dairy smooth itself down over the old butter-worker, slow and soft, the way the butter-hands smooth a pat flat, and something in " + p.LabelShort + " smoothed over the same way: the grudge they had been keeping against " + who + " (\"" + what + "\") has gone smooth as butter, and they cannot find the edge of it now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
