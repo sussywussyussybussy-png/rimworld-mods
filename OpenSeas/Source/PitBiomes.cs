@@ -121,6 +121,7 @@ namespace OpenSeas
             // Fish_Pit_BrineShrimp is a brine fire ant, Fish_Pit_BrineCrab a brine sanderling and Fish_Pit_BrineSkater a brine basilisk since redesign 60 (9 Dec).
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
                 A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater")),
+            // Fish_Pit_LatticeCrab is a lattice carrier shell since redesign 61 (9 Dec).
             new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.",
                 A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish")),
             new PitBiome(6, 1, "Graveyard", "the ship graveyard", "Wrecks. Every boat that ever went down the cesspit seems to have ended here, in heaps and in rows, with the weed growing through them.",

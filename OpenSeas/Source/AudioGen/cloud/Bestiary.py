@@ -9283,3 +9283,35 @@ def brine_basilisk(p, side):
         p.line([(0, 0.2), (0, 0.27)], crest, 6)
         for s in (-1, 1): p.eye(s * 0.035, 0.24, 0.012, C('c8a020'))
 make('Fish_Pit_BrineSkater', brine_basilisk, 0.55)
+
+# ------------------------------------------------------------------ redesign 61 (9 Dec): the sponge cathedral
+def lattice_carrier_shell(p, side):
+    # a carrier shell (Xenophora): a sea snail with a low cone of a shell that it cements things onto as it grows; this
+    # one wears broken pieces of glass sponge, pale lattice sticking out all round the rim; a pale foot, a long snout
+    shell, latt, grid, foot, dark = C('b8a890'), C('e8ecec'), C('a8b4b8'), C('e0c8b8'), C('6a5a48')
+    if side:
+        p.part(ell(0.0, 0.07, 0.24, 0.04), foot, rim=0.012)
+        p.part(tube([(0.18, 0.06), (0.3, 0.05), (0.36, 0.06)], [0.025, 0.02, 0.016]), foot, rim=0.01)
+        p.line([(0.2, 0.04), (0.26, -0.04)], foot, 4)
+        for x0, y0, a in ((-0.3, 0.0, 0.3), (-0.2, -0.1, 0.6), (0.18, -0.08, -0.5), (0.28, 0.0, -0.25), (-0.04, -0.2, 0.0)):
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [(x0 + u * ca - v * sa, y0 + u * sa + v * ca) for u, v in ((-0.1, -0.055), (0.1, -0.055), (0.1, 0.055), (-0.1, 0.055))]
+            p.part(pts, latt, lambda d, p, x0=x0, y0=y0, ca=ca, sa=sa: [p.line([(x0 + u * ca - v * sa, y0 + u * sa + v * ca) for u, v in seg], grid, 2, d)
+                                                                       for seg in (((-0.05, -0.055), (-0.05, 0.055)), ((0.0, -0.055), (0.0, 0.055)), ((0.05, -0.055), (0.05, 0.055)), ((-0.1, 0.0), (0.1, 0.0)))], rim=0.008)
+        p.part([(-0.26, 0.05), (-0.16, -0.06), (-0.04, -0.16), (0.04, -0.17), (0.14, -0.08), (0.24, 0.05)], shell,
+               lambda d, p: [p.line([(-0.2 + k * 0.05, 0.03 - k * 0.04), (0.2 - k * 0.05, 0.03 - k * 0.04)], dark, 2, d) for k in range(3)], rim=0.014)
+        p.eye(0.27, -0.03, 0.01, C('1a1a1a'))
+    else:
+        p.part(tube([(0, 0.2), (0, 0.32), (0.02, 0.38)], [0.03, 0.022, 0.016]), foot, rim=0.01)
+        for s in (-1, 1): p.line([(s * 0.04, 0.2), (s * 0.12, 0.3)], foot, 4)
+        for k in range(8):
+            a = k * 2 * math.pi / 8 + 0.2
+            cx, cy = 0.27 * math.cos(a), 0.27 * math.sin(a)
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [(cx + u * ca - v * sa, cy + u * sa + v * ca) for u, v in ((-0.1, -0.06), (0.1, -0.06), (0.1, 0.06), (-0.1, 0.06))]
+            p.part(pts, latt, lambda d, p, cx=cx, cy=cy, ca=ca, sa=sa: [p.line([(cx + u * ca - v * sa, cy + u * sa + v * ca) for u, v in seg], grid, 2, d)
+                                                                       for seg in (((-0.05, -0.06), (-0.05, 0.06)), ((0.0, -0.06), (0.0, 0.06)), ((0.05, -0.06), (0.05, 0.06)), ((-0.1, 0.0), (0.1, 0.0)))], rim=0.008)
+        p.part(ell(0, 0, 0.22, 0.22, 0, 60), shell,
+               lambda d, p: ([p.line(ell(0, 0, r, r, 0, 30), dark, 2, d) for r in (0.08, 0.15)],
+                             [p.part([(x - 0.04, y - 0.025), (x + 0.04, y - 0.025), (x + 0.04, y + 0.025), (x - 0.04, y + 0.025)], latt, rim=0.006) for x, y in ((0.05, 0.1), (-0.1, -0.04), (0.08, -0.12))]), rim=0.014)
+make('Fish_Pit_LatticeCrab', lattice_carrier_shell, 0.62)

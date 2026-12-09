@@ -556,6 +556,13 @@ namespace OpenSeas
             { "Fish_Pit_BrineLeech", Leech },                // it fastens on what is warm, and feeds
             { "Fish_Pit_GoblinShark", Grip },                // the jaws shoot out, and hold
             { "Fish_Pit_BrineSkater", Ink },                 // a slap of brine in the face, and it is gone across the lake
+            // redesign 61 (9 Dec): the sponge cathedral (the lattice crab, a copy of the coral-backed crab, is now a lattice
+            // carrier shell; the rest kept)
+            { "Fish_Pit_LatticeCrab", ShellUp },             // it sets its lattice down over itself and waits
+            { "Fish_Pit_SeaPig", Alarm },                    // one startles, and the whole herd shuffles off
+            { "Fish_Pit_BasketShrimp", Mend },               // the pair tend each other inside the sponge
+            { "Fish_Pit_GlassOctopus", Shy },                // it goes clear, and back into the sponges
+            { "Fish_Pit_Rockfish", Spines },                 // the venomous spines go up
         };
 
         public static int Of(Thing t)

@@ -4820,3 +4820,11 @@ brine crab is now the brine sanderling, a little round shorebird that runs the l
 never goes in (Shy); the brine skater (a ray) is now the brine basilisk, a crested lizard that runs across the brine on
 its hind feet at night and slaps salt in the face of whoever corners it (Ink). The coelacanth's old scales take a blow
 (ShellUp), the brine leech feeds (Leech), the goblin shark's shooting jaws hold (Grip).
+
+### Redesign 61 (9 Dec), the sponge cathedral
+
+The lattice crab, a copy of the coral-backed crab, is now the lattice carrier shell: a sea snail with a low cone of a
+shell that glues broken pieces of glass sponge round its rim as it grows, so that it walks the aisles by day like a
+heap of sponge rubble, and sets its lattice down over itself when poked (ShellUp). The sea pigs' herd shuffles off when
+one startles (Alarm), the basket shrimp pair tend each other (Mend), the glass octopus goes clear and back into the
+sponges (Shy), the rockfish puts up its venomous spines (Spines); the deep angler's way is the hunt.

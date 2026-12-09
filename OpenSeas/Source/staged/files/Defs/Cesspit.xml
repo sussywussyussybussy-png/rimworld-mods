@@ -6045,8 +6045,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LatticeCrab</defName>
-    <label>lattice crab</label>
-    <description>A pale crab that breaks off pieces of glass sponge and wears them on its back. By day it walks the aisles of the sponge cathedral, tending them.\n\nFound nowhere but the cesspit. Sweet white meat; the sponge is not for eating.</description>
+    <label>lattice carrier shell</label>
+    <description>A sea snail with a low, wide cone of a shell, and on it, cemented down as it grew, pieces of broken glass sponge sticking out all round the rim like the spokes of a pale wheel. It picks up every piece itself, holds it in place with its foot and glues it on, a little more every year, until from above it looks like a heap of sponge rubble that walks. By day it hitches slowly along the sponge cathedral's aisles on its one foot, grazing; poke it and it sets its lattice down over itself and waits.\n\nFound nowhere but the cesspit. Under the glass, sweet white meat like a whelk; the shell is kept for the lattice.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LatticeCrab</texPath>
     </graphicData>

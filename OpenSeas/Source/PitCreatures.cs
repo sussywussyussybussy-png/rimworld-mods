@@ -845,7 +845,7 @@ namespace OpenSeas
                 case "Fish_Pit_CloakSquid": return i == 0 ? "teeth" : "wing claws";
                 case "Fish_Pit_BrineShrimp": return i == 0 ? "sting" : "mandibles";
                 case "Fish_Pit_BrineLeech": return i == 0 ? "sucker" : "coils";
-                case "Fish_Pit_LatticeCrab": return i == 0 ? "claw" : "small claw";
+                case "Fish_Pit_LatticeCrab": return i == 0 ? "rasp" : "shell";
                 case "Fish_Pit_GlassOctopus": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_BarnacleTurtle": return i == 0 ? "beak" : "flipper";
                 case "Fish_Pit_WreckConger": return i == 0 ? "teeth" : "coils";
