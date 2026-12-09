@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 254 of 627.
+Done: 261 of 627.
 
 ### bonyfish (75)
 
@@ -151,7 +151,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_ShoeJelly
 - [x] Fish_Pit_BandageJelly
 - [x] Fish_Pit_WindsockJelly
-- [ ] Fish_Pit_BuntingJelly
+- [x] Fish_Pit_BuntingJelly
 - [ ] Fish_Pit_InnerTubeJelly
 - [ ] Fish_Pit_SailJelly
 - [ ] Fish_Pit_ChaffJelly
@@ -281,7 +281,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_GutterEel
 - [x] Fish_Pit_DripEel
 - [x] Fish_Pit_IsobarEel
-- [ ] Fish_Pit_RibbonEel
+- [x] Fish_Pit_RibbonEel
 - [ ] Fish_Pit_DipstickEel
 - [ ] Fish_Pit_KeelEel
 - [ ] Fish_Pit_MillraceEel
@@ -334,7 +334,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_TenpinCrab
 - [x] Fish_Pit_BedpanCrab
 - [x] Fish_Pit_BarometerCrab
-- [ ] Fish_Pit_StampCrab
+- [x] Fish_Pit_StampCrab
 - [ ] Fish_Pit_SpannerCrab
 - [ ] Fish_Pit_CaulkingCrab
 - [ ] Fish_Pit_MillstoneCrab
@@ -386,7 +386,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_BallSnail
 - [x] Fish_Pit_ThermometerSnail
 - [x] Fish_Pit_RainGaugeSnail
-- [ ] Fish_Pit_BallotSnail
+- [x] Fish_Pit_BallotSnail
 - [ ] Fish_Pit_SumpSnail
 - [ ] Fish_Pit_TarSnail
 - [ ] Fish_Pit_SackSnail
@@ -427,7 +427,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_ScoreCuttle
 - [x] Fish_Pit_StarchCuttle
 - [x] Fish_Pit_CloudCuttle
-- [ ] Fish_Pit_MinuteCuttle
+- [x] Fish_Pit_MinuteCuttle
 - [ ] Fish_Pit_GoggleCuttle
 - [ ] Fish_Pit_PlumbLineCuttle
 - [ ] Fish_Pit_HopperCuttle
@@ -663,7 +663,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_StrikeShark
 - [x] Fish_Pit_NightSisterShark
 - [x] Fish_Pit_SquallShark
-- [ ] Fish_Pit_MayorShark
+- [x] Fish_Pit_MayorShark
 - [ ] Fish_Pit_TowTruckShark
 - [ ] Fish_Pit_AdzeShark
 - [ ] Fish_Pit_SluiceShark
@@ -712,7 +712,7 @@ Done: 254 of 627.
 - [x] Fish_Pit_PerfectGameWhale
 - [x] Fish_Pit_LinenWhale
 - [x] Fish_Pit_RainbowWhale
-- [ ] Fish_Pit_ChainOfOfficeWhale
+- [x] Fish_Pit_ChainOfOfficeWhale
 - [ ] Fish_Pit_CharabancWhale
 - [ ] Fish_Pit_FigureheadWhale
 - [ ] Fish_Pit_WaterwheelWhale

@@ -6819,3 +6819,175 @@ def rainbow_megatherium(p, side):
         for s in (-1, 1): p.eye(s * 0.04, 0.42, 0.012, C('1a1a1a'))
         p.dot(0, 0.48, 0.015, dark)
 make('Fish_Pit_RainbowWhale', rainbow_megatherium, 0.6)
+
+# ------------------------------------------------------------------ redesign 37 (9 Dec): the drowned town hall
+def stamp_peccary(p, side):
+    # a peccary: a small bristly wild pig, grizzled grey-black, a pale band round the neck like a collar, short straight
+    # tusks, and a round flat disc of a snout stained red at the rim like a rubber stamp; black hoofed stubs
+    grey, bristle, collar, snout, red, dark = C('4a4a48'), C('7a7a74'), C('d8d4c4'), C('8a7a70'), C('c82828'), C('1e1e1c')
+    if side:
+        stubs(p, [(-0.2, 0.2), (0.1, 0.2)], [(-0.14, 0.19), (0.16, 0.19)], dark, (0.035, 0.07))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.26 - e, 0.16 - e, 0, 80), lambda e: [(0.14, -0.12 + e), (0.36 - e, 0.0), (0.36 - e, 0.08), (0.14, 0.14 - e)]], grey,
+               lambda d, p: [p.line([(x, -0.14), (x + 0.02, -0.06)], bristle, 4, d) for x in (-0.24, -0.16, -0.08, 0.0, 0.08)] + [p.line([(0.12, -0.12), (0.14, 0.14)], collar, 9, d)])
+        p.part(ell(0.38, 0.04, 0.025, 0.05), snout, lambda d, p: p.line(ell(0.38, 0.04, 0.022, 0.046, 0, 16), red, 4, d), rim=0.012)
+        p.part([(0.3, 0.06), (0.34, 0.1), (0.29, 0.09)], C('f0ece0'), rim=0.008)
+        p.part(ell(0.18, -0.14, 0.03, 0.04, -0.3), grey, rim=0.012)
+        p.eye(0.26, -0.04, 0.012, C('0a0a0a'))
+    else:
+        stubs(p, [(-0.13, -0.14), (0.13, -0.14), (-0.13, 0.1), (0.13, 0.1)], [], dark, (0.045, 0.045))
+        p.part(tube([(0, -0.26), (0, -0.32)], [0.02, 0.015]), grey, rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.15 - e, 0.26 - e, 0, 80), lambda e: [(-0.1 + e, 0.18), (0.1 - e, 0.18), (0.05 - e, 0.38), (-0.05 + e, 0.38)]], grey,
+               lambda d, p: [p.line([(0, -0.22), (0, 0.12)], bristle, 6, d), p.line([(-0.13, 0.17), (0.13, 0.17)], collar, 9, d)])
+        p.part(ell(0, 0.4, 0.05, 0.03), snout, lambda d, p: p.line(ell(0, 0.4, 0.046, 0.026, 0, 16), red, 4, d), rim=0.012)
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.2, 0.03, 0.04, s * 0.4), grey, rim=0.012)
+            p.eye(s * 0.045, 0.28, 0.011, C('0a0a0a'))
+make('Fish_Pit_StampCrab', stamp_peccary, 0.5)
+
+def ballot_wild_dog(p, side):
+    # an African wild dog: lean, blotched all over in black, tan, yellow and white, great round ears, a dark muzzle, a
+    # bushy tail with a white tip; dark stubs
+    tan, black, yellow, white, dark = C('b8884a'), C('2a2420'), C('d8b850'), C('ece4d0'), C('3a302a')
+    blots = [(-0.2, -0.02, black), (-0.08, 0.06, yellow), (0.02, -0.04, black), (0.12, 0.04, white), (-0.14, 0.08, white), (0.08, -0.06, yellow)]
+    if side:
+        p.part(tube([(-0.26, -0.02), (-0.4, 0.06), (-0.46, 0.16)], [0.035, 0.035, 0.03]), tan, lambda d, p: p.dot(-0.46, 0.16, 0.035, white, d), rim=0.02)
+        stubs(p, [(-0.18, 0.18), (0.12, 0.18)], [(-0.12, 0.17), (0.18, 0.17)], dark, (0.03, 0.08))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.24 - e, 0.11 - e, 0, 80), lambda e: ell(0.26, -0.08, 0.08 - e, 0.07 - e), lambda e: tube([(0.3, -0.06), (0.4, -0.04)], [0.04 - e, 0.03 - e])], tan,
+               lambda d, p: [p.dot(x, y, 0.04, c, d) for x, y, c in blots] + [p.line([(0.32, -0.04), (0.42, -0.03)], black, 8, d)])
+        p.part(ell(0.2, -0.2, 0.07, 0.08, -0.2), black, lambda d, p: p.dot(0.2, -0.19, 0.045, tan, d), rim=0.015)
+        p.eye(0.29, -0.1, 0.012, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.24), (0.04, -0.4), (0.02, -0.5)], [0.035, 0.035, 0.03]), tan, lambda d, p: p.dot(0.02, -0.5, 0.035, white, d), rim=0.02)
+        stubs(p, [(-0.1, -0.14), (0.1, -0.14), (-0.1, 0.12), (0.1, 0.12)], [], dark, (0.035, 0.035))
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.26, 0.07 - e, 0.08 - e), lambda e: tube([(0, 0.3), (0, 0.4)], [0.035 - e, 0.025 - e])], tan,
+               lambda d, p: [p.dot(y * 0.6, x, 0.04, c, d) for x, y, c in blots] + [p.line([(0, 0.32), (0, 0.41)], black, 8, d)])
+        for s in (-1, 1):
+            p.part(ell(s * 0.11, 0.24, 0.07, 0.07), black, lambda d, p, s=s: p.dot(s * 0.11, 0.24, 0.045, tan, d), rim=0.015)
+            p.eye(s * 0.035, 0.3, 0.011, C('0a0a0a'))
+make('Fish_Pit_BallotSnail', ballot_wild_dog, 0.5)
+
+def bunting_bee_eater(p, side):
+    # a carmine bee-eater: slim, carmine-red, a turquoise-blue crown and rump, a black mask, a long thin curved black
+    # bill, and two long streamers in the tail; little dark stubs
+    red, blue, black = C('d03a50'), C('40b0c8'), C('1a1a1a')
+    if side:
+        p.line([(-0.2, 0.04), (-0.56, 0.14)], red, 5); p.line([(-0.2, 0.06), (-0.54, 0.18)], red, 5)
+        p.part([(-0.08, 0.0), (-0.34, 0.06), (-0.36, 0.12), (-0.08, 0.08)], red, rim=0.012)
+        stubs(p, [(0.02, 0.1)], [], black, (0.02, 0.025))
+        merged(p, [lambda e: ell(0.02, 0.02, 0.14 - e, 0.08 - e, -0.15, 60), lambda e: ell(0.16, -0.04, 0.06 - e, 0.055 - e)], red,
+               lambda d, p: [p.line([(-0.12, 0.02), (-0.06, 0.04)], blue, 8, d), p.line([(0.12, -0.09), (0.2, -0.08)], blue, 6, d), p.line([(0.12, -0.04), (0.22, -0.04)], black, 4, d)])
+        p.part(ell(0.0, 0.0, 0.11, 0.05, -0.2), C('b02a40'), rim=0.012)
+        p.line([(0.21, -0.04), (0.3, -0.02), (0.38, 0.03)], black, 4)
+        p.eye(0.18, -0.05, 0.01, C('c83030'))
+    else:
+        for s in (-1, 1): p.line([(s * 0.01, -0.16), (s * 0.03, -0.56)], red, 5)
+        for s in (-1, 1): p.part([(s * 0.02, 0.1), (s * 0.12, 0.02), (s * 0.1, -0.2), (s * 0.03, -0.12)], C('b02a40'), rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.06 - e, 0.16 - e, 0, 60), lambda e: ell(0, 0.16, 0.05 - e, 0.055 - e)], red,
+               lambda d, p: [p.line([(0, -0.16), (0, -0.1)], blue, 8, d), p.dot(0, 0.17, 0.03, blue, d)])
+        p.line([(0, 0.21), (0.0, 0.36)], black, 4)
+        for s in (-1, 1): p.eye(s * 0.035, 0.18, 0.009, C('c83030'))
+make('Fish_Pit_BuntingJelly', bunting_bee_eater, 0.45)
+
+def ribbon_coati(p, side):
+    # a coati: long-bodied, reddish-brown, a long pointed mobile nose, a white mask round the eyes, small round ears, and a
+    # very long tail held up, ringed red-brown and cream from end to end like a ceremonial ribbon; dark stubs
+    fur, cream, mask, dark = C('a0583a'), C('ecdcc0'), C('f4f0e8'), C('3a2418')
+    rings = lambda pts: (lambda d, p: [p.line([(x - 0.03, y), (x + 0.03, y)], cream, 7, d) for x, y in pts])
+    if side:
+        tail = [(-0.26, -0.02), (-0.36, -0.2), (-0.4, -0.4), (-0.38, -0.56)]
+        p.part(tube(tail, [0.04, 0.035, 0.03, 0.02]), fur, lambda d, p: [p.line([(-0.33 - 0.05 * k, -0.12 - 0.11 * k), (-0.39 - 0.05 * k + 0.02 * k, -0.12 - 0.11 * k)], cream, 8, d) for k in range(4)], rim=0.02)
+        stubs(p, [(-0.16, 0.16), (0.1, 0.16)], [(-0.1, 0.15), (0.16, 0.15)], dark, (0.03, 0.06))
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.24 - e, 0.1 - e, 0, 80), lambda e: tube([(0.2, -0.04), (0.32, -0.02), (0.44, 0.02)], [0.07 - e, 0.045 - e, 0.015 - e])], fur,
+               lambda d, p: p.line([(-0.24, 0.08), (0.18, 0.08)], C('c8906a'), 6, d))
+        p.part(ell(0.3, -0.05, 0.035, 0.025), mask, rim=0.008)
+        p.part(ell(0.22, -0.1, 0.025, 0.025), fur, rim=0.012)
+        p.dot(0.45, 0.02, 0.012, dark)
+        p.eye(0.3, -0.05, 0.011, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.22), (0.06, -0.4), (0.02, -0.58), (-0.04, -0.7)], [0.04, 0.035, 0.03, 0.02]), fur,
+               lambda d, p: [p.line([(-0.03 + 0.01 * k, -0.3 - 0.11 * k), (0.07 - 0.01 * k, -0.3 - 0.11 * k)], cream, 8, d) for k in range(4)], rim=0.02)
+        stubs(p, [(-0.1, -0.12), (0.1, -0.12), (-0.1, 0.1), (0.1, 0.1)], [], dark, (0.035, 0.035))
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.22 - e, 0, 80), lambda e: tube([(0, 0.18), (0, 0.3), (0, 0.44)], [0.07 - e, 0.045 - e, 0.015 - e])], fur)
+        for s in (-1, 1):
+            p.part(ell(s * 0.035, 0.28, 0.025, 0.02), mask, rim=0.008)
+            p.part(ell(s * 0.06, 0.2, 0.025, 0.025), fur, rim=0.012)
+            p.eye(s * 0.035, 0.28, 0.01, C('0a0a0a'))
+        p.dot(0, 0.45, 0.012, dark)
+make('Fish_Pit_RibbonEel', ribbon_coati, 0.5)
+
+def minute_secretary_bird(p, side):
+    # a secretary bird: tall and pale grey, black flight feathers and black feathered trousers, a bare orange face, a
+    # hooked beak, and a crest of long black quills sticking out behind its head like pens behind an ear; long grey stubs
+    grey, black, orange, leg = C('b8bcc0'), C('222226'), C('e8802a'), C('d8c8a0')
+    if side:
+        p.part([(-0.16, 0.0), (-0.56, 0.06), (-0.56, 0.1), (-0.16, 0.08)], grey, lambda d, p: p.line([(-0.5, 0.08), (-0.56, 0.08)], black, 6, d), rim=0.012)
+        stubs(p, [(-0.02, 0.34)], [(0.06, 0.33)], leg, (0.025, 0.12))
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.2 - e, 0.12 - e, -0.2, 70), lambda e: tube([(0.12, 0.0), (0.2, -0.2), (0.22, -0.3)], [0.05 - e, 0.04 - e, 0.035 - e])], grey)
+        p.part(ell(-0.08, 0.06, 0.16, 0.08, -0.1, 50), black, rim=0.012)
+        p.part([(-0.08, 0.14), (0.08, 0.14), (0.06, 0.26), (-0.04, 0.26)], black, rim=0.012)
+        for a in range(5): p.line([(0.18, -0.34), (0.06 - 0.02 * a, -0.42 + 0.04 * a)], black, 5)
+        p.part(ell(0.22, -0.34, 0.06, 0.05), grey, rim=0.015)
+        p.part(ell(0.25, -0.34, 0.035, 0.025), orange, rim=0.008)
+        p.part([(0.27, -0.37), (0.34, -0.34), (0.32, -0.3), (0.28, -0.32)], C('5a5a60'), rim=0.01)
+        p.eye(0.25, -0.35, 0.01, C('3a2a10'))
+    else:
+        stubs(p, [(-0.06, 0.0), (0.06, 0.0)], [], leg, (0.03, 0.03))
+        p.part([(-0.05, -0.2), (0, -0.6), (0.05, -0.2)], grey, rim=0.015)
+        for s in (-1, 1): p.part([(s * 0.04, 0.14), (s * 0.15, 0.0), (s * 0.12, -0.24), (s * 0.04, -0.2)], black, rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.1 - e, 0.2 - e, 0, 60), lambda e: tube([(0, 0.14), (0, 0.28)], [0.045 - e, 0.035 - e])], grey)
+        for s in (-1, 1):
+            for a in range(3): p.line([(s * 0.02, 0.3), (s * (0.08 + 0.04 * a), 0.2 - 0.03 * a)], black, 5)
+        p.part(ell(0, 0.32, 0.05, 0.05), grey, lambda d, p: [p.dot(s * 0.03, 0.33, 0.02, orange, d) for s in (-1, 1)], rim=0.015)
+        p.part([(-0.02, 0.36), (0, 0.42), (0.02, 0.36)], C('5a5a60'), rim=0.01)
+make('Fish_Pit_MinuteCuttle', minute_secretary_bird, 0.5)
+
+def mayor_mandrill(p, side):
+    # a mandrill: a big heavy monkey, olive-brown, darkening to plum-purple over the shoulders like a robe, a long bright
+    # face scarlet down the nose and ridged blue either side, a golden beard, a stumpy tail; dark stubby hands and feet
+    olive, plum, red, blue, gold, dark = C('6a6040'), C('5a3a5a'), C('d02828'), C('4a7ad0'), C('d8b040'), C('2a2420')
+    if side:
+        p.part(tube([(-0.28, -0.02), (-0.34, -0.06)], [0.03, 0.02]), olive, rim=0.02)
+        stubs(p, [(-0.2, 0.22), (0.12, 0.22)], [(-0.14, 0.21), (0.18, 0.21)], dark, (0.045, 0.07))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.27 - e, 0.17 - e, -0.15, 80)], olive)
+        p.part(ell(0.1, -0.04, 0.16, 0.15, 0.3, 60), plum, rim=0.015)
+        p.part(ell(0.28, -0.08, 0.1, 0.1), olive, rim=0.015)
+        p.part(ell(0.26, 0.02, 0.08, 0.05), gold, rim=0.012)
+        p.part(ell(0.4, -0.06, 0.1, 0.05, 0.15, 40), blue, lambda d, p: [p.line([(0.32, -0.08), (0.49, -0.04)], red, 10, d)] + [p.line([(x, -0.06), (x - 0.01, 0.0)], C('3a5aa8'), 3, d) for x in (0.36, 0.4, 0.44)], rim=0.012)
+        p.dot(0.49, -0.04, 0.022, red)
+        p.part(ell(0.24, -0.16, 0.025, 0.025), olive, rim=0.012)
+        p.eye(0.31, -0.12, 0.013, C('c89020'))
+    else:
+        p.part(tube([(0, -0.28), (0, -0.34)], [0.03, 0.02]), olive, rim=0.02)
+        stubs(p, [(-0.16, -0.16), (0.16, -0.16), (-0.16, 0.14), (0.16, 0.14)], [], dark, (0.05, 0.05))
+        merged(p, [lambda e: ell(0, -0.02, 0.17 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.28, 0.1 - e, 0.1 - e)], olive,
+               lambda d, p: p.line([(-0.12, 0.12), (0.12, 0.12)], plum, 20, d))
+        for s in (-1, 1): p.part(ell(s * 0.09, 0.28, 0.04, 0.05), gold, rim=0.012)
+        p.part([(-0.045, 0.3), (0.045, 0.3), (0.035, 0.48), (-0.035, 0.48)], blue, lambda d, p: p.line([(0, 0.31), (0, 0.47)], red, 9, d), rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.04, 0.3, 0.012, C('c89020'))
+make('Fish_Pit_MayorShark', mayor_mandrill, 0.55)
+
+def chain_of_office_deinotherium(p, side):
+    # a deinotherium: an elephant of the old world, dark grey, big flapping ears, a short trunk, two tusks curving down and
+    # back from the lower jaw like hooks, and round its shoulders a band of pale gold patches link by link like a chain
+    # of office; heavy stubs
+    grey, shade, tusk, gold, dark = C('5a5a5e'), C('4a4a4e'), C('ece4cc'), C('e0bc50'), C('3a3a3e')
+    if side:
+        p.part(tube([(-0.36, -0.02), (-0.44, 0.1)], [0.025, 0.015]), grey, rim=0.02)
+        stubs(p, [(-0.24, 0.3), (0.12, 0.3)], [(-0.16, 0.29), (0.2, 0.29)], dark, (0.07, 0.1))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.32 - e, 0.24 - e, 0, 80), lambda e: ell(0.3, -0.06, 0.13 - e, 0.13 - e),
+                   lambda e: tube([(0.38, -0.02), (0.46, 0.08), (0.46, 0.16)], [0.05 - e, 0.035 - e, 0.025 - e])], grey,
+               lambda d, p: [p.dot(0.1 + 0.1 * math.cos(a), 0.02 + 0.18 * math.sin(a), 0.032, gold, d) for a in (-1.2, -0.7, -0.2, 0.3, 0.8, 1.3)])
+        p.part(ell(0.24, -0.1, 0.07, 0.09, 0.1), shade, rim=0.015)
+        p.part(tube([(0.36, 0.04), (0.38, 0.18), (0.3, 0.3)], [0.03, 0.025, 0.015]), tusk, rim=0.012)
+        p.eye(0.34, -0.1, 0.014, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.34), (0.02, -0.44)], [0.025, 0.015]), grey, rim=0.02)
+        stubs(p, [(-0.22, -0.2), (0.22, -0.2), (-0.22, 0.16), (0.22, 0.16)], [], dark, (0.08, 0.08))
+        for s in (-1, 1): p.part(ell(s * 0.2, 0.26, 0.1, 0.12, s * 0.3), shade, rim=0.015)
+        merged(p, [lambda e: ell(0, -0.02, 0.24 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.32, 0.13 - e, 0.12 - e),
+                   lambda e: tube([(0, 0.4), (0, 0.52)], [0.045 - e, 0.03 - e])], grey,
+               lambda d, p: [p.dot(0.2 * math.cos(a), 0.18 + 0.08 * math.sin(a), 0.028, gold, d) for a in (-2.6, -2.0, -1.4, -0.8, -0.2, 0.4, 3.14 - 0.4)])
+        for s in (-1, 1):
+            p.part(tube([(s * 0.06, 0.4), (s * 0.08, 0.48), (s * 0.06, 0.54)], [0.02, 0.017, 0.012]), tusk, rim=0.012)
+            p.eye(s * 0.07, 0.34, 0.012, C('1a1a1a'))
+make('Fish_Pit_ChainOfOfficeWhale', chain_of_office_deinotherium, 0.6)

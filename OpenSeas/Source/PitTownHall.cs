@@ -1,29 +1,30 @@
 // THE DROWNED TOWN HALL (round 1000), a stratum below the unbottom. A town hall sunk whole: a council chamber with a
 // horseshoe of benches round the mayor's chair, the mayor's parlour, a register office, a balcony hung with bunting,
 // oak parquet (OS_PitTownHallParquet), and in the porch a glass-fronted noticeboard (OS_PitFeature_Noticeboard) with
-// every notice still pinned up and none of them read out. Up the stairs the town clock, stopped. By day stamp crabs,
-// ballot snails and bunting jellies; at night ribbon eels, minute cuttles, and the mayor shark, which hunts. Very rarely
-// the chain-of-office whale.
+// every notice still pinned up and none of them read out. Up the stairs the town clock, stopped. By day stamp peccaries,
+// ballot wild dogs and bunting bee-eaters; at night ribbon coatis, minute secretary birds, and the mayor mandrill,
+// which hunts. Very rarely the chain-of-office deinotherium.
+// Redesign 37 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A NOTICE READ OUT (round 1000). A diver who stands at a noticeboard (within Reach) NoticeLooks looks, once a dive
 //    each (postedBy), reads out one of Notices, one the colony has not read out yet if any (PitLog.noticesRead), for
 //    whoever it was for. NoticeJoy recreation and OS_PitThought_NoticeRead (+3). The first notice the colony ever reads
 //    out, the stopped clock up the stairs strikes once.
-//  - THE COUNCIL VOTES (round 1001). A diver within VoteReach of a ballot snail, with something hunting on the layer,
+//  - THE COUNCIL VOTES (round 1001). A diver within VoteReach of a ballot wild dog, with something hunting on the layer,
 //    calls a vote on the motion that the hunt be adjourned. The ayes are every diver standing on the layer and every
-//    ballot snail within VoteCount of the one who called it (each snail is a ballot); the noes are everything hunting.
+//    ballot wild dog within VoteCount of the one who called it (each dog is a ballot: a painted dog pack votes by sneezing); the noes are everything hunting.
 //    If the ayes have it, every hunter on the layer is adjourned (RecoverFromState) and the vote is done for the dive
 //    (voteCast). If the noes have it, the motion falls, and it cannot be called again for VoteCool ticks (voteAt).
-//  - APPROVED (round 1002). A stamp crab within StampReach of a diver, once a dive each diver (stampedBy), brings its
-//    claw down on the back of their hand, thump, and leaves APPROVED there in red: OS_PitApproved for a while, and
-//    OS_PitThought_Approved (+2). The mayor shark respects the town's own stamp: it will not start on a diver who is
+//  - APPROVED (round 1002). A stamp peccary within StampReach of a diver, once a dive each diver (stampedBy), brings its
+//    flat snout down on the back of their hand, thump, and leaves APPROVED there in red: OS_PitApproved for a while, and
+//    OS_PitThought_Approved (+2). The mayor mandrill respects the town's own stamp: it will not start on a diver who is
 //    approved (Approved, a per-pair skip in PitHunt). Other hunters do not care about stamps.
-//  - The ribbon (round 1003). The ribbon eel lies across a doorway as if waiting for somebody important. The first
-//    standing diver of a dive to come within RibbonReach of one cuts it (ribbonCut): snip, the eel slithers apart and
-//    lies stunned for RibbonHush ticks, and the whole drowned town applauds. Every diver on the layer gets RibbonJoy and
+//  - The ribbon (round 1003). The ribbon coati lies across a doorway, its banded tail across the threshold, as if waiting for somebody important. The first
+//    standing diver of a dive to come within RibbonReach of one cuts it (ribbonCut): snip, the coati jumps up and
+//    stands stock-still for RibbonHush ticks, and the whole drowned town applauds. Every diver on the layer gets RibbonJoy and
 //    OS_PitThought_Ribbon (stage 1, +4, for the one who cut it; stage 0, +2, for the rest), and while the applause lasts
 //    (applauseUntil) no hunt starts (Applause, a hush in PitHunt).
 //  - The minutes (round 1004). Once a dive (minutesRead), when a standing diver comes within MinutesReach of a minute
-//    cuttle and there is any business on the record (notices read, the vote, stamps, the ribbon), the cuttle reads
+//    secretary bird and there is any business on the record (notices read, the vote, stamps, the ribbon), the bird reads
 //    back the minutes of the dive: one message listing everything, then MinutesJoy for each item (up to MinutesJoyMax)
 //    for every diver on the layer, and OS_PitThought_Minutes (stage 0, +2; stage 1, +4, when there were three items
 //    or more: a good meeting).
@@ -32,15 +33,15 @@
 //    OS_PitThought_WoundClock (+3). From then on, at the turn of every hour (clockHour), the clock strikes the hour,
 //    and every hunter on the layer stops to count the strokes: stunned StrokeStun ticks a stroke (twelve at noon and
 //    midnight).
-//  - The fete (round 1006). At PartyHour, once a dive (buntingParty), if any bunting jelly is alive on the layer, the
+//  - The fete (round 1006). At PartyHour, once a dive (buntingParty), if any bunting bee-eater is alive on the layer, the
 //    bunting goes up across the square and the drowned town holds its fete: every awake diver on the layer joins in,
 //    PartyJoy recreation and PartyFood off the trestle tables, and OS_PitThought_Fete (stage 0, +3; stage 1, +5, "a
 //    proper do", when PartyCrowd or more divers are there to share it).
-//  - The chain-of-office whale (round 1007). The first time in a dive a standing diver comes within WhaleReach of it
-//    (chainSeen), the whale goes over the town hall with its great gold chain of office swinging, and every notice in
+//  - The chain-of-office deinotherium (round 1007). The first time in a dive a standing diver comes within WhaleReach of it
+//    (chainSeen), it goes over the town hall with its great gold chain of office swinging, and every notice in
 //    the porch comes loose: every diver on the layer catches one and reads it out (Pick, the log, NoticeJoy,
 //    OS_PitThought_NoticeRead, and they count as having read one, postedBy, so they can wind the clock). And the mayor
-//    shark, seeing the chain, takes off its hat: every mayor shark on the layer stops hunting (RecoverFromState).
+//    mandrill, seeing the chain, bows its face as a mayor doffs a hat: every mayor mandrill on the layer stops hunting (RecoverFromState).
 //  - The register (round 1008). A diver still stamped APPROVED (OS_PitApproved) who comes within Reach of a noticeboard
 //    signs the town's visitors' register that lies open on the shelf under it, once ever each diver (PitLog.registerIds;
 //    their names in PitLog.registerNames, kept for the finale). SignJoy and OS_PitThought_Signed (+2), and the message
@@ -174,7 +175,7 @@ namespace OpenSeas
             foreach (Pawn p in there) if (!freemen.Contains(p.LabelShort)) freemen.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the freedom of the town*", 6f);
-            Find.LetterStack.ReceiveLetter("The freedom of the town", col + " has read out every notice on the noticeboards of the drowned town hall now, from the jumble sale to the meeting about the sea wall, every one of them pinned up and never read, and every one of them heard at last.\n\nAll but the last, the one put up on the night the water came, whose paper was gone and only its drawing pins left. When " + names.ToCommaList(true) + " came down, it was back on the board, in fresh ink, and it said: the freedom of the town is hereby given to the following, and their names were all on it. " + freemen.ToCommaList(true) + ".\n\nThe town clock struck, all the way to twelve. The bunting jellies came out across the square, though it was not two o'clock. The stamp crabs stamped every hand APPROVED, twice. The mayor shark took off its hat and kept it off, and lay down on the steps of the hall like a dog on a warm day, and did not hunt anyone. And up the stairs in the tower, the little clock that stood on the clockmaker's bench beside the great one, the one he set the town by, was off its bench, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, at noon every day, it strikes twelve.\n\nThe town hall is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The freedom of the town", col + " has read out every notice on the noticeboards of the drowned town hall now, from the jumble sale to the meeting about the sea wall, every one of them pinned up and never read, and every one of them heard at last.\n\nAll but the last, the one put up on the night the water came, whose paper was gone and only its drawing pins left. When " + names.ToCommaList(true) + " came down, it was back on the board, in fresh ink, and it said: the freedom of the town is hereby given to the following, and their names were all on it. " + freemen.ToCommaList(true) + ".\n\nThe town clock struck, all the way to twelve. The bunting bee-eaters lined up along the lines across the square, though it was not two o'clock. The stamp peccaries stamped every hand APPROVED, twice. The mayor mandrill bowed its bright face and kept it bowed, and sat down on the steps of the hall like an old man on a warm day, and did not hunt anyone. And up the stairs in the tower, the little clock that stood on the clockmaker's bench beside the great one, the one he set the town by, was off its bench, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, at noon every day, it strikes twelve.\n\nThe town hall is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -212,7 +213,7 @@ namespace OpenSeas
             }
         }
 
-        // ---------------------------------------------------------------- the chain-of-office whale (round 1007)
+        // ---------------------------------------------------------------- the chain-of-office deinotherium (round 1007)
         static void ChainWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -239,10 +240,10 @@ namespace OpenSeas
                 {
                     try { if (m.MentalState != null) { m.MentalState.RecoverFromState(); hats++; } }
                     catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.ChainWhale: " + e, 81224275); } catch { } }
-                    MoteMaker.ThrowText(m.DrawPos, map, "*doffs its hat*", 4f);
+                    MoteMaker.ThrowText(m.DrawPos, map, "*bows*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*clink... clink...*", 6f);
-                Messages.Message("The chain-of-office whale went over the drowned town hall, slow and grand, with its great gold chain of office swinging under it, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : "") + (hats > 0 ? " And the mayor shark, seeing the chain go over, took off its hat and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The chain-of-office deinotherium went over the drowned town hall, slow and grand, its great gold chain of office swinging round its shoulders, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : "") + (hats > 0 ? " And the mayor mandrill, seeing the chain go over, bowed its bright face as a mayor doffs a hat, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -268,7 +269,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, "*hooray!*", 3f);
             }
             for (int i = 0; i < bunting.Count; i++) MoteMaker.ThrowText(bunting[i].DrawPos, map, "*flutter*", 3f);
-            Messages.Message("Two o'clock: the bunting jellies of the drowned town hall rose up and strung themselves from lamp post to lamp post across the square, red loops on blue, and the drowned town held its fete, the one it never got to hold. Trestle tables, paste sandwiches, a tombola, a cake nobody baked. " + names.ToCommaList(true) + (guests.Count == 1 ? " was the only one there, and enjoyed it anyway." : " joined in.") + (stage == 1 ? " A proper do." : ""), new LookTargets(guests[0]), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Two o'clock: the bunting bee-eaters of the drowned town hall flew up and perched in long rows on the lines from lamp post to lamp post across the square, carmine on blue, and the drowned town held its fete, the one it never got to hold. Trestle tables, paste sandwiches, a tombola, a cake nobody baked. " + names.ToCommaList(true) + (guests.Count == 1 ? " was the only one there, and enjoyed it anyway." : " joined in.") + (stage == 1 ? " A proper do." : ""), new LookTargets(guests[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the town clock (round 1005)
@@ -347,7 +348,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(clerk.DrawPos, map, "*the minutes of the last meeting*", 5f);
             string list = "";
             for (int i = 0; i < items.Count; i++) list += "\n - " + items[i] + ";";
-            Messages.Message("A minute cuttle in the council chamber of the drowned town hall turned to " + by.LabelShort + " and read back, in fine dark lines across its own skin, the minutes of the meeting so far:" + list + "\nand there being no other business, the record was signed. " + (stage == 1 ? "A good meeting." : "A short meeting."), new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("A minute secretary bird at the end of the table in the council chamber of the drowned town hall turned to " + by.LabelShort + ", took a quill from behind its head, and read back the minutes of the meeting so far:" + list + "\nand there being no other business, the record was signed. " + (stage == 1 ? "A good meeting." : "A short meeting."), new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the ribbon (round 1003)
@@ -374,7 +375,7 @@ namespace OpenSeas
             }
             MoteMaker.ThrowText(eel.DrawPos, map, "*snip*", 4f);
             MoteMaker.ThrowText(by.DrawPos, map, "*applause*", 5f);
-            Messages.Message("A ribbon eel lay across a doorway of the drowned town hall, banded red and white, as if it had been waiting for somebody important to come along and cut it. " + by.LabelShort + " came along. Snip: the eel slithered apart into two loops and lay still, and from every window and doorway of the drowned town came applause, from nobody, for a long time. While it lasts, nothing in the town hall will start a hunt.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("A ribbon coati lay across a doorway of the drowned town hall, its long tail banded red and cream laid straight across the threshold, as if it had been waiting for somebody important to come along and cut it. " + by.LabelShort + " came along. Snip: the coati jumped up with its tail straight in the air and stood stock-still, and from every window and doorway of the drowned town came applause, from nobody, for a long time. While it lasts, nothing in the town hall will start a hunt.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public static bool Applause(Map map)
@@ -404,7 +405,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.Stamps: " + e, 81224272); } catch { } }
                 PitThoughts.Give(p, "OS_PitThought_Approved");
                 MoteMaker.ThrowText(c.DrawPos, map, "*THUMP: APPROVED*", 4f);
-                Messages.Message("A stamp crab on the counter of the register office in the drowned town hall reached out and brought its flat claw down on the back of " + p.LabelShort + "'s hand, thump, and left APPROVED there in red ink, square and official. The mayor shark respects the town's own stamp: while it lasts, it will not start on " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A stamp peccary in the register office of the drowned town hall trotted up and brought its round flat snout down on the back of " + p.LabelShort + "'s hand, thump, and left APPROVED there in red ink, square and official. The mayor mandrill respects the town's own stamp: while it lasts, it will not start on " + p.LabelShort + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -451,7 +452,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(at.DrawPos, map, "*order, order*", 5f);
             if (ayes <= noes)
             {
-                Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot snails crept up to be counted: ayes " + ayes + ", noes " + noes + ". The noes have it. The motion falls, and cannot be put again for a while. (More divers, or more ballot snails near, would carry it.)", new LookTargets(caller), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot wild dogs trotted up to be counted, sneezing: ayes " + ayes + ", noes " + noes + ". The noes have it. The motion falls, and cannot be put again for a while. (More divers, or more ballot wild dogs near, would carry it.)", new LookTargets(caller), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             mem.voteCast = true;
@@ -461,7 +462,7 @@ namespace OpenSeas
                 try { if (h.MentalState != null) { h.MentalState.RecoverFromState(); adjourned++; } }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.CouncilVotes: " + e, 81224271); } catch { } }
             }
-            Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot snails crept up to be counted: ayes " + ayes + ", noes " + noes + ". The ayes have it. The hunt is adjourned: " + (adjourned == 1 ? "the one thing that was hunting" : "the " + adjourned + " things that were hunting") + " left off and went out, as members do when the chair says so.", new LookTargets(caller), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(caller.LabelShort + " called a vote in the council chamber of the drowned town hall, on the motion that the hunt be adjourned, and the ballot wild dogs trotted up to be counted, sneezing: ayes " + ayes + ", noes " + noes + ". The ayes have it. The hunt is adjourned: " + (adjourned == 1 ? "the one thing that was hunting" : "the " + adjourned + " things that were hunting") + " left off and went out, as members do when the chair says so.", new LookTargets(caller), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a notice read out (round 1000)

@@ -12189,8 +12189,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StampCrab</defName>
-    <label>stamp crab</label>
-    <description>A squat crab, red as a stamp pad, with a flat shell and broad, flat claws, that sits on the counters of the register office of the drowned town hall by day and brings its claws down on anything put in front of it, thump, like a rubber stamp.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>stamp peccary</label>
+    <description>A peccary, a small bristly wild pig of the forests, grizzled grey-black with a pale band round its neck like an official's collar, short straight tusks and a round flat disc of a snout, stained red at the rim like a rubber stamp that has been in the pad, that trots about the register office of the drowned town hall by day. It brings its snout down, thump, on whatever is put in front of it, and what it stamps comes up APPROVED in red ink, square and official. Startle it and it clacks its tusks together, loud as a gavel, and the rest of the herd comes running.\n\nFound nowhere but the cesspit. Lean and porky. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StampCrab</texPath>
     </graphicData>
@@ -12201,8 +12201,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BallotSnail</defName>
-    <label>ballot snail</label>
-    <description>A snail with a round brown shell with a pale line round it like the seal across a ballot box, that creeps along the benches of the council chamber of the drowned town hall by day, and things are sometimes found folded inside it.\n\nFound nowhere but the cesspit. Tender, a little earthy. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>ballot wild dog</label>
+    <description>An African wild dog, a lean long-legged dog blotched all over in black, tan, yellow and white like a ballot paper that has been through a great many hands, with great round ears and a white tip to its tail, that lives by day in packs in the council chamber of the drowned town hall. A painted dog pack votes on what to do next by sneezing, and these do the same: when a diver calls a vote they trot up to be counted, and each one sneezes its aye. A pack looks after its own: one that is hurt is licked well again by the others.\n\nFound nowhere but the cesspit. Lean and stringy. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallotSnail</texPath>
     </graphicData>
@@ -12213,8 +12213,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BuntingJelly</defName>
-    <label>bunting jelly</label>
-    <description>A bright blue jelly that trails long loops of red like strings of bunting, that hangs from the balcony of the drowned town hall by day as if for a celebration nobody got to have.\n\nFound nowhere but the cesspit. Light and sweet. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>bunting bee-eater</label>
+    <description>A bee-eater, a slim bird with a long curved black bill, carmine-red all over with a turquoise-blue crown and rump and two long streamers in its tail, that perches in long rows on the lines strung from lamp post to lamp post across the square of the drowned town hall by day, close together, red on blue, so that the square looks dressed for a fete. When it is hurt it flies up in a sudden blaze of carmine in the face of whoever did it.\n\nFound nowhere but the cesspit. Too small to bother with. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BuntingJelly</texPath>
     </graphicData>
@@ -12225,8 +12225,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RibbonEel</defName>
-    <label>ribbon eel</label>
-    <description>A long eel banded like a ceremonial ribbon, that lies across the doorways of the drowned town hall at night as if waiting for somebody important to come and cut it.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>ribbon coati</label>
+    <description>A coati, a long-bodied reddish-brown animal of the raccoon kind with a long pointed nose that is always moving, a white mask round its eyes, and a very long tail ringed red-brown and cream from end to end like a ceremonial ribbon, that comes out at night in the drowned town hall and lies stretched across one of its doorways with its tail laid straight across the threshold, as if waiting for somebody important to come along and cut it. Coatis are nosy: it comes up to whoever is about and goes along beside them with its nose in everything.\n\nFound nowhere but the cesspit. Lean, like a raccoon. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RibbonEel</texPath>
     </graphicData>
@@ -12237,8 +12237,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MinuteCuttle</defName>
-    <label>minute cuttle</label>
-    <description>A pale cuttlefish that writes on itself in fine dark lines as it goes, like a clerk taking the minutes, that comes out at night in the council chamber of the drowned town hall and keeps the record of everything.\n\nFound nowhere but the cesspit. Mild and firm. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>minute secretary bird</label>
+    <description>A secretary bird, a tall grey bird of prey with a hooked beak, a bare orange face, black trousers of feathers and a crest of long black quill feathers sticking out from the back of its head like a clerk's pens tucked behind an ear, that comes out at night in the council chamber of the drowned town hall and stands at the end of the table taking the minutes of everything that has happened, and reads them back to whoever asks. It kills snakes by stamping on them, and whatever strikes at it gets stamped on.\n\nFound nowhere but the cesspit. Lean and tough. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MinuteCuttle</texPath>
     </graphicData>
@@ -12249,8 +12249,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MayorShark</defName>
-    <label>mayor shark</label>
-    <description>A heavy shark, dark purple as a mayor's robe, with a gold belly and gold-tipped fins like a chain of office, that hunts the drowned town hall at night as though it still owned the place.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned town hall, below the unbottom.</description>
+    <label>mayor mandrill</label>
+    <description>A mandrill, the biggest of the monkeys, with a long bright face, scarlet down the nose and ridged blue on either side, a beard as gold as a chain of office, a thick olive coat that darkens to plum-purple over the shoulders like a mayor's robe, and fangs as long as a leopard's, that hunts the drowned town hall at night as if it owned the place; but it respects the town's own stamp, and a diver stamped APPROVED it will not start on, and when the chain of office goes over it bows its bright face as a mayor doffs a hat. Its bite tears and drains.\n\nFound nowhere but the cesspit. Dark and strong. Found nowhere but the drowned town hall, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MayorShark</texPath>
     </graphicData>
@@ -12261,8 +12261,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChainOfOfficeWhale</defName>
-    <label>chain-of-office whale</label>
-    <description>A vast dark whale spotted with gold like the links of a mayor's chain, very rarely in the drowned town hall, which goes slowly round the council chamber as if opening a meeting.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned town hall, very rarely, below the unbottom.</description>
+    <label>chain-of-office deinotherium</label>
+    <description>A deinotherium, a great elephant of the old world long gone, bigger than any elephant now, dark grey, with a short trunk and two tusks that curve down and back from its lower jaw like hooks, and round its shoulders, hanging down over its chest, a band of pale gold patches link by link like a mayor's chain of office; very rarely it goes over the drowned town hall, slow and grand, and every notice in the porch comes loose from its drawing pins in its wake.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned town hall, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChainOfOfficeWhale</texPath>
     </graphicData>
@@ -22487,7 +22487,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitApproved</defName>
     <label>stamped APPROVED</label>
-    <description>A stamp crab in the drowned town hall brought its flat claw down on the back of this one's hand and left APPROVED there in red ink. The mayor shark respects the town's own stamp and will not start on them. It will wash off in a while.</description>
+    <description>A stamp peccary in the drowned town hall brought its round flat snout down on the back of this one's hand and left APPROVED there in red ink. The mayor mandrill respects the town's own stamp and will not start on them. It will wash off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.8, 0.25, 0.25)</defaultLabelColor>
     <isBad>false</isBad>
@@ -24360,7 +24360,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
       <li>
         <label>the freedom of the town</label>
-        <description>The last notice was back on the board, in fresh ink, and my name was on it: the freedom of the town. The clock struck twelve, the bunting came out, and even the mayor shark took off its hat.</description>
+        <description>The last notice was back on the board, in fresh ink, and my name was on it: the freedom of the town. The clock struck twelve, the bunting came out, and even the mayor mandrill bowed its face.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>

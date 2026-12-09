@@ -309,6 +309,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - alpaca (a camelid): cloud alpaca (weather station)
 - harpy eagle: squall harpy eagle (weather station)
 - megatherium (a giant ground sloth; the fur-coat sloth is a tree sloth): rainbow megatherium (weather station)
+- peccary (a New World wild pig; the yeast piglet is a true pig): stamp peccary (town hall)
+- African wild dog (painted dog): ballot wild dog (town hall)
+- bee-eater (carmine): bunting bee-eater (town hall)
+- coati (a procyonid; the kinkajou is the other): ribbon coati (town hall)
+- secretary bird: minute secretary bird (town hall)
+- mandrill (a monkey): mayor mandrill (town hall)
+- deinotherium (a down-tusked elephant of the old world): chain-of-office deinotherium (town hall)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -370,7 +377,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned bowling alley** (redesign 34, 9 Dec): tenpin crane (Alarm), ball dung beetle (ShellUp), shoe shrew (Venom), gutter coypu (Grip; was an eel), score numbat (Curious), strike Cape buffalo (hunter, Spines), perfect-game uintatherium (rare).
 - [x] **the drowned cottage hospital** (redesign 35, 9 Dec): bedpan spoonbill (Shy), thermometer tarsier (Curious), bandage webspinner (Mend), drip mosquito (Numb; was an eel), starch mountain goat (Alarm), night-sister fossa (hunter, Leech), linen chalicothere (rare).
 - [x] **the drowned weather station** (redesign 36, 9 Dec): barometer groundhog (pops up to look at the weather; whistles), rain-gauge water strider (skates on the rain gauges), windsock betta (its streaming fins point the way out), isobar orb-weaver (spins its web flat as a weather chart), cloud alpaca (its breath a sea-fret), squall harpy eagle (the hunter; the barometers fall before it), rainbow megatherium (the rare one; rears up like a rainbow, after which it clears)
-- [ ] **the drowned town hall** (TownHall): StampCrab (stamp crab), BallotSnail (ballot snail), BuntingJelly (bunting jelly), RibbonEel (ribbon eel), MinuteCuttle (minute cuttle), MayorShark (mayor shark), ChainOfOfficeWhale (chain-of-office whale)
+- [x] **the drowned town hall** (redesign 37, 9 Dec): stamp peccary (its round flat snout stamps APPROVED), ballot wild dog (the pack votes by sneezing), bunting bee-eater (perches in rows across the square), ribbon coati (its banded tail across the doorway, to be cut), minute secretary bird (takes the minutes; quills behind its head), mayor mandrill (the hunter; respects the stamp, bows to the chain), chain-of-office deinotherium (the rare one; a gold chain of patches round its shoulders)
 - [ ] **the drowned motor garage** (Garage): SpannerCrab (spanner crab), SumpSnail (sump snail), InnerTubeJelly (inner-tube jelly), DipstickEel (dipstick eel), GoggleCuttle (goggle cuttle), TowTruckShark (tow-truck shark), CharabancWhale (charabanc whale)
 - [ ] **the drowned boatyard** (Boatyard): CaulkingCrab (caulking crab), TarSnail (tar snail), SailJelly (sail jelly), KeelEel (keel eel), PlumbLineCuttle (plumb-line cuttle), AdzeShark (adze shark), FigureheadWhale (figurehead whale)
 - [ ] **the drowned watermill** (Mill): MillstoneCrab (millstone crab), SackSnail (sack snail), ChaffJelly (chaff jelly), MillraceEel (millrace eel), HopperCuttle (hopper cuttle), SluiceShark (sluice shark), WaterwheelWhale (waterwheel whale)

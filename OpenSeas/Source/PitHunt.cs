@@ -356,7 +356,7 @@ namespace OpenSeas
                     if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
                     if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
-                    if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor shark respects the town's own stamp (round 1002)
+                    if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor mandrill respects the town's own stamp (round 1002)
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // a caulking crab has caulked the way behind them, against hunters further off (round 1027)
                     if (PitMill.InTheChaff(f, map)) continue;               // a chaff jelly burst round it and it lost them (round 1031)
                     if (PitSmithy.Lucky(d, f, map)) continue;               // a horseshoe snail's luck, used up the first time it is needed (round 1051)

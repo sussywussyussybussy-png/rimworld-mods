@@ -360,15 +360,15 @@ namespace OpenSeas
         public bool oilSkid;                                                    // round 1011: a hunter has skidded on the oil this dive
         public Dictionary<int, int> pumpNear = new Dictionary<int, int>();      // round 1010: diver -> looks at a petrol pump
         public List<int> servicedBy = new List<int>();                          // round 1010: divers who have done a job at the garage, this dive
-        public bool chainSeen;                                                  // round 1007: the chain-of-office whale has gone over this dive
-        public bool buntingParty;                                               // round 1006: the bunting jellies' fete has been held this dive
+        public bool chainSeen;                                                  // round 1007: the chain-of-office deinotherium has gone over this dive
+        public bool buntingParty;                                               // round 1006: the bunting bee-eaters' fete has been held this dive
         public bool clockWound;                                                 // round 1005: a diver has wound the town clock this dive
         public int clockHour = -1;                                              // round 1005: the hour the town clock last struck
         public Dictionary<int, int> windNear = new Dictionary<int, int>();      // round 1005: checks each diver has stood by a board after reading out a notice
-        public bool minutesRead;                                                // round 1004: a minute cuttle has read back the minutes this dive
-        public bool ribbonCut;                                                  // round 1003: the ribbon eel has been cut this dive
+        public bool minutesRead;                                                // round 1004: a minute secretary bird has read back the minutes this dive
+        public bool ribbonCut;                                                  // round 1003: the ribbon coati's ribbon has been cut this dive
         public int applauseUntil = -1;                                          // round 1003: no hunt starts until this tick
-        public List<int> stampedBy = new List<int>();                           // round 1002: divers a stamp crab has stamped APPROVED, this dive
+        public List<int> stampedBy = new List<int>();                           // round 1002: divers a stamp peccary has stamped APPROVED, this dive
         public bool voteCast;                                                   // round 1001: the council has carried a vote to adjourn the hunt, this dive
         public int voteAt;                                                      // round 1001: the tick of the last vote called, this dive
         public Dictionary<int, int> noticeNear = new Dictionary<int, int>();    // round 1000: diver -> looks at a noticeboard

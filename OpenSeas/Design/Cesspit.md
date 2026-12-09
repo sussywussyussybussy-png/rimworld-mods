@@ -4626,3 +4626,13 @@ flat on the boards as weather charts with the hunters drawn as lows, cloud alpac
 sea-fret, a squall harpy eagle that hunts while the barometers fall (the hunter), and, very rarely, a rainbow
 megatherium that rears up over the station like a rainbow, after which it clears. Every feature works as before; the
 defNames stay. Ways: Alarm, Shy, Dazzle, Grip, Ink, Chill.
+
+### Redesign 37 (9 Dec), the drowned town hall made over
+
+The town hall's crab, snail, jelly, eel, cuttle, shark and whale are now stamp peccaries whose round flat snouts stamp
+divers APPROVED in red ink, a pack of ballot wild dogs that trot up to be counted and vote by sneezing, bunting
+bee-eaters that perch in carmine rows on the lines across the square for the fete, a ribbon coati lying across a doorway
+with its banded tail across the threshold to be cut, a minute secretary bird that takes the minutes with the quills
+behind its head, a mayor mandrill that hunts but respects the town's stamp and bows to the chain (the hunter), and, very
+rarely, a chain-of-office deinotherium with a chain of gold patches round its shoulders. Every feature works as before;
+the defNames stay. Ways: Alarm, Mend, Dazzle, Curious, Spines, Leech.

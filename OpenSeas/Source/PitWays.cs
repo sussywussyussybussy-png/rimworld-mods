@@ -305,6 +305,13 @@ namespace OpenSeas
             { "Fish_Pit_IsobarEel", Grip },                  // an orb-weaver's silk holds
             { "Fish_Pit_CloudCuttle", Ink },                 // an alpaca spits a white cloud and is gone
             { "Fish_Pit_SquallShark", Chill },               // a harpy's strike comes in like a cold gust
+            // the drowned town hall (redesign 37)
+            { "Fish_Pit_StampCrab", Alarm },                 // a peccary clacks its tusks like a gavel
+            { "Fish_Pit_BallotSnail", Mend },                // a wild dog pack licks its own well
+            { "Fish_Pit_BuntingJelly", Dazzle },             // a bee-eater's blaze of carmine
+            { "Fish_Pit_RibbonEel", Curious },               // a coati's nose is in everything
+            { "Fish_Pit_MinuteCuttle", Spines },             // a secretary bird stamps on what strikes at it
+            { "Fish_Pit_MayorShark", Leech },                // a mandrill's bite tears and drains
         };
 
         public static int Of(Thing t)
