@@ -242,6 +242,7 @@ namespace OpenSeas
         public Dictionary<int, int> rolledAt = new Dictionary<int, int>();      // round 976: strike shark -> tick it last rolled past a diver
         public List<int> shodBy = new List<int>();                              // round 975: divers a shoe jelly has settled on, this dive
         public List<int> scoredBy = new List<int>();                            // round 974: divers a score cuttle has shown the colony's score, this dive
+        public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
         public bool forecastTrue;                                               // round 991: a forecast read out has come true at home, this dive
@@ -833,6 +834,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref linenSeen, "osLinenSeen", false);
             Scribe_Values.Look(ref forecastTrue, "osForecastTrue", false);
             Scribe_Values.Look(ref barometerFell, "osBarometerFell", false);
+            Scribe_Collections.Look(ref pointedBy, "osPointedBy", LookMode.Value);
+            if (pointedBy == null) pointedBy = new List<int>();
             Scribe_Values.Look(ref fallUntil, "osFallUntil", 0);
             Scribe_Collections.Look(ref shownTheWay, "osShownTheWay", LookMode.Value);
             if (shownTheWay == null) shownTheWay = new List<int>();

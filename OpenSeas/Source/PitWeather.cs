@@ -15,11 +15,16 @@
 //    (barometerFell), every barometer in the station falls at once, and the barometer crabs clatter round to STORMY, and
 //    the divers are warned: for FallTicks after, the squall shark is still out at sea, as a squall is before it comes in,
 //    and sees only FallSight as well (StormComing, on its sight in PitHunt). Time to get to cover.
+//  - THE WINDSOCK (round 993). A windsock jelly always points the way the current is going, and the current goes out.
+//    A diver within SockReach of one with something hunting within SockDanger of them, once a dive each (pointedBy), is
+//    shown the way: they set off at once the way the windsock points, which is straight away from what is hunting
+//    them, SockRun cells (a Goto), with the current at their back.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -31,6 +36,9 @@ namespace OpenSeas
         public const string SquallDef = "Fish_Pit_SquallShark", BaroDef = "Fish_Pit_BarometerCrab";
         public const int FallTicks = 2500;
         public const float FallSight = 0.4f;
+        public const string SockDef = "Fish_Pit_WindsockJelly";
+        public const float SockReach = 3f, SockDanger = 10f;
+        public const int SockRun = 12;
         // the weather each forecast makes at home, in the order of Forecasts
         public static readonly string[] Weathers =
         {
@@ -73,6 +81,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> screens = map.listerThings.ThingsOfDef(def);
             if (screens.Count == 0) return;
+            Windsock(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.readOutBy.Contains(p.thingIDNumber)) continue;
@@ -109,6 +118,51 @@ namespace OpenSeas
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
             Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
+        }
+
+        // ---------------------------------------------------------------- the windsock (round 993)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Windsock(Map map, PitMapMemory mem)
+        {
+            List<Pawn> socks = PitLido.Alive(map, SockDef);
+            if (socks.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.jobs == null || mem.pointedBy.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < socks.Count; i++) if (socks[i].Position.InHorDistOf(p.Position, SockReach)) { s = socks[i]; break; }
+                if (s == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                Pawn h = null;
+                float hd = float.MaxValue;
+                foreach (Pawn a in hunters) { float dd = a.Position.DistanceToSquared(p.Position); if (dd < hd && a.Position.InHorDistOf(p.Position, SockDanger)) { hd = dd; h = a; } }
+                if (h == null) continue;
+                mem.pointedBy.Add(p.thingIDNumber);
+                try
+                {
+                    float dx = p.Position.x - h.Position.x, dz = p.Position.z - h.Position.z;
+                    float len = (float)Math.Sqrt(dx * dx + dz * dz);
+                    if (len < 0.5f) { dx = 1f; dz = 0f; len = 1f; }
+                    IntVec3 aim = new IntVec3(p.Position.x + (int)Math.Round(dx / len * SockRun), 0, p.Position.z + (int)Math.Round(dz / len * SockRun));
+                    aim = aim.ClampInsideMap(map);
+                    IntVec3 go;
+                    if (CellFinder.TryFindRandomCellNear(aim, map, 3, x => x.Standable(map), out go))
+                        p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.Windsock: " + e, 81224266); } catch { } }
+                MoteMaker.ThrowText(s.DrawPos, map, "*this way*", 4f);
+                Messages.Message("A windsock jelly streamed out beside " + p.LabelShort + " in the drowned weather station, bright orange, pointing very exactly the way the current was going, which was straight away from " + h.LabelShort + "; and " + p.LabelShort + " went the way it pointed, with the current at their back.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- the glass is falling (round 992)
