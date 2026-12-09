@@ -470,7 +470,7 @@ namespace OpenSeas
             { "Fish_Pit_Mola", new[] { "eating jellies", "Fish_Pit_LanternJelly", "Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_ManOWar" } },
             { "Fish_Pit_AuroraOrca", new[] { "hunting belugas", "Fish_Pit_Beluga" } },
             { "Fish_Pit_SeaOtter", new[] { "cracking shells", "Fish_Pit_PearlStar", "Fish_Pit_Nautilus" } },
-            { "Fish_Pit_SpermWhale", new[] { "hunting squid", "Fish_Pit_Krakenling", "Fish_Pit_GlassSquid", "Fish_Pit_CloakSquid" } },
+            { "Fish_Pit_SpermWhale", new[] { "hunting squid", "Fish_Pit_Krakenling", "Fish_Pit_GlassSquid" } },     // the cloak squid is a bat since redesign 59
             { "Fish_Pit_ShelfMoray", new[] { "hunting", "Fish_Pit_PageLouse", "Fish_Pit_Quillfish" } },
             { "Fish_Pit_SixgillShark", new[] { "hunting", "Fish_Pit_FrostHake", "Fish_Pit_Lumenfish", "Fish_Pit_GhostSole" } },
         };

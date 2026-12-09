@@ -405,6 +405,8 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - sea urchin, the second (short-spined; the comet urchin has long streaming spines): mirror urchin (mirror floor)
 - horned frog (a flat, buried, all-mouth frog): reflection horned frog (mirror floor)
 - gorgonopsid (the sabre-toothed hunter from before the dinosaurs): unbottom gorgonopsid (unbottom)
+- gossamer worm (Tomopteris, a swimming worm that glows): veil gossamer worm (glowing curtain)
+- spectral bat (a big hunting bat; the third bat, wings open, unlike the hanging flying fox): cloak spectral bat (glowing curtain)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -490,7 +492,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - starfish: aurora starfish keeps; mirror starfish (done, redesign 57), pearl starfish, rust star are remade.
 - sea spiders: giant sea spider keeps; choir sea spider (done, redesign 56: a choir tuatara), moon sea spider are remade.
 - small lit squid in shoals: firefly squid keeps; glimmer squid (done, redesign 53: a glimmer mayfly), glass squid are remade.
-- cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid, prism cuttlefish are remade.
+- cuttles: moon cuttlefish and flamboyant cuttlefish keep; cloak squid (done, redesign 59), prism cuttlefish are remade.
 - crabs (21, to come down to 10): coral-backed, snow, yeti and giant spider crab keep; cobble (done, redesign 51), cinder (done, redesign 54), brine, lattice,
   crater, pulse, marble, sexton, brass crab, pot hermit, bucket, prompt, tooth hermit, pruner, coin grubber and
   turnkey crab are remade.
@@ -499,7 +501,7 @@ a real animal of a different species is kept but given ways and attacks of its o
   shark are remade.
 - rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith, sky ray, brine skater, reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
-  keep; veil, sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
+  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
   vein, storm, stair, marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
@@ -533,7 +535,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the bone choir (redesign 56): chorister (Alarm), bone carp (Shy), bone-eating worm (Brood), marrow eel (Grip), choir tuatara (Chill; was the choir sea spider, a copy of the giant sea spider), chimaera (Spines)
 - [x] the mirror floor (redesign 57, 9 Dec): twinfish (Mend), pale sole (Shy), lookdown (Dazzle), glassjaw (Grip), mirror urchin (ShellUp; was the mirror starfish, a copy of the aurora starfish; the second urchin, after the comet urchin, with short spines), reflection horned frog (none: the ambush is its way; was the reflection, a ray)
 - [x] the unbottom (redesign 58, 9 Dec): crownfish (Curious), unbottom drifter (Shy), cookiecutter shark (Leech), starless eel (Grip), unbottom gorgonopsid (none: the hunt; was the unbottom wyrm, a copy of the rime serpent; still one of the awe creatures), vampire squid (Ink: glowing slime)
-- [ ] the glowing curtain: veil jelly, chain siphon, lanternfish, cloak squid, barreleye, stoplight loosejaw
+- [x] the glowing curtain (redesign 59, 9 Dec): veil gossamer worm (Dazzle; was the veil jelly), chain siphon (Zap), lanternfish (Alarm), cloak spectral bat (Grip; was the cloak squid, a cuttle; out of the sperm whale's squid diet), barreleye (Shy), stoplight loosejaw (none: the hunt)
 - [ ] the brine lake: brine shrimp, coelacanth, brine crab, brine leech, goblin shark, brine skater
 - [ ] the sponge cathedral: lattice crab, sea pig, basket shrimp, glass octopus, deep angler, glass rockfish
 - [ ] the ship graveyard: barnacle turtle, goliath grouper, shipworm, wreck conger, wreck wraith, ghost net

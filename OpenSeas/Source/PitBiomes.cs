@@ -115,6 +115,7 @@ namespace OpenSeas
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid")),
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
+            // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
                 A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw")),
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",

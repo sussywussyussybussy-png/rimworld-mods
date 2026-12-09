@@ -5997,8 +5997,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_VeilJelly</defName>
-    <label>veil jelly</label>
-    <description>A violet jellyfish with a pale light inside. By day the glowing curtain sheds them, and they hang in the black water between the chains, drifting.\n\nFound nowhere but the cesspit. Crisp, faintly sweet, and it glows on the plate for a while.</description>
+    <label>veil gossamer worm</label>
+    <description>A worm as long as a forearm and as clear as glass, flat as a ribbon, that never touches the floor: it swims all its life, rowing with a row of leaf-like paddles down each side, each tipped with a violet light, and trails two long feelers swept back from its head. By day the glowing curtain sheds them, and they hang in the black water between the chains like loose threads of the curtain. Touched, it throws off a cloud of violet sparks from its paddles, bright enough to blind for a moment.\n\nFound nowhere but the cesspit. Crisp, faintly sweet, and it glows on the plate for a while.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeilJelly</texPath>
     </graphicData>
@@ -6009,8 +6009,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloakSquid</defName>
-    <label>cloak squid</label>
-    <description>A blood-red squid with dark webbing between its arms that it pulls over itself like a cloak. At night it hangs among the glowing chains, wrapped up, and takes what drifts too close.\n\nFound nowhere but the cesspit. Rich and dark; the ink is prized.</description>
+    <label>cloak spectral bat</label>
+    <description>A big hunting bat, blood-red, with huge ears, a leaf of skin on its nose and broad dark wings it wraps around itself like a cloak. By day it hangs in the dark high up the glowing curtain; at night it hangs lower, among the chains, wrapped and still, and when something drifts too close the cloak opens and it drops on it and holds it down. It eats other animals, not fruit, and it is not afraid of divers.\n\nFound nowhere but the cesspit. Rich and dark; the wing skin is prized, and dries thin as paper.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloakSquid</texPath>
     </graphicData>

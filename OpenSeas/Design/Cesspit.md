@@ -4802,3 +4802,12 @@ still rises out of the unbottom at night to hunt divers, and is still one of the
 (PitThoughts). The rest are kept, with ways: the crownfish comes to look at divers, the drifter goes back down, the
 cookiecutter twists out a plug and is fed (Leech), the starless eel holds, the vampire squid leaves a cloud of glowing
 slime (Ink).
+
+### Redesign 59 (9 Dec), the glowing curtain
+
+The veil jelly (one more jelly) is now the veil gossamer worm: a clear ribbon of a swimming worm with violet-lit
+paddles, still shed from the curtain by day to drift between the chains, which throws off violet sparks when touched
+(Dazzle). The cloak squid (a cuttle like the moon cuttlefish) is now the cloak spectral bat: a big blood-red hunting
+bat that hangs wrapped in its wings among the chains at night and drops on what drifts close (Grip); it is out of the
+sperm whale's squid diet (PitHunt.Diets). Both keep their violet glow. The chain siphon's threads sting a diver who
+comes close (Zap), the lanternfish cloud breaks up, the barreleye keeps off.

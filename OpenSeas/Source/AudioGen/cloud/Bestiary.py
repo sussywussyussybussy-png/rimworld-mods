@@ -9164,3 +9164,51 @@ def unbottom_gorgonopsid(p, side):
             p.part([(s * 0.02, 0.44), (s * 0.05, 0.58), (s * 0.08, 0.44)], tooth, rim=0.01)
             p.eye(s * 0.045, 0.36, 0.016, light)
 make('Fish_Pit_UnbottomWyrm', unbottom_gorgonopsid, 0.75)
+
+# ------------------------------------------------------------------ redesign 59 (9 Dec): the glowing curtain
+def veil_gossamer_worm(p, side):
+    # a gossamer worm (Tomopteris): a clear, flat, ribbon of a swimming worm with a row of leaf-like paddles down each
+    # side, each tipped with a violet light, two long swept-back feelers at the head and a thin tail
+    clear, paddle, light, feel = C('c8c0e8', 210), C('b8a8e8', 200), C('d8b8ff'), C('a898d8')
+    if side:
+        xs = [-0.32 + k * 0.07 for k in range(9)]
+        for x in xs:
+            p.part([(x - 0.035, 0.0), (x - 0.03, 0.15), (x + 0.04, 0.15), (x + 0.035, 0.0)], paddle, lambda d, p, x=x: p.dot(x + 0.005, 0.12, 0.024, light, d), rim=0.006)
+        p.part(tube([(-0.56, 0.02), (-0.4, 0.01), (-0.1, 0.0), (0.3, 0.0)], [0.012, 0.035, 0.06, 0.06]), clear, rim=0.01)
+        p.part(ell(0.33, -0.005, 0.06, 0.05), clear, rim=0.01)
+        for dy in (-0.02, 0.02):
+            p.line([(0.34, dy), (0.2, dy * 4 - 0.06), (-0.1, dy * 6 - 0.12)], feel, 3)
+    else:
+        ys = [-0.28 + k * 0.065 for k in range(9)]
+        for y in ys:
+            for s in (-1, 1):
+                p.part([(s * 0.03, y - 0.03), (s * 0.17, y - 0.03), (s * 0.18, y + 0.03), (s * 0.03, y + 0.03)], paddle,
+                       lambda d, p, s=s, y=y: p.dot(s * 0.14, y, 0.024, light, d), rim=0.006)
+        p.part(tube([(0, -0.52), (0, -0.36), (0, -0.06), (0, 0.3)], [0.012, 0.035, 0.06, 0.06]), clear, rim=0.01)
+        p.part(ell(0, 0.33, 0.055, 0.06), clear, rim=0.01)
+        for s in (-1, 1):
+            p.line([(s * 0.02, 0.35), (s * 0.18, 0.24), (s * 0.3, 0.0)], feel, 3)
+make('Fish_Pit_VeilJelly', veil_gossamer_worm, 0.5)
+
+def cloak_spectral_bat(p, side):
+    # a spectral bat: a big hunting bat, blood-red, with broad dark wings it folds round itself like a cloak, huge ears,
+    # a leaf of skin on its nose and small fierce eyes; drawn with the cloak open, as it drops on what drifts close
+    fur, wingc, vein, ear, dark = C('8a2a24'), C('4a1a1c'), C('6a2a2a'), C('a03a30'), C('1a0a0a')
+    if side:
+        p.part([(-0.04, -0.04), (-0.18, -0.36), (-0.3, -0.3), (-0.42, -0.34), (-0.46, -0.16), (-0.36, -0.04), (-0.12, 0.04)], wingc,
+               lambda d, p: [p.line([(-0.06, -0.02), (x, y)], vein, 3, d) for x, y in ((-0.18, -0.34), (-0.3, -0.29), (-0.44, -0.2))], rim=0.014)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.16 - e, 0.08 - e, 0, 60), lambda e: ell(0.16, -0.01, 0.07 - e, 0.06 - e)], fur)
+        p.part([(0.12, -0.05), (0.12, -0.16), (0.18, -0.07)], ear, rim=0.01)
+        p.part([(0.21, -0.04), (0.24, -0.1), (0.25, -0.03)], ear, rim=0.008)
+        p.eye(0.19, -0.02, 0.011, C('e0a020'))
+        p.dot(0.23, 0.02, 0.01, dark)
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.1), (s * 0.3, 0.2), (s * 0.48, 0.12), (s * 0.44, -0.02), (s * 0.36, -0.12), (s * 0.22, -0.06), (s * 0.12, -0.16), (s * 0.05, -0.12)], wingc,
+                   lambda d, p, s=s: [p.line([(s * 0.06, 0.06), (s * x, y)], vein, 3, d) for x, y in ((0.3, 0.19), (0.46, 0.1), (0.36, -0.1))], rim=0.014)
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.15 - e, 0, 60), lambda e: ell(0, 0.15, 0.06 - e, 0.06 - e)], fur)
+        for s in (-1, 1):
+            p.part([(s * 0.02, 0.18), (s * 0.08, 0.3), (s * 0.08, 0.18)], ear, rim=0.01)
+            p.eye(s * 0.025, 0.17, 0.01, C('e0a020'))
+        p.part([(-0.015, 0.2), (0, 0.25), (0.015, 0.2)], ear, rim=0.006)
+make('Fish_Pit_CloakSquid', cloak_spectral_bat, 0.55)

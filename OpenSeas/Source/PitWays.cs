@@ -539,6 +539,14 @@ namespace OpenSeas
             { "Fish_Pit_Cookiecutter", Leech },              // it twists out a round plug, and is fed
             { "Fish_Pit_StarlessEel", Grip },                // it bites, and holds
             { "Fish_Pit_VampireSquid", Ink },                // a cloud of glowing slime, and it is gone
+            // redesign 59 (9 Dec): the glowing curtain (the veil jelly and the cloak squid, copies of the jellies and the
+            // cuttles, are now a veil gossamer worm and a cloak spectral bat; the rest kept). The loosejaw has none: the
+            // hunt is its way.
+            { "Fish_Pit_VeilJelly", Dazzle },                // a cloud of violet sparks off its paddles
+            { "Fish_Pit_ChainSiphon", Zap },                 // its threads sting a diver who comes too close
+            { "Fish_Pit_Lanternfish", Alarm },               // the cloud breaks up
+            { "Fish_Pit_CloakSquid", Grip },                 // the cloak opens and it drops on you, and holds
+            { "Fish_Pit_Barreleye", Shy },                   // the green eyes turn, and it is gone
         };
 
         public static int Of(Thing t)

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 350 of 627.
+Done: 352 of 627.
 
 ### bonyfish (75)
 
@@ -98,7 +98,7 @@ Done: 350 of 627.
 ### lanternjelly (66)
 
 - [x] Fish_Pit_SulphurBell
-- [ ] Fish_Pit_VeilJelly
+- [x] Fish_Pit_VeilJelly
 - [ ] Fish_Pit_CombJelly
 - [ ] Fish_Pit_MoonJelly
 - [ ] Fish_Pit_LionsMane
@@ -401,7 +401,7 @@ Done: 350 of 627.
 
 ### cuttle (38)
 
-- [ ] Fish_Pit_CloakSquid
+- [x] Fish_Pit_CloakSquid
 - [ ] Fish_Pit_FlamboyantCuttle
 - [ ] Fish_Pit_PrismCuttle
 - [x] Fish_Pit_FurCuttle (redesigned)
