@@ -14,6 +14,11 @@
 //    once a dive each (roomServed), stops, as if at a door, and lifts its silver dome: under it is a meal, MealFine, or
 //    MealLavish for a diver carrying LavishKeys keys or more (a regular), with a card for the room on their key.
 //    OS_PitThought_RoomService (+2). A diver without a key is looked over and passed by.
+//  - TURNDOWN (round 852). At night a chambermaid cuttle that comes within MaidReach of a diver, once a dive each
+//    (turnedDown), turns them down as if they were a bed: a chocolate on the pillow, a little shell in gold foil
+//    (OS_PitPillowChocolate, a sweet, new art), and a do-not-disturb sign hung on them. For MaidTicks (dndHung, diver ->
+//    until) the do-not-disturb shark does not start after them (PitHotel.NotDisturbed, in PitHunt); everything else
+//    still might. OS_PitThought_TurnedDown (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,6 +36,9 @@ namespace OpenSeas
         public const string ServiceDef = "Fish_Pit_RoomServiceJelly";
         public const float ServiceReach = 2f;
         public const int LavishKeys = 3;
+        public const string MaidDef = "Fish_Pit_ChambermaidCuttle", SharkDef = "Fish_Pit_DoNotDisturbShark", ChocDef = "OS_PitPillowChocolate";
+        public const float MaidReach = 2f;
+        public const int MaidTicks = 2500;
 
         // The rooms: "room|what is through the keyhole".
         public static readonly string[] Rooms =
@@ -64,6 +72,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(DeskDef);
             if (def == null) return;
             Service(map, mem);
+            Turndown(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -134,6 +143,46 @@ namespace OpenSeas
                 MoteMaker.ThrowText(j.DrawPos, map, "*room service*", 4f);
                 Messages.Message("A room-service jelly came drifting along the drowned grand hotel and stopped in front of " + p.LabelShort + " exactly as if they were a door, and waited, and then lifted its silver dome. Under it was " + md.label + ", hot, with a folded card: " + room + "." + (lavish ? " With " + keys + " keys on them, " + p.LabelShort + " is evidently a regular." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- turndown (round 852)
+        static void Turndown(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> maids = PitLido.Alive(map, MaidDef);
+            if (maids.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChocDef);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.turnedDown.Contains(p.thingIDNumber)) continue;
+                Pawn m = null;
+                for (int i = 0; i < maids.Count; i++) if (maids[i].Position.InHorDistOf(p.Position, MaidReach)) { m = maids[i]; break; }
+                if (m == null) continue;
+                mem.turnedDown.Add(p.thingIDNumber);
+                mem.dndHung[p.thingIDNumber] = now + MaidTicks;
+                if (cd != null)
+                {
+                    Thing t = ThingMaker.MakeThing(cd);
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                PitThoughts.Give(p, "OS_PitThought_TurnedDown");
+                MoteMaker.ThrowText(m.DrawPos, map, "*turndown service*", 4f);
+                Messages.Message("A chambermaid cuttle came along the corridor of the drowned grand hotel at night, neat in black and white, and turned " + p.LabelShort + " down as if they were a bed: smoothed them, folded back a corner of them, left a little chocolate shell in gold foil where a pillow would be, and hung a card on them. DO NOT DISTURB. For an hour the shark that reads those signs will leave them be.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // a diver with a do-not-disturb sign on them: the do-not-disturb shark does not start after them
+        public static bool NotDisturbed(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

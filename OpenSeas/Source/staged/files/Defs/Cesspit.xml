@@ -10978,7 +10978,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChambermaidCuttle</defName>
     <label>chambermaid cuttle</label>
-    <description>A neat black-and-white cuttlefish, banded like an apron over a black dress, that comes out at night in the drowned grand hotel and turns down the beds, and leaves a little shell on every pillow.\n\nFound nowhere but the cesspit. Clean and crisp. Found nowhere but the drowned grand hotel, below the unbottom.</description>
+    <description>A neat black-and-white cuttlefish, banded like an apron over a black dress, that comes out at night in the drowned grand hotel and turns down the beds, and leaves a little shell on every pillow. It will turn down a diver, too, and hang a do-not-disturb sign on them that the do-not-disturb shark respects.\n\nFound nowhere but the cesspit. Clean and crisp. Found nowhere but the drowned grand hotel, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChambermaidCuttle</texPath>
     </graphicData>
@@ -17750,6 +17750,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>room service</label>
         <description>A jelly with a silver dome stopped in front of me in the drowned hotel like I was a door, and lifted the dome, and there was dinner under it, hot, with a card. I didn't order it. I'm not complaining.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 852: a chocolate on the pillow from a chambermaid cuttle (PitHotel) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitPillowChocolate</defName>
+    <label>pillow chocolate</label>
+    <description>A little dark chocolate in the shape of a scallop shell, wrapped in gold foil, left by a chambermaid cuttle in the drowned grand hotel where a pillow would have been. It is a little salty. All the best ones are.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPillowChocolate</texPath>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.12</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Nutrition>0.04</Nutrition>
+      <Mass>0.02</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_TurnedDown</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>turned down</label>
+        <description>A chambermaid cuttle in the drowned hotel turned me down like a bed, and left me a chocolate, and hung a do-not-disturb sign on me. Nobody has ever looked after me so carefully. It was a cuttlefish.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

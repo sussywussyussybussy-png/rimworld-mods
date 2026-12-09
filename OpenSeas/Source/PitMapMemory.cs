@@ -148,6 +148,8 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough jellies that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty crabs, this dive
+        public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid cuttle has turned down, this dive
+        public Dictionary<int, int> dndHung = new Dictionary<int, int>();     // diver -> do-not-disturb until (tick)
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -527,6 +529,10 @@ namespace OpenSeas
             if (deskNear == null) deskNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref bellRungFor, "osBellRungFor", LookMode.Value);
             Scribe_Collections.Look(ref roomServed, "osRoomServed", LookMode.Value);
+            Scribe_Collections.Look(ref turnedDown, "osTurnedDown", LookMode.Value);
+            if (turnedDown == null) turnedDown = new List<int>();
+            Scribe_Collections.Look(ref dndHung, "osDndHung", LookMode.Value, LookMode.Value);
+            if (dndHung == null) dndHung = new Dictionary<int, int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();
