@@ -1,34 +1,35 @@
 // THE DROWNED CHEMIST'S SHOP (round 890), a stratum below the unbottom. A chemist's shop sunk whole: dark polished boards
 // (OS_PitChemistBoards) with pools of coloured light lying on them from the carboys in the window, little wooden drawers
 // to the ceiling each with a porcelain label, a brass weighing machine, and here and there a dispensing counter with a
-// bell and a pestle and mortar on it (OS_PitFeature_DispensingCounter). By day pill crabs potter under the counters,
-// carboy jellies hang green in the window and cough-drop snails creep along the drawers; at night leech squid go from
-// jar to jar, pestle cuttles grind at the mortars, and the poison shark hunts by the coloured light. Very rarely the
-// apothecary whale drifts along the drawers, looking for the right one.
+// bell and a pestle and mortar on it (OS_PitFeature_DispensingCounter). By day pill hamsters potter under the counters,
+// carboy lacewings hang green in the window and cough-drop dormice sleep on the drawers; at night leech mongooses go
+// from jar to jar, pestle kiwis grind at the mortars, and the poison komodo hunts by the coloured light. Very rarely
+// the apothecary anteater goes along the drawers, looking for the right one.
+// Redesign 26 (9 Dec): these were a crab, a jelly, a snail, a squid, a cuttle, a shark and a whale. The defNames stay.
 //  - A REMEDY (round 890). A diver who waits at a dispensing counter (within Reach) BellLooks looks rings the bell,
 //    once a dive each (dispensedFor), and is handed across the counter a little blue bottle with a label tied round
 //    its neck: one of Remedies, a remedy for something nobody has ever had, one the colony has not been given yet if
 //    any (PitLog.remediesGiven). OS_PitRemedy (a tonic, new art) and OS_PitThought_Dispensed (+3).
 //  - THE LEECH (round 891). At night a diver who has something bad in their blood (toxic buildup, food poisoning, or
-//    any illness that makes them feel sick) and comes within LeechReach of a leech squid, once a dive (leeched), has
-//    the squid fasten on for a moment and draw it out: each such condition loses LeechDraw severity.
+//    any illness that makes them feel sick) and comes within LeechReach of a leech mongoose, once a dive (leeched), has
+//    the mongoose fasten on for a moment and draw it out: each such condition loses LeechDraw severity.
 //    OS_PitThought_Leeched (+1, and a shudder). A diver with nothing to draw out is left alone and may come back.
-//  - GROUND DOWN (round 892). A hunter that comes within PestleReach of a pestle cuttle while a diver is within
-//    PestleWatch has the cuttle take its teeth to the mortar, as it does everything, and grind them down blunt: its hunt
+//  - GROUND DOWN (round 892). A hunter that comes within PestleReach of a pestle kiwi while a diver is within
+//    PestleWatch has the kiwi take its teeth to the mortar, as it does everything, and grind them down blunt: its hunt
 //    is over (RecoverFromState) and it will not hunt again this dive (ground; PitChemist.Blunted, per hunter, in
-//    PitHunt). Each cuttle grinds once a dive (pestleUsed). ErrorOnce 81224201.
+//    PitHunt). Each kiwi grinds once a dive (pestleUsed). ErrorOnce 81224201.
 //  - A CLEAR HEAD (round 893). By day a diver with a bad memory on their mind who comes within DropReach of a cough-drop
-//    snail, once a dive (cleared), breathes the menthol off it and their head clears: the worst bad mood memory they
+//    dormouse, once a dive (cleared), breathes the menthol off it and their head clears: the worst bad mood memory they
 //    have (not a social one) is gone, and OS_PitThought_ClearHead (+1). A diver with nothing on their mind may come back.
-//  - IN A POOL OF COLOUR (round 894). By day a diver who comes within TintReach of a carboy jelly, once a dive (tinted),
+//  - IN A POOL OF COLOUR (round 894). By day a diver who comes within TintReach of a carboy lacewing, once a dive (tinted),
 //    is lit right through with its green and keeps the colour for TintTicks (tintedUntil): they look, to anything
 //    hunting by the carboys' coloured light, like one more pool of it on the floor, and are seen only TintSight as far
 //    (PitChemist.Tinted, per pair, in PitHunt's seen).
-//  - THE RIGHT DRAWER (round 895). When a diver comes within WhaleReach of the apothecary whale, once a dive
+//  - THE RIGHT DRAWER (round 895). When a diver comes within WhaleReach of the apothecary anteater, once a dive
 //    (rightDrawer), it goes along the wall of drawers looking for the right one for each diver within WhaleReach, and
 //    finds it: each of them is given a remedy, a fresh one if any (PitLog.remediesGiven), an OS_PitRemedy, and
 //    OS_PitThought_RightDrawer (+4). It is the quickest way through the sixteen.
-//  - YOUR WEIGHT AND YOUR FORTUNE (round 896). By day a diver who comes within CardReach of a pill crab, once a dive
+//  - YOUR WEIGHT AND YOUR FORTUNE (round 896). By day a diver who comes within CardReach of a pill hamster, once a dive
 //    (weighed), is brought a little printed card from the weighing machine in the corner: their weight in stones and
 //    pounds, and one of Fortunes, which comes true at once (more rest, more recreation, or a remedy in their pocket).
 //    OS_PitThought_WeightAndFortune (+2).
@@ -179,7 +180,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last prescription*", 6f);
-            Find.LetterStack.ReceiveLetter("The last prescription", col + " has been given every remedy the drowned chemist's shop had in its drawers now, all sixteen of them, from Dr Halloran's Drops to the Cure for Hiccups, for complaints nobody has ever had.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the bell on the counter rang by itself, once, and the drawers slid shut one after another all the way up the wall, until there was only one open, at the very top, and out of it came an envelope, yellow with age, which had been waiting there for somebody since the shop went under, with a name on the front that nobody could read.\n\nIt was the last prescription. It was for " + by.LabelShort + ". It had always been for them. What it said is between them and the shop; but they read it twice, and folded it up small, and put it away somewhere safe, and they have looked better ever since.\n\nThe pill crabs came out from under the counter to see it collected at last, and the carboy jellies hung still in the window, and the poison shark lay along the floor in the green light with its fins folded.\n\nThen the carboys in the window went out, one by one, all but one, and somebody, nobody, lifted it down and put it in " + by.LabelShort + "'s arms.\n\nAt home, every evening, it throws its coloured light across the room it is in.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last prescription", col + " has been given every remedy the drowned chemist's shop had in its drawers now, all sixteen of them, from Dr Halloran's Drops to the Cure for Hiccups, for complaints nobody has ever had.\n\nAnd the shop knew. When " + string.Join(", ", names.ToArray()) + " came in, the bell on the counter rang by itself, once, and the drawers slid shut one after another all the way up the wall, until there was only one open, at the very top, and out of it came an envelope, yellow with age, which had been waiting there for somebody since the shop went under, with a name on the front that nobody could read.\n\nIt was the last prescription. It was for " + by.LabelShort + ". It had always been for them. What it said is between them and the shop; but they read it twice, and folded it up small, and put it away somewhere safe, and they have looked better ever since.\n\nThe pill hamsters came out from under the counter to see it collected at last, and the carboy lacewings hung still in the window, and the poison komodo lay along the floor in the green light with its tongue in.\n\nThen the carboys in the window went out, one by one, all but one, and somebody, nobody, lifted it down and put it in " + by.LabelShort + "'s arms.\n\nAt home, every evening, it throws its coloured light across the room it is in.\n\nThe shop is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -261,7 +262,7 @@ namespace OpenSeas
                 int lb = Mathf.RoundToInt(kg * 2.2046f);
                 PitThoughts.Give(p, "OS_PitThought_WeightAndFortune");
                 MoteMaker.ThrowText(c.DrawPos, map, "*a card*", 4f);
-                Messages.Message("A pill crab came out from under the counter of the drowned chemist's shop holding up a little printed card in one claw, the kind the brass weighing machine in the corner gives out for a penny, and gave it to " + p.LabelShort + ", though nobody had stood on the machine. On one side: " + (lb / 14) + " stone " + (lb % 14) + " lb. On the other: \"" + f + "\" It came true at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A pill hamster came out from under the counter of the drowned chemist's shop holding up a little printed card in its paws, the kind the brass weighing machine in the corner gives out for a penny, and gave it to " + p.LabelShort + ", though nobody had stood on the machine. On one side: " + (lb / 14) + " stone " + (lb % 14) + " lb. On the other: \"" + f + "\" It came true at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -291,7 +292,7 @@ namespace OpenSeas
                     given.Add(Remedy(i) + " for " + p.LabelShort);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the right drawer*", 6f);
-                Messages.Message("The apothecary whale came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its great pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The apothecary anteater came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its small pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer with its long nose, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -311,7 +312,7 @@ namespace OpenSeas
                 mem.tinted.Add(p.thingIDNumber);
                 mem.tintedUntil[p.thingIDNumber] = Find.TickManager.TicksGame + TintTicks;
                 MoteMaker.ThrowText(p.DrawPos, map, "*green*", 4f);
-                Messages.Message("A carboy jelly drifted down through the drowned chemist's shop and hung for a moment right in front of " + p.LabelShort + ", and its green light went straight through them, as it goes through the water in the carboys, and stayed there. They are green now, faintly, all over, like a pool of the carboys' light on the floor, and will be until tomorrow. Anything that hunts by that light will take them for one more pool of it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A carboy lacewing fluttered down through the drowned chemist's shop and hung for a moment right in front of " + p.LabelShort + ", and its green light went straight through them, as it goes through the water in the carboys, and stayed there. They are green now, faintly, all over, like a pool of the carboys' light on the floor, and will be until tomorrow. Anything that hunts by that light will take them for one more pool of it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -352,7 +353,7 @@ namespace OpenSeas
                 mh.RemoveMemory(worst);
                 PitThoughts.Give(p, "OS_PitThought_ClearHead");
                 MoteMaker.ThrowText(s.DrawPos, map, "*menthol*", 4f);
-                Messages.Message(p.LabelShort + " bent down by a cough-drop snail on the drawers of the drowned chemist's shop and breathed in, without meaning to, and the menthol went up behind their eyes, sharp and cold and clean, and their head cleared. They cannot now remember what it was that was bothering them (it was \"" + what + "\").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " bent down by a cough-drop dormouse asleep on the drawers of the drowned chemist's shop and breathed in, without meaning to, and the menthol went up behind their eyes, sharp and cold and clean, and their head cleared. They cannot now remember what it was that was bothering them (it was \"" + what + "\").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -388,7 +389,7 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitChemist.GroundDown: " + e, 81224201); } catch { } }
                 hunters.Remove(f);
                 MoteMaker.ThrowText(c.DrawPos, map, "*grind, grind*", 5f);
-                Messages.Message("A pestle cuttle caught hold of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned chemist's shop, and took its teeth to the mortar, as it takes everything, and went round and round with them, grind, grind, until they were ground down blunt as a row of pills. It went off into the dark with its mouth shut, and it will not be hunting anything again tonight.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A pestle kiwi caught hold of " + f.LabelShort + " as it came for " + d.LabelShort + " through the drowned chemist's shop, and took its teeth to the mortar, as it takes everything, and went round and round with them, grind, grind, until they were ground down blunt as a row of pills. It went off into the dark with its mouth shut, and it will not be hunting anything again tonight.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -431,7 +432,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Leeched");
                 MoteMaker.ThrowText(s.DrawPos, map, "*shlup*", 4f);
-                Messages.Message("A leech squid came across the dark of the drowned chemist's shop to " + p.LabelShort + ", soft and glistening, and fastened on their arm for a moment, quite gently, the way the old chemists' leeches did, and let go, and went away fatter; and they felt the " + string.Join(", ", names.ToArray()) + " go out of them with it, some of the way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A leech mongoose came across the dark of the drowned chemist's shop to " + p.LabelShort + ", quick and low, and fastened on their arm for a moment, quite gently, the way the old chemists' leeches did, and let go, and went away licking its lips, none the worse; and they felt the " + string.Join(", ", names.ToArray()) + " go out of them with it, some of the way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

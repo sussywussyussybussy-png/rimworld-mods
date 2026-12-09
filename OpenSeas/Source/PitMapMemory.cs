@@ -200,14 +200,14 @@ namespace OpenSeas
         public List<int> turned = new List<int>();                              // round 888: divers spun round for a second cut, this dive
         public Dictionary<int, int> dispenseNear = new Dictionary<int, int>();      // round 890: diver -> looks at a dispensing counter
         public List<int> dispensedFor = new List<int>();                        // divers given a remedy, this dive
-        public List<int> leeched = new List<int>();                             // round 891: divers a leech squid has drawn from, this dive
-        public List<int> pestleUsed = new List<int>();                          // round 892: pestle cuttles that have ground a hunter down, this dive
+        public List<int> leeched = new List<int>();                             // round 891: divers a leech mongoose has drawn from, this dive
+        public List<int> pestleUsed = new List<int>();                          // round 892: pestle kiwis that have ground a hunter down, this dive
         public List<int> ground = new List<int>();                              // round 892: hunters ground down blunt, this dive
-        public List<int> cleared = new List<int>();                             // round 893: divers a cough-drop snail has cleared the head of, this dive
-        public List<int> tinted = new List<int>();                              // round 894: divers a carboy jelly has lit green, this dive
+        public List<int> cleared = new List<int>();                             // round 893: divers a cough-drop dormouse has cleared the head of, this dive
+        public List<int> tinted = new List<int>();                              // round 894: divers a carboy lacewing has lit green, this dive
         public Dictionary<int, int> tintedUntil = new Dictionary<int, int>();   // round 894: diver -> green until (tick)
-        public bool rightDrawer;                                                // round 895: the apothecary whale has found the right drawers, this dive
-        public List<int> weighed = new List<int>();                             // round 896: divers a pill crab has brought a fortune card, this dive
+        public bool rightDrawer;                                                // round 895: the apothecary anteater has found the right drawers, this dive
+        public List<int> weighed = new List<int>();                             // round 896: divers a pill hamster has brought a fortune card, this dive
         public List<int> draught = new List<int>();                             // round 897: divers served a sleeping draught at the night bell, this dive
         public bool carboyDusk;                                                 // round 898: the carboys' light has lain across the floor at dusk, this dive
         public Dictionary<int, int> callNear = new Dictionary<int, int>();      // round 920: diver -> looks at a switchboard

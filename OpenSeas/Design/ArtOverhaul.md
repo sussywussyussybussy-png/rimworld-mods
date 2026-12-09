@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 177 of 627.
+Done: 184 of 627.
 
 ### bonyfish (75)
 
@@ -140,7 +140,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_DiscoBallJelly
 - [x] Fish_Pit_WaferJelly
 - [x] Fish_Pit_PoleJelly
-- [ ] Fish_Pit_CarboyJelly
+- [x] Fish_Pit_CarboyJelly
 - [ ] Fish_Pit_TapeJelly
 - [ ] Fish_Pit_SheetMusicJelly
 - [ ] Fish_Pit_CordJelly
@@ -323,7 +323,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_RollerCrab
 - [x] Fish_Pit_SundaeCrab
 - [x] Fish_Pit_LatherCrab
-- [ ] Fish_Pit_PillCrab
+- [x] Fish_Pit_PillCrab
 - [ ] Fish_Pit_PinCrab
 - [ ] Fish_Pit_CornetCrab
 - [ ] Fish_Pit_JackCrab
@@ -375,7 +375,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_OrganistSnail
 - [x] Fish_Pit_SprinkleSnail
 - [x] Fish_Pit_WaxSnail
-- [ ] Fish_Pit_CoughDropSnail
+- [x] Fish_Pit_CoughDropSnail
 - [ ] Fish_Pit_ThimbleSnail
 - [ ] Fish_Pit_BenchSnail
 - [ ] Fish_Pit_BakeliteSnail
@@ -416,7 +416,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_SkateKeyCuttle
 - [x] Fish_Pit_ScoopCuttle
 - [x] Fish_Pit_QuiffCuttle
-- [ ] Fish_Pit_PestleCuttle
+- [x] Fish_Pit_PestleCuttle
 - [ ] Fish_Pit_ChalkCuttle
 - [ ] Fish_Pit_CymbalCuttle
 - [ ] Fish_Pit_LampCuttle
@@ -464,7 +464,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_CouplesSkateSquid
 - [x] Fish_Pit_BrainFreezeSquid
 - [x] Fish_Pit_StropSquid
-- [ ] Fish_Pit_LeechSquid
+- [x] Fish_Pit_LeechSquid
 - [ ] Fish_Pit_ShearsSquid
 - [ ] Fish_Pit_BatonSquid
 - [ ] Fish_Pit_DialSquid
@@ -652,7 +652,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_SpeedSkateShark
 - [x] Fish_Pit_KnickerbockerShark
 - [x] Fish_Pit_CutThroatShark
-- [ ] Fish_Pit_PoisonShark
+- [x] Fish_Pit_PoisonShark
 - [ ] Fish_Pit_NeedleShark
 - [ ] Fish_Pit_TubaShark
 - [ ] Fish_Pit_PartyLineShark
@@ -701,7 +701,7 @@ Done: 177 of 627.
 - [x] Fish_Pit_MirrorballWhale
 - [x] Fish_Pit_NeapolitanWhale
 - [x] Fish_Pit_HotTowelWhale
-- [ ] Fish_Pit_ApothecaryWhale
+- [x] Fish_Pit_ApothecaryWhale
 - [ ] Fish_Pit_BoltWhale
 - [ ] Fish_Pit_EuphoniumWhale
 - [ ] Fish_Pit_TrunkCallWhale

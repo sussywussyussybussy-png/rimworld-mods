@@ -4982,3 +4982,168 @@ def hot_towel_yak(p, side):
         for x, y in ((-0.12, -0.2), (0.14, 0.06), (0.0, -0.36)):
             p.line(path(lambda u: (x + 0.1 * u, y + 0.04 * math.sin(u * 6)), 10), steam, 14)
 make('Fish_Pit_HotTowelWhale', hot_towel_yak, 0.55)
+
+# ------------------------------------------------------------------ redesign 26 (9 Dec): the drowned chemist's shop
+def pill_hamster(p, side):
+    # a hamster: plump and golden with a white front, cheek pouches stuffed so full of little pills its face is twice as
+    # wide as the rest of it, small round ears, bright black eyes, a stub of a tail; stub feet
+    gold, white, pink = C('e0a050'), C('f8f2e8'), C('f0b0b8')
+    pills = [C('f080a0'), C('ffffff'), C('f8e060'), C('80c0f0')]
+    if side:
+        stubs(p, [(-0.16, 0.24), (0.14, 0.24)], [(-0.08, 0.23), (0.22, 0.23)], pink, (0.04, 0.04))
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.3 - e, 0.22 - e, 0, 80), lambda e: ell(0.24, 0.02, 0.2 - e, 0.2 - e)], gold,
+               lambda d, p: [p.line([(-0.2, 0.18), (0.2, 0.18)], white, 40, d)])
+        p.part(ell(0.26, 0.08, 0.13, 0.12), lit(gold, 0.15), lambda d, p: [p.dot(0.2 + 0.06 * (k % 3), 0.04 + 0.05 * (k // 3), 0.026, pills[k % 4], d) for k in range(6)], rim=0.03)
+        p.part(ell(0.18, -0.18, 0.05, 0.05), gold, lambda d, p: p.dot(0.18, -0.18, 0.025, pink, d), rim=0.03)
+        p.eye(0.32, -0.06, 0.022, C('1a1a1a'))
+        p.dot(0.44, 0.0, 0.016, C('d07080'))
+    else:
+        stubs(p, [(-0.18, -0.16), (0.18, -0.16), (-0.18, 0.12), (0.18, 0.12)], [], pink, (0.04, 0.04))
+        merged(p, [lambda e: ell(0, -0.06, 0.22 - e, 0.3 - e, 0, 80), lambda e: ell(0, 0.26, 0.15 - e, 0.14 - e)], gold)
+        for s in (-1, 1):
+            p.part(ell(s * 0.16, 0.24, 0.11, 0.1), lit(gold, 0.15), lambda d, p, s=s: [p.dot(s * (0.12 + 0.05 * (k % 2)), 0.2 + 0.05 * (k // 2), 0.025, pills[k % 4], d) for k in range(4)], rim=0.03)
+            p.part(ell(s * 0.1, 0.36, 0.045, 0.045), gold, lambda d, p, s=s: p.dot(s * 0.1, 0.36, 0.022, pink, d), rim=0.03)
+            p.eye(s * 0.06, 0.32, 0.018, C('1a1a1a'))
+        p.dot(0, 0.41, 0.016, C('d07080'))
+make('Fish_Pit_PillCrab', pill_hamster, 0.6)
+
+def carboy_lacewing(p, side):
+    # a lacewing: a slender pale green body, four great wings of clear green glass veined like lace, folded like a
+    # roof at rest or spread, round golden eyes, long fine feelers
+    body, wing, vein, eyec = C('a8e090'), C('90e0a0', 160), C('e0fff0'), C('f0c030')
+    if side:
+        p.part([(0.24, -0.02), (-0.7, -0.22), (-0.66, 0.0), (0.2, 0.04)], wing, lambda d, p: [p.line([(0.2, 0.0), (-0.66, -0.1 + k * 0.04)], vein, 4, d) for k in range(-2, 3)] + [p.line([(x, -0.2 + (x + 0.7) * 0.2), (x, 0.0)], vein, 4, d) for x in (-0.5, -0.3, -0.1, 0.1)], rim=0.02)
+        stubs(p, [(0.1, 0.1), (0.24, 0.1)], [(0.18, 0.1)], body, (0.025, 0.04))
+        p.part(tube([(-0.5, 0.04), (0.0, 0.04), (0.28, 0.02)], [0.04, 0.06, 0.05]), body, rim=0.02)
+        p.part(ell(0.34, 0.0, 0.06, 0.06), body, rim=0.02)
+        p.dot(0.37, -0.01, 0.035, eyec)
+        p.line(path(lambda u: (0.38 + 0.36 * u, -0.04 - 0.3 * math.sin(u * 1.4)), 10), body, 8)
+    else:
+        p.part(tube([(0, -0.5), (0, 0.0), (0, 0.24)], [0.04, 0.06, 0.05]), body, rim=0.02)
+        for s in (-1, 1):
+            for k in range(2):
+                cx = s * (0.07 + k * 0.05)
+                p.part(ell(cx, -0.26, 0.11, 0.5, s * 0.06), wing, lambda d, p, cx=cx: [p.line([(cx, 0.2), (cx + s * 0.02, -0.72)], vein, 4, d)] + [p.line([(cx - 0.09, yy), (cx + 0.09, yy - 0.02)], vein, 4, d) for yy in (0.08, -0.12, -0.32, -0.52)], rim=0.02)
+        p.part(ell(0, 0.3, 0.07, 0.06), body, rim=0.02)
+        for s in (-1, 1):
+            p.dot(s * 0.06, 0.32, 0.035, eyec)
+            p.line(path(lambda u: (s * (0.04 + 0.26 * u), 0.36 + 0.36 * math.sin(u * 1.3)), 10), body, 8)
+make('Fish_Pit_CarboyJelly', carboy_lacewing, 0.6)
+
+def cough_drop_dormouse(p, side):
+    # a hazel dormouse curled asleep: amber-gold all over like a honey-and-lemon cough drop, a cream throat, a furry
+    # tail wrapped round it, small round ears, closed sleepy eyes; tiny stub feet tucked in
+    amber, cream, tail, shine = C('e8a030'), C('f8e8c0'), C('d08a28'), C('fff0c0')
+    if side:
+        p.part(tube(path(lambda u: (-0.2 + 0.4 * math.cos(math.pi * (0.9 + u * 0.9)), 0.12 + 0.22 * math.sin(math.pi * (0.9 + u * 0.9))), 14), taper(14, 0.09, 0.07)), tail, rim=0.03)
+        stubs(p, [(0.0, 0.26)], [(0.1, 0.26)], C('f0c8b0'), (0.035, 0.035))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.3 - e, 0.24 - e, 0, 80), lambda e: ell(0.24, 0.02, 0.15 - e, 0.14 - e)], amber,
+               lambda d, p: [p.line([(-0.2, -0.12), (0.06, -0.18)], shine, 24, d)])
+        p.part(ell(0.18, -0.12, 0.05, 0.05), amber, rim=0.03)
+        p.line(ell(0.32, -0.02, 0.035, 0.02, 0, 10, 0.0, math.pi), C('3a2010'), 8)
+        p.dot(0.4, 0.04, 0.014, C('8a4a30'))
+    else:
+        p.part(tube(path(lambda u: (0.3 * math.cos(-0.5 - u * 2.8), -0.06 + 0.32 * math.sin(-0.5 - u * 2.8)), 16), taper(16, 0.09, 0.07)), tail, rim=0.03)
+        merged(p, [lambda e: ell(0, -0.04, 0.24 - e, 0.28 - e, 0, 80), lambda e: ell(0, 0.24, 0.14 - e, 0.13 - e)], amber,
+               lambda d, p: p.line([(-0.1, -0.2), (0.06, 0.0)], shine, 24, d))
+        for s in (-1, 1):
+            p.part(ell(s * 0.1, 0.3, 0.045, 0.045), amber, rim=0.03)
+            p.line(ell(s * 0.06, 0.3, 0.03, 0.018, 0, 10, 0.0, math.pi), C('3a2010'), 8)
+        p.dot(0, 0.37, 0.014, C('8a4a30'))
+make('Fish_Pit_CoughDropSnail', cough_drop_dormouse, 0.6)
+
+def leech_mongoose(p, side):
+    # a mongoose: long, low and quick, dark olive brown grizzled with grey, a pointed face, small round ears, bright
+    # red-brown eyes, a long tapering tail; stub legs
+    olive, grizz, dark, eyec = C('6a6448'), C('a8a488'), C('3a3628'), C('d0602a')
+    rnd = __import__('random').Random(2604)
+    gr = [(rnd.uniform(-0.4, 0.3), rnd.uniform(-0.1, 0.08)) for i in range(30)]
+    if side:
+        p.part(tube([(-0.4, 0.02), (-0.62, 0.06), (-0.84, 0.0)], [0.07, 0.05, 0.02]), olive, rim=0.03)
+        stubs(p, [(-0.28, 0.16), (0.18, 0.16)], [(-0.2, 0.15), (0.26, 0.15)], dark, (0.045, 0.05))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.38 - e, 0.13 - e, 0, 80), lambda e: ell(0.34, -0.03, 0.12 - e, 0.1 - e), lambda e: tube([(0.42, -0.02), (0.6, 0.02)], [0.07 - e, 0.025 - e])], olive,
+               lambda d, p: [p.line([(x, y), (x + 0.03, y + 0.02)], grizz, 6, d) for x, y in gr])
+        p.part(ell(0.28, -0.12, 0.04, 0.035), olive, rim=0.02)
+        p.eye(0.4, -0.06, 0.018, eyec)
+        p.dot(0.61, 0.02, 0.016, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.4), (0.06, -0.62), (0.0, -0.84)], [0.07, 0.05, 0.02]), olive, rim=0.03)
+        stubs(p, [(-0.12, -0.26), (0.12, -0.26), (-0.12, 0.16), (0.12, 0.16)], [], dark, (0.05, 0.045))
+        merged(p, [lambda e: ell(0, -0.06, 0.13 - e, 0.38 - e, 0, 80), lambda e: ell(0, 0.34, 0.1 - e, 0.12 - e), lambda e: tube([(0, 0.42), (0, 0.6)], [0.07 - e, 0.025 - e])], olive,
+               lambda d, p: [p.line([(y * 0.3, x), (y * 0.3 + 0.02, x + 0.03)], grizz, 6, d) for x, y in gr])
+        for s in (-1, 1):
+            p.part(ell(s * 0.09, 0.32, 0.035, 0.035), olive, rim=0.02)
+            p.eye(s * 0.05, 0.42, 0.015, eyec)
+        p.dot(0, 0.61, 0.015, C('1a1a1a'))
+make('Fish_Pit_LeechSquid', leech_mongoose, 0.55)
+
+def pestle_kiwi(p, side):
+    # a kiwi: round as a mortar and shaggy with brown hair-like feathers, no wings to speak of, a long pale curved bill
+    # like a pestle with whiskers at its root, small dark eyes; big stub feet
+    brown, streak, bill = C('8a6a4a'), C('5a4430'), C('e8dcc0')
+    rnd = __import__('random').Random(2605)
+    if side:
+        stubs(p, [(-0.06, 0.32), (0.12, 0.32)], [(0.04, 0.31)], C('a89a80'), (0.06, 0.06))
+        hair = [(rnd.uniform(-0.4, 0.2), rnd.uniform(-0.18, 0.24)) for i in range(40)]
+        merged(p, [lambda e: ell(-0.08, 0.06, 0.34 - e, 0.28 - e, 0, 80), lambda e: ell(0.22, -0.1, 0.12 - e, 0.11 - e)], brown,
+               lambda d, p: [p.line([(x, y), (x - 0.05, y + 0.05)], streak, 8, d) for x, y in hair])
+        p.line(path(lambda u: (0.32 + 0.4 * u, -0.08 + 0.12 * u * u), 10), bill, 24)
+        p.line([(0.3, -0.1), (0.4, -0.18)], C('3a3020'), 4); p.line([(0.3, -0.08), (0.42, -0.12)], C('3a3020'), 4)
+        p.eye(0.26, -0.12, 0.014, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.14, -0.02), (0.14, -0.02)], [], C('a89a80'), (0.07, 0.07))
+        hair = [(rnd.uniform(-0.24, 0.24), rnd.uniform(-0.38, 0.2)) for i in range(40)]
+        merged(p, [lambda e: ell(0, -0.08, 0.28 - e, 0.34 - e, 0, 80), lambda e: ell(0, 0.24, 0.11 - e, 0.11 - e)], brown,
+               lambda d, p: [p.line([(x, y), (x, y - 0.06)], streak, 8, d) for x, y in hair])
+        p.line([(0, 0.32), (0, 0.74)], bill, 24)
+        for s in (-1, 1): p.eye(s * 0.06, 0.28, 0.013, C('1a1a1a'))
+make('Fish_Pit_PestleCuttle', pestle_kiwi, 0.55)
+
+def poison_komodo(p, side):
+    # a komodo dragon: a monitor lizard as long as a boat, heavy and sprawling, scales bottle green mottled purple
+    # like a poison bottle, a long flat head, a yellow forked tongue, a thick tapering tail; stub legs splayed
+    green, purple, belly, tongue = C('2a5a3a'), C('6a3a7a'), C('6a8a5a'), C('f0d020')
+    rnd = __import__('random').Random(2606)
+    if side:
+        p.part(tube([(-0.36, 0.06), (-0.6, 0.1), (-0.86, 0.04)], [0.11, 0.07, 0.02]), green, lambda d, p: [p.dot(x, 0.08, 0.025, purple, d) for x in (-0.5, -0.64, -0.76)], rim=0.03)
+        stubs(p, [(-0.26, 0.2), (0.16, 0.2)], [(-0.18, 0.19), (0.24, 0.19)], green, (0.07, 0.05))
+        mot = [(rnd.uniform(-0.36, 0.3), rnd.uniform(-0.1, 0.06)) for i in range(16)]
+        merged(p, [lambda e: ell(-0.06, 0.04, 0.38 - e, 0.15 - e, 0, 80), lambda e: tube([(0.28, 0.0), (0.48, -0.02), (0.64, 0.02)], [0.1 - e, 0.08 - e, 0.05 - e])], green,
+               lambda d, p: [p.dot(x, y, 0.03, purple, d) for x, y in mot] + [p.line([(-0.36, 0.14), (0.4, 0.1)], belly, 24, d)])
+        p.line([(0.48, 0.04), (0.66, 0.04)], OL, 4)
+        p.line([(0.66, 0.04), (0.78, 0.06), (0.84, 0.03)], tongue, 8); p.line([(0.78, 0.06), (0.84, 0.09)], tongue, 8)
+        p.eye(0.5, -0.04, 0.016, C('d8a020'))
+    else:
+        p.part(tube([(0, -0.36), (0.08, -0.6), (0.0, -0.86)], [0.11, 0.07, 0.02]), green, rim=0.03)
+        stubs(p, [(-0.2, -0.22), (0.2, -0.22), (-0.2, 0.16), (0.2, 0.16)], [], green, (0.08, 0.05), [0.6, -0.6, -0.6, 0.6])
+        mot = [(rnd.uniform(-0.1, 0.1), rnd.uniform(-0.4, 0.3)) for i in range(18)]
+        merged(p, [lambda e: ell(0, -0.04, 0.15 - e, 0.38 - e, 0, 80), lambda e: tube([(0, 0.28), (0, 0.5), (0, 0.64)], [0.1 - e, 0.08 - e, 0.05 - e])], green,
+               lambda d, p: [p.dot(x, y, 0.03, purple, d) for x, y in mot])
+        p.line([(0, 0.66), (0, 0.76)], tongue, 8)
+        for s in (-1, 1):
+            p.line([(0, 0.76), (s * 0.04, 0.84)], tongue, 8)
+            p.eye(s * 0.06, 0.48, 0.014, C('d8a020'))
+make('Fish_Pit_PoisonShark', poison_komodo, 0.55)
+
+def apothecary_anteater(p, side):
+    # a giant anteater: shaggy grey, a broad black band edged white across the shoulders like an apothecary's apron,
+    # a long tapering nose, small ears and eyes, a great brush of a tail; stub legs, the front ones pale
+    grey, black, white, brush = C('9a9488'), C('1e1e20'), C('f0ece4'), C('6a645a')
+    if side:
+        p.part([(-0.38, -0.06), (-0.86, -0.3), (-0.9, -0.12), (-0.86, 0.06), (-0.4, 0.14)], brush,
+               lambda d, p: [p.line([(-0.42, y), (-0.86, y * 1.6 - 0.1)], dim(brush, 0.2), 8, d) for y in (-0.04, 0.02, 0.08)], rim=0.03)
+        stubs(p, [(-0.24, 0.24), (0.14, 0.24)], [(-0.16, 0.23), (0.22, 0.23)], white, (0.06, 0.06))
+        merged(p, [lambda e: ell(-0.1, 0.04, 0.34 - e, 0.2 - e, 0, 80), lambda e: tube([(0.2, -0.02), (0.46, 0.04), (0.76, 0.1)], [0.11 - e, 0.06 - e, 0.025 - e])], grey)
+        p.part([(0.24, -0.12), (0.04, 0.18), (-0.06, 0.18), (0.14, -0.14)], black, lambda d, p: p.line([(0.22, -0.12), (0.03, 0.18)], white, 14, d), rim=0.01)
+        p.part(ell(0.26, -0.1, 0.035, 0.03), grey, rim=0.02)
+        p.eye(0.36, 0.0, 0.012, C('1a1a1a'))
+    else:
+        p.part([(-0.12, -0.36), (-0.3, -0.86), (0.3, -0.86), (0.12, -0.36)], brush,
+               lambda d, p: [p.line([(x * 0.3, -0.4), (x, -0.84)], dim(brush, 0.2), 8, d) for x in (-0.2, 0.0, 0.2)], rim=0.03)
+        stubs(p, [(-0.2, -0.22), (0.2, -0.22), (-0.2, 0.12), (0.2, 0.12)], [], white, (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.08, 0.2 - e, 0.34 - e, 0, 80), lambda e: tube([(0, 0.22), (0, 0.48), (0, 0.78)], [0.11 - e, 0.06 - e, 0.025 - e])], grey)
+        for s in (-1, 1):
+            p.part([(s * 0.04, 0.24), (s * 0.2, -0.04), (s * 0.18, -0.12), (s * 0.02, 0.16)], black, lambda d, p, s=s: p.line([(s * 0.06, 0.24), (s * 0.21, -0.06)], white, 14, d), rim=0.01)
+            p.part(ell(s * 0.08, 0.26, 0.03, 0.03), grey, rim=0.02)
+            p.eye(s * 0.04, 0.34, 0.011, C('1a1a1a'))
+make('Fish_Pit_ApothecaryWhale', apothecary_anteater, 0.55)

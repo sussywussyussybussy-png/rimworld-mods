@@ -228,6 +228,13 @@ namespace OpenSeas
             { "Fish_Pit_StropSquid", Mend },                 // a colugo wraps its hurt ones in its skin
             { "Fish_Pit_QuiffCuttle", Ink },                 // a hoopoe smells dreadful
             { "Fish_Pit_CutThroatShark", Leech },            // a cut-throat bite bleeds and bleeds
+            // the drowned chemist's shop (redesign 26)
+            { "Fish_Pit_PillCrab", Brood },                  // its young come tumbling out
+            { "Fish_Pit_CarboyJelly", Dazzle },              // a lacewing flashes green
+            { "Fish_Pit_CoughDropSnail", Shy },              // a dormouse is gone into a drawer
+            { "Fish_Pit_LeechSquid", Curious },              // a mongoose comes to look at anyone new
+            { "Fish_Pit_PestleCuttle", Alarm },              // a kiwi shrieks
+            { "Fish_Pit_PoisonShark", Venom },               // a komodo's bite is venomous
         };
 
         public static int Of(Thing t)

@@ -22,7 +22,7 @@
 //    (within Reach) with a millstone crab within CrabReach, once a dive each (crabTurned), finds the crab has got its
 //    claws under the runner stone's edge and is turning it, round and round, the way it grinds everything it finds: so
 //    they tip in a second sack, and it counts like the first (PitLog.sacksGround). Not teeth (the chemist's pestle
-//    cuttle) and not a bad memory (its cough-drop snail): the crab only helps with the work. No new ErrorOnce.
+//    kiwi) and not a bad memory (its cough-drop dormouse): the crab only helps with the work. No new ErrorOnce.
 //  - A trickle (round 1034). A hopper cuttle within HopperReach of a standing diver, once a dive each diver
 //    (trickledBy), hangs over them the way it hangs over the stones and lets what it holds trickle out of it, a little
 //    meal at a time, steady as a hopper feeding a millstone: OS_PitTrickleFed for a while (hunger falls at less than

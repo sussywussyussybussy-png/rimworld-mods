@@ -30,7 +30,7 @@
 //    against anyone (a social memory that lowers their opinion of someone), once a dive each (butteredBy), watches it
 //    smooth itself over the butter-worker like the butter-hands smoothing a pat, and the worst of their grudges is
 //    smoothed over and gone; OS_PitThought_SmoothAsButter (+2). A diver with no grudge is passed by and can come
-//    back later. (The chemist's cough-drop snail clears a worry, never a grudge; this clears only a grudge.)
+//    back later. (The chemist's cough-drop dormouse clears a worry, never a grudge; this clears only a grudge.)
 //    ErrorOnce 81224333.
 //  - Milked dry (round 1076), the dairy's danger. The milkmaid shark, when it is hunting and not stunned, comes up
 //    alongside the nearest diver within MilkReach and milks them the way a milkmaid strips a cow, steady and patient,
