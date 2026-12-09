@@ -21,6 +21,7 @@ namespace OpenSeas
             { "Fish_Pit_BoxJelly", 0.5f }, { "Fish_Pit_ManOWar", 0.35f }, { "Fish_Pit_LionsMane", 0.2f },
             { "Fish_Pit_GhostNet", 0.15f }, { "Fish_Pit_RainJelly", 0.08f },
             { "Fish_Pit_BlueDragon", 0.25f },      // round 597: it keeps the stings of the blue buttons it eats
+            { "Fish_Pit_StarWhale", 0.1f },        // redesign 2: the star siphonophore's trailing threads
         };
         public const int Again = 1250;          // the same jelly, the same diver: not again for half an hour
         public const int TangleTicks = 300, CutOutTicks = 60;

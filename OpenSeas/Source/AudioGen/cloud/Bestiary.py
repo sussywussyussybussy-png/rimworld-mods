@@ -596,3 +596,148 @@ def dryer_bear(p, side):
         p.part(ell(0, 0.68, 0.09, 0.08), lit(fur, 0.1), rim=0.04)
         p.dot(0, 0.74, 0.035, nose)
 make('Fish_Pit_DryerSeal', dryer_bear, 0.5)
+
+# ------------------------------------------------------------------ redesign 2 (9 Dec): the fallen stars
+def comet_urchin(p, side):
+    # a night-blue sea urchin, its long gold-tipped spines all leaning one way like a comet's tail
+    body, spine, tip, glow = C('1e2a5a'), C('2e3c78'), C('f0c850'), C('c8e6ff')
+    rnd = __import__('random').Random(51)
+    cx, cy, r = (0.3, 0.05, 0.24) if side else (0.0, 0.3, 0.26)
+    sp = []
+    for i in range(34):
+        a = rnd.uniform(0, 2 * math.pi)
+        L = rnd.uniform(0.35, 0.75)
+        sx, sy = cx + r * 0.8 * math.cos(a), cy + r * 0.8 * math.sin(a)
+        # lean back, away from the head (side: to the left; top: upward)
+        if side: ex, ey = sx - L * (0.7 + 0.3 * abs(math.cos(a))), sy + L * 0.35 * math.sin(a)
+        else: ex, ey = sx + L * 0.35 * math.cos(a), sy - L * (0.7 + 0.3 * abs(math.sin(a)))
+        sp.append((sx, sy, ex, ey))
+    sp.sort(key=lambda s: -abs(s[2] - cx) - abs(s[3] - cy))
+    for sx, sy, ex, ey in sp:
+        p.line([(sx, sy), (ex, ey)], OL, 9)
+        p.line([(sx, sy), (ex, ey)], spine, 5)
+        p.line([((sx + 3 * ex) / 4, (sy + 3 * ey) / 4), (ex, ey)], tip, 5)
+    dots = [(cx + rnd.uniform(-r, r) * 0.7, cy + rnd.uniform(-r, r) * 0.7) for i in range(14)]
+    p.part(ell(cx, cy, r, r * (0.8 if side else 1.0)), body, lambda d, p: [p.dot(x, y, 0.014, tip, d) for x, y in dots], rim=0.04)
+    for i in range(5):
+        a = i * 2 * math.pi / 5
+        if not side: p.line([(cx, cy), (cx + r * 0.95 * math.cos(a), cy + r * 0.95 * math.sin(a))], lit(body, 0.25), 4)
+    p.shine(cx + 0.04, cy - 0.04, 0.025, glow)
+make('Fish_Pit_CometCrab', comet_urchin)
+
+def meteor_chiton(p, side):
+    # a chiton: eight overlapping plates of black pitted iron, a leathery girdle round them, glowing seams
+    plate, girdle, seam = C('2c2a2a'), C('5a4a3c'), C('ffb860')
+    rnd = __import__('random').Random(61)
+    if side:
+        p.part(spindle(-0.62, 0.62, lambda t: 0.04, lambda t: 0.06), girdle, rim=0.04)
+        for i in range(8):
+            x0 = -0.58 + i * 0.145
+            pts = [(x0, 0.02), (x0 + 0.02, -0.14 - 0.04 * math.sin((i + 0.5) / 8 * math.pi)), (x0 + 0.15, -0.16 - 0.04 * math.sin((i + 1) / 8 * math.pi)), (x0 + 0.17, 0.02)]
+            pits = [(x0 + rnd.uniform(0.03, 0.14), rnd.uniform(-0.12, -0.02)) for k in range(3)]
+            p.part(pts, plate, lambda d, p, pits=pits: [p.dot(x, y, 0.012, dim(plate, 0.4), d) for x, y in pits], rim=0.04)
+            if i: p.shine(x0 + 0.01, -0.06, 0.012, seam)
+    else:
+        def gdeco(d, p):
+            for i in range(60):
+                a = i * 2 * math.pi / 60
+                p.dot(0.3 * math.cos(a), 0.68 * math.sin(a), 0.012, lit(girdle, 0.2), d)
+        p.part(ell(0, 0, 0.33, 0.72), girdle, gdeco, rim=0.04)
+        for i in range(8):
+            y = -0.6 + i * 0.155
+            w = 0.24 * math.sin((i + 0.6) / 8.6 * math.pi) + 0.04
+            pts = [(-w, y + 0.13), (-w * 0.9, y), (0, y - 0.03), (w * 0.9, y), (w, y + 0.13), (0, y + 0.1)]
+            pits = [(rnd.uniform(-w * 0.7, w * 0.7), y + rnd.uniform(0.02, 0.09)) for k in range(4)]
+            p.part(pts, plate, lambda d, p, pits=pits: [p.dot(x, yy, 0.013, dim(plate, 0.4), d) for x, yy in pits], rim=0.04)
+            if i: p.shine(0, y, 0.014, seam)
+make('Fish_Pit_MeteorSnail', meteor_chiton)
+
+def star_siphonophore(p, side):
+    # a siphonophore: glassy swimming bells at the front, a long trailing rope of night-sky lights hung with threads
+    bell, rope, light = C('cfe0ff', 150), C('283a70'), [C('ffffff'), C('a8d0ff'), C('ffd870')]
+    rnd = __import__('random').Random(71)
+    if side:
+        sp = path(lambda u: (-0.92 + 1.5 * u, 0.12 * math.sin(u * math.pi * 2.5)), 40)
+    else:
+        sp = path(lambda u: (0.25 * math.sin(u * math.pi * 2.2), -0.92 + 1.5 * u), 40)
+    for i in range(2, 38, 3):
+        x, y = sp[i]
+        for k in range(2):
+            L = rnd.uniform(0.12, 0.3)
+            if side: pts = path(lambda u: (x - 0.05 * u + 0.02 * k, y + L * u), 6)
+            else: pts = path(lambda u: (x + (L * u if k else -L * u), y - 0.05 * u), 6)
+            p.line(pts, C('9ab8f0', 170), 2)
+    p.part(tube(sp, [0.035] * 40, True), rope, rim=0.04)
+    for i in range(1, 38, 2):
+        x, y = sp[i]
+        p.shine(x, y, rnd.uniform(0.012, 0.022), light[i % 3])
+    hx, hy = sp[-1]
+    for k in range(4):
+        if side: bx, by = hx + 0.08 + k * 0.08, hy + 0.04 * math.sin(k * 2)
+        else: bx, by = hx + 0.04 * math.sin(k * 2), hy + 0.08 + k * 0.08
+        p.part(ell(bx, by, 0.07, 0.06), bell, rim=0.03)
+        p.dot(bx, by, 0.02, C('e8f4ff'))
+make('Fish_Pit_StarWhale', star_siphonophore, 0.46)
+
+def nebula_ribbonworm(p, side):
+    # a long flat violet ribbon worm with constellation lights, its pale sticky proboscis shot out from the head
+    skin, edge, prob = C('4a2a7a'), C('7a54b0'), C('f0d8e8')
+    rnd = __import__('random').Random(81)
+    if side:
+        sp = path(lambda u: (-0.9 + 1.4 * u, 0.22 * math.sin(u * math.pi * 3.0) * (1 - 0.4 * u)), 60)
+    else:
+        sp = path(lambda u: (0.32 * math.sin(u * math.pi * 3.0) * (1 - 0.4 * u), -0.9 + 1.4 * u), 60)
+    rr = [0.02 + 0.045 * min(1.0, u * 4) for u in [i / 59.0 for i in range(60)]]
+    hx, hy = sp[-1]
+    if side: tip = path(lambda u: (hx + 0.38 * u, hy + 0.12 * math.sin(u * 5)), 14)
+    else: tip = path(lambda u: (hx + 0.1 * math.sin(u * 5), hy + 0.38 * u), 14)
+    p.part(tube(tip, taper(14, 0.035, 0.022)), prob, rim=0.04)
+    tx, ty = tip[-1]
+    p.line(path(lambda u: (tx + 0.05 * math.cos(u * 6), ty + 0.05 * math.sin(u * 6)), 12), OL, 13); p.line(path(lambda u: (tx + 0.05 * math.cos(u * 6), ty + 0.05 * math.sin(u * 6)), 12), prob, 8)
+    def deco(d, p):
+        p.line(sp, edge, 4, d)
+    p.part(tube(sp, rr), skin, deco, rim=0.04)
+    for i in range(4, 58, 3):
+        x, y = sp[i]
+        p.shine(x + rnd.uniform(-0.02, 0.02), y + rnd.uniform(-0.02, 0.02), 0.012, C('e8e0ff'))
+    if side: p.dot(hx - 0.02, hy - 0.02, 0.012, OL)
+    else:
+        for s in (-1, 1): p.dot(hx + s * 0.025, hy - 0.02, 0.01, OL)
+make('Fish_Pit_NebulaEel', nebula_ribbonworm)
+
+def constellation_basketstar(p, side):
+    # a broad black basket star: five arms branching and branching into curling tips, a white light at each tip
+    body, arm, light = C('1a1a24'), C('2a2a3a'), C('f4f4ff')
+    def branch(x, y, a, L, w, depth, out):
+        ex, ey = x + L * math.cos(a), y + L * math.sin(a)
+        out.append(((x, y), (ex, ey), w))
+        if depth == 0:
+            out.append(('tip', ex, ey)); return
+        for s in (-0.42, 0.42): branch(ex, ey, a + s, L * 0.72, w * 0.72, depth - 1, out)
+    segs = []
+    if side:
+        # from the side: a low disc with arms curling up off the floor
+        for k, a in enumerate((-2.6, -2.0, -1.2, -0.5)):
+            branch(-0.1 + 0.15 * k, 0.05, a, 0.2, 9, 3, segs)
+    else:
+        for k in range(5):
+            branch(0, 0, -math.pi / 2 + k * 2 * math.pi / 5, 0.2, 12, 3, segs)
+    for s in segs:
+        if s[0] == 'tip': continue
+        a, b, w = s
+        p.line([a, b], OL, w + 5)
+    for s in segs:
+        if s[0] == 'tip': continue
+        a, b, w = s
+        p.line([a, b], arm, w)
+    for s in segs:
+        if s[0] == 'tip':
+            p.line(path(lambda u: (s[1] + 0.03 * math.sin(u * 3), s[2] - 0.03 * (1 - math.cos(u * 3))), 6), arm, 4)
+            p.shine(s[1], s[2], 0.012, light)
+    if side: p.part(ell(0.18, 0.08, 0.3, 0.09), body, rim=0.04)
+    else:
+        p.part(ell(0, 0, 0.17, 0.17, bump=lambda t: 1 + 0.12 * math.cos(5 * t + math.pi / 2)), body, rim=0.04)
+        for k in range(5):
+            a = -math.pi / 2 + k * 2 * math.pi / 5
+            p.line([(0.04 * math.cos(a), 0.04 * math.sin(a)), (0.15 * math.cos(a), 0.15 * math.sin(a))], lit(body, 0.2), 4)
+make('Fish_Pit_Constellation', constellation_basketstar, 0.5)

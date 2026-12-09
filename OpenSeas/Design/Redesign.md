@@ -37,7 +37,7 @@ whale 44, eel 41, cuttle 36, squid 27, ray 20.
 7. Every text that names it: the floor's Pit*.cs (comments and messages), Cesspit.xml (thoughts, items, letters),
    SushiBar.cs and the rest (grep the old label).
 
-One floor a round, all seven. Compile, commit, push.
+One floor a round, all seven (a creature that is already its own animal, like the fallen stars' sea angel, is kept). Compile, commit, push.
 
 ## Ways (PitWays.cs)
 
@@ -57,12 +57,17 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - slipper lobster: ironing lobster (launderette)
 - sea snake: tumble sea snake (launderette)
 - bear: dryer bear (launderette)
+- sea urchin: comet urchin (fallen stars)
+- chiton: meteor chiton (fallen stars)
+- siphonophore: star siphonophore (fallen stars; the man o' war is the other)
+- ribbon worm: nebula ribbon worm (fallen stars)
+- basket star: constellation basket star (fallen stars)
 
-Fresh kinds still to use (each once to begin with): sea urchin, sand dollar, brittle star, basket star, sea lily, sea
-pen, sea squirt, sponge, anemone, coral polyp, siphonophore, pyrosome, comb jelly (as a chain), sea butterfly, sea
-hare, nudibranch, chiton, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, horseshoe crab, pistol
+Fresh kinds still to use (each once to begin with): sand dollar, brittle star, sea lily, sea
+pen, sea squirt, sponge, anemone, coral polyp, pyrosome, comb jelly (as a chain), sea butterfly, sea
+hare, nudibranch, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, horseshoe crab, pistol
 shrimp, cleaner shrimp, hermit crab (as a kind, not a crab), coconut crab, decorator crab, copepod, sea firefly
-(ostracod), amphipod, barnacle, goose barnacle, feather duster worm, fireworm, peanut worm, ribbon worm, arrow worm,
+(ostracod), amphipod, barnacle, goose barnacle, feather duster worm, fireworm, peanut worm, arrow worm,
 flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish, seahorse, pipefish, sea moth, frogfish, batfish, flying
 fish, mudskipper, pufferfish, boxfish, porcupinefish, triggerfish, sawfish, guitarfish, electric ray (one), stingray
 (one), wobbegong (one shark kind), walrus, sea lion, manatee, narwhal, porpoise, penguin, cormorant, marine iguana,
@@ -77,7 +82,7 @@ were already their own animal. The rare boss of a floor is the last name in its 
 
 Floors: 94. Templated (5 or more of the seven old classes): 47.
 
-- [ ] **the fallen stars** (Starfall): CometCrab (comet crab), SeaAngel (sea angel), MeteorSnail (meteor snail), StarWhale (star whale), NebulaEel (nebula eel), Constellation (constellation ray)
+- [x] **the fallen stars** (redesign 2, 9 Dec): comet urchin, sea angel (kept: already its own animal), meteor chiton, star siphonophore, nebula ribbon worm (the hunter), constellation basket star
 - [ ] **the salt cathedral** (Salt): Saltfin (saltfin), HaliteCrab (halite crab), SaltSunfish (salt sunfish), PillarEel (pillar eel), BrineShark (brine shark), CenserJelly (censer jelly), RoseRay (rose window ray)
 - [ ] **the lost property office** (Lost): Tagfish (tagfish), SockEel (odd-sock eel), ClerkCrab (clerk crab), MothJelly (moth jelly), NightPorter (night porter), WatchSnail (pocket-watch snail), UnclaimedWhale (unclaimed whale)
 - [ ] **the drowned bathhouse** (Bath): Soapfish (soapfish), LoofahCrab (loofah crab), TowelRay (towel ray), SteamEel (steam eel), ScaldShark (scald shark), PlugSnail (plug snail), BathMatron (bath matron)

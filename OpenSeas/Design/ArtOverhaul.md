@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 13 of 627.
+Done: 18 of 627.
 
 ### bonyfish (75)
 
@@ -195,8 +195,8 @@ Done: 13 of 627.
 - [ ] Fish_Pit_Kraken
 - [ ] Fish_Pit_PearlStar
 - [ ] Fish_Pit_Trilobite
-- [ ] Fish_Pit_CometCrab
-- [ ] Fish_Pit_StarWhale
+- [x] Fish_Pit_CometCrab (redesigned)
+- [x] Fish_Pit_StarWhale (redesigned)
 - [ ] Fish_Pit_BoneScorpion
 - [ ] Fish_Pit_MoonSpider
 - [ ] Fish_Pit_MawNewt
@@ -244,7 +244,7 @@ Done: 13 of 627.
 - [ ] Fish_Pit_MagmaWyrm
 - [ ] Fish_Pit_Basilosaurus
 - [ ] Fish_Pit_Oarfish
-- [ ] Fish_Pit_NebulaEel
+- [x] Fish_Pit_NebulaEel (redesigned)
 - [ ] Fish_Pit_StormEel
 - [ ] Fish_Pit_Bloodworm
 - [ ] Fish_Pit_HelmetEel
@@ -353,7 +353,7 @@ Done: 13 of 627.
 - [ ] Fish_Pit_ScalyFoot
 - [ ] Fish_Pit_GlassSnail
 - [ ] Fish_Pit_Cowrie
-- [ ] Fish_Pit_MeteorSnail
+- [x] Fish_Pit_MeteorSnail (redesigned)
 - [ ] Fish_Pit_PaperArgonaut
 - [ ] Fish_Pit_ClockworkSnail
 - [ ] Fish_Pit_WatchSnail
@@ -481,7 +481,7 @@ Done: 13 of 627.
 - [ ] Fish_Pit_Reflection
 - [ ] Fish_Pit_ObsidianRay
 - [ ] Fish_Pit_BrineSkater
-- [ ] Fish_Pit_Constellation
+- [x] Fish_Pit_Constellation (redesigned)
 - [ ] Fish_Pit_Batfish
 - [ ] Fish_Pit_GoldenManta
 - [ ] Fish_Pit_LookingGlassRay

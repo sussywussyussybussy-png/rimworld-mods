@@ -6189,8 +6189,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CometCrab</defName>
-    <label>comet crab</label>
-    <description>A deep blue crab with gold spots like stars. By day it picks over the fallen stars and the silver dust between them, eating the little lights.\n\nFound nowhere but the cesspit. Sweet, and the shell keeps a faint glow after cooking.</description>
+    <label>comet urchin</label>
+    <description>A sea urchin, night-blue and round as a fist, whose long spines are tipped with gold and all lean one way, streaming behind it like the tail of a comet as it creeps. By day it picks over the fallen stars and the silver dust between them on its tube feet, chewing the little lights off them with the five-toothed jaw underneath it that urchins carry, which is called a lantern. Grab one bare-handed and its spines go in.\n\nFound nowhere but the cesspit. Sweet orange roe inside, and the shell keeps a faint glow after cooking.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CometCrab</texPath>
     </graphicData>
@@ -6201,8 +6201,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StarWhale</defName>
-    <label>star whale</label>
-    <description>A whale the colour of the night sky, with small lights along its back like stars. It comes down among the fallen stars at night and moves from one to the next, slowly, as if looking for a particular one.\n\nFound nowhere but the cesspit. A whale's worth of meat that tastes of cold air; people who have eaten it do not forget.</description>
+    <label>star siphonophore</label>
+    <description>Not one animal but thousands, grown together into one long drifting chain, longer than any whale: a siphonophore, with a string of glassy swimming bells at the front and behind them a trailing rope of lights the colour of the night sky, white and pale blue and gold, hung with fine stinging threads. It comes down among the fallen stars at night and drifts from one to the next, slowly, as if looking for a particular one. A diver who swims through its threads is stung.\n\nFound nowhere but the cesspit. A great deal of meat, soft and cold, that tastes of cold air; people who have eaten it do not forget.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarWhale</texPath>
     </graphicData>
@@ -6789,8 +6789,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NebulaEel</defName>
-    <label>nebula eel</label>
-    <description>An eel the deep violet of the night sky, with lights along it like a constellation, that comes out among the fallen stars at night. Divers have followed its lights for a long way before they understood it was hunting them.\n\nFound nowhere but the cesspit.</description>
+    <label>nebula ribbon worm</label>
+    <description>A ribbon worm the deep violet of the night sky, flat and soft and longer than a boat, with small lights along it like a constellation, that comes out among the fallen stars at night. Divers have followed its lights a long way before they understood it was hunting them. It hunts as ribbon worms do: from its head it shoots out a long pale proboscis, sticky and poisonous, that wraps round whatever it catches and holds on while it is pulled in.\n\nFound nowhere but the cesspit. Bitter; the poison is in the skin, so skin it first.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NebulaEel</texPath>
     </graphicData>
@@ -7809,8 +7809,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MeteorSnail</defName>
-    <label>meteor snail</label>
-    <description>A snail that grows its shell out of the iron in the fallen stars, black and pitted like the stones themselves, with a faint glow in the whorl. By day it grazes the silver dust between the stars.\n\nFound nowhere but the cesspit. Little meat; the shell is iron, and a smith will take it.</description>
+    <label>meteor chiton</label>
+    <description>A chiton: a flat oval of eight overlapping plates, like a woodlouse made of armour, ringed by a leathery girdle. This one grows its plates out of the iron in the fallen stars, black and pitted like the stones themselves, with a faint glow in the seams between them, and its tongue is a ribbon of iron teeth, as every chiton's is, with which it rasps the silver dust off the stars by day. Struck, it clamps flat to the stone and lets its plates take the blows.\n\nFound nowhere but the cesspit. Little meat; the plates are iron, and a smith will take them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MeteorSnail</texPath>
     </graphicData>
@@ -7821,8 +7821,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Constellation</defName>
-    <label>constellation ray</label>
-    <description>A great black ray with white lights scattered across its back in patterns. Lying still at night on the fallen stars' dark floor, it is a piece of night sky; the patterns, people say, are of skies from before the moon.\n\nFound nowhere but the cesspit. Rich and dark; the lights in the skin go out one by one after it dies.</description>
+    <label>constellation basket star</label>
+    <description>A basket star, black and broad as a table, whose five arms branch and branch again into hundreds of fine curling tips, each tip with a white light at its end, so that spread out on the fallen stars' dark floor at night it is a piece of night sky, its lights in patterns that people say are of skies from before the moon. Caught, it lets go an arm and creeps away without it, as brittle stars do, and grows another.\n\nFound nowhere but the cesspit. Little meat, rich and dark; the lights go out one by one after it dies.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Constellation</texPath>
     </graphicData>

@@ -295,7 +295,7 @@ namespace OpenSeas
                 case "Fish_Pit_FeatherStar": return i == 0 ? "arms" : "arms";
                 case "Fish_Pit_Xiphactinus": return i == 0 ? "fangs" : "tail";
                 case "Fish_Pit_SeaAngel": return i == 0 ? "hooks" : "wings";
-                case "Fish_Pit_NebulaEel": return i == 0 ? "jaws" : "coils";
+                case "Fish_Pit_NebulaEel": return i == 0 ? "proboscis" : "coils";
                 case "Fish_Pit_Pilotfish": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_SpiderCrab": return i == 0 ? "claw" : "long legs";
                 case "Fish_Pit_DustBear": return i == 0 ? "round mouth" : "claws";
@@ -380,8 +380,8 @@ namespace OpenSeas
                 case "Fish_Pit_CrystalJelly": return i == 0 ? "threads" : "bell";
                 case "Fish_Pit_Cladoselache": return i == 0 ? "jaws" : "spines";
                 case "Fish_Pit_Leedsichthys": return i == 0 ? "mouth" : "tail";
-                case "Fish_Pit_MeteorSnail": return i == 0 ? "rasp" : "foot";
-                case "Fish_Pit_Constellation": return i == 0 ? "sting" : "wings";
+                case "Fish_Pit_MeteorSnail": return i == 0 ? "iron rasp" : "girdle";
+                case "Fish_Pit_Constellation": return i == 0 ? "arms" : "mouth";
                 case "Fish_Pit_Remora": return i == 0 ? "mouth" : "sucker";
                 case "Fish_Pit_BlackSwallower": return i == 0 ? "jaws" : "stomach";
                 case "Fish_Pit_CraterCrab": return i == 0 ? "claw" : "small claw";
@@ -833,8 +833,8 @@ namespace OpenSeas
                 case "Fish_Pit_CombJelly": return i == 0 ? "touch" : "touch";
                 case "Fish_Pit_Trilobite": return i == 0 ? "legs" : "legs";
                 case "Fish_Pit_Mosasaur": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_CometCrab": return i == 0 ? "claw" : "small claw";
-                case "Fish_Pit_StarWhale": return i == 0 ? "flukes" : "head";
+                case "Fish_Pit_CometCrab": return i == 0 ? "spines" : "lantern";
+                case "Fish_Pit_StarWhale": return i == 0 ? "stinging threads" : "bells";
                 case "Fish_Pit_BoneScorpion": return i == 0 ? "toothed claw" : "tail spike";
                 case "Fish_Pit_Leviathan": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonSpider": return i == 0 ? "proboscis" : "legs";

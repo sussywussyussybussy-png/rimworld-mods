@@ -6,7 +6,7 @@
 //  - the barnacle shark: one of the old harpoon guns' shafts still in its back, and the gun, rusted, on its line;
 //  - the wishing star: no thing at all, but whoever cuts it up makes a wish without meaning to, and it comes true
 //    (an inspiration, if one is to be had).
-// Round 586, three that are not rare: the meteor snail's iron shell (steel), the money cowrie's shell (a little
+// Round 586, three that are not rare: the meteor chiton's iron plates (steel), the money cowrie's shell (a little
 // silver) and the brass crab's helmet scrap (steel).
 // Round 602, roe: the asphalt sturgeon gives six jars of pitch caviar, and the egg mother ten of mother's roe: luxury
 // food eaten raw (a treat, and worth a great deal to traders).
@@ -90,7 +90,7 @@ namespace OpenSeas
                 // round 627: the key the turnkey crab carries, bent to fit a claw
                 case "Fish_Pit_Turnkey": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitAquarium.KeyDef), 1); break;
                 // round 586: not rare, but they leave something too
-                case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its shell is iron from the sky
+                case "Fish_Pit_MeteorSnail": Add(made, ThingDefOf.Steel, 4); break;       // its plates are iron from the sky
                 case "Fish_Pit_Cowrie": Add(made, ThingDefOf.Silver, 3); break;           // the money cowrie's shell, traded as coin
                 case "Fish_Pit_BrassCrab": Add(made, ThingDefOf.Steel, 3); break;         // old helmet scrap it wears
                 // round 602: roe

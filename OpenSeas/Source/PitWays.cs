@@ -51,12 +51,17 @@ namespace OpenSeas
         {
             // the drowned launderette (redesign round 1)
             { "Fish_Pit_OddSockCrab", Shed | Shy },          // a sock-shaped sea cucumber: leaves its sock behind
-            { "Fish_Pit_SudsJelly", Alarm | Brood },         // a soap-bubble raft of tiny snails
-            { "Fish_Pit_LintFish", Curious },                // a fluffy sea mouse (a bristle worm) that follows you about
-            { "Fish_Pit_SpinSquid", Ink | Grip },            // a whirligig nautilus
+            { "Fish_Pit_SudsJelly", Alarm | Brood },         // a ring of salps: scatters when hurt, its buds swim free
+            { "Fish_Pit_LintFish", Curious | Spines },       // a fluffy sea mouse (a bristle worm) that follows you about, and prickles
+            { "Fish_Pit_SpinSquid", Mend },                  // a spin dolphin: the others nurse a hurt one
             { "Fish_Pit_IroningRay", Scald | ShellUp },      // a flat hot slipper lobster
             { "Fish_Pit_TumbleShark", Grip | Numb },         // a sheet-white sea snake that wraps and rolls
-            { "Fish_Pit_DryerSeal", Mend },                  // a towel-fluffy sea otter
+            { "Fish_Pit_DryerSeal", Grip },                  // a cream bear that hugs and does not let go
+            // the fallen stars (redesign round 2); the sea angel was already its own animal
+            { "Fish_Pit_CometCrab", Spines },                // a comet-tailed sea urchin
+            { "Fish_Pit_MeteorSnail", ShellUp },             // an iron-plated chiton
+            { "Fish_Pit_NebulaEel", Grip | Venom },          // a ribbon worm with a sticky poisonous proboscis
+            { "Fish_Pit_Constellation", Shed },              // a basket star that lets go an arm
         };
 
         public static int Of(Thing t)
