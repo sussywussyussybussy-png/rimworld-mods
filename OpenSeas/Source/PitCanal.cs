@@ -11,6 +11,11 @@
 //    chamber fill, leans on the beam, and signs it out in the ledger. WorkJoy recreation and OS_PitThought_LetThrough
 //    (+3). The first boat the colony ever lets through, every gate on the flight swings open at once, as if the whole
 //    canal were moving again. ErrorOnce 81224358 (the tick hook in PitHunt).
+//  - Put your back into it (round 1101). By day a diver who comes within WindlassReach of a windlass crab, once a dive
+//    each (windlassBy), watches it turn and turn, slow and steady, never snatching at it, the way the lock-keepers
+//    wound the paddles and the navvies who dug the cut hauled up the spoil, and goes away with the swing of it:
+//    OS_PitBackIntoIt for a good while (MiningSpeed +0.25, in the hediff), long enough to bring home and dig with
+//    there. (The apiary's comb crab makes building quicker; this is the digging.) ErrorOnce 81224359.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -23,6 +28,8 @@ namespace OpenSeas
         public const string Key = "Canal", GateDef = "OS_PitFeature_LockGate", Floor = "OS_PitTowpath", WhaleDef = "Fish_Pit_PaintedWhale";
         public const float Reach = 2.5f, WorkJoy = 0.15f;
         public const int WorkLooks = 2;
+        public const string WindlassDef = "Fish_Pit_WindlassCrab", BackDef = "OS_PitBackIntoIt";
+        public const float WindlassReach = 1.9f;
 
         // "whose|what": the boat's name and its load, as it stands in the ledger
         public static readonly string[] Boats = {
@@ -53,6 +60,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Windlass(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.Windlass: " + e, 81224359); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
             if (def == null) return;
             List<Thing> gates = map.listerThings.ThingsOfDef(def);
@@ -69,6 +81,26 @@ namespace OpenSeas
                 mem.gateNear.Remove(p.thingIDNumber);
                 mem.boatThroughBy.Add(p.thingIDNumber);
                 LetThrough(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- put your back into it (round 1101)
+        static void Windlass(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(BackDef);
+            if (hd == null) return;
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.windlassBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, WindlassDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, WindlassReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.windlassBy.Add(p.thingIDNumber);
+                if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
+                MoteMaker.ThrowText(c.DrawPos, map, "*click, click, click*", 4f);
+                Messages.Message(p.LabelShort + " crouched by a windlass crab on the paddle gear of the drowned canal lock and watched it turn, and turn, slow and steady, the pawl clicking over the rack, never snatching at it and never stopping, the way the lock-keepers wound the paddles and the navvies who dug the cut hauled up the spoil. " + p.LabelShort + " has the swing of it now, and for a good while any digging they do will go quicker: put your back into it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

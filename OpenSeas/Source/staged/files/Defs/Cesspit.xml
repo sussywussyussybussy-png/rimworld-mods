@@ -23330,6 +23330,28 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </genSteps>
   </MapGeneratorDef>
   <!-- round 1100: the drowned canal lock (PitCanal) -->
+  <HediffDef>
+    <defName>OS_PitBackIntoIt</defName>
+    <label>put your back into it</label>
+    <description>This one watched a windlass crab in the drowned canal lock turn and turn, slow and steady, never snatching at it, the way the navvies who dug the cut hauled up the spoil, and has the swing of it: any digging they do goes quicker. It will wear off in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.64, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MiningSpeed>0.25</MiningSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_LockGate</defName>
     <label>drowned lock gates</label>
