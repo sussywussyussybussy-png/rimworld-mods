@@ -2314,8 +2314,8 @@ def dishes():
 CHECKPOINT_DISHES = [
     ('PlantBellSalad', 'bowl', (226, 236, 230), [('bells', (240, 196, 70)), ('ribbons', (150, 230, 230))], 1),
     ('PlantAnemoneSorbet', 'cup', (210, 220, 236), [('scoop', (246, 250, 255)), ('fronds', (190, 220, 250))], 2),
-    ('PlantFernRolls', 'slate', (70, 78, 86), [('rolls', (40, 40, 56)), ('dots', (150, 110, 90))], 3),
-    ('PlantLilyBroth', 'bowl', (232, 228, 214), [('broth', (236, 220, 170)), ('petals', (230, 170, 230)), ('pearls', (235, 240, 250))], 4),
+    ('PlantFernRolls', 'slate', (70, 78, 86), [('fernrolls', (24, 22, 30))], 3),          # items round 4: black ink-moss rolls, glowing fern tips, seared
+    ('PlantLilyBroth', 'bowl', (232, 228, 214), [('broth', (196, 222, 222)), ('petals', (252, 250, 242)), ('pearls', (200, 206, 218))], 4),   # items round 4: a clear broth, pale petals, silver pearls
     ('PlantLanternFritters', 'board', (176, 130, 84), [('fritters', (220, 170, 90)), ('glow', (150, 250, 200))], 5),
     ('GeneralChowder', 'bowl', (232, 228, 214), [('broth', (236, 222, 196)), ('chunks', (240, 160, 140)), ('fronds', (110, 170, 90))], 6),
     ('GeneralHandRolls', 'slate', (70, 78, 86), [('cones', (40, 44, 60)), ('dots', (240, 150, 140))], 7),
@@ -2374,6 +2374,14 @@ def checkpoint_dishes():
                 for j in range(4):
                     x = 24 + j * 22
                     d.ellipse([x, 54, x + 20, 80], fill=c, outline=OUTLINE, width=3); d.ellipse([x + 5, 60, x + 15, 74], fill=(120, 170, 90, 255))
+            elif kind == 'fernrolls':
+                for j in range(3):
+                    x = 20 + j * 30
+                    d.ellipse([x - 4, 48, x + 30, 86], fill=(255, 140, 50, 60))
+                    d.rounded_rectangle([x, 56, x + 26, 80], 8, fill=c, outline=OUTLINE, width=3)
+                    for k in range(2): d.line([(x + 6 + k * 10, 58), (x + 2 + k * 10, 78)], fill=(70, 50, 40, 255), width=2)
+                    d.arc([x + 6, 46, x + 22, 62], 60, 400, fill=(240, 120, 30, 255), width=5)
+                    d.ellipse([x + 12, 52, x + 17, 57], fill=(255, 220, 140, 255))
             elif kind == 'cones':
                 for j in range(3):
                     x = 22 + j * 30
