@@ -13029,8 +13029,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WindlassCrab</defName>
-    <label>windlass crab</label>
-    <description>A squat crab the black of old iron, worn to a dull grey in patches all over like a lock-keeper's windlass where the hands go, that sits on the paddle gear of the drowned canal lock by day and turns, and turns.\n\nFound nowhere but the cesspit. Firm and sweet. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>windlass bilby</label>
+    <description>A bilby, a small pouched digger, soft blue-grey with long pink rabbit's ears, a long pointed snout, and a tail black at the root and white at the tip held up like a flag; it digs with its strong front claws, slow and steady, round and round in a spiral, never snatching at it and never stopping, the way the navvies dug the cut and the lock-keepers wound the paddles, and the soil comes up behind it in a neat heap; a diver who watches one goes away with the swing of it. It keeps away from anything that comes near.\n\nFound nowhere but the cesspit. Lean and gamey. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindlassCrab</texPath>
     </graphicData>
@@ -13041,8 +13041,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SluiceJelly</defName>
-    <label>sluice jelly</label>
-    <description>A clear green jelly the colour of canal water with the light coming through it, trailing long pale threads that swirl round it like the water in a filling lock, that drifts in the chamber of the drowned canal lock by day.\n\nFound nowhere but the cesspit. Light and cool. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>sluice dipper</label>
+    <description>A dipper, a dumpy short-tailed songbird, dark chocolate-brown with a bright white bib, that bobs up and down on the stones of the lock chamber, curtseying, and then walks straight into the rush of an opened paddle and on along the bottom under it, and comes out shaking off the cold green water in a shower; a diver who comes too close is caught in it like standing under the paddle, and comes out gasping and wide awake. Startle one and it calls, a sharp zit, zit, and every dipper on the layer bobs and goes.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SluiceJelly</texPath>
     </graphicData>
@@ -13053,8 +13053,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PuddleSnail</defName>
-    <label>puddle snail</label>
-    <description>A snail with a smooth shell the blue-grey of puddling clay, the clay a canal is lined with to keep the water in, that creeps along the bed of the drowned canal lock by day, and where it has been there are no leaks.\n\nFound nowhere but the cesspit. Tender and earthy. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>puddle flamingo</label>
+    <description>A flamingo, a tall pale pink wading bird with a long curving neck and a heavy bent bill black at the tip, that stands in the clay of the drowned canal lock's bed caked blue-grey to the knees and builds its nest of clay piled up like a little chimney; it dabs the cool clay about with its bill, and where a diver has a bruise or a graze it dabs a poultice on, the old cure the boat people put on a horse's galls, and their hurts knit quicker. They tend to each other, and to their own hurt.\n\nFound nowhere but the cesspit. Lean and tough. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PuddleSnail</texPath>
     </graphicData>
@@ -13065,8 +13065,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LeggerEel</defName>
-    <label>legger eel</label>
-    <description>A long eel the black of a tunnel roof, banded with dull brick red, that swims on its back along the drowned canal at night, pushing itself along the walls the way the leggers walked the boats through the tunnels, lying on a plank and walking on the brickwork.\n\nFound nowhere but the cesspit. Firm and rich. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>legger stick insect</label>
+    <description>A stick insect, an insect as long as your arm and as thin as a twig, brick-red mottled black like old brickwork, with long thin legs and long feelers and little folded wings, that walks at night along the brick walls of the drowned canal lock, step after slow step, the way the leggers lay on their backs on a plank across the bow and walked the boats through the tunnels before there were engines; under its feet, and under the boots of any diver who lies back and walks with it, the bricks go smooth. Hurt one and it flashes hidden red wings at you.\n\nFound nowhere but the cesspit. Do not eat stick insects. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeggerEel</texPath>
     </graphicData>
@@ -13077,8 +13077,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TillerCuttle</defName>
-    <label>tiller cuttle</label>
-    <description>A cuttlefish the deep green of a narrowboat's cabin side, banded with red and cream like the paintwork, that hangs at the stern of the drowned boats in the canal lock at night, quite still, as if it had its hand on the tiller.\n\nFound nowhere but the cesspit. Mild and clean. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>tiller spider monkey</label>
+    <description>A spider monkey, a lanky, pot-bellied monkey all arms and legs, black with a pale face, and a long tail bare on the underside at the tip that grips like a fifth hand; it hangs at the stern of a drowned narrowboat at night with its tail curled round the tiller and its hands busy at the little cabin range below, steering and cooking at once, the way the boat women did with a hip against the tiller and the pot on the stove, and never a bump on the bank. It comes to look at anything new.\n\nFound nowhere but the cesspit. Lean, dark meat. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TillerCuttle</texPath>
     </graphicData>
@@ -13089,8 +13089,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PaddleShark</defName>
-    <label>paddle shark</label>
-    <description>A long shark the dark green-black of deep canal water, with a pale belly and fins tipped rust-red like old paddle gear, that hunts the drowned canal lock at night, and whoever it catches is dragged down into the rush of the sluice.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned canal lock, below the unbottom.</description>
+    <label>paddle shoebill</label>
+    <description>A shoebill, a huge slate-grey stork as tall as a child, with a pale staring eye and a vast bill shaped like a wooden clog with a sharp hook at the end, that stands stock-still for hours in the rush of an opened sluice at night and then lunges, all at once, and takes what it wants by the ankle and drags it down into the cold green roar, round and over, before it lets go. A diver who is wide awake to it kicks free.\n\nFound nowhere but the cesspit. Lean and tough. Found nowhere but the drowned canal lock, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaddleShark</texPath>
     </graphicData>
@@ -13101,8 +13101,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PaintedWhale</defName>
-    <label>painted whale</label>
-    <description>A vast whale the deep green of a narrowboat, cream underneath, and dotted all over, it seems, with little painted roses in red and white, like the cabin doors and the water cans of the boats, very rarely in the drowned canal lock, and the water in every pound rises when it passes, as if every gate had been opened at once.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned canal lock, very rarely, below the unbottom.</description>
+    <label>painted iguanodon</label>
+    <description>An iguanodon, a great plant-eating beast of the old world long gone, as long as a narrowboat, that walked on four legs or on two, with a horse's beak, a heavy tail, and a spike on each thumb; this one is deep green and cream all over, dotted with roses and diamonds as if it had been painted like the cabin doors of the boats; very rarely it comes up the flight of the drowned canal lock, and as it passes every gate swings open and the water in every pound rises.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned canal lock, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaintedWhale</texPath>
     </graphicData>
@@ -23429,7 +23429,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitSluiceDragged</defName>
     <label>dragged under</label>
-    <description>The paddle shark in the drowned canal lock dragged this one down into the rush of the sluice, round and over in the roar of an opened paddle, before it let them go. Choking, bruised and unsteady. It will pass.</description>
+    <description>The paddle shoebill in the drowned canal lock took this one by the ankle and dragged them down into the rush of the sluice, round and over in the roar of an opened paddle, before it let them go. Choking, bruised and unsteady. It will pass.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.35, 0.55, 0.45)</defaultLabelColor>
     <isBad>true</isBad>
@@ -23459,7 +23459,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitHipOnTheTiller</defName>
     <label>a hip on the tiller</label>
-    <description>This one watched a tiller cuttle in the drowned canal lock steer and cook at once, the way the boat women did, a hip against the tiller and the pot on the stove, and has the trick of it: anything they cook goes quicker. It will wear off in a while.</description>
+    <description>This one watched a tiller spider monkey in the drowned canal lock steer with its tail and cook with its hands at once, the way the boat women did, a hip against the tiller and the pot on the stove, and has the trick of it: anything they cook goes quicker. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.72, 0.3, 0.24)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23481,7 +23481,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitLeggedThrough</defName>
     <label>legged through</label>
-    <description>This one lay back beside a legger eel in the drowned canal lock and walked the brick wall of the chamber with it in the dark, the way the boats were legged through the tunnels, and the bricks went smooth under their boots: any stone they smooth goes quicker. It will wear off in a while.</description>
+    <description>This one lay back beside a legger stick insect in the drowned canal lock and walked the brick wall of the chamber with it in the dark, the way the boats were legged through the tunnels, and the bricks went smooth under their boots: any stone they smooth goes quicker. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.62, 0.32, 0.24)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23503,7 +23503,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitClayPoultice</defName>
     <label>clay poultice</label>
-    <description>A puddle snail in the drowned canal lock laid a cool poultice of blue-grey puddling clay on every bruise and graze this one had, the old cure the boat people put on a horse's galls: their hurts knit quicker. It will flake off in a while.</description>
+    <description>A puddle flamingo in the drowned canal lock dabbed a cool poultice of blue-grey puddling clay on every bruise and graze this one had, the old cure the boat people put on a horse's galls: their hurts knit quicker. It will flake off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.5, 0.56, 0.62)</defaultLabelColor>
     <isBad>false</isBad>
@@ -23529,7 +23529,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     <stages>
       <li>
         <label>bracing</label>
-        <description>A sluice jelly in the drowned canal lock caught me in its rush, cold and green, like standing under an opened paddle. I came out gasping and wide awake.</description>
+        <description>A sluice dipper in the drowned canal lock shook its cold green shower all over me, like standing under an opened paddle. I came out gasping and wide awake.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -23537,7 +23537,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <HediffDef>
     <defName>OS_PitBackIntoIt</defName>
     <label>put your back into it</label>
-    <description>This one watched a windlass crab in the drowned canal lock turn and turn, slow and steady, never snatching at it, the way the navvies who dug the cut hauled up the spoil, and has the swing of it: any digging they do goes quicker. It will wear off in a while.</description>
+    <description>This one watched a windlass bilby in the drowned canal lock dig, round and round, slow and steady, never snatching at it, the way the navvies who dug the cut hauled up the spoil, and has the swing of it: any digging they do goes quicker. It will wear off in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.62, 0.64, 0.7)</defaultLabelColor>
     <isBad>false</isBad>

@@ -3,56 +3,58 @@
 // paddle gear with its rack and pawl, the windlass on its hook by the cottage door, the lock-keeper's ledger on the
 // sill, a floor of towpath cobbles (OS_PitTowpath), and at the lock gates (OS_PitFeature_LockGate), waiting in the
 // pound above, sixteen narrowboats that were never let through, each with its name painted on the cabin side and its
-// load under a sheet, entered in the ledger and never signed out. By day windlass crabs, sluice jellies and puddle
-// snails; at night legger eels, tiller cuttles, and the paddle shark, which hunts. Very rarely the painted whale.
+// load under a sheet, entered in the ledger and never signed out. By day windlass bilbies, sluice dippers and puddle
+// flamingos; at night legger stick insects, tiller spider monkeys, and the paddle shoebill, which hunts. Very rarely the
+// painted iguanodon.
+// Redesign 47 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - LET THROUGH (round 1100). A diver who stands at the lock gates (within Reach) WorkLooks looks, once a dive each
 //    (boatThroughBy), reads one of Boats in the ledger, one the colony has not let through yet if any
 //    (PitLog.boatsThrough), and works it through the lock at last: shuts the gates behind it, winds the paddles, lets the
 //    chamber fill, leans on the beam, and signs it out in the ledger. WorkJoy recreation and OS_PitThought_LetThrough
 //    (+3). The first boat the colony ever lets through, every gate on the flight swings open at once, as if the whole
 //    canal were moving again. ErrorOnce 81224358 (the tick hook in PitHunt).
-//  - Put your back into it (round 1101). By day a diver who comes within WindlassReach of a windlass crab, once a dive
-//    each (windlassBy), watches it turn and turn, slow and steady, never snatching at it, the way the lock-keepers
+//  - Put your back into it (round 1101). By day a diver who comes within WindlassReach of a windlass bilby, once a dive
+//    each (windlassBy), watches it dig, round and round, slow and steady, never snatching at it, the way the lock-keepers
 //    wound the paddles and the navvies who dug the cut hauled up the spoil, and goes away with the swing of it:
 //    OS_PitBackIntoIt for a good while (MiningSpeed +0.25, in the hediff), long enough to bring home and dig with
 //    there. (The apiary's comb hamerkop makes building quicker; this is the digging.) ErrorOnce 81224359.
-//  - Bracing (round 1102). By day a diver who comes within SluiceReach of a sluice jelly, once a dive each (bracedBy),
-//    is caught in the cold green rush that streams off it, like standing under an opened paddle, and comes out of it
+//  - Bracing (round 1102). By day a diver who comes within SluiceReach of a sluice dipper, once a dive each (bracedBy),
+//    is caught in the cold green shower it shakes off, like standing under an opened paddle, and comes out of it
 //    gasping and wide awake: SluiceRest rest at once, and OS_PitThought_Braced (+2, half a day). ErrorOnce 81224360.
-//  - Puddled (round 1103). By day a diver who comes within PuddleReach of a puddle snail, once a dive each
-//    (puddledBy), has it creep over every bruise and graze they have and lay on a cool poultice of blue-grey puddling
+//  - Puddled (round 1103). By day a diver who comes within PuddleReach of a puddle flamingo, once a dive each
+//    (puddledBy), has it dab every bruise and graze they have with a cool poultice of blue-grey puddling
 //    clay, the clay a canal is lined with to keep the water in, the old cure the boat people used on a horse's
 //    galls: OS_PitClayPoultice for a good while (InjuryHealingFactor +0.3, in the hediff), and their wounds knit
 //    quicker. (Bleeding less was the hospital's; a temperature coat was the pottery's; this is the healing.)
 //    ErrorOnce 81224361.
-//  - Legged through (round 1104). At night a diver who comes within LeggerReach of a legger eel, once a dive each
+//  - Legged through (round 1104). At night a diver who comes within LeggerReach of a legger stick insect, once a dive each
 //    (leggedBy), lies back beside it the way the leggers lay on a plank across the bow, and walks with it along the
 //    brick wall of the chamber in the dark, step after step, the way the boats were legged through the tunnels; and
 //    the wall under their boots goes smooth, as the tunnel walls did under a hundred years of leggers: they come away
 //    with the feel of it, OS_PitLeggedThrough for a good while (SmoothingSpeed +0.4, in the hediff), and any stone they
 //    smooth at home goes quicker. ErrorOnce 81224362.
-//  - A hip on the tiller (round 1105). At night a diver who comes within TillerReach of a tiller cuttle, once a dive
-//    each (steeredBy), finds it hanging at the stern of a drowned boat with one arm on the tiller and the rest busy at
+//  - A hip on the tiller (round 1105). At night a diver who comes within TillerReach of a tiller spider monkey, once a dive
+//    each (steeredBy), finds it hanging at the stern of a drowned boat with its tail on the tiller and its hands busy at
 //    the little cabin range, steering and cooking at once, the way the boat women did, with a hip against the tiller
 //    and the pot on the stove and never a bump on the bank: they pick up the trick of doing two things at once in a
 //    small space, OS_PitHipOnTheTiller for a good while (CookSpeed +0.3, in the hediff). ErrorOnce 81224363.
-//  - Dragged under (round 1106). A hunting paddle shark that comes within DragReach of a diver drags them down into the
+//  - Dragged under (round 1106). A hunting paddle shoebill that comes within DragReach of a diver drags them down into the
 //    rush of the sluice, round and over in the cold green roar of an opened paddle: OS_PitSluiceDragged for a while
 //    (breathing and moving down, a little pain), and it does not come back to them for DragCool ticks (draggedAt, per
-//    shark). A diver braced by a sluice jelly that dive (bracedBy, round 1102) is wide awake to it and kicks free.
+//    bird). A diver braced by a sluice dipper that dive (bracedBy, round 1102) is wide awake to it and kicks free.
 //    ErrorOnce 81224364.
 //  - The keeper's horn (round 1107). At OpenHour (nine in the morning), once a dive (lockOpened), if any awake diver is
 //    within OpenReach of the lock gates: somewhere up the flight the lock-keeper's horn sounds for the lock opening,
 //    and they work the first boat of the day through together, all hands on the beams. Every diver there: OpenJoy
 //    recreation, anyone dragged under shakes it off (OS_PitSluiceDragged gone), OS_PitThought_KeepersHorn (+3); one
 //    more boat goes through for the log (PitLog.boatsThrough); and the paddles are wound shut for the day, so every
-//    paddle shark on the layer has no rush to drag anyone into and stops hunting. ErrorOnce 81224365.
-//  - The painted whale (round 1108). The first time in a dive a standing diver comes within WhaleReach of it
+//    paddle shoebill on the layer has no rush to drag anyone into and stops hunting. ErrorOnce 81224365.
+//  - The painted iguanodon (round 1108). The first time in a dive a standing diver comes within WhaleReach of it
 //    (paintedSeen), it comes up the flight, deep green and cream and dotted with painted roses, and as it passes every
 //    gate on the flight swings open at once and the water in every pound rises; every colonist on the layer works a
 //    boat through on the rising water (one for the log each, PitLog.boatsThrough, a new one if any are left;
 //    boatThroughBy, so the gates' own boat is theirs already this dive), WorkJoy recreation, OS_PitThought_LetThrough,
-//    and anyone dragged under is lifted clear (OS_PitSluiceDragged gone). The paddle sharks are carried off up the cut
+//    and anyone dragged under is lifted clear (OS_PitSluiceDragged gone). The paddle shoebills are carried off up the cut
 //    on the rising water and stop hunting. ErrorOnce 81224366.
 //  - THE LAST BOAT (round 1109, the finale). Once the colony has let every one of Boats through (PitLog.boatsThrough),
 //    the next time divers are on the layer the boat that was in the chamber on the night the water came, with the gates
@@ -187,8 +189,8 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.windlassBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
-                MoteMaker.ThrowText(c.DrawPos, map, "*click, click, click*", 4f);
-                Messages.Message(p.LabelShort + " crouched by a windlass crab on the paddle gear of the drowned canal lock and watched it turn, and turn, slow and steady, the pawl clicking over the rack, never snatching at it and never stopping, the way the lock-keepers wound the paddles and the navvies who dug the cut hauled up the spoil. " + p.LabelShort + " has the swing of it now, and for a good while any digging they do will go quicker: put your back into it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(c.DrawPos, map, "*scrape, scrape, scrape*", 4f);
+                Messages.Message(p.LabelShort + " crouched by a windlass bilby digging under the paddle gear of the drowned canal lock and watched it dig, round and round, slow and steady, the soil coming up behind it, never snatching at it and never stopping, the way the lock-keepers wound the paddles and the navvies who dug the cut hauled up the spoil. " + p.LabelShort + " has the swing of it now, and for a good while any digging they do will go quicker: put your back into it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -207,7 +209,7 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += SluiceRest;
                 PitThoughts.Give(p, "OS_PitThought_Braced");
                 MoteMaker.ThrowText(j.DrawPos, map, "*whoosh*", 4f);
-                Messages.Message(p.LabelShort + " came too close to a sluice jelly in the chamber of the drowned canal lock and was caught in the cold green rush that streams off it, like standing right under a paddle as it is wound open, and came out of it gasping, and laughing, and wide awake.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " came too close to a sluice dipper as it came bobbing out from under the rush of the sluice in the drowned canal lock, and was caught in the cold green shower it shook off, like standing right under a paddle as it is wound open, and came out of it gasping, and laughing, and wide awake.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -226,8 +228,8 @@ namespace OpenSeas
                 if (s == null) continue;
                 mem.puddledBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
-                MoteMaker.ThrowText(s.DrawPos, map, "*squelch*", 4f);
-                Messages.Message("A puddle snail crept up over " + p.LabelShort + " on the bed of the drowned canal lock, slow and thorough, and wherever there was a bruise or a graze it stopped and laid on a cool poultice of blue-grey puddling clay, the clay a canal is lined with to keep the water in, the old cure the boat people put on a horse's galls. For a good while " + p.LabelShort + "'s hurts will knit quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                MoteMaker.ThrowText(s.DrawPos, map, "*dab, dab*", 4f);
+                Messages.Message("A puddle flamingo stalked up to " + p.LabelShort + " on the bed of the drowned canal lock, caked to the knees, and wherever there was a bruise or a graze it dabbed on with its bill a cool poultice of blue-grey puddling clay, the clay a canal is lined with to keep the water in, the old cure the boat people put on a horse's galls. For a good while " + p.LabelShort + "'s hurts will knit quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -247,7 +249,7 @@ namespace OpenSeas
                 mem.leggedBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(e.DrawPos, map, "*step, step, step*", 4f);
-                Messages.Message(p.LabelShort + " lay back beside a legger eel in the dark of the drowned canal lock, the way the leggers lay on a plank across the bow, and walked with it along the brick wall of the chamber, step after step on their back, the way the boats were legged through the tunnels before there were engines. Under their boots the bricks went smooth, as the tunnel walls did under a hundred years of leggers, and " + p.LabelShort + " has the feel of it now: any stone they smooth will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " lay back beside a legger stick insect in the dark of the drowned canal lock, the way the leggers lay on a plank across the bow, and walked with it along the brick wall of the chamber, step for its slow step, step after step on their back, the way the boats were legged through the tunnels before there were engines. Under their boots the bricks went smooth, as the tunnel walls did under a hundred years of leggers, and " + p.LabelShort + " has the feel of it now: any stone they smooth will go quicker for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -267,7 +269,7 @@ namespace OpenSeas
                 mem.steeredBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
-                Messages.Message(p.LabelShort + " found a tiller cuttle at the stern of a drowned narrowboat in the canal lock, one arm on the tiller and the rest busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found a tiller spider monkey at the stern of a drowned narrowboat in the canal lock, its tail curled round the tiller and its hands busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -304,7 +306,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*a horn, up the flight*", 6f);
-            Find.LetterStack.ReceiveLetter("The last boat", col + " has let every boat in the lock-keeper's ledger through the drowned canal lock now, from " + Whose(0) + ", with " + ForWhat(0) + ", to " + Whose(Boats.Length - 2) + ", with " + ForWhat(Boats.Length - 2) + ", and signed every one of them out, through at last, late as it was.\n\nAll but one, it seemed: the boat that was in the chamber on the night the water came, with the gates shut behind it and the paddles half wound, waiting for the water to rise. When " + names.ToCommaList(true) + " came down, it had been worked through in the night by nobody: the paddles wound up, the chamber filled, the top gate open, and the boat gone on up the cut, and in the ledger on the sill, signed out at last in the keeper's careful hand, was " + col + ". Hung on the end of the balance beam was the lock-keeper's brass horn.\n\nThe paddle shark lay still on the bottom of the empty chamber and did not hunt anyone. Every gate on the flight swung shut, slow and heavy, one after another, all the way up. And the canal went quiet for good, and " + by.LabelShort + " took the horn down off the beam and brought it up.\n\nAt home, every morning at nine, the hour the lock opened, it sounds by itself for the start of the working day.\n\nThe lock is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last boat", col + " has let every boat in the lock-keeper's ledger through the drowned canal lock now, from " + Whose(0) + ", with " + ForWhat(0) + ", to " + Whose(Boats.Length - 2) + ", with " + ForWhat(Boats.Length - 2) + ", and signed every one of them out, through at last, late as it was.\n\nAll but one, it seemed: the boat that was in the chamber on the night the water came, with the gates shut behind it and the paddles half wound, waiting for the water to rise. When " + names.ToCommaList(true) + " came down, it had been worked through in the night by nobody: the paddles wound up, the chamber filled, the top gate open, and the boat gone on up the cut, and in the ledger on the sill, signed out at last in the keeper's careful hand, was " + col + ". Hung on the end of the balance beam was the lock-keeper's brass horn.\n\nThe paddle shoebill stood still on the bottom of the empty chamber and did not hunt anyone. Every gate on the flight swung shut, slow and heavy, one after another, all the way up. And the canal went quiet for good, and " + by.LabelShort + " took the horn down off the beam and brought it up.\n\nAt home, every morning at nine, the hour the lock opened, it sounds by itself for the start of the working day.\n\nThe lock is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -316,7 +318,7 @@ namespace OpenSeas
             return log != null && log.canalClosed;
         }
 
-        // ---------------------------------------------------------------- the painted whale (round 1108)
+        // ---------------------------------------------------------------- the painted iguanodon (round 1108)
         static void PaintedWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -352,7 +354,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*carried off up the cut*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*every gate on the flight swings open*", 6f);
-                Messages.Message("The painted whale came up the flight of the drowned canal lock, vast and deep green and cream, dotted all over with painted roses like the cabin doors of the boats, and as it passed every gate on the flight swung open at once and the water in every pound rose, slow and green and full of light. Everyone down there worked a boat through on the rising water: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + (off > 0 ? " And the paddle shark was carried off up the cut on the rising water, and has stopped hunting." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The painted iguanodon came up the flight of the drowned canal lock, vast and deep green and cream, dotted all over with painted roses like the cabin doors of the boats, and as it passed every gate on the flight swung open at once and the water in every pound rose, slow and green and full of light. Everyone down there worked a boat through on the rising water: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + (off > 0 ? " And the paddle shoebill was carried off up the cut on the rising water, and has stopped hunting." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -390,7 +392,7 @@ namespace OpenSeas
             }
             Thing at = Near(gates, hands[0].Position, OpenReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*a horn, up the flight*", 5f);
-            Messages.Message("Nine in the morning in the drowned canal lock, and somewhere up the flight the lock-keeper's horn sounded for the lock opening, long and low, the way it did every morning, and " + names.ToCommaList(true) + " worked the first boat of the day through together, all hands on the beams: " + Whose(i) + ", with " + ForWhat(i) + ", signed out in the ledger at last." + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + " Anyone still choking from the sluice got their breath back on the beam. And when the boat was through they wound the paddles shut for the day" + (off > 0 ? ", and the paddle shark, with no rush to drag anyone into, sank to the bottom of the chamber and has stopped hunting." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Nine in the morning in the drowned canal lock, and somewhere up the flight the lock-keeper's horn sounded for the lock opening, long and low, the way it did every morning, and " + names.ToCommaList(true) + " worked the first boat of the day through together, all hands on the beams: " + Whose(i) + ", with " + ForWhat(i) + ", signed out in the ledger at last." + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + " Anyone still choking from the sluice got their breath back on the beam. And when the boat was through they wound the paddles shut for the day" + (off > 0 ? ", and the paddle shoebill, with no rush to drag anyone into, folded its neck and stood on the bottom of the chamber and has stopped hunting." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- dragged under (round 1106)
@@ -422,14 +424,14 @@ namespace OpenSeas
                 if (mem.bracedBy.Contains(d.thingIDNumber))
                 {
                     MoteMaker.ThrowText(d.DrawPos, map, "*kicks free*", 4f);
-                    Messages.Message("The paddle shark came out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle to drag them down into the rush of the sluice, but " + d.LabelShort + " was wide awake to it, braced by a sluice jelly's cold rush earlier, and kicked free before it could pull them under. The paddle shark turned away into the dark.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message("The paddle shoebill lunged out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle in its great bill to drag them down into the rush of the sluice, but " + d.LabelShort + " was wide awake to it, braced by a sluice dipper's cold shower earlier, and kicked free before it could pull them under. The paddle shoebill went back to standing still in the dark.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
                     continue;
                 }
                 Hediff old = d.health.hediffSet.GetFirstHediffOfDef(dragged);
                 if (old != null) d.health.RemoveHediff(old);
                 d.health.AddHediff(dragged);
                 MoteMaker.ThrowText(d.DrawPos, map, "*dragged under*", 4f);
-                Messages.Message("The paddle shark came out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle and dragged them down into the rush of the sluice, round and over in the cold green roar of an opened paddle, before it let them go. They came up choking and bruised and hardly able to stand. (A diver braced by a sluice jelly that dive would have kicked free.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The paddle shoebill lunged out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle in its great bill and dragged them down into the rush of the sluice, round and over in the cold green roar of an opened paddle, before it let them go. They came up choking and bruised and hardly able to stand. (A diver braced by a sluice dipper's shower that dive would have kicked free.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
         }
 

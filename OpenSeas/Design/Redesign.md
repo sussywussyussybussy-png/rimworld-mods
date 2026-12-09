@@ -379,6 +379,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - budgerigar (a grass parrot; the kea and cockatoo are the other parrots, different bodies): swarm budgerigar (apiary)
 - honey buzzard (a hive-raiding hawk): queen honey buzzard (apiary)
 - mammoth (the woolly one; the lollipop elephant and deinotherium are the other proboscideans, different bodies): hive mammoth (apiary)
+- bilby (a pouched digger): windlass bilby (canal)
+- dipper (a songbird that walks under water): sluice dipper (canal)
+- flamingo: puddle flamingo (canal)
+- stick insect (a twig phasmid; the proof leaf insect is the flat leaf one): legger stick insect (canal)
+- spider monkey (a gripping-tailed monkey): tiller spider monkey (canal)
+- shoebill (a huge clog-billed stork): paddle shoebill (canal)
+- iguanodon (a thumb-spiked plant-eating dinosaur): painted iguanodon (canal)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -450,7 +457,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned dairy** (redesign 44): churn bustard (Dazzle), cream skylark (Alarm), curd porcupine (Spines), whey tadpole (Shy), butter squirrel (Mend), milkmaid assassin bug (Leech), herd aurochs (rare)
 - [x] **the drowned ropewalk** (redesign 45): hemp prairie dog (Alarm), twine opossum (Shy), oakum ovenbird (ShellUp), hawser muskox (Mend), knot raven (Curious), ropemaker python (Grip), bell triceratops (rare)
 - [x] **the drowned apiary** (redesign 46): comb hamerkop (Curious), smoke chimney swift (Ink), propolis honey possum (Shy), drone hummingbird (Dazzle), swarm budgerigar (Alarm), queen honey buzzard (Venom: the hive's stings), hive mammoth (rare)
-- [ ] **the drowned canal lock** (Canal): WindlassCrab (windlass crab), SluiceJelly (sluice jelly), PuddleSnail (puddle snail), LeggerEel (legger eel), TillerCuttle (tiller cuttle), PaddleShark (paddle shark), PaintedWhale (painted whale)
+- [x] **the drowned canal lock** (redesign 47): windlass bilby (Shy), sluice dipper (Alarm), puddle flamingo (Mend), legger stick insect (Dazzle), tiller spider monkey (Curious), paddle shoebill (Grip), painted iguanodon (rare)
 - [ ] **the drowned pigeon loft** (Loft): GritCrab (grit crab), DownJelly (down jelly), RingSnail (ring snail), CooingEel (cooing eel), BasketCuttle (basket cuttle), PeregrineShark (peregrine shark), HomingWhale (homing whale)
 
 Floors already mixed (fewer than 5 of the old classes), checked last for single look-alikes:

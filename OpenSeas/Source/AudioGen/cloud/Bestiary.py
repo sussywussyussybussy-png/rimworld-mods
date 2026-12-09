@@ -8502,3 +8502,155 @@ def hive_mammoth(p, side):
             p.part(ell(s * 0.14, 0.34, 0.04, 0.05), deep, rim=0.01)
             p.eye(s * 0.07, 0.42, 0.012, C('1a1a1a'))
 make('Fish_Pit_HiveWhale', hive_mammoth, 0.65)
+
+# ------------------------------------------------------------------ redesign 47 (9 Dec): the drowned canal lock
+def windlass_bilby(p, side):
+    # a bilby: soft blue-grey, long pink rabbit's ears, a long pointed snout, a tail black at the root and white at the
+    # tip held up like a flag; strong front stubs; a little heap of dug soil
+    grey, belly, ear, black, white, soil = C('8a94a4'), C('e0dcd4'), C('e0a8a8'), C('1e1e1e'), C('f4f4f0'), C('7a5a3a')
+    if side:
+        p.part(ell(0.36, 0.14, 0.1, 0.05), soil, rim=0.01)
+        p.part(tube([(-0.16, 0.02), (-0.28, -0.06), (-0.34, -0.16)], [0.025, 0.02, 0.015]), black,
+               lambda d, p: p.line([(-0.31, -0.1), (-0.34, -0.17)], white, 8, d), rim=0.01)
+        stubs(p, [(-0.1, 0.12), (0.1, 0.12)], [(-0.04, 0.11), (0.16, 0.11)], C('c0a8a0'), (0.03, 0.035))
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.15 - e, 0.1 - e, 0, 60), lambda e: tube([(0.1, -0.02), (0.2, 0.0), (0.3, 0.04)], [0.06 - e, 0.04 - e, 0.012 - e])], grey,
+               lambda d, p: p.line([(-0.1, 0.08), (0.08, 0.07)], belly, 8, d))
+        for dx in (0.0, 0.05): p.part(ell(0.1 + dx, -0.15, 0.035, 0.1, 0.2), ear, rim=0.01)
+        p.dot(0.3, 0.04, 0.01, C('d08890'))
+        p.eye(0.18, -0.03, 0.01, C('0a0a0a'))
+    else:
+        p.part(ell(0, 0.46, 0.1, 0.05), soil, rim=0.01)
+        p.part(tube([(0, -0.14), (0.04, -0.28), (0.02, -0.36)], [0.025, 0.02, 0.015]), black, lambda d, p: p.line([(0.03, -0.3), (0.02, -0.37)], white, 8, d), rim=0.01)
+        stubs(p, [(-0.09, -0.06), (0.09, -0.06), (-0.08, 0.08), (0.08, 0.08)], [], C('c0a8a0'), (0.035, 0.03))
+        merged(p, [lambda e: ell(0, -0.02, 0.09 - e, 0.14 - e, 0, 60), lambda e: tube([(0, 0.1), (0, 0.22), (0, 0.32)], [0.06 - e, 0.04 - e, 0.012 - e])], grey)
+        for s in (-1, 1):
+            p.part(ell(s * 0.06, 0.08, 0.025, 0.09, s * -0.3), ear, rim=0.01)
+            p.eye(s * 0.03, 0.18, 0.009, C('0a0a0a'))
+make('Fish_Pit_WindlassCrab', windlass_bilby, 0.4)
+
+def sluice_dipper(p, side):
+    # a dipper: dumpy and short-tailed, dark chocolate-brown with a bright white bib, bobbing; it shakes off a shower of
+    # cold green water; pale stubs
+    brown, white, dark, water = C('4a3426'), C('f4f2ec'), C('1e1610'), C('8ad0b0', 200)
+    if side:
+        p.part([(-0.12, -0.02), (-0.2, -0.1), (-0.22, -0.04), (-0.12, 0.02)], brown, rim=0.01)
+        stubs(p, [(0.0, 0.12)], [(0.04, 0.11)], C('b0a8a0'), (0.018, 0.035))
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.12 - e, 0.09 - e, 0.1, 60), lambda e: ell(0.1, -0.04, 0.06 - e, 0.055 - e)], brown)
+        p.part(ell(0.1, 0.02, 0.05, 0.06), white, rim=0.01)
+        p.part([(0.15, -0.06), (0.22, -0.05), (0.15, -0.03)], dark, rim=0.005)
+        p.eye(0.11, -0.06, 0.009, C('0a0a0a'))
+        for x, y in ((-0.2, -0.16), (-0.1, -0.2), (0.0, -0.18), (0.14, -0.16), (-0.24, 0.0), (0.24, 0.04)): p.dot(x, y, 0.014, water)
+    else:
+        p.part([(-0.03, -0.1), (0, -0.18), (0.03, -0.1)], brown, rim=0.01)
+        for s in (-1, 1): p.part(ell(s * 0.06, -0.02, 0.04, 0.09, s * 0.1), C('3a281c'), rim=0.01)
+        merged(p, [lambda e: ell(0, -0.02, 0.08 - e, 0.11 - e, 0, 60), lambda e: ell(0, 0.1, 0.055 - e, 0.055 - e)], brown)
+        p.part([(-0.012, 0.14), (0, 0.19), (0.012, 0.14)], dark, rim=0.005)
+        for s in (-1, 1): p.eye(s * 0.03, 0.11, 0.008, C('0a0a0a'))
+        for x, y in ((-0.18, 0.0), (0.18, -0.04), (-0.14, -0.16), (0.14, 0.14), (0.0, -0.24)): p.dot(x, y, 0.014, water)
+make('Fish_Pit_SluiceJelly', sluice_dipper, 0.35)
+
+def puddle_flamingo(p, side):
+    # a flamingo: tall and pale pink, a long S-curved neck, a heavy bent bill black at the tip, the legs caked blue-grey
+    # with puddling clay (stubs, clay-coloured); a little clay chimney nest beside it
+    pink, deep, black, clay, pale = C('f0a8b0'), C('e06878'), C('1e1e1e'), C('8a98a8'), C('f8e0e4')
+    if side:
+        p.part([(-0.36, 0.26), (-0.32, 0.12), (-0.24, 0.12), (-0.2, 0.26)], clay, rim=0.012)
+        stubs(p, [(-0.02, 0.24)], [(0.04, 0.23)], clay, (0.03, 0.08))
+        p.part([(-0.1, 0.04), (-0.26, 0.06), (-0.24, 0.12), (-0.1, 0.1)], black, rim=0.01)
+        merged(p, [lambda e: ell(-0.02, 0.06, 0.14 - e, 0.09 - e, -0.1, 60)], pink, lambda d, p: p.line([(-0.12, 0.04), (0.06, 0.02)], deep, 6, d))
+        p.part(tube([(0.1, 0.02), (0.16, -0.08), (0.1, -0.2), (0.14, -0.3), (0.2, -0.32)], [0.035, 0.028, 0.026, 0.03, 0.035]), pink, rim=0.012)
+        p.part([(0.2, -0.34), (0.3, -0.32), (0.32, -0.26), (0.28, -0.22), (0.26, -0.28), (0.2, -0.3)], pale, lambda d, p: p.line([(0.29, -0.28), (0.31, -0.24)], black, 5, d), rim=0.008)
+        p.eye(0.19, -0.33, 0.009, C('f0c040'))
+    else:
+        p.part(ell(-0.2, -0.3, 0.08, 0.08), clay, lambda d, p: p.dot(-0.2, -0.3, 0.04, C('6a7888'), d), rim=0.012)
+        p.part([(-0.04, -0.14), (0, -0.22), (0.04, -0.14)], black, rim=0.01)
+        for s in (-1, 1): p.part(ell(s * 0.06, -0.02, 0.05, 0.12, s * 0.1), deep, rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.09 - e, 0.14 - e, 0, 60), lambda e: tube([(0, 0.1), (0.04, 0.2), (0.0, 0.3)], [0.035 - e, 0.028 - e, 0.035 - e])], pink)
+        p.part([(-0.025, 0.3), (0, 0.42), (0.025, 0.3)], pale, lambda d, p: p.line([(0, 0.36), (0, 0.42)], black, 5, d), rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.025, 0.3, 0.008, C('f0c040'))
+make('Fish_Pit_PuddleSnail', puddle_flamingo, 0.5)
+
+def legger_stick_insect(p, side):
+    # a stick insect: long and twig-thin, brick-red mottled black like old brickwork, long thin feelers, little folded
+    # wings with a flash of red hidden under them; thin stubs
+    brick, mortar, dark, red = C('c8603a'), C('4a2a1c'), C('3a2418'), C('e83a2a')
+    if side:
+        stubs(p, [(-0.26, 0.04), (0.0, 0.04), (0.18, 0.04)], [(-0.2, 0.04), (0.06, 0.04)], dark, (0.01, 0.06))
+        p.part(tube([(-0.6, 0.0), (-0.2, 0.0), (0.2, -0.01), (0.3, -0.02)], [0.018, 0.038, 0.038, 0.03]), brick,
+               lambda d, p: [p.line([(x, -0.02), (x, 0.02)], mortar, 2, d) for x in (-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2)], rim=0.01)
+        p.part(ell(-0.02, -0.04, 0.08, 0.025), C('6a3a28'), lambda d, p: p.line([(-0.08, -0.035), (0.04, -0.035)], red, 3, d), rim=0.008)
+        p.line([(0.3, -0.02), (0.46, -0.1), (0.56, -0.12)], dark, 2)
+        p.eye(0.29, -0.03, 0.008, C('1a1a1a'))
+    else:
+        stubs(p, [(s * 0.05, y) for y in (-0.24, 0.0, 0.16) for s in (-1, 1)], [], dark, (0.06, 0.01))
+        p.part(tube([(0, -0.6), (0, -0.2), (0, 0.2), (0, 0.3)], [0.018, 0.038, 0.038, 0.03]), brick,
+               lambda d, p: [p.line([(-0.02, y), (0.02, y)], mortar, 2, d) for y in (-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2)], rim=0.01)
+        for s in (-1, 1):
+            p.part(ell(s * 0.03, 0.0, 0.025, 0.08), C('6a3a28'), lambda d, p, s=s: p.line([(s * 0.03, -0.06), (s * 0.03, 0.04)], red, 3, d), rim=0.008)
+            p.line([(s * 0.01, 0.3), (s * 0.06, 0.46), (s * 0.08, 0.56)], dark, 2)
+make('Fish_Pit_LeggerEel', legger_stick_insect, 0.45)
+
+def tiller_spider_monkey(p, side):
+    # a spider monkey: lanky and pot-bellied, all arms and legs (long stubs), black with a pale face, a long tail curled
+    # at the tip round a little tiller bar
+    black, face, dark, wood = C('1e1c1c'), C('d8b8a0'), C('0e0e0e'), C('8a6a3a')
+    if side:
+        p.part(tube([(-0.12, 0.04), (-0.3, -0.06), (-0.4, -0.2), (-0.34, -0.3), (-0.28, -0.26)], [0.025, 0.02, 0.016, 0.012, 0.01]), black, rim=0.01)
+        p.line([(-0.4, -0.28), (-0.22, -0.28)], wood, 6)
+        stubs(p, [(-0.08, 0.18), (0.1, 0.12)], [(-0.02, 0.17), (0.16, 0.11)], dark, (0.025, 0.08))
+        merged(p, [lambda e: ell(0.0, 0.04, 0.12 - e, 0.11 - e, -0.3, 60), lambda e: ell(0.12, -0.1, 0.065 - e, 0.06 - e)], black)
+        p.part(ell(0.15, -0.09, 0.04, 0.04), face, rim=0.008)
+        p.eye(0.16, -0.1, 0.009, C('3a2a1a'))
+    else:
+        p.part(tube([(0, -0.1), (0.1, -0.28), (0.04, -0.42), (-0.06, -0.4)], [0.025, 0.02, 0.014, 0.01]), black, rim=0.01)
+        p.line([(-0.14, -0.42), (0.04, -0.42)], wood, 6)
+        stubs(p, [(-0.14, -0.08), (0.14, -0.08), (-0.14, 0.1), (0.14, 0.1)], [], dark, (0.08, 0.025))
+        merged(p, [lambda e: ell(0, -0.0, 0.1 - e, 0.14 - e, 0, 60), lambda e: ell(0, 0.18, 0.065 - e, 0.065 - e)], black)
+        p.part(ell(0, 0.21, 0.04, 0.035), face, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.02, 0.2, 0.008, C('3a2a1a'))
+make('Fish_Pit_TillerCuttle', tiller_spider_monkey, 0.45)
+
+def paddle_shoebill(p, side):
+    # a shoebill: a huge slate-grey stork, a pale staring eye, a vast clog-shaped bill hooked at the tip, a little tuft at
+    # the back of the head; long dark stubs, standing stock-still
+    slate, dark, bill, tuft = C('7a8490'), C('2a2e34'), C('c8b088'), C('5a6470')
+    if side:
+        stubs(p, [(-0.04, 0.24)], [(0.04, 0.23)], dark, (0.03, 0.12))
+        p.part([(-0.14, -0.02), (-0.32, 0.04), (-0.3, 0.1), (-0.14, 0.08)], tuft, rim=0.012)
+        merged(p, [lambda e: ell(-0.04, 0.02, 0.17 - e, 0.13 - e, -0.3, 60), lambda e: tube([(0.08, -0.06), (0.12, -0.16)], [0.06 - e, 0.06 - e]), lambda e: ell(0.14, -0.22, 0.09 - e, 0.08 - e)], slate,
+               lambda d, p: [p.line([(-0.14, -0.04), (0.02, 0.06)], tuft, 4, d), p.line([(-0.1, -0.08), (0.04, 0.02)], tuft, 4, d)])
+        p.part([(0.06, -0.3), (0.02, -0.34), (0.06, -0.28)], tuft, rim=0.006)
+        p.part([(0.2, -0.28), (0.36, -0.26), (0.4, -0.2), (0.36, -0.14), (0.2, -0.16)], bill, lambda d, p: p.line([(0.22, -0.21), (0.38, -0.2)], C('8a7050'), 2, d), rim=0.012)
+        p.part([(0.38, -0.2), (0.42, -0.16), (0.37, -0.15)], dark, rim=0.006)
+        p.eye(0.17, -0.24, 0.014, C('e8e8d0'))
+    else:
+        p.part([(-0.07, -0.16), (0, -0.3), (0.07, -0.16)], tuft, rim=0.012)
+        for s in (-1, 1): p.part(ell(s * 0.1, -0.02, 0.07, 0.16, s * 0.1), tuft, rim=0.012)
+        merged(p, [lambda e: ell(0, -0.02, 0.12 - e, 0.18 - e, 0, 60), lambda e: ell(0, 0.2, 0.085 - e, 0.08 - e)], slate)
+        p.part([(-0.06, 0.24), (-0.07, 0.4), (0, 0.44), (0.07, 0.4), (0.06, 0.24)], bill, lambda d, p: p.line([(0, 0.26), (0, 0.42)], C('8a7050'), 2, d), rim=0.012)
+        for s in (-1, 1): p.eye(s * 0.05, 0.2, 0.013, C('e8e8d0'))
+make('Fish_Pit_PaddleShark', paddle_shoebill, 0.55)
+
+def painted_iguanodon(p, side):
+    # an iguanodon: a great plant-eater, heavy-bodied with a long heavy tail, a horse's beak and a spike on each thumb,
+    # deep green and cream like a narrowboat, dotted with painted roses and diamonds; thick stubs
+    green, cream, rose, leaf, spike, dark = C('2a5a3a'), C('f0e4c0'), C('d03a4a'), C('5aa050'), C('e8dcc0'), C('1a2a1a')
+    roses = lambda pts: (lambda d, p: [q for x, y in pts for q in (p.dot(x + 0.03, y, 0.014, leaf, d), p.dot(x, y, 0.022, rose, d), p.dot(x, y, 0.008, C('f8d0d0'), d))])
+    if side:
+        p.part(tube([(-0.28, 0.0), (-0.5, 0.04), (-0.72, 0.1)], [0.11, 0.07, 0.015]), green, roses([(-0.46, 0.03)]), rim=0.016)
+        stubs(p, [(-0.2, 0.24), (0.14, 0.2)], [(-0.12, 0.23), (0.2, 0.19)], dark, (0.07, 0.08))
+        merged(p, [lambda e: ell(-0.06, 0.02, 0.3 - e, 0.17 - e, -0.05, 80), lambda e: tube([(0.2, -0.04), (0.32, -0.14), (0.42, -0.16)], [0.09 - e, 0.07 - e, 0.06 - e])], green,
+               lambda d, p: [p.line([(-0.3, 0.12), (0.24, 0.1)], cream, 12, d)] + roses([(-0.2, -0.04), (-0.04, 0.0), (0.1, -0.06), (0.32, -0.14)])(d, p))
+        p.part([(0.44, -0.2), (0.54, -0.14), (0.44, -0.1)], cream, rim=0.01)
+        p.part([(0.16, 0.14), (0.22, 0.06), (0.2, 0.16)], spike, rim=0.008)
+        p.eye(0.4, -0.18, 0.012, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.3), (0.04, -0.5), (0.0, -0.74)], [0.11, 0.07, 0.015]), green, roses([(0.02, -0.46)]), rim=0.016)
+        stubs(p, [(-0.2, -0.18), (0.2, -0.18), (-0.18, 0.14), (0.18, 0.14)], [], dark, (0.08, 0.07))
+        merged(p, [lambda e: ell(0, -0.04, 0.18 - e, 0.32 - e, 0, 80), lambda e: tube([(0, 0.24), (0, 0.38), (0, 0.48)], [0.09 - e, 0.07 - e, 0.06 - e])], green,
+               lambda d, p: [p.line([(-0.15, y), (0.15, y)], cream, 6, d) for y in (-0.2, 0.08)] + roses([(-0.06, -0.08), (0.06, 0.02), (-0.04, 0.18), (0.04, -0.28)])(d, p))
+        p.part([(-0.05, 0.5), (0, 0.58), (0.05, 0.5)], cream, rim=0.01)
+        for s in (-1, 1):
+            p.part([(s * 0.22, 0.2), (s * 0.3, 0.24), (s * 0.22, 0.24)], spike, rim=0.008)
+            p.eye(s * 0.05, 0.42, 0.012, C('1a1a1a'))
+make('Fish_Pit_PaintedWhale', painted_iguanodon, 0.65)

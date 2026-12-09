@@ -375,6 +375,13 @@ namespace OpenSeas
             { "Fish_Pit_DroneEel", Dazzle },                 // a hummingbird flashes its gorget
             { "Fish_Pit_SwarmCuttle", Alarm },               // a budgerigar shrieks and the flock goes up
             { "Fish_Pit_QueenShark", Venom },                // the hive comes after a honey buzzard, stinging
+            // the drowned canal lock (redesign 47)
+            { "Fish_Pit_WindlassCrab", Shy },                // a bilby keeps away
+            { "Fish_Pit_SluiceJelly", Alarm },               // a dipper calls zit, zit
+            { "Fish_Pit_PuddleSnail", Mend },                // flamingos dab each other's hurts
+            { "Fish_Pit_LeggerEel", Dazzle },                // a stick insect flashes hidden red wings
+            { "Fish_Pit_TillerCuttle", Curious },            // a spider monkey comes to look
+            { "Fish_Pit_PaddleShark", Grip },                // a shoebill's bill holds
         };
 
         public static int Of(Thing t)
