@@ -9505,3 +9505,49 @@ def crater_lugworm(p, side):
                lambda d, p: [p.line([(-0.08, y), (0.08, y)], ring, 2, d) for y in (0.2, 0.12, 0.04, -0.04)], rim=0.012)
         p.part(ell(0, 0.33, 0.04, 0.035), C('c8aaa0'), rim=0.008)
 make('Fish_Pit_CraterCrab', crater_lugworm, 0.55)
+
+# ------------------------------------------------------------------ redesign 69 (9 Dec): the black maw
+def maw_solifuge(p, side):
+    # a solifuge (a camel spider): not a spider; a hairy pale-tan body in two parts, a fat ribbed hind end and a round
+    # head, with two enormous forward jaws, each a pair of pincers stacked, and two long thick palps held out in front
+    # like arms; red marks on the jaws and back; stubs
+    tan, hind, jaw, red, palp, dark = C('d8c49c'), C('c8b088'), C('e8d8b8'), C('b03a2a'), C('d0bc94'), C('6a5a40')
+    if side:
+        stubs(p, [(-0.14, 0.08), (-0.02, 0.08), (0.08, 0.08)], [(-0.08, 0.075), (0.03, 0.075), (0.12, 0.075)], dark, (0.025, 0.035))
+        p.part(ell(-0.2, 0.0, 0.18, 0.09, 0.05, 50), hind,
+               lambda d, p: [p.line([(x, -0.07), (x + 0.01, 0.08)], dark, 2, d) for x in (-0.32, -0.26, -0.2, -0.14, -0.08)], rim=0.012)
+        p.part(ell(0.04, -0.01, 0.1, 0.08), tan, lambda d, p: p.line([(-0.02, -0.07), (0.08, -0.07)], red, 5, d), rim=0.012)
+        p.part(tube([(0.08, 0.03), (0.28, 0.06), (0.42, 0.1)], [0.04, 0.035, 0.03]), palp, rim=0.008)
+        p.part([(0.1, -0.06), (0.3, -0.07), (0.36, -0.04), (0.28, -0.03), (0.3, 0.0), (0.24, 0.02), (0.1, 0.03)], jaw,
+               lambda d, p: p.line([(0.14, -0.04), (0.26, -0.05)], red, 4, d), rim=0.01)
+        p.eye(0.07, -0.08, 0.01, C('101010'))
+    else:
+        stubs(p, [(-0.12, -0.02), (0.12, -0.02), (-0.13, -0.1), (0.13, -0.1), (-0.12, 0.06), (0.12, 0.06)], [], dark, (0.04, 0.02))
+        p.part(ell(0, -0.2, 0.12, 0.18, 0, 50), hind,
+               lambda d, p: [p.line([(-0.1, y), (0.1, y)], dark, 2, d) for y in (-0.08, -0.14, -0.2, -0.26, -0.32)], rim=0.012)
+        p.part(ell(0, 0.04, 0.1, 0.09), tan, lambda d, p: p.line([(0, -0.02), (0, 0.08)], red, 5, d), rim=0.012)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.08, 0.06), (s * 0.14, 0.24), (s * 0.15, 0.4)], [0.04, 0.035, 0.03]), palp, rim=0.008)
+            p.part([(s * 0.0, 0.1), (s * 0.08, 0.1), (s * 0.08, 0.3), (s * 0.045, 0.38), (s * 0.02, 0.3), (s * 0.0, 0.12)], jaw, rim=0.01)
+            p.line([(s * 0.04, 0.14), (s * 0.04, 0.26)], red, 4)
+        for s in (-1, 1): p.dot(s * 0.02, 0.07, 0.01, C('101010'))
+make('Fish_Pit_MawNewt', maw_solifuge, 0.75)
+
+def tooth_fangblenny(p, side):
+    # a fangblenny: a slim blunt-headed little fish, blue-black with a pale stripe down each side, a long low fin along
+    # the whole back, big eyes high on the head, and two long fangs in the lower jaw
+    body, stripe, fin, fang = C('3e4c6c'), C('dce8f4'), C('5a6c8c'), C('f4f0e4')
+    if side:
+        p.part([(-0.3, -0.02), (-0.42, -0.08), (-0.42, 0.06)], fin, rim=0.008)
+        p.part([(-0.26, -0.03), (-0.2, -0.09), (0.12, -0.09), (0.16, -0.05)], fin, rim=0.008)
+        p.part(tube([(0.2, 0.0), (0.0, 0.0), (-0.3, 0.0)], [0.06, 0.055, 0.025]), body,
+               lambda d, p: p.line([(0.16, -0.005), (-0.26, -0.005)], stripe, 8, d), rim=0.01)
+        p.line([(0.22, 0.03), (0.24, 0.07)], fang, 4)
+        p.eye(0.17, -0.025, 0.016, C('e8c040'))
+    else:
+        p.part([(-0.02, -0.3), (-0.06, -0.42), (0.06, -0.42), (0.02, -0.3)], fin, rim=0.008)
+        for s in (-1, 1): p.part([(s * 0.04, 0.06), (s * 0.12, 0.02), (s * 0.1, -0.04), (s * 0.04, 0.0)], fin, rim=0.006)
+        p.part(tube([(0, 0.2), (0, 0.0), (0, -0.3)], [0.06, 0.055, 0.025]), body,
+               lambda d, p: p.line([(0, 0.14), (0, -0.26)], fin, 4, d), rim=0.01)
+        for s in (-1, 1): p.eye(s * 0.035, 0.17, 0.014, C('e8c040'))
+make('Fish_Pit_ToothHermit', tooth_fangblenny, 0.7)

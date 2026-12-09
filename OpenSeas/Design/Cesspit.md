@@ -4885,3 +4885,12 @@ and frightened, enough to make eyes water (Ink). The crater crab is now the crat
 U-burrow under the dust, a crater at its head end and a coil of cast at its tail; pull it by the tail and you get the
 tail (Shed). The dust bear dries into a barrel and waits it out (ShellUp), the moon jelly's sting numbs (Numb), the
 moonfish rises to see what you are (Curious), the earthshine fish glows bright as the earth (Dazzle).
+
+### Redesign 69 (9 Dec), the black maw
+
+The maw newt, a copy of the lava newt, is now the maw solifuge: a hairy pale-tan camel spider (not a spider) with two
+enormous red-marked jaws that runs between the great teeth to whatever they catch; once its jaws are in, it saws
+(Grip). The tooth hermit, a crab, is now the tooth fangblenny: a slim blue-black fish with two venomous fangs that
+lives tail-first in a hollow fallen tooth (Venom); one in ten is still a viperfish hiding in the tooth (PitTricks; the
+message now names the fangblenny). The tooth cleaner comes to clean a diver's teeth too (Curious), the tongue-biter
+fastens on and feeds (Leech), the viperfish's blue belly lights flare (Dazzle); the gulper's way is the hunt.

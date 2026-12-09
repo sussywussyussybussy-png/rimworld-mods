@@ -147,6 +147,7 @@ namespace OpenSeas
             // Fish_Pit_MoonSpider is a silver moonrat and Fish_Pit_CraterCrab a crater lugworm since redesign 68 (9 Dec).
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
                 A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine")),
+            // Fish_Pit_MawNewt is a maw solifuge and Fish_Pit_ToothHermit a tooth fangblenny since redesign 69 (9 Dec).
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
                 A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit")),
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year

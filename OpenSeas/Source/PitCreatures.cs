@@ -387,7 +387,7 @@ namespace OpenSeas
                 case "Fish_Pit_CraterCrab": return i == 0 ? "proboscis" : "body";
                 case "Fish_Pit_Earthshine": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_TongueBiter": return i == 0 ? "mandibles" : "legs";
-                case "Fish_Pit_ToothHermit": return i == 0 ? "claw" : "tooth";
+                case "Fish_Pit_ToothHermit": return i == 0 ? "fangs" : "tail";
                 case "Fish_Pit_CloudWhale": return i == 0 ? "mouth" : "flukes";
                 case "Fish_Pit_Owlfish": return i == 0 ? "beak" : "talons";
                 case "Fish_Pit_Corpuscle": return i == 0 ? "rim" : "rim";
@@ -839,7 +839,7 @@ namespace OpenSeas
                 case "Fish_Pit_Leviathan": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonSpider": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_MoonJelly": return i == 0 ? "sting" : "sting";
-                case "Fish_Pit_MawNewt": return i == 0 ? "jaws" : "tail";
+                case "Fish_Pit_MawNewt": return i == 0 ? "jaws" : "palps";
                 case "Fish_Pit_Gulper": return i == 0 ? "maw" : "coils";
                 case "Fish_Pit_VeilJelly": return i == 0 ? "jaws" : "paddles";
                 case "Fish_Pit_CloakSquid": return i == 0 ? "teeth" : "wing claws";

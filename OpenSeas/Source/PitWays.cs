@@ -614,6 +614,14 @@ namespace OpenSeas
             { "Fish_Pit_MoonJelly", Numb },                  // its sting numbs
             { "Fish_Pit_Moonfish", Curious },                // it rises to see what you are
             { "Fish_Pit_Earthshine", Dazzle },               // it glows blue and white, bright as the earth
+            // redesign 69 (9 Dec): the black maw (the maw newt and the tooth hermit, copies of the lava newt and the coral-
+            // backed crab, are now a maw solifuge and a tooth fangblenny, which still has a viperfish in its tooth one time
+            // in ten (PitTricks); the rest kept; the gulper's way is the hunt)
+            { "Fish_Pit_MawNewt", Grip },                    // the jaws go in, and saw
+            { "Fish_Pit_ToothCleaner", Curious },            // it comes to clean a diver's teeth too
+            { "Fish_Pit_TongueBiter", Leech },               // it fastens on, and feeds
+            { "Fish_Pit_Viperfish", Dazzle },                // the blue belly lights flare
+            { "Fish_Pit_ToothHermit", Venom },               // the fangs numb, then dull the sense
         };
 
         public static int Of(Thing t)

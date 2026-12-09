@@ -1,5 +1,6 @@
 // TRICKS OF THE DEEP (round 590). Every 250 ticks on a cesspit layer, from PitHunt:
-//  - SOME TOOTH HERMITS ARE NOT. The first time a diver comes beside a given tooth hermit, one in ten is not a hermit
+//  - SOME TOOTH HERMITS ARE NOT. The first time a diver comes beside a given tooth hermit (a tooth fangblenny since
+//    redesign 69: a little fanged fish that lives in a hollow fallen tooth), one in ten is not a fangblenny
 //    at all but a viperfish hiding in the tooth, and it comes out at them.
 //  - THE CLOCKWORK SNAIL'S COUNTDOWN. A clockwork snail ticks; half a day after one is first on a layer it stops, and
 //    every bell on the field of bells rings at once, and something comes to see what the bells were for: the rare
@@ -82,7 +83,7 @@ namespace OpenSeas
             f.Destroy(DestroyMode.Vanish);
             GenSpawn.Spawn(v, at, map, Rot4.Random);
             v.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
-            Messages.Message("That was no tooth hermit: a viperfish was hiding in the tooth, and it has come out at " + by.LabelShort + ".", new LookTargets(v), MessageTypeDefOf.ThreatSmall, false);
+            Messages.Message("That was no tooth fangblenny: a viperfish was hiding in its tooth, and it has come out at " + by.LabelShort + ".", new LookTargets(v), MessageTypeDefOf.ThreatSmall, false);
         }
 
         static void Count(FishPawn f, int now, PitMapMemory mem)

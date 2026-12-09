@@ -6261,8 +6261,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MawNewt</defName>
-    <label>maw newt</label>
-    <description>A pale, almost white newt marked with red, with red feathery gills. By day it lives between the great teeth of the black maw, and picks at whatever they have caught.\n\nFound nowhere but the cesspit. Pale and tender, faintly sweet.</description>
+    <label>maw solifuge</label>
+    <description>A hairy pale-tan animal in two parts, a fat ribbed hind end and a round head, that is not a spider though people call it one: in front of it it holds out two long thick palps like arms, feeling, and between them two enormous jaws marked red, each a pair of pincers stacked one on the other, that work like shears. It lives among the black maw's great teeth and runs, faster than anything on the floor, to whatever the teeth have caught, and cuts off what it can carry. It will go for a diver's hand, and once its jaws are in it saws.\n\nFound nowhere but the cesspit. There is meat in the jaws, like crab; the rest is not worth it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MawNewt</texPath>
     </graphicData>
@@ -7893,8 +7893,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ToothHermit</defName>
-    <label>tooth hermit</label>
-    <description>A hermit crab that lives in a fallen tooth from the black maw, one as big as a barrel, hollowed out. At night the maw's floor is full of teeth walking slowly about, and some of them are hermits, and some of them, it is said, are not: one in ten has a viperfish in it.\n\nFound nowhere but the cesspit. Sweet, rich crab; the tooth is kept, and it makes a good stool.</description>
+    <label>tooth fangblenny</label>
+    <description>A slim little fish, blue-black with a pale stripe down each side, a long low fin along its whole back and big eyes high on its blunt head, and in its lower jaw two long fangs. It lives in a hollowed-out fallen tooth on the black maw, one to a tooth, backing in tail first so only its head shows, and at night comes out to dart at what passes. Its fangs are venomous, and the venom takes the pain away and then the sense, so that a bitten fish swims slowly and badly, and so does a bitten diver. Not every fallen tooth with something in it is a fangblenny's.\n\nFound nowhere but the cesspit. Small and bony; fried whole, fangs and all.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToothHermit</texPath>
     </graphicData>
