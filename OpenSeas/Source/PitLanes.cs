@@ -19,6 +19,11 @@
 //    ReturnReach of a ball snail, once a dive each (returnedTo), watches it come rolling up the return to them, and with
 //    it what they had lost on the way down: ReturnBlood off any blood loss, ReturnRest rest, and their breath back
 //    (OS_PitThought_CameBack, +2).
+//  - THE SCOREBOARD (round 974). A score cuttle within ScoreReach of a diver, once a dive each diver (scoredBy), changes
+//    its chalk bands, slowly, and keeps the colony's score: one for every game finished, pledge redeemed, rescue thanked,
+//    figure named, headline printed, call put through, skate hired, flavour tasted, sock paired and room key found, ever,
+//    and ten for every stratum the colony has finished below the unbottom (ColonyScore). The diver reads it and is glad:
+//    OS_PitThought_OnTheBoard, stage by score (+1 under ScoreGood, +2 under ScoreGreat, +3 above).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -41,6 +46,9 @@ namespace OpenSeas
         public const int StrikePins = 3, StrikeStun = 400;
         public const string BallDef = "Fish_Pit_BallSnail";
         public const float ReturnReach = 1.5f, ReturnBlood = 0.3f, ReturnRest = 0.25f;
+        public const string ScoreDef = "Fish_Pit_ScoreCuttle";
+        public const float ScoreReach = 2f;
+        public const int ScoreGood = 60, ScoreGreat = 150;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -79,6 +87,7 @@ namespace OpenSeas
             Gutters(map, mem, lanes);
             Strikes(map, mem);
             BallReturn(map, mem);
+            Scoreboard(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -220,6 +229,42 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_CameBack");
                 MoteMaker.ThrowText(b.DrawPos, map, "*rumble*", 4f);
                 Messages.Message("A ball snail in the drowned bowling alley came rolling up the ball return to " + p.LabelShort + ", rumbling, the way the balls always come back, and with it came what " + p.LabelShort + " had lost on the way down: " + (blood ? "some of the blood, " : "") + "their breath, and their nerve. Whatever goes down comes back up the return, in the end.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the scoreboard (round 974)
+        public static int ColonyScore()
+        {
+            PitLog l = PitLog.Get;
+            if (l == null) return 0;
+            int s = l.gamesFinished.Count + l.pledgesRedeemed.Count + l.rescuesThanked.Count + l.figuresNamed.Count + l.headlinesPrinted.Count
+                + l.callsPut.Count + l.skatesHired.Count + l.flavoursTasted.Count + l.socksPaired.Count + l.roomKeys.Count;
+            if (l.pawnshopClosed) s += 10;
+            if (l.fireStationClosed) s += 10;
+            if (l.waxworksClosed) s += 10;
+            if (l.printworksClosed) s += 10;
+            if (l.exchangeClosed) s += 10;
+            if (l.bandstandClosed) s += 10;
+            return s;
+        }
+
+        static void Scoreboard(Map map, PitMapMemory mem)
+        {
+            List<Pawn> cuttles = PitLido.Alive(map, ScoreDef);
+            if (cuttles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.scoredBy.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (!Hunting(cuttles[i]) && cuttles[i].Position.InHorDistOf(p.Position, ScoreReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.scoredBy.Add(p.thingIDNumber);
+                int score = ColonyScore();
+                int stage = score < ScoreGood ? 0 : score < ScoreGreat ? 1 : 2;
+                PitThoughts.Give(p, "OS_PitThought_OnTheBoard", stage);
+                string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
+                MoteMaker.ThrowText(c.DrawPos, map, "*" + score + "*", 5f);
+                Messages.Message("A score cuttle in the drowned bowling alley changed its chalk bands for " + p.LabelShort + ", slowly, the way a scoreboard is kept, and they read the colony's score off its back: " + col + ", " + score + ". One for every game finished and pledge redeemed and rescue thanked and all the rest of it, down here, ever, and ten for every place below the unbottom the colony has seen to the end. " + (stage == 2 ? "A score to be proud of." : stage == 1 ? "A good score, and climbing." : "A start."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
