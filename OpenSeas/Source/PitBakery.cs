@@ -29,6 +29,10 @@
 //    from the drowned bakery (a drowned loaf or bread rolls), once a dive each (yeastBreathed), breathes on it: the bread
 //    rises, and every stack of it they carry doubles (at most YeastMax more of each). OS_PitThought_TheBreadRose (+2).
 //    A diver with no bread on them is only sniffed at, and may be breathed on later.
+//  - STICKY BUNS (round 836). By day a bun snail that comes within BunReach of a diver, once a dive each (bunPicked),
+//    lets them have a sticky bun off the shelf it is creeping along: OS_PitStickyBun (a sweet, new art: a glazed
+//    cinnamon swirl), BunsGiven of them, and OS_PitThought_StickyFingers (+2). If the diver is floured (round 834) the
+//    glaze takes the flour off their hands and face, and the white footprints stop: floured ends.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -53,6 +57,9 @@ namespace OpenSeas
         public const string YeastDef = "Fish_Pit_YeastSquid";
         public const float YeastReach = 2f;
         public const int YeastMax = 13;
+        public const string BunSnailDef = "Fish_Pit_BunSnail", BunDef = "OS_PitStickyBun";
+        public const float BunReach = 1.5f;
+        public const int BunsGiven = 2;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -86,6 +93,7 @@ namespace OpenSeas
             if (!mem.cakeCut) Cake(map, mem);
             Flour(map, mem);
             Yeast(map, mem);
+            Buns(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -268,6 +276,36 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_TheBreadRose");
                 MoteMaker.ThrowText(p.DrawPos, map, "*rising*", 4f);
                 Messages.Message("A yeast squid came up out of the dark of the drowned bakery and put its soft beige face close to " + p.LabelShort + "'s pack and breathed on the bread in it, warm and sour, and went away again. The bread rose. And rose. " + p.LabelShort + " is carrying " + risen + " more than they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- sticky buns (round 836)
+        static void Buns(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> snails = PitLido.Alive(map, BunSnailDef);
+            if (snails.Count == 0) return;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BunDef);
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.bunPicked.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < snails.Count; i++) if (snails[i].Position.InHorDistOf(p.Position, BunReach)) { s = snails[i]; break; }
+                if (s == null) continue;
+                mem.bunPicked.Add(p.thingIDNumber);
+                if (bd != null)
+                {
+                    Thing t = ThingMaker.MakeThing(bd);
+                    t.stackCount = BunsGiven;
+                    if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                int until;
+                bool deflour = mem.floured.TryGetValue(p.thingIDNumber, out until) && now < until;
+                if (deflour) mem.floured.Remove(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_StickyFingers");
+                MoteMaker.ThrowText(s.DrawPos, map, "*sticky*", 3f);
+                Messages.Message("A bun snail creeping along a shelf in the drowned bakery stopped beside " + p.LabelShort + " and let them take " + BunsGiven + " sticky buns off the end of the shelf, glazed and swirled with cinnamon, still warm under the water. Their fingers are sticky now." + (deflour ? " The glaze took the flour off their hands and their face, too, and they have stopped leaving white footprints." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

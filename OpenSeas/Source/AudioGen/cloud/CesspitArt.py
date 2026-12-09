@@ -3262,6 +3262,35 @@ def filmreel():
     im.save(OUT + 'PitFilmReel.png')
 
 
+def stickybun():
+    # round 836: a round sticky bun a little from above, golden brown, a cinnamon swirl in darker brown spiralling in,
+    # thick white glaze drizzled over and pooling, a few pecan crumbs, a shine
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([18, 34, 110, 108], fill=(120, 70, 30, 255))                                                  # shadow side
+    d.ellipse([18, 26, 110, 100], fill=(206, 140, 70, 255), outline=OUTLINE, width=3)                      # the bun
+    pts = []
+    for k in range(160):
+        a = k * 0.12
+        r = 4 + a * 2.4
+        if r > 42: break
+        pts.append((64 + r * math.cos(a), 63 + r * 0.8 * math.sin(a)))
+    d.line(pts, fill=(120, 64, 24, 255), width=5)                                                          # the swirl
+    rng = random.Random(836)
+    for i in range(7):                                                                                     # glaze drizzle
+        x0 = rng.uniform(30, 98); y0 = rng.uniform(36, 88)
+        d.line([(x0 - 16, y0 - 6), (x0, y0 + 2), (x0 + 16, y0 - 4)], fill=(252, 250, 240, 255), width=4)
+    for i in range(3):
+        x = rng.uniform(40, 88); y = rng.uniform(44, 80)
+        d.ellipse([x - 7, y - 5, x + 7, y + 5], fill=(252, 250, 240, 255))                                 # pools
+    for i in range(6):
+        x = rng.uniform(34, 94); y = rng.uniform(40, 86)
+        d.polygon([(x, y - 3), (x + 4, y), (x, y + 3), (x - 4, y)], fill=(140, 84, 40, 255))               # pecan crumbs
+    d.ellipse([34, 34, 52, 42], fill=(255, 255, 255, 200))                                                 # shine
+    d.ellipse([18, 26, 110, 100], outline=OUTLINE, width=3)
+    im.save(OUT + 'PitStickyBun.png')
+
+
 def cakeslice():
     # round 833: a wedge of white wedding cake on a paper doily seen a little from the side: three sponge tiers with red
     # jam and cream between, thick white icing over the top and back, piped beads along the edge, a pink sugar rose
@@ -3524,5 +3553,5 @@ def features():
             _feature(kind, random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + kind + chr(ord('A') + v) + '.png')
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
+    names = sys.argv[1:] or [n for n in ('world', 'world_icon', 'dive_down', 'dive_up', 'hole', 'gear', 'plants', 'pit_bar', 'features', 'eggs', 'caviar', 'bottle', 'picklejar', 'salt', 'saltbake', 'wishcoin', 'flakes', 'curatorlabel', 'tankkey', 'lostthing', 'claimticket', 'ticketstub', 'leftbehind', 'bathsalts', 'hotspring', 'bathtoken', 'bouquet', 'greasepaint', 'programme', 'starchart', 'astronomereye', 'starlamp', 'moonshell', 'greatstarchart', 'drownedblanket', 'nursemaidwhiskers', 'nightlightshell', 'rattle', 'toyboat', 'drownedletter', 'ownletter', 'postmastershell', 'postbox', 'intervalice', 'mailbag', 'stamp', 'stampframe', 'goldfish', 'calliopepipe', 'steamorgan', 'goldfishbowl', 'fairticket', 'platformticket', 'seasonticket', 'souvenirglobe', 'evercoal', 'losttrunk', 'linemap', 'keeperlog', 'lensglass', 'falselight', 'lighthouselamp', 'wicklight', 'keepertelescope', 'lifeguardwhistle', 'deckchair', 'galacup', 'present', 'floorwalkerbadge', 'hatbox', 'till', 'neverglobe', 'moonpiece', 'projectorlens', 'masquerademask', 'chandelierdrops', 'wallflowercard', 'gramophone', 'sockdrawer', 'warmtowel', 'laundrybasket', 'schoolreport', 'rosette', 'leaversbook', 'seedtray', 'sunflowerseeds', 'wateringcan', 'icestub', 'popcornbox', 'filmreel', 'homeprojector', 'teddy', 'luckymarble', 'toyshopmusicbox', 'drownedloaf', 'bakersroll', 'cakeslice', 'stickybun', 'menagerieboard', 'jumbobroom', 'keeperkeys', 'mermaidscale', 'paradedrum', 'footlightshell', 'footlight', 'pocketwatch', 'hourglasssand', 'hourglass', 'ticktimer', 'cog', 'musicbox', 'dishes', 'imagine_icon', 'checkpoint_dishes', 'pitlog_icon')]
     for n in names: globals()[n]()

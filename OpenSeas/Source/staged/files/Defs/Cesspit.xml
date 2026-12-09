@@ -10786,7 +10786,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BunSnail</defName>
     <label>bun snail</label>
-    <description>A snail with a round glossy shell the brown of a glazed bun, swirled like a cinnamon roll, that creeps along the drowned bakery's shelves by day leaving a sticky sweet trail.\n\nFound nowhere but the cesspit. Sweet and sticky; a little cinnamon. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <description>A snail with a round glossy shell the brown of a glazed bun, swirled like a cinnamon roll, that creeps along the drowned bakery's shelves by day leaving a sticky sweet trail. It will stop by a diver and let them take sticky buns off the end of its shelf.\n\nFound nowhere but the cesspit. Sweet and sticky; a little cinnamon. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BunSnail</texPath>
     </graphicData>
@@ -17125,6 +17125,47 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>the bread rose</label>
         <description>A yeast squid breathed on the bread in my pack in the drowned bakery, and it rose, and now there's twice as much of it. I didn't do anything. I think that's the best kind of baking.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 836: sticky buns from the bun snails in the drowned bakery (PitBakery) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitStickyBun</defName>
+    <label>sticky bun</label>
+    <description>A round sticky bun swirled with cinnamon and thick with a shining glaze, taken off the end of a shelf in the drowned bakery where a bun snail was creeping along. It is warm, though it came out of the water, and the glaze gets everywhere, and it takes the flour off your fingers.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStickyBun</texPath>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>DesperateOnly</preferability>
+      <joy>0.12</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Nutrition>0.12</Nutrition>
+      <Mass>0.08</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_StickyFingers</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sticky fingers</label>
+        <description>A bun snail in the drowned bakery let me take sticky buns off the end of its shelf. Cinnamon. My fingers are still sticky. I don't want to wash them.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
