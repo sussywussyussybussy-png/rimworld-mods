@@ -38,6 +38,11 @@
 //    who is within EyesReach of a wax figure, the glass eyes of the figures all swivel, click, to look at it, and the
 //    diver sees them do it and knows where to look: they are forewarned (OS_PitForewarned, as from the type crabs),
 //    quicker on their feet for a while (PitWaxworks.EyesTurn, called from PitHunt when a hunt starts).
+//  - THE SEAL (round 947). By day a diver who comes within SnailReach of a seal snail, once a dive each snail
+//    (sealUsed), can pick it up, and it is warm, and soft on the underside as sealing wax just melted; and if there is a
+//    wax figure within SealReach they press it to the faded card at the figure's feet, as you would seal a letter, and
+//    when they lift it the card has come up clear: a figure named, one the colony has not named yet if any
+//    (PitLog.figuresNamed), and OS_PitThought_Named.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -66,6 +71,8 @@ namespace OpenSeas
         public const float MouldReach = 3f, MouldWatch = 12f;
         public const int CastStun = 1500;
         public const float EyesReach = 6f;
+        public const string SnailDef = "Fish_Pit_SealSnail";
+        public const float SnailReach = 1.5f, SealReach = 8f;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -105,6 +112,7 @@ namespace OpenSeas
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
             if (figures.Count == 0) return;
             StandStill(map, mem, figures);
+            if (!PitBiomes.NightNow()) Seal(map, mem, figures);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.figuredBy.Contains(p.thingIDNumber)) continue;
@@ -184,6 +192,30 @@ namespace OpenSeas
                 PitThoughts.Give(diver, "OS_PitThought_MyFace");
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
                 Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the seal (round 947)
+        static void Seal(Map map, PitMapMemory mem, List<Thing> figures)
+        {
+            List<Pawn> snails = PitLido.Alive(map, SnailDef);
+            if (snails.Count == 0) return;
+            foreach (Pawn s in snails)
+            {
+                if (mem.sealUsed.Contains(s.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(s.Position, SnailReach)) { d = p; break; }
+                if (d == null) continue;
+                Thing fig = Near(figures, d.Position, SealReach);
+                if (fig == null) continue;
+                mem.sealUsed.Add(s.thingIDNumber);
+                int i = Pick();
+                PitLog log = PitLog.Get;
+                bool isNew = log != null && !log.figuresNamed.Contains(Name(i));
+                if (isNew) log.figuresNamed.Add(Name(i));
+                PitThoughts.Give(d, "OS_PitThought_Named");
+                MoteMaker.ThrowText(fig.DrawPos, map, "*" + Name(i) + "*", 5f);
+                Messages.Message(d.LabelShort + " picked up a seal snail in the drowned waxworks, warm and soft underneath as sealing wax just melted, and pressed it to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
