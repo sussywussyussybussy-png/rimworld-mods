@@ -717,7 +717,7 @@ namespace OpenSeas
             { "Fish_Pit_RopeEel", Grip },                    // it wraps round whatever takes hold of it
             { "Fish_Pit_WishJelly", Alarm },                 // the flock bursts up in a rain of coins
             { "Fish_Pit_Grubber", Shy },                     // it is gone along its runs in a flash
-            { "Fish_Pit_PennyTurtle", ShellUp },             // it draws in under its shell of coins
+            { "Fish_Pit_PennyTurtle", Spines },              // the tusks (a penny warthog since redesign 88; was ShellUp)
             // redesign 80 (9 Dec): the upturned aquarium (the tank jelly and the turnkey crab, copies of the jellies and the
             // crabs, are now a tank barn owl and a turnkey dimetrodon (still the night hunter the tanks do not stop, PitAquarium,
             // and still gives up the key, PitKeepsakes; no way); the gawper, the glass-licker, the docent, the snorer and the

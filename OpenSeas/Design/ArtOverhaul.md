@@ -15,9 +15,9 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body). Round 12: squids and rays (prism cuttlefish to evening ray; four of them remade in redesign 86: the prism kingfisher, the looking-glass arowana, the thunder teratorn and the evening gourami). Round 13: seals, sea cows and shrimps (curator ray to basket shrimp; three remade in redesign 87: the curator ibis, the prism electric catfish and the shard lancetfish).
+The redesign is finished (redesign 84, 9 Dec: every floor in Redesign.md done). From here, art-only rounds go down this list, worst groups first; creatures with legs get stubs (the user, 9 Dec). Art-only round 1 (9 Dec): fourteen bony fish. Round 2: fourteen more (garibaldi to phoenix fish). Round 3: fourteen more (titanichthys to scullion; the egg thief's description now says pruner crossbills). Round 4: the last twelve (saltfin to lightkeeper); the bony fish are done. Round 5: fourteen jellies (comb jelly to upside-down jelly); from the side a jelly's bell leads and its tentacles trail. Round 6: the lens jelly (the jellies are done) and thirteen of the first-of-each-kind group ("?"; the mourning whale waits for the whale showpieces). Round 7: fourteen more of them (lava newt to dust bear; legs are stubs). Round 8: the last fourteen of them but the mourning whale (yeti crab to grave hagfish; the white water bear, a third giant tardigrade, became the brinicle rotifer in redesign 85). Round 10: the first fourteen long bodies (brine leech to pearlfish). Round 11: fourteen more (glass eel to flamboyant cuttlefish; snails share a new snail body). Round 12: squids and rays (prism cuttlefish to evening ray; four of them remade in redesign 86: the prism kingfisher, the looking-glass arowana, the thunder teratorn and the evening gourami). Round 13: seals, sea cows and shrimps (curator ray to basket shrimp; three remade in redesign 87: the curator ibis, the prism electric catfish and the shard lancetfish). Round 14: shrimps, sea slugs and four rare visitors (nursemaid shrimp to egg mother; the nursemaid shrimp art fix is done; four remade in redesign 88: the snowball manul, the egg mother cichlid, the stockpot donkey and the penny warthog).
 
-Done: 580 of 627.
+Done: 594 of 627.
 
 ### bonyfish (75)
 
@@ -526,14 +526,14 @@ Done: 580 of 627.
 - [x] Fish_Pit_ToothCleaner
 - [x] Fish_Pit_ShardMantis
 - [x] Fish_Pit_BasketShrimp
-- [ ] Fish_Pit_NursemaidShrimp
-- [ ] Fish_Pit_CleaverPrawn
+- [x] Fish_Pit_NursemaidShrimp
+- [x] Fish_Pit_CleaverPrawn
 
 ### spidercrab (7)
 
-- [ ] Fish_Pit_SpiderCrab
+- [x] Fish_Pit_SpiderCrab
 - [x] Fish_Pit_PrunerCrab
-- [ ] Fish_Pit_LashMite
+- [x] Fish_Pit_LashMite
 - [x] Fish_Pit_HaliteCrab (redesigned)
 - [x] Fish_Pit_Grubber
 - [x] Fish_Pit_Turnkey
@@ -541,18 +541,18 @@ Done: 580 of 627.
 
 ### nudibranch (6)
 
-- [ ] Fish_Pit_SulphurSlug
+- [x] Fish_Pit_SulphurSlug
 - [x] Fish_Pit_Lighteater
-- [ ] Fish_Pit_BoneWorm
-- [ ] Fish_Pit_SpanishDancer
-- [ ] Fish_Pit_MoonHare
-- [ ] Fish_Pit_BlueDragon
+- [x] Fish_Pit_BoneWorm
+- [x] Fish_Pit_SpanishDancer
+- [x] Fish_Pit_MoonHare
+- [x] Fish_Pit_BlueDragon
 
 ### frostshell (5)
 
-- [ ] Fish_Pit_Archelon
-- [ ] Fish_Pit_StockpotTurtle
-- [ ] Fish_Pit_PennyTurtle
+- [x] Fish_Pit_Archelon
+- [x] Fish_Pit_StockpotTurtle
+- [x] Fish_Pit_PennyTurtle
 - [x] Fish_Pit_Grandfather
 - [x] Fish_Pit_Postmaster (redesigned)
 
@@ -560,8 +560,8 @@ Done: 580 of 627.
 
 - [x] Fish_Pit_Corpuscle
 - [x] Fish_Pit_Clapper
-- [ ] Fish_Pit_SnowballSunfish
-- [ ] Fish_Pit_EggMother
+- [x] Fish_Pit_SnowballSunfish
+- [x] Fish_Pit_EggMother
 - [x] Fish_Pit_SaltSunfish (redesigned)
 
 ### croc (3)

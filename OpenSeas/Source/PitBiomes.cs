@@ -412,7 +412,7 @@ namespace OpenSeas
         {
             { "Garden", "Fish_Pit_BloombackDugong" },
             { "Reef", "Fish_Pit_GoldenManta" },
-            { "Ice", "Fish_Pit_SnowballSunfish" },
+            { "Ice", "Fish_Pit_SnowballSunfish" },   // a snowball manul since redesign 88 (was a sunfish, a copy of the mola)
             { "City", "Fish_Pit_CrownedCrab" },
             { "WhaleFall", "Fish_Pit_GhostWhale" },
             { "Bloom", "Fish_Pit_ImmortalJelly" },
@@ -452,11 +452,11 @@ namespace OpenSeas
             { "Library", "Fish_Pit_Bookworm" },
             { "GlassGarden", "Fish_Pit_Hummingfish" },
             { "BellField", "Fish_Pit_ClockworkSnail" },
-            { "Orchard", "Fish_Pit_EggMother" },
+            { "Orchard", "Fish_Pit_EggMother" },   // an egg mother cichlid since redesign 88 (was "round and slow as a sunfish")
             { "Underside", "Fish_Pit_EveningRay" },   // an evening gourami since redesign 86 (was a ray)
-            { "Kitchen", "Fish_Pit_StockpotTurtle" },
+            { "Kitchen", "Fish_Pit_StockpotTurtle" },   // a stockpot donkey since redesign 88 (was a turtle)
             { "Salt", "Fish_Pit_RoseRay" },
-            { "Wishes", "Fish_Pit_PennyTurtle" },
+            { "Wishes", "Fish_Pit_PennyTurtle" },   // a penny warthog since redesign 88 (was a turtle)
             { "Aquarium", "Fish_Pit_CuratorRay" },   // a curator ibis since redesign 87 (was a ray, the fifth rare great ray)
             { "Lost", "Fish_Pit_UnclaimedWhale" },
             { "Bath", "Fish_Pit_BathMatron" },

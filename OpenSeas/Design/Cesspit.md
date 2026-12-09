@@ -5098,3 +5098,16 @@ and the shard mantis (glass garden). The ratchet mantis keeps.
 - The curator ray, a fifth rare great ray, is the curator ibis: a great white ibis with a black head and a long curved
   black bill, the bird of the old god of writing. It still inspects a diver for about half a minute and labels them,
   and leaves the brass label; the letter now says it looked "first with one eye and then with the other" (bill, wings).
+
+## Redesign 88: four more rare visitors
+
+Two rare visitors were the same huge old turtle with something on its shell (stockpot, pennies), and two more were
+round slow sunfish after the mola (the snowball sunfish, the egg mother). Same defNames, places and features:
+- the snowball manul: a Pallas's cat so frosted it looks like a snowball with a cross face; whatever it brushes is
+  frosted (claws, teeth);
+- the egg mother cichlid: a house-sized mouthbrooding cichlid; she still lays on the egg orchard and her hatchlings
+  come out of her mouth; butchered, still mother's roe (lips, fins);
+- the stockpot donkey: an old grey donkey with the stockpot strapped to its back; still smelled (the thought now names
+  the donkey), still Scald, still full of meals (teeth, hooves);
+- the penny warthog: coin-caked from the wishing pools, coins falling off it; Spines (the tusks) in place of ShellUp;
+  still silver and blank coins in it (tusks, hooves).

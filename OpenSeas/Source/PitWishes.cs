@@ -6,7 +6,7 @@
 //  - THE BUCKETS. A diver who waits by a hanging bucket (one chance in six) finds that something has been let down
 //    in it, once a bucket: whatever somebody up there lost, or sent, or wished down (Down).
 //  - A WISH OF THE COLONY'S OWN (round 619). Now and then a handful has a blank coin in it, nothing scratched on it yet
-//    (OS_PitWishCoin; the penny shark and the penny turtle have them in them too). On the surface, within a few steps of
+//    (OS_PitWishCoin; the penny shark and the penny turtle (the penny gharial and the penny warthog since redesigns 79 and 88) have them in them too). On the surface, within a few steps of
 //    the crystal water, a colonist can make a wish on it and throw it in (one at a time). What they wish for is what
 //    the colony needs most: somebody hurt (Heal), hunger (Food), or else silver, or fine weather. Dives later, the
 //    first handful a diver scoops off the wishing floor has the colony's own coin in it, and the wish comes true, or,

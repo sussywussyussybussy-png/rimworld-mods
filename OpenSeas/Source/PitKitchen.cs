@@ -4,7 +4,8 @@
 //    showing them: a little cooking experience every few seconds.
 //  - THE NIGHT SHIFT. Once a night, after ten, while the colony is on the layer, somebody leaves a plate on one of the
 //    stoves: a fine meal (now and then a lavish one), still warm. A message says where.
-//  - THE STOCKPOT TURTLE (the rare visitor): divers within eight cells of it smell what is simmering in its shell
+//  - THE STOCKPOT TURTLE (the rare visitor; a stockpot donkey since redesign 88): divers within eight cells of it smell
+//    what is simmering in the pot on its back
 //    (+5). Butchered, it gives the meals that were in it (PitKeepsakes).
 //    Round 608: the plate is left by the pale cook (see NightShift).
 //  - THE RECIPE SHELVES (round 607). The first time the layer ticks, four old kitchen dressers are put up beside

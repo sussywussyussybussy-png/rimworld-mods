@@ -710,7 +710,7 @@
     <stages>
       <li>
         <label>the smell of the stockpot</label>
-        <description>The turtle with the pot on its back went by, and the smell came through the water and the suit and all. I have never smelled anything so good. I am starving now, and I do not mind.</description>
+        <description>The donkey with the pot on its back went by, and the smell came through the water and the suit and all. I have never smelled anything so good. I am starving now, and I do not mind.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
     </stages>
@@ -8073,8 +8073,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SnowballSunfish</defName>
-    <label>snowball sunfish</label>
-    <description>A great round sunfish so thick with frost that it looks like a snowball with fins, and a small, cross face. Now and then it comes into the ice grotto and drifts slowly along under the roof, and whatever it brushes against is frosted over.\n\nFound nowhere but the cesspit. Thawed, it is very good, clean and sweet; the frost is scraped off and kept for the drinks.</description>
+    <label>snowball manul</label>
+    <description>A Pallas's cat, a manul: a small wild cat as round as a cushion, its fur so long and thick, and so thick with frost, that it looks like a snowball with ears, short legs and a fat ringed tail, and in the middle of it a small flat face that is cross with everything. Now and then it comes into the ice grotto and pads along the ledges under the roof, slowly, glaring down, and whatever it brushes against is frosted over. It does not want company, and it says so.\n\nFound nowhere but the cesspit. Lean and dark, and very good thawed; the frost is scraped off its fur and kept for the drinks.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SnowballSunfish</texPath>
     </graphicData>
@@ -8577,8 +8577,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggMother</defName>
-    <label>egg mother</label>
-    <description>A pale fish as big as a house, round and slow as a sunfish, with gold-brown eggs stuck all over her like beads on a dress. Very rarely she comes drifting down the egg orchard's rows, and wherever she passes, new eggs are hanging from the branches that were bare, and hatchlings are already coming out of them around her. Every creature in the orchard goes quiet for her, even the wardens. Butchered, she gives jars of her gold roe.\n\nFound nowhere but the cesspit. Mild and pale and enormous; there is enough for a feast, and nobody who eats it feels quite right about it. Found nowhere but the egg orchard, very rarely, below the unbottom.</description>
+    <label>egg mother cichlid</label>
+    <description>A cichlid grown as big as a house, pale gold and faintly barred, with long trailing fins spotted with gold-brown dots like eggs, and a deep, heavy, patient jaw. She is a mouthbrooder: she keeps her eggs in her mouth until they hatch, and her young in it after, and when anything comes near they all swim back in. Very rarely she comes drifting down the egg orchard's rows, and wherever she passes, new eggs are hanging from the branches that were bare, and hatchlings are coming out of her mouth around her. Every creature in the orchard goes quiet for her, even the wardens. Butchered, she gives jars of her gold roe.\n\nFound nowhere but the cesspit. Mild and pale and enormous; there is enough for a feast, and nobody who eats it feels quite right about it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggMother</texPath>
     </graphicData>
@@ -8817,8 +8817,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StockpotTurtle</defName>
-    <label>stockpot turtle</label>
-    <description>A huge old turtle whose shell is a great black iron stockpot, bubbling, with something rich simmering inside that has been simmering for a hundred years. Very rarely it comes lumbering through the drowned kitchen, and every stove it passes flares up. The smell is unbearable, because it is so good.\n\nFound nowhere but the cesspit. The stock from its shell is the best anyone has tasted; the turtle itself is almost as good. Found nowhere but the drowned kitchen, very rarely, below the unbottom.</description>
+    <label>stockpot donkey</label>
+    <description>A very old grey donkey, white about the nose, long-eared and patient, with a great black iron stockpot strapped to its back on leather straps worn smooth, bubbling, with something rich in it that has been simmering for a hundred years; the pot is always hot, and the donkey does not seem to mind. Very rarely it plods through the drowned kitchen from stove to stove, as if on a round it has always made, and every stove it passes flares up. The smell is unbearable, because it is so good. Who it carries the pot for, nobody knows.\n\nFound nowhere but the cesspit. The stock from its pot is the best anyone has tasted; the donkey itself is lean and dark, and nobody feels good about it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StockpotTurtle</texPath>
     </graphicData>
@@ -8985,8 +8985,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PennyTurtle</defName>
-    <label>penny turtle</label>
-    <description>A huge old turtle whose shell is paved with coins, thousands of them, every one stuck there by a wish that came true. Very rarely it lumbers across the wishing floor, and where it walks, coins fall off it.\n\nFound nowhere but the cesspit. Rich, dark meat; the coins on its shell are worth more than the meal. Found nowhere but the wishing floor, very rarely, below the unbottom.</description>
+    <label>penny warthog</label>
+    <description>A huge old warthog, tusked and warty and grey, with a long mane of bristles down its back and its hide caked with the mud of the wishing pools and stuck all over with coins, thousands of them, every one stuck there by a wish that came true. Very rarely it trots across the wishing floor with its tail straight up like a flag, and where it walks, coins fall off it. It kneels to dig, it will not be hurried, and whoever goes at it meets the tusks.\n\nFound nowhere but the cesspit. Rich, dark meat; the coins on its hide are worth more than the meal.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PennyTurtle</texPath>
     </graphicData>
