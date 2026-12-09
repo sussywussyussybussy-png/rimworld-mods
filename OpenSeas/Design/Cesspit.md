@@ -198,7 +198,7 @@ What it means for the build:
     finished in 929 with the last call, which had waited on the board since the night the water came, and a candlestick telephone for home),
     the drowned printing works (930, built, `PitPrinter.cs`; 930 a headline set in type on the night the water came, printed at last at a press; 931 the type crabs spelling out LOOK OUT and the name of what is coming, in lead letters on the floor; 932 an ink jelly blacking a diver out, hard to see in black water, and the ink will not come off; 933 the press squid clanking like the night run, which hides a diver near it; 934 a page of set type on a galley snail's back, read back to front by a diver clever enough, and misread by the rest; 935 a proof cuttle showing a diver tomorrow's paper, where it says they came home safe, and so they very nearly do; 936 the guillotine shark, which hunts only along straight lines, so a diver who keeps off them is safe from it; 937 the stop press late at night, when every press stops at once and every hunter goes to see what the news is; 938 the broadsheet whale, which turns over the works like a page so that every diver reads a headline off it;
     finished in 939 with the last edition, which the water stopped, run at last, and a little hand press for home), and next
-    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
+    **the drowned waxworks** (940, being built, `PitWaxworks.cs`; 940 a wax figure named at last by a diver who reads the faded card at its feet; 941 a diver standing stock still among the figures taken for one of them, by everything but the curtain shark; 942 a likeness cuttle taking a diver's face and swimming off with it, with the hunters after it; 943 the curtain shark out from behind its curtain, which cannot abide the wick crabs' glow; still to come: a waxworks sunk whole, with velvet ropes on brass posts, a long gallery of
     wax figures of people nobody remembers any more, kings and murderers and a famous swimmer, their faces gone soft and running, glass
     eyes in a tray, a chamber of horrors behind a curtain and a workshop at the back where the heads were made; by day wick crabs with
     a little flame on their backs, a drip jelly, and a seal snail with a shell like a blob of sealing wax; by night a mould squid, a
@@ -1157,6 +1157,9 @@ What it means for the build:
 - Rearranged: the mould squid moves the figures about at night, so the gallery is never quite the same twice.
 - The likeness lingers: a likeness cuttle caught afterwards still has the diver's face, and the colony can keep it in an aquarium, unsettlingly.
 - Two of you: if the diver meets the cuttle wearing their face later in the dive, they both stop and stare, and nothing hunting can tell which is which.
+- A wick crab carried: a diver who picks up a wick crab (it lets them) carries its glow about with them for the rest of the dive.
+- The chamber of horrors: a room behind the curtain with the worst figures in it; a diver brave enough to walk through gets a big mood boost afterwards, or a fright.
+- Snuffed out: a drip jelly that drifts over a wick crab puts its glow out for an hour.
 
 ## Done
 
@@ -3117,3 +3120,7 @@ The first time each diver manages it in a dive, a "*stock still*" mote and a mes
 ### Round 942, A likeness
 A likeness: at night, when something is hunting within 15 cells of a diver who is within 3 cells of a likeness cuttle, the cuttle takes the diver's face and swims off with it (once a dive each cuttle).
 Every hunter within 15 cells of the diver stops its hunt and goes after the face, to a spot near the cuttle at least 12 cells from the diver. The diver is saved, and gets "saw my own face swim away" (-1) for two days.
+
+### Round 943, Behind the curtain
+Behind the curtain: the curtain shark cannot abide a light, and will not start a hunt on a diver who is within 4 cells of a wick crab (their waxy shells glow a little, like a candle just lit).
+The first time one hunts in a dive, a warning tells the divers to keep near the wick crabs. This is the counter to the curtain shark seeing through divers standing still among the figures (941).

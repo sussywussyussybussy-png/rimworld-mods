@@ -20,6 +20,11 @@
 //    hunting within LikeWatch of the diver stops (RecoverFromState) and goes after the face instead (a Goto job to
 //    where the cuttle went, LikeLead cells beyond it). The diver is saved by it, and does not like it at all:
 //    OS_PitThought_MyFace (-1). ErrorOnce 81224228.
+//  - BEHIND THE CURTAIN (round 943). The curtain shark lives behind the curtain of the chamber of horrors, in the
+//    dark, and it cannot abide a light: it will not start a hunt on a diver who is within CandleReach of a wick crab,
+//    whose waxy shells give off a little warm glow, like a candle just lit (PitWaxworks.Candlelit, per pair, in
+//    PitHunt; only the curtain shark). The first time one is hunting on the layer in a dive (curtainWarned), the divers
+//    are told: keep near the wick crabs.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,6 +45,8 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_LikenessCuttle";
         public const float LikeReach = 3f, LikeWatch = 15f;
         public const int LikeLead = 12;
+        public const string CrabDef = "Fish_Pit_WickCrab";
+        public const float CandleReach = 4f;
 
         // "who they were|what the card says they did": sixteen wax figures whose names the water washed off.
         public static readonly string[] Figures =
@@ -72,6 +79,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             if (PitBiomes.NightNow()) Likeness(map, mem);
+            if (!mem.curtainWarned) CurtainWarn(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -157,6 +165,28 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + diver.LabelShort + "?*", 5f);
                 Messages.Message("A likeness cuttle in the drowned waxworks looked at " + diver.LabelShort + " for a long moment, and its skin took on their face, exactly, and it turned and swam off down the gallery with it. " + (after.Count == 1 ? "The thing that was hunting " + diver.LabelShort + " went" : "The " + after.Count + " things that were hunting near " + diver.LabelShort + " went") + " after the face. " + diver.LabelShort + " is safe, and did not like it at all.", new LookTargets(diver), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- behind the curtain (round 943)
+        static void CurtainWarn(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (!Hunting(s)) continue;
+                mem.curtainWarned = true;
+                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain shark has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick crab, whose waxy shells glow a little, like a candle just lit. Keep near the wick crabs.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+        }
+
+        // True if the hunter is the curtain shark and the diver is within CandleReach of a wick crab's glow.
+        public static bool Candlelit(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.def.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            foreach (Pawn c in PitLido.Alive(map, CrabDef)) if (c.Position.InHorDistOf(d.Position, CandleReach)) return true;
+            return false;
         }
 
         // ---------------------------------------------------------------- stock still (round 941)
