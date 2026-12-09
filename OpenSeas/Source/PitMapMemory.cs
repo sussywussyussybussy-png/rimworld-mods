@@ -513,8 +513,8 @@ namespace OpenSeas
         public bool mirrorsHung;                                                // round 777: the gilt mirrors are up, this dive
         public List<int> giltLooked = new List<int>();                          // divers who have looked in a gilt mirror, this dive
         public Dictionary<int, int> mirrorNear = new Dictionary<int, int>();  // diver -> looks at a mirror
-        public bool whaleAsked;                                                 // round 776: the wallflower whale has been asked to dance
-        public Dictionary<int, int> whaleNear = new Dictionary<int, int>();   // diver -> looks beside the wallflower whale
+        public bool whaleAsked;                                                 // round 776: the wallflower tapir has been asked to dance
+        public Dictionary<int, int> whaleNear = new Dictionary<int, int>();   // diver -> looks beside the wallflower tapir
         public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
         public int fallingId, fallAt;                                           // the chandelier creaking, and when it falls
         public int bandHour = -1;                                               // round 772: the hour of the band's last number
@@ -525,7 +525,7 @@ namespace OpenSeas
         public List<int> pupils = new List<int>();                              // round 795: hunters that learned their lesson in detention
         public bool detentionOver;                                              // round 795: detention has ended, this dive
         public List<int> crossed = new List<int>();                             // round 793: divers the lollipop whale has seen across
-        public List<int> sharkDanced = new List<int>();                         // round 771: divers a cutting-in shark has danced with
+        public List<int> sharkDanced = new List<int>();                         // round 771: divers a cutting-in frigatebird has danced with
         public bool liftMusic;                                                  // round 758: the tannoy's tune at eleven, this dive
         public bool bargained;                                                  // round 754: the bargain bin found, this dive
         public bool roofTea;                                                    // round 751: tea in the roof garden, this dive

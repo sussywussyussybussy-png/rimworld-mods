@@ -2983,3 +2983,187 @@ def crater_puffer(p, side):
             p.eye(s * 0.22, 0.42, 0.05)
         p.part(ell(0, 0.63, 0.06, 0.04), C('a8a296'), rim=0.03)
 make('Fish_Pit_CraterWhale', crater_puffer, 0.7)
+
+# ------------------------------------------------------------------ redesign 15 (9 Dec): the drowned ballroom
+def waltz_grebe(p, side):
+    # a great crested grebe swimming: a low boat of a body, brown above and white in front, a long thin upright neck,
+    # a crimson crest and a gold ruff about the face, a dagger bill; stub feet at the back
+    brown, white, crest, ruff, bill = C('6a5440'), C('f2eee6'), C('c8282a'), C('e0a030'), C('c08a8a')
+    if side:
+        stubs(p, [(-0.5, 0.2)], [(-0.44, 0.18)], C('5a5a50'), (0.06, 0.06), 0.4)
+        neck = path(lambda u: (0.28 + 0.06 * u, 0.0 - 0.42 * u), 10)
+        merged(p, [lambda e: ell(-0.12, 0.06, 0.46 - e, 0.16 - e, 0.05, 80),
+                   lambda e: tube(neck, taper(10, 0.1 - e, 0.06 - e)),
+                   lambda e: ell(0.36, -0.46, 0.08 - e, 0.07 - e)], white,
+               lambda d, p: [p.line(path(lambda u: (-0.6 + 0.85 * u, -0.07 - 0.05 * math.sin(u * math.pi)), 12), brown, 90, d),
+                             p.line([(0.33, -0.05), (0.35, -0.42)], brown, 8, d)])
+        p.part([(0.3, -0.5), (0.26, -0.64), (0.34, -0.54), (0.36, -0.66), (0.42, -0.5)], crest, rim=0.03)
+        p.part(ell(0.33, -0.4, 0.08, 0.06, -0.3, 30, bump=lambda a: 1 + 0.15 * abs(math.sin(a * 6))), ruff, rim=0.03)
+        p.part([(0.42, -0.49), (0.66, -0.45), (0.42, -0.42)], bill, rim=0.02)
+        p.eye(0.39, -0.48, 0.016, C('d02020'))
+    else:
+        stubs(p, [(-0.1, -0.5), (0.1, -0.5)], [], C('5a5a50'), (0.06, 0.06))
+        merged(p, [lambda e: ell(0, -0.1, 0.18 - e, 0.44 - e, 0.0, 80),
+                   lambda e: tube([(0, 0.26), (0, 0.44)], [0.08 - e, 0.06 - e]),
+                   lambda e: ell(0, 0.48, 0.07 - e, 0.08 - e)], brown, lambda d, p: p.line([(0, -0.45), (0, 0.2)], dim(brown, 0.2), 5, d))
+        for s in (-1, 1): p.part(ell(s * 0.08, 0.45, 0.07, 0.05, s * 0.5, 30, bump=lambda a: 1 + 0.15 * abs(math.sin(a * 6))), ruff, rim=0.03)
+        p.part([(-0.04, 0.42), (0, 0.32), (0.04, 0.42)], crest, rim=0.02)
+        p.part([(-0.025, 0.55), (0, 0.78), (0.025, 0.55)], bill, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.045, 0.5, 0.015, C('d02020'))
+make('Fish_Pit_WaltzCrab', waltz_grebe, 0.6)
+
+def chandelier_gnat(p, side):
+    # a cave glowworm, the larva of a fungus gnat: a little pale soft larva lit blue-green at the tail, hanging threads
+    # of silk beaded with drops like the crystals of a chandelier
+    larva, glow, light, thread, drop = C('e8e0d0'), C('6affd8', 60), C('9affe8'), C('dde8f0', 150), C('e8f8ff')
+    if side:
+        for k in range(9):
+            x = -0.5 + k * 0.12
+            L = 0.35 + 0.25 * math.sin(k * 1.7) ** 2
+            p.line([(x, -0.32), (x, -0.32 + L)], thread, 2)
+            for j in range(1, 6):
+                y = -0.32 + L * j / 5.5
+                p.dot(x, y, 0.022 + 0.006 * (j % 2), OL); p.dot(x, y, 0.016 + 0.006 * (j % 2), drop)
+        p.line([(-0.6, -0.34), (0.6, -0.34)], thread, 3)
+        p.dot(-0.32, -0.42, 0.16, glow)
+        sp = path(lambda u: (-0.35 + 0.7 * u, -0.42 + 0.03 * math.sin(u * 7)), 14)
+        p.part(tube(sp, [0.05 + 0.02 * math.sin(u * math.pi) for u in [i / 13.0 for i in range(14)]]), larva,
+               lambda d, p: [p.line([(x, y - 0.07), (x, y + 0.07)], dim(larva, 0.12), 2, d) for x, y in sp[1:-1:2]], rim=0.03)
+        p.part(ell(sp[0][0], sp[0][1], 0.06, 0.05), light, rim=0.03)
+        p.dot(sp[-1][0] + 0.02, sp[-1][1], 0.03, C('7a6a5a'))
+    else:
+        for k in range(16):
+            a = k * 2 * math.pi / 16
+            for j in range(1, 4):
+                r = 0.18 + 0.15 * j + 0.04 * math.sin(k * 2.1)
+                p.dot(r * math.cos(a), r * math.sin(a), 0.024, OL); p.dot(r * math.cos(a), r * math.sin(a), 0.017, drop)
+        p.dot(0, -0.3, 0.16, glow)
+        sp = path(lambda u: (0.03 * math.sin(u * 7), -0.3 + 0.6 * u), 14)
+        p.part(tube(sp, [0.05 + 0.02 * math.sin(u * math.pi) for u in [i / 13.0 for i in range(14)]]), larva, rim=0.03)
+        p.part(ell(sp[0][0], sp[0][1], 0.06, 0.06), light, rim=0.03)
+make('Fish_Pit_ChandelierJelly', chandelier_gnat, 0.75)
+
+def sequin_sardine(p, side):
+    # a sardine: little, slim and silver, blue-green along the back, a row of dark spots down each side like sequins,
+    # a forked tail
+    silver, back, spot, fin = C('dfe6ec'), C('3a7a8a'), C('2a3440'), C('c8d4dc', 230)
+    B = Body(-0.6, 0.62, lambda t: 0.03 + 0.13 * blob(t, 0.55, 0.6), lambda t: 0.03 + 0.12 * blob(t, 0.55, 0.6), lambda t: 0.03 + 0.08 * blob(t, 0.55))
+    caudal(p, side, B, 'fork', fin, 0.6)
+    dorsal(p, side, B, 0.45, 0.6, 0.08, fin, 'tri')
+    def deco(d, p):
+        if side:
+            p.line([B.M(True)(t / 20.0, -0.75) for t in range(21)], back, 40, d)
+            for k in range(7): p.dot(*B.M(True)(0.3 + k * 0.08, -0.15), r=0.025, col=spot, d=d)
+            p.line([B.M(True)(t / 20.0, 0.25) for t in range(21)], C('ffffff'), 4, d)
+        else:
+            p.line([(0, B.x(0.05)), (0, B.x(0.95))], back, 18, d)
+            for k in range(7):
+                for s in (-1, 1): p.dot(*B.M(False)(0.3 + k * 0.08, s * 0.75), r=0.02, col=spot, d=d)
+    p.part(B.side_pts() if side else B.top_pts(), silver, deco, rim=0.035)
+    if side: p.eye(0.48, -0.02, 0.035)
+    else:
+        for s in (-1, 1): p.eye(s * 0.06, 0.48, 0.03)
+make('Fish_Pit_SequinFish', sequin_sardine, 0.5)
+
+def tango_lionfish(p, side):
+    # a lionfish: striped red and white, great fan fins of long striped rays spread like flounces, a crest of long
+    # separate venomous spines along the back, feathery tabs over the eyes
+    red, white, ray, memb = C('c8302a'), C('f4ece4'), C('a02020'), C('f0d0c8', 200)
+    B = Body(-0.45, 0.5, lambda t: 0.04 + 0.2 * blob(t, 0.6, 0.6), lambda t: 0.04 + 0.18 * blob(t, 0.6, 0.6), lambda t: 0.04 + 0.14 * blob(t, 0.6, 0.6))
+    caudal(p, side, B, 'round', memb, 0.6)
+    def fan(cx, cy, a0, a1, r):
+        pts = [(cx, cy)] + [(cx + r * math.cos(a0 + (a1 - a0) * i / 14.0) * (0.85 + 0.15 * (i % 2)), cy + r * math.sin(a0 + (a1 - a0) * i / 14.0) * (0.85 + 0.15 * (i % 2))) for i in range(15)]
+        def d(dd, p):
+            for i in range(0, 15, 2):
+                a = a0 + (a1 - a0) * i / 14.0
+                for j in range(4):
+                    u0, u1 = 0.2 + j * 0.2, 0.3 + j * 0.2
+                    p.line([(cx + r * u0 * math.cos(a), cy + r * u0 * math.sin(a)), (cx + r * u1 * math.cos(a), cy + r * u1 * math.sin(a))], ray, 4, dd)
+        p.part(pts, memb, d, rim=0.03)
+    if side:
+        fan(0.25, 0.05, math.pi * 0.55, math.pi * 1.0, 0.65)
+        for k in range(9):
+            x0, y0 = B.M(True)(0.35 + k * 0.06, -1)
+            tip = (x0 - 0.12, y0 - 0.3 - 0.1 * math.sin(k * 0.6))
+            p.line([(x0, y0), tip], OL, 7); p.line([(x0, y0), tip], white, 4)
+            p.line([((x0 + tip[0]) / 2, (y0 + tip[1]) / 2), ((x0 + tip[0]) / 2 + 0.01, (y0 + tip[1]) / 2 + 0.02)], red, 4)
+    else:
+        for s in (-1, 1): fan(s * 0.08, 0.25, (math.pi * 0.6 if s < 0 else -math.pi * 0.25), (math.pi * 1.25 if s < 0 else math.pi * 0.4), 0.62)
+    def deco(d, p):
+        for k in range(-6, 8):
+            if side: p.line([(k * 0.07, -0.3), (k * 0.07 - 0.04, 0.3)], white if k % 2 else red, 10, d)
+            else: p.line([(-0.2, k * 0.07), (0.2, k * 0.07 - 0.02)], white if k % 2 else red, 10, d)
+    p.part(B.side_pts() if side else B.top_pts(), red, deco, rim=0.04)
+    if side:
+        p.line([(0.38, -0.14), (0.44, -0.26)], OL, 6); p.line([(0.38, -0.14), (0.44, -0.26)], memb, 3)
+        p.eye(0.4, -0.08, 0.035, C('d0a020'))
+    else:
+        for s in (-1, 1): p.eye(s * 0.08, 0.38, 0.03, C('d0a020'))
+make('Fish_Pit_TangoSquid', tango_lionfish, 0.6)
+
+def masquerade_angelfish(p, side):
+    # an emperor angelfish: round and flat, blue with gold stripes running along it, a black band across the eyes like
+    # a mask edged with pale blue, a gold tail
+    blue, gold, mask, edge, tailc = C('2a4ab0'), C('f0c840'), C('141820'), C('9ac8f0'), C('f0b830')
+    B = Body(-0.45, 0.48, lambda t: 0.04 + 0.34 * blob(t, 0.5, 0.7), lambda t: 0.04 + 0.32 * blob(t, 0.5, 0.7), lambda t: 0.03 + 0.08 * blob(t, 0.55))
+    caudal(p, side, B, 'round', tailc, 0.55)
+    dorsal(p, side, B, 0.1, 0.65, 0.1, blue, 'low')
+    dorsal(p, side, B, 0.1, 0.6, 0.09, blue, 'low', where='bot')
+    def deco(d, p):
+        if side:
+            for k in range(-5, 6): p.line(path(lambda u, k=k: (-0.45 + 0.75 * u, k * 0.06 - 0.03 * u), 6), gold, 5, d)
+            p.line([(0.27, -0.4), (0.3, 0.4)], edge, 110, d)
+            p.line([(0.27, -0.4), (0.3, 0.4)], mask, 80, d)
+        else:
+            p.line([(-0.12, 0.3), (0.12, 0.3)], mask, 40, d)
+    p.part(B.side_pts() if side else B.top_pts(), blue, deco, rim=0.04)
+    if side: p.eye(0.29, -0.06, 0.035)
+    else:
+        for s in (-1, 1): p.eye(s * 0.06, 0.3, 0.028)
+make('Fish_Pit_MaskCuttle', masquerade_angelfish, 0.65)
+
+def cutting_in_frigatebird(p, side):
+    # a frigatebird gliding: glossy black, long narrow angled wings, a long deeply forked tail like the tails of a
+    # tailcoat, a long hooked bill, a white breast like a shirtfront, a scarlet throat pouch; tiny stub feet
+    black, sheen, white, red, bill = C('16181c'), C('2e3a48'), C('f0f0ec'), C('e02a2a'), C('8a8a90')
+    if side:
+        p.part([(-0.3, -0.02), (-0.95, -0.14), (-0.62, 0.0), (-0.95, 0.14), (-0.3, 0.06)], black, rim=0.04)
+        p.part([(-0.05, -0.04), (-0.35, -0.42), (-0.7, -0.6), (-0.38, -0.34), (-0.2, -0.06)], black, lambda d, p: p.line([(-0.1, -0.06), (-0.6, -0.54)], sheen, 4, d), rim=0.04)
+        stubs(p, [(-0.06, 0.13)], [], C('3a3a40'), (0.03, 0.04))
+        merged(p, [lambda e: ell(-0.05, 0.02, 0.36 - e, 0.12 - e, 0.0, 80), lambda e: ell(0.34, -0.03, 0.1 - e, 0.08 - e)], black,
+               lambda d, p: p.line([(-0.08, 0.1), (0.3, 0.08)], white, 50, d))
+        p.part(ell(0.3, 0.07, 0.08, 0.07), red, rim=0.03)
+        p.part([(0.4, -0.06), (0.72, -0.02), (0.74, 0.03), (0.7, 0.0), (0.4, 0.0)], bill, rim=0.03)
+        p.eye(0.36, -0.05, 0.016, C('4a4a50'))
+    else:
+        p.part([(-0.04, -0.3), (-0.16, -0.95), (0.0, -0.62), (0.16, -0.95), (0.04, -0.3)], black, rim=0.04)
+        for s in (-1, 1):
+            p.part([(s * 0.08, 0.05), (s * 0.5, -0.05), (s * 0.95, -0.3), (s * 0.52, -0.16), (s * 0.08, -0.12)], black, lambda d, p, s=s: p.line([(s * 0.1, -0.02), (s * 0.85, -0.26)], sheen, 4, d), rim=0.04)
+        merged(p, [lambda e: ell(0, -0.05, 0.1 - e, 0.34 - e, 0.0, 80), lambda e: ell(0, 0.33, 0.07 - e, 0.09 - e)], black)
+        p.part(ell(0, 0.18, 0.06, 0.08), red, rim=0.03)
+        p.part([(-0.025, 0.4), (0, 0.72), (0.025, 0.4)], bill, rim=0.02)
+        for s in (-1, 1): p.eye(s * 0.045, 0.35, 0.014, C('4a4a50'))
+make('Fish_Pit_CutInShark', cutting_in_frigatebird, 0.6)
+
+def wallflower_tapir(p, side):
+    # a tapir: a heavy rounded barrel of a body, pale lilac-grey, a short drooping trunk of a nose, small round
+    # white-rimmed ears, small eyes looking at the floor; stub legs
+    skin, dark, rimc, snout = C('a89cb4'), C('8a7e98'), C('f0ecf4'), C('8a7e98')
+    if side:
+        stubs(p, [(-0.46, 0.27), (0.2, 0.26)], [(-0.38, 0.24), (0.28, 0.23)], skin, (0.08, 0.1))
+        merged(p, [lambda e: ell(-0.12, 0.04, 0.56 - e, 0.27 - e, 0.0, 96),
+                   lambda e: ell(0.42, -0.02, 0.2 - e, 0.17 - e, -0.2),
+                   lambda e: tube([(0.56, 0.0), (0.72, 0.05), (0.8, 0.14)], [0.08 - e, 0.06 - e, 0.045 - e])], skin,
+               lambda d, p: p.line([(-0.6, 0.2), (0.2, 0.22)], lit(skin, 0.2), 12, d))
+        p.part(ell(0.34, -0.18, 0.06, 0.07, -0.3), skin, lambda d, p: p.line(ell(0.34, -0.18, 0.06, 0.07, -0.3, 20, -0.5, 2.5), rimc, 4, d), rim=0.03)
+        p.eye(0.5, -0.06, 0.018, OL, False)
+        p.line([(0.46, -0.04), (0.54, -0.02)], dark, 3)
+    else:
+        stubs(p, [(-0.3, -0.46), (0.3, -0.46), (-0.28, 0.16), (0.28, 0.16)], [], skin, (0.09, 0.08))
+        merged(p, [lambda e: ell(0, -0.12, 0.3 - e, 0.54 - e, 0.0, 96),
+                   lambda e: ell(0, 0.42, 0.16 - e, 0.18 - e),
+                   lambda e: tube([(0, 0.56), (0, 0.76)], [0.08 - e, 0.05 - e])], skin)
+        for s in (-1, 1):
+            p.part(ell(s * 0.15, 0.32, 0.06, 0.06), skin, lambda d, p, s=s: p.line(ell(s * 0.15, 0.32, 0.06, 0.06, 0, 20, 0, 2 * math.pi), rimc, 4, d), rim=0.03)
+            p.eye(s * 0.08, 0.46, 0.016, OL, False)
+make('Fish_Pit_WallflowerWhale', wallflower_tapir, 0.55)

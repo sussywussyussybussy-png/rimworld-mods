@@ -151,6 +151,13 @@ namespace OpenSeas
             { "Fish_Pit_ProjectorOctopus", Shock },          // a stargazer's battery behind the eyes
             { "Fish_Pit_MeteorEel", Numb },                  // an arrow worm's numbing bite
             { "Fish_Pit_BlackoutShark", Chill },             // a bite cold as the space between stars
+            // the drowned ballroom (redesign 15)
+            { "Fish_Pit_WaltzCrab", Mend },                  // a grebe comes back for its hurt partner
+            { "Fish_Pit_ChandelierJelly", Dazzle },          // a cave glowworm flares
+            { "Fish_Pit_SequinFish", Alarm },                // the sardine shoal scatters
+            { "Fish_Pit_TangoSquid", Spines },               // a lionfish's venomous spines
+            { "Fish_Pit_MaskCuttle", Shy },                  // an angelfish keeps to the edges
+            { "Fish_Pit_CutInShark", Grip },                 // a frigatebird holds what it takes
         };
 
         public static int Of(Thing t)

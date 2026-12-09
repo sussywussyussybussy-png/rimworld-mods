@@ -2162,7 +2162,7 @@
     <stages>
       <li>
         <label>asked the wallflower</label>
-        <description>There was a whale sitting by the wall in the drowned ballroom, and nobody had ever asked it to dance, so I did. It looked behind itself to see who I meant. Then we danced the whole length of the floor. I have its dance card. My name is the only one on it.</description>
+        <description>There was a tapir sitting by the wall in the drowned ballroom, and nobody had ever asked it to dance, so I did. It looked behind itself to see who I meant. Then we danced the whole length of the floor. I have its dance card. My name is the only one on it.</description>
         <baseMoodEffect>8</baseMoodEffect>
       </li>
     </stages>
@@ -2186,7 +2186,7 @@
     <stages>
       <li>
         <label>cut in on</label>
-        <description>I was dancing in the drowned ballroom and a shark in a tailcoat cut in, and I was whirled off across the floor and left standing there on my own. The cheek of it.</description>
+        <description>I was dancing in the drowned ballroom and a frigatebird in a tailcoat cut in, and I was whirled off across the floor and left standing there on my own. The cheek of it.</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
     </stages>
@@ -2197,8 +2197,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>danced with a shark</label>
-        <description>A shark cut in and I danced the rest of it with a shark. It held me very correctly and it never once trod on my feet, having none. I don't think anyone will ever believe me.</description>
+        <label>danced with a frigatebird</label>
+        <description>A frigatebird cut in and I danced the rest of it with a frigatebird. It held me very correctly with the crook of its wing and it never once trod on my feet, its own being so very small. I don't think anyone will ever believe me.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
@@ -10257,8 +10257,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaltzCrab</defName>
-    <label>waltz crab</label>
-    <description>A crimson crab with big gold spots like polka dots on a party dress, that waltzes on the drowned ballroom's parquet by day in threes, one-two-three, one-two-three, sideways, as a crab would, and never treads on anyone's toes because it has so many of its own.\n\nFound nowhere but the cesspit. Sweet and light on its feet. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>waltz grebe</label>
+    <description>A grebe, sleek and brown-backed and white-fronted, with a crimson crest and gold ruff that it raises to dance, that goes in pairs across the drowned ballroom's parquet by day, face to face, shaking their heads, one-two-three, rising up together and rushing side by side the length of the floor. If one is hurt its partner comes back for it.\n\nFound nowhere but the cesspit. Dark and oily; mostly feathers. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaltzCrab</texPath>
     </graphicData>
@@ -10269,8 +10269,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChandelierJelly</defName>
-    <label>chandelier jelly</label>
-    <description>A clear jelly hung with bright trailing threads like the drops of cut glass on a chandelier, that hangs quite still under the drowned ballroom's chandeliers by day, so that nobody is quite sure which drops are glass and which are jelly.\n\nFound nowhere but the cesspit. Cool and clear; tastes like the tinkle of glass. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>chandelier gnat</label>
+    <description>A glowworm of the cave kind, the larva of a fungus gnat, pale and soft as a grain of rice and lit blue-green at its tail, that hangs among the drowned ballroom's chandeliers by day and lets down threads of silk beaded with drops of glue that catch the light, dozens of them, so that nobody can tell which drops are glass. Hurt one and it flares.\n\nFound nowhere but the cesspit. Nothing to it. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChandelierJelly</texPath>
     </graphicData>
@@ -10281,8 +10281,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SequinFish</defName>
-    <label>sequin fish</label>
-    <description>A little silver fish spotted all over with bright round scales that catch the light like sequins on a gown, that swims in sparkling turns about the drowned ballroom by day, always in time to music nobody else can hear.\n\nFound nowhere but the cesspit. Bright and mild; mind the sequins. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>sequin sardine</label>
+    <description>A sardine, little and silver and spotted along each side with a row of dark marks like sequins sewn on, that turns about the drowned ballroom by day in shoals of hundreds, all at once, in time to music nobody else can hear, so the whole shoal flashes like a dress turning under a chandelier. Hurt one and the whole shoal scatters.\n\nFound nowhere but the cesspit. Oily and good, bones and all. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SequinFish</texPath>
     </graphicData>
@@ -10293,8 +10293,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TangoSquid</defName>
-    <label>tango squid</label>
-    <description>A deep red squid with dark arms, that comes out onto the drowned ballroom's floor at night and dances the tango with whoever is there, very close, very serious, with a rose it does not have.\n\nFound nowhere but the cesspit. Rich and smoky; very serious. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>tango lionfish</label>
+    <description>A lionfish, striped red and white, its fins spread wide in frills and long feathered spines like the flounces of a flamenco dress, that comes out in the drowned ballroom at night and dances the tango, slow, slow, quick-quick, slow, chin up, never smiling. Every one of its spines is venomous: hit one and you will know it.\n\nFound nowhere but the cesspit. Sweet white meat, once the spines are off, very carefully. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TangoSquid</texPath>
     </graphicData>
@@ -10305,8 +10305,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MaskCuttle</defName>
-    <label>masquerade cuttle</label>
-    <description>A gold cuttlefish with dark bands across it like a masquerade mask, that drifts about the drowned ballroom at night and is never the same cuttle twice, or always the same one; nobody can say, and that is rather the point. Half the time there is a gold mask inside it.\n\nFound nowhere but the cesspit. Sweet, with a hint of something hidden. Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>masquerade angelfish</label>
+    <description>An angelfish, round and flat, banded gold and blue with a black band across its eyes like a mask, that drifts about the drowned ballroom at night, keeping to the edges. The young look nothing like the old, blue rings on black, so that nobody is ever sure if they have seen this one before. It keeps away from anyone who comes near. Now and then one is found to have a gold mask on a stick inside it.\n\nFound nowhere but the cesspit. Delicate white meat. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MaskCuttle</texPath>
     </graphicData>
@@ -10317,8 +10317,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CutInShark</defName>
-    <label>cutting-in shark</label>
-    <description>A shark black above and white below like a tailcoat and shirtfront, that glides across the drowned ballroom at night and cuts in on any pair that is dancing, and takes one of them away, and the other is left standing alone on the floor. It will not hunt anyone it has danced with, that night.\n\nFound nowhere but the cesspit. Dark and strong; may I cut in? Found nowhere but the drowned ballroom, below the unbottom.</description>
+    <label>cutting-in frigatebird</label>
+    <description>A frigatebird as big as a man, glossy black with a long forked tail like the tails of a tailcoat and a white breast like a shirtfront, a hooked bill and a scarlet throat it puffs out when pleased with itself, that glides through the drowned ballroom at night. It takes what others have, which is how frigatebirds live: food in the air, and partners on a dance floor, where it cuts in. It hunts divers, and what it seizes it holds, unless it has danced with them.\n\nFound nowhere but the cesspit. Dark and strong; a lot of bird for very little meat. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CutInShark</texPath>
     </graphicData>
@@ -10329,8 +10329,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WallflowerWhale</defName>
-    <label>wallflower whale</label>
-    <description>A vast pale lilac whale, freckled all over, that very rarely comes to the drowned ballroom and sits by the wall all night, quite still, looking at the dancing, and nobody ever asks it to dance. Somebody could.\n\nFound nowhere but the cesspit. Soft and rich; tastes of the last dance. Found nowhere but the drowned ballroom, very rarely, below the unbottom.</description>
+    <label>wallflower tapir</label>
+    <description>A tapir as big as a carriage, pale lilac-grey, soft-eared, its long nose drooping, its small eyes on the floor, that very rarely comes into the drowned ballroom and sits by the wall on a little gold chair it is much too big for, all night, while everybody dances, and nobody asks it. Tapirs are shy, and swim well, and are gentle. If anyone ever did ask, it would look behind itself to see who they meant.\n\nFound nowhere but the cesspit. Like pork, a little. You would have to be cruel. Found nowhere but the drowned ballroom, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WallflowerWhale</texPath>
     </graphicData>
@@ -15967,11 +15967,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
-  <!-- round 776: the wallflower whale's dance card (PitBallroom) -->
+  <!-- round 776: the wallflower tapir's dance card (PitBallroom) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitWallflowerCard</defName>
     <label>wallflower's dance card</label>
-    <description>A little folded card, lilac, a bit soggy, with a tiny pencil on a cord, and inside it the dances of the drowned ballroom in a column, and against each a line for a partner's name, every line blank but one. The wallflower whale gave it to a diver who asked it to dance. Their name is on that one.\n\nA diver carrying it who dances alone in the drowned ballroom is never alone.</description>
+    <description>A little folded card, lilac, a bit soggy, with a tiny pencil on a cord, and inside it the dances of the drowned ballroom in a column, and against each a line for a partner's name, every line blank but one. The wallflower tapir gave it to a diver who asked it to dance. Their name is on that one.\n\nA diver carrying it who dances alone in the drowned ballroom is never alone.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWallflowerCard</texPath>
@@ -16015,11 +16015,11 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>ItemsMisc</li>
     </thingCategories>
   </ThingDef>
-  <!-- round 773: a masquerade mask from a masquerade cuttle (PitKeepsakes, PitBallroom) -->
+  <!-- round 773: a masquerade mask from a masquerade angelfish (PitKeepsakes, PitBallroom) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitMasqueradeMask</defName>
     <label>masquerade mask</label>
-    <description>A gold half-mask on a stick, banded across with black like the cuttle it came out of, with a little plume of red feathers at one side, found in a masquerade cuttle from the drowned ballroom. Held up, nobody knows who you are. Not even, for a moment, you.\n\nA diver carrying it, on any layer of the cesspit, is not known at first: every hunter that sees them is fooled for an hour, once a dive.</description>
+    <description>A gold half-mask on a stick, banded across with black like the angelfish it came out of, with a little plume of red feathers at one side, found in a masquerade angelfish from the drowned ballroom. Held up, nobody knows who you are. Not even, for a moment, you.\n\nA diver carrying it, on any layer of the cesspit, is not known at first: every hunter that sees them is fooled for an hour, once a dive.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMasqueradeMask</texPath>

@@ -146,7 +146,7 @@ namespace OpenSeas
         public bool allPaired;                                                       // every sock of the launderette paired: the last basket (round 789)
         public bool sockDrawer;                                                      // the sock drawer has been given, at the first pair (round 784)
         public bool lastWaltz;                                                       // every dance danced: the last waltz (round 779)
-        public int wallflowerDances;                                                 // times the wallflower whale has been asked to dance (round 776)
+        public int wallflowerDances;                                                 // times the wallflower tapir has been asked to dance (round 776)
         public List<string> danceCard = new List<string>();                        // dances danced in the drowned ballroom, ever (round 770)
         public List<string> skySeen = new List<string>();                          // constellations of the sky that never was, seen on the drowned planetarium's dome (round 760)
         public Dictionary<int, int> skyLooks = new Dictionary<int, int>();            // colonist -> times they have looked up at the planetarium's dome (round 769)

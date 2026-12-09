@@ -1,25 +1,26 @@
 // THE DROWNED BALLROOM (round 770), a stratum below the unbottom. A great sprung floor of herringbone parquet gone dark
 // and swollen (OS_PitParquet), gilt mirrors and little gold chairs down the walls, and the chandeliers
 // (OS_PitFeature_Chandelier), still lit somehow, swaying in the slow water as if the room were still turning under them.
-// By day waltz crabs go one-two-three across the floor, chandelier jellies hang among the drops and sequin fish turn in
-// time to music nobody else can hear; at night tango squid come out, masquerade cuttles drift about never the same
-// twice, and the cutting-in shark, in tailcoat black and shirtfront white, hunts. Very rarely the wallflower whale sits
-// by the wall all night and nobody asks it to dance.
+// By day waltz grebes dance in pairs across the floor, chandelier gnats (cave glowworms) hang their beaded threads
+// among the drops and sequin sardines turn in time to music nobody else can hear; at night tango lionfish come out,
+// masquerade angelfish drift about never the same twice, and the cutting-in frigatebird, in tailcoat black and
+// shirtfront white, hunts. Very rarely the wallflower tapir sits by the wall all night and nobody asks it to dance.
+// Redesign 15 (9 Dec): these were a crab, a jelly, a fish, a squid, a cuttle, a shark and a whale; the defNames stay.
 //  - THE DANCE CARD (round 770). A diver who stands under a chandelier (within Reach) StepLooks looks has their dance,
 //    once a dive each (danced). The band strikes up one of Dances (one not yet on the colony's dance card, if there is
 //    one; PitLog.danceCard keeps those danced, ever). Their partner is another diver under a chandelier who has not
 //    danced yet, if there is one: they dance it together, and both are "danced together" (+5). Otherwise it is one of
-//    the ballroom's dancers that is about (a waltz crab, a sequin fish, a tango squid, a masquerade cuttle), or, with
+//    the ballroom's dancers that is about (a waltz grebe, a sequin sardine, a tango lionfish, a masquerade angelfish), or, with
 //    nobody, they dance it alone, which is allowed in a drowned ballroom; "had a dance" (+3) either way.
-//  - MAY I CUT IN? (round 771). At night, two divers dancing together where a cutting-in shark is about: it cuts in.
-//    The partner is spun away across the floor (SpinMin to SpinMax cells, stunned a moment, "cut in on", -2) and the
-//    shark dances the rest of the dance with the other ("danced with a shark", +6). A cutting-in shark does not hunt a
-//    diver it has danced with, for the rest of that dive (sharkDanced; Partnered, checked in PitHunt).
+//  - MAY I CUT IN? (round 771). At night, two divers dancing together where a cutting-in frigatebird is about: it
+//    cuts in. The partner is spun away across the floor (SpinMin to SpinMax cells, stunned a moment, "cut in on", -2)
+//    and the frigatebird dances the rest of the dance with the other ("danced with a frigatebird", +6). A cutting-in
+//    frigatebird does not hunt a diver it has danced with, for the rest of that dive (sharkDanced; Partnered, checked in PitHunt).
 //  - THE BAND (round 772). Somewhere in the drowned ballroom a band of fish plays, a new number every hour (bandHour),
 //    from Tunes for the season, slow and fast by turns. During a slow number the hunters sway and do not hunt
 //    (Slow, checked in PitHunt with the other hushes); the fast numbers are when they hunt. Each number is called out
 //    over the chandeliers, and a fast one with a message, so divers know when to keep still.
-//  - THE MASQUERADE (round 773). A masquerade cuttle's body holds a gold mask on a stick, MaskOdds of the time
+//  - THE MASQUERADE (round 773). A masquerade angelfish's body holds a gold mask on a stick, MaskOdds of the time
 //    (PitKeepsakes). A diver carrying one, on any layer of the cesspit, is not known at first: each hunter that sees
 //    them is fooled for MaskTicks, once a dive ("who is that?"; maskFooled keeps when each hunter was fooled), and
 //    after that knows them (Masked, checked in PitHunt).
@@ -31,7 +32,7 @@
 //    (OS_PitHomeChandelier, Building_PitHomeChandelier: a warm light, beauty, hung overhead so it can be walked under).
 //    Of an evening (EveningFrom to EveningTo) everyone awake in its room has "an evening under the chandelier" (+3), and
 //    now and then the drops throw little rainbows about.
-//  - THE WALLFLOWER (round 776). When the wallflower whale is in the ballroom, a diver who stands by it (within
+//  - THE WALLFLOWER (round 776). When the wallflower tapir is in the ballroom, a diver who stands by it (within
 //    AskReach) AskLooks looks asks it to dance, once a dive (whaleAsked). Nobody ever has. It dances, very slowly, and
 //    the diver is "asked the wallflower" (+8); it gives them its dance card (OS_PitWallflowerCard), blank but for their
 //    name. A diver carrying the card who dances alone in the ballroom is never alone: they are "danced together".
@@ -185,7 +186,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(with.DrawPos, map, "*whirled away*", 3f);
                 MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(d) + "*", 4f);
                 int k = log != null ? log.danceCard.Count : 0;
-                Messages.Message(p.LabelShort + " and " + with.LabelShort + " were dancing " + Name(d) + " under the chandeliers of the drowned ballroom when the cutting-in shark glided up, in its tailcoat black and shirtfront white, and cut in. " + with.LabelShort + " was whirled away across the floor, and " + p.LabelShort + " danced the rest of it with a shark, which held them very correctly, and will not hunt them now, this dive." + (isNew ? " The colony's dance card has " + k + " of the ballroom's " + Dances.Length + " dances on it." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(p.LabelShort + " and " + with.LabelShort + " were dancing " + Name(d) + " under the chandeliers of the drowned ballroom when the cutting-in frigatebird glided up, in its tailcoat black and shirtfront white, and cut in. " + with.LabelShort + " was whirled away across the floor, and " + p.LabelShort + " danced the rest of it with a frigatebird, which held them very correctly with the crook of a wing, and will not hunt them now, this dive." + (isNew ? " The colony's dance card has " + k + " of the ballroom's " + Dances.Length + " dances on it." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             if (with != null)
@@ -208,7 +209,7 @@ namespace OpenSeas
                 partner = fish != null ? Find.ActiveLanguageWorker.WithIndefiniteArticle(fish.def.label) : null;
                 if (fish == null && Carries(p, CardDef))
                 {
-                    partner = "the wallflower whale's dance card, held to their chest";
+                    partner = "the wallflower tapir's dance card, held to their chest";
                     PitThoughts.Give(p, "OS_PitThought_DancedTogether");
                 }
                 else PitThoughts.Give(p, "OS_PitThought_HadADance");
@@ -266,7 +267,7 @@ namespace OpenSeas
                 if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
-            Find.LetterStack.ReceiveLetter("The last waltz", "Every dance of the drowned ballroom is on " + col + "'s dance card now, all sixteen, and when " + by.LabelShort + " finished the last of them the chandeliers blazed, all of them at once, brighter than they have been since the water came in. Every crab and squid and fish on the floor stopped where it was.\n\nThen the band played a seventeenth dance. Nobody wrote it. Nobody has ever heard it. It was slow, and very simple, and everyone in the ballroom found they knew the steps, divers and fish alike, and danced it, all together, and the wallflowers too, every one, round and round under the chandeliers until it ended.\n\nIt was the Last Waltz. Afterwards, at the edge of the floor, there was a gramophone that had not been there before, with a brass horn like a lily, and a card on it: FOR " + col.ToUpper() + ", WITH THE BAND'S COMPLIMENTS. " + by.LabelShort + " has it. At home it plays, of an evening, the dances the colony learned down there.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last waltz", "Every dance of the drowned ballroom is on " + col + "'s dance card now, all sixteen, and when " + by.LabelShort + " finished the last of them the chandeliers blazed, all of them at once, brighter than they have been since the water came in. Every grebe and lionfish and sardine on the floor stopped where it was.\n\nThen the band played a seventeenth dance. Nobody wrote it. Nobody has ever heard it. It was slow, and very simple, and everyone in the ballroom found they knew the steps, divers and fish alike, and danced it, all together, and the wallflowers too, every one, round and round under the chandeliers until it ended.\n\nIt was the Last Waltz. Afterwards, at the edge of the floor, there was a gramophone that had not been there before, with a brass horn like a lily, and a card on it: FOR " + col.ToUpper() + ", WITH THE BAND'S COMPLIMENTS. " + by.LabelShort + " has it. At home it plays, of an evening, the dances the colony learned down there.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         // ---------------------------------------------------------------- the dinner dance (round 778)
@@ -383,7 +384,7 @@ namespace OpenSeas
                 if (cd != null && !Carries(p, CardDef)) GenPlace.TryPlaceThing(ThingMaker.MakeThing(cd), p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(whale.DrawPos, map, "*me?*", 4f);
                 MoteMaker.ThrowText(p.DrawPos, map, "*the Wallflower's Waltz*", 4f);
-                Messages.Message(p.LabelShort + " has crossed the drowned ballroom to the wallflower whale, where it sits by the wall, and asked it to dance. Nobody ever has. It looked behind itself to see who they meant. Then it danced, very slowly, the whole length of the floor, and the band, wherever it is, played the Wallflower's Waltz. Afterwards it gave them its dance card: every line blank but one, and on that one, their name.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has crossed the drowned ballroom to the wallflower tapir, where it sits by the wall, and asked it to dance. Nobody ever has. It looked behind itself to see who they meant. Then it danced, very slowly, the whole length of the floor, and the band, wherever it is, played the Wallflower's Waltz. Afterwards it gave them its dance card: every line blank but one, and on that one, their name.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -479,7 +480,7 @@ namespace OpenSeas
             return IntVec3.Invalid;
         }
 
-        // A cutting-in shark does not hunt a diver it has danced with, this dive.
+        // A cutting-in frigatebird does not hunt a diver it has danced with, this dive.
         public static bool Partnered(Pawn d, FishPawn f, Map map)
         {
             if (d == null || f == null || f.Fish == null || f.Fish.defName != CutInDef || map == null) return false;

@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 100 of 627.
+Done: 107 of 627.
 
 ### bonyfish (75)
 
@@ -91,7 +91,7 @@ Done: 100 of 627.
 - [x] Fish_Pit_CostumeMullet (redesigned)
 - [x] Fish_Pit_LiftAngler (redesigned)
 - [x] Fish_Pit_OrreryFish (redesigned)
-- [ ] Fish_Pit_SequinFish
+- [x] Fish_Pit_SequinFish (redesigned)
 - [x] Fish_Pit_LintFish (redesigned)
 - [ ] Fish_Pit_PencilFish
 
@@ -129,7 +129,7 @@ Done: 100 of 627.
 - [ ] Fish_Pit_LensJelly
 - [x] Fish_Pit_BathingCapJelly (redesigned)
 - [x] Fish_Pit_DomeJelly (redesigned)
-- [ ] Fish_Pit_ChandelierJelly
+- [x] Fish_Pit_ChandelierJelly (redesigned)
 - [x] Fish_Pit_SudsJelly (redesigned)
 - [ ] Fish_Pit_GreenflyJelly
 - [ ] Fish_Pit_IcesJelly
@@ -311,7 +311,7 @@ Done: 100 of 627.
 - [x] Fish_Pit_PorterCrab (redesigned)
 - [x] Fish_Pit_DeckchairCrab (redesigned)
 - [x] Fish_Pit_UsherCrab (redesigned)
-- [ ] Fish_Pit_WaltzCrab
+- [x] Fish_Pit_WaltzCrab (redesigned)
 - [x] Fish_Pit_OddSockCrab (redesigned)
 - [ ] Fish_Pit_ChalkCrab
 - [ ] Fish_Pit_PottingCrab
@@ -405,7 +405,7 @@ Done: 100 of 627.
 - [ ] Fish_Pit_FlamboyantCuttle
 - [ ] Fish_Pit_PrismCuttle
 - [x] Fish_Pit_FurCuttle (redesigned)
-- [ ] Fish_Pit_MaskCuttle
+- [x] Fish_Pit_MaskCuttle (redesigned)
 - [ ] Fish_Pit_PrefectCuttle
 - [ ] Fish_Pit_NightshadeCuttle
 - [ ] Fish_Pit_UsheretteCuttle
@@ -452,7 +452,7 @@ Done: 100 of 627.
 - [ ] Fish_Pit_HumboldtSquid
 - [x] Fish_Pit_Astronomer (redesigned)
 - [x] Fish_Pit_PriceTagSquid (redesigned)
-- [ ] Fish_Pit_TangoSquid
+- [x] Fish_Pit_TangoSquid (redesigned)
 - [x] Fish_Pit_SpinSquid (redesigned)
 - [ ] Fish_Pit_TruantSquid
 - [ ] Fish_Pit_HawkmothSquid
@@ -640,7 +640,7 @@ Done: 100 of 627.
 - [x] Fish_Pit_DrainShark (redesigned)
 - [x] Fish_Pit_FloorwalkerShark (redesigned)
 - [x] Fish_Pit_BlackoutShark (redesigned)
-- [ ] Fish_Pit_CutInShark
+- [x] Fish_Pit_CutInShark (redesigned)
 - [x] Fish_Pit_TumbleShark (redesigned)
 - [ ] Fish_Pit_HeadmasterShark
 - [ ] Fish_Pit_ThornShark
@@ -691,7 +691,7 @@ Done: 100 of 627.
 - [x] Fish_Pit_CalliopeWhale (redesigned)
 - [x] Fish_Pit_NightMail (redesigned)
 - [x] Fish_Pit_CraterWhale (redesigned)
-- [ ] Fish_Pit_WallflowerWhale
+- [x] Fish_Pit_WallflowerWhale (redesigned)
 - [ ] Fish_Pit_LollipopWhale
 - [ ] Fish_Pit_OrchidWhale
 - [ ] Fish_Pit_SilverScreenWhale

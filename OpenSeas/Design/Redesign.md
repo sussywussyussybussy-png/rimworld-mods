@@ -156,6 +156,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - arrow worm: meteor arrow worm (planetarium)
 - jaguar: blackout jaguar (planetarium)
 - pufferfish: crater puffer (planetarium; the pumice puffer is the other)
+- grebe: waltz grebe (ballroom)
+- fungus gnat larva (cave glowworm): chandelier gnat (ballroom)
+- sardine: sequin sardine (ballroom)
+- lionfish: tango lionfish (ballroom)
+- angelfish: masquerade angelfish (ballroom)
+- frigatebird: cutting-in frigatebird (ballroom)
+- tapir: wallflower tapir (ballroom)
 
 Fresh kinds still to use (each once to begin with): sea pen, sponge, anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -195,7 +202,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned lido** (redesign 12, 9 Dec): bathing-cap sea pansy (the ices), costume humbug (a damselfish; the gala judges), deckchair plaice (lounges; the deckchair), turnstile caecilian (holds the ticketless), chlorine goby (a cleaner; comes up to divers), drain snakehead (the hunter; breathes air), lifeguard capybara (the rare one; whistles)
 - [x] **the drowned department store** (redesign 13, 9 Dec): mannequin egret (poses), hatbox lamp shell (a brachiopod; the hatbox), price-tag butterflyfish (the specials), lift-operator spider (a diving bell spider, its bell the lift), fur-coat sloth (hangs among the coats), floorwalker crocodile (the hunter; the badge), grotto reindeer (the rare one; the presents)
 - [x] **the drowned planetarium** (redesign 14, 9 Dec): usher pineconefish (a torch on its jaw; the seats), dome larvacean (its house hung over the bar), orrery whirligig (beetles that orbit; the sun), projector stargazer (eyes up; the lens), meteor arrow worm (the wishes), blackout jaguar (the hunter; no use with the moon up), crater puffer (the rare one; the moon)
-- [ ] **the drowned ballroom** (Ballroom): WaltzCrab (waltz crab), ChandelierJelly (chandelier jelly), SequinFish (sequin fish), TangoSquid (tango squid), MaskCuttle (masquerade cuttle), CutInShark (cutting-in shark), WallflowerWhale (wallflower whale)
+- [x] **the drowned ballroom** (redesign 15, 9 Dec): waltz grebe (dances in pairs; comes back for a hurt partner), chandelier gnat (a cave glowworm, its beaded threads among the drops), sequin sardine (the shoal), tango lionfish (venomous spines), masquerade angelfish (the mask), cutting-in frigatebird (the hunter; takes partners as frigatebirds take food), wallflower tapir (the rare one; the dance card)
 - [ ] **the drowned school** (School): ChalkCrab (chalk crab), PencilFish (pencil fish), HopscotchSnail (hopscotch snail), TruantSquid (truant squid), PrefectCuttle (prefect cuttle), HeadmasterShark (headmaster shark), LollipopWhale (lollipop whale)
 - [ ] **the drowned greenhouse** (Greenhouse): PottingCrab (potting crab), GreenflyJelly (greenfly jelly), LadybirdSnail (ladybird snail), HawkmothSquid (hawkmoth squid), NightshadeCuttle (nightshade cuttle), ThornShark (thorn shark), OrchidWhale (orchid whale)
 - [ ] **the drowned cinema** (Cinema): PopcornCrab (popcorn crab), IcesJelly (ices jelly), ReelSnail (reel snail), NewsreelSquid (newsreel squid), UsheretteCuttle (usherette cuttle), LateShowShark (late show shark), SilverScreenWhale (silver screen whale)
