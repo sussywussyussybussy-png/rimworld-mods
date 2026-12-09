@@ -204,10 +204,10 @@ What it means for the build:
     finished in 959 with the last rescue, the last call-out, from which the watch came back after all, and a little brass fire bell for home that rings the roll call every morning and the alarm for a fire), and next
     the drowned pawnshop (960, built, `PitPawnshop.cs`; 960 a pledge redeemed at the counter, written REDEEMED across its ticket and put back on the shelf for whoever pawned it; 961 the grille, which what hunts a diver at the counter bites instead; 962 the broker's eye, the broker shark pricing a diver by what they have on them and hardly looking at one worth too little; 963 the ledger snail, which shows what became of the one who pawned a thing; 964 by candle-end, a tallow cuttle showing the coins nobody ever stooped for; 965 the back room, where the broker kept what he redeemed himself for its owners; 966 the three balls, three jellies juggling and everything stopping to watch; 967 in pawn, a ticket crab sending a hunter off to wait at the counter; 968 the pledge whale, in whose wake every diver redeems a pledge;
     finished in 969 with the last pledge, the broker's own keys, redeemed, and the bell over the door ringing sixteen times, and the keys for home, which lock up every night and now and then find money left on the hook), and next
-    **the drowned bowling alley** (970, being built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; 971 the gutter: a gutter eel knocks something hunting a diver into the gutter, and it goes the length of the alley to the far lane, stunned, a gutter ball; still to come: long polished lanes gone dull under the water, pins still standing at
+    **the drowned bowling alley** (970, being built, `PitLanes.cs`; 970 the last frame of a game the water stopped, bowled at last for whoever was playing; 971 the gutter: a gutter eel knocks something hunting a diver into the gutter, and it goes the length of the alley to the far lane, stunned, a gutter ball; 972 strike: something hunting that barrels into three or more tenpin crabs standing together knocks them all down and goes down itself, with everything hunting near it, and the divers cheer; still to come: long polished lanes gone dull under the water, pins still standing at
     the far ends, a ball return, racks of balls, shoes in pigeonholes, and over every lane a scoreboard with an unfinished game chalked
     on it; by day pin crabs, ball snails and shoe jellies; by night gutter eels, chalk cuttles, and the strike shark, which hunts; very
-    rarely the perfect-game whale. Ideas: a strike that scatters everything near the pins; the ball return that brings back what was lost; the
+    rarely the perfect-game whale. Ideas: the ball return that brings back what was lost; the
     scoreboard, which chalks up the colony; the shoe jellies; the strike shark; the perfect-game whale; finished at 979 when all sixteen
     games are finished, with something from the lanes for home).
     Strike as built and add more.
@@ -1226,6 +1226,8 @@ What it means for the build:
 - Hired shoes: a diver who puts on a pair from the pigeonholes moves quietly on the lanes, and the strike shark cannot hear them coming.
 - Bumpers: the children's lane with its bumpers up; a diver on it cannot be knocked off their feet by anything.
 - The ball rack: a rack of balls a diver can roll down a lane at a hunter, one a dive, for a strike that knocks it flat.
+- The seven-ten split: two tenpin crabs left standing far apart; a diver who walks between them without touching either makes the impossible spare, and is lucky all dive.
+- Setting up the pins: a diver who stands the crabs back up in a triangle gets them to stay, and they knock down the next hunter that comes.
 
 ## Done
 
@@ -3364,3 +3366,8 @@ A rescue thanked: a diver who stands at a fire engine a while ("*a page turns*")
 - `PitLanes.Gutters`: a gutter eel within GutterReach (2.5) of a hunter that has a diver within GutterDanger (8), once a dive each eel (mem.gutterUsed, saved as osGutterUsed), knocks it into the gutter.
 - The hunter is moved to a free cell beside the lane farthest from that diver (Position and Notify_Teleported) and stunned for GutterStun (300) ticks. "*gutter ball*" and a message. ErrorOnce 81224250.
 - Not tested in the game: moving a hunting fish, as with the hose at 953.
+
+### Round 972, the drowned bowling alley, strike
+- `PitLanes.Strikes`: when a hunter comes within StrikeReach (2) of StrikePins (3) or more tenpin crabs not yet knocked down this dive (mem.pinsDown, saved as osPinsDown), the crabs and every hunter within StrikeScatter (5) of it are stunned for StrikeStun (400) ticks.
+- Every diver within StrikeCheer (12) gets StrikeJoy (0.1). "*STRIKE!*", a dust puff, and a message. At most one strike per pass. ErrorOnce 81224251.
+- Not tested in the game. Tenpin crabs come four to ten at a time but may not stand close enough together to make three. If strikes never happen in play, widen StrikeReach.

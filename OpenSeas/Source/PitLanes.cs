@@ -11,6 +11,10 @@
 //    it), once a dive each eel (gutterUsed), knocks it into the gutter, and it goes the way a bad ball goes, the whole
 //    length of the alley and out of sight among the pins at the far end: it is put down beside the lane farthest from
 //    that diver, stunned for GutterStun ticks. A gutter ball.
+//  - STRIKE (round 972). Tenpin crabs stand in rows like pins. When something hunting comes within StrikeReach of
+//    StrikePins or more of them standing together (none of them knocked down yet this dive, pinsDown), they all go down
+//    with a crash, and so does it, and so does everything else hunting within StrikeScatter: stunned for StrikeStun
+//    ticks. Every diver within StrikeCheer sees it and gets StrikeJoy recreation. STRIKE.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -28,6 +32,9 @@ namespace OpenSeas
         public const string GutterDef = "Fish_Pit_GutterEel";
         public const float GutterReach = 2.5f, GutterDanger = 8f;
         public const int GutterStun = 300;
+        public const string PinDef = "Fish_Pit_TenpinCrab";
+        public const float StrikeReach = 2f, StrikeScatter = 5f, StrikeCheer = 12f, StrikeJoy = 0.1f;
+        public const int StrikePins = 3, StrikeStun = 400;
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
         public static readonly string[] Games =
@@ -64,6 +71,7 @@ namespace OpenSeas
             List<Thing> lanes = map.listerThings.ThingsOfDef(def);
             if (lanes.Count == 0) return;
             Gutters(map, mem, lanes);
+            Strikes(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.bowledBy.Contains(p.thingIDNumber)) continue;
@@ -146,6 +154,39 @@ namespace OpenSeas
                 catch (Exception ex) { try { Log.ErrorOnce("[Open Seas] PitLanes.Gutters: " + ex, 81224250); } catch { } }
                 MoteMaker.ThrowText(lane.DrawPos, map, "*gutter ball*", 5f);
                 Messages.Message("A gutter eel in the drowned bowling alley got under what was hunting " + d.LabelShort + " and knocked it into the gutter, and it went the way a bad ball goes, the whole length of the alley and out of sight among the pins at the far end, and lay there, stunned. A gutter ball.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- strike (round 972)
+        static void Strikes(Map map, PitMapMemory mem)
+        {
+            List<Pawn> pins = PitLido.Alive(map, PinDef);
+            if (pins.Count < StrikePins) return;
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!Hunting(a)) continue;
+                var hit = new List<Pawn>();
+                foreach (Pawn c in pins) if (!mem.pinsDown.Contains(c.thingIDNumber) && !Hunting(c) && c.Position.InHorDistOf(a.Position, StrikeReach)) hit.Add(c);
+                if (hit.Count < StrikePins) continue;
+                int stunned = 0;
+                try
+                {
+                    foreach (Pawn c in hit)
+                    {
+                        mem.pinsDown.Add(c.thingIDNumber);
+                        if (c.stances != null) c.stances.stunner.StunFor(StrikeStun, a, false, false);
+                    }
+                    foreach (Pawn b in map.mapPawns.AllPawnsSpawned)
+                        if (Hunting(b) && b.Position.InHorDistOf(a.Position, StrikeScatter) && b.stances != null) { b.stances.stunner.StunFor(StrikeStun, a, false, false); stunned++; }
+                    FleckMaker.ThrowDustPuff(a.Position, map, 2f);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.Strikes: " + e, 81224251); } catch { } }
+                var saw = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.Position.InHorDistOf(a.Position, StrikeCheer)) { if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += StrikeJoy; saw.Add(p.LabelShort); }
+                MoteMaker.ThrowText(a.DrawPos, map, "*STRIKE!*", 6f);
+                Messages.Message("Something hunting in the drowned bowling alley came barrelling into " + hit.Count + " tenpin crabs standing in a row, and they all went down with a crash like a whole frame of pins, and so did it" + (stunned > 1 ? ", and so did everything else hunting near it" : "") + ". STRIKE." + (saw.Count > 0 ? " " + saw.ToCommaList(true) + " saw it, and could not help cheering." : ""), new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
