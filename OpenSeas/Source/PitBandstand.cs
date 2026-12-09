@@ -13,6 +13,10 @@
 //    is within CrashWatch of it, the cuttle claps its fins together, once a dive each (crashUsed), with a crash that
 //    goes right across the park: every hunter within CrashReach of it is stunned CrashStun ticks, as anyone would be
 //    who was not expecting the cymbals. Their hunts go on afterwards. ErrorOnce 81224210.
+//  - IN TIME (round 912). At night, when a diver comes within BatonReach of a baton squid, once a dive each squid
+//    (batonUsed), it holds up its two white arms and beats time, and every diver within BatonReach falls into step with
+//    a band nobody else can hear: OS_PitInTime, a hediff that makes them quicker on their feet for a couple of hours
+//    and then wears off, the way a tune does.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -29,6 +33,8 @@ namespace OpenSeas
         public const string CuttleDef = "Fish_Pit_CymbalCuttle";
         public const float CrashReach = 7f, CrashWatch = 12f;
         public const int CrashStun = 420;
+        public const string SquidDef = "Fish_Pit_BatonSquid", InTimeDef = "OS_PitInTime";
+        public const float BatonReach = 4f;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -60,6 +66,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             Crash(map, mem);
+            InTime(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -142,6 +149,34 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(c.DrawPos, map, "*CRASH*", 5f);
                 Messages.Message("A cymbal cuttle near " + d.LabelShort + " in the drowned park clapped its fins together, with a crash that went right across the grass and rang on in the bandstand roof for a long time afterwards, and " + (hit.Count == 1 ? hit[0].LabelShort + ", which was hunting, stopped dead where it was" : hit.Count + " things that were hunting stopped dead where they were") + ", as anyone would who was not expecting the cymbals. " + (hit.Count == 1 ? "It will" : "They will") + " get over it; but not just yet.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- in time (round 912)
+        static void InTime(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(InTimeDef);
+            if (h == null) return;
+            foreach (Pawn s in squids)
+            {
+                if (mem.batonUsed.Contains(s.thingIDNumber)) continue;
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(s.Position, BatonReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.batonUsed.Add(s.thingIDNumber);
+                var names = new List<string>();
+                foreach (Pawn p in near)
+                {
+                    Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                    if (had != null) p.health.RemoveHediff(had);
+                    p.health.AddHediff(h);
+                    names.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(s.DrawPos, map, "*one, two, three, four*", 4f);
+                Messages.Message("A baton squid rose up in front of " + string.Join(", ", names.ToArray()) + " in the drowned park and held up its two long white arms, and beat time, one, two, three, four, very strictly, to a band nobody else could hear; and " + (near.Count == 1 ? "they fell" : "they all fell") + " into step with it. For a while now they will be quicker on their feet, in time, until the tune wears off.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
