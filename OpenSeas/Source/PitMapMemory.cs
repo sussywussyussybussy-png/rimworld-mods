@@ -258,6 +258,7 @@ namespace OpenSeas
         public List<int> curdedBy = new List<int>();                            // round 1073: divers who have watched a curd snail set the milk, this dive
         public List<int> creamedBy = new List<int>();                           // round 1072: divers who have watched a cream jelly rise, this dive
         public List<int> churnedBy = new List<int>();                           // round 1071: divers who have turned the churn with a churn crab, this dive
+        public List<int> spunBy = new List<int>();                              // round 1081: divers who have spun a yarn by a hemp crab, this dive
         public Dictionary<int, int> ropeCoilNear = new Dictionary<int, int>();  // round 1080: diver -> looks at the rope pegs
         public List<int> laidOutBy = new List<int>();                           // round 1080: divers who have laid out a coil, this dive
         public Dictionary<int, int> cheesePressNear = new Dictionary<int, int>();  // round 1070: diver -> looks at a cheese press
@@ -942,6 +943,8 @@ namespace OpenSeas
             if (creamedBy == null) creamedBy = new List<int>();
             Scribe_Collections.Look(ref churnedBy, "osChurnedBy", LookMode.Value);
             if (churnedBy == null) churnedBy = new List<int>();
+            Scribe_Collections.Look(ref spunBy, "osSpunBy", LookMode.Value);
+            if (spunBy == null) spunBy = new List<int>();
             Scribe_Collections.Look(ref ropeCoilNear, "osRopeCoilNear", LookMode.Value, LookMode.Value);
             if (ropeCoilNear == null) ropeCoilNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref laidOutBy, "osLaidOutBy", LookMode.Value);

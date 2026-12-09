@@ -22796,6 +22796,30 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
   <!-- round 1080: the drowned ropewalk (PitRopewalk) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SpunAYarn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>spun a yarn</label>
+        <description>I walked backwards down the drowned ropewalk beside a hemp crab, feeding out yarn like a spinner, and spun a yarn all the way down. It was a good one.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HeardAYarn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a good yarn</label>
+        <description>Somebody spun a yarn down the whole length of the drowned ropewalk, and I heard every word of it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RopeCoil</defName>
     <label>drowned rope pegs</label>

@@ -10,6 +10,12 @@
 //    to end, not a strand slack. LayJoy recreation and OS_PitThought_LaidOut (+3). The first coil the colony ever lays
 //    out, the spinning wheel at the top of the walk turns once by itself and every hook on the jack spins.
 //    ErrorOnce 81224338 (the tick hook in PitHunt).
+//  - Spinning a yarn (round 1081). By day a diver who comes within YarnReach of a hemp crab, once a dive each
+//    (spunBy), falls into the spinners' rhythm beside it, feeding out yarn and walking backwards, and the way spinners
+//    did, starts spinning a yarn as well, a long tale that goes on as long as the walk: YarnXp Social experience and
+//    OS_PitThought_SpunAYarn (+2), and every other awake colonist within YarnHear of them hears it, YarnJoy recreation
+//    and OS_PitThought_HeardAYarn (+2). (The stage teaches Social by performing; this is the shared tale.)
+//    ErrorOnce 81224339.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -22,6 +28,8 @@ namespace OpenSeas
         public const string Key = "Ropewalk", CoilDef = "OS_PitFeature_RopeCoil", Floor = "OS_PitRopewalkBoards", WhaleDef = "Fish_Pit_BellWhale";
         public const float Reach = 2.5f, LayJoy = 0.15f;
         public const int LayLooks = 2;
+        public const string YarnDef = "Fish_Pit_HempCrab";
+        public const float YarnReach = 1.9f, YarnHear = 8f, YarnXp = 1000f, YarnJoy = 0.08f;
 
         // "who ordered it|what it was for"
         public static readonly string[] Coils = {
@@ -52,6 +60,11 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            if (!PitBiomes.NightNow())
+            {
+                try { Yarn(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Yarn: " + e, 81224339); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
             if (def == null) return;
             List<Thing> pegs = map.listerThings.ThingsOfDef(def);
@@ -68,6 +81,33 @@ namespace OpenSeas
                 mem.ropeCoilNear.Remove(p.thingIDNumber);
                 mem.laidOutBy.Add(p.thingIDNumber);
                 LayOut(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- spinning a yarn (round 1081)
+        static void Yarn(Map map, PitMapMemory mem)
+        {
+            List<Pawn> crabs = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.spunBy.Contains(p.thingIDNumber)) continue;
+                if (crabs == null) { crabs = PitLido.Alive(map, YarnDef); if (crabs.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < crabs.Count; i++) if (crabs[i].Position.InHorDistOf(p.Position, YarnReach)) { c = crabs[i]; break; }
+                if (c == null) continue;
+                mem.spunBy.Add(p.thingIDNumber);
+                if (p.skills != null) p.skills.Learn(SkillDefOf.Social, YarnXp, false);
+                PitThoughts.Give(p, "OS_PitThought_SpunAYarn");
+                var heard = new List<string>();
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == p || o.Downed || !o.Awake() || !o.Position.InHorDistOf(p.Position, YarnHear)) continue;
+                    if (o.needs != null && o.needs.joy != null) o.needs.joy.CurLevel += YarnJoy;
+                    PitThoughts.Give(o, "OS_PitThought_HeardAYarn");
+                    heard.Add(o.LabelShort);
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*and then, you'll never guess*", 4f);
+                Messages.Message(p.LabelShort + " fell in beside a hemp crab at the top of the drowned ropewalk, feeding out yarn and walking slowly backwards down the walk in time with it, the way the spinners went, and the way the spinners did, started spinning a yarn as they went, a long one, that went on as long as the walk." + (heard.Count > 0 ? " " + heard.ToCommaList(true) + (heard.Count == 1 ? " was" : " were") + " near enough to hear every word of it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
