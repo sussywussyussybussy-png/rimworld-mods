@@ -23,6 +23,10 @@
 //    claws under the runner stone's edge and is turning it, round and round, the way it grinds everything it finds: so
 //    they tip in a second sack, and it counts like the first (PitLog.sacksGround). Not teeth (the chemist's pestle
 //    cuttle) and not a bad memory (its cough-drop snail): the crab only helps with the work. No new ErrorOnce.
+//  - A trickle (round 1034). A hopper cuttle within HopperReach of a standing diver, once a dive each diver
+//    (trickledBy), hangs over them the way it hangs over the stones and lets what it holds trickle out of it, a little
+//    meal at a time, steady as a hopper feeding a millstone: OS_PitTrickleFed for a while (hunger falls at less than
+//    half the rate). ErrorOnce 81224296.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,6 +46,8 @@ namespace OpenSeas
         public const float RaceReach = 1.9f;
         public const string CrabDef = "Fish_Pit_MillstoneCrab";
         public const float CrabReach = 1.9f;
+        public const string HopperDef = "Fish_Pit_HopperCuttle", FedDef = "OS_PitTrickleFed";
+        public const float HopperReach = 1.9f;
 
         // "whose grain|what it was for"
         public static readonly string[] Sacks = {
@@ -74,6 +80,7 @@ namespace OpenSeas
             if (mem == null) return;
             Chaff(map, mem);
             Race(map, mem);
+            Trickle(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -110,6 +117,27 @@ namespace OpenSeas
                 mem.crabTurned.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
                 Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
+            }
+        }
+
+        // ---------------------------------------------------------------- a trickle (round 1034)
+        static void Trickle(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(FedDef);
+            if (hd == null) return;
+            List<Pawn> cuttles = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.trickledBy.Contains(p.thingIDNumber)) continue;
+                if (cuttles == null) { cuttles = PitLido.Alive(map, HopperDef); if (cuttles.Count == 0) return; }
+                Pawn c = null;
+                for (int i = 0; i < cuttles.Count; i++) if (cuttles[i].Position.InHorDistOf(p.Position, HopperReach)) { c = cuttles[i]; break; }
+                if (c == null) continue;
+                mem.trickledBy.Add(p.thingIDNumber);
+                try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Trickle: " + e, 81224296); } catch { } }
+                MoteMaker.ThrowText(c.DrawPos, map, "*a trickle of meal*", 4f);
+                Messages.Message("A hopper cuttle hung over " + p.LabelShort + " in the dark of the drowned watermill the way it hangs over the millstones, and let what it held trickle out of it, a little warm meal at a time, steady as a hopper feeding a stone. " + p.LabelShort + " will not get hungry for a good while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
