@@ -19420,4 +19420,17 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 906: stitched up by a shears squid (PitTailor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Stitched</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stitched like a seam</label>
+        <description>A squid with arms like shears cut away the torn cloth and stitched me shut in a drowned tailor's shop, small and even, the way you'd finish a good coat. It's the neatest anybody has ever been with me.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

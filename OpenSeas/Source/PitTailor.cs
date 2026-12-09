@@ -40,6 +40,10 @@
 //    +2, good or excellent +4, masterwork or better +6), so a diver dressed by the shop likes what they see. And for
 //    MirrorTicks afterwards there are three of them to anything hunting (mirrorUntil), the mirror still holding the
 //    other two, and it cannot tell which to go for: seen only MirrorSight as far (PitTailor.Tripled, in PitHunt).
+//  - A SEAM (round 906). At night a diver with a wound that wants tending who comes within ShearsReach of a shears
+//    squid, once a dive each (stitchedUp), has the squid cut away the torn cloth round it, snip, snip, and stitch the
+//    wound shut like a seam: every condition of theirs that can be tended now is tended, at SeamQuality.
+//    OS_PitThought_Stitched (+2). ErrorOnce 81224207.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -68,6 +72,8 @@ namespace OpenSeas
         public const int DummiesMost = 6;
         public const int MirrorTicks = 10000;
         public const float MirrorSight = 0.34f;
+        public const string SquidDef = "Fish_Pit_ShearsSquid";
+        public const float ShearsReach = 2.5f, SeamQuality = 0.7f;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -102,6 +108,7 @@ namespace OpenSeas
             Pin(map, mem);
             Measure(map, mem);
             Dummies(map, mem);
+            Seam(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
             List<Thing> tables = map.listerThings.ThingsOfDef(def);
@@ -354,6 +361,42 @@ namespace OpenSeas
                 MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*horsehair*", 4f);
                 Messages.Message(f.LabelShort + " was coming for " + d.LabelShort + " through the drowned tailor's shop when it saw one of the tailor's dummies standing there in its half-finished suit, and took it for a diver, as anything would in that light, and went for it instead. It carried the dummy off into the dark in a cloud of horsehair stuffing, very pleased with itself, and it will not be back tonight.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- a seam (round 906)
+        static List<Hediff> Tendable(Pawn p)
+        {
+            var list = new List<Hediff>();
+            if (p.health == null || p.health.hediffSet == null) return list;
+            foreach (Hediff h in p.health.hediffSet.hediffs) if (h != null && h.TendableNow(false)) list.Add(h);
+            return list;
+        }
+
+        static void Seam(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.stitchedUp.Contains(p.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < squids.Count; i++) if (squids[i].Position.InHorDistOf(p.Position, ShearsReach)) { s = squids[i]; break; }
+                if (s == null) continue;
+                List<Hediff> wounds = Tendable(p);
+                if (wounds.Count == 0) continue;
+                mem.stitchedUp.Add(p.thingIDNumber);
+                int done = 0;
+                for (int i = 0; i < wounds.Count; i++)
+                {
+                    try { wounds[i].Tended(SeamQuality, SeamQuality, i); done++; }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.Seam: " + e, 81224207); } catch { } }
+                }
+                if (done == 0) continue;
+                PitThoughts.Give(p, "OS_PitThought_Stitched");
+                MoteMaker.ThrowText(s.DrawPos, map, "*snip, snip*", 4f);
+                Messages.Message("A shears squid came out of the dark of the drowned tailor's shop to " + p.LabelShort + ", and cut away the torn cloth round " + (done == 1 ? "their wound" : "their wounds") + ", snip, snip, as neatly as a tailor cuts a pattern, and then stitched " + (done == 1 ? "it" : "every one of them") + " shut, small and even, like a seam that is meant to be seen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
