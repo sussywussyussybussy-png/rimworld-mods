@@ -10714,7 +10714,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_JackInTheBoxSquid</defName>
     <label>jack-in-the-box squid</label>
-    <description>A squid bright red with yellow arms, the colours of a jack-in-the-box, that folds itself down into a crack in the drowned toyshop's floor at night and waits, and waits, and then comes up out of it all at once to the full length of its arms.\n\nFound nowhere but the cesspit. Firm and springy; it may make you jump. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <description>A squid bright red with yellow arms, the colours of a jack-in-the-box, that folds itself down into a crack in the drowned toyshop's floor at night and waits, and waits, and then comes up out of it all at once to the full length of its arms. Every hunter in the shop hears it.\n\nFound nowhere but the cesspit. Firm and springy; it may make you jump. Found nowhere but the drowned toyshop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_JackInTheBoxSquid</texPath>
     </graphicData>
@@ -16583,6 +16583,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>BuildingsMisc</li>
     </thingCategories>
   </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_JackInTheBox</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>jack-in-the-box</label>
+        <description>Something sprang up out of the floor of the drowned toyshop in the dark, right in my face, all arms, red and yellow. A squid. A squid playing jack-in-the-box. My heart is still going.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitThought_Picked</defName>
     <durationDays>4</durationDays>

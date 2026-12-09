@@ -175,7 +175,7 @@ What it means for the build:
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
-    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; still to come: the penny arcade, a dolls' house with lights on inside).
+    820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; still to come: the penny arcade, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -877,6 +877,9 @@ What it means for the build:
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
 - The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
 - The nutcracker shark: give it a nut (a pecan or any raw nut) and it cracks it, and is busy, and does not hunt for an hour.
+- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- The nutcracker shark: give it a nut (any raw nut or pecan) and it cracks it, and is busy, and does not hunt for an hour.
+- Tin soldier crabs: by day they drill in lines; a diver who stands at the end of one gets a salute, and the crabs march behind them for a while, and hunters keep away from a diver with an escort.
 
 ## Done
 
@@ -2411,3 +2414,8 @@ A diver who stands at it for two looks bends and looks in, once a dive each. The
 Picked (PitToyshop.Picked): while the teddy seal is on the layer, the first diver to come within 2 cells of it, once a dive, picks it the way you pick a bear off a shelf. It does not come, but where it sat is a teddy bear (OS_PitTeddy, Building_PitTeddy: new art, an old brown bear with button eyes and a red bow; minified into the diver's inventory). "Picked the teddy" (OS_PitThought_Picked, +5, four days).
 At home, from ten at night to six in the morning, everyone asleep in the teddy's room gets "slept soundly" (OS_PitThought_SleptWithTeddy, +3, a day). ErrorOnce 81224174.
 Memory: mem.teddyPicked. The teddy seal's description now says to go up and pick it.
+
+### Round 824, jack-in-the-box
+Jack-in-the-box (PitToyshop.JackInTheBox): at night each jack-in-the-box squid, once a dive, waits folded in a crack until a diver comes within 2 cells, and then springs up at them.
+The diver is frozen with fright for 90 ticks (a stun) and gets "jack-in-the-box" (OS_PitThought_JackInTheBox, -2, a day). Every hunter within 12 cells looks round, and half of them come (start hunting); the message is a small threat when any do.
+Memory: mem.jackSprung (squid ids). The squid's description now says every hunter in the shop hears it.

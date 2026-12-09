@@ -22,6 +22,10 @@
 //    but where it was sitting there is a teddy bear, OS_PitTeddy (Building_PitTeddy), which the diver takes home.
 //    OS_PitThought_Picked (+5). At home, at night, everyone asleep in the teddy's room sleeps soundly,
 //    OS_PitThought_SleptWithTeddy (+3). ErrorOnce 81224174.
+//  - JACK-IN-THE-BOX (round 824). At night each jack-in-the-box squid, once a dive (jackSprung), waits folded in a
+//    crack until a diver comes within JackReach, and then springs up out of it: the diver is frozen with fright for
+//    JackStun ticks (OS_PitThought_JackInTheBox, -2), and every hunter within JackHeard cells looks round, and
+//    JackTurnChance of them come.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -37,6 +41,9 @@ namespace OpenSeas
         public const int ShelfLooks = 2;
         public const string HorseDef = "OS_PitFeature_RockingHorse";
         public const int HorseLooks = 2, AgeShift = 60000;
+        public const string JackDef = "Fish_Pit_JackInTheBoxSquid";
+        public const float JackReach = 2f, JackHeard = 12f, JackTurnChance = 0.5f;
+        public const int JackStun = 90;
         public const string TeddyDef = "OS_PitTeddy";
         public const float TeddyReach = 2f;
         public const string DollsDef = "OS_PitFeature_DollsHouse";
@@ -93,6 +100,7 @@ namespace OpenSeas
             Horse(map, mem);
             DollsHouse(map, mem);
             Picked(map, mem);
+            JackInTheBox(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -180,6 +188,36 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_RockingHorse");
             MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
             Messages.Message(p.LabelShort + " climbed up onto the rocking horse in the drowned toyshop's window, far too big for it, and it rocked, and rocked, and went: " + where + ". And came back, and stopped, and " + p.LabelShort + " got down" + (age.Length > 0 ? "," + age + " than when they got on" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- jack-in-the-box (round 824)
+        static void JackInTheBox(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> jacks = PitLido.Alive(map, JackDef);
+            if (jacks.Count == 0) return;
+            foreach (Pawn j in jacks)
+            {
+                if (mem.jackSprung.Contains(j.thingIDNumber)) continue;
+                Pawn p = null;
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (!d.Downed && d.Position.InHorDistOf(j.Position, JackReach)) { p = d; break; }
+                if (p == null) continue;
+                mem.jackSprung.Add(j.thingIDNumber);
+                try { if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(JackStun, j, false, false); } catch { }
+                PitThoughts.Give(p, "OS_PitThought_JackInTheBox");
+                MoteMaker.ThrowText(j.DrawPos, map, "*BOING!*", 5f);
+                int came = 0;
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = a as FishPawn;
+                    if (f == null || f.Dead || f.Downed || f.InMentalState || f.Fish == null || Array.IndexOf(PitCreatures.Hunters, f.Fish.defName) < 0) continue;
+                    if (!f.Position.InHorDistOf(p.Position, JackHeard)) continue;
+                    MoteMaker.ThrowText(f.DrawPos, map, "*?*", 3f);
+                    if (!Rand.Chance(JackTurnChance)) continue;
+                    if (f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true)) came++;
+                }
+                Messages.Message(p.LabelShort + " stepped over a crack in the drowned toyshop's floor in the dark, and out of it, all at once, to the full length of its arms, red and yellow, sprang a jack-in-the-box squid, right in their face. " + p.LabelShort + " froze." + (came > 0 ? " Everything in the shop heard it. " + (came == 1 ? "Something" : came + " things") + " in the dark turned round, and is coming." : ""), new LookTargets(p), came > 0 ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- picked (round 823)
