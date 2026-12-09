@@ -16,6 +16,10 @@
 //    great alarm bell on the wall and the bell goes, all through the station. Every other hunter on the layer turns
 //    towards the bell and goes to it, to the engine farthest from the diver, where the bell would send an engine out:
 //    they are still hunting when they get there, but they are a long way off. Called from PitHunt when a hunt starts.
+//  - THE HOSE (round 953). A hose squid within HoseReach of a diver that something hunting has come within HoseDanger
+//    of, once a dive each squid (hoseUsed), turns its hose-coil arms on the hunter the way the watch turned the hoses on a
+//    fire: the hunter is washed back HosePush cells, straight away from the diver, and stands there streaming water,
+//    stunned for HoseStun ticks.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,7 +35,9 @@ namespace OpenSeas
         public const float Reach = 2f, ThankJoy = 0.15f;
         public const int EngineLooks = 2;
         public const float PoleDanger = 8f, PoleClear = 15f;
-        public const string AlarmDef = "Fish_Pit_AlarmShark";
+        public const string AlarmDef = "Fish_Pit_AlarmShark", HoseDef = "Fish_Pit_HoseSquid";
+        public const float HoseReach = 3f, HoseDanger = 5f;
+        public const int HosePush = 7, HoseStun = 240;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -68,6 +74,7 @@ namespace OpenSeas
             List<Thing> engines = map.listerThings.ThingsOfDef(def);
             if (engines.Count == 0) return;
             DownThePole(map, mem, engines);
+            Hoses(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -150,6 +157,54 @@ namespace OpenSeas
                     Messages.Message("Something came hunting for " + p.LabelShort + " in the drowned fire station, and the station, which has counted " + p.LabelShort + " one of the watch since they said thank you, did what the watch did when the bell went: " + p.LabelShort + " was down the brass pole in a moment and standing by the engine farthest from anything hunting, ready.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.DownThePole: " + e, 81224234); } catch { } }
+            }
+        }
+
+        // ---------------------------------------------------------------- the hose (round 953)
+        static void Hoses(Map map, PitMapMemory mem)
+        {
+            List<Pawn> squids = PitLido.Alive(map, HoseDef);
+            if (squids.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn s in squids)
+            {
+                if (mem.hoseUsed.Contains(s.thingIDNumber) || Hunting(s)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (d.Downed || !d.Position.InHorDistOf(s.Position, HoseReach)) continue;
+                    Pawn h = null;
+                    for (int i = 0; i < hunters.Count; i++) if (hunters[i].Spawned && hunters[i].Position.InHorDistOf(d.Position, HoseDanger)) { h = hunters[i]; break; }
+                    if (h == null) continue;
+                    try
+                    {
+                        mem.hoseUsed.Add(s.thingIDNumber);
+                        IntVec3 dir = h.Position - d.Position;
+                        float len = dir.LengthHorizontal;
+                        if (len < 0.5f) dir = new IntVec3(1, 0, 0);
+                        float k = HosePush / Math.Max(len, 1f);
+                        IntVec3 aim = new IntVec3(h.Position.x + (int)Math.Round(dir.x * k), 0, h.Position.z + (int)Math.Round(dir.z * k));
+                        Pawn hunter = h, diver = d;
+                        IntVec3 to;
+                        if (!CellFinder.TryFindRandomCellNear(aim, map, 2, c => c.InBounds(map) && c.Standable(map) && c.GetFirstPawn(map) == null && c.DistanceToSquared(diver.Position) > hunter.Position.DistanceToSquared(diver.Position), out to)) to = hunter.Position;
+                        if (to != h.Position)
+                        {
+                            FleckMaker.ThrowDustPuff(h.Position, map, 1f);
+                            h.Position = to;
+                            h.Notify_Teleported(true, true);
+                        }
+                        if (h.stances != null) h.stances.stunner.StunFor(HoseStun, s, false, false);
+                        MoteMaker.ThrowText(s.DrawPos, map, "*WHOOSH*", 4f);
+                        Messages.Message("A hose squid in the drowned fire station turned its hose-coil arms on what was hunting " + d.LabelShort + ", the way the watch turned the hoses on a fire, and washed it back the length of an engine, where it stood streaming and could not think what had happened.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Hoses: " + e, 81224236); } catch { } }
+                    break;
+                }
             }
         }
 
