@@ -9,6 +9,10 @@
 //    a request, once a dive each (requestedBy), has the band strike up, though there is nobody on the bandstand: one
 //    of Tunes, one the colony has not heard yet if any (PitLog.tunesHeard). Everyone on the layer hears it: TuneJoy
 //    recreation each and OS_PitThought_ATune (+3).
+//  - THE CRASH (round 911). At night, when something hunting comes within CrashReach of a cymbal cuttle while a diver
+//    is within CrashWatch of it, the cuttle claps its fins together, once a dive each (crashUsed), with a crash that
+//    goes right across the park: every hunter within CrashReach of it is stunned CrashStun ticks, as anyone would be
+//    who was not expecting the cymbals. Their hunts go on afterwards. ErrorOnce 81224210.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -22,6 +26,9 @@ namespace OpenSeas
         public const string Key = "Bandstand", StandDef = "OS_PitFeature_Bandstand", Floor = "OS_PitParkLawn", WhaleDef = "Fish_Pit_EuphoniumWhale";
         public const float Reach = 2f, TuneJoy = 0.15f;
         public const int RequestLooks = 2;
+        public const string CuttleDef = "Fish_Pit_CymbalCuttle";
+        public const float CrashReach = 7f, CrashWatch = 12f;
+        public const int CrashStun = 420;
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
         public static readonly string[] Tunes =
@@ -52,6 +59,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            Crash(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StandDef);
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
@@ -97,6 +105,44 @@ namespace OpenSeas
             }
             MoteMaker.ThrowText(stand.DrawPos, map, "*" + Tune(i) + "*", 5f);
             Messages.Message(p.LabelShort + " stood at the steps of the drowned bandstand and waited, as if they had asked for something, and after a while the sheet music on the stands turned over by itself, and somebody, nobody, tapped a baton twice on a music stand, and the band struck up " + Tune(i) + ", " + What(i) + ". There was nobody on the bandstand, and " + (heard == 1 ? "only " + p.LabelShort + " to hear it" : "everyone in the park heard it") + "." + (isNew ? " (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the crash (round 911)
+        static bool Hunting(Pawn f)
+        {
+            return f != null && !f.Dead && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+        }
+
+        static void Crash(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> cuttles = PitLido.Alive(map, CuttleDef);
+            if (cuttles.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in cuttles)
+            {
+                if (mem.crashUsed.Contains(c.thingIDNumber)) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                var hit = new List<Pawn>();
+                foreach (Pawn f in hunters) if (f.Position.InHorDistOf(c.Position, CrashReach)) hit.Add(f);
+                if (hit.Count == 0) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, CrashWatch)) { d = p; break; }
+                if (d == null) continue;
+                mem.crashUsed.Add(c.thingIDNumber);
+                foreach (Pawn f in hit)
+                {
+                    try { if (f.stances != null) f.stances.stunner.StunFor(CrashStun, c, false, false); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Crash: " + e, 81224210); } catch { } }
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*CRASH*", 5f);
+                Messages.Message("A cymbal cuttle near " + d.LabelShort + " in the drowned park clapped its fins together, with a crash that went right across the grass and rang on in the bandstand roof for a long time afterwards, and " + (hit.Count == 1 ? hit[0].LabelShort + ", which was hunting, stopped dead where it was" : hit.Count + " things that were hunting stopped dead where they were") + ", as anyone would who was not expecting the cymbals. " + (hit.Count == 1 ? "It will" : "They will") + " get over it; but not just yet.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
