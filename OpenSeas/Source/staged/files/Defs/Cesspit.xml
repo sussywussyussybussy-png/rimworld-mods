@@ -11254,7 +11254,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HotTowelWhale</defName>
     <label>hot-towel whale</label>
-    <description>A vast soft white whale, faintly speckled like a towel that has been through a great many washes, steaming gently all over like a hot towel just out of the steamer, very rarely in the drowned barber's shop, settling over the chairs as gently as a towel over a face.\n\nFound nowhere but the cesspit. Very tender, and warm all through. Found nowhere but the drowned barber's shop, very rarely, below the unbottom.</description>
+    <description>A vast soft white whale, faintly speckled like a towel that has been through a great many washes, steaming gently all over like a hot towel just out of the steamer, very rarely in the drowned barber's shop, settling over the chairs as gently as a towel over a face. Divers under it rest; anything hunting them dozes off in the steam.\n\nFound nowhere but the cesspit. Very tender, and warm all through. Found nowhere but the drowned barber's shop, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HotTowelWhale</texPath>
     </graphicData>
@@ -18812,6 +18812,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
         <label>a close shave</label>
         <description>Something came for me in the drowned barber's shop and could not get hold of me for the lather, and slid off. A close shave.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_HotTowel</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hot towel</label>
+        <description>The hot-towel whale settled over the chairs of the drowned barber's shop like a hot towel over a face, and I lay back with my eyes shut under the steam and felt every ache go out of me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

@@ -21,6 +21,10 @@
 //    is lathered all over, and stays lathered (lathered) until the first time a hunter turns on them: then it cannot
 //    get hold of them at all and slides off, stunned SlipStun, and the lather is gone (PitBarber.Slippery, per pair,
 //    in PitHunt). OS_PitThought_CloseShave (+2) when it saves them.
+//  - THE HOT TOWEL (round 884). When a diver comes within TowelReach of the hot-towel whale, once a dive (towelled),
+//    it settles over the shop like a hot towel over a face: every diver within TowelReach gets TowelRest rest and
+//    OS_PitThought_HotTowel (+3), and every hunter on the layer has its hunt end (RecoverFromState) and dozes off
+//    under the steam (stunned TowelStun). ErrorOnce 81224197.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -43,6 +47,8 @@ namespace OpenSeas
         public const string CrabDef = "Fish_Pit_LatherCrab";
         public const float LatherReach = 1.5f;
         public const int SlipStun = 180;
+        public const float TowelReach = 6f, TowelRest = 0.4f;
+        public const int TowelStun = 900;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -76,6 +82,7 @@ namespace OpenSeas
             InTheMirror(map, mem);
             Strop(map, mem);
             Lather(map, mem);
+            if (!mem.towelled) HotTowel(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
             if (def == null) return;
             List<Thing> chairs = map.listerThings.ThingsOfDef(def);
@@ -92,6 +99,41 @@ namespace OpenSeas
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 Haircut(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the hot towel (round 884)
+        static void HotTowel(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                var near = new List<Pawn>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, TowelReach)) near.Add(p);
+                if (near.Count == 0) continue;
+                mem.towelled = true;
+                var names = new List<string>();
+                foreach (Pawn p in near)
+                {
+                    names.Add(p.LabelShort);
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += TowelRest;
+                    PitThoughts.Give(p, "OS_PitThought_HotTowel");
+                }
+                var hunters = new List<Pawn>();
+                foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                int dozed = 0;
+                foreach (Pawn f in hunters)
+                {
+                    try
+                    {
+                        f.MentalState.RecoverFromState();
+                        if (f.stances != null) f.stances.stunner.StunFor(TowelStun, w, false, false);
+                        dozed++;
+                    }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.HotTowel: " + e, 81224197); } catch { } }
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*ahh*", 6f);
+                Messages.Message("The hot-towel whale came down over the chairs of the drowned barber's shop as gently as a towel over a face, steaming, and settled there, and " + string.Join(", ", names.ToArray()) + " lay back under the warmth of it with their eyes shut and felt every ache go out of them." + (dozed > 0 ? " The steam went all through the shop, into the corners and down the mirrors, and " + (dozed == 1 ? "the thing that was hunting them" : "the " + dozed + " things that were hunting them") + " stopped, and sighed, and dozed off where they were." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
