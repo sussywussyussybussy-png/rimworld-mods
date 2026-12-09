@@ -20,6 +20,12 @@
 //    ring under their arms and floats them up: OS_PitAfloat for FloatTicks (the ring takes the weight: pain much less,
 //    consciousness and moving held up), enough to get most divers back on their feet and to the rope before it lets
 //    go. When it lets go, anything not mended still is. ErrorOnce 81224280.
+//  - Towed away (round 1014, a danger). A hunting tow-truck shark that reaches a downed diver (within HookReach) hooks
+//    them by their kit with the fin on its back and tows them off: the diver and the shark are moved to a standable
+//    cell TowMin to TowMax cells away, as far as it can find from the other divers, who must go after them. Then the
+//    shark lets go to turn round (a short stun, TowStun) and will not tow again for TowCool ticks (towedAt, by shark).
+//    A diver still tightened up by a spanner crab (OS_PitTightened) has nothing loose to hook, and is left where they
+//    are. ErrorOnce 81224281.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -39,6 +45,9 @@ namespace OpenSeas
         public const float TightenReach = 1.9f;
         public const string TubeDef = "Fish_Pit_InnerTubeJelly", AfloatDef = "OS_PitAfloat";
         public const float FloatReach = 1.9f;
+        public const string TowDef = "Fish_Pit_TowTruckShark";
+        public const float HookReach = 1.5f;
+        public const int TowMin = 6, TowMax = 12, TowStun = 120, TowCool = 3000;
 
         // "whose car|what it needed": sixteen jobs booked in and never collected.
         public static readonly string[] Jobs =
@@ -73,6 +82,7 @@ namespace OpenSeas
             OilTrail(map, mem);
             Tighten(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
+            TowAway(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PumpDef);
             if (def == null) return;
             List<Thing> pumps = map.listerThings.ThingsOfDef(def);
@@ -90,6 +100,65 @@ namespace OpenSeas
                 mem.servicedBy.Add(p.thingIDNumber);
                 DoJob(p, t, map);
             }
+        }
+
+        // ---------------------------------------------------------------- towed away (round 1014)
+        static void TowAway(Map map, PitMapMemory mem)
+        {
+            List<Pawn> trucks = PitLido.Alive(map, TowDef);
+            if (trucks.Count == 0) return;
+            HediffDef tight = DefDatabase<HediffDef>.GetNamedSilentFail(TightDef);
+            int now = Find.TickManager.TicksGame;
+            for (int t = 0; t < trucks.Count; t++)
+            {
+                Pawn s = trucks[t];
+                if (!Hunting(s) || s.Downed) continue;
+                int at;
+                if (mem.towedAt.TryGetValue(s.thingIDNumber, out at) && now - at < TowCool) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.Downed && !p.Dead && p.Position.InHorDistOf(s.Position, HookReach)) { d = p; break; }
+                if (d == null) continue;
+                mem.towedAt[s.thingIDNumber] = now;
+                if (tight != null && d.health != null && d.health.hediffSet.HasHediff(tight))
+                {
+                    MoteMaker.ThrowText(s.DrawPos, map, "*nothing to hook*", 4f);
+                    Messages.Message("The tow-truck shark came round " + d.LabelShort + " where they lay on the concrete of the drowned motor garage and tried to hook them by their kit with the fin on its back, and could not: a spanner crab had done everything up too tight, and there was nothing loose to catch.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                IntVec3 to = FarCell(map, d);
+                if (!to.IsValid) continue;
+                try
+                {
+                    d.Position = to; d.Notify_Teleported(true, true);
+                    IntVec3 by;
+                    if (CellFinder.TryFindRandomCellNear(to, map, 2, x => x != to && x.Standable(map), out by)) { s.Position = by; s.Notify_Teleported(true, true); }
+                    if (s.stances != null && s.stances.stunner != null) s.stances.stunner.StunFor(TowStun, d, false, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.TowAway: " + e, 81224281); } catch { } }
+                MoteMaker.ThrowText(d.DrawPos, map, "*towed away*", 5f);
+                Messages.Message("The tow-truck shark reached " + d.LabelShort + " where they lay on the concrete of the drowned motor garage, hooked them by their kit with the hooked fin on its back, and towed them off across the forecourt, away from the others, the way it hauled off every car that broke down on the front. It has let go to turn round. Go and get them, quickly.", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // The standable cell between TowMin and TowMax of the diver that is furthest from every other standing diver.
+        static IntVec3 FarCell(Map map, Pawn d)
+        {
+            IntVec3 best = IntVec3.Invalid;
+            float bestDist = -1f;
+            for (int k = 0; k < 24; k++)
+            {
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(d.Position, map, TowMax, x => x.Standable(map) && x.GetFirstPawn(map) == null && !x.InHorDistOf(d.Position, TowMin), out c)) continue;
+                float near = 9999f;
+                foreach (Pawn o in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (o == d || o.Downed) continue;
+                    float r = o.Position.DistanceTo(c);
+                    if (r < near) near = r;
+                }
+                if (near > bestDist) { bestDist = near; best = c; }
+            }
+            return best;
         }
 
         // ---------------------------------------------------------------- afloat (round 1013)
