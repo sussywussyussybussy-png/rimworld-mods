@@ -4894,3 +4894,15 @@ enormous red-marked jaws that runs between the great teeth to whatever they catc
 lives tail-first in a hollow fallen tooth (Venom); one in ten is still a viperfish hiding in the tooth (PitTricks; the
 message now names the fangblenny). The tooth cleaner comes to clean a diver's teeth too (Curious), the tongue-biter
 fastens on and feeds (Leech), the viperfish's blue belly lights flare (Dazzle); the gulper's way is the hunt.
+
+### Redesign 70 (9 Dec), the drowned sky
+
+Four copies remade, so that what flies here is new. The sky ray is now the sky flying snake: sky-blue dotted white,
+it flattens itself into a ribbon and glides from bank to bank by day, and is off the edge as soon as a diver climbs up
+(Shy). The cloud whale is now the cloud ankylosaurus: low, broad, white-armoured, knobbed like cloud tops, cropping the
+floor so slowly divers take it for the floor; whatever hits it, the tail club comes round (Spines). The storm eel is now
+the storm deinonychus: a lean feathered hunting dinosaur, storm-black barred with yellow like lightning, that hunts in
+pairs at night, divers too, and pins what it catches under its sickle claw (Grip). The rain jelly is now the rain
+pitohui: a rain-grey songbird with a black hood whose poison feathers burn and numb whoever brushes one (it still
+stings, PitStings, and its blue sheen still shines at night, PitGlow); a peck numbs too (Numb). The featherfin flock
+goes up together (Alarm); the owlfish's way is the hunt.

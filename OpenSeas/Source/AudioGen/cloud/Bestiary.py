@@ -9551,3 +9551,105 @@ def tooth_fangblenny(p, side):
                lambda d, p: p.line([(0, 0.14), (0, -0.26)], fin, 4, d), rim=0.01)
         for s in (-1, 1): p.eye(s * 0.035, 0.17, 0.014, C('e8c040'))
 make('Fish_Pit_ToothHermit', tooth_fangblenny, 0.7)
+
+# ------------------------------------------------------------------ redesign 70 (9 Dec): the drowned sky
+def sky_flying_snake(p, side):
+    # a flying snake: a slender snake that flattens its whole body into a ribbon and glides, rippling side to side;
+    # sky-blue, dotted with white like little clouds, pale beneath; drawn gliding
+    blue, cloud, belly = C('7ab0e0'), C('f4f8fc'), C('d8e8f4')
+    pts = [(0.4, 0.0), (0.28, -0.06), (0.14, 0.04), (0.0, 0.1), (-0.14, 0.02), (-0.28, -0.08), (-0.42, -0.04), (-0.56, 0.04)]
+    if side:
+        p.part(tube([(0.36, -0.01), (0.1, 0.0), (-0.2, 0.0), (-0.56, 0.01)], [0.05, 0.045, 0.035, 0.008]), blue,
+               lambda d, p: (p.line([(0.3, 0.012), (-0.5, 0.012)], belly, 4, d), [p.dot(x, -0.01, 0.01, cloud, d) for x in (0.24, 0.12, 0.0, -0.12, -0.24, -0.36)]), rim=0.008)
+        p.part(ell(0.38, -0.01, 0.05, 0.035), blue, rim=0.008)
+        p.eye(0.4, -0.02, 0.01, C('1a2030'))
+    else:
+        tp = [(y, x) for x, y in pts]
+        tp = [(-x, y) for x, y in tp]
+        p.part(tube([(x, y) for x, y in tp], [0.06, 0.07, 0.075, 0.075, 0.07, 0.06, 0.04, 0.01]), blue,
+               lambda d, p: [p.dot(x, y, 0.016, cloud, d) for x, y in tp[1:-1]], rim=0.01)
+        p.part(ell(0.0, 0.43, 0.045, 0.06), blue, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.025, 0.45, 0.009, C('1a2030'))
+make('Fish_Pit_SkyRay', sky_flying_snake, 0.7)
+
+def cloud_ankylosaurus(p, side):
+    # an ankylosaurus: a low, broad armoured dinosaur, its back a pavement of plates and knobs, rows of spikes down the
+    # sides, a small beaked head with horns at the back corners, a stiff tail ending in a heavy bony club; this one white
+    # and soft-grey, its knobs like the tops of clouds; stubs
+    white, grey, knob, dark = C('eceef2'), C('c8ccd4'), C('fafcff'), C('8a909c')
+    if side:
+        stubs(p, [(-0.2, 0.12), (0.16, 0.12)], [(-0.12, 0.115), (0.22, 0.115)], dark, (0.05, 0.05))
+        p.part(tube([(-0.3, 0.02), (-0.42, 0.04), (-0.5, 0.05)], [0.07, 0.045, 0.035]), grey, rim=0.01)
+        p.part(ell(-0.52, 0.05, 0.08, 0.065), white, rim=0.012)
+        p.part(ell(-0.02, 0.0, 0.34, 0.14, 0, 60, a0=math.pi, a1=2 * math.pi) + [(0.32, 0.08), (-0.36, 0.08)], white,
+               lambda d, p: p.line([(-0.32, 0.06), (0.3, 0.06)], grey, 8, d), rim=0.014)
+        for x, y in ((-0.24, -0.08), (-0.12, -0.12), (0.0, -0.13), (0.12, -0.11), (0.22, -0.07), (-0.18, -0.02), (-0.04, -0.05), (0.1, -0.04)):
+            p.dot(x, y, 0.035, knob)
+            p.dot(x + 0.008, y + 0.01, 0.02, grey)
+        p.part(ell(0.36, 0.02, 0.08, 0.06), grey, rim=0.01)
+        p.part([(0.3, -0.04), (0.26, -0.09), (0.33, -0.05)], white, rim=0.006)
+        p.eye(0.37, 0.0, 0.01, C('20242c'))
+    else:
+        stubs(p, [(-0.2, -0.2), (0.2, -0.2), (-0.2, 0.18), (0.2, 0.18)], [], dark, (0.05, 0.05))
+        p.part(tube([(0, -0.3), (0, -0.42), (0, -0.5)], [0.07, 0.045, 0.035]), grey, rim=0.01)
+        p.part(ell(0, -0.52, 0.11, 0.065), white, rim=0.012)
+        p.part(ell(0, -0.02, 0.2, 0.36, 0, 60), white, rim=0.014)
+        for x in (-0.11, 0.0, 0.11):
+            for y in (-0.22, -0.1, 0.02, 0.14):
+                p.dot(x, y, 0.04, knob)
+                p.dot(x, y, 0.022, grey)
+        for s in (-1, 1):
+            for y in (-0.2, -0.04, 0.12):
+                p.part([(s * 0.18, y - 0.04), (s * 0.32, y), (s * 0.18, y + 0.04)], grey, rim=0.006)
+        p.part(ell(0, 0.38, 0.09, 0.08), grey, rim=0.01)
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.34), (s * 0.12, 0.31), (s * 0.08, 0.37)], white, rim=0.006)
+            p.eye(s * 0.05, 0.4, 0.01, C('20242c'))
+make('Fish_Pit_CloudWhale', cloud_ankylosaurus, 0.85)
+
+def storm_deinonychus(p, side):
+    # a deinonychus: a lean feathered hunting dinosaur held level, a long stiff tail, a long toothy head, feathered arms
+    # folded like small wings, a raised sickle claw on each hind stub; storm-black barred with jagged yellow
+    black, bar, wingc, claw, dark = C('24242c'), C('e8c838'), C('34343e'), C('e8e0c8'), C('18181e')
+    if side:
+        stubs(p, [(-0.06, 0.12)], [(0.02, 0.12)], dark, (0.04, 0.05))
+        p.part([(0.0, 0.13), (0.03, 0.07), (0.05, 0.13)], claw, rim=0.0)
+        merged(p, [lambda e: ell(-0.04, 0.0, 0.18 - e, 0.09 - e), lambda e: tube([(-0.16, 0.0), (-0.4, -0.02), (-0.66, -0.03)], [0.06 - e, 0.035 - e, 0.012]),
+                   lambda e: tube([(0.12, -0.03), (0.22, -0.1)], [0.045 - e, 0.035 - e]), lambda e: ell(0.3, -0.11, 0.1 - e, 0.045 - e, -0.1)], black,
+               lambda d, p: [p.line([(x, -0.06), (x + 0.03, -0.01), (x - 0.01, 0.0), (x + 0.02, 0.05)], bar, 4, d) for x in (-0.14, -0.04, 0.06)] +
+                            [p.line([(x, -0.04), (x + 0.02, 0.0)], bar, 3, d) for x in (-0.3, -0.42, -0.54)])
+        p.part([(0.12, 0.0), (0.2, 0.04), (0.16, 0.08), (0.04, 0.07)], wingc, rim=0.008)
+        p.line([(0.24, -0.09), (0.38, -0.1)], claw, 2)
+        p.eye(0.3, -0.13, 0.012, C('e8a020'))
+    else:
+        stubs(p, [(-0.09, -0.04), (0.09, -0.04)], [], dark, (0.035, 0.06))
+        merged(p, [lambda e: ell(0, -0.02, 0.09 - e, 0.18 - e), lambda e: tube([(0, -0.16), (0.02, -0.42), (0, -0.68)], [0.06 - e, 0.035 - e, 0.012]),
+                   lambda e: tube([(0, 0.14), (0, 0.24)], [0.045 - e, 0.035 - e]), lambda e: ell(0, 0.33, 0.05 - e, 0.1 - e)], black,
+               lambda d, p: [p.line([(-0.07, y), (-0.02, y + 0.03), (0.02, y - 0.01), (0.07, y + 0.02)], bar, 4, d) for y in (-0.12, -0.02, 0.08)] +
+                            [p.line([(-0.025, y), (0.025, y + 0.02)], bar, 3, d) for y in (-0.3, -0.42, -0.54)])
+        for s in (-1, 1): p.part([(s * 0.07, 0.1), (s * 0.16, 0.06), (s * 0.15, -0.02), (s * 0.08, 0.02)], wingc, rim=0.008)
+        for s in (-1, 1): p.eye(s * 0.035, 0.34, 0.011, C('e8a020'))
+make('Fish_Pit_StormEel', storm_deinonychus, 0.85)
+
+def rain_pitohui(p, side):
+    # a pitohui: a jay-sized songbird whose feathers and skin are poison; a black hood and wings and a rain-grey body with
+    # a pale blue sheen, a stout black bill, red eye; dark stubs
+    grey, hood, sheen, bill = C('8c98a8'), C('1c1c22'), C('b8d0ec'), C('101014')
+    if side:
+        stubs(p, [(-0.02, 0.12)], [(0.04, 0.115)], C('2a2a30'), (0.02, 0.04))
+        p.part([(-0.14, -0.02), (-0.4, 0.0), (-0.42, 0.06), (-0.14, 0.05)], hood, rim=0.008)
+        merged(p, [lambda e: ell(-0.02, 0.02, 0.17 - e, 0.1 - e, -0.05, 60), lambda e: ell(0.15, -0.06, 0.075 - e, 0.07 - e)], grey,
+               lambda d, p: p.line([(-0.12, 0.06), (0.06, 0.06)], sheen, 8, d))
+        p.part(ell(0.15, -0.07, 0.08, 0.07, 0, 30, a0=math.pi, a1=2.2 * math.pi), hood, rim=0.008)
+        p.part([(0.0, -0.08), (-0.26, -0.03), (-0.04, 0.03), (0.1, -0.02)], hood, rim=0.01)
+        p.part([(0.21, -0.08), (0.3, -0.06), (0.21, -0.04)], bill, rim=0.0)
+        p.dot(0.17, -0.075, 0.012, C('c02020'))
+    else:
+        stubs(p, [(-0.05, 0.0), (0.05, 0.0)], [], C('2a2a30'), (0.025, 0.025))
+        p.part([(-0.05, -0.16), (-0.06, -0.38), (0.06, -0.38), (0.05, -0.16)], hood, rim=0.008)
+        p.part(ell(0, -0.02, 0.11, 0.17), grey, lambda d, p: p.line([(0, -0.12), (0, 0.06)], sheen, 8, d), rim=0.012)
+        for s in (-1, 1): p.part([(s * 0.04, 0.08), (s * 0.12, 0.02), (s * 0.1, -0.16), (s * 0.05, -0.2)], hood, rim=0.008)
+        p.part(ell(0, 0.15, 0.075, 0.075), hood, rim=0.012)
+        p.part([(-0.02, 0.21), (0, 0.29), (0.02, 0.21)], bill, rim=0.0)
+        for s in (-1, 1): p.dot(s * 0.045, 0.16, 0.012, C('c02020'))
+make('Fish_Pit_RainJelly', rain_pitohui, 0.7)

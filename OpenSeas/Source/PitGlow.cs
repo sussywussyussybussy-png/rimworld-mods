@@ -47,7 +47,7 @@ namespace OpenSeas
             { "Fish_Pit_ChainSiphon", new ColorInt(170, 140, 255, 0) },
             { "Fish_Pit_DeepAngler", new ColorInt(150, 255, 220, 0) },
             { "Fish_Pit_SeaAngel", new ColorInt(200, 220, 255, 0) },
-            { "Fish_Pit_RainJelly", new ColorInt(160, 200, 255, 0) },
+            { "Fish_Pit_RainJelly", new ColorInt(160, 200, 255, 0) },     // the rain pitohui (redesign 70): the blue sheen on its feathers
             { "Fish_Pit_Hatchetfish", new ColorInt(140, 200, 255, 0) },
             { "Fish_Pit_Dragonfish", new ColorInt(255, 90, 90, 0) },
             { "Fish_Pit_Cookiecutter", new ColorInt(120, 230, 200, 0) },

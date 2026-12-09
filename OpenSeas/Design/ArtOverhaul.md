@@ -15,7 +15,7 @@ The user asked on 9 Dec for a complete visual overhaul: "most sprites are reused
 
 ## Creatures, in order
 
-Done: 365 of 627.
+Done: 369 of 627.
 
 ### bonyfish (75)
 
@@ -104,7 +104,7 @@ Done: 365 of 627.
 - [ ] Fish_Pit_LionsMane
 - [ ] Fish_Pit_BoxJelly
 - [ ] Fish_Pit_HeartJelly
-- [ ] Fish_Pit_RainJelly
+- [x] Fish_Pit_RainJelly
 - [ ] Fish_Pit_ManOWar
 - [ ] Fish_Pit_GhostNet
 - [ ] Fish_Pit_CrystalJelly
@@ -245,7 +245,7 @@ Done: 365 of 627.
 - [ ] Fish_Pit_Basilosaurus
 - [ ] Fish_Pit_Oarfish
 - [x] Fish_Pit_NebulaEel (redesigned)
-- [ ] Fish_Pit_StormEel
+- [x] Fish_Pit_StormEel
 - [ ] Fish_Pit_Bloodworm
 - [ ] Fish_Pit_HelmetEel
 - [ ] Fish_Pit_VeinEel
@@ -477,7 +477,7 @@ Done: 365 of 627.
 - [x] Fish_Pit_GargoyleRay
 - [ ] Fish_Pit_FrostRay
 - [x] Fish_Pit_WreckWraith
-- [ ] Fish_Pit_SkyRay
+- [x] Fish_Pit_SkyRay
 - [x] Fish_Pit_Reflection
 - [ ] Fish_Pit_ObsidianRay
 - [x] Fish_Pit_BrineSkater
@@ -683,7 +683,7 @@ Done: 365 of 627.
 - [ ] Fish_Pit_AuroraOrca
 - [ ] Fish_Pit_SpermWhale
 - [ ] Fish_Pit_Bowhead
-- [ ] Fish_Pit_CloudWhale
+- [x] Fish_Pit_CloudWhale
 - [ ] Fish_Pit_GhostWhale
 - [ ] Fish_Pit_BlueWhale
 - [x] Fish_Pit_UnclaimedWhale (redesigned)

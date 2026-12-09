@@ -622,6 +622,15 @@ namespace OpenSeas
             { "Fish_Pit_TongueBiter", Leech },               // it fastens on, and feeds
             { "Fish_Pit_Viperfish", Dazzle },                // the blue belly lights flare
             { "Fish_Pit_ToothHermit", Venom },               // the fangs numb, then dull the sense
+            // redesign 70 (9 Dec): the drowned sky (the sky ray, the cloud whale, the storm eel and the rain jelly, copies of
+            // the rays, the mourning whale, the eels and the jellies, are now a sky flying snake, a cloud ankylosaurus, a storm
+            // deinonychus and a rain pitohui, whose poison feathers still sting (PitStings) and still shine (PitGlow); the
+            // featherfin and the owlfish kept; the owlfish's way is the hunt)
+            { "Fish_Pit_SkyRay", Shy },                      // gone off the edge of a bank as soon as a diver climbs up
+            { "Fish_Pit_Featherfin", Alarm },                // the whole flock goes up
+            { "Fish_Pit_CloudWhale", Spines },               // whatever hits it, the tail club comes round
+            { "Fish_Pit_StormEel", Grip },                   // pinned under the sickle claw
+            { "Fish_Pit_RainJelly", Numb },                  // a peck from one numbs too
         };
 
         public static int Of(Thing t)

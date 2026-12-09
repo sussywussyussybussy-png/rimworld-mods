@@ -420,6 +420,10 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - lugworm (a burrowing bristle worm): crater lugworm (hollow moon)
 - solifuge (a camel spider: not a spider, two-part, huge jaws): maw solifuge (black maw)
 - fangblenny (a little fanged, venomous blenny that lives in holes): tooth fangblenny (black maw)
+- flying snake (a snake that flattens itself and glides): sky flying snake (drowned sky)
+- ankylosaurus (an armoured, club-tailed dinosaur; the engine stegosaurus is the plated one): cloud ankylosaurus (drowned sky)
+- deinonychus (a feathered, sickle-clawed hunting dinosaur; the alarm terror bird is a bird): storm deinonychus (drowned sky)
+- pitohui (a songbird with poison feathers): rain pitohui (drowned sky)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -512,14 +516,14 @@ a real animal of a different species is kept but given ways and attacks of its o
 - turtles: frostshell, leatherback and archelon keep; barnacle turtle (done, redesign 62), archivist turtle are remade.
 - hunting sharks (jaws/tail): reef prowler, sixgill, megalodon, goblin shark keep; egg warden, penny shark, keel
   shark are remade.
-- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray, brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
+- rays (12): velvet, frost, obsidian keep; gargoyle ray (done, redesign 51), wreck wraith (done, redesign 62), sky ray (done, redesign 70), brine skater (done, redesign 60), reflection (done, redesign 57) are remade.
 - jellies (21): lantern jelly, man o' war, lion's mane, box, moon, comb, crystal, upside-down jelly and blue button
-  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart, candle, rain, steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
+  keep; veil (done, redesign 59), sulphur bell (done, redesign 55), heart, candle, rain (done, redesign 70), steam, wish, tank, curtain, ghost-light and cataract jelly are remade.
 - eels (coils): night moray, wolf eel, wreck conger, grave hagfish keep; helmet, shelf moray, ladle, rope, brood,
-  vein, storm, stair, marrow, vent, starless eel are remade where they copy one of those.
+  vein, storm (done, redesign 70), stair, marrow, vent, starless eel are remade where they copy one of those.
 - octopuses: mimic, lamplighter, glass, sulphur octopus and the kraken keep; plinth, porthole, wick octopus and the
   escapologist are remade; the krakenling stays (the kraken's young).
-- whales: cloud whale (a mourning whale in white) is remade.
+- whales: cloud whale (a mourning whale in white) is remade (done, redesign 70).
 - sea serpents (fangs/coils, hunting at night): rime serpent and the leviathan keep; magma wyrm (done, redesign 54), unbottom wyrm (done, redesign 58) are
   remade.
 - sea reptiles: liopleurodon, tar crocodile, mosasaur keep; hall warden is remade.
@@ -559,7 +563,7 @@ a real animal of a different species is kept but given ways and attacks of its o
 - [x] the leviathan's road (redesign 67, 9 Dec): bone giant petrel (Ink: spits stomach oil; was the bone sea scorpion, a copy of the ironclaw; still takes divers), pilotfish (Alarm), remora (Curious), leviathan (none: the hunt), giant spider crab (Shed: a leg), black swallower (Grip)
 - [x] the hollow moon (redesign 68, 9 Dec): silver moonrat (Ink: a reek of onions; was the moon sea spider, a copy of the giant sea spider), dust bear (ShellUp: dries into a barrel), crater lugworm (Shed: the tail; was the crater crab), moon jelly (Numb), moonfish (Curious), earthshine fish (Dazzle; still glows and sparkles)
 - [x] the black maw (redesign 69, 9 Dec): maw solifuge (Grip: the jaws saw; was the maw newt, a copy of the lava newt), tooth cleaner (Curious), tongue-biter (Leech), black gulper (none: the hunt), viperfish (Dazzle), tooth fangblenny (Venom; was the tooth hermit, a crab; still one in ten a viperfish hiding in the tooth)
-- [ ] the drowned sky: sky ray, featherfin, cloud whale, storm eel, rain jelly, owlfish
+- [x] the drowned sky (redesign 70, 9 Dec): sky flying snake (Shy; was the sky ray), featherfin (Alarm), cloud ankylosaurus (Spines: the tail club; was the cloud whale, a mourning whale in white), storm deinonychus (Grip: the sickle claw; was the storm eel; still hunts divers), rain pitohui (Numb; was the rain jelly; its poison feathers still sting, PitStings, and still shine, PitGlow), owlfish (none: the hunt)
 - [ ] the beating heart: bloodworm, pulse crab, corpuscle, heart jelly, vein eel, white cell
 - [ ] the drowned hall: marble crab, mosaic fish, red-lipped batfish, hall warden, plinth octopus, sexton crab
 - [ ] the drowned library: page louse, quillfish, archivist turtle, ink squid, shelf moray, candle jelly

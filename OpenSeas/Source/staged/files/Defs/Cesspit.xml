@@ -6873,8 +6873,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SkyRay</defName>
-    <label>sky ray</label>
-    <description>A sky-blue ray dotted with white like clouds, that glides over the drowned sky's white floor by day as if it were flying, and does not seem to know it is under water.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>sky flying snake</label>
+    <description>A slender snake, sky-blue dotted with white like a sky of little clouds, pale underneath. It climbs the drowned sky's soft white banks by day and, at the top, launches itself off: it draws in its belly and flattens its whole body into a ribbon, and glides out over the cloud floor rippling from side to side as if swimming through the air, to land on the next bank a long way off. They go in twos and threes, one after another. It is shy of divers, and gone off the edge of a bank as soon as one climbs up.\n\nFound nowhere but the cesspit. Thin, white and delicate; skinned and grilled flat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkyRay</texPath>
     </graphicData>
@@ -6885,8 +6885,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StormEel</defName>
-    <label>storm eel</label>
-    <description>A black eel banded with yellow light that crackles, and when it strikes the water lights up white around it. It hunts the drowned sky at night, and it hunts divers; a suit is no help against it.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>storm deinonychus</label>
+    <description>A lean hunting dinosaur as long as a person and a half, held level from snout to the stiff end of its tail, feathered storm-black and barred with jagged yellow like lightning, with a long toothy head, feathered arms folded like small wings, and on each foot one great curved claw held up off the ground. It hunts the drowned sky at night in pairs, running low over the cloud floor; it leaps on what it catches, pins it down under that claw, and eats it while it is still held. It hunts divers the same way.\n\nFound nowhere but the cesspit. Dark and lean, like game; the claws are kept.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StormEel</texPath>
     </graphicData>
@@ -7029,8 +7029,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RainJelly</defName>
-    <label>rain jelly</label>
-    <description>A grey jellyfish like a small cloud, with long glowing threads that hang straight down under it, so that a drift of them at night looks like rain falling with nothing to fall from. The threads sting a little.\n\nFound nowhere but the cesspit, below the unbottom.</description>
+    <label>rain pitohui</label>
+    <description>A jay-sized songbird, rain-grey with a black hood and black wings, a stout black bill and red eyes, and a pale blue sheen on its feathers that shows at night like rain in a lamp. Its feathers and its skin are poison, from what it eats: brush against one and the skin burns and then goes numb, and the numbness gets into the breath. Flocks of them go through the drowned sky at night calling to each other, and nothing hunts them. A peck from one numbs too.\n\nFound nowhere but the cesspit. Poison; not eaten. The feathers are kept, carefully.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainJelly</texPath>
     </graphicData>
@@ -7905,8 +7905,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloudWhale</defName>
-    <label>cloud whale</label>
-    <description>A whale as white and soft-looking as the drowned sky's floor, that grazes it by day, mouth open, as if the cloud were food. Perhaps it is. It moves so slowly that divers have walked onto its back thinking it was the floor.\n\nFound nowhere but the cesspit. White, tender meat that tastes of rain; a whale's worth.</description>
+    <label>cloud ankylosaurus</label>
+    <description>A low, broad beast built like an overturned boat, its back a pavement of white plates and soft-grey knobs like the tops of clouds, rows of spikes down its sides, a small beaked head with a horn at each back corner, and a stiff tail ending in a heavy bony club. It crops the drowned sky's soft white floor by day, so slowly and so low that divers walk up to it thinking it is part of the floor. It means no harm; but whatever hits it, the tail comes round, and the club breaks bone.\n\nFound nowhere but the cesspit. Under the plates, a great deal of dark, coarse meat; the club is kept.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloudWhale</texPath>
     </graphicData>

@@ -302,8 +302,8 @@ namespace OpenSeas
                 case "Fish_Pit_Moonfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_ToothCleaner": return i == 0 ? "pincers" : "feelers";
                 case "Fish_Pit_Viperfish": return i == 0 ? "fangs" : "tail";
-                case "Fish_Pit_SkyRay": return i == 0 ? "stinger" : "wing";
-                case "Fish_Pit_StormEel": return i == 0 ? "shock" : "coils";
+                case "Fish_Pit_SkyRay": return i == 0 ? "fangs" : "coils";
+                case "Fish_Pit_StormEel": return i == 0 ? "sickle claw" : "jaws";
                 case "Fish_Pit_Bloodworm": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_HeartJelly": return i == 0 ? "sting" : "sting";
                 case "Fish_Pit_MarbleCrab": return i == 0 ? "claw" : "small claw";
@@ -315,7 +315,7 @@ namespace OpenSeas
                 case "Fish_Pit_BrassCrab": return i == 0 ? "claw" : "small claw";
                 case "Fish_Pit_HelmetEel": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_Featherfin": return i == 0 ? "nip" : "wing fins";
-                case "Fish_Pit_RainJelly": return i == 0 ? "threads" : "bell";
+                case "Fish_Pit_RainJelly": return i == 0 ? "bill" : "feathers";
                 case "Fish_Pit_PulseCrab": return i == 0 ? "claw" : "small claw";
                 case "Fish_Pit_VeinEel": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MosaicFish": return i == 0 ? "nip" : "fins";
@@ -388,7 +388,7 @@ namespace OpenSeas
                 case "Fish_Pit_Earthshine": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_TongueBiter": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_ToothHermit": return i == 0 ? "fangs" : "tail";
-                case "Fish_Pit_CloudWhale": return i == 0 ? "mouth" : "flukes";
+                case "Fish_Pit_CloudWhale": return i == 0 ? "tail club" : "beak";
                 case "Fish_Pit_Owlfish": return i == 0 ? "beak" : "talons";
                 case "Fish_Pit_Corpuscle": return i == 0 ? "rim" : "rim";
                 case "Fish_Pit_WhiteCell": return i == 0 ? "engulf" : "pseudopod";
