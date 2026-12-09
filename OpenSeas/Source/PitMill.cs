@@ -37,6 +37,11 @@
 //    in a cloth: DinnerFood food, DinnerRest rest, and OS_PitThought_MillDinner (+3). One diver is enough, unlike the
 //    boatyard's launching party. For the hour, the sluice is shut: every sluice shark on the layer counts as having just
 //    opened (sluicedAt), so none can pull for SluiceCool. No new ErrorOnce.
+//  - The waterwheel whale (round 1037). The first time in a dive a standing diver comes within WhaleReach of it, it
+//    rolls over and over past the dry wheel, and the wheel catches from it and turns as if the river were back, and the
+//    whole mill runs (wheelSeen). Every diver on the layer tips a sack into the hopper and grinds it: a fresh sack for
+//    the log where one is left, recreation, OS_PitThought_Ground, and they count as having ground one (groundBy). Every
+//    sluice shark on the layer shuts its mouth and stops hunting (RecoverFromState). One message. ErrorOnce 81224298.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -47,7 +52,7 @@ namespace OpenSeas
     public static class PitMill
     {
         public const string Key = "Mill", StonesDef = "OS_PitFeature_Millstones", Floor = "OS_PitMillFlagstones", WhaleDef = "Fish_Pit_WaterwheelWhale";
-        public const float Reach = 2.5f, GrindJoy = 0.15f;
+        public const float Reach = 2.5f, GrindJoy = 0.15f, WhaleReach = 6f;
         public const int GrindLooks = 2;
         public const string ChaffDef = "Fish_Pit_ChaffJelly";
         public const float ChaffReach = 2f;
@@ -97,6 +102,7 @@ namespace OpenSeas
             Race(map, mem);
             Trickle(map, mem);
             Sluice(map, mem);
+            if (!mem.wheelSeen) Wheel(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StonesDef);
             if (def == null) return;
             List<Thing> stones = map.listerThings.ThingsOfDef(def);
@@ -159,6 +165,41 @@ namespace OpenSeas
                 mem.crabTurned.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*round and round*", 4f);
                 Grind(p, t, map, "A millstone crab had got its claws under the edge of the runner stone and was turning it, round and round, the way it grinds everything it finds, so " + p.LabelShort + " fetched a second sack from the wall. ");
+            }
+        }
+
+        // ---------------------------------------------------------------- the waterwheel whale (round 1037)
+        static void Wheel(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.wheelSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.sacksGround.Contains(Whose(i));
+                    if (isNew) log.sacksGround.Add(Whose(i));
+                    if (!mem.groundBy.Contains(p.thingIDNumber)) mem.groundBy.Add(p.thingIDNumber);
+                    done.Add(p.LabelShort + " ground " + Whose(i) + "'s" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += GrindJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Ground");
+                }
+                int shut = 0;
+                foreach (Pawn s in PitLido.Alive(map, SluiceDef))
+                {
+                    try { if (s.MentalState != null) { s.MentalState.RecoverFromState(); shut++; } }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Wheel: " + e, 81224298); } catch { } }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*shuts its mouth*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the wheel turns*", 6f);
+                Messages.Message("The waterwheel whale came rolling past the drowned watermill, over and over, vast and dark as wet oak, and the dry wheel caught from it and began to turn, faster and faster, as if the river had come back, and the whole mill ran: the stones, the hoist, the shaking hopper. Everyone down there tipped a sack in while it lasted. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : "") + (shut > 0 ? " And the sluice shark shut its mouth like a gate coming down, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
