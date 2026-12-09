@@ -176,7 +176,7 @@ What it means for the build:
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
     finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), the drowned toyshop (820, built, `PitToyshop.cs`;
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
-    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; still to come:
+    finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), and next **the drowned bakery** (830, being built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; still to come:
     ovens still warm under the water, loaves that rise and rise and never stop, a baker's dozen that is always thirteen).
     Strike as built and add more.
 
@@ -909,6 +909,9 @@ What it means for the build:
 - - The loaves that never stop rising: a loaf left on the layer swells each hour and shoves creatures and divers aside.
 - - Yeast squid breathe on the dough at night; flour cuttle leave white footprints that hunters follow; the rolling pin shark flattens.
 - - A bakery finale at 839: all sixteen loaves tasted, and the baker's starter (a sourdough crock) for home.
+- - Yeast squid breathe on a drowned loaf a diver carries at night: it rises into two.
+- - The loaves that never stop rising: a loaf left on the layer swells and shoves things aside.
+- - Bun snails by day: a sticky bun from the shelf; a way to brush the flour off (a bakery sink, a pool).
 
 ## Done
 
@@ -2488,3 +2491,6 @@ Bread at the bar: a sushi bar with a drowned loaf or a baker's roll within its s
 
 ### Round 833, cutting the cake
 Cutting the cake: the wedding cake whale waits to be cut, and it takes two. Once a dive, when two divers are both within 3 cells of it, they cut it together. Each gets a slice of wedding cake (OS_PitWeddingCakeSlice, a sweet, new art), and each thinks the better of the other (OS_PitThought_CakeWithMe, +12 opinion for 20 days). Both get OS_PitThought_CutTheCake: +4, or +8 if they are already lovers, engaged or married (a couple among the divers is chosen first). A lone diver only sees "*waiting for two*" (mem.cakeCut).
+
+### Round 834, flour footprints
+Flour footprints: at night a flour cuttle that comes within 2 cells of a diver, once a dive each, claps its floury arms over them. They are white all over for an hour and a half (OS_PitThought_Floured, -1) and leave "*white footprints*" as they walk. A rolling pin shark sees a floured diver from twice as far (PitBakery.Floured, in PitHunt's sight check); other hunters do not care (mem.floured, flourDusted).

@@ -208,7 +208,8 @@ namespace OpenSeas
                 for (int j = 0; j < ours.Count; j++)
                 {
                     Pawn d = ours[j];
-                    if (!d.Position.InHorDistOf(f.Position, sight) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
+                    float seen = PitBakery.Floured(d, f, map) ? sight * PitBakery.FlourSight : sight;   // white footprints for the rolling pin shark (round 834)
+                    if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard shark (round 721)

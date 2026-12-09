@@ -10810,7 +10810,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlourCuttle</defName>
     <label>flour cuttle</label>
-    <description>A cuttlefish white all over, dusty white with faint grey bands like a sieve's, that leaves a little cloud behind it wherever it goes in the drowned bakery at night, as if somebody had just clapped their floury hands.\n\nFound nowhere but the cesspit. Sweet and very fine. Found nowhere but the drowned bakery, below the unbottom.</description>
+    <description>A cuttlefish white all over, dusty white with faint grey bands like a sieve's, that leaves a little cloud behind it wherever it goes in the drowned bakery at night, as if somebody had just clapped their floury hands. It will clap them over a diver, too, and leave them white all over, and the rolling pin shark follows white footprints.\n\nFound nowhere but the cesspit. Sweet and very fine. Found nowhere but the drowned bakery, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlourCuttle</texPath>
     </graphicData>
@@ -17102,6 +17102,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>
         <label>cut the cake with me</label>
         <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Floured</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>floured</label>
+        <description>A flour cuttle went past me in the drowned bakery and now I'm white all over. It's in my hair. It's in my ears. And everywhere I go I leave footprints, and something was rolling after them.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
