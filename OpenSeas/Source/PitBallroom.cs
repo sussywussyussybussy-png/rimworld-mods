@@ -15,6 +15,10 @@
 //    The partner is spun away across the floor (SpinMin to SpinMax cells, stunned a moment, "cut in on", -2) and the
 //    shark dances the rest of the dance with the other ("danced with a shark", +6). A cutting-in shark does not hunt a
 //    diver it has danced with, for the rest of that dive (sharkDanced; Partnered, checked in PitHunt).
+//  - THE BAND (round 772). Somewhere in the drowned ballroom a band of fish plays, a new number every hour (bandHour),
+//    from Tunes for the season, slow and fast by turns. During a slow number the hunters sway and do not hunt
+//    (Slow, checked in PitHunt with the other hushes); the fast numbers are when they hunt. Each number is called out
+//    over the chandeliers, and a fast one with a message, so divers know when to keep still.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +60,15 @@ namespace OpenSeas
         public static string Name(string d) { int i = d.IndexOf('|'); return i < 0 ? d : d.Substring(0, i); }
         public static string How(string d) { int i = d.IndexOf('|'); return i < 0 ? "" : d.Substring(i + 1); }
 
+        // The band's numbers, by season (spring, summer, autumn, winter), four each, slow and fast by turns: S| or F|.
+        public static readonly string[][] Tunes =
+        {
+            new[] { "S|Blossom on the Water, a slow waltz", "F|the Frogspawn Rag", "S|Lilac Time Under the Sea", "F|the Spring Tide Gallop" },
+            new[] { "S|Moonlight on the Lido, a slow foxtrot", "F|the Hot Sand Quickstep", "S|A Long Day Down", "F|the Sunburnt Samba" },
+            new[] { "S|Leaves on the Ceiling, a slow waltz", "F|the Gale Force Jig", "S|Last Apples", "F|the Harvest Hornpipe" },
+            new[] { "S|Snow That Never Lands, a very slow waltz", "F|the Ice Floe Polka", "S|The Lamps Are Lit Early", "F|the Frostbite Fandango" },
+        };
+
         static readonly string[] Partners = { "Fish_Pit_WaltzCrab", "Fish_Pit_SequinFish", "Fish_Pit_TangoSquid", "Fish_Pit_MaskCuttle" };
 
         public static void Tick(Map map)
@@ -68,6 +81,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> chandeliers = map.listerThings.ThingsOfDef(def);
             if (chandeliers.Count == 0) return;
+            Band(map, mem, chandeliers);
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -149,6 +163,37 @@ namespace OpenSeas
             int n = log != null ? log.danceCard.Count : 0;
             string who = with != null ? p.LabelShort + " and " + partner + " have danced" : partner != null ? p.LabelShort + " has danced with " + partner : p.LabelShort + " has danced, alone, which is allowed in a drowned ballroom,";
             Messages.Message(who + " under the chandeliers of the drowned ballroom, and the band, wherever it is, played " + Name(d) + ": " + How(d) + "." + (isNew ? " The colony's dance card has " + n + " of the ballroom's " + Dances.Length + " dances on it." : " It is on the colony's dance card already."), new LookTargets(p), isNew ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the band (round 772)
+        static string[] TunesNow()
+        {
+            int s = PitBiomes.SeasonNow();
+            return Tunes[s >= 0 && s < Tunes.Length ? s : 0];
+        }
+
+        static void Band(Map map, PitMapMemory mem, List<Thing> chandeliers)
+        {
+            int hour = GenLocalDate.HourOfDay(map);
+            if (mem.bandHour == hour) return;
+            mem.bandHour = hour;
+            string[] tunes = TunesNow();
+            string t = tunes[hour % tunes.Length];
+            bool slow = t.StartsWith("S|");
+            string name = t.Substring(2);
+            foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, slow ? "*slow number*" : "*fast number!*", 3f);
+            if (!slow) Messages.Message("The band in the drowned ballroom has struck up " + name + ", a fast number, and the hunters are moving again. They keep still for the slow ones.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
+            else if (map.mapPawns.FreeColonistsSpawnedCount > 0) Messages.Message("The band in the drowned ballroom plays " + name + ". A slow number: the hunters sway where they are, and do not hunt.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // During a slow number the hunters of the drowned ballroom sway and do not hunt.
+        public static bool Slow(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            string[] tunes = TunesNow();
+            return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
         }
 
         // ---------------------------------------------------------------- may I cut in? (round 771)

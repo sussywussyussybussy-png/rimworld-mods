@@ -161,7 +161,7 @@ What it means for the build:
     sky that never was; finished in 769 with a twenty-fifth constellation, in the shape of a colonist). 
     **The drowned ballroom** (770, being built, `PitBallroom.cs`: chandeliers swaying in the current, a diver under one
     has a dance, and the colony's dance card fills; still to come, a band of fish on a stage, the wallflower whale asked
-    to dance, a finale; 771 the cutting-in shark cuts in). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
+    to dance, a finale; 771 the cutting-in shark cuts in; 772 the band, slow numbers and fast). Then **the drowned launderette** (780: machines turning forever, warm, a lost sock in every one, and
     something living in the dryer).
     Strike as built and add more.
 
@@ -755,6 +755,8 @@ What it means for the build:
 - For the ballroom: the last waltz, when all sixteen dances are on the card
 - For the ballroom: a gilt mirror that shows a diver dancing with someone who is not there, and who it is
 - For the ballroom: little gold chairs along the wall; a diver who sits out three dances is a wallflower, and the wallflower whale comes to sit beside them
+- For the ballroom: find the band; it is behind the last mirror, and a diver who finds it can ask for a number
+- For the ballroom: a conductor's baton from the band, and a colony band at home that plays a slow number for a raid
 
 ## Done
 
@@ -2092,3 +2094,7 @@ Seven creatures: waltz crab, chandelier jelly, sequin fish by day; tango squid, 
 ### Round 771, may I cut in?
 May I cut in? At night, when two divers are dancing together under the drowned ballroom's chandeliers and a cutting-in shark is about, it cuts in. The partner is whirled away across the floor (7 to 14 cells, stunned a moment, "cut in on", -2), and the other dances the rest of the dance with the shark ("danced with a shark", +6 for three days).
 A cutting-in shark will not hunt a diver it has danced with for the rest of that dive (PitMapMemory.sharkDanced; PitBallroom.Partnered, a new skip in PitHunt). The shark's description says so.
+
+### Round 772, the band, slow numbers and fast
+The band: somewhere in the drowned ballroom a band of fish plays a new number every hour, from a set of four for the season (spring, summer, autumn, winter: sixteen tunes, such as the Frogspawn Rag and Snow That Never Lands), slow and fast by turns.
+During a slow number no hunter in the ballroom starts a hunt (PitBallroom.Slow, a map-wide hush in PitHunt beside the bone choir and the bath matron). Hunters that are already after a diver keep going. Each number is called out over the chandeliers ("*slow number*", "*fast number!*"), and a message says which it is, so divers know when to keep still and when to get across the floor. PitMapMemory.bandHour.
