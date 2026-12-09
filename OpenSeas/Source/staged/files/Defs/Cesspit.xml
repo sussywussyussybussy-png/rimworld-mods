@@ -20896,6 +20896,18 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </HediffDef>
   <ThoughtDef>
+    <defName>OS_PitThought_Signed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>signed the register</label>
+        <description>I signed the visitors' register in the drowned town hall, with the pen on its string. My name is in the town's book now, for as long as there is a town.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
     <defName>OS_PitThought_Fete</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>

@@ -41,6 +41,10 @@
 //    the porch comes loose: every diver on the layer catches one and reads it out (Pick, the log, NoticeJoy,
 //    OS_PitThought_NoticeRead, and they count as having read one, postedBy, so they can wind the clock). And the mayor
 //    shark, seeing the chain, takes off its hat: every mayor shark on the layer stops hunting (RecoverFromState).
+//  - The register (round 1008). A diver still stamped APPROVED (OS_PitApproved) who comes within Reach of a noticeboard
+//    signs the town's visitors' register that lies open on the shelf under it, once ever each diver (PitLog.registerIds;
+//    their names in PitLog.registerNames, kept for the finale). SignJoy and OS_PitThought_Signed (+2), and the message
+//    reads out the names already above theirs, from earlier dives.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,6 +71,7 @@ namespace OpenSeas
         public const int WindLooks = 3, StrokeStun = 60;
         public const string BuntingDef = "Fish_Pit_BuntingJelly";
         public const int PartyHour = 14, PartyCrowd = 3;
+        public const float SignJoy = 0.1f;
         public const float PartyJoy = 0.2f, PartyFood = 0.15f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
@@ -109,6 +114,7 @@ namespace OpenSeas
             if (!mem.minutesRead) Minutes(map, mem);
             if (!mem.buntingParty && GenLocalDate.HourOfDay(map) == PartyHour) Fete(map, mem);
             if (!mem.chainSeen) ChainWhale(map, mem);
+            Register(map, boards);
             if (!mem.clockWound) WindClock(map, mem, boards);
             else Strike(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -123,6 +129,32 @@ namespace OpenSeas
                 mem.noticeNear.Remove(p.thingIDNumber);
                 mem.postedBy.Add(p.thingIDNumber);
                 ReadOut(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the register (round 1008)
+        static void Register(Map map, List<Thing> boards)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ApprovedDef);
+            if (hd == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || log.registerIds.Contains(p.thingIDNumber)) continue;
+                if (!p.health.hediffSet.HasHediff(hd)) continue;
+                Thing t = Near(boards, p.Position, Reach);
+                if (t == null) continue;
+                List<string> above = new List<string>(log.registerNames);
+                log.registerIds.Add(p.thingIDNumber);
+                log.registerNames.Add(p.LabelShort);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SignJoy;
+                PitThoughts.Give(p, "OS_PitThought_Signed");
+                MoteMaker.ThrowText(t.DrawPos, map, "*scratch, scratch*", 4f);
+                string prior = above.Count == 0
+                    ? " Theirs is the first name in it since the water came; above it, the page is empty all the way to the top."
+                    : " Above theirs, in the same ink, from earlier dives: " + above.ToCommaList(true) + ".";
+                Messages.Message(p.LabelShort + ", with APPROVED still red on the back of one hand, found the visitors' register of the drowned town hall lying open on the shelf under the noticeboards, with a pen on a string, and signed it." + prior + " The town will remember them. (" + log.registerNames.Count + " names in the register.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
