@@ -21276,6 +21276,76 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1019: the garage's pump globe, given at the last job (PitGarage, Building_PitHomePumpGlobe); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHomePumpGlobe</defName>
+    <label>petrol pump globe</label>
+    <description>A round milk-glass globe off the top of a petrol pump, with a painted band round its middle and a brass collar at its foot, still glowing softly from inside with no bulb and no wire: lifted off a pump on the forecourt of the drowned motor garage on the day the last car was collected.\n\nEvery evening at dusk it lights up like a forecourt with the lights coming on, and whoever is about in its room is glad of it, and gladder still if they passed the garage's annual test.</description>
+    <thingClass>OpenSeas.Building_PitHomePumpGlobe</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHomePumpGlobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,236,196,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LastJob</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last job</label>
+        <description>They say the last car in the drowned motor garage was collected at last, the one brought in on the night the water came, and the blank card filled itself in: COLLECTED. A glass globe off one of its pumps is here now, and lights up at dusk.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the last job</label>
+        <description>The blank job card filled itself in, COLLECTED, and the car was gone off the ramp, tyre marks out into the dark, as if somebody had come for it and driven it home. The pumps rang up NO CHARGE. Every job done.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Forecourt</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the forecourt lights</label>
+        <description>The globe from the drowned motor garage lit up at dusk, like the lights coming on over a forecourt on the way home. It's a nice time of day.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the forecourt lights, and a pass</label>
+        <description>The globe from the drowned motor garage lit up at dusk, like the lights coming on over a forecourt. I passed that garage's annual test, every item. I know a good car when I see one.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- round 1009: the town hall's clock, given at the freedom of the town (PitTownHall, Building_PitHomeTownClock); not built, only given -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeTownClock</defName>
