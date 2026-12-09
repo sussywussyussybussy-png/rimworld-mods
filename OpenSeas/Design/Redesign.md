@@ -302,6 +302,13 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - mountain goat: starch mountain goat (hospital)
 - fossa (a Madagascan carnivore): night-sister fossa (hospital)
 - chalicothere (a clawed, knuckle-walking perissodactyl): linen chalicothere (hospital)
+- groundhog (a marmot, the weather prophet): barometer groundhog (weather station)
+- water strider (a true bug that skates): rain-gauge water strider (weather station)
+- betta (a fighting fish): windsock betta (weather station)
+- orb-weaver (a spider; the lift-operator spider is a diving bell spider): isobar orb-weaver (weather station)
+- alpaca (a camelid): cloud alpaca (weather station)
+- harpy eagle: squall harpy eagle (weather station)
+- megatherium (a giant ground sloth; the fur-coat sloth is a tree sloth): rainbow megatherium (weather station)
 
 Fresh kinds still to use (each once to begin with): sea pen (used), sponge (used), anemone,
 giant clam, argonaut, cleaner shrimp, hermit
@@ -362,7 +369,7 @@ Floors: 94. Templated (5 or more of the seven old classes): 47.
 - [x] **the drowned pawnshop** (redesign 33, 9 Dec): ticket tick (Leech), ledger antlion (Grip), three-ball golden lion tamarin (Alarm), grille bongo (Shy; was an eel), tallow midshipman (Dazzle), broker skua (hunter, Ink), pledge brachiosaurus (rare).
 - [x] **the drowned bowling alley** (redesign 34, 9 Dec): tenpin crane (Alarm), ball dung beetle (ShellUp), shoe shrew (Venom), gutter coypu (Grip; was an eel), score numbat (Curious), strike Cape buffalo (hunter, Spines), perfect-game uintatherium (rare).
 - [x] **the drowned cottage hospital** (redesign 35, 9 Dec): bedpan spoonbill (Shy), thermometer tarsier (Curious), bandage webspinner (Mend), drip mosquito (Numb; was an eel), starch mountain goat (Alarm), night-sister fossa (hunter, Leech), linen chalicothere (rare).
-- [ ] **the drowned weather station** (Weather): BarometerCrab (barometer crab), RainGaugeSnail (rain-gauge snail), WindsockJelly (windsock jelly), IsobarEel (isobar eel), CloudCuttle (cloud cuttle), SquallShark (squall shark), RainbowWhale (rainbow whale)
+- [x] **the drowned weather station** (redesign 36, 9 Dec): barometer groundhog (pops up to look at the weather; whistles), rain-gauge water strider (skates on the rain gauges), windsock betta (its streaming fins point the way out), isobar orb-weaver (spins its web flat as a weather chart), cloud alpaca (its breath a sea-fret), squall harpy eagle (the hunter; the barometers fall before it), rainbow megatherium (the rare one; rears up like a rainbow, after which it clears)
 - [ ] **the drowned town hall** (TownHall): StampCrab (stamp crab), BallotSnail (ballot snail), BuntingJelly (bunting jelly), RibbonEel (ribbon eel), MinuteCuttle (minute cuttle), MayorShark (mayor shark), ChainOfOfficeWhale (chain-of-office whale)
 - [ ] **the drowned motor garage** (Garage): SpannerCrab (spanner crab), SumpSnail (sump snail), InnerTubeJelly (inner-tube jelly), DipstickEel (dipstick eel), GoggleCuttle (goggle cuttle), TowTruckShark (tow-truck shark), CharabancWhale (charabanc whale)
 - [ ] **the drowned boatyard** (Boatyard): CaulkingCrab (caulking crab), TarSnail (tar snail), SailJelly (sail jelly), KeelEel (keel eel), PlumbLineCuttle (plumb-line cuttle), AdzeShark (adze shark), FigureheadWhale (figurehead whale)

@@ -311,7 +311,7 @@ namespace OpenSeas
                     seen *= PitPawnshop.Priced(d, f, map);                                                // the broker skua prices what it hunts (round 962)
                     seen *= PitLanes.Shod(d, f, map);                                                     // quiet in hired shoes on the lanes (round 975)
                     seen *= PitHospital.Screened(d, f, map);                                              // screens drawn round a hurt diver at a ward bed (round 981)
-                    seen *= PitWeather.InTheMist(d, f, map);                                              // in a cloud cuttle's sea-fret (round 994)
+                    seen *= PitWeather.InTheMist(d, f, map);                                              // in a cloud alpaca's sea-fret (round 994)
                     seen *= PitGarage.Goggles(d, f, map);                                                 // a goggle cuttle flashes its eyes at the hunters, at night (round 1015)
                     seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip jelly (round 1043)
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench cuttle (round 1055)

@@ -12105,8 +12105,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarometerCrab</defName>
-    <label>barometer crab</label>
-    <description>A crab with a round cream shell like the white face of a barometer and legs of polished brass, that sits on the walls of the drowned weather station by day, and turns slowly on the spot, like a needle, as the weather changes somewhere far above.\n\nFound nowhere but the cesspit. Sweet and firm. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>barometer groundhog</label>
+    <description>A groundhog, a fat brown burrowing marmot with a short flat tail, small round ears, black stubby paws and big yellow front teeth, that digs its burrows in the walls of the drowned weather station behind the barometers and pops up out of them by day, sits up on its haunches and looks about at the water, as a groundhog looks at the sky to see whether winter is done. When the glass falls they all go up at once to look. Hurt one and it gives a shrill whistle that brings every other groundhog up out of the walls.\n\nFound nowhere but the cesspit. Rich and gamey. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarometerCrab</texPath>
     </graphicData>
@@ -12117,8 +12117,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RainGaugeSnail</defName>
-    <label>rain-gauge snail</label>
-    <description>A snail with a round, clear glass shell with a blue line round it like the mark on a rain gauge, always a little water in the bottom of it, that stands in the yard of the drowned weather station by day as still as the gauges do.\n\nFound nowhere but the cesspit. Tender, faintly fresh. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>rain-gauge water strider</label>
+    <description>A water strider, a slim dark insect with a short body and long fine legs set far apart, the middle pair for rowing and the hind pair for steering, that stands by day on the trapped still water in the brass funnels of the drowned weather station's rain gauges, dimpling it without breaking it, and skates from one gauge to the next as if it were taking the readings. It is shy and skates off at a touch, quick as a flick of water.\n\nFound nowhere but the cesspit. Too small to eat. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainGaugeSnail</texPath>
     </graphicData>
@@ -12129,8 +12129,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WindsockJelly</defName>
-    <label>windsock jelly</label>
-    <description>A bright orange jelly like a windsock, its pale streamers blowing out behind it, that flies from the roof of the drowned weather station by day and always points, very exactly, the way the current is going.\n\nFound nowhere but the cesspit. Light and bright. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>windsock betta</label>
+    <description>A betta, a fighting fish no longer than your thumb, bright orange as a windsock, with long flowing fins and a long tail that stream out behind it so far they are longer than the fish, that hangs in the current of the drowned weather station by day, head into it and fins streaming, and so always points very exactly the way the current is going, and the current goes out. Hurt one and it flares every fin it has at once, a sudden blaze of orange in the face of whoever did it, the way a betta flares at its own reflection.\n\nFound nowhere but the cesspit. Too small to bother with. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindsockJelly</texPath>
     </graphicData>
@@ -12141,8 +12141,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_IsobarEel</defName>
-    <label>isobar eel</label>
-    <description>A long grey eel banded with pale lines across it like the isobars on a weather chart, that coils in the chart drawers of the drowned weather station at night.\n\nFound nowhere but the cesspit. Firm and clean. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>isobar orb-weaver</label>
+    <description>An orb-weaver, a round-bodied spider as big as a hand, pale grey with fine white lines on its back, that comes out at night in the drowned weather station and spins its web flat on the boards instead of up in the air, round and round in the long curving lines of a weather chart, the lines drawn tight round the places where something is hunting as the isobars are drawn tight round a low. It is a weather chart that walks. What blunders into one is held in the silk.\n\nFound nowhere but the cesspit. Do not eat spiders. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IsobarEel</texPath>
     </graphicData>
@@ -12153,8 +12153,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloudCuttle</defName>
-    <label>cloud cuttle</label>
-    <description>A soft white-and-grey cuttlefish that puffs itself up and thins away like a cloud, that drifts about the instrument screens of the drowned weather station at night and leaves a fine mist where it has been.\n\nFound nowhere but the cesspit. Mild and soft. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>cloud alpaca</label>
+    <description>An alpaca, all white and fleecy, its wool so thick and soft and round that it looks like a cumulus cloud on four short legs with a long neck and a small woolly head on top, that wanders the drowned weather station at night humming to itself, and its breath comes out of it in a fine low white mist that lies on the boards like a sea-fret coming in off the water; a diver who keeps close to one is hard for anything hunting to see. Hurt one and it spits, a great white cloud of it in your face, and is gone into its own mist.\n\nFound nowhere but the cesspit. Mild and lean. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloudCuttle</texPath>
     </graphicData>
@@ -12165,8 +12165,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SquallShark</defName>
-    <label>squall shark</label>
-    <description>A slate-dark shark the colour of a storm coming in, with a white belly like the edge of a squall, that hunts the drowned weather station at night, and the barometers on the wall fall before it comes.\n\nFound nowhere but the cesspit. Rich and firm; it keeps well. Found nowhere but the drowned weather station, below the unbottom.</description>
+    <label>squall harpy eagle</label>
+    <description>A harpy eagle, the biggest of the eagles, slate-grey as a squall cloud on the back with a white breast crossed by a black band, a pale grey face, a double crest it raises when it is going to strike, and legs and talons as thick as a man's wrist, that hunts the drowned weather station at night; the barometers on the walls fall before it as the glass falls before a squall, and while it is still out at sea it hardly sees anything. Its strike comes in like the first cold gust of a squall and chills to the bone.\n\nFound nowhere but the cesspit. Dark and tough. Found nowhere but the drowned weather station, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SquallShark</texPath>
     </graphicData>
@@ -12177,8 +12177,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RainbowWhale</defName>
-    <label>rainbow whale</label>
-    <description>A vast pale whale spotted faintly pink and grey like the sky when the rain is clearing, very rarely in the drowned weather station, after which, they say, it always clears.\n\nFound nowhere but the cesspit. Rich and tender. Found nowhere but the drowned weather station, very rarely, below the unbottom.</description>
+    <label>rainbow megatherium</label>
+    <description>A megatherium, a giant ground sloth of the old world long gone, as big as an elephant, with a small blunt head, a heavy tail it props itself on, and great curved claws on its front feet it walks on the sides of; its long shaggy coat is pale, and banded down its back very faintly in red, orange, yellow, green, blue and violet, like a rainbow after rain. Very rarely it comes through the drowned weather station, and rears up once on its hind legs and its tail to its full height, its back curving over the station like a rainbow, and after it has gone, they say, it always clears.\n\nFound nowhere but the cesspit. Rich and tough. Found nowhere but the drowned weather station, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainbowWhale</texPath>
     </graphicData>

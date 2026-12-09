@@ -2,8 +2,10 @@
 // white louvred instrument screens on their legs in the yard (OS_PitFeature_InstrumentScreen), rain gauges, a wind vane
 // and an anemometer still turning in the current, barometers on the wall, chart drawers, white-painted boards
 // (OS_PitWeatherBoards), and on the desk the forecast book, every forecast in it written out and none of them ever read
-// out. By day barometer crabs, rain-gauge snails and windsock jellies; at night isobar eels, cloud cuttles, and the
-// squall shark, which hunts, and the barometers fall before it. Very rarely the rainbow whale, after which it clears.
+// out. By day barometer groundhogs, rain-gauge water striders and windsock bettas; at night isobar orb-weavers, cloud
+// alpacas, and the squall harpy eagle, which hunts, and the barometers fall before it. Very rarely the rainbow
+// megatherium, after which it clears.
+// Redesign 36 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - READ OUT (round 990). A diver who stands at an instrument screen (within Reach) ScreenLooks looks, once a dive each
 //    (readOutBy), finds the page tucked behind the louvres, one of Forecasts, one the colony has not read out yet if any
 //    (PitLog.forecastsRead), and reads it out at last, for whoever it was meant for. ReadJoy recreation and
@@ -11,31 +13,31 @@
 //  - IT CAME TRUE (round 991). The first forecast read out in a dive (forecastTrue) comes true at home: the colony's home
 //    map (Find.AnyPlayerHomeMap) turns to the weather it said (Weathers, one WeatherDef name for each forecast: clear,
 //    rain, fog or gentle snow), and a message says so. Only once a dive, and only the weather, nothing else.
-//  - THE GLASS IS FALLING (round 992). The first time night comes in a dive with a squall shark alive on the layer
-//    (barometerFell), every barometer in the station falls at once, and the barometer crabs clatter round to STORMY, and
-//    the divers are warned: for FallTicks after, the squall shark is still out at sea, as a squall is before it comes in,
+//  - THE GLASS IS FALLING (round 992). The first time night comes in a dive with a squall harpy eagle alive on the layer
+//    (barometerFell), every barometer in the station falls at once, and the barometer groundhogs pop up to look, and
+//    the divers are warned: for FallTicks after, the squall harpy eagle is still out at sea, as a squall is before it comes in,
 //    and sees only FallSight as well (StormComing, on its sight in PitHunt). Time to get to cover.
-//  - THE WINDSOCK (round 993). A windsock jelly always points the way the current is going, and the current goes out.
+//  - THE WINDSOCK (round 993). A windsock betta always points the way the current is going, and the current goes out.
 //    A diver within SockReach of one with something hunting within SockDanger of them, once a dive each (pointedBy), is
 //    shown the way: they set off at once the way the windsock points, which is straight away from what is hunting
 //    them, SockRun cells (a Goto), with the current at their back.
-//  - THE CLOUD (round 994). A cloud cuttle leaves a fine mist wherever it drifts, low and white, like a sea-fret coming
-//    in. A diver within MistReach of a cloud cuttle is in its mist, and anything hunting sees them only MistSight as well
+//  - THE CLOUD (round 994). A cloud alpaca leaves a fine mist wherever it wanders, low and white, like a sea-fret coming
+//    in. A diver within MistReach of a cloud alpaca is in its mist, and anything hunting sees them only MistSight as well
 //    (InTheMist, a seen multiplier in PitHunt). Unlike the lighthouse fog (735), which blinds the whole layer for a while,
-//    the cloud is small and goes with the cuttle: keep close to it. The first time each dive for each diver (mistedBy),
+//    the cloud is small and goes with the alpaca: keep close to it. The first time each dive for each diver (mistedBy),
 //    "*sea-fret*" and a message.
 //  - THE SHIPPING FORECAST (round 995). The drowned wireless on the station desk still comes on at ShippingHours, once
 //    each in a dive (shippingHeard, by day and hour), and reads the shipping forecast for the sea areas under the sea,
 //    slowly, like a poem: every diver on the layer listens, ShipJoy recreation and OS_PitThought_ShippingForecast (+2).
-//    And if a squall shark is hunting just then, the forecast gives a gale warning for the area it is in, and points at
+//    And if a squall harpy eagle is hunting just then, the forecast gives a gale warning for the area it is in, and points at
 //    it (the message's look target), so the divers know where it is.
-//  - THE RAINBOW WHALE (round 996). The first time a diver comes within WhaleReach of the rainbow whale in a dive
-//    (rainbowSeen), it goes over the station in a long slow arc like a rainbow after rain, and every page of the
+//  - THE RAINBOW MEGATHERIUM (round 996). The first time a diver comes within WhaleReach of the rainbow megatherium in a dive
+//    (rainbowSeen), it rears up over the station, its back curving like a rainbow after rain, and every page of the
 //    forecast book comes loose and drifts down: every diver on the layer catches one and reads it out, one each, one
 //    the colony has not read yet if any (the quickest way through the sixteen). ReadJoy and OS_PitThought_ReadOut for
-//    each. And after the rainbow whale, they say, it always clears: the home map's weather turns Clear.
-//  - THE CHART (round 997). An isobar eel is a weather chart that swims. Once a dive (chartDrawn), when one comes within
-//    ChartReach of a diver who has read out a forecast this dive (readOutBy), it coils itself flat on the boards into
+//    each. And after the rainbow megatherium, they say, it always clears: the home map's weather turns Clear.
+//  - THE CHART (round 997). An isobar orb-weaver is a weather chart that walks. Once a dive (chartDrawn), when one comes within
+//    ChartReach of a diver who has read out a forecast this dive (readOutBy), it spins its web flat on the boards in
 //    the lines of a chart, and on it, like the lows on a weather map, is everything hunting on the layer: each gets an
 //    "*on the chart*" mote, and the message points at all of them, so the divers know where every one is.
 //  - THE ANEMOMETER (round 998). Every day at GustHour the current through the station runs strong, and the
@@ -203,7 +205,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*set fair*", 6f);
-            Find.LetterStack.ReceiveLetter("The last forecast", col + " has read out every forecast in the book of the drowned weather station now, from the haymaking weather for the farmers to the frost for the gardeners, and every one of them, they say, came true somewhere in the end.\n\nAll but one, the last page, written over on the night the water came, the ink run. When " + names.ToCommaList(true) + " came down, it had dried, and could be read. It was not for anyone the station knew. It was the forecast for whoever came after, and it said: fair. Set fair, for a long time.\n\nEvery barometer on the wall rose to SET FAIR at once and stayed there. The squall shark lay in the lee of the instrument screens like a boat in harbour and did not move. The windsock jellies hung slack. And on the wall by the desk, the station's own barometer was off its nail, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it reads SET FAIR; and now and then, when the weather turns, the needle rises, and it clears.\n\nThe weather station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last forecast", col + " has read out every forecast in the book of the drowned weather station now, from the haymaking weather for the farmers to the frost for the gardeners, and every one of them, they say, came true somewhere in the end.\n\nAll but one, the last page, written over on the night the water came, the ink run. When " + names.ToCommaList(true) + " came down, it had dried, and could be read. It was not for anyone the station knew. It was the forecast for whoever came after, and it said: fair. Set fair, for a long time.\n\nEvery barometer on the wall rose to SET FAIR at once and stayed there. The squall harpy eagle sat hunched on top of the instrument screens with its crest laid flat and did not move. The windsock bettas hung slack, their fins folded. And on the wall by the desk, the station's own barometer was off its nail, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every morning, it reads SET FAIR; and now and then, when the weather turns, the needle rises, and it clears.\n\nThe weather station is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -258,17 +260,17 @@ namespace OpenSeas
                 MoteMaker.ThrowText(e.DrawPos, map, "*a weather chart*", 5f);
                 if (hunters.Count == 0)
                 {
-                    Messages.Message("An isobar eel coiled itself flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, into the curving lines of a weather chart; and the chart was clear, high pressure everywhere, not a low on it. Nothing on the layer is hunting anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("An isobar orb-weaver spun its web flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, in the curving lines of a weather chart; and the chart was clear, high pressure everywhere, not a low on it. Nothing on the layer is hunting anyone.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
                 var names = new List<string>();
                 foreach (Thing h in hunters) { MoteMaker.ThrowText(h.DrawPos, map, "*on the chart*", 5f); names.Add(h.LabelShort); }
-                Messages.Message("An isobar eel coiled itself flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, into the curving lines of a weather chart; and on it, like the lows on a weather map, the lines drawn tight round each, was everything hunting on the layer: " + names.ToCommaList(true) + ".", new LookTargets(hunters.ToArray()), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("An isobar orb-weaver spun its web flat on the boards of the drowned weather station beside " + p.LabelShort + ", who had read a forecast, in the curving lines of a weather chart; and on it, like the lows on a weather map, the lines drawn tight round each, was everything hunting on the layer: " + names.ToCommaList(true) + ".", new LookTargets(hunters.ToArray()), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }
 
-        // ---------------------------------------------------------------- the rainbow whale (round 996)
+        // ---------------------------------------------------------------- the rainbow megatherium (round 996)
         static void RainbowWhale(Map map, PitMapMemory mem)
         {
             foreach (Pawn w in PitLido.Alive(map, WhaleDef))
@@ -297,7 +299,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.RainbowWhale: " + e, 81224267); } catch { } }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a rainbow*", 6f);
-                Messages.Message("The rainbow whale went over the drowned weather station in one long slow arc, pale and faintly coloured like a rainbow after rain, and every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The rainbow megatherium reared up once over the drowned weather station on its hind legs and its tail, its shaggy back curving over like a rainbow, pale and faintly coloured like a rainbow after rain, and with one slow sweep of its great claws every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -329,7 +331,7 @@ namespace OpenSeas
             if (squall != null)
             {
                 string where = SeaAreas[Math.Abs(squall.Position.x * 7 + squall.Position.z * 13) % SeaAreas.Length];
-                gale = " And then, before the rest: there are warnings of gales in " + where + ". The squall shark is out, and the forecast knows where.";
+                gale = " And then, before the rest: there are warnings of gales in " + where + ". The squall harpy eagle is out, and the forecast knows where.";
             }
             MoteMaker.ThrowText(listening[0].DrawPos, map, "*and now the shipping forecast*", 5f);
             Messages.Message("The drowned wireless on the desk of the weather station crackled and came on, as it does at " + h + " o'clock, and a calm voice read the shipping forecast for the sea areas under the sea, slowly, like a poem, and " + names.ToCommaList(true) + " stopped to listen. " + read + "." + gale, squall != null ? new LookTargets(squall) : new LookTargets(listening[0]), squall != null ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, false);
@@ -354,7 +356,7 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.mistedBy.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(c.DrawPos, map, "*sea-fret*", 4f);
-                Messages.Message("A cloud cuttle drifted past " + p.LabelShort + " in the drowned weather station, puffing up and thinning away, and left a fine low mist all round them like a sea-fret coming in off the water. While " + p.LabelShort + " keeps close to it, nothing hunting can see much of them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cloud alpaca wandered past " + p.LabelShort + " in the drowned weather station, humming, its breath puffing out white, and left a fine low mist all round them like a sea-fret coming in off the water. While " + p.LabelShort + " keeps close to it, nothing hunting can see much of them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -407,7 +409,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.Windsock: " + e, 81224266); } catch { } }
                 MoteMaker.ThrowText(s.DrawPos, map, "*this way*", 4f);
-                Messages.Message("A windsock jelly streamed out beside " + p.LabelShort + " in the drowned weather station, bright orange, pointing very exactly the way the current was going, which was straight away from " + h.LabelShort + "; and " + p.LabelShort + " went the way it pointed, with the current at their back.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A windsock betta hung in the current beside " + p.LabelShort + " in the drowned weather station, bright orange, its long fins streaming, pointing very exactly the way the current was going, which was straight away from " + h.LabelShort + "; and " + p.LabelShort + " went the way it pointed, with the current at their back.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -423,7 +425,7 @@ namespace OpenSeas
             mem.fallUntil = Find.TickManager.TicksGame + FallTicks;
             int crabs = PitLido.Alive(map, BaroDef).Count;
             MoteMaker.ThrowText(by.DrawPos, map, "*STORMY*", 5f);
-            Messages.Message("Night came down on the drowned weather station, and every barometer on the wall fell at once, tap, tap, tap, the needles all swinging round to STORMY" + (crabs > 0 ? ", and the barometer crabs on the walls turned with them, " + (crabs == 1 ? "the one of them" : "all " + crabs + " of them") + ", clattering," : "") + " the way the glass falls before a squall comes in. The squall shark is out there; it has not come in yet. Get to cover while it is still out at sea.", new LookTargets(by), MessageTypeDefOf.ThreatSmall, false);
+            Messages.Message("Night came down on the drowned weather station, and every barometer on the wall fell at once, tap, tap, tap, the needles all swinging round to STORMY" + (crabs > 0 ? ", and the barometer groundhogs popped up out of the walls to look, " + (crabs == 1 ? "the one of them" : "all " + crabs + " of them") + ", whistling," : "") + " the way the glass falls before a squall comes in. The squall harpy eagle is out there; it has not come in yet. Get to cover while it is still out at sea.", new LookTargets(by), MessageTypeDefOf.ThreatSmall, false);
         }
 
         public static bool StormComing(Pawn f, Map map)

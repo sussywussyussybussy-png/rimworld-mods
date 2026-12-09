@@ -243,12 +243,12 @@ namespace OpenSeas
         public List<int> shodBy = new List<int>();                              // round 975: divers a shoe shrew has curled round, this dive
         public List<int> scoredBy = new List<int>();                            // round 974: divers a score numbat has shown the colony's score, this dive
         public List<int> gustHeard = new List<int>();                           // round 998: days of the dive the anemometer gust has carried divers
-        public bool chartDrawn;                                                 // round 997: an isobar eel has drawn the weather chart, this dive
-        public bool rainbowSeen;                                                // round 996: the rainbow whale has gone over the weather station, this dive
+        public bool chartDrawn;                                                 // round 997: an isobar orb-weaver has drawn the weather chart, this dive
+        public bool rainbowSeen;                                                // round 996: the rainbow megatherium has reared over the weather station, this dive
         public List<int> shippingHeard = new List<int>();                       // round 995: shipping forecasts heard on the drowned wireless, this dive (day * 100 + hour)
-        public List<int> mistedBy = new List<int>();                            // round 994: divers a cloud cuttle has wrapped in its mist, this dive
-        public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock jelly has pointed the way out, this dive
-        public bool barometerFell;                                              // round 992: the barometers have fallen before the squall shark, this dive
+        public List<int> mistedBy = new List<int>();                            // round 994: divers a cloud alpaca has wrapped in its mist, this dive
+        public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock betta has pointed the way out, this dive
+        public bool barometerFell;                                              // round 992: the barometers have fallen before the squall harpy eagle, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
         public bool herdSeen;                                                   // round 1078: the herd whale has been, this dive
         public bool milkingDone;                                                // round 1077: the dairy's milking hour has been, this dive

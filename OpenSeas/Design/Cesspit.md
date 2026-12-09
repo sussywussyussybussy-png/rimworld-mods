@@ -4616,3 +4616,13 @@ bleeding diver, a drip mosquito that hangs from the drip stands and puts a hunte
 mountain goat on its night round shooing divers back to bed, a night-sister fossa that hunts the wards and keeps them
 (the hunter), and, very rarely, a linen chalicothere making up every bed with its hooked claws. Every feature works as
 before; the defNames stay. Ways: Shy, Curious, Mend, Numb, Alarm, Leech.
+
+### Redesign 36 (9 Dec), the drowned weather station made over
+
+The weather station's crab, snail, jelly, eel, cuttle, shark and whale are now barometer groundhogs that pop up out of
+the walls to look when the glass falls, rain-gauge water striders skating on the still water in the gauges, windsock
+bettas whose long orange fins stream out and point the way the current goes, isobar orb-weavers that spin their webs
+flat on the boards as weather charts with the hunters drawn as lows, cloud alpacas whose breath lies about them like a
+sea-fret, a squall harpy eagle that hunts while the barometers fall (the hunter), and, very rarely, a rainbow
+megatherium that rears up over the station like a rainbow, after which it clears. Every feature works as before; the
+defNames stay. Ways: Alarm, Shy, Dazzle, Grip, Ink, Chill.

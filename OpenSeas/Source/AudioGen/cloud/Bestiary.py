@@ -6634,3 +6634,188 @@ def linen_chalicothere(p, side):
             p.part(ell(s * 0.07, 0.42, 0.03, 0.045), white, rim=0.015)
             p.eye(s * 0.05, 0.48, 0.011, C('1a1a1a'))
 make('Fish_Pit_LinenWhale', linen_chalicothere, 0.6)
+
+# ------------------------------------------------------------------ redesign 36 (9 Dec): the drowned weather station
+def barometer_groundhog(p, side):
+    # a groundhog: a fat brown burrowing marmot, grizzled on the back, a short flat dark tail, small round ears, a blunt
+    # pale muzzle with big yellow front teeth; black stubby paws
+    fur, grizzle, pale, dark, tooth = C('8a6440'), C('b8946a'), C('c8b08a'), C('2a2018'), C('e8c840')
+    if side:
+        p.part(tube([(-0.26, 0.02), (-0.4, 0.0)], [0.045, 0.035]), C('4a3626'), rim=0.02)
+        stubs(p, [(-0.14, 0.18), (0.12, 0.18)], [(-0.08, 0.17), (0.18, 0.17)], dark, (0.045, 0.05))
+        merged(p, [lambda e: ell(-0.04, 0.04, 0.26 - e, 0.16 - e, 0, 80), lambda e: ell(0.24, -0.02, 0.1 - e, 0.09 - e)], fur,
+               lambda d, p: [p.line([(x, -0.08), (x + 0.04, 0.0)], grizzle, 4, d) for x in (-0.2, -0.12, -0.04, 0.04, 0.12)])
+        p.part(ell(0.32, 0.02, 0.05, 0.04), pale, rim=0.015)
+        p.part([(0.33, 0.05), (0.36, 0.05), (0.355, 0.1), (0.335, 0.1)], tooth, rim=0.008)
+        p.part(ell(0.18, -0.1, 0.03, 0.025), fur, lambda d, p: p.dot(0.18, -0.1, 0.014, dark, d), rim=0.012)
+        p.dot(0.37, -0.0, 0.015, dark)
+        p.eye(0.27, -0.05, 0.013, C('0a0a0a'))
+    else:
+        p.part(tube([(0, -0.24), (0, -0.38)], [0.045, 0.035]), C('4a3626'), rim=0.02)
+        stubs(p, [(-0.15, -0.14), (0.15, -0.14), (-0.14, 0.1), (0.14, 0.1)], [], dark, (0.05, 0.045))
+        merged(p, [lambda e: ell(0, -0.02, 0.17 - e, 0.24 - e, 0, 80), lambda e: ell(0, 0.24, 0.1 - e, 0.1 - e)], fur,
+               lambda d, p: [p.line([(-0.1, y), (0.1, y + 0.02)], grizzle, 4, d) for y in (-0.16, -0.08, 0.0, 0.08)])
+        p.part(ell(0, 0.33, 0.05, 0.04), pale, rim=0.015)
+        for s in (-1, 1):
+            p.part(ell(s * 0.08, 0.26, 0.025, 0.02), fur, lambda d, p, s=s: p.dot(s * 0.08, 0.26, 0.012, dark, d), rim=0.012)
+            p.eye(s * 0.05, 0.29, 0.012, C('0a0a0a'))
+        p.dot(0, 0.37, 0.014, dark)
+make('Fish_Pit_BarometerCrab', barometer_groundhog, 0.45)
+
+def raingauge_water_strider(p, side):
+    # a water strider: a slim dark body, short front legs, and long fine middle and hind legs set far apart, each foot
+    # dimpling the still water in a little ring; a pale line down the back
+    body, back, leg, dimple = C('3a3630'), C('8a8070'), C('4a4438'), C('b8d4e0')
+    if side:
+        for x in (-0.5, 0.06, 0.42): p.line(ell(x, 0.16, 0.06, 0.015, 0, 16), dimple, 3)
+        p.line([(-0.04, 0.02), (-0.24, -0.08), (-0.5, 0.15)], leg, 3)
+        p.line([(0.02, 0.02), (0.06, -0.1), (0.06, 0.15)], leg, 3)
+        p.line([(0.12, 0.02), (0.3, -0.04), (0.42, 0.15)], leg, 3)
+        p.part(tube([(-0.2, 0.0), (0.0, -0.01), (0.18, -0.01)], [0.03, 0.04, 0.03]), body, lambda d, p: p.line([(-0.16, -0.02), (0.12, -0.03)], back, 3, d), rim=0.012)
+        p.part(ell(0.22, -0.02, 0.035, 0.028), body, rim=0.012)
+        p.line([(0.24, -0.04), (0.34, -0.1)], leg, 2)
+        p.eye(0.23, -0.03, 0.01, C('8a6a40'))
+    else:
+        for x, y in ((-0.46, -0.5), (0.46, -0.5), (-0.5, 0.06), (0.5, 0.06), (-0.16, 0.36), (0.16, 0.36)): p.line(ell(x, y, 0.045, 0.045, 0, 16), dimple, 3)
+        for s in (-1, 1):
+            p.line([(s * 0.02, -0.06), (s * 0.2, -0.18), (s * 0.46, -0.5)], leg, 3)
+            p.line([(s * 0.02, 0.02), (s * 0.24, 0.02), (s * 0.5, 0.06)], leg, 3)
+            p.line([(s * 0.02, 0.16), (s * 0.1, 0.26), (s * 0.16, 0.36)], leg, 3)
+        p.part(tube([(0, -0.28), (0, 0.0), (0, 0.18)], [0.03, 0.04, 0.03]), body, lambda d, p: p.line([(0, -0.24), (0, 0.14)], back, 3, d), rim=0.012)
+        p.part(ell(0, 0.22, 0.03, 0.035), body, rim=0.012)
+        for s in (-1, 1): p.line([(s * 0.01, 0.25), (s * 0.08, 0.34)], leg, 2)
+make('Fish_Pit_RainGaugeSnail', raingauge_water_strider, 0.4)
+
+def windsock_betta(p, side):
+    # a betta: a small bright orange fighting fish, its long flowing tail and fins streaming out behind longer than the
+    # fish, with fine paler rays and darker edges like a windsock's bands
+    orange, fin, ray, edge = C('e86a1a'), C('f08a30', 235), C('f8c080'), C('c8401a')
+    if side:
+        p.part([(-0.1, -0.03), (-0.1, 0.05)] + ell(-0.12, 0.02, 0.52, 0.34, 0, 30, 2.5, 3.8)[::-1], fin,
+               lambda d, p: [p.line([(-0.12, 0.02), (-0.12 + 0.48 * math.cos(a), 0.02 + 0.3 * math.sin(a))], ray, 2, d) for a in (2.65, 2.9, 3.15, 3.4, 3.65)] + [p.line(ell(-0.12, 0.02, 0.5, 0.32, 0, 20, 2.55, 3.75), edge, 5, d)], rim=0.012)
+        p.part([(-0.06, -0.07), (0.06, -0.08), (-0.14, -0.2), (-0.34, -0.22), (-0.2, -0.1)], fin, lambda d, p: [p.line([(x, -0.08), (x - 0.16, -0.2)], ray, 2, d) for x in (0.0, -0.08)], rim=0.012)
+        p.part([(-0.08, 0.07), (0.08, 0.07), (-0.08, 0.22), (-0.34, 0.3), (-0.2, 0.12)], fin, lambda d, p: [p.line([(x, 0.08), (x - 0.18, 0.24)], ray, 2, d) for x in (0.02, -0.08)], rim=0.012)
+        p.part(ell(0.04, 0.0, 0.18, 0.085), orange, rim=0.015)
+        p.part([(0.08, 0.04), (0.02, 0.16), (0.06, 0.17), (0.12, 0.06)], fin, rim=0.01)
+        p.eye(0.16, -0.02, 0.018, C('1a1a1a'))
+    else:
+        for s in (-1, 1):
+            p.part([(s * 0.04, -0.08), (s * 0.24, -0.4), (s * 0.12, -0.62), (s * 0.02, -0.2)], fin,
+                   lambda d, p, s=s: p.line([(s * 0.04, -0.1), (s * 0.18, -0.5)], ray, 2, d), rim=0.012)
+            p.part([(s * 0.05, 0.04), (s * 0.16, -0.06), (s * 0.12, 0.08)], fin, rim=0.01)
+        p.part([(-0.04, -0.14), (0.04, -0.14), (0.06, -0.7), (-0.06, -0.7)], fin, lambda d, p: p.line([(0, -0.16), (0, -0.66)], ray, 2, d), rim=0.012)
+        p.part(ell(0, 0.0, 0.06, 0.18), orange, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.04, 0.12, 0.014, C('1a1a1a'))
+make('Fish_Pit_WindsockJelly', windsock_betta, 0.4)
+
+def isobar_orb_weaver(p, side):
+    # an orb-weaver: a round pale grey abdomen with fine white curving lines on it like a weather chart, a small dark
+    # cephalothorax, short bent legs; seen from above, its web laid flat under it in curving rings, drawn tight round a low
+    grey, line_, head, leg, silk = C('9a9ca0'), C('f4f4f0'), C('4a4a50'), C('5a5a60'), C('dcdcd8')
+    if side:
+        p.line([(-0.3, -0.08), (-0.4, -0.08), (-0.56, -0.4)], C('dcdcd8'), 2)
+        for x, s in ((0.06, 1), (0.12, 1), (0.04, -1), (0.1, -1)):
+            p.line([(x, 0.02), (x + s * 0.12, -0.1), (x + s * 0.22, 0.14)], leg, 5)
+        p.part(ell(-0.14, -0.06, 0.18, 0.16), grey,
+               lambda d, p: [p.line(ell(-0.12, -0.04, r, r * 0.8, 0.3, 24, -2.4, 1.0), line_, 3, d) for r in (0.05, 0.09, 0.13)], rim=0.015)
+        p.part(ell(0.1, 0.0, 0.09, 0.07), head, rim=0.015)
+        p.line([(0.18, 0.02), (0.22, 0.08)], head, 4)
+        p.eye(0.16, -0.03, 0.01, C('1a1a1a'))
+    else:
+        for r in (0.18, 0.3, 0.42, 0.54): p.line(ell(0.06, 0.02, r, r * 0.86, 0.2, 40), silk, 2)
+        for a in range(8): p.line([(0.06, 0.02), (0.06 + 0.56 * math.cos(a * 0.785), 0.02 + 0.48 * math.sin(a * 0.785))], silk, 2)
+        for s in (-1, 1):
+            for y, a in ((0.14, 0.5), (0.06, 0.15), (-0.02, -0.15), (-0.1, -0.5)):
+                p.line([(s * 0.05, y), (s * 0.18, y + a * 0.2), (s * 0.26, y + a * 0.5)], leg, 5)
+        p.part(ell(0, -0.12, 0.15, 0.18), grey,
+               lambda d, p: [p.line(ell(0.02, -0.1, r, r * 1.1, 0, 24), line_, 3, d) for r in (0.04, 0.08, 0.12)], rim=0.015)
+        p.part(ell(0, 0.12, 0.08, 0.09), head, rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.03, 0.18, 0.01, C('1a1a1a'))
+make('Fish_Pit_IsobarEel', isobar_orb_weaver, 0.45)
+
+def cloud_alpaca(p, side):
+    # an alpaca: all white and fleecy, a body so round with wool it is a cumulus cloud of puffs, a long woolly neck, a
+    # small head with a topknot and two banana ears, a dark nose; short dark stubs; its breath a little white mist
+    wool, shade, face, dark, mist = C('f8f8f6'), C('dcdcd8'), C('ecebe6'), C('3a3430'), C('f0f4f8', 230)
+    if side:
+        stubs(p, [(-0.18, 0.26), (0.12, 0.26)], [(-0.12, 0.25), (0.18, 0.25)], dark, (0.035, 0.07))
+        merged(p, [lambda e, x=x, y=y, r=r: ell(x, y, r - e, r - e) for x, y, r in
+                   ((-0.22, 0.06, 0.13), (-0.08, -0.02, 0.15), (0.08, 0.0, 0.14), (0.18, 0.08, 0.1), (-0.1, 0.14, 0.12), (0.06, 0.14, 0.12))] +
+                  [lambda e: tube([(0.2, -0.02), (0.28, -0.22), (0.3, -0.36)], [0.07 - e, 0.06 - e, 0.055 - e])], wool,
+               lambda d, p: [p.line(ell(x, y, 0.06, 0.05, 0, 14, 0.2, 2.6), shade, 4, d) for x, y in ((-0.2, 0.08), (-0.04, 0.02), (0.1, 0.06), (-0.08, 0.16))])
+        p.part(ell(0.36, -0.38, 0.08, 0.05, 0.2), face, rim=0.015)
+        p.part(ell(0.28, -0.46, 0.05, 0.05), wool, rim=0.015)
+        p.part(ell(0.28, -0.5, 0.018, 0.045, 0.2), wool, rim=0.012)
+        p.dot(0.43, -0.37, 0.014, dark)
+        p.eye(0.34, -0.41, 0.013, C('1a1a1a'))
+        p.part(ell(0.52, -0.36, 0.06, 0.03), mist, rim=0.01)
+    else:
+        stubs(p, [(-0.14, -0.16), (0.14, -0.16), (-0.14, 0.12), (0.14, 0.12)], [], dark, (0.045, 0.045))
+        merged(p, [lambda e, x=x, y=y, r=r: ell(x, y, r - e, r - e) for x, y, r in
+                   ((0, -0.2, 0.14), (-0.08, -0.04, 0.14), (0.08, -0.04, 0.14), (0, 0.1, 0.14))] +
+                  [lambda e: tube([(0, 0.16), (0, 0.36)], [0.07 - e, 0.06 - e])], wool,
+               lambda d, p: [p.line(ell(x, y, 0.06, 0.05, 0, 14, 0.2, 2.6), shade, 4, d) for x, y in ((-0.08, -0.16), (0.06, -0.06), (-0.04, 0.06))])
+        p.part(ell(0, 0.4, 0.07, 0.09), wool, rim=0.015)
+        for s in (-1, 1):
+            p.part(ell(s * 0.07, 0.4, 0.02, 0.05, s * 0.4), wool, rim=0.012)
+        p.part(ell(0, 0.48, 0.05, 0.05), face, lambda d, p: p.dot(0, 0.51, 0.014, dark, d), rim=0.015)
+        for s in (-1, 1): p.eye(s * 0.045, 0.44, 0.012, C('1a1a1a'))
+make('Fish_Pit_CloudCuttle', cloud_alpaca, 0.55)
+
+def squall_harpy_eagle(p, side):
+    # a harpy eagle: slate-grey back and wings like a squall cloud, a white breast crossed by a black band, a pale grey
+    # face, a double crest of dark feathers raised, a hooked black beak, and thick yellow legs as stubs with black talons
+    slate, white, band, face, crest, gold = C('4a5058'), C('ecece8'), C('1a1a1e'), C('a8acb0'), C('2a2c30'), C('e0b030')
+    if side:
+        p.part([(-0.18, -0.06), (-0.5, -0.06), (-0.54, 0.06), (-0.5, 0.14), (-0.18, 0.08)], slate, lambda d, p: [p.line([(-0.24, y), (-0.5, y)], C('7a8088'), 5, d) for y in (-0.02, 0.06)], rim=0.02)
+        stubs(p, [(0.02, 0.26)], [(0.1, 0.25)], gold, (0.04, 0.08))
+        for x in (0.0, 0.08, 0.14): p.line([(x - 0.02, 0.32), (x + 0.03, 0.36)], band, 5)
+        merged(p, [lambda e: ell(0.0, 0.02, 0.26 - e, 0.18 - e, -0.2, 80), lambda e: ell(0.26, -0.16, 0.1 - e, 0.1 - e)], white,
+               lambda d, p: p.line([(0.04, -0.1), (0.18, -0.04)], band, 10, d))
+        p.part(ell(-0.06, -0.02, 0.24, 0.12, -0.15, 60), slate, lambda d, p: [p.line([(x, -0.06), (x - 0.1, 0.08)], C('6a7078'), 4, d) for x in (-0.16, -0.06, 0.04)], rim=0.015)
+        p.part(ell(0.26, -0.16, 0.08, 0.08), face, rim=0.015)
+        for a in (-0.3, 0.1): p.part([(0.2, -0.22), (0.12 + a * 0.1, -0.34), (0.18, -0.2)], crest, rim=0.01)
+        p.part([(0.32, -0.18), (0.4, -0.15), (0.38, -0.08), (0.33, -0.12)], band, rim=0.01)
+        p.eye(0.29, -0.18, 0.014, C('1a1a1a'))
+    else:
+        stubs(p, [(-0.08, -0.06), (0.08, -0.06)], [], gold, (0.04, 0.04))
+        p.part([(-0.08, -0.26), (0, -0.56), (0.08, -0.26)], slate, rim=0.02)
+        for s in (-1, 1):
+            p.part([(s * 0.06, 0.2), (s * 0.26, 0.06), (s * 0.24, -0.26), (s * 0.08, -0.34)], slate,
+                   lambda d, p, s=s: [p.line([(s * 0.12, y), (s * 0.22, y - 0.06)], C('6a7078'), 4, d) for y in (0.02, -0.1, -0.22)], rim=0.015)
+        merged(p, [lambda e: ell(0, -0.04, 0.14 - e, 0.26 - e, 0, 80)], slate)
+        p.part(ell(0, 0.24, 0.09, 0.09), face, rim=0.015)
+        for s in (-1, 1): p.part([(s * 0.03, 0.2), (s * 0.1, 0.12), (s * 0.06, 0.22)], crest, rim=0.01)
+        p.part([(-0.025, 0.32), (0, 0.38), (0.025, 0.32)], band, rim=0.01)
+        for s in (-1, 1): p.eye(s * 0.04, 0.27, 0.013, C('1a1a1a'))
+make('Fish_Pit_SquallShark', squall_harpy_eagle, 0.6)
+
+def rainbow_megatherium(p, side):
+    # a megatherium: a giant ground sloth as big as an elephant, heavy at the front with a thick neck and a small blunt
+    # head, a heavy tail, a long shaggy pale coat hanging in a fringe, banded very faintly across its back in red,
+    # orange, yellow, green, blue and violet; great curved claws on its front stubs
+    coat, shag, dark, claw = C('ece4d4'), C('d0c6b2'), C('6a6058'), C('4a4038')
+    bands = [C('e8a0a0'), C('ecbc90'), C('ece09a'), C('b0d8a0'), C('a0c0e0'), C('c0a8dc')]
+    if side:
+        p.part(tube([(-0.3, 0.06), (-0.48, 0.2), (-0.56, 0.3)], [0.1, 0.08, 0.05]), coat, rim=0.02)
+        stubs(p, [(-0.22, 0.3)], [(-0.14, 0.29)], dark, (0.07, 0.08))
+        stubs(p, [(0.14, 0.3)], [(0.22, 0.29)], dark, (0.06, 0.08))
+        for x in (0.14, 0.22): p.line([(x, 0.36), (x + 0.06, 0.42), (x + 0.1, 0.38)], claw, 7)
+        merged(p, [lambda e: tube([(-0.3, 0.08), (-0.06, 0.02), (0.16, -0.04)], [0.17 - e, 0.2 - e, 0.2 - e]),
+                   lambda e: tube([(0.16, -0.06), (0.32, -0.16), (0.42, -0.16)], [0.12 - e, 0.09 - e, 0.07 - e]),
+                   lambda e: [(-0.36 + e, 0.18), (0.3 - e, 0.12), (0.26, 0.26 - e), (0.16, 0.22 - e), (0.06, 0.28 - e), (-0.04, 0.22 - e), (-0.14, 0.28 - e), (-0.24, 0.22 - e), (-0.34, 0.26 - e)]], coat,
+               lambda d, p: [p.line([(-0.26 + i * 0.075, -0.1 - 0.02 * i), (-0.26 + i * 0.075 + 0.02, 0.06)], bands[i], 9, d) for i in range(6)] +
+                            [p.line([(x, 0.12), (x - 0.02, 0.24)], shag, 5, d) for x in (-0.24, -0.12, 0.0, 0.12, 0.22)])
+        p.dot(0.49, -0.16, 0.016, dark)
+        p.eye(0.4, -0.2, 0.013, C('1a1a1a'))
+    else:
+        p.part(tube([(0, -0.3), (0.04, -0.5), (0, -0.64)], [0.1, 0.08, 0.05]), coat, rim=0.02)
+        stubs(p, [(-0.2, -0.18), (0.2, -0.18), (-0.25, 0.16), (0.25, 0.16)], [], dark, (0.08, 0.08))
+        for s in (-1, 1): p.line([(s * 0.31, 0.2), (s * 0.35, 0.28), (s * 0.31, 0.32)], claw, 7)
+        merged(p, [lambda e: tube([(0, -0.3), (0, -0.02), (0, 0.22)], [0.17 - e, 0.21 - e, 0.24 - e]),
+                   lambda e: tube([(0, 0.26), (0, 0.42)], [0.12 - e, 0.08 - e])], coat,
+               lambda d, p: [p.line([(-0.18, -0.26 + i * 0.08), (0.18, -0.26 + i * 0.08)], bands[i], 9, d) for i in range(6)] +
+                            [p.line([(s * 0.18, y), (s * 0.26, y + 0.03)], shag, 5, d) for s in (-1, 1) for y in (-0.2, -0.06, 0.08)])
+        for s in (-1, 1): p.eye(s * 0.04, 0.42, 0.012, C('1a1a1a'))
+        p.dot(0, 0.48, 0.015, dark)
+make('Fish_Pit_RainbowWhale', rainbow_megatherium, 0.6)

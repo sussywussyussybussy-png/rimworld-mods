@@ -298,6 +298,13 @@ namespace OpenSeas
             { "Fish_Pit_DripEel", Numb },                    // a mosquito's anaesthetic
             { "Fish_Pit_StarchCuttle", Alarm },              // a goat's bleat wakes the ward
             { "Fish_Pit_NightSisterShark", Leech },          // a fossa's bite drains
+            // the drowned weather station (redesign 36)
+            { "Fish_Pit_BarometerCrab", Alarm },             // a groundhog whistles the others up
+            { "Fish_Pit_RainGaugeSnail", Shy },              // a water strider skates off at a touch
+            { "Fish_Pit_WindsockJelly", Dazzle },            // a betta flares every fin at once
+            { "Fish_Pit_IsobarEel", Grip },                  // an orb-weaver's silk holds
+            { "Fish_Pit_CloudCuttle", Ink },                 // an alpaca spits a white cloud and is gone
+            { "Fish_Pit_SquallShark", Chill },               // a harpy's strike comes in like a cold gust
         };
 
         public static int Of(Thing t)
