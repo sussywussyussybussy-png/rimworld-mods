@@ -10675,6 +10675,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TinSoldierCrab</defName>
+    <label>tin soldier crab</label>
+    <description>A small crab enamelled red with yellow spots like brass buttons, on stiff blue legs, like a tin soldier's coat and trousers, that marches up and down the drowned toyshop's shelves by day in a stiff straight line, and turns about smartly at the end.\n\nFound nowhere but the cesspit. Crisp and a little tinny. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TinSoldierCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MarbleJelly</defName>
+    <label>marble jelly</label>
+    <description>A small round jelly of pale clear blue glass with a bright yellow heart and thin red threads through it like the twist in a marble, that rolls about the drowned toyshop's floor by day and gathers in the corners, clicking softly against the others.\n\nFound nowhere but the cesspit. Cool and glassy; do not lose your marbles. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarbleJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpinningTopSnail</defName>
+    <label>spinning top snail</label>
+    <description>A snail with a round bright red shell with a yellow stripe spiralling round it like a spinning top's, that turns slowly round and round on the spot all day in the drowned toyshop, humming, and never falls over.\n\nFound nowhere but the cesspit. Soft and sweet; it makes you a little dizzy. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpinningTopSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_JackInTheBoxSquid</defName>
+    <label>jack-in-the-box squid</label>
+    <description>A squid bright red with yellow arms, the colours of a jack-in-the-box, that folds itself down into a crack in the drowned toyshop's floor at night and waits, and waits, and then comes up out of it all at once to the full length of its arms.\n\nFound nowhere but the cesspit. Firm and springy; it may make you jump. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_JackInTheBoxSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PuppetCuttle</defName>
+    <label>puppet cuttle</label>
+    <description>A cuttlefish rosy pink, striped across in blue like a puppet's painted coat, that moves at night in the drowned toyshop in little jerks, as if somebody somewhere above were working its strings.\n\nFound nowhere but the cesspit. Sweet and a little wooden. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PuppetCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NutcrackerShark</defName>
+    <label>nutcracker shark</label>
+    <description>A long stiff shark painted like a nutcracker soldier, a red coat of a body over a white front, and black at the tip of every fin like boots, that patrols the drowned toyshop at night and cracks whatever it catches.\n\nFound nowhere but the cesspit. Strong and hard; mind your teeth. Found nowhere but the drowned toyshop, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NutcrackerShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TeddySeal</defName>
+    <label>teddy seal</label>
+    <description>A big soft seal the warm brown of an old teddy bear, worn darker in patches where it has been held, that very rarely comes into the drowned toyshop and sits on the bottom shelf, waiting to be picked.\n\nFound nowhere but the cesspit. Rich and soft; tastes of being tucked in. Found nowhere but the drowned toyshop, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TeddySeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -16445,6 +16529,59 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </pocketMapProperties>
     <genSteps>
       <li>OS_CesspitLayer9_Cinema</li>
+    </genSteps>
+  </MapGeneratorDef>
+  <!-- round 820: the drowned toyshop's shelves (PitToyshop) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToyShelf</defName>
+    <label>toy shelf</label>
+    <description>A tall wooden shelf unit gone dark with the water, and on it tin toys, a robot, a drum, a clockwork mouse with its key, a little red bus, a spinning top, every one of them wound up once, long ago, and still very slowly going.\n\nA diver who stands at it a moment takes one down and winds it, and sees what it does. A different toy for every diver, and every one does something.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToyShelf</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WoundAToy</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wound a tin toy</label>
+        <description>I took a tin toy down off a shelf in the drowned toyshop and wound it up, and it did something no toy does. I was about seven for a minute.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 820: the drowned toyshop, a stratum below the unbottom (PitToyshop) -->
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Toyshop</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitToyshopBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Sandstone</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_ToyShelf</feature>
+      <features>9</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Toyshop</defName>
+    <label>the drowned toyshop</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>12</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Toyshop</li>
     </genSteps>
   </MapGeneratorDef>
 </Defs>

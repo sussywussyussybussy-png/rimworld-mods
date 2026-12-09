@@ -174,8 +174,8 @@ What it means for the build:
     light, sunflowers that turn to face the hunters, sunflower seeds, a garnish at the bar, the potting crab's packet,
     ladybirds and greenfly; finished in 809 when the gardener came out and left its watering can), the drowned cinema (810, built, `PitCinema.cs`; 810 the film nobody made, from the velvet seats; 811 the usherette shows divers to their seats; 812 the interval, the lights up and ices for everyone; 813 the projection room, where a diver changes the reel; 814 the late show, when the pale shark passes
     anyone in their seat; 815 the silver screen whale shows three films on its side; 816 popcorn, or a popcorn crab; 817 the newsreel, which is the colony's news; 818 a reel to take home;
-    finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820:
-    shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside).
+    finished in 819 with the end, the seventeenth film, about the colony, and the projector for home), and next **the drowned toyshop** (820, being built, `PitToyshop.cs`;
+    820 a tin toy wound from the shelves; still to come: a rocking horse that rocks by itself, a dolls' house with lights on inside).
     Strike as built and add more.
 
 ## Ideas (add to this every round)
@@ -865,6 +865,9 @@ What it means for the build:
 - The drowned toyshop at 820: shelves of tin toys wound up forever (a diver winds one and it walks off with something), a rocking horse that rocks by itself, a dolls' house with lights on inside and someone small at the window.
 - Toyshop creatures: a clockwork crab, a marble jelly, a spinning-top snail by day; a jack-in-the-box squid, a puppet cuttle, a nutcracker shark (hunter) by night; the teddy whale, rare.
 - A cinema ticket stub that admits one, for the toyshop's penny arcade.
+- The rocking horse in the window rocks by itself; a diver who gets on rides it somewhere, for an hour, and comes back older or younger by a day.
+- The dolls' house with its lights on: someone small at the window; a diver who looks in sees the colony's own rooms in miniature, and something moved in one of them.
+- The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
 
 ## Done
 
@@ -2379,3 +2382,8 @@ PitLog.reelsTaken counts every reel brought home, ready for the projector at hom
 The end, the drowned cinema's finale (PitCinema.Finale): once all sixteen films are seen, the next tick a diver is on the layer the seventeenth film plays, once ever (PitLog.theEnd). It is about the colony; its cast list is every living colonist with their title, and the colony's dead at the end. Then THE END over every row of seats, and a letter.
 Every colonist gets "the end" (OS_PitThought_TheEnd, +6 on the layer, +3 elsewhere, eight days). A diver is given the drowned cinema's projector (OS_PitHomeProjector, Building_PitHomeProjector, new art): of an evening it plays a film nobody made in its room, 0.02 recreation plus 0.003 for every reel of film on the map, at most 0.05; its inspect string shows films seen and reels. ErrorOnce 81224172.
 From then on nothing hunts in the drowned cinema (PitCinema.TheEnd, a map-wide hush in PitHunt). The reel of film's description now points at the projector. The cinema is finished.
+
+### Round 820, the drowned toyshop
+The drowned toyshop (PitToyshop.cs), a new stratum below the unbottom: honey-coloured toyshop boards (OS_PitToyshopBoards), tall shelves of tin toys still very slowly going (OS_PitFeature_ToyShelf, new art in three variants: a robot, a drum, a clockwork mouse, a red bus, a spinning top), a PitBiome with its day and night rosters, the teddy seal as its rare visitor, GenStep and MapGenerator OS_CesspitLayer9_Toyshop, and the tick hook in PitHunt (ErrorOnce 81224173).
+Winding a toy: a diver who stands at a shelf for two looks takes down a tin toy and winds it, once a dive each; one of 16 Toys, one the colony has not wound if any (PitLog.toysWound). Each does something no toy does (says your name, fetches a coin, walks off the shelf into the dark). "Wound a tin toy" (+3) and recreation. Memory: mem.shelfNear, mem.toyWound (renamed from wound, which the drowned clockworks already use).
+Seven creatures: by day the tin soldier crab, marble jelly and spinning top snail; by night the jack-in-the-box squid, puppet cuttle and nutcracker shark (hunter, sight 3 by day, 7 at night); rare, the teddy seal. Descriptions reworded to match the art.

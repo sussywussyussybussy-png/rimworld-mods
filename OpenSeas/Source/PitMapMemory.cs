@@ -141,6 +141,8 @@ namespace OpenSeas
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
+        public Dictionary<int, int> shelfNear = new Dictionary<int, int>();   // round 820: diver -> looks at a toy shelf
+        public List<int> toyWound = new List<int>();                            // divers who have wound a tin toy, this dive
         public bool newsreel;                                                   // round 817: the newsreel has played, this dive
         public List<int> popcorn = new List<int>();                             // round 816: divers who reached for popcorn, this dive
         public List<int> whaleWatched = new List<int>();                        // round 815: divers who watched the films on the silver screen whale, this dive
@@ -453,6 +455,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref whaleWatched, "osWhaleWatched", LookMode.Value);
             Scribe_Collections.Look(ref popcorn, "osPopcorn", LookMode.Value);
             Scribe_Values.Look(ref newsreel, "osNewsreel", false);
+            Scribe_Collections.Look(ref shelfNear, "osShelfNear", LookMode.Value, LookMode.Value);
+            if (shelfNear == null) shelfNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref toyWound, "osToyWound", LookMode.Value);
+            if (toyWound == null) toyWound = new List<int>();
             if (popcorn == null) popcorn = new List<int>();
             if (whaleWatched == null) whaleWatched = new List<int>();
             Scribe_Values.Look(ref lateShowUntil, "osLateShowUntil", 0);
