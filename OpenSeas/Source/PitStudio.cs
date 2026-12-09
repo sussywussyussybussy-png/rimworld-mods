@@ -1,0 +1,108 @@
+// THE DROWNED PHOTOGRAPHER'S STUDIO (round 840), a stratum below the unbottom. A portrait studio sunk whole: dark
+// polished boards (OS_PitStudioBoards) under painted backdrops gone soft with the water, a velvet chair, a potted palm,
+// and big wooden portrait cameras on tripods (OS_PitFeature_PortraitCamera) with black cloths over their backs, their
+// brass lenses all turned on the chair. On the walls, in frames, photographs of people nobody knows. By day tripod crabs
+// stand stock still among the stands, flashbulb jellies drift and go off, and sepia snails fade everything they creep
+// over; at night negative squid hang among the drying prints, darkroom cuttles glow red over the trays, and the shutter
+// shark hunts in the flash. Very rarely the sepia whale comes in, which is not so much a whale as a photograph of one.
+//  - SITTING FOR A PORTRAIT (round 840). A diver who stands at a camera (within Reach) CameraLooks looks sits for a
+//    portrait, once a dive each (satForPortrait): the cloth lifts by itself, a flash, and a photograph slides out of the
+//    back of the camera, already developed, and it is of the diver, but as they never were: one of Portraits, one the
+//    colony has not been given yet if any (PitLog.portraitsTaken). They keep it: OS_PitPhotograph, new art.
+//    OS_PitThought_SatForAPortrait (+3). ErrorOnce 81224179.
+// Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace OpenSeas
+{
+    public static class PitStudio
+    {
+        public const string Key = "Studio", CameraDef = "OS_PitFeature_PortraitCamera", Boards = "OS_PitStudioBoards", WhaleDef = "Fish_Pit_SepiaWhale";
+        public const string PhotoDef = "OS_PitPhotograph";
+        public const float Reach = 1.5f;
+        public const int CameraLooks = 2;
+
+        // The portraits the cameras take: "the portrait|what it shows". Every one is of the diver, as they never were.
+        public static readonly string[] Portraits =
+        {
+            "the bathing belle|{0} on a striped beach in an old-fashioned bathing suit, a long time ago, squinting into a sun that went down before they were born",
+            "the wedding|{0} in a wedding photograph, at the front, beaming, beside someone whose face the water has taken off the print",
+            "the sailor|{0} in the uniform of a navy that never was, very young, very serious, a cap with a ribbon that names a ship nobody has heard of",
+            "the old one|{0} very old, in a high-backed chair, a blanket on their knees, and around them, children, and children's children, none of whom anyone knows",
+            "the school photograph|{0} as a child, in the second row, hair combed flat, the only one in the whole school who is not looking at the camera",
+            "the explorer|{0} in furs on a glacier, one boot on a sledge, a flag behind them of a country with no name",
+            "the strongman|{0} in a leotard and a curled moustache, holding up a barbell with two round weights, in front of a painted circus",
+            "the portrait with a fish|{0} in a fine coat, holding up a fish as long as they are, which is looking at the camera, and smiling, which fish do not do",
+            "the séance|{0} at a round table in a dark room, hands joined with strangers', and behind them a faint pale shape in the air that is a little like the sea",
+            "the family|{0} in the middle of a family group, all of them dressed for church, all of them with the same eyes as {0}, on a doorstep the colony has never seen",
+            "the aviator|{0} in a leather helmet and goggles on the wing of a little biplane, waving, the propeller a blur",
+            "the soldier|{0} in a trench, in the mud, smoking, laughing at something just out of the frame, in a war that was never fought",
+            "the dancer|{0} in mid-leap on a stage, a blur of white, the only sharp thing in the picture their face",
+            "the twins|{0}, twice, side by side, in matching coats, one smiling and one not, and nobody can say which one is the real one",
+            "the empty chair|the velvet chair in the studio, with nobody in it, and on the back, in pencil, in {0}'s own handwriting, the word: soon",
+            "the diver|{0} exactly as they are now, at the bottom of the cesspit, in front of the camera, and behind them, much too close, something very large and very dark",
+        };
+        public static string Name(int i) { string s = Portraits[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
+        public static string Shows(int i, Pawn p) { string s = Portraits[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1).Replace("{0}", p.LabelShort); }
+
+        public static void Tick(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CameraDef);
+            if (def == null) return;
+            List<Thing> cameras = map.listerThings.ThingsOfDef(def);
+            if (cameras.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.satForPortrait.Contains(p.thingIDNumber)) continue;
+                Thing c = Near(cameras, p.Position, Reach);
+                if (c == null) { mem.cameraNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.cameraNear.TryGetValue(p.thingIDNumber, out n);
+                mem.cameraNear[p.thingIDNumber] = ++n;
+                if (n < CameraLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*hold still*", 3f); continue; }
+                mem.cameraNear.Remove(p.thingIDNumber);
+                mem.satForPortrait.Add(p.thingIDNumber);
+                Sit(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- sitting for a portrait (round 840)
+        static int Pick()
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<int>();
+            for (int i = 0; i < Portraits.Length; i++) if (log == null || !log.portraitsTaken.Contains(Name(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Portraits.Length);
+        }
+
+        static void Sit(Pawn p, Thing camera, Map map)
+        {
+            int i = Pick();
+            PitLog log = PitLog.Get;
+            bool isNew = log != null && !log.portraitsTaken.Contains(Name(i));
+            if (isNew) log.portraitsTaken.Add(Name(i));
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PhotoDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            PitThoughts.Give(p, "OS_PitThought_SatForAPortrait");
+            MoteMaker.ThrowText(camera.DrawPos, map, "*FLASH*", 4f);
+            Messages.Message(p.LabelShort + " stood in front of a portrait camera in the drowned studio, and the black cloth over its back lifted by itself as if someone were under it, and somebody who was not there said, very softly, hold still. A flash. And out of a slot in the back of the camera slid a photograph, already developed, brown and cream: " + Name(i) + ". It is " + Shows(i, p) + "." + (isNew ? " (" + log.portraitsTaken.Count + " of " + Portraits.Length + " portraits.)" : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static Thing Near(List<Thing> things, IntVec3 at, float r)
+        {
+            for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
+            return null;
+        }
+    }
+}

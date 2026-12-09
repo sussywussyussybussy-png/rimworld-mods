@@ -178,7 +178,7 @@ What it means for the build:
     820 a tin toy wound from the shelves; 821 the rocking horse in the window; 822 the dolls' house, the colony in miniature; 823 the teddy seal, picked; 824 the jack-in-the-box squid; 825 a nut for the nutcracker shark; 826 a tin soldier escort; 827 the penny arcade's fortune machine; 828 marbles, slipped on or lucky;
     finished in 829 at closing time, when the toymaker came down and gave the colony the shop's music box), the drowned bakery (830, built, `PitBakery.cs`; 830 a loaf from the drowned oven; 831 a baker's dozen; 832 bread at the sushi bar; 833 two divers cut the wedding cake whale; 834 flour footprints for the rolling pin shark; 835 the yeast squid makes carried bread rise; 836 sticky buns from the bun snails; 837 dough jellies rise and lift a hunted diver out of reach; 838 crumbs for the crusty crabs, who show a hidden oven;
     finished in 839 with the last loaf, when the baker shut the ovens and gave the colony its sourdough starter), and next **the drowned photographer's studio**
-    (840: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
+    (840, being built, `PitStudio.cs`; 840 a portrait as they never were; still to come: a portrait camera on a tripod under a black cloth, where a diver sits for a photograph of someone who is not there;
     a darkroom under a red lamp by night; tripod crabs, flashbulb jellies and sepia snails by day, negative squid, darkroom
     cuttles and a shutter shark that strikes in the flash by night; the sepia whale, rare, that is a photograph of a whale).
     Strike as built and add more.
@@ -928,6 +928,10 @@ What it means for the build:
 - - A new stratum at 840.
 - - A new stratum at 840: the drowned photographer's studio. A portrait camera under a black cloth photographs a diver with someone who is not there. A darkroom under a red lamp by night.
 - - Creatures: tripod crab, flashbulb jelly, sepia snail by day; negative squid, darkroom cuttle, shutter shark (hunter) by night; the sepia whale, rare.
+- - The darkroom under the red lamp by night: darkroom cuttles bring up pictures; a photograph left in a tray shows what is happening at home.
+- - Flashbulb jellies go off by day: a diver is dazzled, but so is any hunter looking at them.
+- - The negative squid shows a diver as their opposite; the sepia whale makes everything around it old.
+- - A finale at 849: all sixteen portraits, the photographer comes out from under the cloth.
 
 ## Done
 
@@ -2525,3 +2529,6 @@ Crumbs: by day a diver carrying bread (a sticky bun, a bread roll or a drowned l
 
 ### Round 839, the last loaf
 The last loaf, the bakery finished: when the colony has tasted all sixteen loaves, the baker comes up from the cellar, a great grey octopus in a white apron, floured to the elbows of all eight arms. It shuts every oven, and the fires go out. Every hunt ends; a letter; OS_PitThought_TheBaker +6 there, +3 elsewhere. A diver is given the baker's sourdough starter (OS_PitSourdoughCrock, Building_PitSourdoughCrock, new art): every morning at six a fresh drowned loaf is beside it unless three are there already, and the sushi bar's bread bonus can use it. Nothing hunts in the bakery again (PitBakery.Shut in PitHunt; PitLog.bakeryShut; ErrorOnce 81224178).
+
+### Round 840, the drowned photographer's studio
+A new stratum, the drowned photographer's studio (PitStudio.cs): dark studio boards (OS_PitStudioBoards), painted backdrops, and big wooden portrait cameras on tripods under black cloths (OS_PitFeature_PortraitCamera, new art). A diver who stands at a camera sits for a portrait once a dive. A photograph slides out already developed, and it shows the diver as they never were: one of 16 portraits (a bathing belle, a sailor of a navy that never was, very old among strangers' grandchildren, twins, an empty chair marked "soon", ...), one the colony has not been given if any (PitLog.portraitsTaken). They keep it (OS_PitPhotograph, new art; OS_PitThought_SatForAPortrait, +3). Seven creatures: by day tripod crab, flashbulb jelly, sepia snail; by night negative squid, darkroom cuttle, shutter shark (hunter, sight 3/7); the sepia whale, rare. ErrorOnce 81224179.

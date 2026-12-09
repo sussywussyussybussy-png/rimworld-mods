@@ -10843,6 +10843,90 @@
     </statBases>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TripodCrab</defName>
+    <label>tripod crab</label>
+    <description>A long-legged grey crab, mottled like a lens cap, that stands very still with its legs braced out like a camera tripod, in the drowned photographer's studio by day, and waits for somebody to say smile.\n\nFound nowhere but the cesspit. Thin and sweet; mostly leg. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TripodCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlashbulbJelly</defName>
+    <label>flashbulb jelly</label>
+    <description>A round clear jelly with a bright white heart, that drifts about the drowned photographer's studio by day and, now and then, without warning, goes off: a flash, and then a pop, and then it is dim for a while.\n\nFound nowhere but the cesspit. Bright and fizzing; a little tart. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashbulbJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SepiaSnail</defName>
+    <label>sepia snail</label>
+    <description>A snail in every shade of brown, faded at the edges like an old photograph, that creeps along the drowned photographer's studio's frames by day and leaves everything it passes over a little browner and a little older.\n\nFound nowhere but the cesspit. Mellow and dark; tastes of the past. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NegativeSquid</defName>
+    <label>negative squid</label>
+    <description>A squid in reverse, black where it should be pale and pale where it should be dark, with white eyes, that comes out at night in the drowned photographer's studio and hangs in the dark among the drying prints.\n\nFound nowhere but the cesspit. Strange: sweet where it looks sour, and the other way round. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NegativeSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DarkroomCuttle</defName>
+    <label>darkroom cuttle</label>
+    <description>A cuttlefish the deep red of a darkroom safelight, glowing faintly, that comes out at night in the drowned photographer's studio and drifts over the developing trays, and where it goes the pictures come up.\n\nFound nowhere but the cesspit. Sharp, a little chemical; better than it sounds. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarkroomCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShutterShark</defName>
+    <label>shutter shark</label>
+    <description>A black shark, sleek as a camera body, with a round dark eye like a lens that opens and shuts with a click, that hunts the drowned photographer's studio at night and strikes in the flash, when nobody can see.\n\nFound nowhere but the cesspit. Dense and dark; it keeps well. Found nowhere but the drowned photographer's studio, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShutterShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SepiaWhale</defName>
+    <label>sepia whale</label>
+    <description>A vast whale all in browns and creams, faded and speckled like an old print, a little blurred at the edges, that very rarely comes into the drowned photographer's studio, and is not so much a whale as a photograph of one, very old, of a whale that was somewhere once.\n\nFound nowhere but the cesspit. Mellow and old; it tastes of a summer long ago. Found nowhere but the drowned photographer's studio, very rarely, below the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaWhale</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <!-- ============================================================ imagined dishes (PitImagine.cs): patterns, swapped for the creature's dish as they are made -->
 
   <ThingDef ParentName="OS_DishBase">
@@ -17241,4 +17325,79 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 840: the drowned photographer's studio (PitStudio) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PortraitCamera</defName>
+    <label>portrait camera</label>
+    <description>A big wooden portrait camera with leather bellows and a brass lens, on a heavy wooden tripod, with a black cloth over its back, turned on the velvet chair. The cloth moves, now and then, as if somebody under it were breathing.\n\nA diver who stands in front of it a moment sits for a portrait, and the photograph comes out already developed. It is always of them, and never quite as they are. The colony keeps a count of the portraits it has been given.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PortraitCamera</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitPhotograph</defName>
+    <label>photograph from the drowned studio</label>
+    <description>An old photograph on stiff card, brown and cream, with the photographer's name pressed into the bottom corner in gold letters too worn to read. It came out of a camera at the bottom of the cesspit already developed, and it is of a colonist, unmistakably, as they never were.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPhotograph</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>15</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SatForAPortrait</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sat for a portrait</label>
+        <description>I sat for my portrait in a drowned photographer's studio, and the picture came out already developed, and it was me. It was definitely me. I have never been anywhere near where it was taken.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <GenStepDef>
+    <defName>OS_CesspitLayer9_Studio</defName>
+    <order>10</order>
+    <genStep Class="OpenSeas.GenStep_CesspitLayer">
+      <depth>9</depth>
+      <floor>OS_PitStudioBoards</floor>
+      <driftHigh>OS_PitRuinTile</driftHigh>
+      <driftLow>OS_PitCloudSilt</driftLow>
+      <rock>Slate</rock>
+      <boulders>1</boulders>
+      <feature>OS_PitFeature_PortraitCamera</feature>
+      <features>7</features>
+      <featureCluster>1</featureCluster>
+    </genStep>
+  </GenStepDef>
+  <MapGeneratorDef>
+    <defName>OS_CesspitLayer9_Studio</defName>
+    <label>the drowned photographer's studio</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <disableMapClippers>true</disableMapClippers>
+    <pocketMapProperties>
+      <biome>Ocean</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>OS_CesspitLayer9_Studio</li>
+    </genSteps>
+  </MapGeneratorDef>
 </Defs>
