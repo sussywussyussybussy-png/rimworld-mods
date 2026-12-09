@@ -200,6 +200,7 @@ namespace OpenSeas
         public List<int> turned = new List<int>();                              // round 888: divers spun round for a second cut, this dive
         public Dictionary<int, int> dispenseNear = new Dictionary<int, int>();      // round 890: diver -> looks at a dispensing counter
         public List<int> dispensedFor = new List<int>();                        // divers given a remedy, this dive
+        public List<int> leeched = new List<int>();                             // round 891: divers a leech squid has drawn from, this dive
         public List<int> roomServed = new List<int>();                          // round 851: divers a room-service jelly has served, this dive
         public Dictionary<int, int> deskNear = new Dictionary<int, int>();    // round 850: diver -> looks at a front desk
         public List<int> bellRungFor = new List<int>();                         // divers who have rung for service, this dive
@@ -675,6 +676,8 @@ namespace OpenSeas
             if (dispenseNear == null) dispenseNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref dispensedFor, "osDispensedFor", LookMode.Value);
             if (dispensedFor == null) dispensedFor = new List<int>();
+            Scribe_Collections.Look(ref leeched, "osLeeched", LookMode.Value);
+            if (leeched == null) leeched = new List<int>();
             if (roomServed == null) roomServed = new List<int>();
             if (bellRungFor == null) bellRungFor = new List<int>();
             if (negativeTurned == null) negativeTurned = new List<int>();

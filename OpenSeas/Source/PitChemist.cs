@@ -9,6 +9,10 @@
 //    once a dive each (dispensedFor), and is handed across the counter a little blue bottle with a label tied round
 //    its neck: one of Remedies, a remedy for something nobody has ever had, one the colony has not been given yet if
 //    any (PitLog.remediesGiven). OS_PitRemedy (a tonic, new art) and OS_PitThought_Dispensed (+3).
+//  - THE LEECH (round 891). At night a diver who has something bad in their blood (toxic buildup, food poisoning, or
+//    any illness that makes them feel sick) and comes within LeechReach of a leech squid, once a dive (leeched), has
+//    the squid fasten on for a moment and draw it out: each such condition loses LeechDraw severity.
+//    OS_PitThought_Leeched (+1, and a shudder). A diver with nothing to draw out is left alone and may come back.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -23,6 +27,8 @@ namespace OpenSeas
         public const string RemedyDef = "OS_PitRemedy";
         public const float Reach = 1.5f;
         public const int BellLooks = 2;
+        public const string SquidDef = "Fish_Pit_LeechSquid";
+        public const float LeechReach = 2f, LeechDraw = 0.3f;
 
         // "name|what it is for": sixteen remedies for things nobody has ever had.
         public static readonly string[] Remedies =
@@ -53,6 +59,7 @@ namespace OpenSeas
             if (cd == null || cd.layer != map || cd.biome != Key) return;
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
+            Leech(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
             List<Thing> counters = map.listerThings.ThingsOfDef(def);
@@ -69,6 +76,40 @@ namespace OpenSeas
                 mem.dispenseNear.Remove(p.thingIDNumber);
                 mem.dispensedFor.Add(p.thingIDNumber);
                 Dispense(p, c, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the leech (round 891)
+        static bool InTheBlood(Hediff h)
+        {
+            if (h == null || h.def == null || h is Hediff_Injury || h is Hediff_MissingPart || h.Severity <= 0f) return false;
+            return h.def == HediffDefOf.ToxicBuildup || h.def == HediffDefOf.FoodPoisoning || (h.def.isBad && h.def.makesSickThought);
+        }
+
+        static void Leech(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> squids = PitLido.Alive(map, SquidDef);
+            if (squids.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (mem.leeched.Contains(p.thingIDNumber) || p.health == null || p.health.hediffSet == null) continue;
+                Pawn s = null;
+                for (int i = 0; i < squids.Count; i++) if (squids[i].Position.InHorDistOf(p.Position, LeechReach)) { s = squids[i]; break; }
+                if (s == null) continue;
+                var bad = new List<Hediff>();
+                foreach (Hediff h in p.health.hediffSet.hediffs) if (InTheBlood(h)) bad.Add(h);
+                if (bad.Count == 0) continue;
+                mem.leeched.Add(p.thingIDNumber);
+                var names = new List<string>();
+                foreach (Hediff h in bad)
+                {
+                    names.Add(h.LabelBase);
+                    h.Severity -= LeechDraw;
+                }
+                PitThoughts.Give(p, "OS_PitThought_Leeched");
+                MoteMaker.ThrowText(s.DrawPos, map, "*shlup*", 4f);
+                Messages.Message("A leech squid came across the dark of the drowned chemist's shop to " + p.LabelShort + ", soft and glistening, and fastened on their arm for a moment, quite gently, the way the old chemists' leeches did, and let go, and went away fatter; and they felt the " + string.Join(", ", names.ToArray()) + " go out of them with it, some of the way.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

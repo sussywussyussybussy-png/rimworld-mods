@@ -11302,7 +11302,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LeechSquid</defName>
     <label>leech squid</label>
-    <description>A dark olive squid, soft and glistening like a chemist's leech, that comes out at night in the drowned chemist's shop and goes from jar to jar.\n\nFound nowhere but the cesspit. Soft; cook it gently. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
+    <description>A dark olive squid, soft and glistening like a chemist's leech, that comes out at night in the drowned chemist's shop and goes from jar to jar. It will draw a fever or a poison out of a diver who lets it, some of the way.\n\nFound nowhere but the cesspit. Soft; cook it gently. Found nowhere but the drowned chemist's shop, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeechSquid</texPath>
     </graphicData>
@@ -19087,4 +19087,16 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
       <li>OS_CesspitLayer9_Chemist</li>
     </genSteps>
   </MapGeneratorDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Leeched</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>leeched</label>
+        <description>A squid like a chemist's leech fastened on my arm in the drowned chemist's shop and drew the sickness out of me, some of the way. I feel better. I also shudder whenever I think about it.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
