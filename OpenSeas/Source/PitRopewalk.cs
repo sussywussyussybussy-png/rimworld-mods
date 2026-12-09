@@ -47,6 +47,11 @@
 //    away (OS_PitWoundUp gone), OS_PitThought_KnockingOff (+3); one more coil is laid out for the log
 //    (PitLog.coilsLaidOut), the last job of the day; and every ropemaker shark on the layer stops hunting and goes
 //    home with the spinners. ErrorOnce 81224345.
+//  - The bell whale (round 1088). The first time in a dive a standing diver comes within WhaleReach of it (bellSeen),
+//    it turns, and somewhere far above a bell rings once, and every coil on the pegs shivers on its peg: every colonist
+//    on the layer takes a coil down and lays it out (PitLog.coilsLaidOut; each joins laidOutBy so the pegs are done
+//    with them this dive), with LayJoy recreation and OS_PitThought_LaidOut, and every ropemaker shark stops hunting
+//    and stands still to listen. ErrorOnce 81224346.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -57,7 +62,7 @@ namespace OpenSeas
     public static class PitRopewalk
     {
         public const string Key = "Ropewalk", CoilDef = "OS_PitFeature_RopeCoil", Floor = "OS_PitRopewalkBoards", WhaleDef = "Fish_Pit_BellWhale";
-        public const float Reach = 2.5f, LayJoy = 0.15f;
+        public const float Reach = 2.5f, LayJoy = 0.15f, WhaleReach = 6f;
         public const int LayLooks = 2;
         public const string YarnDef = "Fish_Pit_HempCrab";
         public const float YarnReach = 1.9f, YarnHear = 8f, YarnXp = 1000f, YarnJoy = 0.08f;
@@ -119,6 +124,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.HaulIn: " + e, 81224342); } catch { } }
                 try { Knot(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Knot: " + e, 81224343); } catch { } }
+            }
+            if (!mem.bellSeen)
+            {
+                try { BellWhale(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.BellWhale: " + e, 81224346); } catch { } }
             }
             try { Wind(map, mem); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Wind: " + e, 81224344); } catch { } }
@@ -274,6 +284,41 @@ namespace OpenSeas
                 string k = Knots.RandomElement();
                 MoteMaker.ThrowText(c.DrawPos, map, "*" + k + "*", 4f);
                 Messages.Message(p.LabelShort + " watched a knot cuttle by the knotting bench in the drowned ropewalk tie its arms in " + k + ", slowly, so it could be followed, and tied the same knot in the corner of their handkerchief, the old way of making sure a thing is not forgotten. For a good while, " + p.LabelShort + " will forget nothing they learn.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the bell whale (round 1088)
+        static void BellWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.bellSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.coilsLaidOut.Contains(Whose(i));
+                    if (isNew) log.coilsLaidOut.Add(Whose(i));
+                    if (!mem.laidOutBy.Contains(p.thingIDNumber)) mem.laidOutBy.Add(p.thingIDNumber);
+                    mem.ropeCoilNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " laid out " + Whose(i) + "'s" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LayJoy;
+                    PitThoughts.Give(p, "OS_PitThought_LaidOut");
+                }
+                int off = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*stands still to listen*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*a bell, far above*", 6f);
+                Messages.Message("The bell whale came down the length of the drowned ropewalk, vast and dark gold and mottled green like a church bell that has hung out in the weather, and as it turned, somewhere far above, a bell rang once, and every coil on the pegs shivered on its peg as if somebody had pulled on the end of it. Everyone down there took one down and laid it out at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.coilsLaidOut.Count + " of " + Coils.Length + " coils.)" : "") + (off > 0 ? " And the ropemaker shark stopped walking backwards and stood still to listen." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
