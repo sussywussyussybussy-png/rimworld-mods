@@ -36,7 +36,7 @@
 //  - THE PENNY ARCADE (round 827). At the start of a dive a fortune machine (OS_PitFeature_FortuneTeller, new art: a
 //    brass octopus in a glass case) is stood by a wall (fortunePlaced). A diver carrying silver who stands at it
 //    FortuneLooks looks puts a coin in, once a dive each (fortuneTold): the octopus deals a card, one of Fortunes, about
-//    a colonist at home (or the diver). Good fortunes OS_PitThought_Fortune stage 0 (+2), ominous ones stage 1 (-1). No
+//    a colonist at home (or the diver). Good fortunes OS_PitThought_ArcadeFortune stage 0 (+2), ominous ones stage 1 (-1). No
 //    silver, no fortune. And the clockwork mouse (Toys[2]) now really does bring back a coin, one silver.
 // Not tested in the game. C# 5.
 using System;
@@ -290,7 +290,7 @@ namespace OpenSeas
             int f = Rand.Range(0, Fortunes.Length);
             bool ominous = f >= OminousFrom;
             string card = string.Format(Fortunes[f], who.LabelShort.ToUpper());
-            PitThoughts.Give(p, "OS_PitThought_Fortune", ominous ? 1 : 0);
+            PitThoughts.Give(p, "OS_PitThought_ArcadeFortune", ominous ? 1 : 0);
             MoteMaker.ThrowText(machine.DrawPos, map, "*whirr, click*", 4f);
             Messages.Message(p.LabelShort + " put a coin in the fortune machine at the back of the drowned toyshop, and the lights round the sign came on, and the brass octopus in the glass case woke, and turned its head to look at them, and shuffled its cards with all its arms, and dealt one into the chute. It said: " + card + ".", new LookTargets(p), ominous ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
         }

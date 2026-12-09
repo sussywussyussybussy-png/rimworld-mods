@@ -16595,7 +16595,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </graphicData>
   </ThingDef>
   <ThoughtDef>
-    <defName>OS_PitThought_Fortune</defName>
+    <defName>OS_PitThought_ArcadeFortune</defName>
     <durationDays>3</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
