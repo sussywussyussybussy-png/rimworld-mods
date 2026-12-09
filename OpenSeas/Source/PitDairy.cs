@@ -42,6 +42,11 @@
 //    is given a cup of milk warm from the pail (MilkingFood food, MilkingRest rest, the milked-dry condition gone)
 //    and OS_PitThought_MilkingHour (+4), one more cheese is unwrapped for the log (PitLog.cheesesUnwrapped), and every
 //    milkmaid shark on the layer goes off to the milking and stops hunting. ErrorOnce 81224335.
+//  - The herd whale (round 1078). The first time in a dive a standing diver comes within WhaleReach of it (herdSeen),
+//    the herd comes in: every colonist on the layer has a cheese brought down off the shelf and unwraps it
+//    (PitLog.cheesesUnwrapped; each joins unwrappedBy so the press is done with them this dive), with UnwrapJoy
+//    recreation and OS_PitThought_Unwrapped, and every milkmaid shark stops hunting and stands with the herd.
+//    ErrorOnce 81224336.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -52,7 +57,7 @@ namespace OpenSeas
     public static class PitDairy
     {
         public const string Key = "Dairy", PressDef = "OS_PitFeature_CheesePress", Floor = "OS_PitDairyTiles", WhaleDef = "Fish_Pit_HerdWhale";
-        public const float Reach = 2.5f, UnwrapJoy = 0.15f;
+        public const float Reach = 2.5f, UnwrapJoy = 0.15f, WhaleReach = 6f;
         public const int UnwrapLooks = 2;
         public const string ChurnDef = "Fish_Pit_ChurnCrab";
         public const float ChurnReach = 1.9f, ChurnXp = 1500f;
@@ -114,6 +119,11 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Whey: " + e, 81224332); } catch { } }
                 try { Butter(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Butter: " + e, 81224333); } catch { } }
+            }
+            if (!mem.herdSeen)
+            {
+                try { HerdWhale(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.HerdWhale: " + e, 81224336); } catch { } }
             }
             try { Milk(map, mem); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitDairy.Milk: " + e, 81224334); } catch { } }
@@ -299,6 +309,41 @@ namespace OpenSeas
                 }
                 MoteMaker.ThrowText(d.DrawPos, map, "*milked dry*", 4f);
                 Messages.Message("The milkmaid shark came up alongside " + d.LabelShort + " in the drowned dairy and milked them, steady and patient, the way a milkmaid strips a cow at dawn, until there was nothing left: " + d.LabelShort + " is milked dry, worn out and slow and clumsy with it. (A diver set firm by a curd snail would have given it nothing.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the herd whale (round 1078)
+        static void HerdWhale(Map map, PitMapMemory mem)
+        {
+            foreach (Pawn w in PitLido.Alive(map, WhaleDef))
+            {
+                bool near = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(w.Position, WhaleReach)) { near = true; break; }
+                if (!near) continue;
+                mem.herdSeen = true;
+                PitLog log = PitLog.Get;
+                var done = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead) continue;
+                    int i = Pick();
+                    bool isNew = log != null && !log.cheesesUnwrapped.Contains(Whose(i));
+                    if (isNew) log.cheesesUnwrapped.Add(Whose(i));
+                    if (!mem.unwrappedBy.Contains(p.thingIDNumber)) mem.unwrappedBy.Add(p.thingIDNumber);
+                    mem.cheesePressNear.Remove(p.thingIDNumber);
+                    done.Add(p.LabelShort + " unwrapped " + Whose(i) + "'s" + (isNew ? " (new)" : ""));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += UnwrapJoy;
+                    PitThoughts.Give(p, "OS_PitThought_Unwrapped");
+                }
+                int off = 0;
+                foreach (Pawn s in PitLido.Alive(map, SharkDef))
+                {
+                    if (s.MentalState != null) { s.MentalState.RecoverFromState(); off++; }
+                    MoteMaker.ThrowText(s.DrawPos, map, "*stands with the herd*", 4f);
+                }
+                MoteMaker.ThrowText(w.DrawPos, map, "*the herd comes in*", 6f);
+                Messages.Message("The herd whale came slowly up to the door of the drowned dairy, vast and creamy-white and spotted black like the best cow in the herd, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid shark left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
