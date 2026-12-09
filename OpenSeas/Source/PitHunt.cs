@@ -234,6 +234,7 @@ namespace OpenSeas
                     float seen = PitBakery.Floured(d, f, map) ? sight * PitBakery.FlourSight : sight;   // white footprints for the rolling pin shark (round 834)
                     if (PitParlour.Sprinkled(d, f, map)) seen *= PitParlour.SprinkleSight;                // speckled with sprinkles on the chequered tiles (round 872)
                     if (PitChemist.Tinted(d, f, map)) seen *= PitChemist.TintSight;                       // green as a pool of the carboys' light (round 894)
+                    if (PitTailor.Tripled(d, map)) seen *= PitTailor.MirrorSight;                         // three of them, out of the fitting-room mirror (round 905)
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)

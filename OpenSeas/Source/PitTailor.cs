@@ -34,6 +34,12 @@
 //    while it is within DummyWatch of a diver takes the dummy for one, as anything would in that light, and goes for it
 //    instead: it carries the dummy off into the dark in a cloud of horsehair stuffing, its hunt over
 //    (RecoverFromState), and the dummy is gone. Each dummy goes once. ErrorOnce 81224206.
+//  - THE THREE-WAY MIRROR (round 905). After a fitting the diver steps behind the curtain at the back into the fitting
+//    room and sees themselves in the three-way mirror, from the front and both sides at once, as nobody ever does:
+//    OS_PitThought_ThreeWayMirror, by the average quality of everything they have on (MirrorStage: poor -1, normal
+//    +2, good or excellent +4, masterwork or better +6), so a diver dressed by the shop likes what they see. And for
+//    MirrorTicks afterwards there are three of them to anything hunting (mirrorUntil), the mirror still holding the
+//    other two, and it cannot tell which to go for: seen only MirrorSight as far (PitTailor.Tripled, in PitHunt).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -60,6 +66,8 @@ namespace OpenSeas
         public const string DummyDef = "OS_PitTailorsDummy";
         public const float DummyReach = 3f, DummyWatch = 12f;
         public const int DummiesMost = 6;
+        public const int MirrorTicks = 10000;
+        public const float MirrorSight = 0.34f;
 
         // "the suit|who it was for": sixteen suits made to measure for customers who never came back to collect them.
         public static readonly string[] Suits =
@@ -167,6 +175,47 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_Fitted");
             MoteMaker.ThrowText(table.DrawPos, map, "*" + Suit(i) + "*", 4f);
             Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + fit + (isNew ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            if (mm != null) ThreeWayMirror(p, map, mm);
+        }
+
+        // ---------------------------------------------------------------- the three-way mirror (round 905)
+        // 0 poor or nothing on, 1 normal, 2 good or excellent, 3 masterwork or better, by the average quality worn.
+        public static int MirrorStage(Pawn p)
+        {
+            if (p.apparel == null) return 0;
+            int sum = 0, n = 0;
+            foreach (Apparel a in p.apparel.WornApparel)
+            {
+                CompQuality q = a == null ? null : a.TryGetComp<CompQuality>();
+                if (q == null) continue;
+                sum += (int)q.Quality; n++;
+            }
+            if (n == 0) return 0;
+            float avg = (float)sum / n;
+            if (avg >= (float)(int)QualityCategory.Masterwork - 0.01f) return 3;
+            if (avg >= (float)(int)QualityCategory.Good - 0.01f) return 2;
+            if (avg >= (float)(int)QualityCategory.Normal - 0.01f) return 1;
+            return 0;
+        }
+
+        static void ThreeWayMirror(Pawn p, Map map, PitMapMemory mem)
+        {
+            int stage = MirrorStage(p);
+            PitThoughts.Give(p, "OS_PitThought_ThreeWayMirror", stage);
+            mem.mirrorUntil[p.thingIDNumber] = Find.TickManager.TicksGame + MirrorTicks;
+            string[] saw = { "and did not much like what they saw from the sides", "and thought they would do", "and liked what they saw from every side", "and could not stop looking, from every side, at somebody very well dressed indeed" };
+            MoteMaker.ThrowText(p.DrawPos, map, "*three of them*", 4f);
+            Messages.Message(p.LabelShort + " stepped behind the curtain into the fitting room at the back of the drowned tailor's shop and saw themselves in the three-way mirror, from the front and from both sides at once, as nobody ever sees themselves, " + saw[stage] + ". When they came out the mirror kept the other two of them for a while, and anything hunting the shop will see three of them and not know which to go for.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Tripled(Pawn d, Map map)
+        {
+            if (d == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.mirrorUntil.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- a chalk line (round 901)
