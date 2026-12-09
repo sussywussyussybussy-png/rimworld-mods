@@ -49,7 +49,7 @@ One floor a round, all seven (a creature that is already its own animal, like th
 ## Ways (PitWays.cs)
 
 Attack: Venom, Grip, Leech, Numb, Scald, Chill. When hurt: Ink, Spines, Shock, ShellUp, Shed, Alarm. On death: Brood.
-While about: Zap, Shy, Mend, Curious. Older ones that are also ways of a kind: hunting on sight (PitHunt), packs,
+While about: Zap, Shy, Mend, Curious. Added in redesign 3: Dazzle (when hurt, a flash stuns whoever hurt it, if near). Older ones that are also ways of a kind: hunting on sight (PitHunt), packs,
 rivals, diets, scavengers, escorts (PitHunt), ambush and startle (PitAmbush), stings (PitStings), fastening on
 (PitLamprey). New ways may be added to PitWays.cs when a new animal needs one (ErrorOnce from 81224378).
 
@@ -69,14 +69,19 @@ Add each kind as it is used; do not use one twice until the list of fresh kinds 
 - siphonophore: star siphonophore (fallen stars; the man o' war is the other)
 - ribbon worm: nebula ribbon worm (fallen stars)
 - basket star: constellation basket star (fallen stars)
+- horseshoe crab: halite horseshoe (salt cathedral)
+- sea hare: salt sea hare (salt cathedral)
+- seahorse: pillar seahorse (salt cathedral)
+- sawfish: brine sawfish (salt cathedral)
+- pyrosome: censer pyrosome (salt cathedral)
+- sand dollar: rose window sand dollar (salt cathedral)
 
-Fresh kinds still to use (each once to begin with): sand dollar, brittle star, sea lily, sea
-pen, sea squirt, sponge, anemone, coral polyp, pyrosome, comb jelly (as a chain), sea butterfly, sea
-hare, nudibranch, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, horseshoe crab, pistol
+Fresh kinds still to use (each once to begin with): brittle star, sea lily, sea
+pen, sea squirt, sponge, anemone, coral polyp, comb jelly (as a chain), sea butterfly, nudibranch, limpet, abalone, scallop, giant clam, mussel, oyster, argonaut, pistol
 shrimp, cleaner shrimp, hermit crab (as a kind, not a crab), coconut crab, decorator crab, copepod, sea firefly
 (ostracod), amphipod, barnacle, goose barnacle, feather duster worm, fireworm, peanut worm, arrow worm,
-flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish, seahorse, pipefish, sea moth, frogfish, batfish, flying
-fish, mudskipper, pufferfish, boxfish, porcupinefish, triggerfish, sawfish, guitarfish, electric ray (one), stingray
+flatworm, lancelet, hagfish, sturgeon, paddlefish, lungfish, pipefish, sea moth, frogfish, batfish, flying
+fish, mudskipper, pufferfish, boxfish, porcupinefish, triggerfish, guitarfish, electric ray (one), stingray
 (one), wobbegong (one shark kind), walrus, sea lion, manatee, narwhal, porpoise, penguin, cormorant, marine iguana,
 sea krait, crocodile (salt-water), axolotl, olm, giant isopod, sea spider (sparingly), tardigrade (sparingly),
 mantis shrimp (sparingly), velvet worm, water beetle, diving bell spider, caddis larva.
@@ -90,7 +95,7 @@ were already their own animal. The rare boss of a floor is the last name in its 
 Floors: 94. Templated (5 or more of the seven old classes): 47.
 
 - [x] **the fallen stars** (redesign 2, 9 Dec): comet urchin, sea angel (kept: already its own animal), meteor chiton, star siphonophore, nebula ribbon worm (the hunter), constellation basket star
-- [ ] **the salt cathedral** (Salt): Saltfin (saltfin), HaliteCrab (halite crab), SaltSunfish (salt sunfish), PillarEel (pillar eel), BrineShark (brine shark), CenserJelly (censer jelly), RoseRay (rose window ray)
+- [x] **the salt cathedral** (redesign 3, 9 Dec): saltfin (kept: already its own fish), halite horseshoe, salt sea hare, pillar seahorse, brine sawfish (the hunter), censer pyrosome, rose window sand dollar (the rare one)
 - [ ] **the lost property office** (Lost): Tagfish (tagfish), SockEel (odd-sock eel), ClerkCrab (clerk crab), MothJelly (moth jelly), NightPorter (night porter), WatchSnail (pocket-watch snail), UnclaimedWhale (unclaimed whale)
 - [ ] **the drowned bathhouse** (Bath): Soapfish (soapfish), LoofahCrab (loofah crab), TowelRay (towel ray), SteamEel (steam eel), ScaldShark (scald shark), PlugSnail (plug snail), BathMatron (bath matron)
 - [ ] **the drowned clockworks** (Clock): Cogfish (cogfish), TickCrab (tick crab), PendulumRay (pendulum ray), CuckooEel (cuckoo eel), RatchetShark (ratchet shark), HourglassSnail (hourglass snail), Grandfather (grandfather)

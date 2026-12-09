@@ -760,3 +760,153 @@ def constellation_basketstar(p, side):
             a = -math.pi / 2 + k * 2 * math.pi / 5
             p.line([(0.04 * math.cos(a), 0.04 * math.sin(a)), (0.15 * math.cos(a), 0.15 * math.sin(a))], lit(body, 0.2), 4)
 make('Fish_Pit_Constellation', constellation_basketstar, 0.5)
+
+# ------------------------------------------------------------------ redesign 3 (9 Dec): the salt cathedral
+def halite_horseshoe(p, side):
+    # a horseshoe crab: a smooth domed pink shell crusted with knobs of rock salt, a hinged back plate, a long tail spike
+    shell, plate, salt, spike = C('d8908c'), C('c07c78'), C('f6e6e4'), C('8a5a56')
+    rnd = __import__('random').Random(91)
+    if side:
+        p.part(tube([(-0.3, 0.06), (-0.9, 0.12)], [0.03, 0.012]), spike, rim=0.04)
+        p.part([(-0.34, 0.1), (-0.3, -0.06), (0.0, -0.1), (0.04, 0.1)], plate, rim=0.04)
+        knobs = [(rnd.uniform(0.05, 0.6), rnd.uniform(-0.2, -0.06)) for i in range(12)]
+        p.part(ell(0.32, 0.1, 0.36, 0.3, 0, 64, math.pi, 2 * math.pi) + [(0.68, 0.12), (-0.04, 0.12)], shell, lambda d, p: [p.dot(x, y, 0.03, salt, d) for x, y in knobs], rim=0.04)
+        p.dot(0.42, -0.08, 0.018, OL)
+    else:
+        p.part(tube([(0, -0.25), (0, -0.92)], [0.035, 0.012]), spike, rim=0.04)
+        tail = [(-0.26, 0.02), (-0.22, -0.26), (0, -0.32), (0.22, -0.26), (0.26, 0.02)]
+        p.part(tail, plate, lambda d, p: [p.line([(s * 0.25, y), (s * 0.31, y - 0.02)], spike, 5, d) for s in (-1, 1) for y in (-0.05, -0.12, -0.19)], rim=0.04)
+        knobs = [(rnd.uniform(-0.3, 0.3), rnd.uniform(0.05, 0.55)) for i in range(16)]
+        dome = ell(0, 0.22, 0.42, 0.38, 0, 64, -0.15, math.pi + 0.15) + [(-0.4, 0.04), (0.4, 0.04)]
+        dome = ell(0, 0.02, 0.42, 0.5, 0, 64, -0.05, math.pi + 0.05)
+        def deco(d, p):
+            for x, y in knobs:
+                if x * x / 0.16 + (y - 0.05) ** 2 / 0.25 < 0.8 and y > 0.06: p.dot(x, y, 0.035, salt, d)
+            p.line([(-0.16, 0.06), (-0.12, 0.5)], dim(shell, 0.2), 4, d); p.line([(0.16, 0.06), (0.12, 0.5)], dim(shell, 0.2), 4, d)
+        p.part(dome, shell, deco, rim=0.04)
+        for s in (-1, 1): p.dot(s * 0.2, 0.3, 0.022, OL)
+make('Fish_Pit_HaliteCrab', halite_horseshoe)
+
+def salt_seahare(p, side):
+    # a sea hare: a great soft grey sea slug with two rolled ears and wing-like flaps along its back, flecked with salt
+    skin, flap, fleck, ear = C('8e8a86'), C('a6a09a'), C('f4f2ee'), C('7c7874')
+    rnd = __import__('random').Random(101)
+    if side:
+        fl = [(rnd.uniform(-0.6, 0.5), rnd.uniform(-0.15, 0.15)) for i in range(26)]
+        B = spindle(-0.7, 0.66, lambda t: 0.06 + 0.26 * blob(t, 0.45, 0.9), lambda t: 0.05 + 0.16 * blob(t, 0.5, 0.8))
+        p.part(B, skin, lambda d, p: [p.dot(x, y, 0.016, fleck, d) for x, y in fl], rim=0.04)
+        p.part([(-0.35, -0.2), (-0.2, -0.42), (0.05, -0.44), (0.2, -0.3), (0.15, -0.22)], flap, rim=0.04)
+        for x, a in ((0.52, -1.0), (0.6, -0.7)):
+            p.part(tube([(x, -0.12), (x + 0.04, -0.28), (x + 0.1, -0.36)], [0.04, 0.035, 0.02]), ear, rim=0.04)
+        p.part(tube([(0.62, 0.02), (0.76, 0.08)], [0.04, 0.025]), ear, rim=0.04)
+        p.dot(0.55, -0.06, 0.015, OL)
+    else:
+        fl = [(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.6, 0.5)) for i in range(30)]
+        for s in (-1, 1):
+            p.part([(s * 0.18, -0.3), (s * 0.42, -0.15), (s * 0.44, 0.15), (s * 0.18, 0.25)], flap, rim=0.04)
+        p.part(tube(path(lambda u: (0.03 * math.sin(u * 3), -0.72 + 1.3 * u), 20), [0.06 + 0.24 * blob(u, 0.45, 0.9) for u in [i / 19.0 for i in range(20)]]), skin, lambda d, p: [p.dot(x, y, 0.016, fleck, d) for x, y in fl], rim=0.04)
+        for s in (-1, 1):
+            p.part(tube([(s * 0.06, 0.45), (s * 0.14, 0.58), (s * 0.18, 0.66)], [0.035, 0.03, 0.02]), ear, rim=0.04)
+            p.dot(s * 0.07, 0.5, 0.014, OL)
+make('Fish_Pit_SaltSunfish', salt_seahare, 0.5)
+
+def pillar_seahorse(p, side):
+    # a salt-white seahorse, as long as an arm: horse head, ridged body, a tail curled round, a little back fin
+    skin, ridge, fin = C('f2efe8'), C('cfc8bc'), C('e6e0d4', 200)
+    if side:
+        sp = path(lambda u: (-0.05 + 0.18 * math.sin(u * math.pi * 0.9) - 0.02, -0.4 + 0.9 * u), 30)[::-1]
+        # body from head (top) down to tail, then curl
+        body = [(0.02 + 0.16 * math.sin(u * math.pi), -0.42 + 0.78 * u) for u in [i / 29.0 for i in range(30)]]
+        rr = [0.13 * blob(u, 0.3, 0.8) + 0.03 for u in [i / 29.0 for i in range(30)]]
+        cx, cy = body[-1]
+        curl = [(cx - 0.12 + 0.12 * math.cos(a), cy + 0.12 * math.sin(a)) for a in [i * 0.4 for i in range(1, 14)]]
+        p.part([(0.12, -0.2), (0.3, -0.12), (0.3, 0.05), (0.16, 0.05)], fin, rim=0.03)
+        p.part(tube(body + curl, rr + taper(len(curl), 0.03, 0.012)), skin, lambda d, p: [p.line([(x - rr[i] * 0.6, y), (x + rr[i] * 0.6, y)], ridge, 3, d) for i, (x, y) in enumerate(body) if i % 4 == 0], rim=0.04)
+        hx, hy = body[0]
+        p.part(ell(hx - 0.02, hy - 0.06, 0.12, 0.09, -0.3), skin, rim=0.04)
+        p.part(tube([(hx + 0.06, hy - 0.06), (hx + 0.3, hy + 0.02)], [0.05, 0.03]), skin, rim=0.04)
+        p.part(ell(hx - 0.06, hy - 0.14, 0.05, 0.04), ridge, rim=0.04)
+        p.eye(hx + 0.02, hy - 0.07, 0.025)
+    else:
+        sp = path(lambda u: (0.08 * math.sin(u * math.pi * 1.5), -0.62 + 1.1 * u), 30)
+        rr = [0.11 * blob(u, 0.65, 0.8) + 0.02 for u in [i / 29.0 for i in range(30)]]
+        p.part(tube(sp, rr), skin, lambda d, p: [p.line([(x - rr[i] * 0.6, y), (x + rr[i] * 0.6, y)], ridge, 3, d) for i, (x, y) in enumerate(sp) if i % 4 == 0], rim=0.04)
+        hx, hy = sp[-1]
+        p.part(tube([(hx, hy), (hx, hy + 0.2)], [0.06, 0.03]), skin, rim=0.04)
+        for s in (-1, 1): p.eye(hx + s * 0.06, hy - 0.02, 0.022)
+make('Fish_Pit_PillarEel', pillar_seahorse)
+
+def brine_sawfish(p, side):
+    # a sawfish the grey-pink of rock salt: a long flat-headed body, and in front a saw as long again, toothed with salt
+    skin, belly, saw, tooth = C('b8a0a0'), C('ecdcd8'), C('a08888'), C('fbf8f4')
+    B = Body(-0.62, 0.26, lambda t: 0.04 + 0.13 * blob(t, 0.6, 0.7), lambda t: 0.03 + 0.08 * blob(t, 0.6, 0.7), lambda t: 0.04 + 0.16 * blob(t, 0.7, 0.6))
+    if side:
+        caudal(p, True, B, 'lunate', skin, 0.65)
+        dorsal(p, True, B, 0.55, 0.7, 0.16, skin, 'tri')
+        dorsal(p, True, B, 0.25, 0.36, 0.12, skin, 'tri')
+        p.part([(0.2, -0.04), (0.95, -0.01), (0.95, 0.02), (0.2, 0.04)], saw, rim=0.04)
+        for i in range(10):
+            x = 0.3 + i * 0.067
+            p.line([(x, -0.015), (x + 0.01, -0.05)], tooth, 5); p.line([(x, 0.02), (x + 0.01, 0.055)], tooth, 5)
+    else:
+        caudal(p, False, B, 'fork', skin, 0.7)
+        side_fin(p, False, B, 0.75, 0.2, skin, kind='wing')
+        p.part([(-0.035, 0.15), (-0.03, 0.94), (0.03, 0.94), (0.035, 0.15)], saw, rim=0.04)
+        for i in range(10):
+            y = 0.26 + i * 0.07
+            for s in (-1, 1): p.line([(s * 0.03, y), (s * 0.075, y + 0.01)], tooth, 5)
+    rnd = __import__('random').Random(111)
+    grit = [(rnd.uniform(-0.8, 0.15), rnd.uniform(-0.12, 0.08)) for i in range(30)] if side else [(rnd.uniform(-0.15, 0.15), rnd.uniform(-0.8, 0.15)) for i in range(30)]
+    def deco(d, p):
+        for x, y in grit: p.dot(x, y, 0.009, lit(skin, 0.35), d)
+        if side: p.line([B.M(True)(t / 20.0, 0.8) for t in range(21)], belly, 10, d)
+    p.part(B.side_pts() if side else B.top_pts(), skin, deco, rim=0.04)
+    if side: p.eye(0.08, -0.06, 0.022)
+    else:
+        for s in (-1, 1): p.eye(s * 0.1, 0.06, 0.02)
+make('Fish_Pit_BrineShark', brine_sawfish)
+
+def censer_pyrosome(p, side):
+    # a pyrosome: a fist-sized tube of many tiny animals glowing coal-red, hanging from a slime thread, trailing smoke
+    body, bump, glow, smoke = C('b8402a', 230), C('e86a40'), C('ff8a50'), C('e8d8d0', 90)
+    rnd = __import__('random').Random(121)
+    if side:
+        p.line([(0.1, -0.95), (0.05, -0.28)], C('d8d0c8', 180), 3)
+        for i in range(6): p.dot(-0.1 - i * 0.05 + rnd.uniform(-0.03, 0.03), 0.42 + i * 0.07, 0.04 + i * 0.012, smoke)
+        knobs = [(rnd.uniform(-0.12, 0.12), rnd.uniform(-0.2, 0.25)) for i in range(26)]
+        p.part(tube([(0.05, -0.28), (0.0, 0.32)], [0.1, 0.15]), body, lambda d, p: [p.dot(x, y, 0.02, bump, d) for x, y in knobs], rim=0.04)
+        p.part(ell(0.0, 0.32, 0.15, 0.05), C('4a1a14'), rim=0.04)
+        for x, y in knobs[::3]: p.shine(x, y, 0.012, glow)
+    else:
+        for i in range(6): p.dot(rnd.uniform(-0.2, 0.2), -0.3 - i * 0.08, 0.04 + i * 0.01, smoke)
+        knobs = [(0.18 * math.cos(a) * r, 0.18 * math.sin(a) * r) for a, r in [(rnd.uniform(0, 6.3), rnd.uniform(0.5, 1)) for i in range(24)]]
+        p.part(ell(0, 0, 0.2, 0.2), body, lambda d, p: [p.dot(x, y, 0.02, bump, d) for x, y in knobs], rim=0.04)
+        p.part(ell(0, 0, 0.1, 0.1), C('4a1a14'), rim=0.04)
+        for x, y in knobs[::3]: p.shine(x, y, 0.012, glow)
+make('Fish_Pit_CenserJelly', censer_pyrosome)
+
+def rosewindow_sanddollar(p, side):
+    # a sand dollar as wide as a window, its five-petalled flower a rose window of red and gold panes in sooty leading
+    rim_c, lead, panes = C('5a4a44'), C('2a2224'), [C('c83a3a', 230), C('e8b040', 230), C('3a5ab8', 220), C('d86a2a', 230)]
+    if side:
+        p.part(ell(0, 0.05, 0.9, 0.07), rim_c, rim=0.04)
+        p.part(ell(0, 0.0, 0.84, 0.06, 0, 64, math.pi, 2 * math.pi), dim(rim_c, 0.1), rim=0.04)
+        for i in range(7):
+            x = -0.6 + i * 0.2
+            p.dot(x, -0.02, 0.025, panes[i % 4])
+        return
+    p.part(ell(0, 0, 0.9, 0.9), rim_c, rim=0.03)
+    p.part(ell(0, 0, 0.82, 0.82), lead, rim=0.02)
+    k = 0
+    for ring, (r0, r1, n) in enumerate(((0.62, 0.8, 20), (0.44, 0.6, 14))):
+        for i in range(n):
+            a0 = 2 * math.pi * i / n + 0.02; a1 = 2 * math.pi * (i + 1) / n - 0.02
+            pts = [(r0 * math.cos(a0), r0 * math.sin(a0)), (r1 * math.cos(a0), r1 * math.sin(a0)), (r1 * math.cos((a0 + a1) / 2), r1 * math.sin((a0 + a1) / 2)), (r1 * math.cos(a1), r1 * math.sin(a1)), (r0 * math.cos(a1), r0 * math.sin(a1))]
+            p.part(pts, panes[(i + ring) % 4], ol=False, rim=0.02)
+    for i in range(5):
+        a = -math.pi / 2 + i * 2 * math.pi / 5
+        petal = ell(0.24 * math.cos(a), 0.24 * math.sin(a), 0.2, 0.08, a)
+        p.part(petal, panes[i % 2], rim=0.02)
+        p.line([(0.08 * math.cos(a), 0.08 * math.sin(a)), (0.42 * math.cos(a), 0.42 * math.sin(a))], lead, 5)
+    p.part(ell(0, 0, 0.07, 0.07), panes[1], rim=0.02)
+make('Fish_Pit_RoseRay', rosewindow_sanddollar, 0.5)

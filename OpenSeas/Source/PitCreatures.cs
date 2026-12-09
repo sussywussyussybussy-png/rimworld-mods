@@ -466,12 +466,12 @@ namespace OpenSeas
                 case "Fish_Pit_SteamJelly": return i == 0 ? "arms" : "bell";
                 case "Fish_Pit_StockpotTurtle": return i == 0 ? "beak" : "shell";
                 case "Fish_Pit_Saltfin": return i == 0 ? "mouth" : "crust";
-                case "Fish_Pit_HaliteCrab": return i == 0 ? "claws" : "cubes";
-                case "Fish_Pit_SaltSunfish": return i == 0 ? "mouth" : "flukes";
-                case "Fish_Pit_PillarEel": return i == 0 ? "jaws" : "coils";
-                case "Fish_Pit_BrineShark": return i == 0 ? "jaws" : "tail";
-                case "Fish_Pit_CenserJelly": return i == 0 ? "arms" : "bell";
-                case "Fish_Pit_RoseRay": return i == 0 ? "barb" : "wings";
+                case "Fish_Pit_HaliteCrab": return i == 0 ? "tail spike" : "shell";
+                case "Fish_Pit_SaltSunfish": return i == 0 ? "mouth" : "mantle";
+                case "Fish_Pit_PillarEel": return i == 0 ? "snout" : "tail";
+                case "Fish_Pit_BrineShark": return i == 0 ? "saw" : "tail";
+                case "Fish_Pit_CenserJelly": return i == 0 ? "mouths" : "tube";
+                case "Fish_Pit_RoseRay": return i == 0 ? "spines" : "test";
                 case "Fish_Pit_Coinfish": return i == 0 ? "mouth" : "sides";
                 case "Fish_Pit_BucketCrab": return i == 0 ? "claws" : "bucket";
                 case "Fish_Pit_RopeEel": return i == 0 ? "jaws" : "coils";

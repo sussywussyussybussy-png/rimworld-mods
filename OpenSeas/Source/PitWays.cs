@@ -15,6 +15,7 @@
 //   - ShellUp: it shuts itself up and takes half from every blow for a while (ShellTicks).
 //   - Shed: once, it leaves a piece of itself behind (one of its own fish) and gets away.
 //   - Alarm: every one of its kind near it scatters.
+//   - Dazzle: it flashes, and whoever hurt it, if near (DazzleRange), cannot see for a moment (a stun).
 //  WHEN IT DIES:
 //   - Brood: its young, carried on it, swim free (BroodCount of its kind, the small ones only).
 //  WHILE IT IS ABOUT (every 250 ticks, from PitHunt):
@@ -23,7 +24,7 @@
 //   - Mend: it tends a hurt one of its kind near it.
 //   - Curious: it comes up to the nearest diver and keeps beside them, harmless (until it is hurt).
 //
-// Only in the cesspit's layers, like everything that lives there. ErrorOnce 81224373 to 81224380. Not tested in the
+// Only in the cesspit's layers, like everything that lives there. ErrorOnce 81224373 to 81224377. Not tested in the
 // game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,7 +41,10 @@ namespace OpenSeas
         public const int Ink = 64, Spines = 128, Shock = 256, ShellUp = 512, Shed = 1024, Alarm = 2048;
         public const int Brood = 4096;
         public const int Zap = 8192, Shy = 16384, Mend = 32768, Curious = 65536;
+        public const int Dazzle = 131072;
 
+        public const float DazzleRange = 4f;
+        public const int DazzleTicks = 70;
         public const int GripTicks = 40, InkTicks = 50, ShockTicks = 90, ZapTicks = 45, ShellTicks = 600;
         public const float ShyRange = 6f, CuriousRange = 10f, MendRange = 6f, AlarmRange = 16f;
         public const int BroodCount = 2, BroodCap = 8;     // no more young once there are this many of its kind about
@@ -62,6 +66,13 @@ namespace OpenSeas
             { "Fish_Pit_MeteorSnail", ShellUp },             // an iron-plated chiton
             { "Fish_Pit_NebulaEel", Grip | Venom },          // a ribbon worm with a sticky poisonous proboscis
             { "Fish_Pit_Constellation", Shed },              // a basket star that lets go an arm
+            // the salt cathedral (redesign round 3); the saltfin was already its own fish
+            { "Fish_Pit_HaliteCrab", Shy },                  // a salt-crusted horseshoe crab
+            { "Fish_Pit_SaltSunfish", Ink },                 // a cow-sized sea hare
+            { "Fish_Pit_PillarEel", Brood },                 // a seahorse father
+            { "Fish_Pit_BrineShark", Spines },               // a salt-toothed sawfish, its skin rough as a salt block
+            { "Fish_Pit_CenserJelly", Dazzle },              // a glowing pyrosome
+            { "Fish_Pit_RoseRay", ShellUp },                 // a stained-glass sand dollar
         };
 
         public static int Of(Thing t)
@@ -181,6 +192,11 @@ namespace OpenSeas
             {
                 Stun(by, ShockTicks, f);
                 FleckMaker.ThrowMicroSparks(by.DrawPos, by.Map);
+            }
+            if ((w & Dazzle) != 0 && by != null && by.Spawned && by.Map == f.Map && by.Position.InHorDistOf(f.Position, DazzleRange))
+            {
+                Stun(by, DazzleTicks, f);
+                MoteMaker.ThrowText(by.DrawPos, by.Map, "dazzled!", new Color(1f, 0.6f, 0.4f), 2f);
             }
             if (f.Dead || f.Downed) return;
             if ((w & Ink) != 0 && by != null && by.Spawned)

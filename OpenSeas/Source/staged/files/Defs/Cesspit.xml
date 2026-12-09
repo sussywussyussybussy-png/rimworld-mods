@@ -8841,8 +8841,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HaliteCrab</defName>
-    <label>halite crab</label>
-    <description>A crab with very long pink legs whose round back grows a crust of pink rock salt, knob on knob, until it cannot carry it and sheds the lot. The salt cathedral's floor is littered with its old crusts. It walks among the pillars by day.\n\nFound nowhere but the cesspit. Sweet leg meat with its own salt; it wants nothing else. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <label>halite horseshoe</label>
+    <description>A horseshoe crab, which is no crab at all but older than crabs: a smooth domed shell like a pink helmet, a hinged plate behind it and a long tail spike it steers with. This one's shell grows a crust of pink rock salt, knob on knob, until it is too heavy to carry and the animal moults out of the whole thing, crust and shell together, and leaves it behind; the salt cathedral's floor is littered with its old shells, empty and perfect. It plods among the pillars by day and turns away from divers.\n\nFound nowhere but the cesspit. Sweet meat with its own salt; it wants nothing else. Found nowhere but the salt cathedral, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HaliteCrab</texPath>
     </graphicData>
@@ -8853,8 +8853,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SaltSunfish</defName>
-    <label>salt sunfish</label>
-    <description>A great round grey sunfish, slow and peaceable, flecked with salt, that spends its days in the salt cathedral's nave licking the pillars smooth, very patiently, one lick at a time. Some of the pillars are worn into shapes by it, and some of the shapes look like people.\n\nFound nowhere but the cesspit. Dark, rich meat, cured in its own skin; a sailor's ham. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <label>salt sea hare</label>
+    <description>A sea hare, a great soft grey sea slug the size of a cow, with two long rolled ears on its head that give it its name and a pair of wing-like flaps along its back, flecked with salt. It spends its days in the salt cathedral's nave licking the pillars smooth, very patiently, one lick at a time. Some of the pillars are worn into shapes by it, and some of the shapes look like people. Frightened, it does what sea hares do: it clouds the water about it with purple ink and slips away.\n\nFound nowhere but the cesspit. Dark, rich meat, cured in its own skin; a sailor's ham. Found nowhere but the salt cathedral, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaltSunfish</texPath>
     </graphicData>
@@ -8865,8 +8865,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PillarEel</defName>
-    <label>pillar eel</label>
-    <description>A salt-white eel that coils round the cathedral's pillars at night, so still and so white that it looks carved; only when a diver passes does it turn its head, slowly, to watch them go.\n\nFound nowhere but the cesspit. White and firm, and a little salty; good smoked. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <label>pillar seahorse</label>
+    <description>A seahorse as long as an arm and white as salt, that curls its tail round the cathedral's pillars at night and holds on, so still and so white that it looks carved into them; only when a diver passes does it turn its head, slowly, to watch them go. As with every seahorse it is the father that carries the young, in a pouch on his front, and if he is killed they swim out and away.\n\nFound nowhere but the cesspit. White and firm, and a little salty; good smoked. Found nowhere but the salt cathedral, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PillarEel</texPath>
     </graphicData>
@@ -8877,8 +8877,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineShark</defName>
-    <label>brine shark</label>
-    <description>A shark the grey-pink of rock salt, its skin rough as a salt block, that hunts the salt cathedral at night. Its bite does not bleed: the salt in it closes the wound and cures what is around it. It hunts divers.\n\nFound nowhere but the cesspit. Firm, pink, already cured; it slices like ham. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <label>brine sawfish</label>
+    <description>A sawfish the grey-pink of rock salt: a long flat-headed body and, out in front, a saw as long again, edged with teeth of white salt. It hunts the salt cathedral at night, slashing side to side, divers included. Its cuts do not bleed: the salt in its teeth closes them and cures what is around them. Its skin is as rough as a salt block, and whoever strikes it in close comes away grazed raw.\n\nFound nowhere but the cesspit. Firm, pink, already cured; it slices like ham. Found nowhere but the salt cathedral, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineShark</texPath>
     </graphicData>
@@ -8889,8 +8889,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CenserJelly</defName>
-    <label>censer jelly</label>
-    <description>A little round jelly with a coal-red glow in its bell, that swings slowly to and fro on a long thread at night in the salt cathedral, trailing a smoke of its own, like a censer. The smoke smells sweet.\n\nFound nowhere but the cesspit. Smoky and sweet; eaten, it leaves the smoke in your mouth for an hour. Found nowhere but the salt cathedral, below the unbottom.</description>
+    <label>censer pyrosome</label>
+    <description>A pyrosome: not one animal but hundreds, grown together into a little tube open at one end, the size of a fist, that glows coal-red all over. At night in the salt cathedral each one hangs from a long thread it spins of its own slime and swings slowly to and fro, puffing water through itself, so that it trails a sweet-smelling smoke, like a censer. Touch one and every animal in it flashes at once, bright enough to dazzle.\n\nFound nowhere but the cesspit. Smoky and sweet; eaten, it leaves the smoke in your mouth for an hour. Found nowhere but the salt cathedral, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CenserJelly</texPath>
     </graphicData>
@@ -8901,8 +8901,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RoseRay</defName>
-    <label>rose window ray</label>
-    <description>A ray as wide as the cathedral's great window, and its back is the window: dark as the leading, and set all over with little panes of red and gold that the light comes through. Very rarely it glides down the nave, and the floor under it is coloured.\n\nFound nowhere but the cesspit. Delicate, sweet, faintly coloured; it tastes of a long time ago. Found nowhere but the salt cathedral, very rarely, below the unbottom.</description>
+    <label>rose window sand dollar</label>
+    <description>A sand dollar, flat and round and as wide as the cathedral's great window, and its back is the window: the five-petalled flower every sand dollar carries is, on this one, a rose of little panes of red and gold set in leading dark as soot, and the light comes through it. Very rarely it creeps down the nave on its short velvet spines, slower than anything, and the floor under it is coloured. Struck, it sinks flat to the floor and lets its shell take the blow.\n\nFound nowhere but the cesspit. Delicate, sweet, faintly coloured; it tastes of a long time ago. Found nowhere but the salt cathedral, very rarely, below the unbottom.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoseRay</texPath>
     </graphicData>
